@@ -387,6 +387,10 @@
 - E6.312 (tech-lead): review do K-603 (E7 pelas fatias do T3).
 - E6.313 (qa-engineer): QA do K-603.
 - E6.314 (react-frontend): K-794, o E7 do front aceita as fatias do T3 antes do back.
+- E6.315 (agile-coach): quadro e placar das subidas das 11:20.
+- E6.316 (node-backend): K-711 e K-713 juntam a develop e a 0.9.1 (conflito em criterios.ts).
+- E6.317 (node-backend): K-705 L2 junta a develop e a 0.9.1 (conflito em ei.ts com o L1).
+- E6.318 (tech-lead): revalidação do K-791 depois da volta do ciclo de importação.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1161,3 +1165,10 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 11:20: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-66.md 65479ec7f0cd12c5af6064e0776555bc1e0162b228e031572263cebd09cc4d3a
 - 2026-11-27 11:21: E6.312 review do K-603 aprovado (21debadc3); segurado até o K-794 (front aceita as duas formas; E6.314) para o cartão E7 não quebrar na homolog. Ordem: grupo 0.9.1, K-794, K-603.
 - 2026-11-27 11:21: K-618 mesclado na develop do back (!291, 347f3a60).
+- 2026-11-27 11:22: brief selado docs/briefs/118-varredura-de-sentido-agile-coach-14.md a7b8ab7e4f0bdd6e801fa7bcbf7332ba995083b1f5d35bdd1b4bea16e15ce299
+- 2026-11-27 11:22: Homolog 11:20: back (deploy 9690) com a correção do 500 do Apontamento; front (deploy 9689) com K659, K764, K717, K680, K510 e FA. E6.315 atualiza o quadro.
+- 2026-11-27 11:22: Conferido pelo assistente às 11:22: GET /api/apontamento na homolog responde 200 depois da subida 3515c1fe. Erro 500 do Apontamento resolvido; causa e correção no E6.296.
+- 2026-11-27 11:23: brief selado docs/briefs/118-varredura-de-sentido-node-backend-65.md 3d7e0b5d65dd60673f624485f751005d97a23c27ee5f03ec608349a6d598f168
+- 2026-11-27 11:23: brief selado docs/briefs/118-varredura-de-sentido-node-backend-66.md e966f15e659083adbac7a23bbd187858473633b9c45b5f05ed5cca53ffefd20e
+- 2026-11-27 11:23: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-107.md b47e2252e55bf401eb8c0aa1a124c8a18b8ef929fc740a0e117ee1afec58679e
+- 2026-11-27 11:24: PACOTES-091 mesclada no back (!292, 8908826c). Grupo 0.9.1: heads de K-666, K-695, K668-B2, K-789, K-621 e K-758/K-762 ao assistente; K-711 e K-713 (E6.316) e K-705 L2 (E6.317) resolvem conflito; K-791 revalida (E6.318). Quadro das 11:20: 8 cartões a Pronto, ~38 na homolog.

@@ -1071,3 +1071,11 @@ Append-only. Uma linha por movimento de cartão.
 | 2026-11-27T10:39:53-03:00 | K-634 | Entrada | Pronto | D1 (texto do O1) na homolog 10:33 (deploy 9686); review E6.279/E6.284, aprovado E6.287 · custo total: lacuna |
 | 2026-11-27T10:39:54-03:00 | K-700 | Em andamento | Pronto | !284 na homolog 10:37 (deploy 9687); aprovado review E6.182 e QA E6.183 · custo total: lacuna |
 | 2026-11-27T10:39:54-03:00 | K-745 | Code review | Pronto | junto com o K-700, homolog 10:37 (deploy 9687); aprovado review E6.214 e QA E6.215 · custo total: lacuna |
+| 2026-11-27T11:23:19-03:00 | K-659 | Entrada | Pronto | homolog do front 11:20 (deploy 9689, 97dc07d6); mesclado no front pelo MR da ordem do dia, ver pedido 118 E6.315 · custo total: lacuna |
+| 2026-11-27T11:23:20-03:00 | K-764 | Entrada | Pronto | homolog do front 11:20 (deploy 9689, 97dc07d6); mesclado no front pelo MR da ordem do dia, ver pedido 118 E6.315 · custo total: lacuna |
+| 2026-11-27T11:23:20-03:00 | K-717 | Entrada | Pronto | homolog do front 11:20 (deploy 9689, 97dc07d6); mesclado no front pelo MR da ordem do dia, ver pedido 118 E6.315 · custo total: lacuna |
+| 2026-11-27T11:23:20-03:00 | K-680 | Entrada | Pronto | homolog do front 11:20 (deploy 9689, 97dc07d6); mesclado no front pelo MR da ordem do dia, ver pedido 118 E6.315 · custo total: lacuna |
+| 2026-11-27T11:23:21-03:00 | K-510 | Entrada | Pronto | homolog do front 11:20 (deploy 9689, 97dc07d6); mesclado no front pelo MR da ordem do dia, ver pedido 118 E6.315 · custo total: lacuna |
+| 2026-11-27T11:23:21-03:00 | K-727 | Entrada | Pronto | homolog do front 11:20 (deploy 9689, 97dc07d6); mesclado no front pelo MR da ordem do dia, ver pedido 118 E6.315 · custo total: lacuna |
+| 2026-11-27T11:23:21-03:00 | K-682 | Entrada | Pronto | homolog do front 11:20 (deploy 9689, 97dc07d6); mesclado no front pelo MR da ordem do dia, ver pedido 118 E6.315 · custo total: lacuna |
+| 2026-11-27T11:23:22-03:00 | K-692 | Entrada | Pronto | homolog do front 11:20 (deploy 9689, 97dc07d6); mesclado no front pelo MR da ordem do dia, ver pedido 118 E6.315 · custo total: lacuna |
