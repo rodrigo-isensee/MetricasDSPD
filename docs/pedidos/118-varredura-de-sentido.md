@@ -456,6 +456,10 @@
 - E6.381 (react-frontend): cadeia da tela do K-600 (L5a-estado, L5b1, L5b2, L5b3a, L5b3b) por cima da develop do front.
 - E6.382 (tech-lead): code review do K-623b L2a.
 - E6.383 (qa-engineer): QA do K-623b L2a.
+- E6.384 (tech-lead): revalida o review do merge da develop em BA, K-663, K-728, K-741 e PN-4.
+- E6.385 (qa-engineer): revalida o QA do merge da develop em BA, K-663, K-728, K-741 e PN-4 (PN-4 em especial).
+- E6.386 (node-backend): K-768 e PN-6 resolvem o conflito com a develop (criterios.ts em comum).
+- E6.387 (node-backend): K-600 modos do back resolve o conflito com a develop.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1373,3 +1377,8 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 13:31: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-76.md 024571e8ebe5bc5f6d876100d9be8d1bf8d9f3966f339817768749332d27e739
 - 2026-11-27 13:31: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-77.md e11154669f0f7de0f18348b2ba0e9734bc43db67e58ed20c085d97ec1de434cf
 - 2026-11-27 13:32: E6.364 destrava do front: K-756 (84d74cea) e K-766 (6279dc99) enviados ao assistente para o portão. E6.376 L2a entregue (9ec4cc153). Disparados E6.378 FE+K-568, E6.379 FD+P12-5, E6.380 K-750 A1 e A2, E6.381 cadeia da tela do K-600, E6.382 review e E6.383 QA do L2a.
+- 2026-11-27 13:32: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-131.md c41d7bb4753f924fd8cc0d396f71936d00fe5398c4b7d827546927484a1d7054
+- 2026-11-27 13:32: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-116.md 65ac8f92811e7f02bc2ab82007ad6bfa183a220d1653160aab6b10f3486c050f
+- 2026-11-27 13:32: brief selado docs/briefs/118-varredura-de-sentido-node-backend-80.md 624deadaf20e231a66fb5e98374a100c455e8cb601d010c765c928d40e15be57
+- 2026-11-27 13:33: brief selado docs/briefs/118-varredura-de-sentido-node-backend-81.md 31726f0b0ee41dbb3dc1da5289a03b9a5e22d4bdb5bf418305d724c7df8a25a3
+- 2026-11-27 13:33: E6.363 destrava do back: BA, K-663, K-728, K-741 e PN-4 com a develop e enviados (resoluções à mão vindas da sessão que caiu, vão a revalidação E6.384 e E6.385); K-768, PN-6 e K-600 back com conflito de lógica vão aos autores (E6.386, E6.387). E6.381 bloqueada: o registro de pacotes do GitLab responde 401 ao token desta máquina; o merge da L5a ficou local (fc98996d, outro repositório). Pedido ao dono para renovar o token (leitura) e ao assistente a versão publicada.
