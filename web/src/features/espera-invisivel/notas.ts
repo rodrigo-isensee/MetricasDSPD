@@ -35,8 +35,11 @@ export const NOTAS_EI: Record<'FL1' | 'FL2' | 'FL3' | 'SUST', TextoNota> = {
   },
   SUST: {
     ...BASE,
+    comoLer:
+      'Os dois números são verdadeiros: um é a experiência de quem pediu, o outro é o que o time controla. O que vale é a distância entre eles. A visão do cliente é a que se comunica para fora; a do time orienta a melhoria interna.',
+    meta: 'Reduzir.',
     oQueE:
-      'Quanto do tempo do chamado fechado ficou parado em espera, fora do trabalho do time (fila inicial, solicitante, fornecedor, janela de mudança, validação e pendência).',
+      'Quanto do tempo do chamado fechado ficou parado em espera, sem trabalho em andamento (fila inicial, solicitante, fornecedor, janela de mudança, validação e pendência).',
     comoSeCalcula:
       'Visão do cliente: soma do tempo de todas as etapas do chamado, sem as etapas finais (Concluído, Encerramento, Causa Raiz e Revisão). Visão do time: a do cliente menos as esperas (Pendente, Aguardando Solicitante, Suporte Terceiros, Fornecedor, Janela de Mudança e Validação, as mesmas que pausam o SLA) e a fila inicial (Novo, Novo Atendimento, Em triagem e Aguardando Atribuição). Índice = (cliente − time) ÷ cliente, sobre as medianas (tempo típico, P50) da mesma janela, por prioridade, em horas úteis (1 dia útil = 8 h 48 min). Com menos de 20 chamados na prioridade, nenhuma das duas visões é publicada.',
     cuidados:

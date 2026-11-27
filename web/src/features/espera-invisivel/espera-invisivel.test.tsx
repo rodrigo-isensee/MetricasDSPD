@@ -5,6 +5,7 @@ import { CartaoEI, ComposicaoSust } from './components/CartaoEI'
 import { fonteDeTeste, renderizarApp, renderizarCartao } from '@/test/helpers'
 import { limiteEspera } from '@/test/espera'
 import { NOTAS_EI } from './notas'
+import { entradaDoCatalogo } from '@/content/catalogo-metricas'
 
 const URL_DO: Record<string, string> = {
   'EI-FL1': '/operacional?cadencia=semanal',
@@ -49,6 +50,41 @@ describe('EI-FL1: textos novos (spec 113, parte 1)', () => {
     expect(NOTAS_EI.FL1.meta).toBe('Reduzir; acima de 50% a discussão é de fila.')
     expect(NOTAS_EI.FL2.comoLer).not.toContain('20 dias úteis')
     expect(NOTAS_EI.FL2.oQueE).toContain('o tempo que o cliente sente')
+  })
+})
+
+describe('EI-SUST sem a frase de fora da gestão (118 K-717)', () => {
+  it('a leitura da SUST não traz a frase nem a meta de 50%; FL2 mantém a frase', async () => {
+    const sust = await pronto('EI-SUST', '/sustentacao?ei_sust=p3')
+    const leitura = within(sust.el).getByTestId('leitura-EI-SUST')
+    expect(leitura).toHaveTextContent(/o time tem o pedido por/)
+    expect(leitura).not.toHaveTextContent(/fora da nossa gestão/)
+    expect(leitura).not.toHaveTextContent(/discussão é de fila/)
+    expect(NOTAS_EI.SUST.meta).not.toMatch(/50%/)
+    expect(NOTAS_EI.SUST.comoLer).not.toMatch(/50%/)
+    expect(entradaDoCatalogo('EI_SUST').meta).not.toMatch(/50%/)
+    sust.unmount()
+    const fl2 = await pronto('EI-FL2')
+    expect(within(fl2.el).getByTestId('leitura-EI-FL2')).toHaveTextContent(
+      /do tempo do solicitante acontece fora da nossa gestão/,
+    )
+    expect(NOTAS_EI.FL2.meta).toMatch(/50%/)
+  })
+
+  it('a seção da SUST tem o título neutro e o oQueE sem "fora"; FL2 e FL3 mantêm o título', async () => {
+    const sust = await pronto('EI-SUST', '/sustentacao?ei_sust=p3')
+    expect(
+      screen.getByRole('heading', { name: 'Quanto do tempo do chamado fica parado em espera?' }),
+    ).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: /fora da nossa gestão/ })).toBeNull()
+    expect(NOTAS_EI.SUST.oQueE).not.toMatch(/fora do trabalho/)
+    sust.unmount()
+    await pronto('EI-FL2')
+    expect(
+      screen.getByRole('heading', {
+        name: 'Quanto do tempo do solicitante fica fora da nossa gestão?',
+      }),
+    ).toBeInTheDocument()
   })
 })
 

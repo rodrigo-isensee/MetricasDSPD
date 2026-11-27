@@ -354,7 +354,7 @@ const NUCLEO: readonly EntradaCatalogo[] = [
     painel: 'sustentacao',
     fonte: 'Acelerato',
     granularidade: 'chamado',
-    meta: 'Reduzir; acima de 50% a discussão é de fila',
+    meta: 'Reduzir',
   },
 ]
 

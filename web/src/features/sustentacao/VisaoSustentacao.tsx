@@ -115,7 +115,7 @@ export default function VisaoSustentacao({ filtros }: { filtros: FiltrosSustenta
       <SecaoPainel
         cartoes={['ei-sust']}
         id="espera"
-        titulo="Quanto do tempo do solicitante fica fora da nossa gestão?"
+        titulo="Quanto do tempo do chamado fica parado em espera?"
       >
         <CartaoEISust filtros={filtros} />
       </SecaoPainel>
