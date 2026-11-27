@@ -1,7 +1,7 @@
 import fastifySwagger from '@fastify/swagger';
 import Fastify, { type FastifyInstance } from 'fastify';
 import {
-  jsonSchemaTransform, serializerCompiler, validatorCompiler,
+  jsonSchemaTransform, jsonSchemaTransformObject, serializerCompiler, validatorCompiler,
 } from 'fastify-type-provider-zod';
 import { rotasApontamento, type RedeDaAba } from './modulos/apontamento/index.js';
 import { rotasWebhook } from './modulos/businessmap/index.js';
@@ -87,6 +87,7 @@ export async function buildApp(deps: DepsApp): Promise<FastifyInstance> {
       info: { title: 'API de métricas DSPD', version: VERSAO_API, description: 'Somente leitura. Nenhuma rota expõe dado por pessoa.' },
     },
     transform: jsonSchemaTransform,
+    transformObject: jsonSchemaTransformObject,
   });
   await app.register(async (i) => rotasSaude(i, deps.db));
   const servico = new ServicoMetricas({ db: deps.db, S: deps.S, modoMock, ...(deps.urlCardBusinessMap === undefined ? {} : { urlCard: deps.urlCardBusinessMap }),

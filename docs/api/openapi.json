@@ -6,7 +6,52 @@
     "description": "Somente leitura. Nenhuma rota expõe dado por pessoa."
   },
   "components": {
-    "schemas": {}
+    "schemas": {
+      "SemDadoRealInput": {
+        "type": "object",
+        "properties": {
+          "estado": {
+            "type": "string",
+            "const": "sem-dado-real"
+          },
+          "metrica": {
+            "type": "string"
+          },
+          "motivo": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "estado",
+          "metrica",
+          "motivo"
+        ],
+        "additionalProperties": false
+      },
+      "SemDadoReal": {
+        "type": "object",
+        "properties": {
+          "estado": {
+            "type": "string",
+            "const": "sem-dado-real"
+          },
+          "metrica": {
+            "type": "string"
+          },
+          "motivo": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "estado",
+          "metrica",
+          "motivo"
+        ],
+        "additionalProperties": false
+      }
+    }
   },
   "paths": {
     "/health/live": {
