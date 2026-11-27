@@ -6,9 +6,11 @@ import { montarEsquemas } from '../src/plataforma/db/esquemas.js';
 import { carregarConfigRef } from '../src/plataforma/config.js';
 import { CAMPOS_ETAPA_F3, campoDominioEtapa } from '../src/modulos/acelerato/listas-fechadas.js';
 import {
-  ARQUIVO_DOMINIO, CAMPOS_DOMINIO, ErroDominio, analisarDominio, dataCivilValida, lerDominio, planejarDominio, referenciaDaVersao, sincronizarDominio,
+  ARQUIVO_DOMINIO, CAMPOS_DOMINIO, ErroDominio, SETORES_SUSTENTACAO, analisarDominio, dataCivilValida, lerDominio, planejarDominio, referenciaDaVersao, sincronizarDominio,
   type ArquivoDominio, type LinhaVigente,
 } from '../src/modulos/referencia/dominio-acelerato.js';
+import { SETORES_FECHADOS } from '../src/modulos/referencia/setor.js';
+import { hashesDasListas } from '../src/modulos/acelerato/controle.js';
 import { criarDublePg } from './duble-pg.js';
 
 const S = montarEsquemas('');
@@ -336,5 +338,94 @@ describe('K-235 Lote 4: afeta declarado no arquivo do domínio (decisão 20a, 15
     expect(() => lerDominio()).not.toThrow();
     expect(lerDominio().arquivo.versao_criterio.afeta).toBeInstanceOf(Array);
     for (const m of lerDominio().arquivo.versao_criterio.afeta) expect(METRICAS_SUSTENTACAO).toContain(m);
+  });
+});
+
+describe('setor_equipe (pedido 116, B1): setor de cada equipe', () => {
+  const EQ = [{ codigo: '7', rotulo: 'SSSC TOTVS' }, { codigo: '9', rotulo: 'SSSC SENIOR' }];
+  const com = (setor: { codigo: string; rotulo: string }[], equipe = EQ) => texto({ equipe, setor_equipe: setor });
+  const recusa = (t: string): string => {
+    try { analisarDominio(t); } catch (e) { expect(e).toBeInstanceOf(ErroDominio); return (e as Error).message; }
+    throw new Error('esperava recusa');
+  };
+  const executar = (vigentes: LinhaVigente[]) => criarDublePg((q) => {
+    if (q.texto.includes('max(greatest')) return [];
+    if (q.texto.includes('FROM dspd_ac.ref_dominio')) return vigentes;
+    return [];
+  });
+  const gravacoes = (d: ReturnType<typeof executar>) => d.chamadas.filter((c) => /^(INSERT|UPDATE)/.test(c.texto));
+
+  it('par válido: carga grava 1 linha e 1 versão com afeta vazio; a segunda carga igual não grava nada', async () => {
+    const lido = analisarDominio(com([{ codigo: '7', rotulo: 'Plataformas' }]));
+    expect(lido.arquivo.versao_criterio.afeta).toEqual([]);
+    const d = executar([vigente('equipe', '7', 'SSSC TOTVS'), vigente('equipe', '9', 'SSSC SENIOR')]);
+    expect(await sincronizarDominio(d.pool, S, lido, HOJE, AGORA)).toMatchObject({ inseridas: 1, fechadas: 0, versaoRegistrada: true });
+    const g = gravacoes(d);
+    expect(g.map((c) => c.texto.split(' (')[0])).toEqual(['INSERT INTO dspd_ac.ref_dominio', 'INSERT INTO dspd_core.ref_versao_criterio']);
+    expect(g[0]!.valores).toEqual(['setor_equipe', '7', HOJE, 'Plataformas', 0]);
+    const igual = executar([vigente('equipe', '7', 'SSSC TOTVS'), vigente('equipe', '9', 'SSSC SENIOR'), vigente('setor_equipe', '7', 'Plataformas')]);
+    expect(await sincronizarDominio(igual.pool, S, lido, HOJE, AGORA)).toMatchObject({ inseridas: 0, fechadas: 0, versaoRegistrada: false });
+    expect(gravacoes(igual)).toEqual([]);
+  });
+  it('código fora da lista equipe recusa a carga inteira, sem o valor na mensagem', () => {
+    const m = recusa(com([{ codigo: '4242', rotulo: 'Plataformas' }]));
+    expect(m).toContain('dominios.setor_equipe');
+    expect(m).not.toContain('4242');
+    expect(recusa(texto({ setor_equipe: [{ codigo: '7', rotulo: 'Plataformas' }] }))).toContain('dominios.setor_equipe');
+  });
+  it('rótulo fora da lista fechada, com sobrenome em caixa alta ou com arroba recusa', () => {
+    for (const ruim of ['Setor Inventado', 'Plataformas - SILVA', 'plataformas', 'fulano@empresa.com']) {
+      expect(recusa(com([{ codigo: '7', rotulo: ruim }]))).toContain('dominios.setor_equipe');
+    }
+  });
+  it('código não numérico recusa; os 6 setores fechados são aceitos', () => {
+    expect(recusa(com([{ codigo: 'x7', rotulo: 'Plataformas' }], [{ codigo: 'x7', rotulo: 'A' }]))).toContain('dominios.setor_equipe');
+    const seis = ['Sistemas Corporativos', 'Escritório de Processos e Projetos', 'Sistemas de Vendas e Operações', 'Plataformas', 'Ciência de Dados', 'Marketing e Vendas'];
+    const eq = seis.map((_, i) => ({ codigo: String(i + 1), rotulo: `E${i}` }));
+    expect(analisarDominio(com(seis.map((r, i) => ({ codigo: String(i + 1), rotulo: r })), eq)).arquivo.dominios.setor_equipe).toHaveLength(6);
+  });
+  it('a lista não entra nos hashes que travam a coleta (recorte e vocabulário iguais com e sem ela)', () => {
+    const base = [{ campo: 'equipe', codigo: '7', rotulo: 'SSSC TOTVS' }, { campo: 'etapa', codigo: 'Novo', rotulo: 'Novo' }];
+    const com1 = [...base, { campo: 'setor_equipe', codigo: '7', rotulo: 'Plataformas' }];
+    expect(hashesDasListas(com1, [])).toEqual(hashesDasListas(base, []));
+  });
+});
+
+describe('setor_equipe (pedido 116, E2.2): conteúdo do dono P-116-2', () => {
+  const SC = ['7', '202', '9', '332', '194', '196', '342', '343'];
+  const EPP = ['145', '259', '261'];
+  const SVO = ['165', '205', '229'];
+  const SEM_SETOR = ['8', '103', '129', '6', '318', '27'];
+  const lista = lerDominio().arquivo.dominios.setor_equipe ?? [];
+  const setorDe = (c: string) => lista.find((i) => i.codigo === c)?.rotulo;
+
+  it('tem os 14 pares da decisão, com o nome exato do setor', () => {
+    expect(lista).toHaveLength(14);
+    for (const c of SC) expect(setorDe(c)).toBe('Sistemas Corporativos');
+    for (const c of EPP) expect(setorDe(c)).toBe('Escritório de Processos e Projetos');
+    for (const c of SVO) expect(setorDe(c)).toBe('Sistemas de Vendas e Operações');
+    for (const i of lista) expect(SETORES_SUSTENTACAO).toContain(i.rotulo);
+  });
+  it('as 6 equipes sem setor não estão na lista', () => {
+    for (const c of SEM_SETOR) expect(setorDe(c)).toBeUndefined();
+    expect(new Set(lista.map((i) => i.codigo)).size).toBe(14);
+  });
+  it('toda equipe da lista existe em equipe e o recorte e o vocabulário seguem iguais', () => {
+    const d = lerDominio().arquivo.dominios;
+    const eq = new Set(d.equipe!.map((e) => e.codigo));
+    for (const i of lista) expect(eq.has(i.codigo)).toBe(true);
+    expect(d.equipe).toHaveLength(20);
+    expect(d.organizacao_recorte!.map((o) => o.codigo)).toEqual(['3', '13']);
+    expect(d.tipo_recorte!.map((o) => o.codigo)).toEqual(['23']);
+    const linhas = (Object.entries(d) as [string, { codigo: string; rotulo: string }[]][]).flatMap(([campo, v]) => v.map((i) => ({ campo, ...i })));
+    const semSetor = linhas.filter((l) => l.campo !== 'setor_equipe');
+    expect(hashesDasListas(linhas, [])).toEqual(hashesDasListas(semSetor, []));
+  });
+});
+
+describe('setores da Sustentação x setores fechados do fluxo (pedido 116, A3 do review)', () => {
+  it('SETORES_SUSTENTACAO tem os mesmos 6 nomes de SETORES_FECHADOS (só nomes, sem ler dado do BusinessMap)', () => {
+    expect([...SETORES_SUSTENTACAO].sort()).toEqual(SETORES_FECHADOS.map((s) => s.rotulo).sort());
+    expect(SETORES_SUSTENTACAO).toHaveLength(6);
   });
 });
