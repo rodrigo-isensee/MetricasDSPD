@@ -18,6 +18,23 @@ function janelaTexto(j: BaseAmostral['janela']): string | null {
   return j.inicio === j.fim ? fmtData(j.fim) : fmtIntervalo(j.inicio, j.fim)
 }
 
+const SINGULAR: Record<string, string> = {
+  cards: 'card',
+  bugs: 'bug',
+  chamados: 'chamado',
+  demandas: 'demanda',
+  apontamentos: 'apontamento',
+  itens: 'item',
+  projetos: 'projeto',
+  frentes: 'frente',
+}
+
+/** Unidade da base no singular só para as conhecidas; fora da lista (frases) segue como veio. */
+export function unidadeDaAmostra(n: number, unidade?: string): string {
+  if (!unidade) return ''
+  return n === 1 ? (SINGULAR[unidade] ?? unidade) : unidade
+}
+
 /** "Base: 87 itens concluídos · 18/07 a 09/10/2026". Nenhum número sem base (critério 74). */
 export function BadgeBase({ base, variante = 'ok', k, className, ...resto }: Props) {
   const janela = janelaTexto(base.janela)
@@ -37,7 +54,9 @@ export function BadgeBase({ base, variante = 'ok', k, className, ...resto }: Pro
       {insuf && <Icone nome="alerta" className="size-3.5" />}
       {insuf ? (
         <span>
-          Amostra pequena: {fmtInteiro(base.n)} {base.n === 1 ? 'item' : 'itens'}
+          {['Amostra pequena:', fmtInteiro(base.n), unidadeDaAmostra(base.n, base.unidade)]
+            .filter(Boolean)
+            .join(' ')}
         </span>
       ) : variante === 'censo' && k !== undefined ? (
         <span>
