@@ -127,6 +127,20 @@ export const CRITERIOS_ACELERATO: readonly CriterioAcelerato[] = [
       campos_sha256: '3763d8670691f9e89c26b0b35d83ae0e81d71bdc53d191ef4ff9e9a825a63260',
     },
   },
+  {
+    referencia: '098:vocabulario-times-novos-vigencia-corrigida',
+    descricao: 'Correção da data de vigência da marca 098:vocabulario-times-novos (vocabulário dos times novos, parte 1): vale desde 2026-11-19; a marca antiga fica como histórico',
+    motivo: 'Decisão do dono (pedido 113, 27/11, P-K618-1, K-618): a marca foi gravada na homolog com 24/11, mas vale desde 19/11. Entrada só acrescentada (histórico não se sobrescreve). Mesmas métricas da marca corrigida.',
+    metricas: ['S1', 'S2', 'S3', 'S4', 'S10', 'EI_SUST'],
+    vigenteDesde: '2026-11-19',
+  },
+  {
+    referencia: '098:vocabulario-etapas-times-novos-vigencia-corrigida',
+    descricao: 'Correção da data de vigência da marca 098:vocabulario-etapas-times-novos (vocabulário dos times novos, parte 2): vale desde 2026-11-19; a marca antiga fica como histórico',
+    motivo: 'Decisão do dono (pedido 113, 27/11, P-K618-1, K-618): a marca foi gravada na homolog com 24/11, mas vale desde 19/11. Entrada só acrescentada (histórico não se sobrescreve). Mesmas métricas da marca corrigida.',
+    metricas: ['S1', 'S9', 'EI_SUST'],
+    vigenteDesde: '2026-11-19',
+  },
 ];
 
 /**
