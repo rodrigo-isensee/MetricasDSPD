@@ -14,6 +14,7 @@ import {
   VERSAO_CRITERIO_T13_VINCULO_ANTERIOR_CONTA,
   VERSAO_CRITERIO_T7_DADO_REAL,
   VERSAO_CRITERIO_O1_LIMITE_DE_TODOS_OS_TIMES,
+  VERSAO_CRITERIO_T7_SEM_PROJETO_NAO_CONTA,
   VERSAO_CRITERIO_S12_REINCIDENCIA,
   marcacoesNoPeriodo,
   VERSOES_DA_BIBLIOTECA,
@@ -126,6 +127,14 @@ describe('versões de critério dos lotes L1 e L2 (pedido 110)', () => {
   it('ids de versão são únicos na biblioteca', () => {
     const ids = VERSOES_DA_BIBLIOTECA.map((v) => v.id)
     expect(new Set(ids).size).toBe(ids.length)
+  })
+
+  it('T7: registra que Sem projeto deixou de contar como projeto (2026-11-26), afetando só o T7', () => {
+    const v = VERSAO_CRITERIO_T7_SEM_PROJETO_NAO_CONTA
+    expect([...v.afeta]).toEqual(['T7'])
+    expect(v.id).toBe('criterio-2026-11-26-t7-sem-projeto-nao-conta')
+    expect(v.data > MARCO_ZERO).toBe(true)
+    expect(VERSOES_DA_BIBLIOTECA).toContain(v)
   })
 
   it('O1: registra a mudança do limite de todos os times (2026-11-24), afetando só o O1', () => {

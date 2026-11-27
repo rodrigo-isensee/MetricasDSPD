@@ -582,6 +582,9 @@ describe('EI e T7: segmentos sem marcos e frentes sem projeto', () => {
     const nomes = r.porProjeto.map((p) => p.projeto)
     expect(nomes).toContain('Sem projeto')
     expect(nomes).toContain('Card PRJ')
+    // K-695: Sem projeto fica na lista, mas não conta como projeto (só PRJ é projeto).
+    expect(r.kpis.projetosComFrentes).toBe(1)
+    expect(r.kpis.frentesEmAndamento).toBe(24)
     expect(new Set(r.idades.map((i) => i.situacao))).toEqual(
       new Set(['dentro', 'entre-p85-p95', 'acima-p95']),
     )
