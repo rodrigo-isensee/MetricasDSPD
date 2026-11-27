@@ -16,6 +16,7 @@ import {
   type Periodo,
   MOTIVO_FONTE_REAL_NAO_DEFINIDA,
 } from '@metricas-dspd/contratos'
+import { useMarcarSemDadoReal } from './SemDadoRealRegistro'
 import type { FiltroFluxoChave } from '@metricas-dspd/contratos'
 
 /** Filtros que podem atuar num cartão do fluxo: os do contrato e o Setor (097 L11; entra no contrato com o L10b). */
@@ -190,6 +191,7 @@ function CartaoMetricaVisivel(p: CartaoMetricaProps) {
   const estado = esq.mostrar || (p.estado === 'ok' && !calibracaoPronta) ? 'carregando' : p.estado
   const ok = estado === 'ok'
   const semDadoReal = estado === 'sem-dado-real'
+  useMarcarSemDadoReal(p.codigo, semDadoReal)
   // O motivo é o da resposta da API; sem ele (cartão que não repassa o erro), o do mapa de origem do contrato.
   const motivoSemDadoReal =
     p.erro instanceof SemDadoRealErro

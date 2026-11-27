@@ -24,6 +24,7 @@ import {
   ALTURA_MAXIMA_AGRUPADO,
   ALTURA_MAXIMA_FECHADO,
   ALTURA_MINIMA_ROTULO,
+  ALTURA_MINIMA_ROTULO_2_LINHAS,
   LIMITE_MAIORES,
   alturaCompleta,
 } from './agruparMaiores'
@@ -185,6 +186,22 @@ export const margemDoValor = (maiorTexto: number): number =>
 
 const truncar = (t: string, max: number) => (t.length > max ? `${t.slice(0, max - 1)}…` : t)
 
+/** Quebra o rótulo em até `linhas` linhas por palavra; só o que passar da última linha vira reticências (K-688). */
+export function quebrarRotulo(t: string, max: number, linhas = 2): string[] {
+  const saida: string[] = []
+  let resto = t
+  while (resto.length > max && saida.length < linhas - 1) {
+    // Prefere quebrar depois do " · " (a 2ª linha traz o complemento); sem ele, na última palavra que cabe (UX A2).
+    const ponto = resto.lastIndexOf(' · ', max - 2)
+    const corte = ponto > 0 ? ponto + 2 : resto.lastIndexOf(' ', max)
+    const ate = corte > 0 ? corte : max
+    saida.push(resto.slice(0, ate))
+    resto = resto.slice(ate).trimStart()
+  }
+  saida.push(truncar(resto, max))
+  return saida
+}
+
 /** Caracteres que cabem num rótulo do eixo de `largura` px antes das reticências. */
 export const corteDoRotulo = (largura: number) => Math.floor(largura / 6.5)
 
@@ -195,20 +212,25 @@ interface TickProps {
   maximo: number
 }
 
-/** Rótulo do eixo de categorias: truncado com reticências e com o nome completo em `title` (CA-7). */
+/** Rótulo do eixo de categorias: quebra em duas linhas, reticências só no que sobrar, nome completo em `title` (CA-7, K-688). */
 function RotuloEixo({ x = 0, y = 0, payload = { value: '' }, maximo }: TickProps) {
   const completo = payload.value
+  const linhas = quebrarRotulo(completo, maximo)
   return (
     <text
       x={x - 4}
       y={y}
-      dy={4}
+      dy={linhas.length > 1 ? -2 : 4}
       textAnchor="end"
       fill={EIXO.tick.fill}
       fontSize={EIXO.tick.fontSize}
     >
       <title>{completo}</title>
-      {truncar(completo, maximo)}
+      {linhas.map((l, i) => (
+        <tspan key={i} x={x - 4} dy={i === 0 ? 0 : 13}>
+          {l}
+        </tspan>
+      ))}
     </text>
   )
 }
@@ -332,9 +354,12 @@ export function Barras({
   // Altura explícita manda e nunca rola (CA-17): quem a informa responde pelo espaço que dá ao gráfico.
   const rolar = alturaInformada === undefined && horizontal && altura > ALTURA_MAXIMA_FECHADO
   // Rótulo do eixo só com espaço: abaixo de 24 px por linha, pula rótulos em vez de sobrepor (CA-6).
+  // O rótulo de duas linhas (K-688) ocupa uns 25 px (dy -2 e +13): o mínimo conta a altura de 2 linhas quando algum rótulo quebra.
   const porLinha = (altura - ALTURA_FOLGA) / Math.max(1, noGrafico.length)
-  const saltoRotulo =
-    porLinha >= ALTURA_MINIMA_ROTULO ? 0 : Math.ceil(ALTURA_MINIMA_ROTULO / porLinha) - 1
+  const minimoRotulo = noGrafico.some((c) => c.rotulo.length > corteDoRotulo(larguraInformada))
+    ? ALTURA_MINIMA_ROTULO_2_LINHAS
+    : ALTURA_MINIMA_ROTULO
+  const saltoRotulo = porLinha >= minimoRotulo ? 0 : Math.ceil(minimoRotulo / porLinha) - 1
   const dados = noGrafico.map((c) => ({
     __rotulo: c.emAndamento ? `${c.rotulo} (em andamento)` : c.rotulo,
     __andamento: c.emAndamento ?? false,

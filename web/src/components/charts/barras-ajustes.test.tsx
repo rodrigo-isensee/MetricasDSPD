@@ -201,17 +201,17 @@ describe('largura do rótulo em tela estreita (CA-19)', () => {
     expect(larguraRotulosEfetiva(100, 600, 40)).toBe(100)
   })
 
-  it('o gráfico desenhado numa área de 360 px trunca o rótulo para caber em 40%', () => {
+  it('o gráfico desenhado numa área de 360 px quebra o rótulo para caber em 40%', () => {
     simulado.largura = 360
     const longo = 'Sistema de Gestão Integrada de Atendimento ao Cliente Final'
     desenhar([{ rotulo: longo, valores: { n: 5 } }], { larguraRotulos: 220 })
     const texto = [...screen.getByRole('figure').querySelectorAll('text')].find(
       (t) => t.querySelector('title')?.textContent === longo,
     )
-    // 40% de 360 = 144 px: no máximo 22 caracteres (6,5 px cada), em vez dos 33 de 220 px.
-    const visivel = (texto?.textContent ?? '').replace(longo, '')
-    expect(visivel.length).toBeGreaterThan(0)
-    expect(visivel.length).toBeLessThanOrEqual(22)
+    // 40% de 360 = 144 px: cada linha tem no máximo 22 caracteres (6,5 px cada), em vez dos 33 de 220 px (K-688: o rótulo quebra em duas linhas).
+    const linhas = [...(texto?.querySelectorAll('tspan') ?? [])].map((t) => t.textContent)
+    expect(linhas.length).toBeGreaterThan(0)
+    for (const l of linhas) expect(l.length).toBeLessThanOrEqual(22)
   })
 })
 
@@ -237,5 +237,15 @@ describe('rótulos do eixo com pouco espaço por linha (CA-6)', () => {
     const apertado = desenhar(sistemas(12), { altura: 200 })
     expect(todos).toBe(12)
     expect(rotulosDoEixo(apertado.container)).toBe(6)
+  })
+
+  it('com rótulos de duas linhas (K-688) o mínimo sobe para 28 px: a 26 px por linha pula rótulos', () => {
+    const longos = Array.from({ length: 10 }, (_, i) => ({
+      rotulo: `Fila de análise do sistema ${i + 1}`,
+      valores: { n: 10 - i },
+    }))
+    // 10 linhas a 26 px: 56 + 260 = 316 px. Com 24 px de mínimo mostraria todos; duas linhas (uns 25 px) encostam.
+    const r = desenhar(longos, { altura: 316 })
+    expect(rotulosDoEixo(r.container)).toBeLessThan(10)
   })
 })

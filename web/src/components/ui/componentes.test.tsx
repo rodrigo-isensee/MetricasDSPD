@@ -616,7 +616,7 @@ describe('FaixaAtencao', () => {
     wrap(<FaixaAtencao titulo="Atenção" vazio="Nada pede atenção" itens={[]} estado="parcial" />)
     expect(screen.queryByText(/Nada pede atenção/)).toBeNull()
     expect(screen.getByTestId('faixa-atencao-sem-dado-real-parcial')).toHaveTextContent(
-      'Parte das métricas está sem dado real',
+      'Parte dos cartões está sem dado real',
     )
   })
 

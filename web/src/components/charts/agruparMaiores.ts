@@ -19,6 +19,8 @@ export const ALTURA_MAXIMA_FECHADO = 720
 
 /** Altura mínima por linha para o rótulo do eixo ser desenhado sem sobrepor o vizinho (CA-6). */
 export const ALTURA_MINIMA_ROTULO = 24
+/** Rótulo do eixo em duas linhas (K-688): dy -2 e +13 com fonte de 11 px ocupa uns 25 px. */
+export const ALTURA_MINIMA_ROTULO_2_LINHAS = 28
 
 /**
  * Altura do gráfico horizontal sem teto: linhas x 32 + 56, no mínimo 200. Acima de `ALTURA_MAXIMA_FECHADO` o

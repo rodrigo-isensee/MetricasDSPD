@@ -66,6 +66,23 @@ describe('calibração: componentes', () => {
     )
   })
 
+  it('K-690: o texto do aviso tem largura mínima própria, para o link quebrar para outra linha em 375 px', () => {
+    render(
+      <MemoryRouter>
+        <FaixaCalibracao
+          fonte="Acelerato"
+          janelas={[{ inicio: '2026-09-15', fim: '2026-11-13' }]}
+          saibaMais="/dados"
+        />
+      </MemoryRouter>,
+    )
+    // jsdom não mede layout: com flex-1 e min-w-0 o texto encolhe a 57 px ao lado do link
+    const texto = screen.getByTestId('aviso-ajuste-texto')
+    expect(texto).not.toHaveClass('min-w-0')
+    expect(texto.className).toMatch(/min-w-\[min\(\d+rem,100%\)\]/)
+    expect(screen.getByTestId('faixa-calibracao')).toHaveClass('flex-wrap')
+  })
+
   it('"Pede atenção" omite métricas em calibração e avisa; o id do item vale quando não há código', () => {
     render(
       <MemoryRouter>
