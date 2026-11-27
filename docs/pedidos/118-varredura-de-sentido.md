@@ -503,6 +503,11 @@
 - E6.428 (node-backend): os cinco do grupo 0.11.0 juntam a develop com a PACOTES-0110 (conflito do BA no portão).
 - E6.429 (tech-lead): code review do conserto do teste pg do projetor.
 - E6.430 (react-frontend): W2-F5 front da Sustentação (K-749, K-709, K-710, K-716, K-780, K-632).
+- E6.431 (react-frontend): W2-F4 front do Tático (K-769, K-770, K-771, K-676, K-697).
+- E6.432 (react-frontend): W2-F8 notas (K-648, K-787, K-602, K-640, K-638).
+- E6.433 (tech-lead): code review do W2-F5 (K-780, K-749 âncora e foco, K-632).
+- E6.434 (qa-engineer): QA do W2-F5.
+- E6.435 (ux-designer): revisão de UX do W2-F5 e decisão de apresentação da unidade do S1 (K-749) e do nome da base (K-716).
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1506,3 +1511,13 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 14:25: E6.420 review de FD (46f6cdba) e P12-5 (176b19da) aprovado, outro repositório; os dois mandados ao assistente, FD primeiro.
 - 2026-11-27 14:25: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-82.md 0dba2b84c61693544e89c7ac2b84126e0c1ca2a292a053e50c8ecc1bc7e150b0
 - 2026-11-27 14:25: E6.430 W2-F5 disparado (seis cartões da Sustentação no front, sobre a develop do front com o FE).
+- 2026-11-27 14:27: E6.429 review do conserto do pg do projetor aprovado (e91f611f0, código 7be296f9c); mandado ao assistente fora de grupo. Aviso da ferramenta: a branch forge/upgrade-0.47.19 está pronta sem PR (do tech-lead).
+- 2026-11-27 14:28: Portão 14:27: W1-F2 verde e na develop do front (!210 e94512ab). Onda 1 completa (F1, F2, F3, B1, D1).
+- 2026-11-27 14:29: Portão 14:29: conserto do pg do projetor (resultado abaixo).
+- 2026-11-27 14:31: Portão 14:29 a 14:31: conserto do pg do projetor verde e na develop do back (!318 b6f5ad91); FD verde e na develop do front (!211 0143b76d). Falta o P12-5 para liberar o W2-F4 (Tático).
+- 2026-11-27 14:33: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-83.md a1a5543b98fd8fe3b2d53323b94582494c59315f0dacbe45cd597ef95dd9ed8b
+- 2026-11-27 14:33: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-84.md a2b64f71c15c1aef07cb1c983e4592909c5c5e8c38f0d284f137f1f4461bd5c8
+- 2026-11-27 14:34: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-147.md 40a248b9e529d9855cb8c85c7893f34864ae1cea924c1e6593da0baad69dd4f6
+- 2026-11-27 14:34: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-129.md 03a696bc96ff3dba8c0f8c41543773f2f1c31b43eb466756706404fa2e79e8c1
+- 2026-11-27 14:34: brief selado docs/briefs/118-varredura-de-sentido-ux-designer-18.md ae3d3cda71c2498264d24c2ede411f85ac68ca305545a38fa018d0ff1483a875
+- 2026-11-27 14:35: Portão 14:34: P12-5 verde e na develop do front (!212 c9869ac2). E6.430 W2-F5 entregue em parte (K-780, K-749 âncora e foco, K-632; K-709 e K-710 já na develop; parados unidade do S1 e K-716): portões E6.433 a E6.435 (UX decide a apresentação do S1 e procura o nome oficial da base). E6.431 W2-F4 e E6.432 W2-F8 disparados.
