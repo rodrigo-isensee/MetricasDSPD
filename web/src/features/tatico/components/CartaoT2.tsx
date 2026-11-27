@@ -89,6 +89,7 @@ export function CartaoT2({ filtros }: { filtros: FiltrosFluxo }) {
             <MapaCalor
               descricao="Estouros do SLE por etapa de maior duração (contagem de itens)"
               rotuloLinhas="Prioridade"
+              separada={{ coluna: 'Fila', frase: 'antes de o relógio começar' }}
               linhas={comSle.map((c) => c.classe)}
               colunas={[...ETAPAS]}
               valores={comSle.map((c) =>

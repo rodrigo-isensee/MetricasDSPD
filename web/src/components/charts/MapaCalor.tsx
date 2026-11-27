@@ -7,13 +7,16 @@ interface Props {
   valores: readonly (readonly number[])[]
   descricao: string
   rotuloLinhas: string
+  /** Coluna destacada à parte (divisória à direita) com a frase sob o rótulo; sem ela, nada muda. */
+  separada?: { coluna: string; frase: string }
 }
 
 /** Mapa de calor classe x etapa: o NÚMERO está em cada célula (a cor só reforça). */
-export function MapaCalor({ linhas, colunas, valores, descricao, rotuloLinhas }: Props) {
+export function MapaCalor({ linhas, colunas, valores, descricao, rotuloLinhas, separada }: Props) {
   const max = valores.reduce((m, linha) => linha.reduce((x, v) => (v > x ? v : x), m), 1)
   const nivel = (v: number) =>
     v === 0 ? 0 : (Math.min(5, Math.max(1, Math.ceil((v / max) * 5))) as 1 | 2 | 3 | 4 | 5)
+  const divisoria = (c: string) => (c === separada?.coluna ? ' border-r-2 border-borda' : '')
   return (
     <div
       role="region"
@@ -29,8 +32,15 @@ export function MapaCalor({ linhas, colunas, valores, descricao, rotuloLinhas }:
               {rotuloLinhas}
             </th>
             {colunas.map((c) => (
-              <th key={c} scope="col" className="px-3 py-2 text-right font-semibold">
+              <th
+                key={c}
+                scope="col"
+                className={`px-3 py-2 text-right font-semibold${divisoria(c)}`}
+              >
                 {c}
+                {c === separada?.coluna && (
+                  <span className="block text-xs font-normal text-texto-2">{separada.frase}</span>
+                )}
               </th>
             ))}
           </tr>
@@ -47,7 +57,7 @@ export function MapaCalor({ linhas, colunas, valores, descricao, rotuloLinhas }:
                 return (
                   <td
                     key={c}
-                    className="px-3 py-2 text-right font-semibold tabular-nums"
+                    className={`px-3 py-2 text-right font-semibold tabular-nums${divisoria(c)}`}
                     style={
                       n === 0
                         ? undefined
