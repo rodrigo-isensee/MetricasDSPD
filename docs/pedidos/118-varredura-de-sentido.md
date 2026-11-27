@@ -486,6 +486,8 @@
 - E6.411 (qa-engineer): revalida o QA da cadeia da tela do K-600 (L5a a L5b3b) nos pacotes 0.9.2.
 - E6.412 (qa-engineer): revalidação do QA do W1-F2 depois da última volta E6.377.
 - E6.413 (react-frontend): volta única de FD (A4) e P12-5 (A3) com a develop do front atual.
+- E6.414 (tech-lead): revalida o review do FE depois da volta E6.405.
+- E6.415 (qa-engineer): revalida o QA do FE depois da volta E6.405.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1449,3 +1451,8 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 14:06: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-124.md ce925ce95c555eacd45741b03b73ef23dc6620332ac7e6a1ec49868561b7bbd0
 - 2026-11-27 14:06: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-80.md 59a25d79baedc8bca392ce34a9388f9be7d6b4e9cfcae287fdfbe8a300e59c1b
 - 2026-11-27 14:07: E6.377 última volta do W1-F2 entregue (51ed57d5, outro repositório; espera por condição, mutante cai 10 de 10); QA E6.412. E6.398 review: FD reprovado (A4, juntar a develop do front com o K-756 e tirar a frase que o contradiz) e P12-5 reprovado (A3, o merge desfez o K-677: e saem 1 está errado, volta e sai 1); volta única E6.413.
+- 2026-11-27 14:07: E6.404 review do merge do K-603 aprovado (66003aeb0; head 813c2753b). Mandado ao assistente como último item do grupo 0.10.0.
+- 2026-11-27 14:08: E6.408 QA do K-600 back aprovado (8df403372; M4 morre; bug fechado). Recomendado: ordem setor, dicionário e calendário em lerCriterios sem teste (vira cartão). Aguarda review E6.407 e segurança E6.409.
+- 2026-11-27 14:08: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-141.md 5d23793943c2e9cbe9631069aefb04ef7bf4a36932144b1089f62dbf459fae48
+- 2026-11-27 14:08: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-125.md ece28b082689b2d9417c2f93b300e63009b467b0916e01463b4e35f635546e8a
+- 2026-11-27 14:09: E6.405 FE com a frase de volta (80c6d4a0, outro repositório), revalidação E6.414 e E6.415; K-568 com a develop do front ba5b10d6 (4d073cba, outro repositório, merge limpo) mandado ao assistente.
