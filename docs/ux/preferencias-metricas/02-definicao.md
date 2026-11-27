@@ -19,5 +19,5 @@ Preferência só decide quais **cartões** aparecem. Avisos obrigatórios (dados
 3. Zero alertas da faixa "Pede atenção" deixam de aparecer por causa de preferência (teste automatizado).
 4. Zero avisos obrigatórios ausentes com qualquer combinação de ocultos (teste por painel).
 5. Link com `ocultar=` abre a mesma seleção do remetente; link sem `ocultar` nunca contém preferência do perfil (teste).
-6. Painel e popover operáveis só por teclado; leitor de tela anuncia mudança; alvos >= 44 px no mobile; axe sem violações graves.
+6. Painel e popover operáveis só por teclado; leitor de tela anuncia mudança; alvos >= 44 px com ponteiro de toque (`any-pointer: coarse`, não por largura); axe sem violações graves.
 7. Na validação: 4 de 5 pessoas completam "ocultar duas métricas e restaurar o padrão" sem ajuda (meta a confirmar).

@@ -1024,7 +1024,7 @@ O parâmetro oculto `mock` na URL força estados. Não aparece na interface (nem
 - Abas (`SeletorLocal`): setas entre abas; Tab sai para o conteúdo.
 - Atalhos de teclado de uma tecla: **não usar** (2.1.4).
 - Nada atualiza sozinho nem se move (2.2.2); sem polling.
-- Alvos de toque ≥ 44×44 px em <768 px e ≥ 24×24 px em todas as larguras (2.5.8); chips de remoção e botões de ícone também.
+- Alvos ≥ 44×44 px com ponteiro de toque (`any-pointer: coarse`, em qualquer largura) e ≥ 24×24 px sem ele (2.5.8; regra única em `design-system.md` 1.4; o link em frase é isento, com `data-link-em-frase`); chips de remoção e botões de ícone também.
 
 ### 8.6 Responsividade (mobile-first; breakpoints 640, 768, 1024, 1280)
 | Largura | Layout |
@@ -1216,7 +1216,7 @@ Convenção de identificadores para teste (`data-testid`): `painel-{slug}`, `fil
 99. Popovers e tooltips fecham com Esc e não somem ao passar o ponteiro sobre eles; gaveta e folha de filtros prendem e devolvem o foco.
 100. Com `prefers-reduced-motion: reduce`, não há animação de gráfico nem esqueleto animado.
 101. Não há perda de conteúdo ou rolagem horizontal da página em 320 px e com zoom de 200%; tabelas largas rolam dentro de sua região, que tem rótulo e `tabindex="0"`.
-102. Alvos interativos têm pelo menos 24×24 px (44×44 px em <768 px).
+102. Alvos interativos têm pelo menos 24×24 px sem ponteiro de toque e 44×44 px com `any-pointer: coarse`, em qualquer largura (exceto link em frase, com `data-link-em-frase`).
 103. O tema (claro/escuro/sistema) persiste entre recargas e não pisca ao carregar.
 104. Os breakpoints 640, 768, 1024 e 1280 px produzem os layouts da seção 8.6, e a ordem do DOM permanece igual em todas as larguras.
 
