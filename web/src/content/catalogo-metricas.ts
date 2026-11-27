@@ -597,8 +597,8 @@ const COMPLEMENTARES: readonly Compl[] = [
   ],
   [
     'E5',
-    'Previsão de término',
-    'Quando termina o projeto, olhando a vazão de frentes?',
+    'Previsão de término do portfólio',
+    'Quando termina o conjunto de projetos em andamento, olhando a vazão de frentes?',
     'estrategico',
     'BusinessMap',
     'frente',

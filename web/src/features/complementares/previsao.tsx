@@ -406,11 +406,109 @@ export function CartaoE4({ filtros }: P) {
   )
 }
 
-/** E5: previsão de término por projeto, SEMPRE com as frentes adicionadas após o início ao lado. */
+/**
+ * K-741 (P-118-D, 4a): previsão do portfólio do E5. Tipo LOCAL e mínimo, porque o contrato instalado (sem `portfolio`) ainda não o traz.
+ * REMOVER quando o front subir para o contrato 0.9.0: o tipo vem de `ResultadoDe<'E5'>` e o `portfolioDe` some.
+ */
+type PortfolioE5 = {
+  projetosEmAndamento: number
+  frentesRestantes: number
+  frentesAdicionadasAposInicio: number
+  /** null = nenhuma frente restante. */
+  previsao: PrevisaoServidor<{
+    periodos: Pct
+    granularidade: 'dia' | 'semana'
+    itens: number
+    simulacoes: number
+  }> | null
+}
+
+/** Lê o `portfolio` da resposta; ausente (back antigo) devolve undefined. REMOVER com o contrato 0.9.0. */
+const portfolioDe = (d: unknown): PortfolioE5 | undefined =>
+  (d as { portfolio?: PortfolioE5 } | undefined)?.portfolio
+
+/** E5 (K-741): previsão do portfólio, SEMPRE com as frentes adicionadas após o início ao lado; sem data por projeto. */
+function CorpoPortfolioE5({
+  portfolio,
+  n,
+  janela,
+}: {
+  portfolio: PortfolioE5
+  n: number
+  janela: { unidade: 'semanas' | 'meses'; quantidade: number }
+}) {
+  const prev = portfolio.previsao
+  const comValor = !!prev && temValor(prev)
+  return (
+    <div className="flex flex-col gap-3">
+      {prev && ePequena(prev) && <SeloAmostraPequena n={n} unidade="frente" />}
+      {comValor && <LegendaPrevisao />}
+      {prev && !comValor && (
+        <AmostraInsuficiente
+          n={n}
+          codigo="E5"
+          oQue="A previsão de término"
+          variante="lenta"
+          entidade="frentes"
+          janela={janela}
+        />
+      )}
+      {!prev && (
+        <p className="text-sm" data-testid="sem-frente-restante-E5">
+          Nenhuma frente restante nos projetos em andamento: não há o que prever.
+        </p>
+      )}
+      <TabelaDados
+        codigo="E5"
+        legenda="Previsão de término do portfólio, com os projetos em andamento, as frentes restantes e as adicionadas após o início"
+        colunas={[
+          { chave: 'pa', titulo: 'Projetos em andamento', alinhar: 'direita' },
+          { chave: 'fr', titulo: 'Frentes restantes', alinhar: 'direita' },
+          { chave: 'fa', titulo: 'Adicionadas após o início', alinhar: 'direita' },
+          { chave: 'p50', titulo: 'P50', termo: 'prev-p50', alinhar: 'direita' },
+          { chave: 'p85', titulo: 'P85', termo: 'prev-p85', alinhar: 'direita' },
+          { chave: 'p95', titulo: 'P95', termo: 'prev-p95', alinhar: 'direita' },
+        ]}
+        linhas={[
+          (() => {
+            const c = (k: keyof Pct) =>
+              prev
+                ? celulaPrevisao(prev, (v) => periodos(v.periodos[k], v.granularidade), {
+                    n,
+                    unidade: 'frente',
+                  })
+                : '—'
+            return {
+              pa: fmtInteiro(portfolio.projetosEmAndamento),
+              fr: fmtInteiro(portfolio.frentesRestantes),
+              fa: fmtInteiro(portfolio.frentesAdicionadasAposInicio),
+              p50: c('p50'),
+              p85: c('p85'),
+              p95: c('p95'),
+            }
+          })(),
+        ]}
+      />
+      <Leia>
+        A previsão vale para o conjunto dos projetos em andamento, não para cada projeto. Nunca a
+        leia sem o crescimento de escopo ao lado (frentes adicionadas após o início).
+      </Leia>
+    </div>
+  )
+}
+
+/** E5: previsão de término; com `portfolio` na resposta mostra o portfólio, sem data por projeto; sem ele (back antigo) mostra como antes. */
 export function CartaoE5({ filtros }: P) {
   const q = useMetrica('E5', filtros)
   const d = q.dados
-  const algumaOk = !!d?.projetos.some((p) => temValor(p.previsao))
+  const portfolio = portfolioDe(d)
+  const algumaOk = portfolio
+    ? !!portfolio.previsao && temValor(portfolio.previsao)
+    : !!d?.projetos.some((p) => temValor(p.previsao))
+  // Back novo (projetos vazio) com o front no contrato antigo: o `portfolio` foi descartado na validação.
+  // REMOVER na subida do front para o contrato 0.9.0: com ele o `portfolio` chega e este caso vazio some
+  // (junto com o tipo local PortfolioE5 e o portfolioDe); "ainda não disponível" não pode virar texto permanente.
+  const aindaSemPortfolio = !portfolio && !!d && d.projetos.length === 0
   return (
     <CartaoComplementar
       id="E5"
@@ -418,63 +516,74 @@ export function CartaoE5({ filtros }: P) {
       semTabela
       periodo={filtros.periodo}
       janelaPercentis={d?.janelaPercentis}
-      baseVariante={algumaOk ? 'ok' : 'insuficiente'}
+      baseVariante={
+        algumaOk || (portfolio && !portfolio.previsao) || aindaSemPortfolio ? 'ok' : 'insuficiente'
+      }
       className="lg:col-span-12"
       leitura={
-        d
+        d && !aindaSemPortfolio
           ? `Previsão pela vazão de frentes das últimas ${textoJanela(d.janelaPercentis)}. Para compromisso externo use o P85.`
           : undefined
       }
     >
-      {(r) => (
-        <div className="flex flex-col gap-3">
-          {d?.projetos.some((p) => ePequena(p.previsao)) && (
-            <SeloAmostraPequena n={r.vazaoSemanal.n} unidade="frente" />
-          )}
-          {algumaOk && <LegendaPrevisao />}
-          {!algumaOk && (
-            <AmostraInsuficiente
-              n={r.vazaoSemanal.n}
+      {(r) =>
+        portfolio ? (
+          <CorpoPortfolioE5 portfolio={portfolio} n={r.vazaoSemanal.n} janela={r.janelaPercentis} />
+        ) : aindaSemPortfolio ? (
+          <p className="text-sm" data-testid="previsao-portfolio-indisponivel-E5">
+            A previsão do conjunto de projetos em andamento ainda não está disponível neste painel.
+            Ela aparece aqui assim que for liberada.
+          </p>
+        ) : (
+          <div className="flex flex-col gap-3">
+            {d?.projetos.some((p) => ePequena(p.previsao)) && (
+              <SeloAmostraPequena n={r.vazaoSemanal.n} unidade="frente" />
+            )}
+            {algumaOk && <LegendaPrevisao />}
+            {!algumaOk && (
+              <AmostraInsuficiente
+                n={r.vazaoSemanal.n}
+                codigo="E5"
+                oQue="A previsão de término"
+                variante="lenta"
+                entidade="frentes"
+                janela={r.janelaPercentis}
+              />
+            )}
+            <TabelaDados
               codigo="E5"
-              oQue="A previsão de término"
-              variante="lenta"
-              entidade="frentes"
-              janela={r.janelaPercentis}
+              legenda="Previsão de término por projeto, com as frentes restantes e as adicionadas após o início"
+              colunas={[
+                { chave: 'p', titulo: 'Projeto' },
+                { chave: 'fr', titulo: 'Frentes restantes', alinhar: 'direita' },
+                { chave: 'fa', titulo: 'Adicionadas após o início', alinhar: 'direita' },
+                { chave: 'p50', titulo: 'P50', termo: 'prev-p50', alinhar: 'direita' },
+                { chave: 'p85', titulo: 'P85', termo: 'prev-p85', alinhar: 'direita' },
+                { chave: 'p95', titulo: 'P95', termo: 'prev-p95', alinhar: 'direita' },
+              ]}
+              linhas={r.projetos.map((p) => {
+                const c = (k: keyof Pct) =>
+                  celulaPrevisao(p.previsao, (v) => periodos(v.periodos[k], v.granularidade), {
+                    n: r.vazaoSemanal.n,
+                    unidade: 'frente',
+                  })
+                return {
+                  p: p.projeto,
+                  fr: fmtInteiro(p.frentesRestantes),
+                  fa: fmtInteiro(p.frentesAdicionadasAposInicio),
+                  p50: c('p50'),
+                  p85: c('p85'),
+                  p95: c('p95'),
+                }
+              })}
             />
-          )}
-          <TabelaDados
-            codigo="E5"
-            legenda="Previsão de término por projeto, com as frentes restantes e as adicionadas após o início"
-            colunas={[
-              { chave: 'p', titulo: 'Projeto' },
-              { chave: 'fr', titulo: 'Frentes restantes', alinhar: 'direita' },
-              { chave: 'fa', titulo: 'Adicionadas após o início', alinhar: 'direita' },
-              { chave: 'p50', titulo: 'P50', termo: 'prev-p50', alinhar: 'direita' },
-              { chave: 'p85', titulo: 'P85', termo: 'prev-p85', alinhar: 'direita' },
-              { chave: 'p95', titulo: 'P95', termo: 'prev-p95', alinhar: 'direita' },
-            ]}
-            linhas={r.projetos.map((p) => {
-              const c = (k: keyof Pct) =>
-                celulaPrevisao(p.previsao, (v) => periodos(v.periodos[k], v.granularidade), {
-                  n: r.vazaoSemanal.n,
-                  unidade: 'frente',
-                })
-              return {
-                p: p.projeto,
-                fr: fmtInteiro(p.frentesRestantes),
-                fa: fmtInteiro(p.frentesAdicionadasAposInicio),
-                p50: c('p50'),
-                p85: c('p85'),
-                p95: c('p95'),
-              }
-            })}
-          />
-          <Leia>
-            A previsão nunca é lida sem o crescimento de escopo ao lado (frentes adicionadas após o
-            início). Granularidade: frentes, por projeto.
-          </Leia>
-        </div>
-      )}
+            <Leia>
+              A previsão nunca é lida sem o crescimento de escopo ao lado (frentes adicionadas após
+              o início). Granularidade: frentes, por projeto.
+            </Leia>
+          </div>
+        )
+      }
     </CartaoComplementar>
   )
 }
