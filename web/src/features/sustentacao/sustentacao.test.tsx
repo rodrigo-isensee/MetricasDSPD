@@ -405,6 +405,25 @@ describe('nota de fora do fluxo (pedido 105, D2)', () => {
     rerender(<NotaForaDoFluxo n={0} testid="nota" />)
     expect(screen.queryByTestId('nota')).toBeNull()
   })
+
+  it('no S7, diz que conta todos os tipos de chamado e que o total pode passar do número de incidentes (K-764)', () => {
+    const frase =
+      'A métrica conta todos os tipos de chamado (incidente, requisição e outros), abertos ou encerrados no período, por isso o total deste cartão pode passar do número de incidentes.'
+    const { rerender } = render(<NotaForaDoFluxo n={5} testid="nota" variante="s7" />)
+    expect(screen.getByTestId('nota')).toHaveTextContent(
+      `5 chamados ficaram fora desta métrica: são de outro fluxo, não têm fluxo ou têm mais de um. Ela vale só para os cinco fluxos do PROC. ${frase}`,
+    )
+    rerender(<NotaForaDoFluxo n={1} testid="nota" variante="s7" />)
+    expect(screen.getByTestId('nota')).toHaveTextContent(
+      `1 chamado ficou fora desta métrica: é de outro fluxo, não tem fluxo ou tem mais de um. Ela vale só para os cinco fluxos do PROC. ${frase}`,
+    )
+  })
+
+  it('a variante proc (S5 e S6) não traz o trecho do S7', () => {
+    render(<NotaForaDoFluxo n={5} testid="nota" />)
+    expect(screen.getByTestId('nota')).not.toHaveTextContent('todos os tipos de chamado')
+    expect(screen.getByTestId('nota')).not.toHaveTextContent('número de incidentes')
+  })
 })
 
 describe('S3 empilhado com o total do mês primeiro (K-604)', () => {

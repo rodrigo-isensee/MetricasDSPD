@@ -23,8 +23,8 @@ export function NotaForaDoFluxo({
 }: {
   n: number
   testid: string
-  /** `proc` (S5 a S7): só os cinco fluxos do PROC. `sem-fluxo` (S11): a regra da avaliação depende do fluxo do chamado. */
-  variante?: 'proc' | 'sem-fluxo'
+  /** `proc` (S5 e S6): só os cinco fluxos do PROC. `s7`: igual, mais o aviso de que a contagem passa do total de incidentes (K-764). `sem-fluxo` (S11): a regra da avaliação depende do fluxo do chamado. */
+  variante?: 'proc' | 's7' | 'sem-fluxo'
   /** Cartão vazio: a nota abre com "Fora da conta:" (K-404). */
   vazio?: boolean
 }) {
@@ -34,7 +34,7 @@ export function NotaForaDoFluxo({
   const texto =
     variante === 'sem-fluxo'
       ? `${um ? 'chamado' : 'chamados'} ${fora}${um ? 'não tem' : 'não têm'} fluxo definido ou ${um ? 'tem' : 'têm'} mais de um. Sem fluxo definido, não há regra de avaliação para ${um ? 'ele' : 'eles'}.`
-      : `${um ? 'chamado' : 'chamados'} ${fora}${um ? 'é de outro fluxo, não tem fluxo ou tem mais de um.' : 'são de outro fluxo, não têm fluxo ou têm mais de um.'} Ela vale só para os cinco fluxos do PROC.`
+      : `${um ? 'chamado' : 'chamados'} ${fora}${um ? 'é de outro fluxo, não tem fluxo ou tem mais de um.' : 'são de outro fluxo, não têm fluxo ou têm mais de um.'} Ela vale só para os cinco fluxos do PROC.${variante === 's7' ? ' A métrica conta todos os tipos de chamado (incidente, requisição e outros), abertos ou encerrados no período, por isso o total deste cartão pode passar do número de incidentes.' : ''}`
   return (
     <p className="flex items-start gap-1 text-sm text-texto-2" data-testid={testid}>
       <Icone nome="info" className="mt-1 size-3.5 shrink-0" />
