@@ -542,6 +542,7 @@
 - E6.467 (react-frontend): volta do W2-F7 parte 1 (A1 e A2 do QA: testes com o texto antigo).
 - E6.468 (tech-lead): revalida o review do W2-F7 parte 1 depois da volta E6.467.
 - E6.469 (qa-engineer): revalida o QA do W2-F7 parte 1 depois da volta E6.467.
+- E6.470 (node-backend): cadeia do grupo 0.11.0 recebe os pareceres finais (só docs), para o squash em série não dar conflito add/add.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1615,3 +1616,6 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 15:10: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-156.md da09d09ef1ce2a73df5aac9ad8283f8034ebd1ddd3637d5d31f98ebc02e58d0e
 - 2026-11-27 15:10: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-136.md 52182bac36ddbdd340d753dee3d62108aee33421b8378dc0f33d8a79c935e0fa
 - 2026-11-27 15:11: E6.467 volta do W2-F7 entregue (4058683a, outro repositório; testes com o texto novo, grep vazio); revalidação E6.468 e E6.469.
+- 2026-11-27 15:12: Portão 15:12: W2-F8 verde e na develop do front (!216 99938495); o teste notas-leigos volta a passar na develop.
+- 2026-11-27 15:13: brief selado docs/briefs/118-varredura-de-sentido-node-backend-91.md 6d83eb0d564c273d5e01b2a6b50bf2c1c23d42c01d0e794d209ab74a59e7746b
+- 2026-11-27 15:14: E6.456 review dos cinco do grupo 0.11.0 aprovado (BA 202ba4eb1, K-663 6efabbaa4, K-728 ffd82d17a, K-741 773a65e28, PN-4 bfd9b2d86). E6.470 leva os pareceres finais pela cadeia (só docs) antes de mandar ao assistente. E6.468 review do W2-F7 parte 1 aprovado (ffb745d2, outro repositório); aguarda o QA E6.469.
