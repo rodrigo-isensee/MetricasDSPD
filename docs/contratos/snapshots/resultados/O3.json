@@ -387,7 +387,8 @@
                 "ate",
                 "contagem"
               ],
-              "additionalProperties": false
+              "additionalProperties": false,
+              "x-fechado": true
             }
           },
           "faixasDiasAmostraPequena": {
@@ -425,7 +426,8 @@
                     "ate",
                     "contagem"
                   ],
-                  "additionalProperties": false
+                  "additionalProperties": false,
+                  "x-fechado": true
                 }
               }
             },
@@ -453,7 +455,8 @@
               "p85",
               "p95"
             ],
-            "additionalProperties": false
+            "additionalProperties": false,
+            "x-fechado": true
           },
           "faixasDasLinhasAmostraPequena": {
             "type": "object",
@@ -481,7 +484,8 @@
                   "p85",
                   "p95"
                 ],
-                "additionalProperties": false
+                "additionalProperties": false,
+                "x-fechado": true
               }
             },
             "required": [

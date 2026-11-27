@@ -162,6 +162,7 @@ export function calcularO3(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO3 {
             ? { faixasDiasAmostraPequena: { n: naJanela.length, valor: faixas } }
             : { faixasDias: faixas }),
         // 20 ou mais: `faixasDasLinhas` solto; de 1 a 19: dentro do envelope de amostra pequena, com `n` (decisão 11a, molde do L3a).
+        // `estatistica.valor === undefined` é inalcançável aqui (com `faixas` não nulo há n >= 1 e o valor existe); fica só para estreitar o tipo.
         ...(faixas === null || estatistica.valor === undefined
           ? {}
           : (() => {

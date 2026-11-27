@@ -25,6 +25,7 @@ import {
   baseAmostralSchema,
   estatisticaSchema,
   filtrosFluxoSchema,
+  faixaDiasSchema,
   filtrosSustentacaoSchema,
   periodoSchema,
   pctDiasUteisSchema,
@@ -362,5 +363,13 @@ describe('coletas (integração real)', () => {
     expect(paginaColetasSchema.safeParse(pagina).success).toBe(true)
     expect(paginaColetasSchema.safeParse({ ...pagina, pagina: 0 }).success).toBe(false)
     expect(paginaColetasSchema.safeParse({ ...pagina, total: 0.5 }).success).toBe(false)
+  })
+})
+
+describe('O3: campos novos de faixas são estritos (K-609)', () => {
+  it('faixaDiasSchema recusa campo extra e aceita a faixa do contrato', () => {
+    const faixa = { rotulo: '0-2', de: 0, ate: 2, contagem: 1 }
+    expect(faixaDiasSchema.safeParse(faixa).success).toBe(true)
+    expect(faixaDiasSchema.safeParse({ ...faixa, extra: 1 }).success).toBe(false)
   })
 })

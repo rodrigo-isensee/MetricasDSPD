@@ -171,15 +171,15 @@ const serieP85 = z.array(
     p85AmostraPequena: amostraPequenaSchema(z.number()).optional(),
   }),
 )
-/** Faixa de dias úteis do O3 (inclusiva nas duas pontas; `ate` null = aberta, "24+"). */
-export const faixaDiasSchema = z.object({
+/** Faixa de dias úteis do O3 (inclusiva nas duas pontas; `ate` null = aberta, "24+"). Estrita (K-609): campo extra é recusado, como diz o `additionalProperties: false` do contrato. */
+export const faixaDiasSchema = z.strictObject({
   rotulo: z.string(),
   de: z.number(),
   ate: z.number().nullable(),
   contagem: z.number(),
 })
 /** Rótulo da faixa de dias úteis em que cai cada linha (P50, P85, P95). */
-const faixasDasLinhasSchema = z.object({ p50: z.string(), p85: z.string(), p95: z.string() })
+const faixasDasLinhasSchema = z.strictObject({ p50: z.string(), p85: z.string(), p95: z.string() })
 export const resultadoO3 = z.object({
   ...comum,
   janelaPercentis: janelaSchema,

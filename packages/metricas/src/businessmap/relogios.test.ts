@@ -87,6 +87,76 @@ describe('relogiosDe: Equipe da saída do backlog, Ciclo do compromisso', () => 
   })
 })
 
+describe('relogiosDe: lacunas do review e do QA do pedido 113 (K-635)', () => {
+  const D = (dia: number) => `2026-09-${String(dia).padStart(2, '0')}T09:00-03:00`
+  const card = (id: string, trilha: [string, string][]): EspecCard => ({
+    id,
+    criado: CRIADO,
+    trilha,
+  })
+
+  it('A1: card com saída do backlog e entrega, sem compromisso, fica fora (null)', () => {
+    const e = card('SC', [
+      ['Aguardando priorização', CRIADO],
+      ['Em desenvolvimento', INI],
+      ['Entregue', FIM],
+    ])
+    const { c, m } = marcosDe([e], 'SC')
+    expect(m.entrega).not.toBeNull()
+    expect(m.compromisso).toBeNull()
+    expect(relogiosDe(c, m)).toBeNull()
+  })
+
+  it('A2 (D6): reaberto várias vezes, por fila e por trabalho, acumula sem contar duas vezes', () => {
+    // Entregas em 09, 11 e 15; reaberturas em 10 (trabalho) e 14 (fila): saem os dois intervalos entregues do ciclo cheio de COMP a 15.
+    const e = card('V', [
+      ['Aguardando priorização', CRIADO],
+      ['Pronto para desenvolver', COMP],
+      ['Em desenvolvimento', INI],
+      ['Entregue', D(9)],
+      ['Em desenvolvimento', D(10)],
+      ['Entregue', D(11)],
+      ['Aguardando revisão', D(14)],
+      ['Entregue', D(15)],
+    ])
+    const { c, m } = marcosDe([e], 'V')
+    const r = relogiosDe(c, m)!
+    const entregue = du(D(9), D(10)) + du(D(11), D(14))
+    expect(r.ciclo).toBeCloseTo(du(COMP, D(15)) - entregue, 5)
+    expect(r.ciclo).toBeLessThan(du(COMP, D(15)))
+  })
+
+  it('A2 (D8): entregue e reaberto antes do compromisso, o ciclo fica cheio e não quebra', () => {
+    const e = card('AC', [
+      ['Aguardando priorização', CRIADO],
+      ['Entregue', D(2)],
+      ['Aguardando revisão', D(3)],
+      ['Pronto para desenvolver', COMP],
+      ['Em desenvolvimento', INI],
+      ['Entregue', FIM],
+    ])
+    const { c, m } = marcosDe([e], 'AC')
+    expect(m.compromisso).toBe(t(COMP))
+    expect(relogiosDe(c, m)!.ciclo).toBeCloseTo(du(COMP, FIM), 5)
+  })
+
+  it('S2: reaberto por fila e depois em trabalho; só o intervalo entregue sai (Ciclo 4 d.u.)', () => {
+    const e = card('S2', [
+      ['Aguardando priorização', CRIADO],
+      ['Pronto para desenvolver', COMP],
+      ['Em desenvolvimento', INI],
+      ['Entregue', D(9)],
+      ['Aguardando revisão', D(10)],
+      ['Em desenvolvimento', D(11)],
+      ['Entregue', D(14)],
+    ])
+    const { c, m } = marcosDe([e], 'S2')
+    const r = relogiosDe(c, m)!
+    expect(du(COMP, D(14))).toBeCloseTo(5, 5)
+    expect(r.ciclo).toBeCloseTo(4, 5)
+  })
+})
+
 describe('relogiosDe: ramos de borda das transições (dado sintético)', () => {
   type Idx = ReturnType<typeof ctxDe>['idx']
   const comIdx = (c: ReturnType<typeof ctxDe>, idx: Partial<Idx>) => ({
@@ -125,6 +195,35 @@ describe('relogiosDe: ramos de borda das transições (dado sintético)', () => 
       m,
     )!
     expect(r.ciclo).toBe(du(COMP, FIM))
+  })
+  it('entregue antes do compromisso e reaberto depois: só o trecho após o compromisso sai (D8)', () => {
+    const { c, m } = marcosDe([umaSaida('A')], 'A')
+    const trs = new Map([
+      [m.card.card_id, [tr('E', '2026-09-02T09:00-03:00'), tr('T', '2026-09-08T09:00-03:00')]],
+    ])
+    const r = relogiosDe(
+      comIdx(c, { transicoesPorCard: trs, papelDe: papeis({ E: 'entrega', T: 'trabalho' }) }),
+      m,
+    )!
+    expect(r.ciclo).toBeCloseTo(du(COMP, FIM) - du(COMP, '2026-09-08T09:00-03:00'), 5)
+  })
+  it('duas entregas seguidas sem reabertura: o intervalo parte da primeira (D6)', () => {
+    const { c, m } = marcosDe([umaSaida('A')], 'A')
+    const trs = new Map([
+      [
+        m.card.card_id,
+        [
+          tr('E', '2026-09-08T09:00-03:00'),
+          tr('E', '2026-09-09T09:00-03:00'),
+          tr('T', '2026-09-10T09:00-03:00'),
+        ],
+      ],
+    ])
+    const r = relogiosDe(
+      comIdx(c, { transicoesPorCard: trs, papelDe: papeis({ E: 'entrega', T: 'trabalho' }) }),
+      m,
+    )!
+    expect(r.ciclo).toBeCloseTo(du(COMP, FIM) - du('2026-09-08T09:00-03:00', FIM), 5)
   })
 })
 

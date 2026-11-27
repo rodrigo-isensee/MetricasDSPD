@@ -230,3 +230,24 @@ describe('O27: causa raiz dos bugs (BusinessMap)', () => {
     expect(SCHEMAS_RESULTADO.O27.safeParse(r).success).toBe(true)
   })
 })
+
+describe('O27: esquema do irmão causasAmostraPequena (K-633)', () => {
+  const coluna19 = () => coluna(calcular(varios('a', 19, 'Bug interno', 'outros')), 'Bug interno')
+  const comColuna = (porTipo: unknown) => ({
+    ...calcular(varios('a', 19, 'Bug interno', 'outros')),
+    porTipo,
+  })
+
+  it('aceita o irmão de 1 a 19 e recusa n = 0 e n = 20, sem valor, ou linha fora do domínio', () => {
+    const base = coluna19()
+    const ok = (irmao: unknown) =>
+      SCHEMAS_RESULTADO.O27.safeParse(comColuna([{ ...base, causasAmostraPequena: irmao }])).success
+    const valor = base.causasAmostraPequena?.valor
+    expect(ok({ n: 19, valor })).toBe(true)
+    expect(ok({ n: 1, valor })).toBe(true)
+    expect(ok({ n: 0, valor })).toBe(false)
+    expect(ok({ n: 20, valor })).toBe(false)
+    expect(ok({ n: 5 })).toBe(false)
+    expect(ok({ n: 5, valor: [{ causa: 'inventada', rotulo: 'x', n: 1, pct: 100 }] })).toBe(false)
+  })
+})

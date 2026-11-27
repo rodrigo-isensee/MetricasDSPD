@@ -180,5 +180,7 @@ export function faixasDiasCiclo(a: Amostra): FaixaDias[] | null {
  */
 export function rotuloDaFaixaDias(valor: number, faixas: readonly FaixaDias[]): string {
   const defs: DefFaixa[] = faixas.map((f) => ({ min: f.de, max: f.ate }))
+  // `as FaixaDias`: `indiceFaixa` devolve sempre um índice dentro de `defs`, e `faixas` vem de `faixasDiasCiclo`, que entrega 9 faixas ou
+  // `null` (nunca vazia). Com `faixas` vazio isto daria `undefined.rotulo`; quem chama não passa `null`.
   return (faixas[indiceFaixa(valor, defs)] as FaixaDias).rotulo
 }

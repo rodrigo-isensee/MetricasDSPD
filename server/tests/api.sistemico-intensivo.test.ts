@@ -146,6 +146,8 @@ describe('SIS-INV: regras invioláveis nas respostas da API', () => {
   });
 
   it('regra dos 20 itens: valor só com n >= 1; de 1 a 19 sai sob status insuficiente (amostra pequena); status ok só com n >= 20', () => {
+    // Isolado com `-t`, o teste passaria vazio: a lista só se enche nos testes SIS-API (K-609, A3 do review).
+    expect(respostas.length).toBeGreaterThan(61 * 2);
     const achados: string[] = [];
     for (const r of respostas) {
       for (const { obj, caminho, ancestrais } of percorrer(r.corpo)) {
