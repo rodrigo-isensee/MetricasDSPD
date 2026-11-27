@@ -572,6 +572,9 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.584 (tech-lead): commit e revalidação da ADR 0041.
 - E1.585 (security-engineer): revalidação de segurança da ADR 0041.
 - E1.586 (node-backend): K-757 L1, coletor lê a lista block_times reduzida.
+- E1.587 (tech-lead): review do K-757 L1.
+- E1.588 (qa-engineer): QA do K-757 L1.
+- E1.589 (security-engineer): segurança do K-757 L1.
 - E2.70 (devops-engineer): parecer de devops do K-371 (apagar o pre-push.local sem uso) na branch do K-309.
 - E2.71 (software-architect): K-237, anexar ao repositório a forma do bloqueio na API do BusinessMap a partir da saída do spike de 26/11 12:53.
 - E2.73 (tech-lead): review do K-583.
@@ -2349,3 +2352,6 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-27 10:37: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-200.md 9301afbc97f161d07475b358015a63579652d9d6c8c6bcbb16cd3f95106b9d19
 - 2026-11-27 10:37: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-50.md 1204d449b1cc8bea06d4e3bbf2318c2556ee038f75a9fda86a64460b5595bffd
 - 2026-11-27 11:18: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-88.md 6804523979bdade700de3e5a14e4d1980552e2de1a060bba269839a437a235ce
+- 2026-11-27 11:27: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-201.md 4ff99ad55ab1281967268529d5a15bb74d63fd4571ec666aebe4814f90401a80
+- 2026-11-27 11:27: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-139.md 32dd9a7d3a85c2e79dc57b00da3ba17b9301428584d40331e3e095d295511397
+- 2026-11-27 11:27: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-51.md 4af4d7f0e0b22baba5a9b17e59017df020b6fddeb1901f825f173b663b445ea6

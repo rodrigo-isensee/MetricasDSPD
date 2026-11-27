@@ -391,6 +391,17 @@
 - E6.316 (node-backend): K-711 e K-713 juntam a develop e a 0.9.1 (conflito em criterios.ts).
 - E6.317 (node-backend): K-705 L2 junta a develop e a 0.9.1 (conflito em ei.ts com o L1).
 - E6.318 (tech-lead): revalidação do K-791 depois da volta do ciclo de importação.
+- E6.319 (tech-lead): grupo 0.9.1, cinco branches juntam a develop nova (conflito no fragmento da 0.9.1).
+- E6.320 (tech-lead): review do K-794.
+- E6.321 (qa-engineer): QA do K-794.
+- E6.322 (tech-lead): revalidação do K-705 L2 depois da junção com o L1 e a 0.9.1.
+- E6.323 (tech-lead): PACOTES-092, versão 0.9.2 para o resto do grupo.
+- E6.324 (tech-lead): review do K-623b L1.
+- E6.325 (qa-engineer): QA do K-623b L1.
+- E6.326 (qa-engineer): QA do K-791 no head novo.
+- E6.327 (security-engineer): segurança do K-791.
+- E6.328 (react-frontend): K-756 junta a develop do front (conflito em notas.ts).
+- E6.329 (react-frontend): TABELAS-114 (L1) junta a develop do front.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1172,3 +1183,22 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 11:23: brief selado docs/briefs/118-varredura-de-sentido-node-backend-66.md e966f15e659083adbac7a23bbd187858473633b9c45b5f05ed5cca53ffefd20e
 - 2026-11-27 11:23: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-107.md b47e2252e55bf401eb8c0aa1a124c8a18b8ef929fc740a0e117ee1afec58679e
 - 2026-11-27 11:24: PACOTES-091 mesclada no back (!292, 8908826c). Grupo 0.9.1: heads de K-666, K-695, K668-B2, K-789, K-621 e K-758/K-762 ao assistente; K-711 e K-713 (E6.316) e K-705 L2 (E6.317) resolvem conflito; K-791 revalida (E6.318). Quadro das 11:20: 8 cartões a Pronto, ~38 na homolog.
+- 2026-11-27 11:25: K684 mesclado no front (!186, 47f78dc5).
+- 2026-11-27 11:26: K-758 e K-762 mesclados no back (!293, 17f1ea7f).
+- 2026-11-27 11:27: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-108.md 4fba98256f931de747ccc94b657f2553748b480d1c8d4735540ec58982c3559f
+- 2026-11-27 11:28: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-109.md 90482a1d787441b762aa731f010d7e885eca4f1f2dc0d816bca843227c7c5973
+- 2026-11-27 11:28: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-104.md bb9a4a987bfdc03e65c10b1c69613d27aed6346bea28f6bf0ab79d228599240e
+- 2026-11-27 11:28: Portão: K-666, K-695, K-789 (e provável K-621) recusados por conflito no fragmento da 0.9.1; K668-B2 também em servico.ts com o AP500. E6.319 junta a develop nas cinco. K-757 L1 feito (9ce98a462); review E1.587, QA E1.588, segurança E1.589. K-794 feito (e2a9ad68); review E6.320 e QA E6.321.
+- 2026-11-27 11:29: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-110.md 217914bd972716e60afd5319553c0005c54ea413a13823ffc57a01fb1d548ee7
+- 2026-11-27 11:29: FC mesclado no front (!187). K-621 também recusado pelo fragmento da 0.9.1 (no E6.319). E6.317 K-705 L2 juntou a develop e a 0.9.1 (8d2a454d6, resolução à mão em ei.ts); revalidação E6.322.
+- 2026-11-27 11:32: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-111.md c8823ec6a6ba20b6e0aa70d4fdb42670dac7a82a8a9c11a7f5d3b56aeb76a5a9
+- 2026-11-27 11:32: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-112.md d2178cf48cf359a7badbde9b92bc076b3daf820fcf1544660740ee526d2ea341
+- 2026-11-27 11:32: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-105.md 3a3d7fbf7859f5018551f43e717b4b8d38608ed3b482195de694b347aedd8cd2
+- 2026-11-27 11:33: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-106.md 7644a368c9484424a2b40424a81c32c08e297db85d6a8f63a6c559f824ba7bd9
+- 2026-11-27 11:33: brief selado docs/briefs/118-varredura-de-sentido-security-engineer-16.md bce0de19e7703e3e5d0429355ac589ba96fd9e1865c5677aa68ba1ff12a1e526
+- 2026-11-27 11:33: Homolog do back 11:30 (deploy 9691) com a 0.9.1 publicada (PACOTES-091, K-618, K-758/K-762); o resto do grupo vai na 0.9.2 (PACOTES-092, E6.323). E6.316 K-711 (07ea16f10) e K-713 (2d369c554) juntaram a develop. E6.318 K-791 review aprovado (971acb21b); QA E6.326 e segurança E6.327. K-623b L1 feito (9d9e19c24); review E6.324 e QA E6.325. K-794 QA aprovado (0135e9dd); aguarda o review E6.320. K-757 L1 QA aprovado (ff5557899).
+- 2026-11-27 11:35: K626 mesclado no front (!188). Subida do back segurada pelo assistente até o grupo 0.9.2 inteiro estar na develop.
+- 2026-11-27 11:36: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-67.md 39ad855b8f265bdf185b6bcc9b0e9a87ffbd9939f21ad01b3c490a7a4dd2c58d
+- 2026-11-27 11:37: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-68.md 3272ba68b7e927db704ab738727a335b58960055bb97dae893573c44dfa1f7d1
+- 2026-11-27 11:39: K583 mesclado no front (!189). K756 e TABELAS-114 recusados por conflito; voltas E6.328 e E6.329. K-794 aprovado (review b90e8a17, QA 0135e9dd) e enviado ao portão do front. K-705 L2 revalidado aprovado (19092439c), ao grupo 0.9.2. K-757 L1: QA (ff5557899) e segurança (73e854d5f) aprovados; aguarda o review E1.587.
+- 2026-11-27 11:39: E6.326 QA do K-791 revalidado aprovado (118bac2a2); aguarda a segurança E6.327.
