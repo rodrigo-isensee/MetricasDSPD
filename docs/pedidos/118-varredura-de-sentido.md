@@ -524,6 +524,7 @@
 - E6.449 (tech-lead): code review do W2-F8 (K-648, K-787, K-602, K-640, K-638 e K-697 resto).
 - E6.450 (qa-engineer): QA do W2-F8.
 - E6.451 (ux-designer): revisão de UX dos textos do W2-F8.
+- E6.452 (react-frontend): segunda volta do W2-F5 (âncora de outro cartão grande volta a abrir; fronteiras da unidade do S1).
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1565,3 +1566,6 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 14:52: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-132.md 9ceb7ba99ad2783fed35c17307015999a93e60c4bd96219c99b95aab8cbe8149
 - 2026-11-27 14:52: brief selado docs/briefs/118-varredura-de-sentido-ux-designer-21.md 9a1113909b9da001303e5dcc678f8c419cfea05a01d3c9f7bf44e01a635d2687
 - 2026-11-27 14:52: E6.448 K-697 resto entregue (f7366aff, outro repositório): o T2 já mostrava o aviso de critério; o texto perdeu os 60 dias e a frase da marca para ficar coerente com o teste da K-697 (notas-leigos verde). O review E6.449 julga contra o briefing (60 dias são a espera antes do primeiro SLE). Portões E6.449 a E6.451 do W2-F8.
+- 2026-11-27 14:53: E6.444 QA do W2-F5 reprovado (3ed090b0, outro repositório): regressão da volta, ir de uma âncora tratada a outra de cartão grande não abre o cartão (bug w2f5-01); testes do QA no scratchpad e6444 para o autor incorporar. Volta única espera o review E6.443.
+- 2026-11-27 14:53: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-88.md 23293edf46f828315988e25d77f6d3a749757bb49298923fbd09fd66d105783f
+- 2026-11-27 14:54: E6.443 review do W2-F5 reprovado pelo mesmo defeito do QA (bbad87dd, outro repositório; regressão do K-715). Segunda volta E6.452 com a regra dos três casos da âncora e os testes do QA guardados em .jarvis/e6444-testes-qa.
