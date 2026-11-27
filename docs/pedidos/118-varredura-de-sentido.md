@@ -510,6 +510,10 @@
 - E6.435 (ux-designer): revisão de UX do W2-F5 e decisão de apresentação da unidade do S1 (K-749) e do nome da base (K-716).
 - E6.436 (node-backend): grupo 0.11.0 em cadeia (cada branch junta a anterior) para a lista VERSOES_DA_BIBLIOTECA não conflitar a cada merge.
 - E6.437 (tech-lead): revalida o review dos merges do grupo 0.11.0 (develop e cadeia).
+- E6.438 (tech-lead): code review do W2-F7 parte 1 (pacotes 0.10.0, K-751, K-753, K-616).
+- E6.439 (qa-engineer): QA do W2-F7 parte 1.
+- E6.440 (ux-designer): revisão de UX do W2-F7 parte 1 (aviso do O1 e textos do S8 e S12).
+- E6.441 (tech-lead): code review do W2-F4 (só o K-769, testes do T7).
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1527,3 +1531,8 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 14:37: 14:37 homolog do front publicada com W1-F2, FD e P12-5 (ver mensagem do assistente).
 - 2026-11-27 14:38: brief selado docs/briefs/118-varredura-de-sentido-node-backend-88.md c4fdea117c359d24fde0d54936b8d6ee40cd5a1e52b41c1654630a5e85f57942
 - 2026-11-27 14:38: E6.428 os cinco do grupo 0.11.0 com a develop 014870351 (BA 89bf0ab5c, K-663 7ce02d529, K-728 5fca0d0f4, K-741 7c76ecd4e, PN-4 ff181dbc8; só junção dos lados). Como BA, K-728 e K-741 mexem na mesma lista VERSOES_DA_BIBLIOTECA, E6.436 os põe em cadeia para não conflitar a cada squash; depois revalidação do review E6.437. E6.434 QA do W2-F5 aprovado (c1eda522, outro repositório); aguarda o review E6.433.
+- 2026-11-27 14:39: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-148.md 61d495b99a07c85153451da62d9623bb171c022b272224cdb8bf7add3d12d3a2
+- 2026-11-27 14:39: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-130.md 2b102c72101587e351d4fe6fa09e8c24638d77c7d2a56b84560396fb94fdfe06
+- 2026-11-27 14:39: brief selado docs/briefs/118-varredura-de-sentido-ux-designer-19.md 6d1411fe97c2b57e8e6c93f1fb0f8e3d74c09aa98ca5c32ccb79a0650130f36a
+- 2026-11-27 14:39: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-149.md 66ead96a70bb8b380934b7735bb5d7db62331d83250535ce3ba0334fc583f6e3
+- 2026-11-27 14:39: E6.426 W2-F7 parte 1 entregue (874eb108, outro repositório; front em 0.10.0, K-751, K-753, K-616); portões E6.438 a E6.440. E6.431 W2-F4: só o K-769 (7353d4bb, testes do T7), review E6.441; K-770, K-676 já na develop; K-771 espera o pacote novo e vai com o W2-F7 parte 2; K-697 resto: o T2 cita a marca de troca de critério que o gráfico não mostra; pela regra inviolável T2.6 a marca tem de aparecer no gráfico (não é pergunta ao dono); vira cartão do front.
