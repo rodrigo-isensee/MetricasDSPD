@@ -5,7 +5,7 @@ import { completarReferencia } from '../fixtures/referencia-completa'
 // QA 075 lote 5a (E1.8, K-204): axe do projeto (@axe-core/playwright, tags WCAG 2.2 AA, com a regra color-contrast) sobre BLOQUEADOS, O2 e O19
 // com o motivo "não classificado" na tela. A massa do E2E não traz o motivo; a resposta da API é simulada por page.route (sem tocar no
 // servidor nem no web/src). Roda contra a SPA em VITE_FONTE=api e a API real em modo mock (`scripts/com-api-mock.sh`, ADR 0038).
-// Os corpos simulados abaixo substituem a resposta da API para BLOQUEADOS e O19: os corpos abaixo seguem o contrato (formas lidas do núcleo do mock).
+// Os corpos simulados substituem a resposta da API para BLOQUEADOS e O19 e seguem o contrato (formas lidas do núcleo do mock).
 const NC = 'não classificado'
 const JANELA = { inicio: '2026-07-18', fim: '2026-10-09', unidade: 'semanas', quantidade: 12 }
 const duracao = (n: number) => ({

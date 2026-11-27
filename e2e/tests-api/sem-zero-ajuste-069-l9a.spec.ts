@@ -2,9 +2,9 @@ import { test, expect, rodarAxe } from '../fixtures/base'
 import { ROTAS } from '../fixtures/constantes'
 import { semParteDeAjusteDePrioridade } from '../../server/src/modulos/metricas/parte-sem-dado.js'
 
-// QA 069 L9-a (K-220), plano em docs/qa/069-z7-l9a.md. Roda contra a SPA em VITE_FONTE=api e a API de teste
-// `server/tests/pg/api-stub-065.ts` (E2E_API_URL=http://127.0.0.1:3199), que serve S3 e S2 do núcleo do mock (com número).
-// O stub não aplica a regra do L9-a; a spec intercepta S3 e S2 e passa a resposta pela MESMA função do servidor
+// QA 069 L9-a (K-220), plano em docs/qa/069-z7-l9a.md. Roda contra a SPA em VITE_FONTE=api e a API em modo mock
+// (`scripts/com-api-mock.sh`, ADR 0038), que serve S3 e S2 do núcleo do mock (com número).
+// A API em modo mock não aplica a regra do L9-a; a spec intercepta S3 e S2 e passa a resposta pela MESMA função do servidor
 // (`semParteDeAjusteDePrioridade`, importada sem cópia). O portão `real && !AJUSTE_PRIORIDADE_COM_FONTE` do servico.ts fica
 // com o teste pg (painel-real-f6), que roda na CI. Sem banco.
 const NOTA_S3 = 'Ajustes manuais de prioridade: sem dado real'
