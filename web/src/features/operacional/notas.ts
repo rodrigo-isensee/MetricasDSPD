@@ -70,10 +70,10 @@ export const NOTAS_OPERACIONAL: Record<
   O9: {
     oQueE: 'Três medidas do mesmo item com pontos de partida diferentes.',
     comoSeCalcula:
-      'Medimos o mesmo item a partir de três pontos de partida, sempre até a entrega e em dias úteis. Relógio do cliente: desde o dia em que o pedido chegou. Relógio da equipe: desde o dia em que a equipe se comprometeu a fazer. Relógio do trabalho (tempo de ciclo): desde o dia em que o trabalho começou. A etapa de aceite fica de fora. O cartão mostra o tempo típico (P50, a mediana) e o prazo seguro (P85) de cada relógio.',
+      'Medimos o mesmo item a partir de três pontos de partida, sempre até a entrega e em dias úteis. Relógio do cliente: desde o dia em que o pedido chegou. Relógio da equipe: desde o dia em que o item saiu da fila de espera (o backlog). Relógio do ciclo: desde o dia em que a equipe se comprometeu a fazer. A etapa de aceite fica de fora. O cartão mostra o tempo típico (P50, a mediana) e o prazo seguro (P85) de cada relógio.',
     comoLer:
-      'Compare os três relógios. Se o do cliente é bem maior que o da equipe, o pedido esperou muito antes de a equipe se comprometer (prioridade e fila). Se o da equipe é bem maior que o do trabalho, o item esperou depois do compromisso, em fila ou bloqueado. O melhor é os três ficarem próximos.',
-    meta: 'Reduzir a distância entre o lead time do cliente e o cycle time.',
+      'Compare os três relógios. Se o do cliente é bem maior que o da equipe, o pedido esperou muito na fila antes de ser puxado (prioridade e fila). Se o da equipe é bem maior que o do ciclo, o item esperou entre sair da fila e o compromisso da equipe. O selo do cartão mostra só a diferença entre o relógio do cliente e o do ciclo. O melhor é os três ficarem próximos.',
+    meta: 'Reduzir a distância entre o tempo do pedido (Cliente) e o do compromisso (Ciclo).',
     cuidados:
       'Faixas largas escondem a distribuição; exige que o card nasça na chegada do pedido, senão o relógio do cliente não existe.',
   },

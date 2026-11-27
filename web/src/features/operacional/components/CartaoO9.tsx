@@ -13,11 +13,15 @@ import { propsCartao, slug } from '@/features/painel/propsCartao'
 const VALORES = TIPOS_CARD.map(slug)
 const RELOGIOS = [
   { chave: 'cliente', curto: 'Do pedido', rotulo: 'Do pedido à entrega (Cliente)' },
-  { chave: 'equipe', curto: 'Do compromisso', rotulo: 'Do compromisso à entrega (Equipe)' },
+  {
+    chave: 'equipe',
+    curto: 'Da saída da fila',
+    rotulo: 'Da saída da fila (backlog) à entrega (Equipe)',
+  },
   {
     chave: 'ciclo',
-    curto: 'Do início do trabalho',
-    rotulo: 'Do início do trabalho à entrega (Ciclo)',
+    curto: 'Do compromisso',
+    rotulo: 'Do compromisso à entrega (Ciclo)',
   },
 ] as const
 type Chave = (typeof RELOGIOS)[number]['chave']
@@ -36,7 +40,7 @@ export function CartaoO9({ filtros }: { filtros: FiltrosFluxo }) {
   const h = c?.histogramas.status === 'ok' ? c.histogramas.valor : undefined
   const leitura =
     c && r
-      ? `Em ${c.tipo}, o pedido leva ${dias(r.cliente.p50)} do pedido à entrega (${rotuloDoNivel('p50')}); ${fmtNumero(r.equipe.p50, 0)} desde que a equipe se comprometeu; ${fmtNumero(r.ciclo.p50, 0)} desde que o trabalho começou. Ou seja, ${fmtNumero(r.distanciaClienteCicloP50, 0)} dos ${fmtNumero(r.cliente.p50, 0)} dias passam antes do trabalho.`
+      ? `Em ${c.tipo}, o pedido leva ${dias(r.cliente.p50)} do pedido à entrega (${rotuloDoNivel('p50')}); ${fmtNumero(r.equipe.p50, 0)} desde que o item saiu da fila (backlog); ${fmtNumero(r.ciclo.p50, 0)} desde que a equipe se comprometeu. Ou seja, ${fmtNumero(r.distanciaClienteCicloP50, 0)} dos ${fmtNumero(r.cliente.p50, 0)} dias passam antes do compromisso.`
       : c
         ? `${c.tipo}: amostra pequena, ${fmtInteiro(c.n)} ${c.n === 1 ? 'item' : 'itens'}. Use com cuidado; os relógios ainda não aparecem.`
         : undefined
@@ -52,8 +56,7 @@ export function CartaoO9({ filtros }: { filtros: FiltrosFluxo }) {
         ? {
             selos: (
               <span className="rounded-full border border-borda bg-superficie-2 px-2 py-0.5 text-sm">
-                Antes de o trabalho começar: {dias(r.distanciaClienteCicloP50)} (
-                {rotuloDoNivel('p50')})
+                Antes do compromisso: {dias(r.distanciaClienteCicloP50)} ({rotuloDoNivel('p50')})
               </span>
             ),
           }

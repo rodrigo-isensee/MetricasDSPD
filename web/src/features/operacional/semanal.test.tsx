@@ -173,11 +173,11 @@ describe('O9 três relógios (B2)', () => {
     renderizarApp(URL, new FonteFixa({ O9: dto }))
     const el = await cartao('O9')
     expect(within(el).getByTestId('leitura-O9')).toHaveTextContent(
-      'Em Melhoria, o pedido leva 45 dias úteis do pedido à entrega (Tempo típico (P50)); 18 desde que a equipe se comprometeu; 9 desde que o trabalho começou. Ou seja, 36 dos 45 dias passam antes do trabalho.',
+      'Em Melhoria, o pedido leva 45 dias úteis do pedido à entrega (Tempo típico (P50)); 18 desde que o item saiu da fila (backlog); 9 desde que a equipe se comprometeu. Ou seja, 36 dos 45 dias passam antes do compromisso.',
     )
     expect(within(el).getByTestId('tabela-O9-relogios')).toHaveTextContent('80')
     expect(within(el).getByTestId('selos-O9')).toHaveTextContent(
-      'Antes de o trabalho começar: 36 dias úteis (Tempo típico (P50))',
+      'Antes do compromisso: 36 dias úteis (Tempo típico (P50))',
     )
     expect(within(el).getByTestId('tabela-O9-mensal')).toHaveTextContent('55')
     expect(within(el).queryByRole('img', { name: /mês a mês/i })).toBeNull()
