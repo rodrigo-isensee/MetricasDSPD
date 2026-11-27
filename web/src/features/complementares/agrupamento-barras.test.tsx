@@ -114,6 +114,24 @@ describe('barras agrupadas nos gráficos migrados', () => {
     expect(grafico.style.height).toBe('408px')
   })
 
+  it('T7: "Sem projeto" fica no fim, fora dos 10 maiores e da conta da frase (118 K-703)', async () => {
+    const el = await abrir('T7', <CartaoT7 filtros={FILTROS_FLUXO} />, (r) => {
+      r.porProjeto = [
+        { projetoId: '-', projeto: 'Sem projeto', abertas: 35 },
+        ...Array.from({ length: 13 }, (_, i) => ({
+          projetoId: `p${i + 1}`,
+          projeto: `Projeto ${i + 1}`,
+          abertas: 2,
+        })),
+      ]
+    })
+    expect(nomes(el).at(-1)).toBe('Sem projeto')
+    expect(nomes(el)).toContain('Outros (3 projetos)')
+    expect(within(el).getByTestId('barras-frase-outros')).toHaveTextContent(
+      'Os 10 maiores somam 20 de 26 frentes (77%). Outros: 3 projetos, 6 frentes. Sem projeto: 35 frentes, fora desta conta.',
+    )
+  })
+
   it('T5: demanda de falha 100% soma as contagens de cada origem em Outros', async () => {
     const el = await abrir('T5', <CartaoT5 filtros={FILTROS_FLUXO} />, (r) => {
       const modelo: Qualquer = r.porSistema.find((g: Qualquer) => g.estatistica.status === 'ok')

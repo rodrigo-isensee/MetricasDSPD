@@ -280,7 +280,9 @@ describe('T7 e T9', () => {
       }),
     })
     const el = await pronto('T9')
-    expect(within(el).getAllByText(/\+1 frente;/).length).toBeGreaterThan(0)
+    expect(
+      within(el).getAllByText(/Frente adicionada depois do início: \+1 \(/).length,
+    ).toBeGreaterThan(0)
   })
 
   it('T9: um projeto sem data de início fica fora da conta, no singular', async () => {
@@ -342,7 +344,7 @@ describe('T9: estados de borda (UX T9-1, T9-2, T9-3)', () => {
     expect(within(el).queryByTestId('t9-nota-vazio')).toBeNull()
   })
 
-  it('sem frente original: "Escopo sem frente original", sem percentual', async () => {
+  it('sem frente original: "Frentes adicionadas depois do início" e sem frente original, sem percentual', async () => {
     renderizarCartao(<CartaoT9 filtros={FILTROS_FLUXO} />, {
       fonte: new FonteAjustada({
         T9: (x: { projetos: { originais: number; adicionadas: number; totalFrentes: number }[] }) =>
@@ -355,9 +357,10 @@ describe('T9: estados de borda (UX T9-1, T9-2, T9-3)', () => {
     })
     const el = await pronto('T9')
     expect(
-      within(el).getAllByText(/Escopo sem frente original \(\+1 frente\)/).length,
+      within(el).getAllByText(/Frente adicionada depois do início: \+1 \(sem frente original\)/)
+        .length,
     ).toBeGreaterThan(0)
-    expect(within(el).queryByText(/Escopo cresceu/)).toBeNull()
+    expect(within(el).queryByText(/o escopo cresceu/)).toBeNull()
     expect(within(el).getByTestId('leitura-T9')).toHaveTextContent(
       '1 frente foi adicionada depois do início: o projeto não tem frente original.',
     )
@@ -377,7 +380,8 @@ describe('T9: estados de borda (UX T9-1, T9-2, T9-3)', () => {
     })
     const el = await pronto('T9')
     expect(
-      within(el).getAllByText(/Escopo sem frente original \(\+3 frentes\)/).length,
+      within(el).getAllByText(/Frentes adicionadas depois do início: \+3 \(sem frente original\)/)
+        .length,
     ).toBeGreaterThan(0)
   })
 

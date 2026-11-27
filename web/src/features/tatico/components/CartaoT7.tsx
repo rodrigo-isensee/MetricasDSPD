@@ -15,6 +15,11 @@ import { NOTAS_TATICO } from '../notas'
 import { rotulosDeProjetos } from '../rotuloProjeto'
 import { propsCartao } from '@/features/painel/propsCartao'
 
+/** `projetoId` da linha das frentes sem projeto (docs/architecture/118-varredura-de-sentido.md). */
+const SEM_PROJETO = '-'
+const ehSemProjeto = (p: { projetoId: string; projeto: string }) =>
+  p.projetoId === SEM_PROJETO || p.projeto === 'Sem projeto'
+
 export function CartaoT7({ filtros }: { filtros: FiltrosFluxo }) {
   const q = useMetrica('T7', filtros)
   const d = q.dados
@@ -81,9 +86,11 @@ export function CartaoT7({ filtros }: { filtros: FiltrosFluxo }) {
               categorias={projetos.map((p) => ({
                 rotulo: rotulo(p),
                 valores: { abertas: p.abertas },
+                // "Sem projeto" não é projeto: fica no fim e fora dos 10 maiores (K-695, 118 K-703).
+                ...(ehSemProjeto(p) ? { fixaNoFim: true } : {}),
               }))}
               series={[{ chave: 'abertas', rotulo: 'Frentes abertas', cor: 1 }]}
-              agrupar={{ substantivo: 'projetos', unidade: 'frentes' }}
+              agrupar={{ substantivo: 'projetos', unidade: 'frentes', fixasForaDaFrase: true }}
               larguraRotulos={150}
               semLegenda
             />

@@ -127,6 +127,16 @@ describe('Mais métricas deste painel', () => {
     await waitFor(() => expect(within(secao).getByRole('heading', { level: 2 })).toHaveFocus())
   })
 
+  it('#mais-metricas abre a seção no Tático e no Operacional (118 K-698)', async () => {
+    const tatico = renderizarApp('/tatico?periodo=4s#mais-metricas')
+    const det = await screen.findByTestId<HTMLDetailsElement>('mais-metricas')
+    await waitFor(() => expect(det.open).toBe(true))
+    tatico.unmount()
+    renderizarApp('/operacional?cadencia=semanal#mais-metricas')
+    const det2 = await screen.findByTestId<HTMLDetailsElement>('mais-metricas')
+    await waitFor(() => expect(det2.open).toBe(true))
+  })
+
   it('a antiga /sustentacao#compl-qualidade chega à mesma seção, aberta', async () => {
     renderizarApp('/sustentacao#compl-qualidade')
     expect(await screen.findByTestId('metrica-S8')).toBeInTheDocument()

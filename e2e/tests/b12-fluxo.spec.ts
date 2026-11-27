@@ -415,7 +415,7 @@ test.describe('K-007 Tático', () => {
     await t9.expandir()
     await t9.esperarPronto()
     const txt = await t9.raiz.innerText()
-    const cresc = [...txt.matchAll(/Escopo cresceu (\d+)%/g)].map((m) => Number(m[1]))
+    const cresc = [...txt.matchAll(/o escopo cresceu (\d+)%/g)].map((m) => Number(m[1]))
     expect(cresc.length).toBeGreaterThan(1)
     expect(cresc).toEqual([...cresc].sort((a, b) => b - a))
     await expect(t9.raiz).toContainText(/\d+ de \d+ frentes \(\d+%\)/)

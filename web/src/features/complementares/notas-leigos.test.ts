@@ -85,4 +85,13 @@ describe('textos para leigos: Tático, Estratégico e Sustentação', () => {
     expect(NOTAS_COMPLEMENTARES.E8.oQueE).not.toMatch(/pessoa/i)
     expect(NOTAS_COMPLEMENTARES.E8.comoSeCalcula).not.toMatch(/pessoa/i)
   })
+
+  it('T2: o Como ler do SLE diz o que o cartão mostra, sem regra que ele não segue (118 K-697)', () => {
+    const t2 = NOTAS_TATICO.T2
+    expect(t2.comoLer).toContain('a Baixa pode ter um prazo menor que o da Crítica')
+    expect(t2.comoSeCalcula).toContain('a data em que foi publicado')
+    const tudo = JSON.stringify(t2)
+    expect(tudo).not.toMatch(/60 dias/)
+    expect(tudo).not.toMatch(/troca de critério marcada/)
+  })
 })

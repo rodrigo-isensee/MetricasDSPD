@@ -355,14 +355,14 @@ export function CartaoE4({ filtros }: P) {
       q={q}
       leitura={
         ultimo
-          ? `Em ${fmtTrimestre(ultimo.trimestre)}: ${fmtInteiro(ultimo.iniciados)} projetos iniciados, ${fmtInteiro(ultimo.concluidos)} concluídos e ${fmtInteiro(ultimo.emAbertoAcumulado)} em aberto.`
+          ? `Em ${fmtTrimestre(ultimo.trimestre)}: ${fmtInteiro(ultimo.iniciados)} projetos iniciados, ${fmtInteiro(ultimo.concluidos)} concluídos e ${fmtInteiro(ultimo.emAbertoAcumulado)} iniciados e ainda não concluídos (acumulado).`
           : undefined
       }
     >
       {(r) => (
         <div className="flex flex-col gap-3">
           <Barras
-            descricao="Projetos iniciados e concluídos por trimestre, com o acumulado em aberto"
+            descricao="Projetos iniciados e concluídos por trimestre, com o acumulado de iniciados e ainda não concluídos"
             unidade="projetos"
             categorias={r.trimestres.map((t) => ({
               rotulo: fmtTrimestre(t.trimestre),
@@ -379,8 +379,8 @@ export function CartaoE4({ filtros }: P) {
             ]}
             linha={{
               chave: 'aberto',
-              rotulo: 'Em aberto (acumulado)',
-              unidade: 'projetos em aberto',
+              rotulo: 'Iniciados e não concluídos (acumulado)',
+              unidade: 'projetos iniciados e não concluídos',
             }}
           />
           <p className="text-sm" data-testid="natureza-E4">
@@ -522,7 +522,7 @@ export function CartaoE5({ filtros }: P) {
       className="lg:col-span-12"
       leitura={
         d && !aindaSemPortfolio
-          ? `Previsão pela vazão de frentes das últimas ${textoJanela(d.janelaPercentis)}. Para compromisso externo use o P85.`
+          ? `${fmtInteiro(d.projetos.length)} ${plural(d.projetos.length, 'projeto com frentes no escopo', 'projetos com frentes no escopo')}. Previsão pela vazão de frentes das últimas ${textoJanela(d.janelaPercentis)}. Para compromisso externo use o P85.`
           : undefined
       }
     >

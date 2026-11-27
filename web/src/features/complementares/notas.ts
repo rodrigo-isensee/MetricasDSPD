@@ -161,9 +161,9 @@ const NOTAS_COMPLEMENTARES_BASE: Record<Id, TextoNota> = {
     oQueE:
       'Em cada trimestre, quantos projetos começaram, quantos terminaram e quantos continuam abertos, além de quanto do trabalho foi para manter o que existe e quanto foi para evoluir.',
     comoSeCalcula:
-      'Conta os projetos com data de início e os com data de conclusão em cada trimestre. "Em aberto" é o acumulado dos que começaram e ainda não terminaram. Manter e evoluir: o tipo de trabalho de um projeto vem das entregas que ele já concluiu, e não da data de início. Manter = Correção em produção e Saúde técnica; Evoluir = Produto e Habilitador. Um projeto com entregas dos dois tipos entra nos dois, em proporção; por isso o número pode ter uma casa decimal (por exemplo, 2,5 projetos em Evoluir: 2 inteiros mais metade de outro). Um número assim não é erro. Projeto iniciado sem nenhuma entrega concluída fica fora de manter e evoluir e é contado à parte, em linha própria.',
+      'Conta os projetos com data de início e os com data de conclusão em cada trimestre. "Iniciados e não concluídos" é o acumulado dos que começaram e ainda não terminaram. Manter e evoluir: o tipo de trabalho de um projeto vem das entregas que ele já concluiu, e não da data de início. Manter = Correção em produção e Saúde técnica; Evoluir = Produto e Habilitador. Um projeto com entregas dos dois tipos entra nos dois, em proporção; por isso o número pode ter uma casa decimal (por exemplo, 2,5 projetos em Evoluir: 2 inteiros mais metade de outro). Um número assim não é erro. Projeto iniciado sem nenhuma entrega concluída fica fora de manter e evoluir e é contado à parte, em linha própria.',
     comoLer:
-      'Se começam muito mais projetos do que terminam, a fila de projetos abertos só cresce. Com poucos projetos por trimestre, leia como tendência, não como precisão.',
+      'Se começam muito mais projetos do que terminam, a fila de projetos iniciados e não concluídos só cresce. Com poucos projetos por trimestre, leia como tendência, não como precisão.',
     meta: SEM_ALVO,
     cuidados:
       'Poucos projetos por trimestre: a leitura é de tendência, não de precisão. Um n como 2,5 não é erro: é a divisão de um projeto entre as duas naturezas.',

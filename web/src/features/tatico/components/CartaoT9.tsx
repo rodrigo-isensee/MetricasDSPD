@@ -30,7 +30,7 @@ export function CartaoT9({ filtros }: { filtros: FiltrosFluxo }) {
   const semInicio = d?.projetosSemInicio ?? 0
   const p0 = projetos[0]
   const leitura = p0
-    ? `O projeto ${rotulo(p0)} tem ${fmtInteiro(p0.concluidas)} de ${fmtInteiro(p0.totalFrentes)} ${p0.totalFrentes === 1 ? 'frente concluída' : 'frentes concluídas'} (${fmtPct(p0.avancoPct)}). ${fmtInteiro(p0.adicionadas)} ${p0.adicionadas === 1 ? 'frente foi adicionada' : 'frentes foram adicionadas'} depois do início: ${p0.originais === 0 ? 'o projeto não tem frente original' : `o escopo cresceu ${fmtPct(p0.crescimentoEscopoPct)}`}.`
+    ? `${fmtInteiro(projetos.length)} ${projetos.length === 1 ? 'projeto com frentes no escopo' : 'projetos com frentes no escopo'}. O projeto ${rotulo(p0)} tem ${fmtInteiro(p0.concluidas)} de ${fmtInteiro(p0.totalFrentes)} ${p0.totalFrentes === 1 ? 'frente concluída' : 'frentes concluídas'} (${fmtPct(p0.avancoPct)}). ${fmtInteiro(p0.adicionadas)} ${p0.adicionadas === 1 ? 'frente foi adicionada' : 'frentes foram adicionadas'} depois do início: ${p0.originais === 0 ? 'o projeto não tem frente original' : `o escopo cresceu ${fmtPct(p0.crescimentoEscopoPct)}`}.`
     : undefined
   const notaSemInicio =
     semInicio > 0
@@ -117,14 +117,14 @@ export function CartaoT9({ filtros }: { filtros: FiltrosFluxo }) {
                       {fmtPct(p.avancoPct)}) ·{' '}
                       {p.originais === 0 ? (
                         <>
-                          Escopo sem frente original (+{fmtInteiro(p.adicionadas)}{' '}
-                          {p.adicionadas === 1 ? 'frente' : 'frentes'})
+                          {p.adicionadas === 1 ? 'Frente adicionada' : 'Frentes adicionadas'} depois
+                          do início: +{fmtInteiro(p.adicionadas)} (sem frente original)
                         </>
                       ) : (
                         <>
-                          Escopo cresceu {fmtPct(p.crescimentoEscopoPct)} (+
-                          {fmtInteiro(p.adicionadas)} {p.adicionadas === 1 ? 'frente' : 'frentes'};{' '}
-                          {fmtInteiro(p.originais)} originais)
+                          {p.adicionadas === 1 ? 'Frente adicionada' : 'Frentes adicionadas'} depois
+                          do início: +{fmtInteiro(p.adicionadas)} ({fmtInteiro(p.originais)}{' '}
+                          originais; o escopo cresceu {fmtPct(p.crescimentoEscopoPct)})
                         </>
                       )}
                     </td>
