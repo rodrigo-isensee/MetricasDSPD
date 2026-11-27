@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { AmostraInsuficiente, BadgeBase } from '.'
+import { AmostraInsuficiente, BadgeBase, CelulaInsuficiente } from '.'
 
 const janela = { inicio: '2026-07-18', fim: '2026-10-09' }
 const selo = (n: number, unidade: string, extra = {}) => ({ n, unidade, janela, ...extra })
@@ -107,5 +107,41 @@ describe('K-748: o selo de amostra pequena diz a unidade da base', () => {
     render(<AmostraInsuficiente n={7} unidade="bugs" codigo="O15" oQue="percentis" />)
     expect(screen.getByText(/com tão poucos bugs, mudaria/)).toBeInTheDocument()
     expect(screen.getByTestId('amostra-insuficiente-O15').textContent).not.toMatch(/itens/)
+  })
+
+  it('K-778: CelulaInsuficiente com valor usa a unidade da base, no singular e no plural', () => {
+    const { rerender } = render(<CelulaInsuficiente valor="8 dias" n={1} unidade="bugs" />)
+    expect(screen.getByTestId('celula-amostra-pequena')).toHaveTextContent(
+      '8 dias amostra pequena: 1 bug',
+    )
+    rerender(<CelulaInsuficiente valor="8 dias" n={7} unidade="bugs" />)
+    const el = screen.getByTestId('celula-amostra-pequena')
+    expect(el).toHaveTextContent('8 dias amostra pequena: 7 bugs')
+    expect(el.textContent).not.toMatch(/itens/)
+  })
+
+  it('variante lenta: projetos por padrão, frentes e ações extras; padrão sem oQue e sem filtros', () => {
+    const { rerender } = render(<AmostraInsuficiente n={3} variante="lenta" codigo="E1" />)
+    expect(screen.getByTestId('amostra-insuficiente-E1')).toHaveTextContent(
+      'Foram concluídos 3 projetos',
+    )
+    rerender(
+      <AmostraInsuficiente
+        n={2}
+        variante="lenta"
+        entidade="frentes"
+        janela={{ unidade: 'meses', quantidade: 3 }}
+        acoes={<span>Outra ação</span>}
+        codigo="E1"
+      />,
+    )
+    const lenta = screen.getByTestId('amostra-insuficiente-E1')
+    expect(lenta).toHaveTextContent('Foram concluídos 2 frentes')
+    expect(lenta).toHaveTextContent('Cada frente concluído')
+    expect(lenta).toHaveTextContent('Outra ação')
+    rerender(<AmostraInsuficiente n={5} unidade="bugs" />)
+    const padrao = screen.getByTestId('amostra-insuficiente')
+    expect(padrao).toHaveTextContent('Esta estatística: ainda sem valor calculado')
+    expect(padrao).toHaveTextContent('Esta classe tem poucos bugs mesmo sem filtros.')
   })
 })
