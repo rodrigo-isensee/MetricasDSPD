@@ -1,6 +1,12 @@
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { Barras, MapaCalor } from '@/components/charts'
-import { CartaoMetrica, maioriaSemPrioridade, SemPrioridade, StatusMeta } from '@/components/ui'
+import {
+  CartaoMetrica,
+  maioriaSemPrioridade,
+  SemPrioridade,
+  SeloAmostraPequena,
+  StatusMeta,
+} from '@/components/ui'
 import { useMetrica } from '@/data'
 import { fmtData, fmtDiasUteis, fmtInteiro, fmtPct } from '@/lib/formatar'
 import { META_ADERENCIA_SLE_PCT } from '@metricas-dspd/contratos'
@@ -8,18 +14,34 @@ import { LeiaJunto } from '@/features/complementares/LeiaJunto'
 import { NOTAS_TATICO } from '../notas'
 import { propsCartao } from '@/features/painel/propsCartao'
 
+type Classe = NonNullable<ReturnType<typeof useMetrica<'T2'>>['dados']>['classes'][number]
+const valorDe = (c: Classe) => {
+  const t = c.dentroDoSle
+  if (!t || t.n < 1 || t.pct === undefined) return null
+  return { k: t.k, n: t.n, pct: t.pct }
+}
+
+const avisoPequena = (c: Classe) =>
+  c.dentroDoSle?.status === 'insuficiente'
+    ? ` (amostra pequena: ${fmtInteiro(c.dentroDoSle.n)} ${c.dentroDoSle.n === 1 ? 'item' : 'itens'})`
+    : ''
+
 const ETAPAS = ['Fila', 'Espera', 'Execução', 'Homologação'] as const
 
 export function CartaoT2({ filtros }: { filtros: FiltrosFluxo }) {
   const q = useMetrica('T2', filtros)
   const d = q.dados
   const classes = d?.classes ?? []
-  const publicadas = classes.flatMap((c) =>
-    c.dentroDoSle?.status === 'ok' ? [{ c, t: c.dentroDoSle }] : [],
-  )
+  // Decisão 11a: o valor aparece a partir de 1 item, com o selo de amostra pequena; quem manda o valor é o servidor.
+  const publicadas = classes.flatMap((c) => {
+    const t = valorDe(c)
+    return t ? [{ c, t }] : []
+  })
   const comSle = classes.filter((c) => c.sle)
   const leitura = publicadas.length
-    ? publicadas.map(({ c, t }) => `${c.classe}: ${fmtPct(t.pct, 1)} dentro do SLE.`).join(' ')
+    ? publicadas
+        .map(({ c, t }) => `${c.classe}: ${fmtPct(t.pct, 1)} dentro do SLE${avisoPequena(c)}.`)
+        .join(' ')
     : d
       ? maioriaSemPrioridade(d.semPrioridade)
         ? 'A maior parte dos cartões deste recorte está sem prioridade; nenhuma prioridade tem amostra suficiente para publicar a aderência ao SLE.'
@@ -42,7 +64,7 @@ export function CartaoT2({ filtros }: { filtros: FiltrosFluxo }) {
               unidade="%"
               formatar={(v) => fmtPct(v, 1)}
               categorias={publicadas.map(({ c, t }) => ({
-                rotulo: c.classe,
+                rotulo: `${c.classe}${avisoPequena(c)}`,
                 valores: { pct: t.pct },
               }))}
               series={[{ chave: 'pct', rotulo: 'Dentro do SLE', cor: 1 }]}
@@ -53,36 +75,44 @@ export function CartaoT2({ filtros }: { filtros: FiltrosFluxo }) {
             />
           )}
           <ul className="flex flex-col gap-2 text-sm" aria-label="Aderência por prioridade">
-            {classes.map((c) => (
-              <li
-                key={c.classe}
-                className="flex flex-wrap items-center gap-2"
-                data-testid={`t2-${c.classe}`}
-              >
-                <strong>{c.classe}:</strong>
-                {c.dentroDoSle?.status === 'ok' && c.sle ? (
-                  <>
+            {classes.map((c) => {
+              const v = valorDe(c)
+              return (
+                <li
+                  key={c.classe}
+                  className="flex flex-wrap items-center gap-2"
+                  data-testid={`t2-${c.classe}`}
+                >
+                  <strong>{c.classe}:</strong>
+                  {v ? (
+                    <>
+                      <span>
+                        {fmtInteiro(v.k)} de {fmtInteiro(v.n)} entregues dentro do SLE
+                        {c.sle
+                          ? ` de ${fmtDiasUteis(c.sle.diasUteis, 0)} (publicado em ${fmtData(c.sle.publicadoEm)})`
+                          : ''}
+                        : <strong>{fmtPct(v.pct, 1)}</strong>
+                      </span>
+                      <StatusMeta status={c.statusMeta} />
+                      {c.dentroDoSle?.status === 'insuficiente' && (
+                        <SeloAmostraPequena n={c.dentroDoSle.n} />
+                      )}
+                    </>
+                  ) : (
                     <span>
-                      {fmtInteiro(c.dentroDoSle.k)} de {fmtInteiro(c.dentroDoSle.n)} entregues
-                      dentro do SLE de {fmtDiasUteis(c.sle.diasUteis, 0)} (publicado em{' '}
-                      {fmtData(c.sle.publicadoEm)}): <strong>{fmtPct(c.dentroDoSle.pct, 1)}</strong>
+                      {c.n >= 1 ? (
+                        <>
+                          SLE não definido para esta prioridade ({fmtInteiro(c.n)}{' '}
+                          {c.n === 1 ? 'item' : 'itens'}).
+                        </>
+                      ) : (
+                        'Sem entregas nesta prioridade no período.'
+                      )}
                     </span>
-                    <StatusMeta status={c.statusMeta} />
-                  </>
-                ) : (
-                  <span>
-                    {c.n >= 20 ? (
-                      'SLE ainda não definido para esta prioridade.'
-                    ) : (
-                      <>
-                        Amostra insuficiente ({fmtInteiro(c.n)} de 20 itens mínimos). SLE: não
-                        publicado.
-                      </>
-                    )}
-                  </span>
-                )}
-              </li>
-            ))}
+                  )}
+                </li>
+              )
+            })}
           </ul>
           <SemPrioridade {...d.semPrioridade} universo="entregues" codigo="T2" />
           {comSle.length > 0 && (
