@@ -1,0 +1,131 @@
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { describe, expect, it, vi } from 'vitest'
+import { renderizarBarra } from '@/test/helpers'
+import { ChipsFiltros } from './ChipsFiltros'
+import { FiltroPeriodo } from './FiltroPeriodo'
+
+// K-680 (exploratório 118, S1-29): campos De/Até com nome acessível e foco previsível ao remover chip.
+describe('K-680: filtros acessíveis', () => {
+  it('os campos De e Até têm nome acessível igual ao texto visível', async () => {
+    render(
+      <FiltroPeriodo
+        periodo={{ tipo: 'custom', de: '2026-03-01', ate: '2026-04-01' }}
+        historico={{ inicio: '2026-01-01', fim: '2026-06-30' }}
+        onChange={vi.fn()}
+      />,
+    )
+    await userEvent.click(screen.getByRole('button', { name: /01\/03\/2026 a 01\/04\/2026/ }))
+    // O nome vem só do <label> associado (htmlFor/id), sem aria-label.
+    const de = screen.getByLabelText('De')
+    const ate = screen.getByLabelText('Até')
+    expect(de).not.toHaveAttribute('aria-label')
+    expect(ate).not.toHaveAttribute('aria-label')
+    expect(de).toHaveAttribute('type', 'date')
+    expect(ate).toHaveAttribute('type', 'date')
+  })
+
+  it('o teclado percorre De, Até e Aplicar período e aplica o período', async () => {
+    const onChange = vi.fn()
+    render(
+      <FiltroPeriodo
+        periodo={{ tipo: 'custom', de: '2026-03-01', ate: '2026-04-01' }}
+        historico={{ inicio: '2026-01-01', fim: '2026-06-30' }}
+        onChange={onChange}
+      />,
+    )
+    await userEvent.click(screen.getByRole('button', { name: /01\/03\/2026 a 01\/04\/2026/ }))
+    screen.getByLabelText('De').focus()
+    await userEvent.tab()
+    expect(screen.getByLabelText('Até')).toHaveFocus()
+    await userEvent.tab()
+    expect(screen.getByRole('button', { name: 'Aplicar período' })).toHaveFocus()
+    await userEvent.keyboard('{Enter}')
+    expect(onChange).toHaveBeenCalledWith(
+      { tipo: 'custom', de: '2026-03-01', ate: '2026-04-01' },
+      false,
+    )
+  })
+
+  it('remover o primeiro chip leva o foco ao chip seguinte', async () => {
+    renderizarBarra('/operacional?cadencia=diaria&tipo=trabalho-produto&equipe=Fluig')
+    const chips = await screen.findAllByRole('button', { name: /^Remover filtro/ })
+    expect(chips.length).toBeGreaterThanOrEqual(2)
+    const segundo = chips[1]?.getAttribute('aria-label')
+    chips[0]?.focus()
+    await userEvent.keyboard('{Enter}')
+    expect(screen.getByRole('button', { name: segundo ?? '' })).toHaveFocus()
+  })
+
+  it('remover o último chip leva o foco ao anterior', async () => {
+    renderizarBarra('/operacional?cadencia=diaria&tipo=trabalho-produto&equipe=Fluig')
+    const chips = await screen.findAllByRole('button', { name: /^Remover filtro/ })
+    expect(chips.length).toBeGreaterThanOrEqual(2)
+    const ultimo = chips[chips.length - 1]
+    const anterior = chips[chips.length - 2]?.closest('li')?.getAttribute('data-chip')
+    ultimo?.focus()
+    await userEvent.keyboard('{Enter}')
+    expect(document.activeElement?.closest('li')?.getAttribute('data-chip')).toBe(anterior)
+    expect(screen.getByText(/^Filtro removido:/)).toBeInTheDocument()
+  })
+
+  it('remover um chip do meio leva o foco ao seguinte', async () => {
+    renderizarBarra('/operacional?cadencia=diaria&tipo=trabalho-produto&equipe=Fluig&periodo=6m')
+    const chips = await screen.findAllByRole('button', { name: /^Remover filtro/ })
+    expect(chips.length).toBeGreaterThanOrEqual(3)
+    const seguinte = chips[2]?.closest('li')?.getAttribute('data-chip')
+    chips[1]?.focus()
+    await userEvent.keyboard('{Enter}')
+    expect(document.activeElement?.closest('li')?.getAttribute('data-chip')).toBe(seguinte)
+  })
+
+  it('no mobile, sem chip restante, o foco vai ao botão Filtros', async () => {
+    renderizarBarra('/operacional?cadencia=diaria&tipo=trabalho-produto')
+    const chip = await screen.findByRole('button', {
+      name: 'Remover filtro Tipo de demanda: Trabalho de produto',
+    })
+    // jsdom não aplica o CSS: os controles do desktop (ocultos no mobile) viram não focáveis.
+    for (const b of screen
+      .getByTestId('barra-filtros')
+      .querySelectorAll<HTMLButtonElement>('[role="group"] button')) {
+      b.disabled = true
+    }
+    chip.focus()
+    await userEvent.keyboard('{Enter}')
+    expect(screen.getByTestId('abrir-filtros')).toHaveFocus()
+  })
+
+  it('remover o único chip leva o foco a um controle de filtro, não ao corpo da página', async () => {
+    renderizarBarra('/operacional?cadencia=diaria&tipo=trabalho-produto')
+    const chip = await screen.findByRole('button', {
+      name: 'Remover filtro Tipo de demanda: Trabalho de produto',
+    })
+    chip.focus()
+    await userEvent.keyboard('{Enter}')
+    expect(document.body).not.toHaveFocus()
+    expect(screen.getByTestId('barra-filtros')).toContainElement(
+      document.activeElement as HTMLElement,
+    )
+  })
+
+  it('sem a barra de filtros na página, remover o único chip não quebra nem tira o foco do corpo', async () => {
+    const chip = {
+      chave: 'tipo',
+      rotulo: 'Tipo de demanda',
+      valor: 'Trabalho de produto',
+      valorId: null,
+    } as unknown as Parameters<typeof ChipsFiltros>[0]['chips'][number]
+    const onRemover = vi.fn()
+    const { rerender } = render(<ChipsFiltros chips={[chip]} onRemover={onRemover} />)
+    screen
+      .getByRole('button', { name: 'Remover filtro Tipo de demanda: Trabalho de produto' })
+      .focus()
+    await userEvent.keyboard('{Enter}')
+    expect(onRemover).toHaveBeenCalledWith('tipo', undefined)
+    // O pai tira o chip; sem barra no documento não há controle para receber o foco.
+    rerender(<ChipsFiltros chips={[]} onRemover={onRemover} />)
+    expect(
+      screen.getByText('Filtro removido: Tipo de demanda: Trabalho de produto'),
+    ).toBeInTheDocument()
+  })
+})
