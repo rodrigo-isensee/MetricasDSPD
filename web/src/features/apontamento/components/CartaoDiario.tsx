@@ -24,6 +24,8 @@ const ESTILO_FAIXA: Record<FaixaDiario, React.CSSProperties | undefined> = {
   '4h-a-8h': { background: 'var(--rampa-3)', color: 'var(--rampa-3-fg)' },
   'mais-de-8h': { background: 'var(--rampa-5)', color: 'var(--rampa-5-fg)' },
 }
+/** Sinal que não depende de cor nem de borda: o dia não útil sem apontamento leva um traço (K-672). */
+const MARCA_NAO_UTIL = '–'
 const SEMANA = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb']
 const diaDaSemana = (iso: string) => SEMANA[new Date(`${iso}T00:00:00Z`).getUTCDay()]
 
@@ -54,8 +56,10 @@ function LegendaMapa({ limite }: { limite: number }) {
       <li className="inline-flex items-center gap-1.5">
         <span
           aria-hidden="true"
-          className="inline-block size-4 rounded-sm border border-borda bg-superficie-2"
-        />
+          className="inline-flex size-4 items-center justify-center rounded-sm border border-borda bg-superficie-2 leading-none text-texto-2"
+        >
+          {MARCA_NAO_UTIL}
+        </span>
         Fim de semana ou feriado
       </li>
       <li className="inline-flex items-center gap-1.5">
@@ -208,6 +212,11 @@ function Mapa({
                       )}
                     >
                       {c ? fmtNumero(c.segundos / 3600, 1) : ''}
+                      {neutro && (
+                        <span aria-hidden="true" data-marca="nao-util" className="text-texto-2">
+                          {MARCA_NAO_UTIL}
+                        </span>
+                      )}
                       {c?.atipico && (
                         <>
                           <Icone nome="alerta" className="absolute right-0 top-0 size-3" />
