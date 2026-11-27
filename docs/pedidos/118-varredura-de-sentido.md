@@ -548,6 +548,7 @@
 - E6.473 (node-backend): W2-B3 back do T7 e da reincidência (K-704, K-696, K-755, K-765), empilhado no fim da cadeia do grupo 0.11.0.
 - E6.474 (node-backend): a ponta da cadeia do grupo 0.11.0 (PN-4, que contém K-663, K-728 e K-741) junta a develop com o BA já squashado.
 - E6.475 (tech-lead): revalida o review do merge da develop na ponta da cadeia do grupo 0.11.0.
+- E6.476 (agile-coach): conciliação da Entrada e de Em andamento com as develops e as homologs (pedido do dono de 15:35, item 1).
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -603,6 +604,7 @@ DECISÃO DO DONO (2026-11-26 22:05): K-750, dono 26/11 22:04 via assistente: a d
 ORDEM DO DONO (2026-11-27 07:54): "Ordem do dono 27/11 ~07:50 via assistente: meta nova, os 99 cartões na HML até 12h; os desenvolvimentos nunca param; acabou o sinal de lote (agentes rodam os testes que precisarem, paralelismo máximo); back por merge individual de cada aprovado, sem lote integrado; front segue no ciclo de lote; priorizar pacotes de cartões pequenos por branch." · cartão: E5
 DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: prazo que some e volta com outra data conta 1 replanejamento (P-K758-1) → "K-758 = a" · atributos: confere=rapido; forge=0.47.19
 DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o número interno só quando o nome é único; repetido vira Em andamento (1) e (2) (P-K762-1) → "K-762 = a" · atributos: confere=rapido; forge=0.47.19
+DECISÃO DO DONO (2026-11-27 15:36): ritmo do dono às 15:35, pelo assistente → "PEDIDO DO DONO para acelerar (zerar ate meia-noite; estamos em ~8 cartoes/h, precisamos de ~16/h), nesta ordem: 1) AGORA, conciliacao da Entrada e de Em andamento com origin/develop, gitlab-front/develop e as homologs: cartao ja entregue vai para Pronto com a evidencia, como nas conciliacoes de 04:00 e 20/11; atualize o quadro com a contagem nova. 2) Grupos de versao: item que atrasar mais de 30 min passa para o grupo seguinte, o grupo sobe com o que esta pronto. 3) Revisao e QA: mais agentes so de revisao (leve); testes pesados ate 4 ao mesmo tempo enquanto a carga estiver abaixo de 8. 4) Pacotes pequenos (1 a 3 cartoes) mandados assim que prontos. 5) Bloqueados e o que depende do Acelerato ou da infraestrutura: registre o motivo e nao gaste agentes neles hoje. Atualize o quadro a cada subida." · atributos: confere=rapido; forge=0.47.19
 
 ## Histórico
 - 2026-11-26 13:42: pedido aberto pela ordem do dono; cartão K-669; E1.1 (software-architect) a disparar.
@@ -1641,3 +1643,6 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 15:31: brief selado docs/briefs/118-varredura-de-sentido-node-backend-93.md dc380316f3a94070667136cbad360776e4f5ab540dc2f1d9535753e62d8dccb2
 - 2026-11-27 15:31: Portão 15:31: K-728 em conflito com a develop depois do squash do BA (a cadeia não sobrevive ao squash). Decisão do Jarvis: o resto do grupo 0.11.0 entra pela ponta da cadeia (PN-4, que contém K-663, K-728 e K-741); E6.474 junta a develop nela; o assistente tira os outros três da fila.
 - 2026-11-27 15:33: Portão 15:33: W2-F7 parte 1 verde e na develop do front (!218 c9ea8353): o front passa aos pacotes 0.10.0 com K-751, K-753, K-616 e o filtro de tipo pelo nome real.
+- 2026-11-27 15:35: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-158.md 24655d0a180f87e6a53b004ab3932a35b907beee0ae036f4262a7f4c346fbceb
+- 2026-11-27 15:36: brief selado docs/briefs/118-varredura-de-sentido-agile-coach-22.md c68553c7b2177f7b6a13ee99ed1eff6b6a8d8d80b91c05a5871ed3e09a7875aa
+- 2026-11-27 15:36: E6.474 ponta do grupo 0.11.0 com a develop (9172576f6); revalidação E6.475; o assistente deixou só o PN-4 na fila (o K-663 terminava o retry). Front publicado 15:35 (deploy 9738) com W2-F8, W2-F5 e W2-F7 parte 1 (deploy refeito depois da falha do runner). E6.476 conciliação do quadro (pedido do dono de 15:35). Regra de teste pesado subiu para 4 com carga abaixo de 8.
