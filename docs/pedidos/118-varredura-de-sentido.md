@@ -1852,3 +1852,4 @@ DECISÃO DO DONO (2026-11-27 16:22): resposta do dono à pergunta das 16:18, pel
 - 2026-11-27 16:57: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-179.md 068cf2ebe4208b5ddb2489bd33123e46e6cef21ffd31dcc9208245fb9b437b3b
 - 2026-11-27 16:57: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-154.md ace9790222579a375dcf6fd11edd4aeb478da51422102c8c087d9392c2547e71
 - 2026-11-27 16:57: E6.542 W3-9 entregue (K-617 regex sem o todo zero, mantendo zeros à esquerda; K-556 guarda que segue os helpers); portões E6.549 e E6.550.
+- 2026-11-27 17:00: 16:59 sessão reiniciada pela troca de conta do dono; os 8 agentes em curso foram relançados como RETOMADA com os mesmos briefs: E6.543 W3-10, E6.546 grupo 0.13.0, E6.547 e E6.548 (tela do K-600 e tendência), E6.544 e E6.545 (K-750), E6.549 e E6.550 (W3-9).
