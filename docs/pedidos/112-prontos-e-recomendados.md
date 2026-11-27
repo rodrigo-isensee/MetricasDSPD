@@ -571,6 +571,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.583 (software-architect): volta da ADR 0041 (retomada da carga com a mesma versão do coletor).
 - E1.584 (tech-lead): commit e revalidação da ADR 0041.
 - E1.585 (security-engineer): revalidação de segurança da ADR 0041.
+- E1.586 (node-backend): K-757 L1, coletor lê a lista block_times reduzida.
 - E2.70 (devops-engineer): parecer de devops do K-371 (apagar o pre-push.local sem uso) na branch do K-309.
 - E2.71 (software-architect): K-237, anexar ao repositório a forma do bloqueio na API do BusinessMap a partir da saída do spike de 26/11 12:53.
 - E2.73 (tech-lead): review do K-583.
@@ -649,6 +650,7 @@ DECISÃO DO DONO (2026-11-26 09:54): Dono 26/11 09:55 via assistente: branches a
 DECISÃO DO DONO (2026-11-26 22:05): P-112-L5-1 (K-529), dono 26/11 22:04 via assistente: o PROC (4.1.1, p. 9) e o briefing (§3.4, linha 94) definem a exceção de SLA por chamado, campo personalizado Sim/Não Exceção de SLA por registro posterior; a análise 099 (linha 71) diz que o campo ainda não existe no Acelerato (WS4). Valem 1a com esse campo se a consulta D-2 mostrar que ele existe; se não existir, a tela diz que a exceção ainda não é medida e o dono é avisado. → "o documento de processo responde; se nao, 1c" · atributos: confere=seguro; forge=0.47.18
 DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: ler o bloqueio pela lista block_times da mesma consulta, com nova ADR e data marcada → "K-757 = a" · atributos: confere=rapido; forge=0.47.19
 DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: o botão diz o nome da seção, ex. Mostrar métricas da seção Fluxo (P-K510-1) → "K-510 = a" · atributos: confere=rapido; forge=0.47.19
+PERGUNTA AO DONO (2026-11-27 11:03): tipo=vale-o-achado → "P-K757-1, desde quando contar o histórico de bloqueios pela lista block_times: 1a) desde 01/11/2026, como hoje; 1b) [recomendo] desde 01/01/2025, sem dado de pessoa (lista reduzida)"
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -2346,3 +2348,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-27 10:34: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-52.md 706fc4c265e3be90ea7528b318d47fd977e0863598fcd274360a5491346aff0a
 - 2026-11-27 10:37: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-200.md 9301afbc97f161d07475b358015a63579652d9d6c8c6bcbb16cd3f95106b9d19
 - 2026-11-27 10:37: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-50.md 1204d449b1cc8bea06d4e3bbf2318c2556ee038f75a9fda86a64460b5595bffd
+- 2026-11-27 11:18: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-88.md 6804523979bdade700de3e5a14e4d1980552e2de1a060bba269839a437a235ce
