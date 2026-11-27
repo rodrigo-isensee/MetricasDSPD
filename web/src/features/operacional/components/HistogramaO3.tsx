@@ -7,8 +7,30 @@ import { fmtDiasUteis, fmtInteiro } from '@/lib/formatar'
 type Classe = ResultadoO3['classes'][number]
 type Valor = { p50: number; p85: number; p95: number }
 
+const CASAS_MAX = 4
+
 const traco = (n: PercentilPublicado): MarcaNaCategoria['traco'] =>
   REGUA.find((r) => r.nivel === n)?.traco === 'tracejado' ? 'tracejado' : 'solido'
+
+/**
+ * Rótulo do percentil. O servidor trunca para achar a faixa (11,6 cai em 9-11); o inteiro arredondado
+ * (12) cairia em outra faixa. Nesse caso o rótulo ganha casas decimais, até o número formatado caber na faixa; a faixa é sempre a do servidor.
+ */
+function rotuloDoValor(
+  faixas: { rotulo: string; min: number; max: number | null }[],
+  valor: number,
+  doServidor: string,
+): string {
+  const f = faixas.find((x) => x.rotulo === doServidor)
+  const cabe = (casas: number) => {
+    if (!f) return true
+    const v = Math.round(valor * 10 ** casas) / 10 ** casas
+    return v >= f.min && (f.max === null || v < f.max + 1)
+  }
+  let casas = 0
+  while (casas < CASAS_MAX && !cabe(casas)) casas += 1
+  return fmtDiasUteis(valor, casas)
+}
 
 /** Histograma do O3 de UM tipo. Faixas e a faixa de cada linha vêm do servidor; aqui só se desenha (CA-11). */
 export function HistogramaO3({ classe: c, valor }: { classe: Classe; valor: Valor | undefined }) {
@@ -32,7 +54,7 @@ export function HistogramaO3({ classe: c, valor }: { classe: Classe; valor: Valo
     linhas && valor
       ? (['p50', 'p85'] as const).map((n) => ({
           categoria: linhas[n],
-          rotulo: `${NIVEIS_PERCENTIL[n].nome}: ${fmtDiasUteis(valor[n], 0)}`,
+          rotulo: `${NIVEIS_PERCENTIL[n].nome}: ${rotuloDoValor(faixas, valor[n], linhas[n])}`,
           traco: traco(n),
         }))
       : []

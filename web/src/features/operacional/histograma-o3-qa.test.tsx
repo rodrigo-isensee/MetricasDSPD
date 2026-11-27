@@ -114,6 +114,72 @@ describe('O3 histograma: bordas (QA K-594 F3)', () => {
     )
   })
 
+  // K-684 (118 S1-C4): o servidor posiciona pelo valor cru (11,6 cai em 9-11); o rótulo ganha uma casa.
+  const FAIXAS_K684 = [
+    { rotulo: '6-8', de: 6, ate: 8, contagem: 5 },
+    { rotulo: '9-11', de: 9, ate: 11, contagem: 80 },
+    { rotulo: '12-14', de: 12, ate: 14, contagem: 52 },
+    { rotulo: '15+', de: 15, ate: null, contagem: 3 },
+  ]
+  const tabelaK684 = async (
+    p: { p50: number; p85: number; p95: number },
+    l: Record<string, string>,
+  ) => {
+    const el = await abrir([
+      classe('Melhoria', 21, ok(21, { ...p, media: 8 }), {
+        faixasDias: FAIXAS_K684,
+        faixasDasLinhas: { p50: l.p50 as string, p85: l.p85 as string, p95: l.p95 as string },
+      }),
+    ])
+    await userEvent.click(
+      within(el).getAllByRole('button', { name: 'Ver como tabela' })[0] as HTMLElement,
+    )
+    return el
+  }
+  it.each([
+    ['11,6 mostra 11,6 e fica em 9-11', 11.6, '9-11', '11,6 dias úteis'],
+    ['11,96 mostra 11,96 e fica em 9-11', 11.96, '9-11', '11,96 dias úteis'],
+    ['11,995 mostra 11,995 e fica em 9-11', 11.995, '9-11', '11,995 dias úteis'],
+    ['11,4 mostra 11', 11.4, '9-11', '11 dias úteis'],
+    ['11 exato mostra 11', 11, '9-11', '11 dias úteis'],
+    ['12 exato mostra 12 em 12-14', 12, '12-14', '12 dias úteis'],
+  ])('K-684 %s', async (_nome, p85, faixa, texto) => {
+    const el = await tabelaK684({ p50: 7, p85, p95: 15 }, { p50: '6-8', p85: faixa, p95: '15+' })
+    const linha = await within(el).findByRole('row', { name: new RegExp(`^${faixa}`) })
+    expect(linha.textContent).toContain(`Prazo seguro: ${texto}`)
+  })
+
+  it('K-684 11,6 mantém a cauda em 12-14 (52 itens) e a marca em 9-11', async () => {
+    const el = await tabelaK684(
+      { p50: 7, p85: 11.6, p95: 15 },
+      { p50: '6-8', p85: '9-11', p95: '15+' },
+    )
+    const l9 = await within(el).findByRole('row', { name: /^9-11/ })
+    const l12 = await within(el).findByRole('row', { name: /^12-14/ })
+    expect(l9.textContent).toContain('Prazo seguro')
+    expect(l12.textContent).not.toContain('Prazo seguro')
+    expect(l12.textContent).toContain('Demoraram mais que o prazo seguro')
+  })
+
+  it('K-684 faixa aberta da cauda: P85 em 15+ mostra inteiro', async () => {
+    const el = await tabelaK684(
+      { p50: 7, p85: 16.4, p95: 17.2 },
+      { p50: '6-8', p85: '15+', p95: '15+' },
+    )
+    const l = await within(el).findByRole('row', { name: /^15\+/ })
+    expect(l.textContent).toContain('16 dias úteis')
+  })
+
+  it('K-684 P50 e P85 na mesma faixa mostram cada um o seu rótulo', async () => {
+    const el = await tabelaK684(
+      { p50: 11.6, p85: 11.7, p95: 15 },
+      { p50: '9-11', p85: '9-11', p95: '15+' },
+    )
+    const l = await within(el).findByRole('row', { name: /^9-11/ })
+    expect(l.textContent).toContain('11,6 dias úteis')
+    expect(l.textContent).toContain('11,7 dias úteis')
+  })
+
   it('QA-05 marca fora das faixas: não inventa marca nem cauda e não quebra o cartão', async () => {
     const el = await abrir([
       classe('Melhoria', 21, ok(21, { p50: 4, p85: 7, p95: 12, media: 6 }), {
