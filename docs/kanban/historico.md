@@ -1123,3 +1123,32 @@ Append-only. Uma linha por movimento de cartão.
 | 2026-11-27T15:44:47-03:00 | K-599 | Entrada | Bloqueado | infraestrutura: falta rodar o comando do L3 na homolog e conferir com a consulta QB (dono ou DevOps); item 5 do pedido do dono 27/11 15:35; origem Entrada; E6.476 · custo do trecho: 4173452935 tokens |
 | 2026-11-27T15:46:59-03:00 | K-615 | Entrada | Bloqueado | cota da API do BusinessMap (550 por hora) e destrave de infraestrutura; item 5 do pedido do dono 27/11 15:35; origem Entrada; E6.476 · custo do trecho: lacuna |
 | 2026-11-27T15:47:00-03:00 | K-722 | Entrada | Bloqueado | infraestrutura: medir a API real exige o ambiente com banco; item 5 do pedido do dono 27/11 15:35; origem Entrada; E6.476 · custo do trecho: lacuna |
+| 2026-11-27T15:52:53-03:00 | K-706 | Code review | Pronto | na homolog do back 27/11 15:50 (deploy 9739, 037a0d7c, pacotes 0.11.0, grupo 0.11.0): BA (!319 bc55451f); E6.484 · custo total: lacuna |
+| 2026-11-27T15:52:54-03:00 | K-712 | Code review | Pronto | na homolog do back 27/11 15:50 (deploy 9739, 037a0d7c, pacotes 0.11.0, grupo 0.11.0): BA (!319 bc55451f); E6.484 · custo total: lacuna |
+| 2026-11-27T15:52:54-03:00 | K-728 | Code review | Pronto | na homolog do back 27/11 15:50 (deploy 9739, 037a0d7c, pacotes 0.11.0, grupo 0.11.0): PN-4 (!321 3cb6de5a); E6.484 · custo total: lacuna |
+| 2026-11-27T15:52:54-03:00 | K-741 | Code review | Pronto | na homolog do back 27/11 15:50 (deploy 9739, 037a0d7c, pacotes 0.11.0, grupo 0.11.0): PN-4 (!321 3cb6de5a); o front já estava na homolog do front de 10:28; E6.484 · custo total: lacuna |
+| 2026-11-27T15:52:55-03:00 | K-707 | Code review | Pronto | na homolog do back 27/11 15:50 (deploy 9739, 037a0d7c, pacotes 0.11.0, grupo 0.11.0): PN-4 (!321 3cb6de5a); E6.484 · custo total: lacuna |
+| 2026-11-27T15:52:55-03:00 | K-648 | Entrada | Pronto | na homolog do front 27/11 15:35 (deploy 9738): W2-F8 (!216 99938495); E6.484 · custo total: lacuna |
+| 2026-11-27T15:52:55-03:00 | K-787 | Entrada | Pronto | na homolog do front 27/11 15:35 (deploy 9738): W2-F8 (!216 99938495); E6.484 · custo total: lacuna |
+| 2026-11-27T15:52:55-03:00 | K-780 | Entrada | Pronto | na homolog do front 27/11 15:35 (deploy 9738): W2-F5 (!217 9efa73ed); E6.484 · custo total: lacuna |
+| 2026-11-27T15:52:56-03:00 | K-749 | Entrada | Pronto | na homolog do front 27/11 15:35 (deploy 9738): W2-F5 (!217 9efa73ed; âncora, foco e unidade do S1 pela decisão Q-099-11); E6.484 · custo total: lacuna |
+| 2026-11-27T15:52:56-03:00 | K-632 | Entrada | Pronto | na homolog do front 27/11 15:35 (deploy 9738): W2-F5 (!217 9efa73ed); E6.484 · custo total: lacuna |
+| 2026-11-27T15:52:57-03:00 | K-709 | Entrada | Pronto | na homolog do front 27/11 15:35 (deploy 9738): W2-F5 (!217; já estava na develop do front); E6.484 · custo total: lacuna |
+| 2026-11-27T15:52:57-03:00 | K-710 | Entrada | Pronto | na homolog do front 27/11 15:35 (deploy 9738): W2-F5 (!217; já estava na develop do front); E6.484 · custo total: lacuna |
+| 2026-11-27T15:52:58-03:00 | K-751 | Entrada | Pronto | na homolog do front 27/11 15:35 (deploy 9738): W2-F7 parte 1 (!218 c9ea8353); E6.484 · custo total: lacuna |
+| 2026-11-27T15:52:58-03:00 | K-753 | Entrada | Pronto | na homolog do front 27/11 15:35 (deploy 9738): W2-F7 parte 1 (!218 c9ea8353); E6.484 · custo total: lacuna |
+| 2026-11-27T15:52:59-03:00 | K-616 | Entrada | Pronto | na homolog do front 27/11 15:35 (deploy 9738): W2-F7 parte 1 (!218 c9ea8353); E6.484 · custo total: lacuna |
+| 2026-11-27T15:52:59-03:00 | K-769 | Entrada | Pronto | na homolog do front 27/11 14:49 (publicação com o K-769): review aprovado 6d59c91c, portão 14:46; E6.484 · custo total: lacuna |
+| 2026-11-27T15:52:59-03:00 | K-781 | Entrada | Pronto | na homolog do front 27/11 14:36 (publicação com W1-F2, FD e P12-5): W1-F2 (!210 e94512ab); E6.484 · custo total: lacuna |
+| 2026-11-27T15:53:00-03:00 | K-719 | Entrada | Pronto | na homolog do front 27/11 14:36 (publicação com W1-F2, FD e P12-5): W1-F2 (!210 e94512ab); E6.484 · custo total: lacuna |
+| 2026-11-27T15:53:38-03:00 | K-799 | — | Entrada | recomendados do Histórico do 118 desde 14:20; E6.484 |
+| 2026-11-27T15:53:55-03:00 | K-800 | — | Entrada | recomendado do Histórico do 118 desde 14:20 vira cartão; E6.484 |
+| 2026-11-27T15:53:55-03:00 | K-801 | — | Entrada | recomendado do Histórico do 118 desde 14:20 vira cartão; E6.484 |
+| 2026-11-27T15:53:56-03:00 | K-802 | — | Entrada | recomendado do Histórico do 118 desde 14:20 vira cartão; E6.484 |
+| 2026-11-27T15:53:56-03:00 | K-803 | — | Entrada | recomendado do Histórico do 118 desde 14:20 vira cartão; E6.484 |
+| 2026-11-27T15:53:57-03:00 | K-804 | — | Entrada | recomendado do Histórico do 118 desde 14:20 vira cartão; E6.484 |
+| 2026-11-27T15:53:57-03:00 | K-805 | — | Entrada | recomendado do Histórico do 118 desde 14:20 vira cartão; E6.484 |
+| 2026-11-27T15:53:57-03:00 | K-806 | — | Entrada | recomendado do Histórico do 118 desde 14:20 vira cartão; E6.484 |
+| 2026-11-27T15:53:58-03:00 | K-807 | — | Entrada | recomendado do Histórico do 118 desde 14:20 vira cartão; E6.484 |
+| 2026-11-27T15:53:58-03:00 | K-808 | — | Entrada | recomendado do Histórico do 118 desde 14:20 vira cartão; E6.484 |
+| 2026-11-27T15:53:59-03:00 | K-809 | — | Entrada | recomendado do Histórico do 118 desde 14:20 vira cartão; E6.484 |
