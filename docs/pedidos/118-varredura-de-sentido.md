@@ -484,6 +484,8 @@
 - E6.409 (security-engineer): revalida a segurança do K-600 back depois da volta E6.403.
 - E6.410 (tech-lead): revalida o review da cadeia da tela do K-600 (L5a a L5b3b) nos pacotes 0.9.2.
 - E6.411 (qa-engineer): revalida o QA da cadeia da tela do K-600 (L5a a L5b3b) nos pacotes 0.9.2.
+- E6.412 (qa-engineer): revalidação do QA do W1-F2 depois da última volta E6.377.
+- E6.413 (react-frontend): volta única de FD (A4) e P12-5 (A3) com a develop do front atual.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1444,3 +1446,6 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 14:05: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-140.md 362e1a9c20a0cb46820ac0afb280dcb846f196da01a0e84ecd52f0215446a466
 - 2026-11-27 14:05: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-123.md 8355894fbcc40493a94634283043dc7051b4fd6701b349dc9024f89a6b2c97d3
 - 2026-11-27 14:05: E6.403 volta do K-600 back entregue (044c87175); revalidação dos três portões E6.407 a E6.409. E6.388 cadeia da tela do K-600 nos pacotes 0.9.2 (L5a d4044320 a L5b3b ac1d13d0, outro repositório; tipo do filtro por idDoTipo em 5 arquivos fora do apontamento); revalidação E6.410 e E6.411. Assistente propôs publicar 0.10.0 e 0.11.0 juntas; o Jarvis preferiu a 0.10.0 antes, sozinha.
+- 2026-11-27 14:06: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-124.md ce925ce95c555eacd45741b03b73ef23dc6620332ac7e6a1ec49868561b7bbd0
+- 2026-11-27 14:06: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-80.md 59a25d79baedc8bca392ce34a9388f9be7d6b4e9cfcae287fdfbe8a300e59c1b
+- 2026-11-27 14:07: E6.377 última volta do W1-F2 entregue (51ed57d5, outro repositório; espera por condição, mutante cai 10 de 10); QA E6.412. E6.398 review: FD reprovado (A4, juntar a develop do front com o K-756 e tirar a frase que o contradiz) e P12-5 reprovado (A3, o merge desfez o K-677: e saem 1 está errado, volta e sai 1); volta única E6.413.
