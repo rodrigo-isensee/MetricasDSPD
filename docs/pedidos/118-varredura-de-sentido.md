@@ -574,6 +574,8 @@
 - E6.499 (qa-engineer): revalida o QA do grupo 0.12.0 só no dominio-businessmap.pg.
 - E6.500 (software-architect): K-627, desenho da visão diária por pessoa na aba Apontamento (exceção da linha 16 do CLAUDE.md, decisão do dono de 27/11).
 - E6.501 (ux-designer): K-627, especificação da visão diária por pessoa na aba Apontamento.
+- E6.502 (tech-lead): code review do W3-1 (K-686).
+- E6.503 (qa-engineer): QA do W3-1 (K-686).
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1723,3 +1725,6 @@ DECISÃO DO DONO (2026-11-27 16:05): respostas do dono às 12:30 ao dono-devops-
 - 2026-11-27 16:09: brief selado docs/briefs/118-varredura-de-sentido-software-architect-12.md 60a59bf09c31cb2e69dbba373bf113221a6ac7bbb17d0b24d780181eb8680362
 - 2026-11-27 16:09: brief selado docs/briefs/118-varredura-de-sentido-ux-designer-26.md 588da69c2aa6f08b78e52ca0723e07fb926cc3d045e46601b85821c16efd26ea
 - 2026-11-27 16:09: K-627: a exceção da aba Apontamento já estava no CLAUDE.md (linha 16, decisão de 01/11); o assistente acrescentou a visão diária por pessoa (decisão de 27/11, !325 3edf930f6). ERRO-JARVIS: eu disse ao dono que a regra barrava, sem ler a exceção existente. Discovery: E6.500 arquiteto e E6.501 UX. E6.488 review da integração 0.12.0 aprovado (cda202d7f); volta E6.498 do A1 do QA.
+- 2026-11-27 16:10: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-165.md 3024251e80615f48859db7ae2a189c4db3d6cfd3069eaafbe0b5af0bce666ccb
+- 2026-11-27 16:10: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-140.md f9789e9c65b92ffbc6ac37334a9062f1bd314199de36b40f285eddf531a27b6e
+- 2026-11-27 16:10: E6.491 W3-1: K-686 entregue (b54c7dfb6, campo semLimite no O1 da Visão geral); portões E6.502 e E6.503. K-734 parado: pergunta ao dono enviada (bloco Estratégico da Visão geral com os indicadores de dado real, só informativos, recomendação a). Front publicado 16:06 com o W2-F9 (deploy 9745).
