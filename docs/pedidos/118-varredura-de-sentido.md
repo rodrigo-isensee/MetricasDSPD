@@ -1770,3 +1770,4 @@ DECISÃO DO DONO (2026-11-27 16:22): resposta do dono à pergunta das 16:18, pel
 - 2026-11-27 16:25: E6.502 review do W3-1 aprovado (65207da0b); volta E6.516 com o A1 do QA, o A1 do review e o K-734 (decisão do dono = a).
 - 2026-11-27 16:25: brief selado docs/briefs/118-varredura-de-sentido-node-backend-106.md d22fe31a92864955247fea18d0aa99193152e62ebf359108c7fc2b2d0a6889ab
 - 2026-11-27 16:25: E6.509 review do W3-6 reprovado só por formato (A1 prettier de testing.ts); volta E6.517; A2 recomendado vira cartão. E6.511 L0 do K-627: revisão 11 da ADR 0020 escrita, mas no checkout antigo do Jarvis (ADR na revisão 1); o tech-lead leva a seção para a ADR da develop junto com os docs do K-627, depois do parecer de segurança E6.513.
+- 2026-11-27 16:26: E6.514 QA do grupo 0.12.0 aprovado (5abaf2799; dominio-businessmap.pg 8 de 8). Grupo 0.12.0 mandado ao assistente num MR só (chore/118-grupo-0120). Depois da publicação: front da tela do K-600 e do K-750.
