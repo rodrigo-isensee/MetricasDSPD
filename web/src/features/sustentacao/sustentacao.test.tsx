@@ -396,11 +396,11 @@ describe('nota de fora do fluxo (pedido 105, D2)', () => {
   it('mostra quantos chamados ficaram fora da métrica, no singular e no plural, e some com zero', () => {
     const { rerender } = render(<NotaForaDoFluxo n={1} testid="nota" />)
     expect(screen.getByTestId('nota')).toHaveTextContent(
-      '1 chamado ficou fora desta métrica: é de outro fluxo, não tem fluxo ou tem mais de um. Ela vale só para os cinco fluxos do PROC.',
+      '1 chamado ficou fora desta métrica: é de outro fluxo, não tem fluxo ou tem mais de um. A métrica vale só para os cinco fluxos do PROC (o procedimento de gestão de incidentes de sistemas).',
     )
     rerender(<NotaForaDoFluxo n={1234} testid="nota" />)
     expect(screen.getByTestId('nota')).toHaveTextContent(
-      '1.234 chamados ficaram fora desta métrica: são de outro fluxo, não têm fluxo ou têm mais de um. Ela vale só para os cinco fluxos do PROC.',
+      '1.234 chamados ficaram fora desta métrica: são de outro fluxo, não têm fluxo ou têm mais de um. A métrica vale só para os cinco fluxos do PROC (o procedimento de gestão de incidentes de sistemas).',
     )
     rerender(<NotaForaDoFluxo n={0} testid="nota" />)
     expect(screen.queryByTestId('nota')).toBeNull()
@@ -411,11 +411,11 @@ describe('nota de fora do fluxo (pedido 105, D2)', () => {
       'A métrica conta todos os tipos de chamado (incidente, requisição e outros), abertos ou encerrados no período, por isso o total deste cartão pode passar do número de incidentes.'
     const { rerender } = render(<NotaForaDoFluxo n={5} testid="nota" variante="s7" />)
     expect(screen.getByTestId('nota')).toHaveTextContent(
-      `5 chamados ficaram fora desta métrica: são de outro fluxo, não têm fluxo ou têm mais de um. Ela vale só para os cinco fluxos do PROC. ${frase}`,
+      `5 chamados ficaram fora desta métrica: são de outro fluxo, não têm fluxo ou têm mais de um. A métrica vale só para os cinco fluxos do PROC (o procedimento de gestão de incidentes de sistemas). ${frase}`,
     )
     rerender(<NotaForaDoFluxo n={1} testid="nota" variante="s7" />)
     expect(screen.getByTestId('nota')).toHaveTextContent(
-      `1 chamado ficou fora desta métrica: é de outro fluxo, não tem fluxo ou tem mais de um. Ela vale só para os cinco fluxos do PROC. ${frase}`,
+      `1 chamado ficou fora desta métrica: é de outro fluxo, não tem fluxo ou tem mais de um. A métrica vale só para os cinco fluxos do PROC (o procedimento de gestão de incidentes de sistemas). ${frase}`,
     )
   })
 

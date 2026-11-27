@@ -86,6 +86,21 @@ describe('leitura dos filtros de fluxo', () => {
       expect(r.invalidos).toEqual([])
     })
 
+    it('W2-F7 A5: id de opção em maiúsculas vale pela URL em minúsculas e vira o nome da opção', () => {
+      const maiusculas = {
+        dominio: 'businessmap',
+        equipes: [],
+        tipos: [
+          { id: 'Projeto-Especial', nome: 'Projeto especial' },
+          { id: 'melhoria', nome: 'Melhoria' },
+        ],
+        sistemas: [],
+      } as unknown as OpcoesFiltro
+      const r = lerFluxo(P('tipo=projeto-especial'), maiusculas, '12s')
+      expect(r.filtros.tipo).toEqual(['Projeto especial'])
+      expect(r.invalidos).toEqual([])
+    })
+
     it('o nome real também vale, sem diferenciar maiúsculas, e não repete o tipo se id e nome vierem juntos', () => {
       const r = lerFluxo(P('tipo=Trabalho de produto,trabalho-de-produto,melhoria'), reais, '12s')
       expect(r.filtros.tipo).toEqual(['Trabalho de produto', 'Melhoria'])

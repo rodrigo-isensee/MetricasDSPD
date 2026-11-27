@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { MockFonteMetricas } from '../mock/MockFonteMetricas'
 import { HttpFonteMetricas } from './HttpFonteMetricas'
 
-// QA do F1 (K-594, pedido 113): o front no pin 0.6.0 aceita a resposta do estado das coletas do back 0.6.0
+// QA do F1 (K-594, pedido 113, renomeado no 118 W2-F9): o front no pin atual aceita a resposta do estado das coletas do back
 // (foraDoRecorte preenchido ou null; K-598) e o O22 com foraDoCalculo (K-545), pelos schemas do próprio pacote.
 const json = (corpo: unknown) =>
   new Response(JSON.stringify(corpo), {
@@ -13,7 +13,7 @@ const json = (corpo: unknown) =>
   })
 const FLUXO = { equipe: [], tipo: [], sistema: [], periodo: { tipo: '12s' as const } }
 
-describe('contrato 0.6.0: estado das coletas', () => {
+describe('contrato atual (0.10.0): estado das coletas', () => {
   it('o pin do web é o 0.10.0 exato e o instalado é o 0.10.0', () => {
     const lido = (c: string) =>
       JSON.parse(readFileSync(c, 'utf8')) as {
@@ -27,7 +27,7 @@ describe('contrato 0.6.0: estado das coletas', () => {
   it.each([
     ['preenchido', { chamados: 7, medidoEm: '2026-11-24T10:00:00-03:00' }],
     ['null', null],
-  ])('foraDoRecorte %s do back 0.6.0 é aceito e chega intacto', async (_n, fora) => {
+  ])('foraDoRecorte %s do back é aceito e chega intacto', async (_n, fora) => {
     const base = await new MockFonteMetricas({ latenciaMs: 0 }).estadoColeta('acelerato')
     const corpo = { ...base, foraDoRecorte: fora }
     const http = new HttpFonteMetricas({ fetchImpl: vi.fn().mockResolvedValue(json(corpo)) })
@@ -74,7 +74,7 @@ describe('contrato 0.6.0: estado das coletas', () => {
   })
 })
 
-describe('contrato 0.6.0: O22 com foraDoCalculo', () => {
+describe('contrato atual (0.10.0): O22 com foraDoCalculo', () => {
   it.each([
     ['preenchido', { leituraIncompleta: 3, origemPendente: 2 }],
     ['ausente', undefined],

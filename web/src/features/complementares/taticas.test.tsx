@@ -1,5 +1,6 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { useQueryClient } from '@tanstack/react-query'
 import { describe, expect, it, vi } from 'vitest'
 import { MOTIVOS_FORNECEDOR } from '@metricas-dspd/contratos'
 import type {
@@ -353,6 +354,55 @@ describe('T11: abas de tipo vêm das opções (097 K-295, E4.35)', () => {
         .getAllByRole('tab')
         .map((a) => a.textContent),
     ).toEqual(['Todos os tipos', 'Requisição', 'Nome Real'])
+  })
+
+  it('W2-F7 A4: tipo escolhido sem aba de mesmo nome nas opções novas segue pelo id do tipo (idDoTipo)', async () => {
+    class FonteTiposMutavel extends FonteEspia {
+      tipos: { id: string; nome: string }[] = [{ id: 'xyz', nome: 'Nome Real' }]
+      constructor() {
+        super({ T11: dto })
+      }
+      override async opcoesFiltro<D extends Dominio>(
+        dominio: D,
+      ): Promise<Extract<OpcoesFiltro, { dominio: D }>> {
+        const real = await super.opcoesFiltro(dominio)
+        return real.dominio === 'businessmap' ? { ...real, tipos: [...this.tipos] } : real
+      }
+    }
+    const fonte = new FonteTiposMutavel()
+    function Recarregar() {
+      const qc = useQueryClient()
+      return (
+        <button
+          type="button"
+          onClick={() => void qc.invalidateQueries({ queryKey: ['opcoes-filtro'] })}
+        >
+          Recarregar opções
+        </button>
+      )
+    }
+    const el = await abrir(
+      'T11',
+      <>
+        <CartaoT11 filtros={FILTROS_FLUXO} />
+        <Recarregar />
+      </>,
+      fonte,
+    )
+    const u = userEvent.setup()
+    await u.click(await within(el).findByRole('tab', { name: 'Nome Real' }))
+    expect(within(el).getByRole('tab', { name: 'Nome Real' })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    )
+    // As opções novas trazem o tipo com o id igual ao nome escolhido e outro rótulo: a aba por nome não existe mais.
+    fonte.tipos = [{ id: 'Nome Real', nome: 'Outro Nome' }]
+    await u.click(screen.getByRole('button', { name: 'Recarregar opções' }))
+    await waitFor(() => expect(within(el).queryByRole('tab', { name: 'Nome Real' })).toBeNull())
+    expect(within(el).getByRole('tab', { name: 'Outro Nome' })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    )
   })
 
   it('sem tipos no dado, a aba única vem com a explicação', async () => {

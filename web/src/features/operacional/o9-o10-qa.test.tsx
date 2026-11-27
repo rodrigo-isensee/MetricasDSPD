@@ -170,7 +170,7 @@ describe('QA O9 (E18.41)', () => {
     )
     const el = await cartao('O9')
     expect(within(el).getByTestId('leitura-O9')).toHaveTextContent(
-      'Em Melhoria, o pedido leva 101 dias úteis do pedido à entrega (Tempo típico (P50)); 41 desde que o item saiu da fila (backlog); 7 desde que a equipe se comprometeu. Ou seja, 94 dos 101 dias passam antes do compromisso.',
+      'No tempo típico (P50) de Melhoria, o pedido leva 101 dias úteis do pedido à entrega; 41 desde que o item saiu da fila (backlog); 7 desde que a equipe se comprometeu. Ou seja, 94 dos 101 dias passam antes do compromisso.',
     )
     expect(within(el).queryByRole('img', { name: /mês a mês|Série mensal/i })).toBeNull()
     for (const [tipo, n] of [

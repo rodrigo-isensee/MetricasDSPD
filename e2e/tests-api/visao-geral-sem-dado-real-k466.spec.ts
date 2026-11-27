@@ -10,7 +10,7 @@ import { completarReferencia } from '../fixtures/referencia-completa'
 const MOTIVO_ESCALA =
   'escala da prioridade dos chamados não projetada (dim_chamado.escala_p); o dono roda o ac:reprojetar-escala'
 const FRASE_ESCALA =
-  'A escala de prioridade (P1 a P5) dos chamados ainda não foi calculada na base.'
+  'Ainda não foi calculada a prioridade (P1 a P5) de cada chamado; por isso esta parte ainda não mostra dados.'
 const INTERVALO = { inicio: '2026-07-18', fim: '2026-10-09' }
 const JANELA = { ...INTERVALO, unidade: 'semanas', quantidade: 12 }
 
