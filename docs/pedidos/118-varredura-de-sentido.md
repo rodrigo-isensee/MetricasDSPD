@@ -1298,3 +1298,10 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 12:50: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-122.md 0127711e1c5b6d8e90467ef7ca5a76c80436c97c36329a42d63e30075b31d986
 - 2026-11-27 12:50: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-111.md fecacdf2029272d05e5dc01682017886855c2b28a34f14201b592f0e0abe37a7
 - 2026-11-27 12:50: K-695 mesclado no back (!302, 3339008e). W1-F1 entregue (K-792 a2699bc2, K-698 40482e0b, K-715 97309542 em Recolhidos.tsx); review E6.358 e QA E6.359.
+- 2026-11-27 12:51: E6.354 QA do W1-B1 aprovado (6e609a793; mutações no filtro limite_wip_fluxo e na herança do O4 derrubam os testes). Aguarda o review E6.353.
+- 2026-11-27 12:51: E6.357 QA do W1-F3 aprovado (5b57d2b2); recomendados A1 (singular por substring), A2 (CelulaInsuficiente sem unidade) e A3 (concordância Foram concluídos 2 frentes em AmostraInsuficiente.tsx:75 e :83) viram cartão. Aguarda o review E6.356.
+- 2026-11-27 12:51: K-791 no portão do back (12:51).
+- 2026-11-27 12:53: K-791 mesclado no back (!303, a2ff0696). E6.356 review do W1-F3 aprovado (4f46ff5d); enviado ao portão do front; K-782 fecha, K-778 parcial (só o componente; o resto vai com o K-779); recomendados viram cartão (concordância Foram concluídos 2 frentes para a UX).
+- 2026-11-27 12:54: K-789 (regularidade B2) mesclado no back (!304, f464ce92). Do grupo 0.9.2 falta só o K668-B2.
+- 2026-11-27 12:54: E6.359 QA do W1-F1 aprovado (5168441d; e2e de toque 11 de 11; 5 mutantes mortos). Aguarda o review E6.358.
+- 2026-11-27 12:54: E6.355: K-610 docs aprovado (f070bd514) e K-731 desenho aprovado (6d2c587ef), enviados ao caminho rápido de docs; recomendados A1 e A2 do K-610 e A5 e A6 do K-731 viram cartão. K-731 lotes C1 e C2 liberados para código.
