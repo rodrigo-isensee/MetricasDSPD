@@ -174,7 +174,7 @@ const NUCLEO: readonly EntradaCatalogo[] = [
     painel: 'tatico',
     fonte: 'BusinessMap',
     granularidade: 'demanda',
-    meta: 'Razão entre 0,9 e 1,0 no acumulado do trimestre',
+    meta: 'Razão entre 0,9 e 1,0 no período escolhido',
   },
   {
     id: 'T5',

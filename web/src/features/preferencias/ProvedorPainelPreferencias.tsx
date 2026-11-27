@@ -143,6 +143,7 @@ export function ProvedorPainelPreferencias({
     [ocultos, lista, definir, definirSecaoAberta, painel],
   )
 
+  // O hash `#mais-metricas` (o do índice) só abre a seção, sem alvo: o navegador já rola até ela.
   // Link direto (`/operacional#o5`, vindo do catálogo): abre a seção e leva ao cartão. O hash de uma seção de
   // complementares (`#compl-sust-qualidade`, também o destino do redirecionador da antiga `/sustentacao`) abre a
   // seção e leva ao primeiro cartão dela.
@@ -153,8 +154,9 @@ export function ProvedorPainelPreferencias({
       (x) => x.grupo === 'complementar' && `compl-${x.secao}` === id,
     )
     // Sincroniza com a URL (sistema externo): abrir a seção é a reação ao hash.
+    if (id === 'mais-metricas') definirSecaoAberta(painel, true)
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (c?.grupo === 'complementar') irParaComplementar(id)
+    else if (c?.grupo === 'complementar') irParaComplementar(id)
     else if (secaoDeComplementares) {
       definirSecaoAberta(painel, true)
       setAlvo(id)

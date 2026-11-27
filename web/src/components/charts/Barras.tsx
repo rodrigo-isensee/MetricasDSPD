@@ -106,6 +106,11 @@ export interface AgruparBarras {
   unidade?: string
   /** `false` quando a medida por categoria não soma (taxa, mediana): corta nas 10 primeiras, sem Outros (CA-11). */
   somavel?: boolean
+  /**
+   * `true` quando a barra fixa no fim não é da população contada (ex.: "Sem projeto" entre os projetos): a frase
+   * dos 10 maiores não a soma ao total e diz à parte quanto ela tem.
+   */
+  fixasForaDaFrase?: boolean
 }
 
 export interface BarrasProps {
@@ -522,7 +527,10 @@ export function Barras({
     ? `${plano.outros.rotulo.replace(/^Outros \(/, 'Outros: ').replace(/\)$/, '')}, ${formatar(plano.volumeOutros)} ${unidadeFrase}. A lista está em Ver como tabela.`
     : undefined
   const totalFrase = plano
-    ? plano.volumeVisiveis + plano.volumeOutros + plano.volumeSemEstatistica + plano.volumeFixas
+    ? plano.volumeVisiveis +
+      plano.volumeOutros +
+      plano.volumeSemEstatistica +
+      (agrupar?.fixasForaDaFrase ? 0 : plano.volumeFixas)
     : 0
   const unico = cfg.length === 1 && modo === 'agrupado'
   const mostraValor = unico && horizontal && plano !== undefined
@@ -546,6 +554,9 @@ export function Barras({
           {formatar(plano.volumeOutros)} {unidadeFrase}.
           {plano.semEstatistica.length > 0 &&
             ` Fora do gráfico por não ter valor calculado: ${fmtInteiro(plano.semEstatistica.length)} ${substantivo}, ${formatar(plano.volumeSemEstatistica)} ${unidadeFrase}.`}
+          {agrupar?.fixasForaDaFrase &&
+            plano.fixas.length > 0 &&
+            ` ${plano.fixas.map((f) => f.rotulo).join(', ')}: ${formatar(plano.volumeFixas)} ${unidadeFrase}, fora desta conta.`}
         </p>
       )}
       {plano.demais.length > 0 && !plano.somavel && (

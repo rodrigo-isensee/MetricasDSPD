@@ -39,7 +39,7 @@ function Atencao({ filtros }: { filtros: FiltrosFluxo }) {
   if (t9?.projetosComEscopoCrescido)
     itens.push({
       id: 't9',
-      texto: `${t9.projetosComEscopoCrescido} ${t9.projetosComEscopoCrescido === 1 ? 'projeto' : 'projetos'} com escopo crescido`,
+      texto: `${t9.projetosComEscopoCrescido} ${t9.projetosComEscopoCrescido === 1 ? 'projeto' : 'projetos'} com frentes adicionadas depois do início`,
       para: '#t9',
     })
   const { estado, recarregar } = estadoFaixa([qT2, qT4, qT9])

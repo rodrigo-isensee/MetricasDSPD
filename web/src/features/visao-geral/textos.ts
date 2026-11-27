@@ -48,7 +48,7 @@ export function textoAlerta(a: Alerta): string {
     case 'T4_RAZAO_FORA':
       return `Razão chegada/vazão fora de 0,9 a 1,0 em ${kde(a.valor, a.de)} prioridades`
     case 'T9_ESCOPO':
-      return `${kde(a.valor, a.de)} projetos com escopo adicionado depois do início`
+      return `${kde(a.valor, a.de)} projetos com frentes adicionadas depois do início`
     case 'E2_ABAIXO_60':
       return `Evolução vinculada a objetivo em ${fmtPct(a.valor, 0)} (meta: 60% ou mais)`
     case 'E3_SEM_RESULTADO':
@@ -99,7 +99,7 @@ function fraseIndicador(i: Indicador): string {
     case 'T4':
       return `${kde(v, i.de)} prioridades fora de 0,9 a 1,0 (T4)`
     case 'T9':
-      return `${kde(v, i.de)} projetos com escopo crescido (T9)`
+      return `${kde(v, i.de)} projetos com frentes adicionadas depois do início (T9)`
     case 'E3':
       return `${kde(v, i.de)} iniciativas sem resultado declarado (E3)`
     case 'E2':

@@ -313,21 +313,23 @@ test.describe('SIS-CONS consistência entre painéis, catálogo e exportação',
         if (!new RegExp(`(^|[^\\d.,])${x!.replace('.', '\\.')}([^\\d,]|$)`).test(cartao))
           problemas.push(`${c}: Visão geral "${vg[c]}" e o cartão não mostra ${x}`)
     }
-    // T9: "k de n projetos com escopo crescido" = linhas da tabela do cartão (n) e linhas com escopo > 0% (k)
+    // T9: "k de n projetos com frentes adicionadas depois do início" = linhas da tabela do cartão (n) e linhas com frentes adicionadas > 0 (k); conta também o projeto sem frente original
     const t9 = vg.T9.match(/^([\d.]+) de ([\d.]+)/)
     if (t9) {
       await page.goto('/tatico')
       await prontos(page)
       await expandir(page, 'T9')
       const txt = (await page.getByTestId('metrica-T9').innerText()).replace(/\s+/g, ' ')
-      const linhas = [...txt.matchAll(/Escopo cresceu (\d+)%/g)].map((m) => Number(m[1]))
+      const linhas = [...txt.matchAll(/adicionadas? depois do início: \+(\d+)/g)].map((m) =>
+        Number(m[1]),
+      )
       if (String(linhas.length) !== t9[2])
         problemas.push(
           `T9: Visão geral fala em ${t9[2]} projetos e o cartão lista ${linhas.length}`,
         )
       if (String(linhas.filter((x) => x > 0).length) !== t9[1])
         problemas.push(
-          `T9: Visão geral fala em ${t9[1]} com escopo crescido e o cartão mostra ${linhas.filter((x) => x > 0).length}`,
+          `T9: Visão geral fala em ${t9[1]} com frentes adicionadas depois do início e o cartão mostra ${linhas.filter((x) => x > 0).length}`,
         )
     }
     expect(problemas).toEqual([])

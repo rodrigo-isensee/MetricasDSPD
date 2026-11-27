@@ -168,6 +168,20 @@ describe('ramos dos componentes complementares', () => {
     await waitFor(() => expect(e5[0]).toHaveAttribute('data-estado', 'ok'))
   })
 
+  it('K-736: E4 diz iniciados e não concluídos e E5 diz projetos com frentes no escopo, sem "em aberto"', async () => {
+    renderizarCartao(<CartaoE4 filtros={FILTROS_FLUXO} />, { fonte: new FonteAjustada({}) })
+    const e4 = await screen.findByTestId('metrica-E4')
+    await waitFor(() => expect(e4).toHaveAttribute('data-estado', 'ok'))
+    expect(e4.textContent).toMatch(/iniciados e ainda não concluídos/)
+    expect(e4.textContent).not.toMatch(/em aberto/i)
+    renderizarCartao(<CartaoE5 filtros={FILTROS_FLUXO} />, { fonte: new FonteAjustada({}) })
+    const e5 = (await screen.findAllByTestId('metrica-E5')).at(-1)!
+    await waitFor(() => expect(e5).toHaveAttribute('data-estado', 'ok'))
+    expect(await screen.findByTestId('leitura-E5')).toHaveTextContent(
+      /\d+ projetos? com frentes no escopo\./,
+    )
+  })
+
   it('E4 sem registro de natureza conta zero', async () => {
     const fonte = new FonteAjustada({
       E4: (r: Qualquer) => {

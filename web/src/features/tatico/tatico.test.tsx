@@ -584,10 +584,27 @@ describe('T9 avanço e escopo', () => {
     const el = await cartao('T9')
     const linha = await within(el).findByRole('row', { name: /Alfa/ })
     expect(linha).toHaveTextContent('8 de 21 frentes (38%)')
-    expect(linha).toHaveTextContent('Escopo cresceu 31%')
+    expect(linha).toHaveTextContent('Frentes adicionadas depois do início: +')
+    expect(linha).toHaveTextContent('o escopo cresceu 31%')
     expect(within(el).queryByRole('textbox')).not.toBeInTheDocument()
     expect(within(el).queryByRole('spinbutton')).not.toBeInTheDocument()
     expect(within(el).queryByRole('slider')).not.toBeInTheDocument()
+  })
+  it('a leitura abre com o número de projetos com frentes no escopo (K-736)', async () => {
+    renderizarApp('/tatico', new FonteFixa({ T9: t9 }))
+    const el = await cartao('T9')
+    expect(await within(el).findByTestId('leitura-T9')).toHaveTextContent(
+      /^1 projeto com frentes no escopo\./,
+    )
+  })
+  it('a faixa Atenção diz projetos com frentes adicionadas depois do início (K-729)', async () => {
+    renderizarApp('/tatico', new FonteFixa({ T9: t9 }))
+    const faixa = await screen.findByTestId('faixa-atencao')
+    const item = await within(faixa).findByText(
+      '1 projeto com frentes adicionadas depois do início',
+    )
+    expect(item).toBeInTheDocument()
+    expect(faixa).not.toHaveTextContent(/escopo crescido/)
   })
 })
 
