@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { SLE_BM_PROVISORIO } from '@metricas-dspd/contratos';
 import { CALENDARIO_PADRAO } from '@metricas-dspd/metricas';
 import { criarContextoBM } from '@metricas-dspd/metricas/businessmap';
 import { describe, expect, it } from 'vitest';
@@ -187,5 +188,32 @@ describe('o prazo aprovado chega ao T2', () => {
     const c = classeMedia(d.linhas.map((l) => ({ classe: l.classe, valor: String(l.dias), desde: l.de })));
     expect(c.sle).toEqual({ diasUteis: 8, publicadoEm: '2026-11-12' });
     expect(c.statusMeta).not.toBe('sem-referencia');
+  });
+});
+
+// K-816 (pedido 118, decisão do dono de 2026-11-27 17:26, K-804 = a): o SLE do T2 aprovado em 2026-11-17 vale como provisório até o recálculo de
+// janeiro de 2027. A constante do contrato leva a data; este teste tira a marca sozinho: a linha nova de janeiro muda `aprovado_em` e ele fica
+// vermelho até `SLE_BM_PROVISORIO` virar `null`. Só o BusinessMap: o Acelerato não tem SLE neste arquivo nem recebe a marca.
+type MarcaProvisoria = typeof SLE_BM_PROVISORIO;
+/** Sem marca (null) nada a conferir; com marca, toda linha foi aprovada na data publicada. */
+const linhasForaDaMarca = (marca: MarcaProvisoria, prazos: { aprovado_em: string }[]): string[] =>
+  marca === null ? [] : prazos.filter((p) => p.aprovado_em !== marca.publicadoEm).map((p) => p.aprovado_em);
+
+describe('K-816: SLE_BM_PROVISORIO acompanha o arquivo de referência do BusinessMap', () => {
+  it('a constante declara a data publicada e o mês do recálculo (com null a marca já foi tirada)', () => {
+    if (SLE_BM_PROVISORIO === null) return;
+    expect(SLE_BM_PROVISORIO).toEqual({ publicadoEm: '2026-11-17', recalcularEm: '2027-01' });
+  });
+
+  it('enquanto houver marca, toda linha do arquivo foi aprovada na data provisória; linha nova exige tirar a marca (null)', () => {
+    const lido = lerSleBm();
+    expect(lido.arquivo.prazos.length).toBeGreaterThan(0);
+    expect(linhasForaDaMarca(SLE_BM_PROVISORIO, lido.arquivo.prazos)).toEqual([]);
+  });
+
+  it('marca tirada (null): linha nova de janeiro fica verde; com a marca viva, a mesma linha é apontada', () => {
+    const janeiro = [{ aprovado_em: '2026-11-17' }, { aprovado_em: '2027-01-12' }];
+    expect(linhasForaDaMarca(null, janeiro)).toEqual([]);
+    expect(linhasForaDaMarca({ publicadoEm: '2026-11-17', recalcularEm: '2027-01' }, janeiro)).toEqual(['2027-01-12']);
   });
 });

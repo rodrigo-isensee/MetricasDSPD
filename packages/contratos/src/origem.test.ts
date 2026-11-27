@@ -20,6 +20,7 @@ import {
   MOTIVO_O8_POR_TAMANHO_SEM_DADO_REAL,
   MOTIVO_FONTE_REAL_NAO_DEFINIDA,
   MOTIVO_O22_AGUARDANDO_CARGA,
+  MOTIVO_O26_HISTORICO_PASSAGENS,
   MOTIVO_O26_HISTORICO_RESPONSAVEIS,
   MOTIVO_O27_AGUARDANDO_CARGA,
   MOTIVO_ORIGEM_MOCK,
@@ -157,8 +158,11 @@ describe('origemDaMetrica (H-13)', () => {
     expect(origemDaMetrica('O26')).toBe('sem-dado')
     expect(motivoDaOrigemSemDado('O26')).toBe(MOTIVO_O26_HISTORICO_RESPONSAVEIS)
     expect(motivoSemDadoReal('O26')).toBe(
-      'A base guarda a troca de responsável dos cards desde 09/11/2026; a métrica precisa de 12 semanas de histórico e passa a ter dado real a partir de 01/02/2027.',
+      'A base guarda as passagens de mão das demandas desde 09/11/2026; a métrica precisa de 12 semanas de histórico e passa a ter dado real a partir de 01/02/2027.',
     )
+    // K-773: a demanda é o sujeito; nada de gente (regra inviolável de nada individual).
+    expect(motivoSemDadoReal('O26')).not.toMatch(/respons[aá]ve|pessoa|quem |agente/i)
+    expect(MOTIVO_O26_HISTORICO_PASSAGENS).toBe(MOTIVO_O26_HISTORICO_RESPONSAVEIS)
     expect(corpoSemDadoReal('O26').motivo).toBe(MOTIVO_O26_HISTORICO_RESPONSAVEIS)
   })
 

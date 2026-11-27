@@ -185,15 +185,30 @@ export const BLOQUEIOS_COM_DADO_REAL = true
  */
 export const AJUSTE_PRIORIDADE_COM_FONTE = true
 
-/** Pedido 105 (E7.55): início do histórico de troca de responsável dos cards na base (2026-11-09), exibido como 09/11/2026. */
-export const O26_INICIO_HISTORICO_RESPONSAVEIS = '09/11/2026'
+/**
+ * Pedido 118, K-816 (dono, 2026-11-27 17:26, K-804 = a): o SLE do T2 (só BusinessMap) publicado em 2026-11-17 vale como provisório, antes dos 60 dias
+ * de dados limpos, e recalcula em janeiro de 2027. O contrato leva a data (ISO) e o mês; o front escreve a frase. `null` quando o recálculo entrar:
+ * o teste de `server/tests/sle-businessmap.test.ts` fica vermelho enquanto a linha nova do arquivo e a constante não concordarem. Acelerato fora.
+ */
+export const SLE_BM_PROVISORIO: {
+  readonly publicadoEm: string
+  readonly recalcularEm: string
+} | null = {
+  publicadoEm: '2026-11-17',
+  recalcularEm: '2027-01',
+}
+
+/** Pedido 105 (E7.55): início do histórico de passagens de mão das demandas na base (2026-11-09), exibido como 09/11/2026. */
+export const O26_INICIO_HISTORICO_PASSAGENS = '09/11/2026'
 /** Pedido 105 (E7.55): início do histórico (2026-11-09) mais 12 semanas, a janela da métrica (2027-02-01), exibido como 01/02/2027. */
 export const O26_DATA_DADO_REAL = '01/02/2027'
 /**
  * Pedido 105 (E7.55, decisão 2 do dono de 16/11): o O26 (passagens de mão) segue sem dado real até juntar 12 semanas de histórico de
- * responsáveis. Texto revisado pela UX. Frase completa (maiúscula e ponto final), exibida como está pelo componente.
+ * passagens das demandas. Texto revisado pela UX; K-773: a demanda é o sujeito da frase, sem gente (regra inviolável). Frase completa (maiúscula e ponto final), exibida como está pelo componente.
  */
-export const MOTIVO_O26_HISTORICO_RESPONSAVEIS = `A base guarda a troca de responsável dos cards desde ${O26_INICIO_HISTORICO_RESPONSAVEIS}; a métrica precisa de 12 semanas de histórico e passa a ter dado real a partir de ${O26_DATA_DADO_REAL}.`
+export const MOTIVO_O26_HISTORICO_PASSAGENS = `A base guarda as passagens de mão das demandas desde ${O26_INICIO_HISTORICO_PASSAGENS}; a métrica precisa de 12 semanas de histórico e passa a ter dado real a partir de ${O26_DATA_DADO_REAL}.`
+/** K-773: nome antigo (falava em responsável), mantido como alias do mesmo texto até o front trocar para o nome novo. */
+export const MOTIVO_O26_HISTORICO_RESPONSAVEIS = MOTIVO_O26_HISTORICO_PASSAGENS
 
 /**
  * Pedido 113 (E18.45): o O27 entrou no mapa real e a constante deixou de ser usada pelo mapa de motivos; fica exportada (o front a conhece).
@@ -215,7 +230,7 @@ export const MOTIVO_O22_AGUARDANDO_CARGA =
  * Sustentação: a EI_SUST saiu no pedido 105 (E7.243). S5, S6 e S7 (D2) e S11 (D6a) saíram no pedido 105.
  */
 export const MOTIVO_ORIGEM_MOCK: Partial<Record<MetricaId, string>> = {
-  O26: MOTIVO_O26_HISTORICO_RESPONSAVEIS,
+  O26: MOTIVO_O26_HISTORICO_PASSAGENS,
 }
 
 /** Motivo genérico da métrica fora do mapa real que não tem motivo próprio (O23, O24, FL2, FL3, Visão geral e a tendência da sustentação). */

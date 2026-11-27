@@ -1,0 +1,3 @@
+### Alterado
+
+- Pacotes @metricas-dspd/contratos, @metricas-dspd/metricas e @metricas-dspd/mock sobem para 0.14.0, os três na mesma versão (ADR 0034): o grupo 0.14.0 junta, numa branch de integração só, W3-8 (K-773: a frase do O26 fala das passagens de mão das demandas, com `MOTIVO_O26_HISTORICO_PASSAGENS` e `O26_INICIO_HISTORICO_PASSAGENS`, e o nome antigo `MOTIVO_O26_HISTORICO_RESPONSAVEIS` fica como alias; K-775: guarda de campo de pessoa por rota) e K-816 (constante `SLE_BM_PROVISORIO`). Sobe a versão menor porque o contrato ganha constantes novas e troca o nome de `O26_INICIO_HISTORICO_RESPONSAVEIS` (pedido 118, E6.657).
