@@ -898,6 +898,7 @@ const blocoS7 = z.object({
 })
 export const resultadoS7 = z.object({
   ...comum,
+  /** S7: chamados distintos de todas as naturezas (decisão 15b), abertos ou encerrados no período, fora dos fluxos do PROC; não é a base de incidentes abertos. */
   foraDoFluxo,
   notas: z.array(notaMotivosIdSchema).optional(),
   ajusteDePrioridade: blocoS7.extend({ justificados: z.object({ k: z.number(), n: z.number() }) }),
@@ -1451,6 +1452,18 @@ export const resultadoE5 = z.object({
     /** K-592 L3b: mediana com 1 a 19 frentes concluídas (`n`); `mediana` segue null. Ausente com 20 ou mais. */
     medianaAmostraPequena: amostraPequenaSchema(z.number()).optional(),
   }),
+  /** K-741 (P-118-D, 4a): previsão do portfólio (frentes restantes de todos os projetos em andamento, quando terminam). Opcional (acréscimo compatível); a biblioteca sempre o emite. */
+  portfolio: z
+    .object({
+      projetosEmAndamento: z.number(),
+      frentesRestantes: z.number(),
+      /** Mostradas sempre ao lado da previsão (T9). */
+      frentesAdicionadasAposInicio: z.number(),
+      /** null = nenhuma frente restante. */
+      previsao: previsaoTermino.nullable(),
+    })
+    .optional(),
+  /** Obsoleto desde `criterio-2026-11-27-e5-portfolio` (K-741): a biblioteca emite sempre vazio; não há data por projeto. Fica no molde aditivo até o `/api/v2`. */
   projetos: z.array(
     z.object({
       projetoId: z.string(),

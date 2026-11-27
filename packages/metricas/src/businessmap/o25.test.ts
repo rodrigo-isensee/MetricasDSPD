@@ -464,3 +464,22 @@ describe("descartado.ts: definição nativa do descarte (R-2', P-1)", () => {
     expect(instanteDeExcluido(null, 99)).toEqual({ instante: 99, aproximado: true })
   })
 })
+
+describe('O4 conta Bug interno (K-728, decisão do dono P-S1-2)', () => {
+  it('um Bug interno entregue entra na vazão, como no O3, e a versão de critério marca o O4', () => {
+    const ctx = ctxDe([entregue('d1'), entregue('b1', { tipo: 'Bug interno' })])
+    const r = calcularO4(ctx, F)
+    const total = r.semanas.reduce((s, x) => s + x.itens, 0)
+    expect(total).toBe(2)
+    expect(r.semanas.flatMap((x) => x.porTipo)).toContainEqual({ tipo: 'Bug interno', itens: 1 })
+    const o3 = calcularO3(ctx, F)
+    expect(JSON.stringify(o3)).toContain('Bug interno')
+    const marcas = marcacoesNoPeriodo(
+      'O4',
+      { inicio: '2026-11-01', fim: '2026-11-30' },
+      [],
+      '2026-01-01',
+    )
+    expect(marcas.map((m) => m.id)).toContain('criterio-2026-11-26-o4-bug-interno')
+  })
+})

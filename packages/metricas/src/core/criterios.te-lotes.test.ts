@@ -10,6 +10,7 @@ import {
   VERSAO_CRITERIO_O21_ENTREGA_PARA_ENTREGA,
   VERSAO_CRITERIO_S11_CONVERSAO_SO_NO_ESCOPO,
   VERSAO_CRITERIO_T12_DADO_REAL,
+  VERSAO_CRITERIO_E5_PORTFOLIO,
   VERSAO_CRITERIO_T12_RETORNO_ANTES_DO_COMPROMISSO,
   VERSAO_CRITERIO_T13_VINCULO_ANTERIOR_CONTA,
   VERSAO_CRITERIO_T7_DADO_REAL,
@@ -123,6 +124,14 @@ describe('versões de critério dos lotes L1 e L2 (pedido 110)', () => {
     expect(VERSAO_CRITERIO_T12_DADO_REAL.data > MARCO_ZERO).toBe(true)
     expect(VERSOES_DA_BIBLIOTECA).toContain(VERSAO_CRITERIO_T12_DADO_REAL)
     expect(origemDaMetrica('T12')).toBe('real')
+  })
+
+  it('K-741: E5 do portfólio registra a mudança de 2026-11-27 (P-118-D), afetando só ele', () => {
+    const v = VERSAO_CRITERIO_E5_PORTFOLIO
+    expect([...v.afeta]).toEqual(['E5'])
+    expect(v.id).toBe('criterio-2026-11-27-e5-portfolio')
+    expect(v.data > MARCO_ZERO).toBe(true)
+    expect(VERSOES_DA_BIBLIOTECA).toContain(v)
   })
 
   it('ids de versão são únicos na biblioteca', () => {

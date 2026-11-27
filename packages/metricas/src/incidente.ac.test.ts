@@ -11,6 +11,10 @@ import {
   ALVOS_PADRAO,
   calcularS2,
   calcularS3,
+  calcularS5,
+  calcularS9,
+  calcularS10,
+  type EtapaChamado,
   criarContextoAC,
   type BaseAC,
   type Chamado,
@@ -118,6 +122,89 @@ describe('K-597 T1: o Acelerato conta só incidente (decisão 7a)', () => {
   })
 })
 
+// K-601 A1 (QA e review da K-597): a base mista da T1 não tem etapa nem escalação, então S5, S9 e S10 davam igual por estarem vazios.
+// Aqui a base tem escalação em N2, pendência e fila de atribuição fechadas na janela; os intrusos (requisição e natureza nula) também.
+describe('K-601 A1: filtro de natureza do S5, S9 e S10 com etapa e escalação (decisão 7a)', () => {
+  const comEscalacao = (c: Chamado): Chamado => ({
+    ...c,
+    nivel_resolucao: 'N2',
+    motivo_escalacao: 'Necessidade de atuação especializada',
+    motivo_pendencia_atual: 'Aguardando fornecedor',
+  })
+  const etapasDe = (c: Chamado): EtapaChamado[] => [
+    {
+      chamado_id: c.chamado_id,
+      etapa: 'Aguardando atribuição',
+      entrada: iso('2026-09-14T09:00-03:00'),
+      saida: iso('2026-09-14T09:10-03:00'),
+      motivo_pendencia: null,
+    },
+    {
+      chamado_id: c.chamado_id,
+      etapa: 'Pendente',
+      entrada: iso('2026-09-14T09:10-03:00'),
+      saida: iso('2026-09-14T15:00-03:00'),
+      motivo_pendencia: 'Aguardando fornecedor',
+    },
+  ]
+  const ctxComEtapas = (chamados: Chamado[]) =>
+    criarContextoAC(
+      {
+        chamados,
+        etapas: chamados.flatMap(etapasDe),
+        config: { alvos: ALVOS_PADRAO, criterios: [] },
+      },
+      HOJE_TESTE,
+      CALENDARIO_PADRAO,
+    )
+  const inc = incidentes.map(comEscalacao)
+  const intr = intrusos.map(comEscalacao)
+  const mista = ctxComEtapas([...inc, ...intr])
+  const so = ctxComEtapas(inc)
+
+  it('S5: só os 24 incidentes escalados entram; os 15 intrusos escalados ficam fora', () => {
+    const r = calcularS5(mista, F)
+    expect(r.base.n).toBe(24)
+    expect(r.motivos.reduce((a, m) => a + m.n, 0) + r.naoInformado).toBe(24)
+    expect(JSON.stringify(r)).toBe(JSON.stringify(calcularS5(so, F)))
+  })
+
+  it('S9: só as 24 pendências dos incidentes entram', () => {
+    const r = calcularS9(mista, F)
+    expect(r.base.n).toBe(24)
+    expect(r.porMotivo.map((m) => [m.motivo, m.n])).toEqual([['Aguardando fornecedor', 24]])
+    expect(JSON.stringify(r)).toBe(JSON.stringify(calcularS9(so, F)))
+  })
+
+  it('S10: só os 24 incidentes com fila de atribuição entram', () => {
+    const r = calcularS10(mista, F)
+    expect(r.base.n).toBe(24)
+    expect(r.prioridades.reduce((a, p) => a + p.n, 0)).toBe(24)
+    expect(JSON.stringify(r)).toBe(JSON.stringify(calcularS10(so, F)))
+  })
+})
+
+// K-601 A2 (QA): a regra de 20 olha só os incidentes. 19 incidentes mais requisições somando 20 ou mais chamados não publicam percentual.
+describe('K-601 A2: fronteira de 19 incidentes com 20 ou mais chamados no total', () => {
+  const dezenove = incidentes.slice(0, 19)
+  const reqs = Array.from({ length: 3 }, (_, i) =>
+    chamado(`RF${i}`, { natureza: 'requisicao', prioridade: 'P1' }),
+  )
+
+  it('S3: n = 19 é amostra pequena (insuficiente), não publica o percentual de P1 e P2', () => {
+    const r = calcularS3(ctxAc([...dezenove, ...reqs]), F)
+    expect(r.base.n).toBe(19)
+    expect(r.janela.total).toBe(19)
+    expect(r.janela.p1p2).toMatchObject({ status: 'insuficiente', n: 19, minimo: 20 })
+    expect(r.meses.every((m) => m.p1p2Pct === null)).toBe(true)
+  })
+
+  it('com o vigésimo incidente passa a publicar (ok)', () => {
+    const r = calcularS3(ctxAc([...incidentes.slice(0, 20), ...reqs]), F)
+    expect(r.janela.p1p2).toMatchObject({ status: 'ok', n: 20 })
+  })
+})
+
 // Decisão 15b: o S7 conta todos os chamados na reclassificação; o ajuste de prioridade segue só com incidente.
 describe('K-597 S7: exceção da decisão 15b', () => {
   const mista = calcularS7(ctxAc([...incidentes, ...intrusos]), F)
@@ -137,6 +224,40 @@ describe('K-597 S7: exceção da decisão 15b', () => {
     })
     const r = calcularS7(ctxAc([...incidentes, p]), F)
     expect(r.reclassificacaoDeTipo.totais.ocorrencias).toBe(1)
+  })
+
+  // K-601 A3 (review; o mutante M5 sobreviveu): o `foraDoFluxo` conta todas as naturezas, abertos ou encerrados no período (decisão 15b).
+  it('foraDoFluxo conta a requisição e o problema fora do fluxo do PROC, sem repetir chamado', () => {
+    const PROC = ['SSVO - INCIDENTE']
+    const base: Chamado[] = [
+      ...incidentes.map((c) => ({ ...c, fluxo: 'SSVO - INCIDENTE' })),
+      chamado('RFORA', { natureza: 'requisicao', fluxo: 'SSSC - INCIDENTE' }),
+      chamado('PFORA', { natureza: null, fluxo: null }),
+      chamado('IFORA', { fluxo: 'SSSC - INCIDENTE' }),
+      chamado('RDENTRO', { natureza: 'requisicao', fluxo: 'SSVO - INCIDENTE' }),
+    ]
+    const ctx = criarContextoAC(
+      {
+        chamados: base,
+        etapas: [],
+        config: { alvos: ALVOS_PADRAO, criterios: [], fluxos_proc: PROC },
+      },
+      HOJE_TESTE,
+      CALENDARIO_PADRAO,
+    )
+    const r = calcularS7(ctx, F)
+    expect(r.foraDoFluxo).toBe(3)
+    // só incidente fora do fluxo (a conta antiga, de selecionarAC) daria 1
+    const soIncidentes = criarContextoAC(
+      {
+        chamados: [...base.filter((c) => c.natureza === 'incidente')],
+        etapas: [],
+        config: { alvos: ALVOS_PADRAO, criterios: [], fluxos_proc: PROC },
+      },
+      HOJE_TESTE,
+      CALENDARIO_PADRAO,
+    )
+    expect(calcularS7(soIncidentes, F).foraDoFluxo).toBe(1)
   })
 
   it('o ajuste de prioridade segue só com incidente', () => {

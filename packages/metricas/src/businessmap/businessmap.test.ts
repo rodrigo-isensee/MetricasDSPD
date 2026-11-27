@@ -519,7 +519,13 @@ describe('granularidades (T7, T9)', () => {
     // E5 usa a mesma regra do T9 (105, K-376): F3 criada depois do início do projeto é a única adicionada
     // (o campo adicionado_apos_inicio_pai da base real nunca é gravado e não é lido).
     const e5 = calcularE5(ctx, F)
-    expect(e5.projetos[0]).toMatchObject({ frentesRestantes: 2, frentesAdicionadasAposInicio: 1 })
+    // K-741 (P-118-D, 4a): sem data por projeto; a contagem vai ao portfólio.
+    expect(e5.projetos).toEqual([])
+    expect(e5.portfolio).toMatchObject({
+      projetosEmAndamento: 1,
+      frentesRestantes: 2,
+      frentesAdicionadasAposInicio: 1,
+    })
   })
 
   it('E5 (105, K-376): projeto sem início não tem frente adicionada; a criada antes e ligada depois é original', () => {
@@ -541,7 +547,8 @@ describe('granularidades (T7, T9)', () => {
     const f1 = base.cards.find((c) => c.card_id === 'F1')
     if (f1) f1.adicionado_apos_inicio_pai = true
     const e5 = calcularE5(criarContextoBM(base, HOJE_TESTE, CALENDARIO_PADRAO), F)
-    expect(e5.projetos[0]).toMatchObject({ frentesRestantes: 1, frentesAdicionadasAposInicio: 0 })
+    expect(e5.projetos).toEqual([])
+    expect(e5.portfolio).toMatchObject({ frentesRestantes: 1, frentesAdicionadasAposInicio: 0 })
   })
 })
 

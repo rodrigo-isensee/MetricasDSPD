@@ -6,17 +6,16 @@ import { estatistica, medianaDe } from '../core/estatistica'
 import { maximo, minimo } from '../core/extremos'
 import { JANELA_POR_GRANULARIDADE, janelaMovelDia } from '../core/janela'
 import { semanasEntre } from '../core/series'
-import { baseAmostral, criterios, ehDemanda, periodoDe, selecionar, tiposPresentes } from './comum'
+import { baseAmostral, criterios, periodoDe, selecionar, tiposPresentes } from './comum'
 import { amostraBM } from './amostra'
 import type { ContextoBM } from './indice'
 
-/** Itens de demanda concluídos (dia local da conclusão e tipo): a seleção do O4, reusada pela tendência mensal. */
+/** Itens concluídos (dia local da conclusão e tipo): a seleção do O4, reusada pela tendência mensal. Os mesmos tipos do O3 (sem o filtro ehDemanda): Bug interno conta (decisão do dono P-S1-2). */
 export function concluidosDeDemanda(
   ctx: ContextoBM,
   f: FiltrosFluxo,
 ): { dia: number; tipo: TipoCard }[] {
   return selecionar(ctx, f, 'story')
-    .filter(ehDemanda)
     .filter((m) => m.entrega !== null)
     .map((m) => ({ dia: diaLocal(m.entrega as number, ctx.cal), tipo: m.card.tipo }))
 }

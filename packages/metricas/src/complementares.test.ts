@@ -162,7 +162,15 @@ describe('métricas complementares: contratos e regras comuns', () => {
         }
     expect(a.entradas.itens.length).toBeGreaterThan(0)
     const e5 = calcularMetrica('E5', F, ctxMock)
-    expect(e5.projetos.every((p) => p.frentesRestantes > 0)).toBe(true)
+    // K-741: sem data por projeto; só o portfólio, ordenado p50 <= p85 <= p95.
+    expect(e5.projetos).toEqual([])
+    expect(e5.portfolio?.frentesRestantes).toBeGreaterThan(0)
+    const prev = e5.portfolio?.previsao
+    if (prev?.status === 'ok') {
+      expect(prev.valor.periodos.p50).toBeLessThanOrEqual(prev.valor.periodos.p85)
+      expect(prev.valor.periodos.p85).toBeLessThanOrEqual(prev.valor.periodos.p95)
+    }
+    expect(calcularMetrica('E5', F, ctxMock)).toEqual(e5)
   })
 })
 

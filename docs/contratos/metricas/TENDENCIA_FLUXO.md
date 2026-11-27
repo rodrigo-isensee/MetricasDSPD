@@ -219,7 +219,7 @@ Resultado da base fictícia determinística (semente padrão), validado pelo sch
 
 ```json
 {
-  "base": {"n":1182,"unidade":"itens concluídos","janela":{"inicio":"2026-04-01","fim":"2026-09-30"}},
+  "base": {"n":1505,"unidade":"itens concluídos","janela":{"inicio":"2026-04-01","fim":"2026-09-30"}},
   "criterios": {"serie":[],"janela":[]},
   "meses": [
     {
@@ -248,7 +248,7 @@ Resultado da base fictícia determinística (semente padrão), validado pelo sch
           }
         }
       ],
-      "concluidos": 277
+      "concluidos": 362
     },
     {
       "mes": "2026-05",
@@ -276,7 +276,7 @@ Resultado da base fictícia determinística (semente padrão), validado pelo sch
           }
         }
       ],
-      "concluidos": 202
+      "concluidos": 253
     }
   ]
 }
