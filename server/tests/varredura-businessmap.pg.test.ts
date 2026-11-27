@@ -126,6 +126,21 @@ d('K-234 Lote 2b: varredura e toque como base do controle de mudança (PostgreSQ
     }
   });
 
+  it('K-559: só a varredura em_andamento é fechada como interrompida; a de sucesso e a de outra tarefa seguem como estavam (filtro status = em_andamento no SQL real)', async () => {
+    const E = await novo();
+    const parametros = { tipo: 'varredura', host_sha256: sha('bm.a.test'), quadros_sha256: quadrosSha256([1, 2]) };
+    await sucesso(E, 'varredura', parametros);
+    await db.query(`INSERT INTO ${E.bm}.ctl_coleta (tarefa, iniciado_em, status, versao_coletor, parametros) VALUES ('varredura', now(), 'em_andamento', 'teste-559-interrompida', $1::jsonb)`, [JSON.stringify(parametros)]);
+    await db.query(`INSERT INTO ${E.bm}.ctl_coleta (tarefa, iniciado_em, status, versao_coletor, parametros) VALUES ('carga_toque', now(), 'em_andamento', 'teste-559-outra-tarefa', '{}'::jsonb)`);
+    // endereço trocado: recusa antes de qualquer GET, depois de fecharInterrompidas
+    await expect(varrerPresenca(depsV(E, 'bm.b.test', [1, 2]))).rejects.toMatchObject({ codigo: 'parametros-mudaram' });
+    const estado = async (versao: string): Promise<{ status: string; erro_resumo: string | null }[]> =>
+      (await db.query<{ status: string; erro_resumo: string | null }>(`SELECT status, erro_resumo FROM ${E.bm}.ctl_coleta WHERE versao_coletor = $1`, [versao])).rows;
+    expect(await estado('teste-559-interrompida')).toEqual([{ status: 'falha', erro_resumo: 'desconhecido: execução anterior interrompida' }]);
+    expect(await estado('teste-2b')).toEqual([{ status: 'sucesso', erro_resumo: null }]);
+    expect(await estado('teste-559-outra-tarefa')).toEqual([{ status: 'em_andamento', erro_resumo: null }]);
+  });
+
   it('só com uma carga do toque de sucesso na base: carga e portão com endereço trocado recusam', async () => {
     const E = await novo();
     await sucesso(E, 'carga_toque', { tipo: 'carga', host_sha256: sha('bm.a.test') });

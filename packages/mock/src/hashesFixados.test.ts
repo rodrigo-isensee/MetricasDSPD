@@ -309,6 +309,34 @@ describe('K-491: hashes do mock fixados em web/ e e2e/ seguem os do pacote', () 
       }
     })
 
+    it('K-555: linha que já traz hash fica como está, sem trocar o nome da constante que aparece nela', () => {
+      const dir = monta(
+        'web/a.test.ts',
+        "const H = '11111111'\nexpect(hashJson(a)).toBe('aaaaaaaa') // H\n",
+      )
+      try {
+        expect(
+          hashDaAncora(dir, { arquivo: 'web/a.test.ts', ancora: 'hashJson(a)).toBe(' }),
+        ).toEqual({ hash: 'aaaaaaaa', linha: 2 })
+      } finally {
+        rmSync(dir, { recursive: true, force: true })
+      }
+    })
+
+    it('A2: linha que já traz hash e termina em ( não leva a linha seguinte junto', () => {
+      const dir = monta(
+        'web/a.test.ts',
+        "expect(hashJson(a)).toBe('aaaaaaaa', fn(\n  'bbbbbbbb',\n)\n",
+      )
+      try {
+        expect(
+          hashDaAncora(dir, { arquivo: 'web/a.test.ts', ancora: 'hashJson(a)).toBe(' }),
+        ).toEqual({ hash: 'aaaaaaaa', linha: 1 })
+      } finally {
+        rmSync(dir, { recursive: true, force: true })
+      }
+    })
+
     it('sem falso positivo: toBe( sem hash adiante, constante sem uso e nome parecido', () => {
       const dir = monta(
         'web/a.test.ts',
