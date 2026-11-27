@@ -272,6 +272,40 @@ describe('T7 e T9', () => {
     )
   })
 
+  it('T7 leitura com um projeto e três frentes abertas: projeto no singular, frentes no plural (K-769)', async () => {
+    renderizarCartao(<CartaoT7 filtros={FILTROS_FLUXO} />, {
+      fonte: new FonteAjustada({
+        T7: (x: { kpis: { projetosComFrentes: number; frentesEmAndamento: number } }) => {
+          x.kpis.projetosComFrentes = 1
+          x.kpis.frentesEmAndamento = 3
+        },
+      }),
+    })
+    const el = await pronto('T7')
+    expect(within(el).getByTestId('leitura-T7')).toHaveTextContent(
+      '1 projeto tem frentes em andamento (3 abertas).',
+    )
+  })
+
+  it('T7 leitura com zero: tudo no plural, "0 projetos têm frentes em andamento (0 abertas). 0 estão acima do P85" (K-769)', async () => {
+    renderizarCartao(<CartaoT7 filtros={FILTROS_FLUXO} />, {
+      fonte: new FonteAjustada({
+        T7: (x: {
+          kpis: { projetosComFrentes: number; frentesEmAndamento: number }
+          idades: unknown[]
+        }) => {
+          x.kpis.projetosComFrentes = 0
+          x.kpis.frentesEmAndamento = 0
+          x.idades = []
+        },
+      }),
+    })
+    const el = await pronto('T7')
+    expect(within(el).getByTestId('leitura-T7')).toHaveTextContent(
+      '0 projetos têm frentes em andamento (0 abertas). 0 estão acima do P85',
+    )
+  })
+
   it('T9: uma frente adicionada no singular', async () => {
     renderizarCartao(<CartaoT9 filtros={FILTROS_FLUXO} />, {
       fonte: new FonteAjustada({
