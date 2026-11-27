@@ -60,8 +60,8 @@ export const pessoaRefSchema = z.union([
 export type PessoaRef = z.infer<typeof pessoaRefSchema>
 
 /**
- * Identificador único da linha sem projeto (card sem iniciativa na referência) em `opcoes.projetos`, em `distribuicao.porProjeto` e em
- * `registroIncompleto` (`projeto.id` e `projetoIds`). Não é um projeto: o front não a conta como projeto (K-324). Valor fixo, parte do contrato.
+ * Identificador único da linha sem projeto (card sem iniciativa na referência) em `opcoes.projetos` e em
+ * `registroIncompleto` (`projeto.id` e `projetoIds`). Não é um projeto (K-324). Desde a 0.8.0 `distribuicao.porProjeto` não a traz mais (113, K-668). Valor fixo, parte do contrato.
  */
 export const ID_SEM_PROJETO = 'sem-projeto'
 
@@ -156,7 +156,7 @@ export const consultaApontamentoSchema = z
     de: dataCivil.optional(),
     ate: dataCivil.optional(),
     pessoa: lista(pessoaRefSchema, 200).optional(),
-    projeto: lista(idNumerico, 200).optional(), // card_id da raiz (dim_card_raiz)
+    projeto: lista(z.union([idNumerico, z.literal(ID_SEM_PROJETO)]), 200).optional(), // card_id da raiz (dim_card_raiz) ou `sem-projeto` (Fora de projeto)
     tipo: lista(idNumerico, 50).optional(), // type_id
     equipe: lista(idEquipe, 50).optional(), // slug do time do card (097 L2); só recorte, nunca agrupamento
     setor: lista(idEquipe, 50).optional(), // slug do setor do quadro do card (097 K-337); só recorte, nunca agrupamento
@@ -233,6 +233,11 @@ export const kpisApontamentoSchema = z
 export const distribuicaoApontamentoSchema = z
   .object({
     base: blocoBaseSchema,
+    /**
+     * Só projetos (card do tipo Projeto no quadro do Gerente), sem a linha `sem-projeto` (113, K-668, 0.8.0); a parte (`participacao`) é sobre
+     * as horas de projeto e o piso de 20 conta só apontamentos de projeto. Forma igual à anterior. Quem precisa do total de projeto soma
+     * `segundos` e `apontamentos` desta lista; `base` e as outras listas seguem sobre todas as horas do recorte.
+     */
     porProjeto: z.array(linhaDistribuicaoSchema),
     porTipo: z.array(linhaDistribuicaoSchema),
     porSubgrupo: z.array(linhaDistribuicaoSchema),
@@ -371,7 +376,8 @@ const achado = <C extends CodigoAchado, V extends z.ZodRawShape>(cod: C, valores
 export const achadoApontamentoSchema = z.discriminatedUnion('codigo', [
   achado('nao-classificado-alto', { pct: z.number().nonnegative(), n: contagem }),
   achado('sem-comentario-alto', { pct: z.number().nonnegative(), n: contagem }),
-  // rótulo do projeto em `rotuloRef`; nunca a linha sem projeto (097, K-324). `horasSemProjeto` (horas) só vem quando há horas sem projeto.
+  // rótulo do projeto em `rotuloRef`; a participação é sobre as horas de projeto (113, K-668). `horasSemProjeto` (horas) é legado: opcional
+  // só para o front antigo continuar lendo; o servidor deixou de emiti-lo na 0.8.0.
   achado('concentracao-em-projeto', {
     pct: z.number().nonnegative(),
     horasSemProjeto: z.number().nonnegative().optional(),

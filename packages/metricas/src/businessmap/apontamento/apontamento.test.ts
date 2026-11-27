@@ -424,6 +424,37 @@ describe('distribuição por projeto, tipo e subgrupo', () => {
     })
   })
 
+  describe('porProjeto só com projeto (113, K-668)', () => {
+    const SEM = { id: 'sem-projeto', rotulo: 'Fora de projeto', foraDoEscopo: false }
+
+    it('nenhuma linha sem-projeto; percentual sobre as horas de projeto; base e tipo seguem sobre tudo', () => {
+      const ls = [...muitas(20, { projeto: PROJ_A }), ...muitas(10, { projeto: SEM })]
+      const d = calcularDistribuicao(ls)
+      expect(d.porProjeto.map((l) => l.id)).toEqual([PROJ_A.id])
+      expect(d.porProjeto[0]?.participacao).toEqual({ status: 'ok', n: 20, pct: 100 })
+      expect(d.base).toEqual({ n: 30, unidade: 'apontamentos' })
+      expect(d.porTipo[0]).toMatchObject({ segundos: 30 * H, apontamentos: 30 })
+    })
+
+    it('piso de 20 só sobre apontamentos de projeto, mesmo com o recorte total acima de 20', () => {
+      const d = calcularDistribuicao([
+        ...muitas(19, { projeto: PROJ_A }),
+        ...muitas(30, { projeto: SEM }),
+      ])
+      expect(d.porProjeto[0]?.participacao).toEqual({
+        status: 'insuficiente',
+        n: 19,
+        minimo: 20,
+        pct: 100,
+      })
+      expect(d.porTipo[0]?.participacao.status).toBe('ok')
+    })
+
+    it('só horas sem projeto: porProjeto vazio', () => {
+      expect(calcularDistribuicao(muitas(25, { projeto: SEM })).porProjeto).toEqual([])
+    })
+  })
+
   it('recorte vazio: listas vazias e base zero', () => {
     expect(calcularDistribuicao([])).toEqual({
       base: { n: 0, unidade: 'apontamentos' },
@@ -921,7 +952,7 @@ describe('achados gerados por regra (limiares provisórios)', () => {
     for (const x of a) expect(achadoApontamentoSchema.safeParse(x).success).toBe(true)
   })
 
-  describe('concentração e a linha sem projeto (decisão 1a do dono, K-324)', () => {
+  describe('concentração só sobre projeto (K-324, K-668)', () => {
     const comLinhas = (linhas: ReturnType<typeof linhaDist>[]) =>
       base({
         distribuicao: {
@@ -934,20 +965,30 @@ describe('achados gerados por regra (limiares provisórios)', () => {
     const conc = (b: ReturnType<typeof base>) =>
       gerarAchados(b).find((a) => a.codigo === 'concentracao-em-projeto')
 
-    it('a linha sem projeto, maior que todas, nunca vira o topo; as horas dela saem à parte', () => {
+    it('o topo é o maior projeto; sem `horasSemProjeto` (113, K-668)', () => {
       const a = conc(
         comLinhas([
-          linhaDist('sem-projeto', 'Sem iniciativa', 300, ok(40, 70)),
           linhaDist('1', 'Projeto X', 100, ok(40, 55)),
           linhaDist('2', 'Projeto menor', 10, ok(40, 5)),
         ]),
       )
       expect(a).toEqual({
         codigo: 'concentracao-em-projeto',
-        valores: { pct: 55, horasSemProjeto: 300 / 3600 },
+        valores: { pct: 55 },
         rotuloRef: 'Projeto X',
       })
       expect(achadoApontamentoSchema.safeParse(a).success).toBe(true)
+    })
+
+    it('entrada antiga com a linha sem projeto: ela nunca vira o topo e não gera `horasSemProjeto`', () => {
+      const a = conc(
+        comLinhas([
+          linhaDist('sem-projeto', 'Sem iniciativa', 300, ok(40, 70)),
+          linhaDist('1', 'Projeto X', 100, ok(40, 55)),
+        ]),
+      )
+      expect(a?.rotuloRef).toBe('Projeto X')
+      expect(a && 'horasSemProjeto' in a.valores).toBe(false)
     })
 
     it('só a linha sem projeto: nenhum achado de concentração', () => {
@@ -969,16 +1010,6 @@ describe('achados gerados por regra (limiares provisórios)', () => {
         rotuloRef: 'Projeto X',
       })
       expect(a && 'horasSemProjeto' in a.valores).toBe(false)
-    })
-
-    it('a linha sem projeto pequena também leva as horas à parte, e o topo segue o maior projeto', () => {
-      const a = conc(
-        comLinhas([
-          linhaDist('sem-projeto', 'Sem iniciativa', 7200, ok(40, 5)),
-          linhaDist('1', 'Projeto X', 100, ok(40, 60)),
-        ]),
-      )
-      expect(a?.valores).toEqual({ pct: 60, horasSemProjeto: 2 })
     })
   })
 

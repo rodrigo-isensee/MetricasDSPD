@@ -133,7 +133,7 @@ function linhaDaBiblioteca(l: LinhaBruta, rotulosSubgrupo: ReadonlyMap<string, s
     tipo: l.typeId === null || l.tipo === null ? { id: TIPO_SEM_ID, rotulo: 'Sem tipo no BusinessMap' } : { id: cat.idDaCategoria.get(l.typeId) as string, rotulo: cortar(l.tipo) },
     equipe: equipeDe(l.equipe),
     setor: setorDe(l.quadroId, setores),
-    projeto: { id: l.projetoId ?? ID_SEM_PROJETO, rotulo: cortar(l.projetoTitulo ?? (l.projetoId === null ? 'Sem iniciativa' : `Card ${l.projetoId}`)), foraDoEscopo: l.foraDoEscopo },
+    projeto: { id: l.projetoId ?? ID_SEM_PROJETO, rotulo: cortar(l.projetoTitulo ?? (l.projetoId === null ? 'Fora de projeto' : `Card ${l.projetoId}`)), foraDoEscopo: l.foraDoEscopo },
     subgrupo: { id: l.subgrupo, rotulo: cortar(rotulosSubgrupo.get(l.subgrupo) ?? ROTULO_RESIDUAL[l.subgrupo] ?? l.subgrupo) },
     subtarefa: l.emSubtarefa ? { id: 'em-subtarefa', rotulo: 'Em subtarefa' } : { id: 'direto-no-card', rotulo: 'Direto no card' },
     semIniciativa: l.projetoId === null || (l.flags & BIT_SEM_INICIATIVA) !== 0,
@@ -216,7 +216,7 @@ export async function montarApontamento(d: DepsMontagem, c: ConsultaApontamento)
     cards: incompletos.map((i) => ({
       cardId: i.cardId, titulo: (i.titulo ?? `Card ${i.cardId}`).slice(0, MAX_ROTULO),
       projeto: {
-        id: i.projetoId ?? ID_SEM_PROJETO, rotulo: (i.projetoTitulo ?? (i.projetoId === null ? 'Sem iniciativa' : `Card ${i.projetoId}`)).slice(0, MAX_ROTULO), foraDoEscopo: i.foraDoEscopo,
+        id: i.projetoId ?? ID_SEM_PROJETO, rotulo: (i.projetoTitulo ?? (i.projetoId === null ? 'Fora de projeto' : `Card ${i.projetoId}`)).slice(0, MAX_ROTULO), foraDoEscopo: i.foraDoEscopo,
       },
     })),
     projetoIds: [...new Set(incompletos.map((i) => i.projetoId ?? ID_SEM_PROJETO))],

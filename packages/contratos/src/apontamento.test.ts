@@ -352,6 +352,14 @@ describe('consulta de GET /api/apontamento (CA-AP-6: estrita e sem eco)', () => 
     expect(r.pessoa).toBeUndefined()
   })
 
+  it('E18.420: projeto aceita o id sem-projeto junto de ids numéricos e recusa outro texto', () => {
+    expect(consultaApontamentoSchema.parse({ projeto: 'sem-projeto,10' }).projeto).toEqual([
+      'sem-projeto',
+      '10',
+    ])
+    expect(q({ projeto: 'outro' }).success).toBe(false)
+  })
+
   it('listas por vírgula viram arrays; vazio vira lista vazia; array passa direto', () => {
     const r = consultaApontamentoSchema.parse({
       pessoa: 'p1,p2',
