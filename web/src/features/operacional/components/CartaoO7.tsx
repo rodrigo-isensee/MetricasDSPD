@@ -1,5 +1,5 @@
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
-import { Barras, marcaDoTipo } from '@/components/charts'
+import { Barras, marcaDoTipo, marcasDosTipos } from '@/components/charts'
 import { CartaoMetrica, Icone, TabelaDados, celula } from '@/components/ui'
 import { useMetrica } from '@/data'
 import { diffDias, fmtInteiro, fmtMes } from '@/lib/formatar'
@@ -34,7 +34,11 @@ export function CartaoO7({ filtros }: { filtros: FiltrosFluxo }) {
       ),
     })),
   )
-  const series = ordenado.map((t) => ({ chave: t.tipo, rotulo: t.tipo, ...marcaDoTipo(t.tipo) }))
+  const marcas = marcasDosTipos(ordenado.map((t) => t.tipo))
+  const series = ordenado.map((t) => {
+    const { cor, padrao } = marcas.find((m) => m.tipo === t.tipo) ?? marcaDoTipo(t.tipo)
+    return { chave: t.tipo, rotulo: t.tipo, cor, padrao }
+  })
   const leitura = d
     ? `Entraram ${fmtInteiro(d.totais.entrou)} e saíram ${fmtInteiro(d.totais.saiu)} cards em ${fmtInteiro(d.mesesExibidos)} meses.${acima.length ? ` Entrada acima da saída no trimestre: ${acima.map((t) => t.tipo).join(', ')}.` : ' Nenhum tipo tem entrada acima da saída no trimestre.'}`
     : undefined

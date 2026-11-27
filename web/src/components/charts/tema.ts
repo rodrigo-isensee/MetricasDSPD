@@ -35,11 +35,61 @@ export const ORDEM_TIPOS = [
 /** Cor de cada tipo, na ordem de ORDEM_TIPOS: uma cor sólida distinta por tipo (a 7 é do "Outros"). */
 const CORES_DOS_TIPOS: readonly IndiceCor[] = [1, 2, 3, 4, 5, 6, 8, 9, 10]
 
-/** Cor FIXA por tipo de demanda, igual em todo o sistema; sempre sólida, sem hachura nem textura (pedido 113, E13.1). */
+const CORES_DE_NOME_REAL: readonly IndiceCor[] = CORES_DOS_TIPOS
+
+/** FNV-1a do nome (sem caixa nem espaços nas pontas): estável entre sessões, telas e gráficos. */
+function hashDoNome(nome: string): number {
+  let h = 0x811c9dc5
+  for (const c of nome.normalize('NFC').trim().toLowerCase()) {
+    h ^= c.codePointAt(0) as number
+    h = Math.imul(h, 0x01000193) >>> 0
+  }
+  return h
+}
+
+const ehFixo = (tipo: string): boolean => (ORDEM_TIPOS as readonly string[]).includes(tipo)
+
+/**
+ * Cor por tipo de demanda, sempre sólida, sem hachura nem textura (pedido 113, E13.1) e sem sentido de bom ou ruim.
+ * Tipo da lista fixa: cor fixa. Nome real do BusinessMap (K-630, K-636): cor pelo hash do nome, a mesma em todo gráfico.
+ * Dois nomes reais podem cair na mesma cor; numa legenda com vários tipos use `marcasDosTipos`.
+ */
 export function marcaDoTipo(tipo: string): { cor: IndiceCor; padrao: Padrao } {
-  // Tipo fora da lista cai no primeiro (indexOf devolve -1); o índice fica sempre dentro das 9 cores.
-  const i = Math.max(0, (ORDEM_TIPOS as readonly string[]).indexOf(tipo))
-  return { cor: CORES_DOS_TIPOS[i] as IndiceCor, padrao: 'liso' }
+  const i = (ORDEM_TIPOS as readonly string[]).indexOf(tipo)
+  const cor =
+    i >= 0
+      ? (CORES_DOS_TIPOS[i] as IndiceCor)
+      : (CORES_DE_NOME_REAL[hashDoNome(tipo) % CORES_DE_NOME_REAL.length] as IndiceCor)
+  return { cor, padrao: 'liso' }
+}
+
+/**
+ * Marcas dos tipos presentes num gráfico, na ordem da legenda: fixos na ordem de `ORDEM_TIPOS`, nomes reais por nome.
+ * A cor de cada nome real é a do hash; se colidir com outra já tomada na mesma legenda, passa à próxima livre
+ * (só enquanto houver cor livre; depois de 9 tipos a cor repete). Não depende da ordem de chegada dos dados.
+ */
+export function marcasDosTipos(
+  tipos: Iterable<string>,
+): { tipo: string; cor: IndiceCor; padrao: Padrao }[] {
+  const unicos = [...new Set(tipos)]
+  const fixos = (ORDEM_TIPOS as readonly string[]).filter((t) => unicos.includes(t))
+  const reais = unicos.filter((t) => !ehFixo(t)).sort((a, b) => a.localeCompare(b, 'pt-BR'))
+  const usadas = new Set<IndiceCor>(fixos.map((t) => marcaDoTipo(t).cor))
+  const marcas = fixos.map((tipo) => ({ tipo, ...marcaDoTipo(tipo) }))
+  for (const tipo of reais) {
+    const inicio = CORES_DE_NOME_REAL.indexOf(marcaDoTipo(tipo).cor)
+    let cor = CORES_DE_NOME_REAL[inicio] as IndiceCor
+    for (let k = 0; k < CORES_DE_NOME_REAL.length; k++) {
+      const c = CORES_DE_NOME_REAL[(inicio + k) % CORES_DE_NOME_REAL.length] as IndiceCor
+      if (!usadas.has(c)) {
+        cor = c
+        break
+      }
+    }
+    usadas.add(cor)
+    marcas.push({ tipo, cor, padrao: 'liso' })
+  }
+  return marcas
 }
 
 /** Rótulo da unidade no eixo Y (R3): vertical, à esquerda ou à direita do eixo. */
