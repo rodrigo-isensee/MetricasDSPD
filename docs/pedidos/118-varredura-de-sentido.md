@@ -340,6 +340,12 @@
 - E6.265 (react-frontend): volta do K-677 (dependência da fix/115-k660-textos-tatico e casos de teste).
 - E6.266 (tech-lead): levantamento de branches aprovadas que não chegaram à develop.
 - E6.267 (qa-engineer): pacote P12-10 no front, K-561 e K-525.
+- E6.268 (software-architect): volta do P12-3 (situação real do K-577 L1 na ADR 0038 e fonte da medição na ADR 0003).
+- E6.269 (tech-lead): revalidação do review do P12-5.
+- E6.270 (qa-engineer): revalidação do QA do P12-5.
+- E6.271 (tech-lead): commit e revalidação do review do P12-3.
+- E6.272 (tech-lead): review do K-561 (pacote P12-10).
+- E6.273 (qa-engineer): QA do K-561 (pacote P12-10).
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1012,3 +1018,14 @@ ORDEM DO DONO (2026-11-27 07:54): "Ordem do dono 27/11 ~07:50 via assistente: me
 - 2026-11-27 08:21: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-87.md 3038cc1ea029546165ec1821fb05a10476a6f7b46cee3c7822ab9c4e458245f7
 - 2026-11-27 08:22: E6.258 review do P12-2: diff aprovado (89a428241), mas K-645, K-646 e K-647 miram o código do K-567 L3b, que nunca entrou na develop; os três refazem depois dele. E18.468 (pedido 113) integra o L3b; E6.266 levanta as entregas aprovadas fora da develop. E6.256 QA do P12-5 aprovado (0efbc82d); volta do K-677 em E6.265. Lote do front 113b: 1a rodada caiu no CartaoT2.tsx:106 do K-756 antigo; a 2a usa o novo.
 - 2026-11-27 08:22: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-90.md e36a80e03d768723315db776e1d83d26028365705066c4cd9bf48b96b3dfb013
+- 2026-11-27 08:25: brief selado docs/briefs/118-varredura-de-sentido-software-architect-8.md 15d1c86b3808f8c9be4230ea6897b05d06700d765acd39b88e46fb22e611c39f
+- 2026-11-27 08:26: E6.260 P12-3 commitado (056f2683, 0a02c2e3, 7c459ed3) e review reprovado (947740f6): A1 a ADR 0038:53 dizia portões do K-577 L1 aprovados, mas o QA em 08d59b2c está reprovado e o head 1d28fed8 não tem QA; volta E6.268 ao arquiteto. A branch docs/112-k581-adr-0038-recomendados será descartada sem merge (o texto entra pelo P12-3). Merge do K-577 L1 segurado no assistente até o QA novo.
+- 2026-11-27 08:27: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-88.md ba9467d87b78f97f0e2934de478daebc007f29c27a456f921385dad65d82a043
+- 2026-11-27 08:27: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-91.md 4deaec475e334c9f36368426acf10d5e18fdda8b8ba615a483d8318df3ae69bf
+- 2026-11-27 08:27: E18.468: K-567 L3b não integrado; 16 conflitos com o L2 e migração 0050 duplicada; E18.469 (node-backend) junta. E6.265 volta do K-677 feita (f9a6e560, merge da fix/115-k660-textos-tatico); revalidações E6.269 e E6.270.
+- 2026-11-27 08:39: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-89.md eecd7df292cd61657eb817f0b30ce64db5f88961461a0dfcd7971b915ade93fa
+- 2026-11-27 08:44: E1.569 (pedido 112): K-577 L1 não integrado; review refeito reprovado (A4 lint das ferramentas, A5 teste do Acelerato importa o BusinessMap só para montar contexto, A6 mutante). A5 tratado como técnico (sem isenção; teste vai a lugar neutro), revalidado pelo review. Volta E1.570; depois QA, devops e segurança em instância nova no head novo.
+- 2026-11-27 08:45: E6.270 revalidação do QA do P12-5 aprovada (3d1b0e42, head revisado f9a6e560). Aguarda a revalidação do review E6.269.
+- 2026-11-27 08:48: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-90.md 0cda00e04caa2b0b255c966f36f143aee830ceb830c257ec39a35b5fa64c0659
+- 2026-11-27 08:48: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-92.md f292f7a990d0b69fae7736e3b16486d39ab8d0a1980908cdecc95587265fc0ff
+- 2026-11-27 08:49: E6.266 levantamento: 7 entregas aprovadas fora da develop; novas sem cartão: regularidade B2 (K-789, E18.470), regularidade B3 (K-790, depois do K-789) e tipos com o nome real (K-791, E18.471). E6.271 P12-3 aprovado (5008d5d0), caminho rápido de docs. E6.269 P12-5 aprovado (eab6473b); ao lote do front depois do TEXTOS-TAT. E6.267 P12-10: K-561 feito (5dd8d557), K-525 pulado (nenhum gráfico com rolagem no mock); review E6.272 e QA E6.273.

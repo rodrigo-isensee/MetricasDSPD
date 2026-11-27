@@ -85,3 +85,4 @@ Etapas fechadas que o `brief gerar` tirou de docs/pedidos/112-prontos-e-recomend
 - E1.529 (node-backend): K-577, o prettier --check acusou YAML inválido em.
 - E1.530 (node-backend): K-577, o lote mudou código sem teste.
 - E1.532 (node-backend): K-577, a conferência da entrega acusou fora do declarado três arquivos que as E1.
+- E2.72 (react-frontend): K-583, o O26 deixa de falar de pessoa nos textos da tela, do catálogo e dos testes.
