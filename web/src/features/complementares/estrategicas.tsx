@@ -1,4 +1,10 @@
-import type { FiltrosFluxo, ResultadoE6, ResultadoE7, ResultadoE8 } from '@metricas-dspd/contratos'
+import {
+  FATIAS_T3,
+  type FiltrosFluxo,
+  type ResultadoE6,
+  type ResultadoE7,
+  type ResultadoE8,
+} from '@metricas-dspd/contratos'
 import { Barras, Dispersao, type FormaPonto } from '@/components/charts'
 import { AmostraInsuficiente, Icone, TabelaDados } from '@/components/ui'
 import { useMetrica } from '@/data'
@@ -267,12 +273,19 @@ export function CartaoE6({ filtros }: P) {
   )
 }
 
-const NATUREZAS = [
-  { chave: 'Sustentação', cor: 1, padrao: 'liso' },
-  { chave: 'Evolução', cor: 2, padrao: 'hachura' },
-  { chave: 'Projetos', cor: 3, padrao: 'pontos' },
-  { chave: 'Dívida técnica', cor: 4, padrao: 'listras' },
+const MARCAS_FATIA = [
+  { cor: 1, padrao: 'liso' },
+  { cor: 2, padrao: 'hachura' },
+  { cor: 3, padrao: 'pontos' },
+  { cor: 4, padrao: 'listras' },
 ] as const
+
+/** Uma série por fatia do T3 (K-603 = b), na ordem de FATIAS_T3. */
+const NATUREZAS = FATIAS_T3.map((chave, i) => ({
+  chave,
+  cor: MARCAS_FATIA[i]?.cor ?? 1,
+  padrao: MARCAS_FATIA[i]?.padrao ?? 'liso',
+}))
 
 function leituraE7(d: ResultadoE7): string | undefined {
   const s = d.sistemas[0]
@@ -281,8 +294,8 @@ function leituraE7(d: ResultadoE7): string | undefined {
     return `${fmtInteiro(d.total)} ${plural(d.total, 'entrega', 'entregas')} no período: abaixo de 20, só a contagem por sistema é publicada.`
   if (s.participacao?.status !== 'ok')
     return `${fmtInteiro(d.total)} entregas no período, mas nenhum sistema chegou a 20 entregas: só a contagem por sistema é publicada.`
-  const sust = s.porNatureza.find((x) => x.natureza === 'Sustentação')?.taxa
-  return `O sistema ${s.sistema} ficou com ${textoTaxa(s.participacao)} das entregas do período${sust?.status === 'ok' ? `, ${textoTaxa(sust)} delas de sustentação` : ''}.`
+  const sust = s.porNatureza.find((x) => x.natureza === 'Correção em produção')?.taxa
+  return `O sistema ${s.sistema} ficou com ${textoTaxa(s.participacao)} das entregas do período${sust?.status === 'ok' ? `, ${textoTaxa(sust)} delas de correção em produção` : ''}.`
 }
 
 /** Sistemas desenhados no gráfico do E7; o restante vai só para a tabela e para a linha "demais". */

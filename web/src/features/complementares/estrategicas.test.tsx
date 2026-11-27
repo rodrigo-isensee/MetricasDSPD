@@ -282,7 +282,7 @@ describe('ramos de leitura dos cartões', () => {
     expect(within(a).queryByRole('img')).not.toBeInTheDocument()
   })
 
-  it('E7 com sustentação sem percentual publicado omite a fração de sustentação', async () => {
+  it('E7 com correção em produção sem percentual publicado omite a fração dessa fatia', async () => {
     const semSust = new FonteAjustada({
       E7: (r: ResultadoDe<'E7'>) => {
         const s = r.sistemas[0]!

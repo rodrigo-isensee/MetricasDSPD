@@ -5,8 +5,6 @@ import { amostraPequena, publicavel } from '../core/estatistica'
 import { baseAmostral, criterios, dentro, du, ehDemanda, periodoDe, r2, selecionar } from './comum'
 import type { ContextoBM, MarcosCard } from './indice'
 
-type Natureza = 'Sustentação' | 'Evolução' | 'Projetos' | 'Dívida técnica'
-
 /**
  * T3 (pedido 105, E7.496, T3 = A do dono de 2026-11-17): a fatia sai só do tipo do card, sem olhar projeto nem frente acima. Tipo sem categoria
  * especial (os tipos com nome real do BusinessMap, pedido 113; Iniciativa) = Produto; Bug interno não é demanda (`ehDemanda`) e nunca chega aqui.
@@ -23,21 +21,6 @@ const FATIA_DO_TIPO: Record<TipoFixo, FatiaT3> = {
 }
 export const fatiaT3De = (m: MarcosCard): FatiaT3 =>
   (FATIA_DO_TIPO as Readonly<Partial<Record<string, FatiaT3>>>)[m.card.tipo] ?? 'Produto'
-
-/** Mapeamento tipo → natureza do E7 (P8 provisório; o T3 deixou de usá-lo): item com projeto acima = Projetos; senão pelo tipo. */
-export function naturezaDe(m: MarcosCard): Natureza {
-  if (m.projetoId !== null) return 'Projetos'
-  switch (m.card.tipo) {
-    case 'Incidente':
-    case 'Requisição':
-    case 'Defeito em produção':
-      return 'Sustentação'
-    case 'Dívida técnica':
-      return 'Dívida técnica'
-    default:
-      return 'Evolução'
-  }
-}
 
 /** T3: como as entregas se dividiram entre as quatro fatias, por itens e por tempo em execução. Sem acordado, sem desvio, sem selo de meta (D-T3b). */
 export function calcularT3(ctx: ContextoBM, f: FiltrosFluxo): ResultadoT3 {

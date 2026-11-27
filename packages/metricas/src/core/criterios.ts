@@ -614,6 +614,18 @@ export const VERSAO_CRITERIO_O21_ENTREGA_PARA_ENTREGA: VersaoCriterio = {
 }
 
 /**
+ * Pedido 113 (E18.480, decisão do dono K-603 = b, 2026-11-27): as barras por natureza do E7 deixam de ter lista própria (Sustentação, Evolução, Projetos, Dívida técnica)
+ * e passam às quatro fatias do T3, a mesma classificação do T3 e do E4.
+ */
+export const VERSAO_CRITERIO_E7_NATUREZA_PELAS_FATIAS_T3: VersaoCriterio = {
+  id: 'criterio-2026-11-27-e7-natureza-pelas-fatias-t3',
+  data: '2026-11-27',
+  descricao:
+    'E7 passou a repartir as entregas de cada sistema pelas quatro fatias do T3 (Produto, Habilitador, Correção em produção e Saúde técnica e de processo), pelo tipo do card (antes, por Sustentação, Evolução, Projetos e Dívida técnica, e o item com projeto acima caía em Projetos); o item com projeto acima passa a contar na fatia do seu tipo; o total de entregas e a participação do sistema não mudam; sem publicar percentual com menos de 20 entregas',
+  afeta: ['E7'],
+}
+
+/**
  * Versão de critério do apontamento (aba Apontamento e Regularidade do apontamento, pedido 113): não é métrica do
  * catálogo (`afeta` vazio), então fica fora de `VERSOES_DA_BIBLIOTECA` e nunca marca gráfico de métrica. A marca T2.6
  * da aba lê estas versões; `ocultaNaHomologacao` (42a) diz que o registro existe no código e a marca só aparece em
@@ -802,6 +814,7 @@ export const VERSOES_DA_BIBLIOTECA: readonly VersaoCriterio[] = [
   VERSAO_CRITERIO_O21_ENTREGA_PARA_ENTREGA,
   VERSAO_CRITERIO_S11_CONVERSAO_SO_NO_ESCOPO,
   VERSAO_CRITERIO_S12_REINCIDENCIA,
+  VERSAO_CRITERIO_E7_NATUREZA_PELAS_FATIAS_T3,
   VERSAO_CRITERIO_PROJETO_TIPO_PROJETO_QUADRO_GERENTE,
 ]
 

@@ -411,9 +411,9 @@ describe('E7-2 / E7-4: sem R$; natureza pela função do T3', () => {
     expect(sistemas).toBeGreaterThan(8)
   })
 
-  it('E7-4: o e7.ts importa naturezaDe do T3 e não redefine a classificação', () => {
+  it('E7-4: o e7.ts importa fatiaT3De do T3 e não redefine a classificação', () => {
     const src = fonte('businessmap/e7.ts')
-    expect(src).toMatch(/import \{ naturezaDe \} from '\.\/t3'/)
-    expect(src).not.toMatch(/(?:function|const)\s+naturezaDe\b/)
+    expect(src).toMatch(/import \{ fatiaT3De \} from '\.\/t3'/)
+    expect(src).not.toMatch(/(?:function|const)\s+fatiaT3De\b/)
   })
 })

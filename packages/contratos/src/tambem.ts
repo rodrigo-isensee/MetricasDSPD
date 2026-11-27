@@ -12,7 +12,7 @@ import { notaT12IdSchema } from './origem'
 import {
   MINIMO_AMOSTRA,
   MOTIVOS_BLOQUEIO_PUBLICADOS,
-  NATUREZAS_ENTREGA,
+  FATIAS_T3,
   baseAmostralSchema,
   amostraPequenaSchema,
   criteriosSchema,
@@ -258,7 +258,7 @@ export const resultadoE7 = fechado({
       participacao: taxaSchema.nullable(),
       /** K-592 L4a: participação do sistema com 1 a 19 entregas (`n` = entregas do sistema); `participacao` segue null. Ausente com 20 ou mais. */
       participacaoAmostraPequena: amostraPequenaSchema(taxaSchema).optional(),
-      porNatureza: z.array(fechado({ natureza: z.enum(NATUREZAS_ENTREGA), taxa: taxaSchema })),
+      porNatureza: z.array(fechado({ natureza: z.enum(FATIAS_T3), taxa: taxaSchema })),
     }),
   ),
 })
