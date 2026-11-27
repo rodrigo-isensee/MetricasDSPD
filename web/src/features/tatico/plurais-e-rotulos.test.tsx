@@ -58,10 +58,10 @@ const classeT4 =
 
 describe('T4: plural da leitura (D12)', () => {
   it.each([
-    [1, 'Média: chega 1 item por semana e saem'],
-    [2, 'Média: chegam 2 itens por semana e saem'],
-    [0, 'Média: chegam 0 itens por semana e saem'],
-    [1.5, 'Média: chegam 1,5 itens por semana e saem'],
+    [1, 'Média: chega 1 item por semana e sai'],
+    [2, 'Média: chegam 2 itens por semana e sai'],
+    [0, 'Média: chegam 0 itens por semana e sai'],
+    [1.5, 'Média: chegam 1,5 itens por semana e sai'],
   ])('mediana de chegada %s', async (m, texto) => {
     renderizarApp('/tatico', new FonteAjustada({ T4: classeT4(m, 1) }))
     const el = await cartao('T4')
