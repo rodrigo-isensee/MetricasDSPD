@@ -450,6 +450,12 @@
 - E6.375 (qa-engineer): revalidação do QA do W1-F2.
 - E6.376 (node-backend): K-623b L2a, o mapa coluna para etapa no domínio.
 - E6.377 (react-frontend): segunda e última volta do W1-F2 (espera por condição no teste do K-761).
+- E6.378 (react-frontend): FE e K-568 resolvem o conflito com a develop do front (notas da espera invisível, Recolhidos).
+- E6.379 (react-frontend): FD e P12-5 resolvem o conflito com a develop do front (Tático e Estratégico).
+- E6.380 (react-frontend): K-750 corrige o A1 e o A2 do review.
+- E6.381 (react-frontend): cadeia da tela do K-600 (L5a-estado, L5b1, L5b2, L5b3a, L5b3b) por cima da develop do front.
+- E6.382 (tech-lead): code review do K-623b L2a.
+- E6.383 (qa-engineer): QA do K-623b L2a.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1358,3 +1364,12 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 13:25: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-73.md 92d8973d530c405c3a646ba48cf3fb02b4c9f4557a37fd3d4c6b788255de301c
 - 2026-11-27 13:25: E6.375 QA do W1-F2 segue reprovado (676d36e1: o mutante do includes(equipe) sobrevive em 2 de 8 rodadas; espera de setTimeout 0). Exceção à regra de uma volta de QA: segunda e última volta E6.377 (espera por condição, prova de 10 de 10); se não houver sinal observável, sai só o caso K-761 A2 e o cartão fica aberto. E6.373 mapa do K-623b aprovado (78b4c2153); L2a em E6.376 com as seis respostas do dono (346 ids, só 2267 fora).
 - 2026-11-27 13:25: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-73.md ef2db2eb19d944a5d7bd1a92884e2bc60e0adac5424f21643838e37e976d276b
+- 2026-11-27 13:25: E6.371 QA do K-731 aprovado (c96010778; vermelho antes do verde e 6 de 7 mutantes mortos, o sétimo equivalente; o pg não rodou, fica para o CI). Aguarda o review E6.370 (o revisor já enviou 857589b7c).
+- 2026-11-27 13:27: E6.370 review do K-731 aprovado (head 857589b7c, código 6e46fcf5e, QA c96010778 no mesmo código). Recomendados A1 (.pg sem o caso projeto vira NULL) e A2 (as Granularidade em testing.ts) viram cartão. Mandado ao assistente como 3º item do grupo 0.10.0.
+- 2026-11-27 13:31: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-130.md 5482878e43d4deeefe665e5765ed76a21bcace57b822bada3b168c9a5231eeda
+- 2026-11-27 13:31: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-115.md fd8cbac2b30787fa108e8f9be5e7c7d4746f16c08dbcbddd1795f612145a2bd0
+- 2026-11-27 13:31: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-74.md 13052695c9987d3fbcec7fc191dceded587ed7bae148fa8f008804ada73ded7f
+- 2026-11-27 13:31: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-75.md 6f86e6796ab1de2f4f965ea6b82d73f44f8683d3d2e355aa6ea379fac56efa2a
+- 2026-11-27 13:31: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-76.md 024571e8ebe5bc5f6d876100d9be8d1bf8d9f3966f339817768749332d27e739
+- 2026-11-27 13:31: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-77.md e11154669f0f7de0f18348b2ba0e9734bc43db67e58ed20c085d97ec1de434cf
+- 2026-11-27 13:32: E6.364 destrava do front: K-756 (84d74cea) e K-766 (6279dc99) enviados ao assistente para o portão. E6.376 L2a entregue (9ec4cc153). Disparados E6.378 FE+K-568, E6.379 FD+P12-5, E6.380 K-750 A1 e A2, E6.381 cadeia da tela do K-600, E6.382 review e E6.383 QA do L2a.
