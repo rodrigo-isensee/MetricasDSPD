@@ -488,6 +488,9 @@
 - E6.413 (react-frontend): volta única de FD (A4) e P12-5 (A3) com a develop do front atual.
 - E6.414 (tech-lead): revalida o review do FE depois da volta E6.405.
 - E6.415 (qa-engineer): revalida o QA do FE depois da volta E6.405.
+- E6.416 (tech-lead): code review do K-623b L2b.
+- E6.417 (qa-engineer): QA do K-623b L2b, com a suíte pg da projeção e o db:sql.
+- E6.418 (security-engineer): segurança do K-623b L2b (migração e GRANT do dspd_api).
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1456,3 +1459,8 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 14:08: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-141.md 5d23793943c2e9cbe9631069aefb04ef7bf4a36932144b1089f62dbf459fae48
 - 2026-11-27 14:08: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-125.md ece28b082689b2d9417c2f93b300e63009b467b0916e01463b4e35f635546e8a
 - 2026-11-27 14:09: E6.405 FE com a frase de volta (80c6d4a0, outro repositório), revalidação E6.414 e E6.415; K-568 com a develop do front ba5b10d6 (4d073cba, outro repositório, merge limpo) mandado ao assistente.
+- 2026-11-27 14:09: E6.406 PACOTES-0110 pronta (d9ef472c2, 0.11.0 e changelog do grupo); mandada ao assistente, em 1º no grupo 0.11.0 com BA, K-663, K-728, K-741 e PN-4.
+- 2026-11-27 14:11: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-142.md e1b1059dc735553ddd2900537f8797382bc55e4f04df123a9aaf1ff2e266110c
+- 2026-11-27 14:11: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-126.md e25f4b19fad9b99b7b9d7ee57d6fe883fd2c08adeb377c5b33d01b687f8f6dd6
+- 2026-11-27 14:11: brief selado docs/briefs/118-varredura-de-sentido-security-engineer-19.md 31b04b19f944da0378f24f98465e5e41c7e503b986a8f30018ed34737419048d
+- 2026-11-27 14:12: E6.409 segurança do K-600 back aprovada (a38f814f1); aguarda o review E6.407. Achado de processo: um portão mutou a worktree compartilhada (repositorio.ts:242 por um instante); briefs passam a frisar mutante só em cópia. E6.397 L2b entregue (ce63054f7); portões E6.416 a E6.418 (QA com db:sql e suíte pg da projeção). Assistente: 0.11.0 sobe com os seis depois da 0.10.0; K-768, PN-6 e K-600 back vão no grupo 0.12.0.
