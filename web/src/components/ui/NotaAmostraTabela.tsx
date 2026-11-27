@@ -38,6 +38,9 @@ export function usePedirNota(): void {
 export function NotaAmostraTabela({ id }: { id: string }) {
   return (
     <p id={id} className="mt-1 text-xs text-texto-2" data-testid="nota-amostra-insuficiente">
+      <span className="mr-2 inline-block rounded-full border border-atencao bg-atencao-fundo px-2 py-0.5 font-semibold text-atencao">
+        Menos de 20 itens
+      </span>
       {TEXTO_NOTA_INSUFICIENTE}
     </p>
   )

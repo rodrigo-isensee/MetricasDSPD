@@ -1,6 +1,6 @@
 import { ORIGENS_DEMANDA, type FiltrosFluxo } from '@metricas-dspd/contratos'
 import { Barras } from '@/components/charts'
-import { CartaoMetrica, SeletorLocal, LIMITE_LINHAS, TabelaDados } from '@/components/ui'
+import { CartaoMetrica, SeletorLocal, TabelaDados, celula } from '@/components/ui'
 import { useMetrica } from '@/data'
 import { useParametroLocal } from '@/features/filtros/useParametroLocal'
 import { fmtInteiro, fmtPct } from '@/lib/formatar'
@@ -76,30 +76,41 @@ export function CartaoT5({ filtros }: { filtros: FiltrosFluxo }) {
                 />
               )}
               <TabelaDados
-                limite={LIMITE_LINHAS}
                 unidade="itens"
                 legenda={`Volume e parcela de falha por ${aba === 'sistema' ? 'sistema' : 'área'}`}
                 colunas={[
-                  { chave: 'nome', titulo: aba === 'sistema' ? 'Sistema' : 'Área' },
-                  { chave: 'n', titulo: 'Itens', alinhar: 'direita' },
-                  { chave: 'falha', titulo: 'Parcela de falha', alinhar: 'direita' },
+                  {
+                    chave: 'nome',
+                    titulo: aba === 'sistema' ? 'Sistema' : 'Área',
+                    ordenar: 'texto',
+                  },
+                  { chave: 'n', titulo: 'Itens', alinhar: 'direita', ordenar: 'numero' },
+                  {
+                    chave: 'falha',
+                    titulo: 'Parcela de falha',
+                    alinhar: 'direita',
+                    ordenar: 'numero',
+                  },
                   ...(aba === 'sistema' ? [{ chave: 'foco', titulo: 'Meta' }] : []),
                 ]}
                 linhas={publicados.map(({ g, e }) => ({
                   nome: g.nome,
-                  n: fmtInteiro(g.n),
-                  falha: fmtPct(e.valor.pctFalha),
+                  n: celula(fmtInteiro(g.n), g.n),
+                  falha: celula(fmtPct(e.valor.pctFalha), e.valor.pctFalha),
                   foco: foco.has(g.nome) ? 'Foco da meta' : '',
                 }))}
               />
               {aba === 'sistema' && d.variacaoSemestre.length > 0 && (
-                <ul className="text-sm" aria-label="Variação contra o semestre anterior">
+                <ul
+                  className="text-sm"
+                  aria-label="Variação contra o mesmo período, seis meses antes"
+                >
                   {d.variacaoSemestre.map((v) => (
                     <li key={v.sistema}>
                       <strong>{v.sistema}:</strong>{' '}
                       {v.variacaoPct === null
                         ? 'Comparação indisponível: amostra insuficiente em uma das janelas.'
-                        : `${v.variacaoPct > 0 ? '+' : ''}${fmtPct(v.variacaoPct)} contra o semestre anterior (meta −15%).`}
+                        : `${v.variacaoPct > 0 ? '+' : ''}${fmtPct(v.variacaoPct)} contra o mesmo período, seis meses antes (meta −15%).`}
                     </li>
                   ))}
                 </ul>

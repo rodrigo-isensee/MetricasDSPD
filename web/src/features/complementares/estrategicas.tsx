@@ -1,6 +1,6 @@
 import type { FiltrosFluxo, ResultadoE6, ResultadoE7, ResultadoE8 } from '@metricas-dspd/contratos'
 import { Barras, Dispersao, type FormaPonto } from '@/components/charts'
-import { AmostraInsuficiente, Icone, TabelaDados } from '@/components/ui'
+import { AmostraInsuficiente, Icone, TabelaDados, celula } from '@/components/ui'
 import { useMetrica } from '@/data'
 import { fmtData, fmtInteiro, fmtNumero, plural, semanasDoIntervalo } from '@/lib/formatar'
 import { textoTaxa } from '@/features/painel/propsCartao'
@@ -97,18 +97,24 @@ export function CartaoE9({ filtros }: P) {
             {grafico}
             <TabelaDados
               codigo="E9"
-              legenda="Projetos aprovados e ainda não iniciados, do mais antigo para o mais novo"
+              legenda="Projetos aprovados e ainda não iniciados; abre do mais antigo para o mais novo"
               colunas={[
-                { chave: 'p', titulo: 'Projeto' },
-                { chave: 't', titulo: 'Tipo' },
-                { chave: 'a', titulo: 'Aprovado em' },
-                { chave: 'e', titulo: 'Espera (dias úteis)', alinhar: 'direita' },
+                { chave: 'p', titulo: 'Projeto', ordenar: 'texto' },
+                { chave: 't', titulo: 'Tipo', ordenar: 'texto' },
+                { chave: 'a', titulo: 'Aprovado em', ordenar: 'data' },
+                {
+                  chave: 'e',
+                  titulo: 'Espera (dias úteis)',
+                  alinhar: 'direita',
+                  ordenar: 'numero',
+                  barra: true,
+                },
               ]}
               linhas={maisAntigosPrimeiro.map((p) => ({
                 p: `${p.codigo} ${p.titulo}`,
                 t: p.tipo,
-                a: fmtData(p.criadoEm),
-                e: fmtInteiro(Math.round(p.idadeDiasUteis)),
+                a: celula(fmtData(p.criadoEm), p.criadoEm),
+                e: celula(fmtInteiro(Math.round(p.idadeDiasUteis)), Math.round(p.idadeDiasUteis)),
               }))}
             />
             <Leia>
@@ -242,16 +248,21 @@ export function CartaoE6({ filtros }: P) {
             )}
             <TabelaDados
               codigo="E6"
-              legenda="Deslize por projeto concluído, do menor para o maior (negativo = antes da data comprometida; 0 = na data)"
+              legenda="Deslize por projeto concluído; abre do menor para o maior (negativo = antes da data comprometida; 0 = na data)"
               colunas={[
-                { chave: 'p', titulo: 'Projeto' },
-                { chave: 'd', titulo: 'Deslize (dias úteis)', alinhar: 'direita' },
-                { chave: 'r', titulo: 'Replanejamentos', alinhar: 'direita' },
+                { chave: 'p', titulo: 'Projeto', ordenar: 'texto' },
+                {
+                  chave: 'd',
+                  titulo: 'Deslize (dias úteis)',
+                  alinhar: 'direita',
+                  ordenar: 'numero',
+                },
+                { chave: 'r', titulo: 'Replanejamentos', alinhar: 'direita', ordenar: 'numero' },
               ]}
               linhas={projetos.map((p) => ({
                 p: `${p.codigo} ${p.titulo}`,
-                d: fmtInteiro(p.deslizeDiasUteis),
-                r: fmtInteiro(p.replanejamentos),
+                d: celula(fmtInteiro(p.deslizeDiasUteis), p.deslizeDiasUteis),
+                r: celula(fmtInteiro(p.replanejamentos), p.replanejamentos),
               }))}
             />
             {notaSemDataE6(r.semData)}
@@ -345,19 +356,34 @@ export function CartaoE7({ filtros }: P) {
             )}
             <TabelaDados
               codigo="E7"
-              legenda="Entregas e participação por sistema, por volume; sistemas com menos de 20 entregas mostram k de n"
+              legenda="Entregas e participação por sistema; abre por volume; sistemas com menos de 20 entregas mostram k de n"
               colunas={[
-                { chave: 's', titulo: 'Sistema' },
-                { chave: 'p', titulo: 'Participação nas entregas', alinhar: 'direita' },
-                { chave: 'e', titulo: 'Entregas', alinhar: 'direita' },
+                { chave: 's', titulo: 'Sistema', ordenar: 'texto' },
+                {
+                  chave: 'p',
+                  titulo: 'Participação nas entregas',
+                  alinhar: 'direita',
+                  ordenar: 'numero',
+                },
+                {
+                  chave: 'e',
+                  titulo: 'Entregas',
+                  alinhar: 'direita',
+                  ordenar: 'numero',
+                  barra: true,
+                },
               ]}
+              amostraInsuficiente={(i) => r.sistemas[i]?.participacao?.status !== 'ok'}
               linhas={r.sistemas.map((s) => ({
                 s: s.sistema,
                 p:
                   s.participacao?.status === 'ok'
-                    ? textoTaxa(s.participacao)
-                    : `${fmtInteiro(s.entregas)} de ${fmtInteiro(r.total)} (percentual não publicado, menos de 20)`,
-                e: fmtInteiro(s.entregas),
+                    ? celula(textoTaxa(s.participacao), s.participacao.pct)
+                    : celula(
+                        `${fmtInteiro(s.entregas)} de ${fmtInteiro(r.total)} (percentual não publicado, menos de 20)`,
+                        null,
+                      ),
+                e: celula(fmtInteiro(s.entregas), s.entregas),
               }))}
             />
             <Leia>

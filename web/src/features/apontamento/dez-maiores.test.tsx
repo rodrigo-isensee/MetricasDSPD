@@ -73,6 +73,7 @@ async function renderizar(resposta: RespostaApontamento) {
 describe('097 L9: os 10 maiores do AP-PROJETO', () => {
   it('CA-33/CA-34: com 12 projetos lista os 10 de mais horas, a frase, a linha Demais e o botão', async () => {
     const cartao = await renderizar(com(13))
+    expect(within(cartao).getByTestId('projetos-mostrando')).toHaveAttribute('role', 'status')
     expect(within(cartao).getByTestId('projetos-mostrando')).toHaveTextContent(
       'Mostrando os 10 projetos com mais horas, de 13.',
     )
@@ -98,14 +99,18 @@ describe('097 L9: os 10 maiores do AP-PROJETO', () => {
     expect(regiao.className).toMatch(/max-h-\[360px\]/)
     expect(botao).toHaveTextContent('Ver só os 10 maiores')
     expect(botao).not.toHaveAttribute('aria-expanded')
-    expect(within(cartao).getByRole('status')).toHaveTextContent('Mostrando todos os 13 projetos.')
+    expect(within(cartao).getByTestId('projetos-mostrando')).toHaveAttribute('role', 'status')
+    expect(within(cartao).getByTestId('projetos-mostrando')).toHaveTextContent(
+      'Mostrando todos os 13 projetos.',
+    )
     expect(botao).toHaveFocus()
     expect(within(cartao).queryByTestId('projetos-demais')).toBeNull()
     expect(within(cartao).getAllByRole('row')).toHaveLength(14)
     await u.click(botao)
     expect(within(cartao).getByTestId('projetos-demais')).toBeInTheDocument()
     expect(botao).toHaveTextContent('Ver todos os 13 projetos')
-    expect(within(cartao).getByRole('status')).toHaveTextContent(
+    expect(within(cartao).getByTestId('projetos-mostrando')).toHaveAttribute('role', 'status')
+    expect(within(cartao).getByTestId('projetos-mostrando')).toHaveTextContent(
       'Mostrando os 10 projetos com mais horas, de 13.',
     )
   })

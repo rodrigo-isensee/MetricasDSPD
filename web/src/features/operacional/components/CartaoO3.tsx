@@ -8,6 +8,7 @@ import {
   SeloAmostraPequena,
   SeletorLocal,
   TabelaDados,
+  celula,
 } from '@/components/ui'
 import { NIVEIS_PERCENTIL, fraseDeCada100, leituraPercentil } from '@/content/termos-base'
 import { useMetrica } from '@/data'
@@ -66,20 +67,48 @@ export function CartaoO3({ filtros }: { filtros: FiltrosFluxo }) {
             codigo="O3-resumo"
             legenda="Resumo por tipo: itens e percentis do tempo de ciclo"
             colunas={[
-              { chave: 'tipo', titulo: 'Tipo' },
-              { chave: 'n', titulo: 'Itens', alinhar: 'direita' },
-              { chave: 'p50', titulo: 'P50 (dias úteis)', termo: 'p50', alinhar: 'direita' },
-              { chave: 'p85', titulo: 'P85 (dias úteis)', termo: 'p85', alinhar: 'direita' },
-              { chave: 'p95', titulo: 'P95 (dias úteis)', termo: 'p95', alinhar: 'direita' },
+              { chave: 'tipo', titulo: 'Tipo', ordenar: 'texto' },
+              { chave: 'n', titulo: 'Itens', alinhar: 'direita', ordenar: 'numero', barra: true },
+              {
+                chave: 'p50',
+                titulo: 'P50 (dias úteis)',
+                termo: 'p50',
+                alinhar: 'direita',
+                ordenar: 'numero',
+              },
+              {
+                chave: 'p85',
+                titulo: 'P85 (dias úteis)',
+                termo: 'p85',
+                alinhar: 'direita',
+                ordenar: 'numero',
+              },
+              {
+                chave: 'p95',
+                titulo: 'P95 (dias úteis)',
+                termo: 'p95',
+                alinhar: 'direita',
+                ordenar: 'numero',
+              },
             ]}
+            amostraInsuficiente={(i) => d.classes[i]?.estatistica.status !== 'ok'}
             linhas={d.classes.map((x) => {
               const e = x.estatistica
               return {
                 tipo: x.tipo,
-                n: fmtInteiro(x.n),
-                p50: e.status === 'ok' ? fmtNumero(e.valor.p50, 0) : <CelulaInsuficiente />,
-                p85: e.status === 'ok' ? fmtNumero(e.valor.p85, 0) : <CelulaInsuficiente />,
-                p95: e.status === 'ok' ? fmtNumero(e.valor.p95, 0) : <CelulaInsuficiente />,
+                n: celula(fmtInteiro(x.n), x.n),
+                p50:
+                  e.status === 'ok'
+                    ? celula(fmtNumero(e.valor.p50, 0), e.valor.p50)
+                    : celula(<CelulaInsuficiente />, null),
+                p85:
+                  e.status === 'ok'
+                    ? celula(fmtNumero(e.valor.p85, 0), e.valor.p85)
+                    : celula(<CelulaInsuficiente />, null),
+                p95:
+                  e.status === 'ok'
+                    ? celula(fmtNumero(e.valor.p95, 0), e.valor.p95)
+                    : celula(<CelulaInsuficiente />, null),
               }
             })}
           />

@@ -248,7 +248,7 @@ describe('O2 idade (B1 a B3)', () => {
       '1 item está acima do P95 do seu tipo (limite que 95 de cada 100 itens já entregues respeitaram). O mais velho entre eles tem 21 dias úteis e está em "Fila"',
     )
   })
-  it('CA-15 (pedido 110): com mais de 5 itens mostra 5 com "Mostrando 5 de N cards" e o Expandir mostra todos', async () => {
+  it('CA-3 (pedido 114): com mais de 5 itens mostra 10 com "Mostrando 10 de N cards" e o seletor mostra todos, sem Expandir', async () => {
     const muitos = Array.from({ length: 14 }, (_, i) =>
       item(`M${i + 1}`, { idadeDiasUteis: 40 - i }),
     )
@@ -257,13 +257,48 @@ describe('O2 idade (B1 a B3)', () => {
       new FonteFixa({ O2: o2(muitos, ok(87, { p50: 4, p85: 9, p95: 15 })) }),
     )
     const lista = await screen.findByTestId('o2-lista')
-    expect(within(lista).getAllByRole('row')).toHaveLength(6)
-    expect(within(lista).getByText('Mostrando 5 de 14 cards')).toBeVisible()
-    expect(within(lista).queryByText(/Titulo M6/)).not.toBeInTheDocument()
-    await userEvent.click(within(lista).getByTestId('expandir-O2'))
+    expect(within(lista).queryByTestId('expandir-O2')).not.toBeInTheDocument()
     expect(within(lista).getAllByRole('row')).toHaveLength(15)
-    expect(within(lista).getByText('Mostrando todos os 14 cards')).toBeVisible()
+    expect(within(lista).getByText('Mostrando 10 de 14 cards')).toBeVisible()
+    await userEvent.selectOptions(within(lista).getByLabelText('Linhas visíveis'), 'Todas (14)')
+    expect(within(lista).getAllByRole('row')).toHaveLength(15)
+    expect(within(lista).getByText('Mostrando 14 de 14 cards')).toBeVisible()
     expect(within(lista).getByText(/Titulo M14/)).toBeInTheDocument()
+  })
+  it('CA-7 e CA-8 (pedido 114): as colunas do O2 ordenam pelo valor (9 antes de 10), e o sem bloqueio vai ao fim', async () => {
+    const tres = [
+      item('A', { idadeDiasUteis: 9, semMoverHaDiasUteis: 20 }),
+      item('B', {
+        idadeDiasUteis: 10,
+        semMoverHaDiasUteis: 3,
+        situacao: 'entre-p85-p95',
+        bloqueioMotivo: 'Dependência Externa',
+      }),
+      item('C', { idadeDiasUteis: 30, semMoverHaDiasUteis: 100, situacao: 'acima-p95' }),
+    ]
+    renderizarApp(
+      '/operacional?cadencia=diaria',
+      new FonteFixa({ O2: o2(tres, ok(87, { p50: 4, p85: 9, p95: 15 })) }),
+    )
+    const lista = await screen.findByTestId('o2-lista')
+    const cards = () =>
+      within(lista)
+        .getAllByRole('row')
+        .slice(1)
+        .map((r) => within(r).getByRole('rowheader').textContent.slice(0, 1))
+    const ordenarPor = (nome: string) =>
+      userEvent.click(within(lista).getByRole('button', { name: `Ordenar por ${nome}` }))
+    expect(cards()).toEqual(['C', 'B', 'A'])
+    await ordenarPor('Idade (dias úteis)')
+    expect(cards()).toEqual(['A', 'B', 'C'])
+    await ordenarPor('Sem mover há (dias úteis)')
+    expect(cards()).toEqual(['B', 'A', 'C'])
+    await ordenarPor('Situação')
+    expect(cards()).toEqual(['C', 'A', 'B'])
+    await ordenarPor('Bloqueado')
+    expect(cards()[0]).toBe('B')
+    await ordenarPor('Bloqueado')
+    expect(cards()[0]).toBe('B')
   })
   it('B2: com menos de 20 concluídos no tipo, mostra "Amostra insuficiente", sem linhas de percentil, e a lista fica', async () => {
     renderizarApp('/operacional?cadencia=diaria', new FonteFixa({ O2: o2(itens, insuf(12)) }))

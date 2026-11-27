@@ -131,6 +131,7 @@ describe('097 K-341: linha sem projeto fixa embaixo do AP-PROJETO', () => {
 
   it('CA-33/CA-34: 13 projetos e a linha sem projeto: os 10 maiores são projetos, N e Demais sem ela', async () => {
     const cartao = await renderizar(com([semProjeto(50), ...projetos(13)]))
+    expect(within(cartao).getByTestId('projetos-mostrando')).toHaveAttribute('role', 'status')
     expect(within(cartao).getByTestId('projetos-mostrando')).toHaveTextContent(
       'Mostrando os 10 projetos com mais horas, de 13.',
     )
@@ -150,7 +151,10 @@ describe('097 K-341: linha sem projeto fixa embaixo do AP-PROJETO', () => {
     const u = userEvent.setup()
     const cartao = await renderizar(com([semProjeto(50), ...projetos(13)]))
     await u.click(within(cartao).getByRole('button', { name: 'Ver todos os 13 projetos' }))
-    expect(within(cartao).getByRole('status')).toHaveTextContent('Mostrando todos os 13 projetos.')
+    expect(within(cartao).getByTestId('projetos-mostrando')).toHaveAttribute('role', 'status')
+    expect(within(cartao).getByTestId('projetos-mostrando')).toHaveTextContent(
+      'Mostrando todos os 13 projetos.',
+    )
     expect(within(cartao).queryByTestId('projetos-demais')).toBeNull()
     const linhas = linhasDaTabela(cartao)
     expect(linhas).toHaveLength(14)
@@ -177,6 +181,7 @@ describe('097 K-341: linha sem projeto fixa embaixo do AP-PROJETO', () => {
 
   it('sem a linha sem projeto, nada muda (13 projetos)', async () => {
     const cartao = await renderizar(com(projetos(13)))
+    expect(within(cartao).getByTestId('projetos-mostrando')).toHaveAttribute('role', 'status')
     expect(within(cartao).getByTestId('projetos-mostrando')).toHaveTextContent('de 13.')
     expect(linhasDaTabela(cartao)).toHaveLength(10)
     expect(linhasDaTabela(cartao).some((l) => l.startsWith('Sem iniciativa'))).toBe(false)

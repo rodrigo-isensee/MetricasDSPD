@@ -121,6 +121,7 @@ export function SerieMensal({
       ) : tabela ? (
         <TabelaDados
           codigo={id}
+          ordemFixa
           legenda={`${titulo}, por mês`}
           colunas={[
             { chave: 'mes', titulo: 'Mês' },

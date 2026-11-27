@@ -13,11 +13,12 @@ import {
   CartaoMetrica,
   ApoioMotivoNaoClassificado,
   Icone,
-  LIMITE_LINHAS,
   MotivoBloqueio,
   SeletorLocal,
   TabelaDados,
   TermoDica,
+  celula,
+  textoMotivo,
 } from '@/components/ui'
 import { LegendaPercentis } from '@/components/ui/LegendaPercentis'
 import { useMetrica } from '@/data'
@@ -47,6 +48,12 @@ const SITUACAO: Record<string, ReactNode> = {
   ),
   dentro: 'Dentro do esperado',
   'sem-referencia': 'Sem referência: amostra insuficiente',
+}
+const TEXTO_SITUACAO: Record<string, string> = {
+  'acima-p95': 'Acima do P95',
+  'entre-p85-p95': 'Entre P85 e P95',
+  dentro: 'Dentro do esperado',
+  'sem-referencia': 'Sem referência',
 }
 type Ordem = 'idade' | 'parado'
 
@@ -207,34 +214,48 @@ export function CartaoO2({ filtros }: { filtros: FiltrosFluxo }) {
               </div>
             </div>
             <TabelaDados
-              legenda={`Itens em andamento, ${ordem === 'idade' ? 'do mais velho ao mais novo' : 'dos parados há mais tempo'}`}
-              limite={LIMITE_LINHAS}
+              legenda={`Itens em andamento; abre ${ordem === 'idade' ? 'do mais velho ao mais novo' : 'dos parados há mais tempo'}`}
               unidade="cards"
               vazio="Nenhum item em andamento."
               colunas={[
-                { chave: 'card', titulo: 'Card' },
-                { chave: 'tipo', titulo: 'Tipo' },
-                { chave: 'etapa', titulo: 'Etapa' },
-                { chave: 'idade', titulo: 'Idade (dias úteis)', alinhar: 'direita' },
-                { chave: 'parado', titulo: 'Sem mover há (dias úteis)', alinhar: 'direita' },
-                { chave: 'situacao', titulo: 'Situação' },
-                { chave: 'bloqueio', titulo: 'Bloqueado' },
+                { chave: 'card', titulo: 'Card', ordenar: 'texto' },
+                { chave: 'tipo', titulo: 'Tipo', ordenar: 'texto' },
+                { chave: 'etapa', titulo: 'Etapa', ordenar: 'texto' },
+                {
+                  chave: 'idade',
+                  titulo: 'Idade (dias úteis)',
+                  alinhar: 'direita',
+                  ordenar: 'numero',
+                  barra: true,
+                },
+                {
+                  chave: 'parado',
+                  titulo: 'Sem mover há (dias úteis)',
+                  alinhar: 'direita',
+                  ordenar: 'numero',
+                },
+                { chave: 'situacao', titulo: 'Situação', ordenar: 'texto' },
+                { chave: 'bloqueio', titulo: 'Bloqueado', ordenar: 'texto' },
               ]}
               linhas={lista.map((i) => ({
                 card: `${i.cardId} ${i.titulo}`,
                 tipo: i.tipo,
                 etapa: i.etapa,
-                idade: fmtInteiro(i.idadeDiasUteis),
-                parado: fmtInteiro(i.semMoverHaDiasUteis),
-                situacao: SITUACAO[i.situacao],
-                bloqueio: i.bloqueioMotivo ? (
-                  <MotivoBloqueio motivo={i.bloqueioMotivo} />
-                ) : (
-                  <>
-                    <span aria-hidden="true">—</span>
-                    <span className="sr-only">não bloqueado</span>
-                  </>
-                ),
+                idade: celula(fmtInteiro(i.idadeDiasUteis), i.idadeDiasUteis),
+                parado: celula(fmtInteiro(i.semMoverHaDiasUteis), i.semMoverHaDiasUteis),
+                situacao: celula(SITUACAO[i.situacao], TEXTO_SITUACAO[i.situacao] ?? null),
+                bloqueio: i.bloqueioMotivo
+                  ? celula(
+                      <MotivoBloqueio motivo={i.bloqueioMotivo} />,
+                      textoMotivo(i.bloqueioMotivo),
+                    )
+                  : celula(
+                      <>
+                        <span aria-hidden="true">—</span>
+                        <span className="sr-only">não bloqueado</span>
+                      </>,
+                      null,
+                    ),
               }))}
               descritoPor={naoClass ? 'o2-apoio-motivo' : undefined}
             />

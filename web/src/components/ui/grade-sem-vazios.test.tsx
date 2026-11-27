@@ -1,4 +1,5 @@
 import { cleanup, render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { afterEach, describe, expect, it } from 'vitest'
 import { CartaoMetrica, LINHAS_TABELA_LONGA, ProvedorRecolhidos, TabelaDados } from '.'
@@ -116,5 +117,48 @@ describe('K-625: cartão com tabela longa ocupa a largura toda da grade', () => 
   it('marcado como largo, mesmo com tabela curta', () => {
     montar(2, true)
     expect(screen.getByTestId('metrica-Z9')).toHaveAttribute('data-largo', 'true')
+  })
+})
+
+describe('pedido 114, L1: seletor Linhas visíveis', () => {
+  const montar = (n: number, extra: Record<string, unknown> = {}) =>
+    render(<TabelaDados legenda="Horas" colunas={colunas} linhas={linhas(n)} {...extra} />)
+
+  it('CA-2: com 5 linhas o seletor some; com 6 aparece', () => {
+    montar(5)
+    expect(screen.queryByLabelText('Linhas visíveis')).toBeNull()
+    cleanup()
+    montar(6)
+    expect(screen.getByLabelText('Linhas visíveis')).toBeInTheDocument()
+  })
+
+  it('CA-3: abre com 10 linhas e o rodapé conta', () => {
+    montar(24)
+    expect(screen.getByLabelText('Linhas visíveis')).toHaveValue('10')
+    expect(screen.getByText('Mostrando 10 de 24 itens')).toBeInTheDocument()
+    expect(screen.getByRole('option', { name: 'Todas (24)' })).toBeInTheDocument()
+  })
+
+  it('CA-1: escolher 5 rola o resto por dentro e atualiza o rodapé; Todas mostra tudo sem rolar', async () => {
+    montar(24, { unidade: 'grupos' })
+    await userEvent.selectOptions(screen.getByLabelText('Linhas visíveis'), '5')
+    const regiao = screen.getByRole('region', { name: /Tabela de Horas/ })
+    expect(regiao).toHaveAttribute('data-linhas-visiveis', '5')
+    expect(screen.getByText('Mostrando 5 de 24 grupos')).toBeInTheDocument()
+    expect(screen.getAllByRole('row')).toHaveLength(25)
+    await userEvent.selectOptions(screen.getByLabelText('Linhas visíveis'), 'Todas (24)')
+    expect(screen.getByText('Mostrando 24 de 24 grupos')).toBeInTheDocument()
+    expect(regiao).not.toHaveAttribute('data-vertical')
+  })
+
+  it('não aparece com limite, ordemFixa nem linhasVisiveis fixado', () => {
+    montar(12, { limite: 5 })
+    expect(screen.queryByLabelText('Linhas visíveis')).toBeNull()
+    cleanup()
+    montar(12, { ordemFixa: true })
+    expect(screen.queryByLabelText('Linhas visíveis')).toBeNull()
+    cleanup()
+    montar(12, { linhasVisiveis: 8 })
+    expect(screen.queryByLabelText('Linhas visíveis')).toBeNull()
   })
 })

@@ -22,7 +22,16 @@ export function CartaoT3({ filtros }: { filtros: FiltrosFluxo }) {
     : ok
       ? `O cartão mostra como as entregas se dividiram entre as fatias, sem comparar com combinado.${algumaAbaixo ? ' Fatia com menos de 20 entregas mostra só a contagem; a soma dos percentuais mostrados fica abaixo de 100%.' : ''}`
       : 'Percentuais indisponíveis: menos de 20 itens entregues no total.'
-  const unidade = contagem === 'itens' ? 'itens' : 'dias úteis em execução'
+  const unidade = contagem === 'itens' ? 'itens' : 'dias úteis de ciclo (início à entrega)'
+  // O número na tela é o arredondado (fmtInteiro): o singular segue o valor exibido, não o bruto fracionário.
+  const unidadeDe = (q: number) =>
+    contagem === 'itens'
+      ? Math.round(q) === 1
+        ? 'item'
+        : 'itens'
+      : Math.round(q) === 1
+        ? 'dia útil de ciclo (início à entrega)'
+        : unidade
   return (
     <CartaoMetrica
       {...propsCartao('T3', q, NOTAS_TATICO.T3)}
@@ -36,7 +45,7 @@ export function CartaoT3({ filtros }: { filtros: FiltrosFluxo }) {
           {(
             [
               ['itens', 'Itens'],
-              ['tempo', 'Tempo em execução'],
+              ['tempo', 'Tempo de ciclo'],
             ] as const
           ).map(([v, r]) => (
             <label key={v} className="alvo flex cursor-pointer items-center gap-1 rounded px-1">
@@ -50,7 +59,7 @@ export function CartaoT3({ filtros }: { filtros: FiltrosFluxo }) {
               {r}
             </label>
           ))}
-          <Dica texto="Use 'Tempo em execução' quando os itens têm tamanhos muito diferentes." />
+          <Dica texto="'Tempo de ciclo' soma os dias úteis do início do trabalho à entrega, com filas e bloqueios dentro (não é só o bloco Execução do T1). Use quando os itens têm tamanhos muito diferentes." />
         </fieldset>
       }
     >
@@ -83,8 +92,8 @@ export function CartaoT3({ filtros }: { filtros: FiltrosFluxo }) {
                   <strong>{n.natureza}:</strong>
                   <span>
                     {ok && m.pct !== null
-                      ? `realizado ${fmtPct(m.pct)} · ${fmtInteiro(m.quantidade)} ${unidade}`
-                      : `${fmtInteiro(m.quantidade)} ${unidade}${n.abaixoDe20 ? ' · menos de 20 entregas' : ''}`}
+                      ? `realizado ${fmtPct(m.pct)} · ${fmtInteiro(m.quantidade)} ${unidadeDe(m.quantidade)}`
+                      : `${fmtInteiro(m.quantidade)} ${unidadeDe(m.quantidade)}${n.abaixoDe20 ? ' · menos de 20 entregas' : ''}`}
                   </span>
                 </li>
               )
