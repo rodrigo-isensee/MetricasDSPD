@@ -557,6 +557,7 @@
 - E6.482 (ux-designer): revisão de UX dos textos do W2-F9.
 - E6.483 (node-backend): grupo 0.12.0 numa branch de integração só (L4b, K-600 modos do back, W2-B1, K-768, K-623b, W2-B3, K-760 e a subida para 0.12.0).
 - E6.484 (agile-coach): quadro das 15h50 com a 0.11.0 na homolog e o front de 15:35.
+- E6.485 (tech-lead): projeto na fábrica 0.47.20 pelo forge-upgrade (ordem do dono de 15:53).
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1675,3 +1676,6 @@ DECISÃO DO DONO (2026-11-27 15:36): ritmo do dono às 15:35, pelo assistente �
 - 2026-11-27 15:48: E6.478 review do W2-B3 reprovado só pelo A1 (docs:check: O11.md e T6.md desatualizados; ae6d8bfd3); conteúdo e regras ok, 10 de 10 mutantes mortos. A correção (pnpm run docs:gerar) vai na branch de integração do grupo 0.12.0, depois do E6.483, num passo curto que também regenera os docs dos outros itens.
 - 2026-11-27 15:51: 15:50 homolog do back publicada com o grupo 0.11.0 (deploy 9739, 037a0d7c; pacotes 0.11.0 no registro; /health/live 200).
 - 2026-11-27 15:51: brief selado docs/briefs/118-varredura-de-sentido-agile-coach-23.md 614b4c1aed3d3ace72feb7eed9d938258a4207f9ae5a27c2e3d9c425ff33c6da
+- 2026-11-27 15:52: E6.481 QA do W2-F9 aprovado (5b97f0dd, outro repositório; 12 de 13 mutantes mortos; A1 recomendado vira cartão). Aguarda o review E6.480.
+- 2026-11-27 15:54: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-161.md dfcb749da1880749554f927629afb21fb2d9cf89044b81565fdfb8013c36a060
+- 2026-11-27 15:54: 15:53 Forge atualizado para 0.47.20 (ordem do dono, plugins recarregados pelo assistente). E6.485 o tech-lead atualiza o projeto pelo forge-upgrade.
