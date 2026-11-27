@@ -637,6 +637,10 @@
 - E6.577 (react-frontend): W4-7, textos da Sustentação (K-716, K-803, K-805).
 - E6.578 (react-frontend): W4-8, testes do W2-F5 e do W2-F7 (K-801, K-802, K-806).
 - E6.579 (react-frontend): W4-12, amostra e unidade (K-778, K-779).
+- E6.580 (tech-lead): code review do K-600 A1 (MODOS_APONTAMENTO do pacote).
+- E6.581 (qa-engineer): QA do K-600 A1.
+- E6.582 (tech-lead): commit e fila das três citações de decisão no briefing (regra de amostra pequena).
+- E6.583 (react-frontend): volta do W3-10 com os bloqueantes do review e do QA.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1922,3 +1926,8 @@ DECISÃO DO DONO (2026-11-27 17:07): "CORRECAO DE RECURSOS (dono): WSL com 16 pr
 - 2026-11-27 17:22: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-107.md 2503e51552f763b42ccd3cd48de37c3c6b5851ce416ee1c1fd8d0247dd57c5ce
 - 2026-11-27 17:22: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-108.md 5e9f9a6bb8e4f5e052f936fc7c1d8b11c955cecfa92387c6f6f581046794aa44
 - 2026-11-27 17:23: 17:25 W3-12 mesclado no front (!227 b4c371ca). W3-11 QA reprovado (6fab2fc35, A1: teste preferencias.test.tsx:1140 cai também na develop, deixa o CI vermelho); volta única junto com o review. E6.572: regra dos 20 itens já estava certa na develop (a divergência vinha do checkout do Jarvis, desatualizado); só três citações no briefing, na worktree regra20, sem commit. Onda 4 (quadro 17:20: 124 abertos): E6.574 a E6.579 disparados (W4-1, W4-2, W4-6, W4-7, W4-8, W4-12).
+- 2026-11-27 17:24: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-187.md fc33840da3c31719f4dfca39435e1af19718924823e7382faef7ea8ad47fc46b
+- 2026-11-27 17:24: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-161.md 5ac719732beaa5a367c5b15411ea18f7140fe3509407c3ab0a67cc0d1428cfbc
+- 2026-11-27 17:24: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-188.md e337623abe850267184fa5a804636219e0fc1b9f2abcc3180b5ad36a7ee9600c
+- 2026-11-27 17:25: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-109.md a72182e21d4bba3dbcf81437972e61388bb970ddbe3d60b901778e07b6cfbaf7
+- 2026-11-27 17:25: 17:30 K-750 aprovado (QA c05502c4) e na fila do front. W3-8 review reprovado (28b4174e9, A1: a frase nova do O26 diz passagens entre etapas, mas o dado é a troca de responsável); a volta espera o parecer de segurança. W3-10 review reprovado (4d7219bd2): volta única E6.583 com review A1/A2 e QA A1. K-600 A1 entregue (1a9df4650), portões E6.580/E6.581. E6.582 commit das citações.
