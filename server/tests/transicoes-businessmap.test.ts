@@ -27,14 +27,13 @@ async function montar(cartoes: Cartao[], banco = bancoFalso(), extra: Partial<De
 const carga: ModoColeta = { tipo: 'carga_inicial' };
 
 describe('E2.46: histórico de colunas pela listagem (expand=transitions)', () => {
-  it('pede expand=transitions (sem block_times) e grava cada transição em stg_revision pela allow-list, sem chamada por card', async () => {
+  it('pede expand=transitions e block_times (ADR 0041) e grava cada transição em stg_revision pela allow-list, sem chamada por card', async () => {
     const m = await montar([card(1, [transicao(7, '2026-10-01 10:00:00', '2026-10-02 09:00:00', { user_id: 5, author: MARCA, comment: MARCA }), transicao(8, '2026-10-02 09:00:00', null)])]);
     const r = await coletarCards(m.deps, carga);
-    expect(EXPAND_COLETA).toBe('custom_fields,linked_cards,transitions,co_owner_ids,tag_ids');
-    expect(EXPAND_COLETA).not.toContain('block_times');
+    expect(EXPAND_COLETA).toBe('custom_fields,linked_cards,transitions,block_times,co_owner_ids,tag_ids');
     const pedidos = m.servidor.pedidos;
     expect(pedidos.every((p) => p.metodo === 'GET')).toBe(true);
-    expect(pedidos.some((p) => /revisions|block_times/.test(p.caminho + p.consulta.toString()))).toBe(false);
+    expect(pedidos.some((p) => /revisions/.test(p.caminho + p.consulta.toString()))).toBe(false);
     expect([...new Set(pedidos.map((p) => p.caminho))]).toEqual(['/tags', '/cards']);
     expect(m.banco.estado.revisoes).toHaveLength(2);
     const p0 = JSON.parse(m.banco.estado.revisoes[0]!.payload) as Record<string, unknown>;

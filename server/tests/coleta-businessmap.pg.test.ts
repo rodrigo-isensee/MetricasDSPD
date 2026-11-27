@@ -45,8 +45,8 @@ d('F3 do plano 052: coleta contra PostgreSQL (papéis, CHECKs, staging, dim_resp
   afterEach(async () => { for (const s of servidores.splice(0)) await s.fechar(); });
   afterAll(async () => {
     // as coletas deste arquivo não podem aparecer no estado de coleta dos outros testes (tarefa coleta_incremental); o staging fica (append-only)
-    await dono.query(`DELETE FROM ${S.core}.outbox WHERE payload ->> 'coletaId' IN (SELECT coleta_id::text FROM ${S.bm}.ctl_coleta WHERE versao_coletor = 'bm-f3/1')`);
-    await dono.query(`UPDATE ${S.bm}.ctl_coleta SET tarefa = 'reconciliacao' WHERE versao_coletor = 'bm-f3/1'`);
+    await dono.query(`DELETE FROM ${S.core}.outbox WHERE payload ->> 'coletaId' IN (SELECT coleta_id::text FROM ${S.bm}.ctl_coleta WHERE versao_coletor IN ('bm-f3/1', 'bm-f3/2'))`);
+    await dono.query(`UPDATE ${S.bm}.ctl_coleta SET tarefa = 'reconciliacao' WHERE versao_coletor IN ('bm-f3/1', 'bm-f3/2')`);
     await dono.query(`DELETE FROM ${S.bm}.cfg_pessoa_eliminada WHERE hash_usuario = ANY(SELECT decode(h, 'hex') FROM unnest($1::text[]) AS h)`, [hashesSuprimidos]);
     if (idsDeUsuario.length > 0) await dono.query(`DELETE FROM ${S.bm}.dim_responsavel WHERE responsavel_id = ANY($1::text[])`, [idsDeUsuario]);
     await Promise.all([dono, coletor, ref, api].map((p) => p.end()));

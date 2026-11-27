@@ -86,7 +86,7 @@ describe('F3: carga inicial de 12 meses (Q-2, Q-2b, Q-2c)', () => {
     expect(String(aberta.parametros.host_sha256)).toMatch(/^[0-9a-f]{64}$/);
     expect(String(aberta.parametros.quadros_sha256)).toMatch(/^[0-9a-f]{64}$/);
     expect(JSON.stringify(aberta.params)).not.toContain('bm.exemplo.test');
-    expect(aberta.params.slice(0, 4)).toEqual([AGORA, null, 0, 'bm-f3/1']);
+    expect(aberta.params.slice(0, 4)).toEqual([AGORA, null, 0, 'bm-f3/2']);
     const tudo = `${JSON.stringify(m.logs)}${textoDoBanco(m)}${JSON.stringify(r)}`;
     expect(tudo).not.toContain(CHAVE);
     expect(tudo).not.toContain('127.0.0.1');
@@ -211,6 +211,44 @@ describe('F3: carga retomada e execução interrompida', () => {
     expect(await coletarCards(ilegivel.deps, carga)).toMatchObject({ retomada: false, inicioCarga: hoje });
   });
 
+  it('ADR 0041 (L1): carga de OUTRA versão do coletor não é retomada (recomeça do início, iniciada_em novo); a da mesma versão é', async () => {
+    const velha = await montar({ cards: ativos, porPagina: 2, users: {}, status: {}, corpos: {} }, { ultimaCarga: { ...anterior('falha'), versao_coletor: 'bm-f3/1' } });
+    const r = await coletarCards(velha.deps, carga);
+    expect(r).toMatchObject({ retomada: false, inicioCarga: '2025-11-02', estado: 'sucesso' });
+    expect(cards(velha).filter((x) => x.get('state') === 'active').map((x) => x.get('page'))).toEqual(['1', '2', '3']);
+    expect(velha.banco.estado.aberta!.parametros).toMatchObject({ inicio_carga: '2025-11-02', iniciada_em: '2026-11-02T12:00:00Z', paginas: {} });
+    const igual = await montar({ cards: ativos, porPagina: 2, users: {}, status: {}, corpos: {} }, { ultimaCarga: { ...anterior('falha'), versao_coletor: 'bm-f3/2' } });
+    expect(await coletarCards(igual.deps, carga)).toMatchObject({ retomada: true, inicioCarga: '2025-10-15' });
+  });
+
+  it('ADR 0041 (L1): a busca das interrompidas não filtra por versão do coletor (execução bm-f3/1 em andamento também é fechada como falha)', async () => {
+    const m = await montar({ cards: {}, porPagina: 100, users: {}, status: {}, corpos: {} }, { interrompidas: ['40'] });
+    await coletarCards(m.deps, carga);
+    const busca = m.banco.chamadas.find((c) => c.texto.trimStart().startsWith('SELECT coleta_id') && c.texto.includes("AND status = 'em_andamento'"));
+    expect(busca).toBeDefined();
+    expect(busca!.texto).not.toContain('versao_coletor');
+    expect(busca!.valores).toEqual([]);
+    expect(m.banco.estado.fechamentos[0]).toEqual({ coletaId: '40', status: 'falha', erro: 'desconhecido: execução anterior interrompida' });
+  });
+
+  it('ADR 0041 (L1): block_times vai ao staging reduzido (sem comment nem user_id) e a chave fora da forma vira falha de controle só com o nome da chave', async () => {
+    const BT = 'COMMENT-BT-MARCADOR';
+    const bt = [
+      { reason_id: 4, start: '2026-10-01T10:00:00Z', end: null, column_id: 7, lane_id: 3, comment: BT, user_id: 9, workflow_id: 1 },
+      { reason_id: 'abc', start: '2026-10-02T10:00:00Z', end: '2026-10-03', column_id: 7, comment: { texto: BT } },
+    ];
+    const m = await montar({ cards: { '35|active': [card(1, { block_times: bt })] }, porPagina: 100, users: {}, status: {}, corpos: {} });
+    const r = await coletarCards(m.deps, carga);
+    expect(r.estado).toBe('sucesso');
+    const payload = JSON.parse(m.banco.estado.stg[0]!.payload) as { block_times: Record<string, unknown>[] };
+    expect(payload.block_times).toEqual([
+      { reason_id: 4, start: '2026-10-01T10:00:00Z', end: null, column_id: 7, lane_id: 3 },
+      { start: '2026-10-02T10:00:00Z', column_id: 7 },
+    ]);
+    expect(m.banco.estado.falhas).toEqual([{ entidade: 'card_35_active', idOrigem: '1', erro: 'tempo-bloqueio-forma-invalida (reason_id, end)' }]);
+    expect(`${textoDoBanco(m)}${JSON.stringify(r)}${JSON.stringify(m.logs)}`).not.toContain(BT);
+  });
+
   it('coleta que morreu sem fechar é fechada como falha antes da nova (nada é apagado)', async () => {
     const m = await montar({ cards: {}, porPagina: 100, users: {}, status: {}, corpos: {} }, { interrompidas: ['55', '56'] });
     await coletarCards(m.deps, carga);
@@ -249,7 +287,7 @@ describe('F3: coleta incremental', () => {
     expect(q.map((x) => [x.get('state'), x.get('last_modified_from')])).toEqual([['active', '2026-11-01T05:00:00Z'], ['archived', '2026-11-01T05:00:00Z'], ['discarded', '2026-11-01T05:00:00Z']]);
     expect(q.some((x) => x.has('archived_from') || x.has('discarded_from'))).toBe(false);
     expect(m.banco.estado.stg.map((s) => s.idOrigem)).toEqual(['1', '3']);
-    expect(m.banco.estado.aberta!.params.slice(0, 4)).toEqual([AGORA, marca, 3600, 'bm-f3/1']);
+    expect(m.banco.estado.aberta!.params.slice(0, 4)).toEqual([AGORA, marca, 3600, 'bm-f3/2']);
     expect(m.banco.estado.aberta!.parametros).toMatchObject({ tipo: 'incremental', paginas: {} });
     expect(m.banco.estado.aberta!.parametros).not.toHaveProperty('inicio_carga');
     expect(r).toMatchObject({ estado: 'sucesso', modo: 'incremental', inicioCarga: null });

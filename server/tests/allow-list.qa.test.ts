@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CAMPOS_CARD, CAMPOS_REVISAO, CAMPOS_WEBHOOK, extrairResponsaveis, registroCard, registroRevisao, registroWebhook } from '../src/modulos/businessmap/index.js';
 import { serializar, tipoParaLog } from '../src/modulos/businessmap/allow-list.js';
+import { EXPAND_CARDS } from '../src/plataforma/http.js';
 
 /**
  * QA do K-084 (R-QA): casos de abuso da allow-list na fronteira, escritos à mão (não derivam das constantes de produção).
@@ -111,5 +112,13 @@ describe('QA K-084: dado fora de ordem e hash de dedupe', () => {
     expect(extrairResponsaveis({ owner_user_id: null, co_owner_ids: 'texto' })).toEqual([]);
     expect(extrairResponsaveis({ owner_user_id: M })).toEqual([M]); // id é texto por definição; nunca vai à staging (ver teste .pg)
     expect(extrairResponsaveis({ title: M })).toBeNull();
+  });
+});
+
+describe('ADR 0041 (L1): validador de expand do cliente', () => {
+  const valores = ['custom_fields', 'transitions', 'block_times', 'linked_cards', 'co_owner_ids', 'tag_ids', 'custom_fields'];
+  it('aceita 6 valores (o expand da coleta) e recusa 7', () => {
+    expect(EXPAND_CARDS.test(valores.slice(0, 6).join(','))).toBe(true);
+    expect(EXPAND_CARDS.test(valores.join(','))).toBe(false);
   });
 });
