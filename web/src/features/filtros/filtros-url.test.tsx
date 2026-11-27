@@ -87,6 +87,23 @@ describe('filtros ↔ URL', () => {
     expect(screen.queryByTestId('aviso-filtros-invalidos')).toBeNull()
   })
 
+  it('K-815 (QA W2-F9 A1): com 2 ou 3 tipos inexistentes no link a frase vai no plural, com "e" antes do último', async () => {
+    const r = renderizarBarra('/operacional?tipo=nada,outro')
+    const aviso = await screen.findByTestId('aviso-filtros-invalidos')
+    expect(aviso).toHaveTextContent(
+      'Os tipos "nada" e "outro" do link não existem mais e foram ignorados; escolha o tipo no filtro Tipo de demanda.',
+    )
+    expect(aviso).not.toHaveTextContent('O tipo ')
+    await waitFor(() => expect(busca(r).has('tipo')).toBe(false))
+  })
+
+  it('K-815: com 3 tipos inexistentes os dois primeiros ficam separados por vírgula', async () => {
+    renderizarBarra('/operacional?tipo=a1,b2,c3')
+    expect(await screen.findByTestId('aviso-filtros-invalidos')).toHaveTextContent(
+      'Os tipos "a1", "b2" e "c3" do link não existem mais e foram ignorados',
+    )
+  })
+
   it('período personalizado inválido no link: o aviso fala do período, não de filtros inexistentes', async () => {
     renderizarBarra('/operacional?periodo=custom')
     const aviso = await screen.findByTestId('aviso-filtros-invalidos')

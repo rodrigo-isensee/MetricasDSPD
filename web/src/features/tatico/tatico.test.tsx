@@ -175,9 +175,13 @@ describe('T2 aderência ao SLE', () => {
     expect(within(linha).getByTestId('selo-amostra-pequena')).toHaveTextContent(
       'Amostra pequena: 5 itens',
     )
-    expect(within(await cartao('T2')).getByTestId('leitura-T2')).toHaveTextContent(
-      'Crítica: 80% dentro do SLE (amostra pequena: 5 itens).',
+    expect(within(linha).getByTestId('selo-amostra-pequena')).toHaveTextContent(
+      'Amostra pequena: 5 itens. A porcentagem pode mudar muito com poucas entregas.',
     )
+    // K-808 A2: o aviso fica só no selo; a leitura não o repete
+    const leitura = within(await cartao('T2')).getByTestId('leitura-T2')
+    expect(leitura).toHaveTextContent('Crítica: 80% dentro do SLE.')
+    expect(leitura).not.toHaveTextContent('amostra pequena')
   })
 
   it('K-771: com 5 itens o prazo em dias e o semáforo do back aparecem com o selo de amostra pequena', async () => {
@@ -233,15 +237,14 @@ describe('T2 aderência ao SLE', () => {
     expect(within(linha).queryByTestId('selo-amostra-pequena')).toBeNull()
   })
 
-  it('K-756: em Ver como tabela, o rótulo da barra traz o aviso e o n só quando a amostra é pequena', async () => {
+  it('K-756/K-808 A2: em Ver como tabela, o rótulo da barra é limpo (o aviso fica no selo da linha)', async () => {
     renderizarApp('/tatico', new FonteFixa({ T2: t2 }))
     const el = await cartao('T2')
     await userEvent.click(await within(el).findByRole('button', { name: 'Ver como tabela' }))
     const tab = within(el).getByTestId('tabela-T2')
-    // n = 10 (< 20): o rótulo da barra leva o aviso com a contagem
-    expect(
-      within(tab).getByRole('rowheader', { name: 'Crítica (amostra pequena: 10 itens)' }),
-    ).toBeInTheDocument()
+    // n = 10 (< 20): o rótulo da barra não repete o aviso do selo
+    expect(within(tab).getByRole('rowheader', { name: 'Crítica' })).toBeInTheDocument()
+    expect(within(tab).queryByText(/Crítica.*amostra pequena/)).toBeNull()
     // n = 64 (>= 20): rótulo limpo, sem aviso
     expect(within(tab).getByRole('rowheader', { name: 'Média' })).toBeInTheDocument()
     expect(within(tab).getByRole('rowheader', { name: 'Alta' })).toBeInTheDocument()
@@ -273,9 +276,8 @@ describe('T2 aderência ao SLE', () => {
     expect(within(critica).getByTestId('selo-amostra-pequena')).toHaveTextContent(
       'Amostra pequena: 10 itens',
     )
-    expect(within(el).getByTestId('leitura-T2')).toHaveTextContent(
-      'Crítica: 80% dentro do SLE (amostra pequena: 10 itens).',
-    )
+    expect(within(el).getByTestId('leitura-T2')).toHaveTextContent('Crítica: 80% dentro do SLE.')
+    expect(within(el).getByTestId('leitura-T2')).not.toHaveTextContent('amostra pequena')
     expect(padrao).toHaveTextContent('publicado em 02/03/2026')
     const mapa = within(el).getByRole('region', { name: /Estouros do SLE/ })
     expect(within(mapa).getByRole('row', { name: /Média/ })).toHaveTextContent('10')

@@ -18,7 +18,7 @@ describe('notas sem texto de dado fictício', () => {
       'Os grupos se sobrepõem: um P1 pode ter contorno.',
     )
     expect(NOTAS_TATICO.T2.cuidados).toBe(
-      'O prazo combinado (SLE) é um valor de configuração, publicado com data, e só vale após 60 dias de dados limpos e 20 itens por prioridade. A aderência aparece desde a primeira entrega, com o aviso de amostra pequena. Enquanto os prazos não forem aprovados, o SLE fica não definido.',
+      'O prazo combinado (SLE) é um valor de configuração, publicado com data; só é considerado firme após 60 dias de dados confiáveis e 20 itens por prioridade. Antes disso aparece com o aviso de amostra pequena. Enquanto os prazos não forem aprovados, o SLE fica não definido.',
     )
     expect(NOTAS_TATICO.T2.comoSeCalcula).toContain('A aderência aparece desde a primeira entrega')
     expect(NOTAS_TATICO.T2.comoSeCalcula).not.toContain(
@@ -57,6 +57,7 @@ describe('notas sem texto de dado fictício', () => {
     expect(t2).not.toContain('lead time')
     expect(t2).not.toContain('(o relógio)')
     expect(t2).not.toContain('o dono')
+    expect(t2).not.toContain('dados limpos')
     expect(NOTAS_SUSTENTACAO.S5!.cuidados).toBe(
       'Separa escalação por falta de conhecimento ou de acesso de escalação por outro motivo.',
     )
@@ -69,6 +70,12 @@ describe('notas sem texto de dado fictício', () => {
     )
     expect(texto).toContain(
       'A aderência aparece desde a primeira entrega e, com poucas entregas, vem marcada como "amostra pequena" com o número de itens: leia como indício, não como conclusão.',
+    )
+  })
+
+  it('W2-F9 A3 (K-808): o T4 manda ler junto do tempo total do pedido (T1), sem "lead time"', () => {
+    expect(NOTAS_TATICO.T4.cuidados).toBe(
+      'Calcule por prioridade; leia junto do tempo total do pedido (T1).',
     )
   })
 })
