@@ -592,6 +592,9 @@
 - E6.517 (node-backend): volta do W3-6, A1 do review (prettier de testing.ts).
 - E6.518 (node-backend): volta do W3-2, A1 do review (a tendência da Sustentação também deixa fora o chamado sem agente).
 - E6.519 (node-backend): B1a do pedido 115 (meses parciais, K-656) junta a develop e resolve os conflitos.
+- E6.520 (tech-lead): code review do K-714 no front.
+- E6.521 (qa-engineer): QA do K-714 no front.
+- E6.522 (ux-designer): revisão do texto do K-714 e especificação da Tendência da Sustentação pela decisão 11a (resto do K-639).
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1777,3 +1780,8 @@ DECISÃO DO DONO (2026-11-27 16:22): resposta do dono à pergunta das 16:18, pel
 - 2026-11-27 16:28: brief selado docs/briefs/118-varredura-de-sentido-node-backend-107.md 1bc6d832b2e8c25eca22da8a586ae06f5bcce9097db1201090653c8c48c1f526
 - 2026-11-27 16:28: brief selado docs/briefs/118-varredura-de-sentido-node-backend-108.md 6829412daa038a10e230866492a11c8e6756ccb45be9b37b47c7ca41f26000b5
 - 2026-11-27 16:28: E6.504 review do W3-2 reprovado (A1: o volume da tendência sobe sem decisão; e63178fd2); volta E6.518. B1a (fix/115-b1a-meses-parciais): review e QA aprovados no f8dca778b, falta juntar a develop (106 commits) e o parecer de segurança; E6.519 junta a develop.
+- 2026-11-27 16:28: E6.507 review do K-754: código certo; reprovado só por falta do fragmento changelog.d (A1), que entra na integração do grupo 0.13.0 (sem nova leitura de código). A2: falta o cartão do front que mostra semFonteHoras (a segunda metade da decisão A2), entra depois da 0.13.0 publicada.
+- 2026-11-27 16:29: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-170.md 4b598c0b80c8f351cc474cb6b1c60c5625c325d65145656d5afe1913d481b7dd
+- 2026-11-27 16:29: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-145.md 4c57e960be43c474be9fdf315042de327f292f17705eecf17bef8b85053bb345
+- 2026-11-27 16:29: brief selado docs/briefs/118-varredura-de-sentido-ux-designer-27.md 642837ae0fbabcda0d6c2ac69692534e63a4a6e43784a364431689c503eef863
+- 2026-11-27 16:29: E6.506 K-714 entregue no front (6dfbb8cd, outro repositório); portões E6.520 a E6.522. K-639: o listado já entrou pelo L11; sobra a Tendência da Sustentação (regra antiga dos 20), especificação de UX em E6.522.
