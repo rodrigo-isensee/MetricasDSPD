@@ -336,7 +336,7 @@ const NOTAS_COMPLEMENTARES_BASE: Record<Id, TextoNota> = {
     oQueE:
       'De cada 100 pedidos de uma área, quantos precisaram voltar para esclarecimento antes de começar. Conta do pedido até o início do trabalho.',
     comoSeCalcula:
-      'Um pedido teve "ida e volta" se foi bloqueado com o motivo de ida e volta antes do início, ou se voltou da coluna de compromisso para o backlog. O percentual de cada área = pedidos com ida e volta ÷ todos os pedidos da área. As áreas aparecem em ordem de volume. Área com menos de 20 pedidos mostra o "k de n" com o aviso de amostra pequena (o percentual, quando o servidor o manda, vem com o mesmo aviso).',
+      'Um pedido teve "ida e volta" se foi bloqueado com o motivo de ida e volta antes do início, ou se voltou da coluna de compromisso para o backlog. O percentual de cada área = pedidos com ida e volta ÷ todos os pedidos da área. Ordem inicial: da área com mais demandas para a com menos. Área com menos de 20 pedidos mostra o "k de n" com o aviso de amostra pequena (o percentual, quando o servidor o manda, vem com o mesmo aviso).',
     comoLer:
       'Mostra se os pedidos chegam claros o bastante para começar de primeira, para combinar com cada área o que um pedido precisa trazer. Não é nota da área nem comparação entre áreas.',
     meta: 'Sem meta numérica.',
@@ -357,7 +357,7 @@ const NOTAS_COMPLEMENTARES_BASE: Record<Id, TextoNota> = {
     oQueE:
       'De cada projeto em andamento, quanto das demandas está sob responsabilidade do time escolhido no filtro e quanto está com outros times.',
     comoSeCalcula:
-      'Para cada projeto, conta as demandas (ou as frentes, se escolhido) pelo campo "Time responsável" do card, em três grupos: o time do filtro, outros times (somados) e sem time informado. Percentual = demandas do grupo ÷ demandas com time informado, e só aparece com 20 demandas ou mais com time informado. O time do filtro é a equipe escolhida no filtro; no gráfico, ele aparece como "Meu time". Projetos em ordem de total de demandas, do maior para o menor (o total não aparece nos projetos com restante não exibido); esses vão ao fim, por código.',
+      'Para cada projeto, conta as demandas (ou as frentes, se escolhido) pelo campo "Time responsável" do card, em três grupos: o time do filtro, outros times (somados) e sem time informado. Percentual = demandas do grupo ÷ demandas com time informado, e só aparece com 20 demandas ou mais com time informado. O time do filtro é a equipe escolhida no filtro; no gráfico, ele aparece como "Meu time". Ordem inicial: do projeto com mais demandas para o com menos (o total não aparece nos projetos com restante não exibido); esses vão ao fim, por código.',
     comoLer:
       'Ajuda a entender quanto de um projeto passa por este time e quanto passa por outros, para conversar sobre prazos que dependem de várias partes. Nenhum outro time é nomeado ou comparado. Quando os outros times somam poucos integrantes, só a fatia do time do filtro é mostrada, sem o total do projeto.',
     meta: 'Sem meta numérica; não existe participação mínima esperada.',
@@ -381,7 +381,7 @@ const NOTAS_COMPLEMENTARES_BASE: Record<Id, TextoNota> = {
     comoSeCalcula:
       'Conta as demandas entregues no período por sistema (sem subtarefa) e divide pelo total de entregas. A barra de cada sistema é dividida nas naturezas que a resposta traz: Produto, Habilitador, Correção em produção e Saúde técnica e de processo (as do T3) ou, enquanto o servidor não muda, Sustentação, Evolução, Projetos e Dívida técnica. Percentual só com 20 entregas ou mais no sistema; abaixo, "k de n". Os sistemas com menos entregas ficam no fim.',
     comoLer:
-      'Mostra onde as entregas se concentram, em ordem de volume. É participação nas entregas, não horas nem valor em dinheiro. Leia junto com a alocação da capacidade (T3) e a capacidade por objetivo (E2).',
+      'Mostra onde as entregas se concentram. Ordem inicial: do sistema com mais entregas para o com menos. É participação nas entregas, não horas nem valor em dinheiro. Leia junto com a alocação da capacidade (T3) e a capacidade por objetivo (E2).',
     meta: 'Sem meta numérica.',
     cuidados:
       'É participação nas entregas, não esforço medido nem valor em dinheiro. Nunca horas apontadas, nunca por equipe nem por pessoa. Não inclui os chamados da sustentação (Acelerato), que estão no S12.',
