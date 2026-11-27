@@ -50,11 +50,11 @@ export function TendenciaSustentacao({ q }: { q: MetricaQuery<ResultadoDe<'TENDE
         <SerieMensal
           id="tendencia-sustentacao-sla"
           titulo={`Prioridades em que menos de ${META_PCT} dos chamados cumprem o prazo, mês a mês (últimos 6 meses)`}
-          subtitulo={`Cada ponto usa as ${JANELA} até o fim do mês e conta só as prioridades com valor calculado, sem as de amostra pequena. Quanto menor, melhor.`}
+          subtitulo={`Cada ponto usa as ${JANELA} até o fim do mês e conta as prioridades que tiveram chamados resolvidos; as de poucos chamados (menos de 20) entram com o aviso de amostra pequena. Quanto menor, melhor.`}
           unidade="prioridades"
           forma="linha"
-          vazio={`Ainda não há histórico suficiente: em nenhum dos últimos 6 meses uma prioridade teve chamados suficientes para um valor calculado.`}
-          vazioJanela={`Ainda não há histórico suficiente: em nenhum dos últimos 6 meses uma prioridade teve chamados suficientes para um valor calculado com as ${JANELA} completas.`}
+          vazio={`Ainda não há histórico suficiente: em nenhum dos últimos 6 meses uma prioridade teve chamado resolvido.`}
+          vazioJanela={`Ainda não há histórico suficiente: em nenhum dos últimos 6 meses uma prioridade teve chamado resolvido com as ${JANELA} completas.`}
           pontos={sla}
           notas={comNota ? [TEXTO_NOTA_QUALQUER['excecao-sla-sem-fonte']] : []}
           notasTestid="notas-tendencia-sla"

@@ -209,7 +209,7 @@ describe('Resumo: números-chave (CA-26)', () => {
     )
     const s2 = await numero('s2')
     expect(within(s2).getByTestId('numero-s2-insuficiente')).toHaveTextContent(
-      'Nenhuma prioridade tem chamados suficientes (mínimo de 20 nas últimas 12 semanas) para uma conta confiável. Por isso não mostramos este número.',
+      'Nenhuma prioridade teve chamado resolvido nas últimas 12 semanas, então não há número para mostrar.',
     )
     const vol = await numero('volume')
     expect(vol).toHaveTextContent('9 chamados abertos')
@@ -282,7 +282,7 @@ describe('Resumo: tendência (CA-27)', () => {
     const sla = screen.getByTestId('tendencia-sustentacao-sla')
     expect(sla).toHaveTextContent('Cada ponto usa as 12 semanas até o fim do mês')
     expect(within(sla).getByTestId('tendencia-sustentacao-sla-frase')).toHaveTextContent(
-      /^Em setembro: \d+ de \d+ prioridades (ficou|ficaram) com menos de 90% dos chamados no prazo\.$/,
+      /^Em setembro: \d+ de \d+ prioridades (ficou|ficaram) com menos de 90% dos chamados no prazo\.( Amostra pequena em \d+ delas: .+ chamados?\. O número é calculado.*)?$/,
     )
   })
 
@@ -303,13 +303,13 @@ describe('Resumo: tendência (CA-27)', () => {
     await userEvent.click(within(sla).getByRole('button', { name: 'Ver como tabela' }))
     const t = within(sla).getByRole('table')
     expect(within(t).getByRole('row', { name: /jun\/2026/ })).toHaveTextContent(
-      /\d de 3 prioridades/,
+      /\d de 4 prioridades \(amostra pequena em 1\)/,
     )
     expect(within(t).getByRole('row', { name: /jul\/2026/ })).toHaveTextContent(
       'n=0 · não publicado',
     )
     expect(within(sla).getByTestId('tendencia-sustentacao-sla-sem-valor')).toHaveTextContent(
-      'jul/2026 · Nenhuma prioridade com 20 chamados ou mais neste mês. Por isso não mostramos este número.',
+      'jul/2026 · Nenhuma prioridade teve chamado resolvido neste mês, então não há número para mostrar.',
     )
   })
 
