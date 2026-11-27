@@ -64,6 +64,24 @@ describe('O1: aviso de piso de pessoas por time', () => {
     expect(r.avisoPisoTime).toBeUndefined()
   })
 
+  // K-752: o filtro do limite no BusinessMap é o que separa o time com limite do time sem limite; com 1 pessoa (abaixo do piso)
+  // o time com limite não entra no aviso, e o limite calculado segue sendo o do BusinessMap, não 2 itens por pessoa.
+  it('K-752: time com limite no BusinessMap e abaixo do piso de pessoas não entra no aviso e mantém o limite do quadro', () => {
+    const r = o1(
+      base(
+        ['Equipe A', 'Equipe B'],
+        { 'Equipe A': 5, 'Equipe B': 0 },
+        { pessoas: { 'Equipe A': 1, 'Equipe B': 1 }, piso: 2 },
+      ),
+    )
+    expect(r.avisoPisoTime).toEqual({ piso: 2, times: ['Equipe B'] })
+    const so = o1(base(['Equipe A'], { 'Equipe A': 5 }, { pessoas: { 'Equipe A': 1 }, piso: 2 }), [
+      'equipe-a',
+    ])
+    expect(so.avisoPisoTime).toBeUndefined()
+    expect(so.serie.every((d) => d.limite === 5)).toBe(true)
+  })
+
   it('time ausente de limite_wip_fluxo e das pessoas entra no aviso', () => {
     const r = o1(base(['Equipe A'], {}, { pessoas: { 'Equipe Z': 5 }, piso: 2 }), ['equipe-a'])
     expect(r.avisoPisoTime).toEqual({ piso: 2, times: ['Equipe A'] })
