@@ -608,6 +608,9 @@
 - E6.548 (qa-engineer): revalida o QA da tela dos dois modos do Apontamento e da tendência pela 11a.
 - E6.549 (tech-lead): code review do W3-9 (K-617, K-556).
 - E6.550 (qa-engineer): QA do W3-9 (K-617, K-556).
+- E6.551 (node-backend): W3-8, K-773 (motivo do O26 com a demanda como sujeito) e K-775 (guarda de campo de pessoa no contrato).
+- E6.552 (react-frontend): W3-11, K-539 (aviso de marcadores, Restaurar pela decisão 10a, link de métrica oculta) e K-575 (dois e2e).
+- E6.553 (react-frontend): W3-12, resto do K-630 e a parte de front do K-636 (legendas e cores com tipos de nome real).
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1853,3 +1856,8 @@ DECISÃO DO DONO (2026-11-27 16:22): resposta do dono à pergunta das 16:18, pel
 - 2026-11-27 16:57: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-154.md ace9790222579a375dcf6fd11edd4aeb478da51422102c8c087d9392c2547e71
 - 2026-11-27 16:57: E6.542 W3-9 entregue (K-617 regex sem o todo zero, mantendo zeros à esquerda; K-556 guarda que segue os helpers); portões E6.549 e E6.550.
 - 2026-11-27 17:00: 16:59 sessão reiniciada pela troca de conta do dono; os 8 agentes em curso foram relançados como RETOMADA com os mesmos briefs: E6.543 W3-10, E6.546 grupo 0.13.0, E6.547 e E6.548 (tela do K-600 e tendência), E6.544 e E6.545 (K-750), E6.549 e E6.550 (W3-9).
+- 2026-11-27 17:00: 16:56 publicação do back só com docs (DOCS-K627B, DOCS-STATUS): pipeline verde, mas o deploy 9753 falhou; pedido ao assistente o motivo, nova tentativa se for runner e a versão no ar.
+- 2026-11-27 17:02: brief selado docs/briefs/118-varredura-de-sentido-node-backend-112.md 87f4f583f0173156191848c4b37e15262c64981e4026bb9f75dc1abbea085bbe
+- 2026-11-27 17:02: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-101.md a81e32fd2102c2bb89edee73788dc2a20e088aba826933e644ba7c2b39253de3
+- 2026-11-27 17:02: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-102.md a15df3890c69d61b6e4ccec62b8b537b302167b26acb7e415804ad17c78f75e3
+- 2026-11-27 17:02: Meta nova do dono pelo assistente: zerar o backlog até as 03h. Abertos no quadro das 15:50: 133 (102 Entrada, 14 em andamento, 5 review, 2 QA, 10 bloqueados). E6.551 W3-8 (K-773, K-775), E6.552 W3-11 (K-539, K-575) e E6.553 W3-12 (resto do K-630, front do K-636) disparados. O assistente corrigiu o docmr.sh (worktree - funciona).
