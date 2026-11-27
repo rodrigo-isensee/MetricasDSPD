@@ -95,7 +95,8 @@ JSON Schema gerado do Zod (`SCHEMAS_RESULTADO.VISAO_GERAL`); a fotografia versio
             ]
           },
           "valor": {"type":"number"},
-          "de": {"type":["number","null"]}
+          "de": {"type":["number","null"]},
+          "amostraPequena": {"type":"boolean","const":true}
         },
         "required": ["nivel","metrica","ancora","codigo","valor","de"],
         "additionalProperties": false

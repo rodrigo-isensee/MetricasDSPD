@@ -34,6 +34,38 @@ const sust: FiltrosSustentacao = { equipe: [], prioridade: [], periodo: { tipo: 
 const irmao = (v: Indicador['statusMetaAmostraPequena']) =>
   v === undefined ? {} : { statusMetaAmostraPequena: v }
 
+/**
+ * Pedido 113, 5a (K-663): para os alertas, a classe de 1 a 19 itens conta no valor e no de (0 fica fora), com o veredito de
+ * `statusMetaAmostraPequena`; `pequena` marca que a classe entrou por amostra pequena. Os indicadores seguem a regra de 20.
+ */
+type CelulaMeta = {
+  statusMeta: 'dentro' | 'fora' | 'sem-referencia'
+  statusMetaAmostraPequena?: { n: number; valor: 'dentro' | 'fora' } | undefined
+}
+function paraAlerta(c: CelulaMeta): { conta: boolean; fora: boolean; pequena: boolean } {
+  if (c.statusMeta !== 'sem-referencia')
+    return { conta: true, fora: c.statusMeta === 'fora', pequena: false }
+  const p = c.statusMetaAmostraPequena
+  return p === undefined
+    ? { conta: false, fora: false, pequena: false }
+    : { conta: true, fora: p.valor === 'fora', pequena: true }
+}
+/** Conta as classes (cada uma com uma ou mais células): entra se alguma célula conta; fora se alguma está fora. */
+function contarAlerta(classes: readonly (readonly CelulaMeta[])[]) {
+  let de = 0
+  let valor = 0
+  let pequena = false
+  for (const celulas of classes) {
+    const r = celulas.map(paraAlerta).filter((x) => x.conta)
+    if (r.length === 0) continue
+    de += 1
+    if (r.some((x) => x.fora)) valor += 1
+    if (r.some((x) => x.pequena)) pequena = true
+  }
+  return { valor, de, pequena }
+}
+const marcaPequena = (p: boolean) => (p ? { amostraPequena: true as const } : {})
+
 function statusNivel(ind: readonly Indicador[]): NivelVG['status'] {
   if (ind.some((i) => i.status === 'fora')) return 'atencao'
   if (ind.some((i) => i.status === 'dentro')) return 'dentro'
@@ -153,23 +185,27 @@ export function calcularVisaoGeral(
   const t2Fora = t2Ok.filter((c) => c.statusMeta === 'fora').length
   const t4Ok = t4.classes.filter((c) => c.statusMeta !== 'sem-referencia')
   const t4Fora = t4Ok.filter((c) => c.statusMeta === 'fora').length
-  if (t2Fora > 0)
+  const t2Al = contarAlerta(t2.classes.map((c) => [c]))
+  const t4Al = contarAlerta(t4.classes.map((c) => [c]))
+  if (t2Al.valor > 0)
     add({
       nivel: 'tatico',
       metrica: 'T2',
       ancora: 't2',
       codigo: 'T2_ABAIXO_85',
-      valor: t2Fora,
-      de: t2Ok.length,
+      valor: t2Al.valor,
+      de: t2Al.de,
+      ...marcaPequena(t2Al.pequena),
     })
-  if (t4Fora > 0)
+  if (t4Al.valor > 0)
     add({
       nivel: 'tatico',
       metrica: 'T4',
       ancora: 't4',
       codigo: 'T4_RAZAO_FORA',
-      valor: t4Fora,
-      de: t4Ok.length,
+      valor: t4Al.valor,
+      de: t4Al.de,
+      ...marcaPequena(t4Al.pequena),
     })
   if (t9.projetosComEscopoCrescido > 0)
     add({
@@ -276,23 +312,27 @@ export function calcularVisaoGeral(
   ).length
   const s1Pub = s1.prioridades.filter((p) => p.restauracao.statusMeta !== 'sem-referencia')
   const s1Fora = s1Pub.filter((p) => p.restauracao.statusMeta === 'fora').length
-  if (s2Fora > 0)
+  const s2Al = contarAlerta(s2.prioridades.map((p) => [p.primeiroAtendimento, p.restauracao]))
+  const s1Al = contarAlerta(s1.prioridades.map((p) => [p.restauracao]))
+  if (s2Al.valor > 0)
     add({
       nivel: 'sustentacao',
       metrica: 'S2',
       ancora: 's2',
       codigo: 'S2_ABAIXO_90',
-      valor: s2Fora,
-      de: s2Pub.length,
+      valor: s2Al.valor,
+      de: s2Al.de,
+      ...marcaPequena(s2Al.pequena),
     })
-  if (!s1Omitido && s1Fora > 0)
+  if (!s1Omitido && s1Al.valor > 0)
     add({
       nivel: 'sustentacao',
       metrica: 'S1',
       ancora: 's1',
       codigo: 'S1_MEDIANA_ACIMA_ALVO',
-      valor: s1Fora,
-      de: s1Pub.length,
+      valor: s1Al.valor,
+      de: s1Al.de,
+      ...marcaPequena(s1Al.pequena),
     })
   // Sem filtro de prioridade, as cinco prioridades sempre estão presentes.
   const p1 = s2.prioridades.find((p) => p.prioridade === 'P1') as (typeof s2.prioridades)[number]
