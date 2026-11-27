@@ -479,6 +479,11 @@
 - E6.404 (tech-lead): revalida o review do merge da develop no K-603 (urgente, fecha o grupo 0.10.0).
 - E6.405 (react-frontend): volta do FE (frase da visão do cliente de volta na SUST) e develop do front atual em FE e K-568.
 - E6.406 (tech-lead): PACOTES-0110, a chore de versão do grupo 0.11.0 (ADR 0034).
+- E6.407 (tech-lead): revalida o review do K-600 back depois da volta E6.403.
+- E6.408 (qa-engineer): revalida o QA do K-600 back depois da volta E6.403.
+- E6.409 (security-engineer): revalida a segurança do K-600 back depois da volta E6.403.
+- E6.410 (tech-lead): revalida o review da cadeia da tela do K-600 (L5a a L5b3b) nos pacotes 0.9.2.
+- E6.411 (qa-engineer): revalida o QA da cadeia da tela do K-600 (L5a a L5b3b) nos pacotes 0.9.2.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1433,3 +1438,9 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 14:02: E6.395 review: FE (66d44911) e K-568 (40ab203f) aprovados, outro repositório; A5 recomendado, a frase da visão do cliente faltou no SUST. O QA E6.396 bloqueia o FE pela mesma frase. Decisão do Jarvis: a frase volta (atende os dois pareceres); volta única E6.405, que também junta a develop do front atual no K-568. E6.399 QA de FD (43e7e457) e P12-5 (0c32e9f7) aprovado, outro repositório; aguarda o review E6.398.
 - 2026-11-27 14:03: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-138.md 3f3a87e6c020b25fa7a47c71338aad2f7038ff27e64156c01c0b83bf3e7dedd2
 - 2026-11-27 14:03: E6.384 review das cinco do back aprovado (BA a9dee4a41, K-663 e333e034f, K-728 b80f03652, K-741 82797f97c, PN-4 b2eeade4e). Formam o grupo 0.11.0; chore PACOTES-0110 em E6.406; aviso de grupo ao assistente.
+- 2026-11-27 14:04: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-139.md 90307c70897bf71d025c3c2836ed7bf4e8b7ca7af528154d9959fa0c182c47cb
+- 2026-11-27 14:04: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-122.md bd0deccc2d10309a4c09d6e9134d97ec0c96661b0cce9e3d233cdfa3d05b16b6
+- 2026-11-27 14:04: brief selado docs/briefs/118-varredura-de-sentido-security-engineer-18.md c37c038a5b2726c97200329118d4545fa9b2e0f87b6b61d70a36e3430da19fcb
+- 2026-11-27 14:05: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-140.md 362e1a9c20a0cb46820ac0afb280dcb846f196da01a0e84ecd52f0215446a466
+- 2026-11-27 14:05: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-123.md 8355894fbcc40493a94634283043dc7051b4fd6701b349dc9024f89a6b2c97d3
+- 2026-11-27 14:05: E6.403 volta do K-600 back entregue (044c87175); revalidação dos três portões E6.407 a E6.409. E6.388 cadeia da tela do K-600 nos pacotes 0.9.2 (L5a d4044320 a L5b3b ac1d13d0, outro repositório; tipo do filtro por idDoTipo em 5 arquivos fora do apontamento); revalidação E6.410 e E6.411. Assistente propôs publicar 0.10.0 e 0.11.0 juntas; o Jarvis preferiu a 0.10.0 antes, sozinha.
