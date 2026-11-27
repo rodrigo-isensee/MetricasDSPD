@@ -473,6 +473,7 @@ ObjetivoSubstituir negociação de prazo item a item por compromisso por classe 
 - Aguardar 60 dias de dados limpos após a WS1.
 - Calcular o percentil 85 por classe; abaixo de 20 itens, o SLE sai com o aviso de amostra pequena e o número de itens (mudança de critério de 2026-11-23, decisão 11a do dono).
 - Publicar às áreas junto com o lead time ponta a ponta e a relação demanda × capacidade.
+- (Exceção de 2026-11-27, decisão do dono K-804 = a: os SLE do T2 aprovados em 2026-11-17 valem como provisórios, publicados antes dos 60 dias; recalcular em janeiro de 2027.)
   Pronto quandoSLE publicado por classe, com a base amostral declarada ao lado de cada número. Depende deT3.1 · 60 dias após T1.5
 
 #### T6.3Comunicar o limite de uso das métricas
