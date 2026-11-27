@@ -11,6 +11,7 @@ import {
   periodoDe,
   selecionarAC,
   semSistemaAC,
+  sistemaAgrupadoAC,
 } from './comum'
 import type { ExtensaoAC } from './extensao'
 import type { ContextoAC } from './indice'
@@ -39,9 +40,11 @@ export function calcularS12(
     })
     const comSistema = doMes.filter((x) => !semSistemaAC(x.c.categoria_sistema))
     const semSistema = doMes.length - comSistema.length
-    const sistemas = [...new Set(comSistema.map((x) => x.c.categoria_sistema))].map((sistema) => ({
+    const sistemas = [
+      ...new Set(comSistema.map((x) => sistemaAgrupadoAC(x.c.categoria_sistema))),
+    ].map((sistema) => ({
       sistema,
-      n: comSistema.filter((x) => x.c.categoria_sistema === sistema).length,
+      n: comSistema.filter((x) => sistemaAgrupadoAC(x.c.categoria_sistema) === sistema).length,
     }))
     return {
       mes: b.chave,
@@ -61,7 +64,8 @@ export function calcularS12(
   let informadosTotal = 0
   for (const x of naJanela) {
     const sem = semSistemaAC(x.c.categoria_sistema)
-    const p = (sem ? semSistemaJanela : porSistema.get(x.c.categoria_sistema)) ?? {
+    const nome = sistemaAgrupadoAC(x.c.categoria_sistema)
+    const p = (sem ? semSistemaJanela : porSistema.get(nome)) ?? {
       chamados: 0,
       informados: 0,
       reincidentes: 0,
@@ -73,7 +77,7 @@ export function calcularS12(
       informadosTotal++
       if (ext.reabertoDe[x.c.chamado_id] !== undefined) p.reincidentes++
     }
-    if (!sem) porSistema.set(x.c.categoria_sistema, p)
+    if (!sem) porSistema.set(nome, p)
   }
   const fechados = xs.filter((x) => x.fechado && noIntervalo(ctx, x.c.data_finalizado, periodo))
   return {

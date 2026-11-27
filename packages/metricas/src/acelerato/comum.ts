@@ -64,8 +64,16 @@ export function selecionarReclassificacaoS7(
   return filtrarAC(ctx, f, o, () => true)
 }
 
+/**
+ * K-712 (pedido 118, P-S3-2 = 2a): o sistema marcado "(inativo)" e a versão ativa do mesmo nome são um sistema só;
+ * o nome de agrupamento é o texto sem o sufixo "(inativo)" (qualquer caixa) e sem espaços nas pontas.
+ * Todo agrupamento por sistema do Acelerato passa por aqui (S12 e O17), antes de contar.
+ */
+export const sistemaAgrupadoAC = (categoria: string): string =>
+  categoria.replace(/\s*\(\s*inativo\s*\)\s*$/i, '').trim()
+
 /** Chamado sem sistema (categoria nula, vazia ou só espaços): nunca vira linha por sistema; é contado à parte (K-460). */
-export const semSistemaAC = (categoria: string): boolean => categoria.trim() === ''
+export const semSistemaAC = (categoria: string): boolean => sistemaAgrupadoAC(categoria) === ''
 
 export const noIntervalo = (ctx: ContextoAC, ms: number | null, j: Intervalo): boolean => {
   if (ms === null) return false

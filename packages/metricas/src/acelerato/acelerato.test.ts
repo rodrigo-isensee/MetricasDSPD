@@ -594,3 +594,70 @@ describe('Acelerato', () => {
     expect(noIntervalo(ctx, t('2026-09-16T00:30-03:00', CALENDARIO_PADRAO), j)).toBe(false)
   })
 })
+
+describe('S4: linha Sem nível (K-706, pedido 118, P-S3-1 = 1a)', () => {
+  it('N1 + N2 + N3 + Fornecedor + Sem nível fecha com os fechados da prioridade, sem mudar os níveis', () => {
+    const feitos = [
+      ...Array.from({ length: 12 }, (_, i) => chamado(i, { nivel_resolucao: 'N1' })),
+      ...Array.from({ length: 3 }, (_, i) => chamado(20 + i, { nivel_resolucao: 'N3' })),
+      ...Array.from({ length: 10 }, (_, i) => chamado(40 + i, { nivel_resolucao: null })),
+    ]
+    const base = baseDe(0)
+    const ctx = criarContextoAC(
+      { ...base, chamados: feitos.map((x) => x.c), etapas: feitos.flatMap((x) => x.e) },
+      HOJE,
+      CALENDARIO_PADRAO,
+    )
+    const p3 = calcularS4(ctx, F).prioridades.find((p) => p.prioridade === 'P3')!
+    expect(p3.n).toBe(25)
+    expect(p3.niveis.map((x) => [x.nivel, x.n])).toEqual([
+      ['N1', 12],
+      ['N2', 0],
+      ['N3', 3],
+      ['Fornecedor', 0],
+    ])
+    expect(p3.semNivel?.n).toBe(10)
+    expect(p3.semNivel?.pct).toBe(40)
+    expect(p3.niveis.reduce((a, x) => a + x.n, 0) + (p3.semNivel?.n ?? 0)).toBe(p3.n)
+  })
+
+  it('com Fornecedor maior que zero junto de Sem nível, a soma dos cinco ainda fecha com n', () => {
+    const feitos = [
+      ...Array.from({ length: 8 }, (_, i) => chamado(i, { nivel_resolucao: 'N1' })),
+      ...Array.from({ length: 6 }, (_, i) => chamado(20 + i, { nivel_resolucao: 'Fornecedor' })),
+      ...Array.from({ length: 9 }, (_, i) => chamado(40 + i, { nivel_resolucao: null })),
+    ]
+    const ctx = criarContextoAC(
+      { ...baseDe(0), chamados: feitos.map((x) => x.c), etapas: feitos.flatMap((x) => x.e) },
+      HOJE,
+      CALENDARIO_PADRAO,
+    )
+    const p3 = calcularS4(ctx, F).prioridades.find((p) => p.prioridade === 'P3')!
+    expect(p3.n).toBe(23)
+    expect(p3.niveis.find((x) => x.nivel === 'Fornecedor')?.n).toBe(6)
+    expect(p3.semNivel?.n).toBe(9)
+    expect(p3.niveis.reduce((a, x) => a + x.n, 0) + (p3.semNivel?.n ?? 0)).toBe(p3.n)
+  })
+
+  it('abaixo de 20 chamados na prioridade o percentual vai no envelope de amostra pequena', () => {
+    const feitos = [
+      ...Array.from({ length: 4 }, (_, i) => chamado(i, { nivel_resolucao: 'N1' })),
+      ...Array.from({ length: 2 }, (_, i) => chamado(20 + i, { nivel_resolucao: null })),
+    ]
+    const ctx = criarContextoAC(
+      { ...baseDe(0), chamados: feitos.map((x) => x.c), etapas: feitos.flatMap((x) => x.e) },
+      HOJE,
+      CALENDARIO_PADRAO,
+    )
+    const p3 = calcularS4(ctx, F).prioridades.find((p) => p.prioridade === 'P3')!
+    expect(p3.semNivel?.n).toBe(2)
+    expect(p3.semNivel?.pct).toBeNull()
+    expect(p3.semNivel?.pctAmostraPequena).toEqual({ n: 6, valor: 33.33 })
+  })
+
+  it('prioridade sem chamado fechado devolve Sem nível zerado e sem percentual', () => {
+    const ctx = criarContextoAC(baseDe(0), HOJE, CALENDARIO_PADRAO)
+    const p1 = calcularS4(ctx, F).prioridades.find((p) => p.prioridade === 'P1')!
+    expect(p1.semNivel).toEqual({ n: 0, pct: null })
+  })
+})

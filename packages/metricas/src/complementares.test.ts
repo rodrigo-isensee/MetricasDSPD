@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import {
   fonteDaMetrica,
   MOTIVO_O17_CAUSA_RAIZ_SEM_DADO_REAL,
@@ -251,19 +251,23 @@ describe('O6 previsibilidade e O8 tamanho', () => {
     expect(t?.porTamanho?.find((x) => x.tamanho === 'Sem tamanho')?.mediana).toBeNull()
   })
 
-  it('O8: a versão de critério do tempo real marca só o O8 em períodos que cruzam 2026-11-14', () => {
+  it('O8: a versão de 2026-11-14 é anterior ao marco zero (2026-11-19): com o marco real não marca; sem marco, marca só o O8 no período que a cruza', async () => {
+    // O setup dos testes (testes-marco-zero.setup.ts) põe o marco no começo dos tempos; a regra do marco zero é provada
+    // com o módulo real (vi.importActual), como em criterios.marco-zero.test.ts. Versão anterior ao marco não marca.
+    const real = await vi.importActual<typeof import('./core/criterios')>('./core/criterios')
+    const id = VERSAO_CRITERIO_O8_TEMPO_REAL.id
     const periodo = { inicio: '2026-11-01', fim: '2026-11-30' }
-    expect(marcacoesNoPeriodo('O8', periodo, []).map((m) => m.id)).toContain(
-      VERSAO_CRITERIO_O8_TEMPO_REAL.id,
-    )
+    expect(VERSAO_CRITERIO_O8_TEMPO_REAL.data.slice(0, 10) < real.MARCO_ZERO_CRITERIO).toBe(true)
+    expect(real.marcacoesNoPeriodo('O8', periodo, []).some((m) => m.id === id)).toBe(false)
+    // Cruzamento da data (sem o marco): marca o O8 no período que cruza 11-14, não marca fora dele nem em outro cartão.
+    const SEM_MARCO = '0000-01-01'
+    expect(marcacoesNoPeriodo('O8', periodo, [], SEM_MARCO).map((m) => m.id)).toContain(id)
     expect(
-      marcacoesNoPeriodo('O8', { inicio: '2026-09-01', fim: '2026-10-31' }, []).some(
-        (m) => m.id === VERSAO_CRITERIO_O8_TEMPO_REAL.id,
+      marcacoesNoPeriodo('O8', { inicio: '2026-09-01', fim: '2026-10-31' }, [], SEM_MARCO).some(
+        (m) => m.id === id,
       ),
     ).toBe(false)
-    expect(
-      marcacoesNoPeriodo('O3', periodo, []).some((m) => m.id === VERSAO_CRITERIO_O8_TEMPO_REAL.id),
-    ).toBe(false)
+    expect(marcacoesNoPeriodo('O3', periodo, [], SEM_MARCO).some((m) => m.id === id)).toBe(false)
   })
 })
 
@@ -532,14 +536,28 @@ describe('Sustentação: S8 e S9', () => {
 })
 
 describe('O17: versão de critério do pedido 099 (E3.20)', () => {
-  it('marca o O17 só em períodos que cruzam 2026-11-12, e nenhum outro cartão', () => {
+  it('O17: a versão de 2026-11-12 é anterior ao marco zero e não marca; só a de 2026-11-26 (K-712) marca com o marco real', async () => {
+    // O setup dos testes põe o marco no começo dos tempos; a regra do marco zero é provada com o módulo real.
+    // Com o marco real (2026-11-19), em novembro o O17 marca apenas a versão de 2026-11-26 (sistema inativo junto).
+    const real = await vi.importActual<typeof import('./core/criterios')>('./core/criterios')
     const periodo = { inicio: '2026-11-01', fim: '2026-11-30' }
-    expect(marcacoesNoPeriodo('O17', periodo, []).map((m) => m.id)).toEqual([
-      VERSAO_CRITERIO_O17_POR_SISTEMA_DADO_REAL.id,
-    ])
-    expect(marcacoesNoPeriodo('O17', { inicio: '2026-09-01', fim: '2026-10-31' }, [])).toEqual([])
+    const SEM_MARCO = '0000-01-01'
     expect(
-      marcacoesNoPeriodo('S2', periodo, []).some(
+      VERSAO_CRITERIO_O17_POR_SISTEMA_DADO_REAL.data.slice(0, 10) < real.MARCO_ZERO_CRITERIO,
+    ).toBe(true)
+    expect(real.marcacoesNoPeriodo('O17', periodo, []).map((m) => m.id)).toEqual([
+      'criterio-2026-11-26-sistema-inativo-junto',
+    ])
+    // Cruzamento da data (sem o marco): marca as duas versões, a de 11-12 e a de 11-26.
+    expect(marcacoesNoPeriodo('O17', periodo, [], SEM_MARCO).map((m) => m.id)).toEqual([
+      VERSAO_CRITERIO_O17_POR_SISTEMA_DADO_REAL.id,
+      'criterio-2026-11-26-sistema-inativo-junto',
+    ])
+    expect(
+      marcacoesNoPeriodo('O17', { inicio: '2026-09-01', fim: '2026-10-31' }, [], SEM_MARCO),
+    ).toEqual([])
+    expect(
+      marcacoesNoPeriodo('S2', periodo, [], SEM_MARCO).some(
         (m) => m.id === VERSAO_CRITERIO_O17_POR_SISTEMA_DADO_REAL.id,
       ),
     ).toBe(false)

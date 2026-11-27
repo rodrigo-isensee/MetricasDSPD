@@ -66,6 +66,15 @@ export function calcularS4(ctx: ContextoAC, f: FiltrosSustentacao): ResultadoS4 
             tempoEtapa,
           }
         }),
+        semNivel: (() => {
+          const n = daPrioridade.filter((x) => x.c.nivel_resolucao === null).length
+          const pct = pctOuNulo(n, daPrioridade.length)
+          return {
+            n,
+            pct: pct === null ? null : r2(pct),
+            ...pctPequeno(n, daPrioridade.length, 'pct'),
+          }
+        })(),
       }
     }),
   }
