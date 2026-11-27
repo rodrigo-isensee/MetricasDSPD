@@ -1147,3 +1147,4 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 10:39: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-106.md 8e4019a0a525249f5344f36e254f7271420c79219b9484e6bc1fa379eb86edcd
 - 2026-11-27 10:39: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-103.md dda2c945f5dface2f84c5174492702931c782dfae27f69d98f4b358754441fa7
 - 2026-11-27 10:40: Back publicado 10:37 (deploy 9687): PACOTES-090, PN-1, K-705-L1, P12-1, K-700, K-577 L1. E6.307 volta do K-758 e K-762 feita (2ef65fac0); revalidações E6.310 e E6.311. K-603: web do back ajustado, push com pre-push verde; review E6.312 e QA E6.313. E6.309 coach atualiza o quadro.
+- 2026-11-27 10:41: E6.305 review da correção do 500 do Apontamento aprovado (aaa271f4b); enviado urgente ao portão do back com subida imediata. Recomendados A1 (nome real da pessoa sem corte com nomesReais ligado) e A2 (registroIncompleto com slice) viram cartão.

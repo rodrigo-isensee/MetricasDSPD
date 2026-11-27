@@ -1067,3 +1067,7 @@ Append-only. Uma linha por movimento de cartão.
 | 2026-11-27T10:33:43-03:00 | K-673 | Entrada | Pronto | na homolog do front das 10:28 (pipeline 194102, deploy 9684, homolog 7551ebe2); E6.304 · custo total: lacuna |
 | 2026-11-27T10:33:43-03:00 | K-767 | Entrada | Pronto | na homolog do front das 10:28 (pipeline 194102, deploy 9684, homolog 7551ebe2); E6.304 · custo total: lacuna |
 | 2026-11-27T10:33:44-03:00 | K-662 | Em andamento | Pronto | na homolog do front das 10:28 (pipeline 194102, deploy 9684, homolog 7551ebe2); E6.304 · custo total: lacuna |
+| 2026-11-27T10:39:53-03:00 | K-608 | Entrada | Pronto | P12-1 !283 na homolog 10:33 (deploy 9686) · custo total: lacuna |
+| 2026-11-27T10:39:53-03:00 | K-634 | Entrada | Pronto | D1 (texto do O1) na homolog 10:33 (deploy 9686); review E6.279/E6.284, aprovado E6.287 · custo total: lacuna |
+| 2026-11-27T10:39:54-03:00 | K-700 | Em andamento | Pronto | !284 na homolog 10:37 (deploy 9687); aprovado review E6.182 e QA E6.183 · custo total: lacuna |
+| 2026-11-27T10:39:54-03:00 | K-745 | Code review | Pronto | junto com o K-700, homolog 10:37 (deploy 9687); aprovado review E6.214 e QA E6.215 · custo total: lacuna |
