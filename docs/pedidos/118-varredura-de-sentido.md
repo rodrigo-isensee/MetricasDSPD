@@ -432,6 +432,9 @@
 - E6.357 (qa-engineer): QA do pacote W1-F3.
 - E6.358 (tech-lead): review do pacote W1-F1 (K-792, K-698, K-715).
 - E6.359 (qa-engineer): QA do pacote W1-F1.
+- E6.360 (node-backend): K-731, lotes C1 e C2 do projeto no Estratégico.
+- E6.361 (tech-lead): review do pacote W1-F2 (K-761, K-781, K-719).
+- E6.362 (qa-engineer): QA do pacote W1-F2.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1305,3 +1308,9 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 12:54: K-789 (regularidade B2) mesclado no back (!304, f464ce92). Do grupo 0.9.2 falta só o K668-B2.
 - 2026-11-27 12:54: E6.359 QA do W1-F1 aprovado (5168441d; e2e de toque 11 de 11; 5 mutantes mortos). Aguarda o review E6.358.
 - 2026-11-27 12:54: E6.355: K-610 docs aprovado (f070bd514) e K-731 desenho aprovado (6d2c587ef), enviados ao caminho rápido de docs; recomendados A1 e A2 do K-610 e A5 e A6 do K-731 viram cartão. K-731 lotes C1 e C2 liberados para código.
+- 2026-11-27 12:55: brief selado docs/briefs/118-varredura-de-sentido-node-backend-77.md 5c1b160cc7df951e217e850a82611e3986d7f4dd65e6ecd9a918bdb457294392
+- 2026-11-27 12:55: E6.353: K-585 docs aprovado (8dfaa4b47) ao caminho rápido; W1-B1 aprovado (a7c36be44) ao portão; K-752 fecha; K-746 parcial com dois cartões novos (teste do filtro de sistema em T7, T9 e EI_FL2; renomear concluidosDeDemanda).
+- 2026-11-27 12:56: K-610 docs no caminho rápido (12:56).
+- 2026-11-27 12:56: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-123.md 0a3beaaccd7c405b1cf70c13bb1b9110e8c50e67a1d7424e8008acc145ad7774
+- 2026-11-27 12:57: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-112.md f8c53abb728c5e837f0bb152f392b295c347d24bbf72510e4007f2fb131a1728
+- 2026-11-27 12:57: K-610 (MR !305) e K-585 (MR !306) na develop pelo caminho rápido. W1-F2 entregue (K-761 parcial, K-781, K-719); review E6.361 e QA E6.362.
