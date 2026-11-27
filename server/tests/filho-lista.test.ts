@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -7,26 +7,42 @@ import { FILHO } from '../vitest.filho.ts';
 // K-544: teste que sobe entrada com tsx precisa estar na lista FILHO (projeto `filho`, em série); fora dela cai no `unit` e estoura o tempo sob carga (K-535).
 const PASTA = import.meta.dirname;
 const CHAMADA = /\b(spawn|spawnSync|execFile|execFileSync|execFileP|fork|execa)\s*\(/;
-// K-556: o helper tests/fixtures/job-sinal.ts sobe o filho com tsx; quem o cita junto de spawn também conta, mesmo sem escrever 'tsx'.
-// Limite declarado: outro helper que suba tsx por dentro e não esteja nesta regex escapa da guarda; acrescente o nome aqui.
-const TSX = /['"`]tsx['"`]|resolve\(\s*['"]tsx['"]|\bjob-sinal\b/;
+// K-556: a guarda segue o helper. Todo .ts de tests/fixtures (fora .test.ts) que cita 'tsx' como texto é um helper que sobe filho com tsx;
+// quem o cita junto de spawn/exec conta, mesmo sem escrever 'tsx'. Limite declarado: só o diretório tests/fixtures é varrido, e só a citação
+// pelo nome do arquivo (sem extensão) vale; helper fora dele, ou montado por nome dinâmico, escapa da guarda.
+const TSX = /['"`]tsx['"`]|resolve\(\s*['"]tsx['"]/;
+const nomeDoHelper = (arquivo: string): string => arquivo.replace(/^.*\//, '').replace(/\.ts$/, '');
+const escapar = (t: string): string => t.replace(/[.*+?^${}()|[\]\\-]/g, '\\$&');
+const helpersDe = (raiz: string): string[] => {
+  const pasta = join(raiz, 'fixtures');
+  if (!existsSync(pasta)) return [];
+  return readdirSync(pasta)
+    .filter((n) => n.endsWith('.ts') && !n.endsWith('.test.ts') && TSX.test(readFileSync(join(pasta, n), 'utf8')))
+    .map(nomeDoHelper);
+};
 // Citam spawn e 'tsx' só como texto de fixture (código sintético para a varredura), sem subir tsx.
 const SO_TEXTO = new Set(['varredura-env.test.ts']);
 
-const sobeTsx = (fonte: string): boolean => CHAMADA.test(fonte) && TSX.test(fonte);
+const citaHelper = (fonte: string, helpers: readonly string[]): boolean =>
+  helpers.some((h) => new RegExp(`\\b${escapar(h)}\\b`).test(fonte));
+const sobeTsx = (fonte: string, helpers: readonly string[] = []): boolean =>
+  CHAMADA.test(fonte) && (TSX.test(fonte) || citaHelper(fonte, helpers));
 const ler = (n: string): string => readFileSync(join(PASTA, n), 'utf8');
 // Caminhos relativos (com '/') dos .test.ts em qualquer subpasta: o projeto `unit` inclui tests/**/*.test.ts.
 const listar = (raiz: string): string[] =>
   readdirSync(raiz, { recursive: true, encoding: 'utf8' })
     .map((n) => n.replaceAll('\\', '/'))
     .filter((n) => n.endsWith('.test.ts') && !n.endsWith('.pg.test.ts') && n !== 'filho-lista.test.ts');
-const foraDaLista = (raiz: string, filho: readonly string[]): string[] =>
-  listar(raiz).filter(
-    (n) => !SO_TEXTO.has(n) && !filho.includes(`tests/${n}`) && sobeTsx(readFileSync(join(raiz, n), 'utf8')),
+const foraDaLista = (raiz: string, filho: readonly string[]): string[] => {
+  const helpers = helpersDe(raiz);
+  return listar(raiz).filter(
+    (n) => !SO_TEXTO.has(n) && !filho.includes(`tests/${n}`) && sobeTsx(readFileSync(join(raiz, n), 'utf8'), helpers),
   );
+};
 
 describe('lista FILHO do vitest (K-544)', () => {
   const candidatos = listar(PASTA);
+  const helpers = helpersDe(PASTA);
 
   it('todo teste que sobe tsx como processo filho está em FILHO', () => {
     const fora = foraDaLista(PASTA, FILHO);
@@ -37,12 +53,12 @@ describe('lista FILHO do vitest (K-544)', () => {
     for (const f of FILHO) {
       const n = f.replace('tests/', '');
       expect(candidatos, f).toContain(n);
-      expect(sobeTsx(ler(n)), f).toBe(true);
+      expect(sobeTsx(ler(n), helpers), f).toBe(true);
     }
   });
 
   it('a isenção SO_TEXTO ainda é necessária (o arquivo casa a heurística)', () => {
-    for (const n of SO_TEXTO) expect(sobeTsx(ler(n)), n).toBe(true);
+    for (const n of SO_TEXTO) expect(sobeTsx(ler(n), helpers), n).toBe(true);
   });
 
   it('a heurística reconhece as formas conhecidas e ignora texto sem chamada', () => {
@@ -53,9 +69,41 @@ describe('lista FILHO do vitest (K-544)', () => {
     expect(sobeTsx("spawnSync('bash', [SCRIPT])")).toBe(false);
   });
 
-  it('K-556: spawn que roda o helper job-sinal sem citar tsx conta como processo filho', () => {
-    expect(sobeTsx("spawn(process.execPath, [...COSTURA, 'tests/fixtures/job-sinal.ts', modo])")).toBe(true);
-    expect(sobeTsx("expect(arquivo).toBe('tests/fixtures/job-sinal.ts')")).toBe(false);
+  it('K-556: o helper de tests/fixtures que cita tsx é descoberto sozinho (job-sinal)', () => {
+    expect(helpersDe(PASTA)).toContain('job-sinal');
+  });
+
+  it('K-556: spawn que roda um helper descoberto, sem citar tsx, conta como processo filho', () => {
+    expect(sobeTsx("spawn(process.execPath, [...COSTURA, 'tests/fixtures/job-sinal.ts', modo])", ['job-sinal'])).toBe(true);
+    expect(sobeTsx("expect(arquivo).toBe('tests/fixtures/job-sinal.ts')", ['job-sinal'])).toBe(false);
+    expect(sobeTsx("spawn(process.execPath, ['tests/fixtures/job-sinal.ts'])", [])).toBe(false);
+  });
+
+  it('K-556: helper novo em tests/fixtures com tsx por dentro, citado por teste fora da lista, é pego sem editar a regex', () => {
+    const raiz = mkdtempSync(join(tmpdir(), 'filho-lista-'));
+    try {
+      mkdirSync(join(raiz, 'fixtures'));
+      writeFileSync(join(raiz, 'fixtures', 'outro-filho.ts'), "export const costura = ['--import', 'tsx', 'x.ts'];");
+      writeFileSync(join(raiz, 'fixtures', 'so-dado.ts'), 'export const dado = 1;');
+      writeFileSync(join(raiz, 'a.test.ts'), "spawn(process.execPath, ['tests/fixtures/outro-filho.ts']);");
+      writeFileSync(join(raiz, 'b.test.ts'), "spawn(process.execPath, ['tests/fixtures/so-dado.ts']);");
+      expect(helpersDe(raiz)).toEqual(['outro-filho']);
+      expect(foraDaLista(raiz, [])).toEqual(['a.test.ts']);
+    } finally {
+      rmSync(raiz, { recursive: true, force: true });
+    }
+  });
+
+  it('K-556 (limite declarado): helper fora de tests/fixtures não é seguido', () => {
+    const raiz = mkdtempSync(join(tmpdir(), 'filho-lista-'));
+    try {
+      mkdirSync(join(raiz, 'apoio'));
+      writeFileSync(join(raiz, 'apoio', 'filho.ts'), "export const c = ['--import', 'tsx'];");
+      writeFileSync(join(raiz, 'a.test.ts'), "spawn(process.execPath, ['tests/apoio/filho.ts']);");
+      expect(foraDaLista(raiz, [])).toEqual([]);
+    } finally {
+      rmSync(raiz, { recursive: true, force: true });
+    }
   });
 
   it('a heurística aceita aspas duplas e crase em torno de tsx', () => {
