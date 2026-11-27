@@ -545,6 +545,7 @@
 - E6.470 (node-backend): cadeia do grupo 0.11.0 recebe os pareceres finais (só docs), para o squash em série não dar conflito add/add.
 - E6.471 (tech-lead): code review do W2-B1 (K-759 e K-785, só testes) e situação do L4b do K-600.
 - E6.472 (react-frontend): W2-F9 front, K-771 e os recomendados dos pacotes W2-F5, W2-F7 e W2-F8, empilhado no W2-F7.
+- E6.473 (node-backend): W2-B3 back do T7 e da reincidência (K-704, K-696, K-755, K-765), empilhado no fim da cadeia do grupo 0.11.0.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1627,3 +1628,9 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 15:16: Portão 15:16: W2-F5 (resultado em portao-W2-F5-ASSISTENTE-151604).
 - 2026-11-27 15:20: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-93.md cf382b8d6a3e5aed054e56479dc60979a1364d0d89d63bbf65c8fd1fa6817fe0
 - 2026-11-27 15:20: Portão 15:16: W2-F5 verde e na develop do front (!217 9efa73ed). E6.470 pareceres finais levados pela cadeia (K-663 bf4aed927, K-728 d3bb667bc, K-741 da977f167, PN-4 83ce29db3; só docs). Os cinco do grupo 0.11.0 mandados ao assistente em ordem (BA 202ba4eb1 primeiro). E6.472 W2-F9 disparado (K-771 e recomendados), empilhado no W2-F7.
+- 2026-11-27 15:20: E6.471 review do W2-B1 aprovado (ab3ea6adc, develop 014870351 juntada); A1 recomendado vira cartão. L4b do K-600 (feature/113-k600-l4b-carga) aprovado em review, QA e segurança; falta integrar: juntar a develop, levar docs/qa/113-k600-l4.md e docs/security/113-k600-l4.md para a branch. Grupo 0.12.0 planejado, depois que a 0.11.0 entrar: L4b, K-600 modos do back, W2-B1, K-760 (constante única), K-768 e K-623b L1 a L2b, em cadeia por causa de criterios.ts, e a PACOTES-0120.
+- 2026-11-27 15:23: Portão 15:22: W2-F7 parte 1 (resultado em portao-W2-F7-ASSISTENTE-152253).
+- 2026-11-27 15:23: Portão 15:22: W2-F7 com o pipeline 194361 caído por runner_system_failure no job lockfile (falha do runner, não do código); pedido ao assistente para rodar de novo.
+- 2026-11-27 15:24: Portão 15:24: BA (K-706, K-712) verde e na develop do back (!319 bc55451f), 1º do grupo 0.11.0. W2-F7 com o job do lockfile rodado de novo, de volta à fila do front.
+- 2026-11-27 15:28: brief selado docs/briefs/118-varredura-de-sentido-node-backend-92.md 55eb7e7abbb0b5351d6836d9f0b4a468e9cdf28a447d45b12e2ca24e73721aad
+- 2026-11-27 15:28: E6.473 W2-B3 disparado (K-704, K-696 diagnóstico, K-755, K-765), empilhado no fim da cadeia 0.11.0; vai no grupo 0.12.0.
