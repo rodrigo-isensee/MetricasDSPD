@@ -82,7 +82,6 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E13.8 (ux-designer): revalidação de UX das cores sólidas.
 - E13.9 (react-frontend): teste do O15 com 3 cores.
 - E13.10 (tech-lead): segunda revalidação do review das cores sólidas.
-- E15.3 (node-backend): K-597 L1 e L2, Acelerato só com Incidente.
 - E8.2 (react-frontend): K-586, textos para leigos do Tático, Estratégico e Sustentação, e Meta e Cuidados.
 - E5.12 (react-frontend): K-588 e K-589, cobrir os 4 ramos sem teste do O4 e O7.
 - E15.4 (tech-lead): review do K-597 L1 e L2, Acelerato só com Incidente.
@@ -97,12 +96,7 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E15.7 (tech-lead): revalidação do review do K-597, exceção do S7 (15b).
 - E15.8 (qa-engineer): revalidação do QA do K-597, exceção do S7 (15b).
 - E8.7 (tech-lead): revalidação do review dos textos dos outros painéis.
-- E10.2 (node-backend): K-592 L1, contrato da amostra pequena.
-- E12.2 (node-backend): K-594, faixas de dias úteis do O3 na biblioteca e no contrato.
 - E11.1 (software-architect): K-593, trava de mudança de critério só na produção.
-- E12.3 (node-backend): K-594, testes das faixas do O3 e o teste de igualdade.
-- E12.4 (node-backend): K-594, lint que barrou o envio das faixas do O3.
-- E10.3 (node-backend): K-592 L1, typecheck que barrou o envio do contrato.
 - E12.5 (tech-lead): review das faixas de dias úteis do O3 (K-594, back).
 - E12.6 (qa-engineer): QA das faixas de dias úteis do O3 (K-594, back).
 - E5.14 (qa-engineer): revalidação do QA do O4 e O7 (só testes novos).
@@ -111,11 +105,9 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E10.4 (tech-lead): review do K-592 L1, contrato da amostra pequena.
 - E10.5 (qa-engineer): QA do K-592 L1, contrato da amostra pequena.
 - E12.8 (tech-lead): revalidação do review das faixas do O3 (K-594, back).
-- E10.6 (node-backend): K-592 L2, biblioteca calcula a partir de 1 item.
 - E13.11 (react-frontend): K-595, ramos sem teste das cores sólidas depois do merge do O4 e O7.
 - E13.12 (tech-lead): revalidação do review das cores sólidas (cobertura e tema.ts).
 - E8.8 (react-frontend): K-586, teste dos textos dos outros painéis que não compila.
-- E10.7 (node-backend): K-592 L2, lint que barrou o envio.
 - E10.8 (tech-lead): review do K-592 L2, biblioteca de 1 a 19 itens.
 - E10.9 (qa-engineer): QA do K-592 L2, biblioteca de 1 a 19 itens.
 - E10.10 (security-engineer): segurança do K-592 L2 (anonimato e dado de pessoa).
@@ -130,7 +122,6 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E10.15 (security-engineer): revalidação de segurança do K-592 L2 depois da decisão 18b.
 - E10.16 (qa-engineer): revalidação do QA do K-592 L2 (decisão 18b).
 - E15.13 (node-backend): K-598 L1, aviso dos chamados de incidente fora do recorte (back).
-- E11.2 (node-backend): K-593 L1 e L2, trava de mudança de critério só na produção.
 - E16.3 (node-backend): K-599 L3, preencher o tipo das horas antigas sem tipo.
 - E17.1 (react-frontend): K-604, dica das barras empilhadas com o total primeiro.
 - E18.1 (ux-designer): K-605, revisão geral dos gráficos para leigos (documento).
@@ -253,7 +244,6 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E15.25 (qa-engineer): QA do K-571 (cada marca de critério com a sua data).
 - E15.26 (node-backend): roteiro e changelog das datas das marcas (K-571, volta do review).
 - E15.27 (tech-lead): revalidação rápida do review do K-571 (documentação).
-- E10.21 (react-frontend): tirar da tela o mínimo de 20 itens e mostrar o valor com o selo de amostra pequena (K-592 L7).
 - E10.22 (node-backend): campos de amostra pequena do fluxo operacional (K-592 L3a).
 - E10.23 (node-backend): marca de mudança de critério da amostra pequena (K-592 L5, T2.6).
 - E16.27 (tech-lead): revalidação do review do K-600 L3 (centro de custo).
@@ -613,39 +603,20 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E18.286 (react-frontend): volta única das notas do fora do recorte (review A1 a A4, UX A1).
 - E18.287 (tech-lead): revalidação do review das notas do K-568.
 - E18.288 (ux-designer): revalidação da UX das notas do K-568.
-- E18.289 (node-backend): lote integrado do back: três testes unitários quebram na junção (staging do K-567 L2 e QA F6).
 - E18.290 (tech-lead): revisão do delta dos consertos da junção do back (dublê do banco no K-567 L2 e comentário no K-620).
 - E18.291 (tech-lead): revisão do delta do L7 depois do merge da develop do front (expectativas de amostra pequena no O3 e no SIS-CONS-03).
-- E18.292 (node-backend): K-644 sozinho na develop: cobertura do server abaixo de 100% (2 funções, 2 desvios, 2 instruções).
 - E18.293 (tech-lead): revisão do teste novo de cobertura do K-644.
-- E18.294 (react-frontend): K-628: fraseDoMotivo cobre todo MOTIVO_ do contrato (O22 aguardando carga cai na frase genérica).
 - E18.295 (tech-lead): review do K-628 (frase para todo motivo de sem-dado).
 - E18.296 (qa-engineer): QA do K-628 (frase para todo motivo de sem-dado).
 - E18.297 (ux-designer): revisão de texto do K-628 (frases novas do O22 e do O12 para leigo).
-- E18.298 (react-frontend): volta única do K-628: frases do O22 e do O12 para leigo, comentário da exclusão e teste de tela do QA.
 - E18.299 (tech-lead): revalidação do delta da volta do K-628.
 - E18.300 (devops-engineer): conflito do K-567 L2 com a develop do back no runbook da coleta diária.
-- E18.301 (react-frontend): lote A do front: typecheck do e2e quebra em grade-sem-vazios-k625.spec.ts (capacidade fora do tipo do PACOTE).
 - E18.302 (react-frontend): L7: cobertura de branches abaixo de 100% (singular de item no T1 e na Visão geral).
-- E18.303 (react-frontend): lote A do front: cobertura do useEtapasVisiveis abaixo de 100% (catch da leitura do sessionStorage).
-- E18.304 (react-frontend): lote A do front: cobertura do useGradeSemVazios abaixo de 100% (ramo da largura real na grade).
-- E18.305 (node-backend): lote junto do back: cobertura do server abaixo de 100% nos arquivos do K-620.
-- E18.306 (node-backend): lote junto do back: cobertura do server abaixo de 100% nos arquivos do K-567 L2.
-- E18.307 (react-frontend): lote A do front: orçamento F8b estourado (código próprio dos gráficos 10.87 KB, teto 10 KB).
 - E18.308 (software-architect): F8b do ADR 0003: o grupo apoio-graficos no vite.config é conserto legítimo ou contorno do orçamento?
-- E18.309 (react-frontend): O20: desfazer o grupo apoio-graficos (contorno do F8b) e enxugar o código real.
-- E18.310 (software-architect): ADR 0003: alteração datada do teto F8b para 12,5 KB (decisão 60a do dono).
-- E18.311 (react-frontend): teto F8b para 12,5 KB nos dois portões de tamanho (decisão 60a do dono).
 - E18.312 (tech-lead): revisão do delta do O20 para a decisão 60a (teto F8b 12,5 KB).
-- E18.313 (react-frontend): volta do O20: o teste do portão de pronto não prende o teto F8b.
 - E18.314 (tech-lead): revalidação do A1 no O20 (teste do teto F8b no size.mjs).
 - E18.315 (software-architect): coleta 62 na homolog com a opção do B3 antes do B2: efeito e o que fazer.
 - E18.316 (qa-engineer): auditoria da regra dos 20 itens (11a): o valor aparece abaixo de 20 em TODAS as métricas?
-- E18.317 (react-frontend): marcas só na produção: resolver o conflito de CartaoMetrica.tsx com a develop do front.
-- E18.318 (node-backend): regra dos 20 itens (11a): histograma de T7, O22 e S10, série mensal das EI e série/variação do P85 do O3 com valor abaixo de 20.
-- E18.319 (node-backend): regra dos 20 itens (11a): situação por item do O2 e T7, statusMeta do O2, razão do S1, causas do O27 e ranking do T5 com valor abaixo de 20.
-- E18.320 (react-frontend): regra dos 20 itens (11a) na tela: mostrar o número abaixo de 20 onde o contrato 0.6.0 já traz o valor.
-- E18.321 (node-backend): K-592 L4b (decisões 11a e 18b): Apontamento com valor a partir de 1 apontamento e marca T2.6.
 - E18.322 (react-frontend): K-628: resolver o conflito de fraseDoMotivo com a develop do front.
 - E18.323 (react-frontend): marcas: resolver o conflito de graficos.test.tsx com a develop do front.
 - E18.324 (tech-lead): review do K-592 L4b (Apontamento a partir de 1 apontamento).
@@ -658,24 +629,13 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E18.331 (tech-lead): review do L11.
 - E18.332 (qa-engineer): QA do L11.
 - E18.333 (ux-designer): UX do L11.
-- E18.334 (node-backend): volta do L4b: marca T2.6 do Apontamento onde o L5 já gravou a linha businessmap.
-- E18.335 (node-backend): K-592 L6: resolver o conflito com a develop do back.
-- E18.336 (node-backend): L4b: lint e tipos do teste da rota do Apontamento antes do envio.
-- E18.337 (devops-engineer): runbook 105: passo da marca de amostra pequena do Apontamento (K-592 L4b).
-- E18.338 (node-backend): volta do L9: teto de linhas (o22.ts) sem mudar comportamento.
 - E18.339 (tech-lead): revalida o A1 do L4b.
-- E18.340 (react-frontend): volta única do L11: unidade do selo, Como ler coerente e testes que faltam.
 - E18.341 (tech-lead): delta do merge no L6.
-- E18.342 (software-architect): O22 com histograma abaixo de 20: documento curto do aceite na v1 (ADR 0036, A1 a A4).
 - E18.343 (tech-lead): revalida o teto do L9.
 - E18.344 (tech-lead): revalida o L11.
 - E18.345 (qa-engineer): revalida QA do L11.
 - E18.346 (ux-designer): revalida UX do L11.
-- E18.347 (node-backend): relógios com a develop: a rota do O22 dá 500 em primeiro-toque-versao-qa.test.ts.
-- E18.348 (react-frontend): L11: termo minimo-20 em duas frases (A9) e Como ler do O8 (A10).
 - E18.349 (tech-lead): revalida A9.
-- E18.350 (node-backend): L4b: teste de banco real dos critérios de amostra pequena depois da referência própria do Apontamento.
-- E18.351 (react-frontend): K-649: dataEmDiaMesAno confere faixa de dia e mês.
 - E18.352 (tech-lead): triagem dos lotes vermelhos da madrugada de 26/11 (L11 front, O27, L9, L10 e B1 em conflito) com causa e dono de cada conserto.
 - E18.353 (tech-lead): code review do K-649 (dataEmDiaMesAno) no head 17e2112b do front.
 - E18.354 (qa-engineer): QA do K-649 (dataEmDiaMesAno) no head 17e2112b do front.
@@ -692,7 +652,6 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E18.365 (ux-designer): K-600 L0-UX: seletor de modo, frase de trava, link antigo, mapa diário no modo projeto, protótipo.
 - E18.366 (react-frontend): K-600 L5a: estado do modo na URL, limpeza do outro modo, link antigo, consulta sempre com modo.
 - E18.367 (react-frontend): K-655: estado vazio do Apontamento ocupa a largura do card (col-span-full).
-- E18.368 (devops-engineer): comandos exatos das ações do dono (reprojeção na homolog, K-274 B3 e B2, branches antigas, consultas só leitura, liberações de ambiente).
 - E18.369 (node-backend): K-600 dois modos, L3 do plano 113-apontamento-dois-modos: contrato com modo e exclusão presa a ele.
 - E18.370 (tech-lead): code review do K-651 e do K-655 no head d2633d93 do front.
 - E18.371 (qa-engineer): QA do K-651 e do K-655 no head d2633d93 do front.
@@ -766,9 +725,20 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E18.439 (software-architect): volta do desenho do K-731 pelo review E18.437 (A1 consulta Q-3 com a janela de 12 semanas; A2 aviso só do E1 e do E9; A4 data da versão).
 - E18.440 (tech-lead): revalida o review da tela do K-600 pela volta E18.438.
 - E18.441 (qa-engineer): revalida o QA da tela do K-600 pela volta E18.438 (M9 e M13).
-- E18.442 (node-backend): junta a develop 5a8ff6b2f na regularidade B2 e no K-600 modos (conflitos do lote no Apontamento), um depois do outro.
 - E18.443 (tech-lead): revalida o review da regularidade B2 e do K-600 modos depois da junção E18.442.
 - E18.444 (qa-engineer): revalida o QA da regularidade B2 e do K-600 modos depois da junção E18.442.
+- E18.445 (tech-lead): review do commit 774ce4025 do K-600 modos (CA-16, volta E18.415), que ficou sem parecer de review.
+- E18.446 (node-backend): volta do lote integrado do back: CT-5 de referencia-businessmap.pg (suspeita no K-668 B1) e prettier no K-668 B2 e no K-663.
+- E18.447 (tech-lead): revalida o review do K-668 B1 depois da limpeza do teste CT-35.
+- E18.448 (qa-engineer): acerta a forma do parecer de QA do K-668 B1 e revalida a limpeza do teste CT-35.
+- E18.449 (software-architect): K-623 (b), desenho da etapa onde o defeito é achado pela coluna do BusinessMap, pela decisão do dono K-623b.
+- E18.450 (node-backend): junta a develop nova (com o K-600 L4a mesclado) no K-600 L4b e resolve o conflito.
+- E18.451 (react-frontend): K-603 R1, nomes das naturezas do T3 nos textos e legendas do E7 e do E2.
+
+## Etapas arquivadas
+Fechadas, com o texto em docs/pedidos/arquivo/113-como-ler-para-leigos.md.
+- E15.3 (node-backend), E10.2 (node-backend), E12.2 (node-backend), E12.3 (node-backend), E12.4 (node-backend), E10.3 (node-backend), E10.6 (node-backend), E10.7 (node-backend), E11.2 (node-backend), E10.21 (react-frontend), E18.289 (node-backend), E18.292 (node-backend), E18.294 (react-frontend), E18.298 (react-frontend), E18.301 (react-frontend), E18.303 (react-frontend), E18.304 (react-frontend), E18.305 (node-backend), E18.306 (node-backend), E18.307 (react-frontend), E18.309 (react-frontend), E18.310 (software-architect), E18.311 (react-frontend), E18.313 (react-frontend), E18.317 (react-frontend), E18.318 (node-backend), E18.319 (node-backend), E18.320 (react-frontend), E18.321 (node-backend), E18.334 (node-backend), E18.335 (node-backend), E18.336 (node-backend), E18.337 (devops-engineer), E18.338 (node-backend), E18.340 (react-frontend), E18.342 (software-architect), E18.347 (node-backend), E18.348 (react-frontend), E18.350 (node-backend), E18.351 (react-frontend)
+- E18.368 (devops-engineer), E18.442 (node-backend)
 
 ## Decisões do usuário (registro literal)
 PERGUNTA AO DONO (2026-11-23 14:25): "PERGUNTA AO DONO (P-113-WIP): o que está zerado no cartão Trabalho em progresso e limite (O1)? 2a) [recomendada] [reversível] o número de itens em andamento; 2b) o limite; 2c) os dois."
@@ -2602,3 +2572,18 @@ DECISÃO DO DONO (2026-11-26 22:05): K-603 R1, dono 26/11 22:05 via assistente: 
 - 2026-11-26 21:51: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-150.md 2a670a661b020621d6a0129fbf87ade3ca7af60a0d0d8e0a8cad6cab618e38c6
 - 2026-11-26 21:51: E18.442 entregue: regularidade B2 (d4cda2c8a) e K-600 modos (921b1155d) com a develop 5a8ff6b2f juntada, conflitos resolvidos juntando as pontas; testes do Apontamento verdes; .pg do Apontamento (apontamento-rota.pg em especial) no lote. Revalidações E18.443 (review) e E18.444 (QA) disparadas. K-659 (F3) aprovado nos três portões, ao lote do front (f3-lote-jarvis.txt).
 - 2026-11-26 22:04: E18.444 QA das duas junções aprovado: regularidade B2 (d4cda2c8a) sem achado; K-600 modos (921b1155d) aprovado com A1 recomendado (precedência de lerCriterios sem teste de ordem) virando K-759; as 2 falhas intermediárias não reproduziram em 3 rodadas. Pareceres de QA nas worktrees, sem commit. Falta E18.443 review.
+- 2026-11-26 22:10: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-210.md a360a3a31d654776869d4e943e8b9a0f0b63b1c0a9b6079907ea612a2d19490a
+- 2026-11-26 22:10: E18.443 review das duas junções aprovado (regularidade B2 70fadf47e e K-600 modos 84067111d, enviados). Regularidade B2 ao lote do back (regb2-lote-jarvis.txt). K-600 modos espera o review do commit 774ce4025 (CA-16), que ficou sem parecer: E18.445.
+- 2026-11-26 22:14: E18.445 review do commit 774ce4025 (CA-16) aprovado (9c6d24f49, enviado); A3 da junção não bloqueia (K-759); A4 recomendado vira K-760. K-600 modos aprovado nos portões, ao lote do back (k600-modos-lote-jarvis.txt).
+- 2026-11-26 22:39: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-186.md bc9f29de2a55e314bd466439f0babc5c4a7157007fb733cd457e2f4d659083cc
+- 2026-11-26 22:39: Lote integrado do back de 11 vermelho de novo: pg CT-5 em referencia-businessmap.pg (das 11, só o K-668 B1 mexe em referencia.ts; K-621 sozinho passou), prettier em apontamento.test.ts (K-668 B2) e visaoGeral.qa-k663.test.ts (K-663), e2e SIS-CONS-02 por timeout de carga. E18.446 ao node-backend; pedido ao assistente: relançar os outros 8 sem K-668 B1, B2 e K-663.
+- 2026-11-26 22:44: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-212.md f206b35302fc14247adca312595d4d450cfecb91acad9432b1d5500888c12b4f
+- 2026-11-26 22:50: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-151.md 855666645b8672f6bd2975459c899eb0bd3c89473d5d312469caffd24d8fa63b
+- 2026-11-26 22:50: E18.447 review do K-668 B1 revalidado aprovado (3c7410f39, enviado): limpeza do CT-35 segura (DISABLE, DELETE e ENABLE na mesma transação). Falta a forma do parecer de QA do B1 (E18.448) antes do lote.
+- 2026-11-26 22:53: E18.448 QA do K-668 B1 com forma corrigida e revalidação do CT-35 (d7e61547d, enviado). K-668 B1, B2 (e02f103cf) e K-663 (efd1e5d43) ao próximo ciclo do back (k668-b1-lote-jarvis.txt).
+- 2026-11-26 23:23: brief selado docs/briefs/113-como-ler-para-leigos-software-architect-36.md 4d5bd6ad414c55ac42960bd1aae0c85f0749d15b9004f4b8c0f37a528a6e6b60
+- 2026-11-26 23:30: E18.449 desenho do K-623b entregue (docs/architecture/113-k623b-etapa-do-defeito.md): a regra do dono já é a base do O15 desde o 105; o só Desenvolvimento vem de poucos bugs com pai (380 de 3.211) e da regra dos 20 no front antigo; proposta de 11 etapas abaixo da fase; lotes L0 (DevOps), L1, L2a, L2b (segurança) e L3; perguntas P-K623b-1 a 3 ao dono pela manhã.
+- 2026-11-27 01:32: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-187.md f91275d2cc650c3f345409df60d9a1f1c5235bc98358ffe940b476db748918b0
+- 2026-11-27 01:35: Lote do back verde e publicado na homolog (01:34, c530311a): 117 B1 e B2, K-600 L4a, 116-B1. E18.450 K-600 L4b juntou a develop (f3d9b22d3; add/add trivial em dois arquivos, lado do L4b); de volta ao ciclo do back.
+- 2026-11-27 02:12: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-121.md 51b0807fe8270c634e0a0bcfad684b517db806a1e11f5c4d06601afabaadeb46
+- 2026-11-27 02:18: E18.451: K-603 R1 parado sem código: o E7 usa NATUREZAS_ENTREGA (Sustentação, Evolução, Projetos, Dívida técnica), recorte diferente das FATIAS_T3; renomear só o texto daria número com nome errado. Pergunta P-K603-2 ao dono (decisoes-manha-27-jarvis.md; recomendo manter os nomes e pôr nota). E2 não exibe natureza: nada a trocar.

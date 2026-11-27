@@ -1,0 +1,39 @@
+Agente destino: forge:qa-engineer
+Pedido: 118-varredura-de-sentido
+Tipo: qa
+Etapa: qa   Cobre: E6.67
+
+## Objetivo
+QA do K-717.
+
+## Entregar
+- "E6.67 (qa-engineer): QA do K-717." (E6.67)
+- (E6.67) (E5) Worktree /home/rodrigoisensee/MetricasDSPD-wt/front-k717 (branch fix/118-k717-sust-sem-frase, head 42d940c (outro repositório) sobre a develop do front 0ac6217 (outro repositório)): lote K-717 do desenho docs/architecture/118-k705-ei-sust-tres-partes.md (neste repositório MetricasDSPD, seção 4). CartaoEI.tsx só mostra x% fora da nossa gestão e Acima de 50% a discussão é de fila quando o nível não é SUST; meta do EI_SUST no catálogo virou Reduzir; notas da SUST com comoLer próprio; teste em espera-invisivel.test.tsx (SUST sem a frase, FL2 com ela). O autor deixou para decisão: o título fora da nossa gestão em web/src/features/sustentacao/VisaoSustentacao.tsx:118 (fora dos arquivos do brief) e o selo Acima de 50% e a linha Espera invisível do ParEspera na SUST (índice, que sai no L3 pela decisão do time P-705-7). Decisão do dono P-705-1 = 1a. QA: vermelho na base e verde no head; mutante da guarda do nível; FL1 a FL3 inalterados; a 375 px. Vitest só com load1 abaixo de 9, --maxWorkers=1. Parecer em docs/qa/118-k717.md na worktree.
+- (E6.67) L1 a L4 do K-705 fora. (E1) (E2) (E3) (E4) nada aqui.
+
+## Ler
+- comece por `forge-check proximo 118-varredura-de-sentido --etapa E6.67` (passo, dono, bloqueios); regra que só ferramenta verifica vale pelo ID: siga o que a ferramenta disser, sem reler o texto dela
+- docs/pedidos/118-varredura-de-sentido.md: só `## Escopo`, `## Etapas` e `## Decisões` e, do `## Histórico`, só as linhas que este brief cita; nunca o pedido inteiro (economia de tokens da fábrica, regra 4)
+
+## Decisões e restrições (decisões do dono por referência ao bloco do pedido; R-BRIEF)
+- decisões: pedido 118-varredura-de-sentido até b7e4ab602805407467b2441dd55be3f7a669ad2931bf116403b27c72336e4f2c (21 linhas DECISÃO DO DONO em 1 fontes: docs/pedidos/118-varredura-de-sentido.md; valem todas, leia-as nas fontes)
+- ADRs citadas no pedido (valem como as decisões): ADR 0020, ADR 0023, ADR 0029
+- Erro recorrente (30 dias): etapa em 7 · evita: confira a ordem das etapas do pedido e `forge-check pr <pedido>`; marque toda etapa de outra instância do mesmo agente (D-ETAPAS)
+- Erro recorrente (30 dias): base em 7 · evita: gere o brief de novo com `--branch`, para o Base-sha real (BRIEF-BASE-ATUAL)
+- Erro recorrente (30 dias): forma em 7 · evita: envie a saída de `forge-check brief mensagem` (cabeçalho, caminho e hash; R-BRIEF)
+- paralelo na mesma branch: parecer, lê a branch sem escrever nela (Z10)
+- bloco `## Achados`: uma linha por achado, `- A<n> (bloqueante|recomendado) <arquivo>:<linha> · <texto>`, texto até 300 caracteres; sem achado, sem o bloco (nada de "nenhum"); não há gravidade "informativo"
+
+## Fora do escopo (outras etapas do pedido, sem a marca; R-BRIEF)
+- E1.1, E2.1, E2.2, E3.1, E3.2, E3.3, E3.4, E3.5, E4.1, E4.2, E4.3, E4.4, E4.5, E4.6, E4.7, E4.8, E4.9, E4.10, E4.11, E4.12, E4.13, E4.14, E4.15, E4.16, E4.17, E4.18, E5.1, E5.2, E5.3, E5.4, E5.5, E5.6, E5.7, E5.8, E5.9, E5.10, E5.11, E5.12, E5.13, E5.14 · outras delegações
+- E5.15, E5.16, E5.17, E5.18, E5.19, E5.20, E5.21, E5.22, E5.23, E5.24, E5.25, E5.26, E5.27, E5.28, E5.29, E5.30, E5.31, E5.32, E5.33, E5.34, E5.35, E5.36, E5.37, E5.38, E5.39, E5.40, E5.41, E6.1, E6.2, E6.3, E6.4, E6.5, E6.6, E6.7, E6.8, E6.9, E6.10, E6.11, E6.12, E6.13 · outras delegações
+- E6.14, E6.15, E6.16, E6.16b, E6.17, E6.18, E6.19, E6.20, E6.21, E6.22, E6.23, E6.24, E6.25, E6.26, E6.27, E6.28, E6.29, E6.30, E6.31, E6.32, E6.33, E6.34, E6.35, E6.36, E6.37, E6.38, E6.39, E6.40, E6.41, E6.42, E6.43, E6.44, E6.45, E6.46, E6.47, E6.48, E6.49, E6.50, E6.51, E6.52 · outras delegações
+- E6.53, E6.54, E6.55, E6.56, E6.57, E6.58, E6.59, E6.60, E6.61, E6.62, E6.63, E6.64, E6.65, E6.66, E6.68 · outras delegações
+
+## Marca de corte (só item de `## Escopo` retirado, `R-DECISAO`; copie uma linha por item)
+
+## Pronto quando: formato das provas (`R-PROVA`; numere PQ-1, PQ-2… e apague o que não usar)
+- PQ-1 (arquivo): test -e /home/rodrigoisensee/MetricasDSPD-wt/front-k717/web/package.json · existe
+
+## Relatório
+Até 8 linhas, resultado real; depois o bloco `Provas:`, uma linha por `PQ-n` com a saída copiada da ferramenta, ou "não cumprido" e o motivo. Última linha: `Melhoria vista:` com o problema e a evidência, ou `nenhuma` (`R-DECISAO`).

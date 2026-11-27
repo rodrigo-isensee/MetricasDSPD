@@ -42,6 +42,19 @@ ORDEM DO DONO (2026-11-26 08:05): "as tabelas deveriam ser mais modernas permiti
 - E2.17 (qa-engineer): QA do L4a das tabelas no head 37768c6.
 - E2.18 (ux-designer): revisão de UX do L4a das tabelas no head 37768c6 (só leitura).
 - E2.19 (react-frontend): volta do lote do front das tabelas L1 (dois testes do Apontamento vermelhos na junção com a develop do front).
+- E2.20 (tech-lead): revalida o review da L1 depois da volta E2.19 e prepara as branches empilhadas L2 a L4a para o lote.
+- E2.21 (react-frontend): volta da L1 pelo review E2.20: tirar o seletor de linhas da tabela AP-PROJETO (A5) e o teste do role=status do contador (A6).
+- E2.22 (qa-engineer): QA da branch das tabelas (L1 a L4a) no head novo, depois da E2.21.
+- E2.23 (tech-lead): revalida o review da L1 depois da volta E2.21.
+- E2.24 (tech-lead): revalida o review da branch das tabelas depois dos testes do QA.
+- E2.25 (react-frontend): L4a2 e L4b das tabelas: o seletor substitui o Expandir nas tabelas com limite do Operacional (Bloqueados e O2) e nas do Tático e Estratégico, pela decisão do dono P-114-P1 = 1a.
+- E2.26 (tech-lead): review do L4a2 e do L4b das tabelas.
+- E2.27 (qa-engineer): QA do L4a2 e do L4b das tabelas.
+- E2.28 (ux-designer): revisão de UX do L4a2 e do L4b das tabelas.
+- E2.29 (react-frontend): volta única do L4a2 e do L4b com os achados do review, do QA e da UX.
+- E2.30 (tech-lead): revalida o review do L4a2 e do L4b depois da volta única.
+- E2.31 (qa-engineer): revalida o QA do L4a2 e do L4b depois da volta única.
+- E2.32 (ux-designer): revalida a UX do L4a2 e do L4b depois da volta única.
 
 ## Decisões do usuário (registro literal)
 ORDEM DO DONO (2026-11-26 08:02): Dono 26/11 08:05 na sessão; cartão K-652 → "as tabelas deveriam ser mais modernas permitir escolher quantas linhas a pessoa quer ver, permitir reordenar ao clicar nas colunas, peca ao ux que faca melhorias para deixar o layout mais moderno usando mais recursos." · cartão: E1
@@ -50,6 +63,7 @@ DECISÃO DO DONO (2026-11-26 08:25): P-114-1, dono 26/11 via assistente 08:24, c
 DECISÃO DO DONO (2026-11-26 09:41): Validação do protótipo 114-tabelas, dono 26/11 via assistente 09:41: aprovado com o aviso Ordem escolhida por você; ela não mede desempenho (CA-16) → "3a Aprovo com aviso" · atributos: confere=seguro; forge=0.47.18
 PERGUNTA AO DONO (2026-11-26 15:22): tipo=contradicao → "P-114-P1: nas 7 tabelas que hoje mostram 5 linhas e um botão Expandir (decisão sua do pedido 110), o seletor de linhas novo 1a) substitui o Expandir, abrindo com 10 linhas como as outras (recomendado, tudo igual); 1b) essas 7 ficam com o Expandir como estão"
 DECISÃO DO DONO (2026-11-26 16:45): P-114-P1, dono 26/11 via assistente: o seletor de linhas novo substitui o Expandir nas 7 tabelas, abrindo com 10 linhas como as outras (muda a decisão E2.284 do pedido 110); entra nos lotes L4 de cada painel, a começar por Bloqueados e O2 do Operacional → "1a" · atributos: confere=seguro; forge=0.47.18
+DECISÃO DO TIME (2026-11-26 22:21): Decisão do time (tech-lead E2.20 e Jarvis), fiel à decisão do dono; não é decisão nova de produto. → "DECISÃO DO TIME: a P-114-P1 = 1a vale para as 7 tabelas que tinham Expandir; a AP-PROJETO do Apontamento tinha o corte Ver todos e 10 maiores do 097 (CA-35 e K-341), não Expandir; o seletor sai dela (A5 do review E2.20)." · atributos: confere=seguro; forge=0.47.18
 
 ## Histórico
 - 2026-11-26 08:05: pedido aberto pela ordem do dono; cartão K-652; E1.1 (ux-designer) a disparar.
@@ -97,3 +111,26 @@ DECISÃO DO DONO (2026-11-26 16:45): P-114-P1, dono 26/11 via assistente: o sele
 - 2026-11-26 16:47: P-114-P1 = 1a do dono: o seletor substitui o Expandir nas 7 tabelas; entra nos lotes L4 de cada painel (Bloqueados e O2 do Operacional num L4a2).
 - 2026-11-26 22:00: brief selado docs/briefs/114-tabelas-modernas-react-frontend-10.md b322d923605724b8a5b5172e7f5beb33f6f96763bce20ae5a9accfe04af32493
 - 2026-11-26 22:01: Lote do front das tabelas (L1 sobre a develop 0ac6217) vermelho: dez-maiores.test.tsx (CA-35) e sem-projeto-fixo.test.tsx (K-341) com mais de uma região role=status; e2e IF-C-sustentacao 13 e 14 é carga conhecida. Volta E2.19 ao react-frontend.
+- 2026-11-26 22:11: brief selado docs/briefs/114-tabelas-modernas-tech-lead-6.md dde6b5d68c0e28a8da158ec5da96969baf33f8b0ceec31e37606ec2c7e888256
+- 2026-11-26 22:11: E2.19 entregue (f4fd477, merge da develop c0325f3): só testes, dez-maiores e sem-projeto-fixo acham a região por data-testid (o cartão AP-PROJETO tem três role=status); 748 testes verdes; size ok; e2e IF-C-sustentacao passa sozinho. E2.20 tech-lead revalida e prepara as empilhadas L2 a L4a.
+- 2026-11-26 22:21: brief selado docs/briefs/114-tabelas-modernas-react-frontend-11.md 7828f3c682aaf5212aeeb3ac793cd6057edec47a27f30b6aa4bad907631d21e9
+- 2026-11-26 22:29: brief selado docs/briefs/114-tabelas-modernas-qa-engineer-5.md 524877335924b596569b91f2f3fd1868ba01046e029b4a1361a402ab7bc7c5bf
+- 2026-11-26 22:29: brief selado docs/briefs/114-tabelas-modernas-tech-lead-7.md 905ed976b4a4ded1c0d4fc81641a27fe37a7de492ef89a19aa186a17c5e735ea
+- 2026-11-26 22:52: E2.23 review da L1 reprovado em 4424db6 (parecer 4a2400d, enviado): A5 e A6 fechados; A7 bloqueante, a guarda semSeletorLinhas não tem teste (mutante true sobrevive); A8 (AP-TIPO e AP-SUBGRUPO mantêm o seletor sem teste) e A9 (doc tabela-dados) recomendados. Volta única ao autor depois do QA E2.22.
+- 2026-11-26 23:14: brief selado docs/briefs/114-tabelas-modernas-react-frontend-12.md 5dc3c0f3b0241cd4aaf2d7444f3ec344e722139c6b63b14592dee704b5179a0e
+- 2026-11-26 23:15: brief selado docs/briefs/114-tabelas-modernas-tech-lead-9.md e0eb9e02e109b049be40bc5c0c77162e604d7e1c1c59aefb130db0a3be92d64c
+- 2026-11-26 23:40: brief selado docs/briefs/114-tabelas-modernas-ux-designer-7.md 8032d8666c0f86e7cb1a8e905b68eb35f79bc478758556e2346ed001aaac95b6
+- 2026-11-26 23:40: brief selado docs/briefs/114-tabelas-modernas-tech-lead-11.md d9d5ebd24909be22d6bbf3b5fd22f6ea3cad64be5a4ed9c306f4d6a7f330ce77
+- 2026-11-26 23:40: brief selado docs/briefs/114-tabelas-modernas-qa-engineer-7.md b73f3f9af822309de2bddd6181e801a83e9b614c00b102cddf4bc86da0399bad
+- 2026-11-26 23:43: E2.25 L4a2 e L4b entregues sem testes rodados (b431ade, 9856b11; trava do lote); E2.28 UX aprovada com A1 legendas fixas falsas após ordenar, A2 colunas do O2 sem ordenar, A3 testes faltando em E6, E7, E9, T4, T12, T14, O2 e ordemFixa, A4 T5 com gráfico e barra na célula. Review E2.26 e QA E2.27 em curso.
+- 2026-11-27 00:27: E2.26 review do L4a2 e L4b reprovado: A1 bloqueante, L4b com 196 linhas contra teto 150 (dividir em dois commits: Tático 67, complementares 129); A2 predicados de amostraInsuficiente (T4, T12, T14, E7) e ordem por data do E9 sem teste. Decisão 1a e ordemFixa conferidos. Volta única depois do QA E2.27, com os recomendados da UX.
+- 2026-11-27 01:36: E2.24 review revalidado aprovado (e5e5356; A7 e A8 fechados pelos testes do QA, mutantes mortos; A9 vira cartão). Branch das tabelas L1 a L4a aprovada (QA E2.22 e review E2.24), ao lote do front (tabelas-lote-jarvis.txt).
+- 2026-11-27 02:16: brief selado docs/briefs/114-tabelas-modernas-react-frontend-13.md 752ed7d1f20ebc9875d81089d2a18b038234cd15f2471a35eea029800b0038a3
+- 2026-11-27 02:16: E2.27: QA do L4a2 e L4b REPROVADO (45b4c64 local): A1 testes de Bloqueados na URL semanal, A2 privacidade do T14 quebrada pelo ícone de ordenar, A3 6 mutantes vivos. Volta única E2.29 ao react-frontend com review A1 e A2 e UX A1 a A4.
+- 2026-11-27 02:38: brief selado docs/briefs/114-tabelas-modernas-tech-lead-12.md 1ecf0a5ab91a3c9b60305b87b8fc0c9bc8bc602872c387b796e109a2d61b0838
+- 2026-11-27 02:38: brief selado docs/briefs/114-tabelas-modernas-qa-engineer-8.md cbfb9d75cc2c3290f6d913005095128595b06b6b736aeb4d930c0e99884d2fab
+- 2026-11-27 02:38: brief selado docs/briefs/114-tabelas-modernas-ux-designer-8.md 8526a5023e706faa5e2c835f5059773276e7574ac5cafdee18a81d85f56be48f
+- 2026-11-27 02:38: E2.29: volta única do L4a2 e L4b entregue (local; 4 commits sobre 76757bf, cada um até 150 linhas; 10 de 14 mutantes mortos, 4 declarados equivalentes). Revalidações E2.30 (review), E2.31 (QA) e E2.32 (UX) em paralelo.
+- 2026-11-27 02:39: E2.32: UX do L4a2 e L4b revalidada APROVADA (docs/ux/114-l4b.md na worktree, não commitado: UX sem Bash); recomendados A1 a A3 de texto de legenda viram cartão. Aguarda review E2.30 e QA E2.31.
+- 2026-11-27 02:44: E2.31: QA do L4a2 e L4b revalidado APROVADO (83fe7e6 local; 6 mortos conferidos, 4 equivalentes aceitos). Aguarda o review E2.30.
+- 2026-11-27 02:45: E2.30: review do L4a2 e L4b revalidado APROVADO (a57fb5a local; cada commit até 150 linhas; aprovado sem CI, que fica para o MR do lote). Três portões verdes: ao ciclo do front no lugar da TABELAS-114 (l4b-lote-jarvis.txt). Recomendados da UX (texto das legendas) viram cartão.
