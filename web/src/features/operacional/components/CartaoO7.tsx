@@ -19,7 +19,7 @@ export function CartaoO7({ filtros }: { filtros: FiltrosFluxo }) {
     p.tipo === '4s' || p.tipo === '12s' || (p.tipo === 'custom' && diffDias(p.de, p.ate) < 180)
   // A ordem (saldo acumulado decrescente, F4) vem da biblioteca.
   const ordenado = d?.porTipo ?? []
-  const acima = ordenado.filter((t) => t.entradaAcimaDaSaidaNoTrimestre)
+  const acima = ordenado.filter((t) => t.entradaAcimaDaSaidaNosMeses === true)
   // Um gráfico só: por mês, a barra de entrada e a de saída lado a lado, cada uma empilhada por tipo,
   // com a mesma cor e o mesmo padrão do tipo nas duas (uma série por tipo, uma legenda).
   const meses = [...new Set(ordenado.flatMap((t) => t.meses.map((m) => m.mes)))].sort()
@@ -40,7 +40,7 @@ export function CartaoO7({ filtros }: { filtros: FiltrosFluxo }) {
     return { chave: t.tipo, rotulo: t.tipo, cor, padrao }
   })
   const leitura = d
-    ? `Entraram ${fmtInteiro(d.totais.entrou)} e saíram ${fmtInteiro(d.totais.saiu)} cards em ${fmtInteiro(d.mesesExibidos)} meses.${acima.length ? ` Entrada acima da saída no trimestre: ${acima.map((t) => t.tipo).join(', ')}.` : ' Nenhum tipo tem entrada acima da saída no trimestre.'}`
+    ? `Entraram ${fmtInteiro(d.totais.entrou)} e saíram ${fmtInteiro(d.totais.saiu)} cards em ${fmtInteiro(d.mesesExibidos)} meses.${acima.length ? ` Entrada acima da saída nos meses mostrados: ${acima.map((t) => t.tipo).join(', ')}.` : ' Nenhum tipo tem entrada acima da saída nos meses mostrados.'}`
     : undefined
   return (
     <CartaoMetrica
@@ -92,9 +92,10 @@ export function CartaoO7({ filtros }: { filtros: FiltrosFluxo }) {
               situacao: (
                 <span className="inline-flex flex-wrap items-center gap-2">
                   {SITUACAO[t.situacao]}
-                  {t.entradaAcimaDaSaidaNoTrimestre && (
+                  {t.entradaAcimaDaSaidaNosMeses === true && (
                     <span className="inline-flex items-center gap-1 rounded bg-alerta-fundo px-2 py-0.5 text-sm font-semibold text-alerta">
-                      <Icone nome="alerta" className="size-3.5" /> Entrada acima da saída
+                      <Icone nome="alerta" className="size-3.5" /> Entrada acima da saída nos meses
+                      mostrados
                     </span>
                   )}
                 </span>

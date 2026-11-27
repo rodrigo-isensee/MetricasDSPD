@@ -79,6 +79,7 @@ describe('O7 entrada x saída (A1 a A5, R9)', () => {
     saldoPeriodo: entrou - saiu,
     saldoAcumulado: acum,
     situacao: acima ? 'cresce' : 'estavel',
+    entradaAcimaDaSaidaNosMeses: acima,
     entradaAcimaDaSaidaNoTrimestre: acima,
     meses: [mes('2026-08', 3, 2), mes('2026-09', 2, 1), mes('2026-10', 1, 0, true)],
   })
