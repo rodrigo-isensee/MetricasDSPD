@@ -23,6 +23,10 @@ describe('K-672: o mapa dia a dia distingue dia útil vazio de fim de semana sem
     const feriado = mapa.querySelector('td[aria-label="Pessoa 1, 12/10, feriado"]')
     expect(sabado).toHaveTextContent('–')
     expect(feriado).toHaveTextContent('–')
+    // K-786 (QA E2.58 A1): o traço é só visual; o rótulo da célula já diz "fim de semana" ou "feriado".
+    for (const td of [sabado, feriado]) {
+      expect(td?.querySelector('[data-marca="nao-util"]')).toHaveAttribute('aria-hidden', 'true')
+    }
     const vazios = mapa.querySelectorAll('td[data-faixa="zero"]')
     expect(vazios.length).toBeGreaterThan(0)
     for (const td of vazios) expect(td.textContent).toBe('')
