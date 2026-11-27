@@ -32,7 +32,7 @@ verifica() { if [ "$2" -eq 0 ]; then echo "ok - $1"; else echo "FALHOU - $1"; fa
 
 novo_repo() { # nome; cria repo com o script e um commit base
   mkdir -p "$TMP/$1/scripts" "$TMP/$1/server/src"
-  cp "$RAIZ/scripts/lint-alterados.sh" "$TMP/$1/scripts/"
+  cp "${SCRIPT_SOB_TESTE:-$RAIZ/scripts/lint-alterados.sh}" "$TMP/$1/scripts/lint-alterados.sh"
   cd "$TMP/$1" || exit 1
   git init -q -b develop .
   echo a >velho.ts
@@ -184,5 +184,39 @@ git switch -q -c feature/z
 roda
 grep -qx 'pnpm run lint' "$PNPM_LOG"
 verifica "sem origin/develop cai no lint inteiro" $?
+
+# 5) K-745 (A2): o selo inclui o estado da instalação. Selo igual mantém o cache; troca do lockfile, do .modules.yaml da raiz ou do
+# do server apaga o cache (um pnpm install que só completa o node_modules não muda o lockfile, K-679).
+novo_repo selo
+git update-ref refs/remotes/origin/develop HEAD
+git switch -q -c feature/selo
+mkdir -p node_modules/.cache/eslint server/node_modules/.cache/eslint
+echo b >>server/src/s.ts
+git commit -qam ts
+roda
+grep -q 'cache do eslint invalidado' <<<"$saida"
+verifica "primeira execução grava o selo (cache sem selo é invalidado)" $?
+mkdir -p node_modules/.cache/eslint server/node_modules/.cache/eslint; touch node_modules/.cache/eslint/marca server/node_modules/.cache/eslint/marca
+roda
+! grep -q 'invalidado' <<<"$saida" && [ -e node_modules/.cache/eslint/marca ] && [ -e server/node_modules/.cache/eslint/marca ]
+verifica "selo igual mantém os dois caches" $?
+echo 'a: 1' >node_modules/.modules.yaml
+roda
+grep -q 'invalidado' <<<"$saida" && [ ! -e node_modules/.cache/eslint/marca ] && [ ! -e server/node_modules/.cache/eslint/marca ]
+verifica ".modules.yaml da raiz novo apaga os dois caches" $?
+mkdir -p node_modules/.cache/eslint server/node_modules/.cache/eslint
+touch node_modules/.cache/eslint/marca
+roda
+! grep -q 'invalidado' <<<"$saida" && [ -e node_modules/.cache/eslint/marca ]
+verifica "selo igual depois da troca mantém o cache" $?
+echo 'b: 2' >server/node_modules/.modules.yaml
+roda
+grep -q 'invalidado' <<<"$saida" && [ ! -e node_modules/.cache/eslint/marca ]
+verifica ".modules.yaml do server novo apaga o cache" $?
+mkdir -p node_modules/.cache/eslint; touch node_modules/.cache/eslint/marca
+echo 'lock: 2' >pnpm-lock.yaml
+roda
+grep -q 'invalidado' <<<"$saida" && [ ! -e node_modules/.cache/eslint/marca ]
+verifica "lockfile novo apaga o cache" $?
 
 [ "$falhas" -eq 0 ]

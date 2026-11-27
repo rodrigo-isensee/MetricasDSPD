@@ -39,4 +39,7 @@ fi
 
 # Repassa os argumentos ao vitest (ex.: scripts/test-pg.sh src/db/x.pg.test.ts roda só esse arquivo, K-700); sem argumento,
 # roda a suíte pg inteira. Os caminhos são relativos à pasta server/, onde o vitest roda.
+# O pnpm 10 repassa o "--" de "pnpm run test:pg -- x" ao script, e o vitest então ignora o filtro e roda a suíte inteira:
+# descarta um "--" inicial antes de repassar.
+[ "${1:-}" = "--" ] && shift
 pnpm --filter @metricas-dspd/server run test:pg "$@"
