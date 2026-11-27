@@ -185,7 +185,7 @@ export const BLOQUEIOS_COM_DADO_REAL = true
  */
 export const AJUSTE_PRIORIDADE_COM_FONTE = true
 
-/** Pedido 105 (E7.55): início do histórico de passagens das demandas entre etapas na base (2026-11-09), exibido como 09/11/2026. */
+/** Pedido 105 (E7.55): início do histórico de passagens de mão das demandas na base (2026-11-09), exibido como 09/11/2026. */
 export const O26_INICIO_HISTORICO_PASSAGENS = '09/11/2026'
 /** Pedido 105 (E7.55): início do histórico (2026-11-09) mais 12 semanas, a janela da métrica (2027-02-01), exibido como 01/02/2027. */
 export const O26_DATA_DADO_REAL = '01/02/2027'
@@ -193,7 +193,7 @@ export const O26_DATA_DADO_REAL = '01/02/2027'
  * Pedido 105 (E7.55, decisão 2 do dono de 16/11): o O26 (passagens de mão) segue sem dado real até juntar 12 semanas de histórico de
  * passagens das demandas. Texto revisado pela UX; K-773: a demanda é o sujeito da frase, sem gente (regra inviolável). Frase completa (maiúscula e ponto final), exibida como está pelo componente.
  */
-export const MOTIVO_O26_HISTORICO_PASSAGENS = `A base guarda o histórico de passagens das demandas entre etapas desde ${O26_INICIO_HISTORICO_PASSAGENS}; a métrica precisa de 12 semanas de histórico e passa a ter dado real a partir de ${O26_DATA_DADO_REAL}.`
+export const MOTIVO_O26_HISTORICO_PASSAGENS = `A base guarda as passagens de mão das demandas desde ${O26_INICIO_HISTORICO_PASSAGENS}; a métrica precisa de 12 semanas de histórico e passa a ter dado real a partir de ${O26_DATA_DADO_REAL}.`
 /** K-773: nome antigo (falava em responsável), mantido como alias do mesmo texto até o front trocar para o nome novo. */
 export const MOTIVO_O26_HISTORICO_RESPONSAVEIS = MOTIVO_O26_HISTORICO_PASSAGENS
 

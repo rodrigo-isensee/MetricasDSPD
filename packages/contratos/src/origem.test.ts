@@ -158,7 +158,7 @@ describe('origemDaMetrica (H-13)', () => {
     expect(origemDaMetrica('O26')).toBe('sem-dado')
     expect(motivoDaOrigemSemDado('O26')).toBe(MOTIVO_O26_HISTORICO_RESPONSAVEIS)
     expect(motivoSemDadoReal('O26')).toBe(
-      'A base guarda o histórico de passagens das demandas entre etapas desde 09/11/2026; a métrica precisa de 12 semanas de histórico e passa a ter dado real a partir de 01/02/2027.',
+      'A base guarda as passagens de mão das demandas desde 09/11/2026; a métrica precisa de 12 semanas de histórico e passa a ter dado real a partir de 01/02/2027.',
     )
     // K-773: a demanda é o sujeito; nada de gente (regra inviolável de nada individual).
     expect(motivoSemDadoReal('O26')).not.toMatch(/respons[aá]ve|pessoa|quem |agente/i)
