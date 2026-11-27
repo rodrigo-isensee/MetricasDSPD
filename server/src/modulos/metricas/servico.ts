@@ -13,7 +13,7 @@ import { resolverTipoDasTransicoes } from '../businessmap/index.js';
 import { lerVersoes, marcaDagua } from '../operacao/index.js';
 import { dataCivil, lerCalendarioVigente, lerEquipesBM, lerSetoresBM, lerTurnosVigentes, lerSistemasBM, lerTimesAtivos, lerVersaoCriterioVigente } from '../referencia/index.js';
 import {
-  comCorteDaSerieO1, comNotaExcecaoSlaSemFonte, comNotaS12SemFonte, comNotaS1PrimeiroAtendimento, comNotaS5SemRisco, comNotaAjusteNaoIgualVazio, semParteDeAjusteDePrioridade, semParteDeBloqueio,
+  comCorteDaSerieO1, comNotaExcecaoSlaSemFonte, comNotaS12SemFonte, semExcecaoSlaS12, comNotaS1PrimeiroAtendimento, comNotaS5SemRisco, comNotaAjusteNaoIgualVazio, semParteDeAjusteDePrioridade, semParteDeBloqueio,
 } from './parte-sem-dado.js';
 import type { FontePesquisa } from './fonte-pesquisa.js';
 import { NOTA_T12_NA_RESPOSTA, comGuardaDaNotaT12 } from './guarda-t12.js';
@@ -395,8 +395,8 @@ export class ServicoMetricas {
     if (pronto !== undefined) return { resultado: pronto, dataReferencia, versaoCriterio, chave };
     const extras = ac === null ? undefined : EXTRAS_AC.get(ac.base);
     const baseAC = ac === null ? BASE_AC_VAZIA : METRICAS_SEM_AGENTE.includes(id) && extras !== undefined ? extras.semAgenteFora : ac.base;
-    // S8 na fonte real (D-10): o campo dos 90 dias vira a extensão da biblioteca; com o modo mock explícito e extensões mockadas vale o mock.
-    const extReal: ExtensaoAC | undefined = id === 'S8' && (real || this.deps.extensoes === undefined) ? extras?.extensao : undefined;
+    // S8 e S12 na fonte real (D-10, K-711): o campo dos 90 dias vira a extensão da biblioteca; com o modo mock explícito e extensões mockadas vale o mock.
+    const extReal: ExtensaoAC | undefined = (id === 'S8' || id === 'S12') && (real || this.deps.extensoes === undefined) ? extras?.extensao : undefined;
     const ctxBM = this.contextoBM(bm, corte);
     const ctx: ContextosMetricas = {
       bm: ctxBM,
@@ -432,7 +432,7 @@ export class ServicoMetricas {
     // Pedido 105 (D2): notas só de publicação do S5 (Risco de estouro de SLA sem fonte) e do S3 e S7 ("Não" e campo vazio não se separam).
     if (real) resultado = comNotaAjusteNaoIgualVazio(id, comNotaS5SemRisco(id, resultado));
     // Pedido 099 (D9): o S12 real sem a fonte da exceção de SLA sai `excecaoSla: null` da biblioteca; aqui só a nota. Só publicação.
-    if (real) resultado = comNotaS12SemFonte(id, resultado);
+    if (real) resultado = comNotaS12SemFonte(id, semExcecaoSlaS12(id, resultado));
     // Pedido 099 (D4, Q-099-5b = A): o S1 real traz a nota de que o primeiro atendimento inclui resposta automática. Só publicação.
     if (real) resultado = comNotaS1PrimeiroAtendimento(id, resultado);
     // Pedido 113 (E18.188): guarda do T12, nos dois modos e antes do cache; sem a chave `notas` até o front fixar os contratos 0.7.0.

@@ -449,6 +449,17 @@ describe('pedido 060 (P2 e P3): a API lê só a base real e o mapa de origem é 
     expect(r.cobertura).toEqual({ n: 2, total: 3 }); // o sem_resposta sai (066)
   });
 
+  it('K-711: S12 na base real recebe a mesma extensão do S8 (campo disponível e cobertura iguais); sem o campo projetado, os dois sem campo', async () => {
+    const { app } = await montar({ chamados: [chamado('1', { reincidente_90d: 'sim' }), chamado('2'), chamado('3', { reincidente_90d: 'sem_resposta' })] });
+    const s8 = (await app.inject('/api/v1/metricas/S8')).json() as { campoDisponivel: boolean; cobertura: { n: number; total: number } };
+    const s12 = (await app.inject('/api/v1/metricas/S12')).json() as { campoDisponivel: boolean; cobertura: { n: number; total: number } };
+    expect(s12.campoDisponivel).toBe(true);
+    expect(s12.campoDisponivel).toBe(s8.campoDisponivel);
+    expect(s12.cobertura).toEqual(s8.cobertura);
+    const { app: semCampo } = await montar({ chamados: [chamado('1', { reincidente_90d: null }), chamado('2', { reincidente_90d: null })] });
+    expect(((await semCampo.inject('/api/v1/metricas/S12')).json() as { campoDisponivel: boolean }).campoDisponivel).toBe(false);
+  });
+
   it('S8 na base real sem nenhum chamado com o campo projetado sai "sem campo", nunca 0%', async () => {
     const { app } = await montar({ chamados: [chamado('1', { reincidente_90d: null }), chamado('2', { reincidente_90d: null })] });
     const r = (await app.inject('/api/v1/metricas/S8')).json() as { campoDisponivel: boolean };
@@ -935,7 +946,7 @@ describe('pedido 069 L9-a: S3 e S2 sem zero falso na base real', () => {
     const r = (await app.inject('/api/v1/metricas/S12')).json() as { notas: string[]; excecaoSla: unknown; campoDisponivel: boolean; meses: { total: number }[] };
     expect(r.excecaoSla).toBeNull();
     expect(r.notas).toEqual(['excecao-sla-s12-sem-fonte']);
-    expect(r.campoDisponivel).toBe(false);
+    expect(r.campoDisponivel).toBe(true); // K-711: o S12 real passa a receber a extensão da reincidência (como o S8); a exceção de SLA segue null
     expect(r.meses.some((m) => m.total > 0)).toBe(true);
     expect(SCHEMAS_RESULTADO.S12.safeParse(r).success).toBe(true);
   }, 60_000);

@@ -587,6 +587,18 @@ export const VERSAO_CRITERIO_O21_ENTREGA_PARA_ENTREGA: VersaoCriterio = {
 }
 
 /**
+ * Pedido 118 (K-711, E6.42): o S12 real passa a publicar a reincidência (extensão dos 90 dias do Acelerato, como o S8); a exceção de SLA segue sem fonte (nula).
+ * O número publicado do S12 muda, por isso a mudança é registrada (T2.6). O texto do S8 não muda aqui.
+ */
+export const VERSAO_CRITERIO_S12_REINCIDENCIA: VersaoCriterio = {
+  id: 'criterio-2026-11-26-s12-reincidencia',
+  data: '2026-11-26',
+  descricao:
+    'O S12 passou a publicar a reincidência por sistema, calculada com o dado real do Acelerato nos últimos 90 dias (antes saía sem valor); a exceção de SLA por registro posterior segue sem fonte',
+  afeta: ['S12'],
+}
+
+/**
  * Pedido 111, decisão do dono Q-18 (2026-11-21 19:47, resposta A), aplicada quando o E6 vai ao mapa real (K-471; pedido 118, E6.70): o replanejamento do E6 conta só a troca
  * de uma data por outra entre versões vizinhas do prazo; o prazo que some e o que volta não contam.
  */
@@ -658,6 +670,7 @@ export const VERSOES_DA_BIBLIOTECA: readonly VersaoCriterio[] = [
   VERSAO_CRITERIO_TRES_RELOGIOS,
   VERSAO_CRITERIO_O1_LIMITE_DE_TODOS_OS_TIMES,
   VERSAO_CRITERIO_O21_ENTREGA_PARA_ENTREGA,
+  VERSAO_CRITERIO_S12_REINCIDENCIA,
 ]
 
 /**

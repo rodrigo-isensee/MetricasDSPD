@@ -13,6 +13,8 @@ import {
   VERSAO_CRITERIO_T13_VINCULO_ANTERIOR_CONTA,
   VERSAO_CRITERIO_T7_DADO_REAL,
   VERSAO_CRITERIO_O1_LIMITE_DE_TODOS_OS_TIMES,
+  VERSAO_CRITERIO_S12_REINCIDENCIA,
+  marcacoesNoPeriodo,
   VERSOES_DA_BIBLIOTECA,
 } from './criterios'
 
@@ -122,5 +124,16 @@ describe('versões de critério dos lotes L1 e L2 (pedido 110)', () => {
     expect(v.id).toBe('criterio-2026-11-24-o1-limite-de-todos-os-times')
     expect(v.data > MARCO_ZERO).toBe(true)
     expect(VERSOES_DA_BIBLIOTECA).toContain(v)
+  })
+
+  it('S12 (K-711): registra a reincidência de 2026-11-26, afetando só o S12, e marca o gráfico no período que a cruza', () => {
+    const v = VERSAO_CRITERIO_S12_REINCIDENCIA
+    expect([...v.afeta]).toEqual(['S12'])
+    expect(v.id).toBe('criterio-2026-11-26-s12-reincidencia')
+    expect(v.data > MARCO_ZERO).toBe(true)
+    expect(VERSOES_DA_BIBLIOTECA).toContain(v)
+    const periodo = { inicio: '2026-11-20T00:00:00.000Z', fim: '2026-12-03T00:00:00.000Z' }
+    expect(marcacoesNoPeriodo('S12', periodo, []).map((m) => m.id)).toContain(v.id)
+    expect(marcacoesNoPeriodo('S8', periodo, []).map((m) => m.id)).not.toContain(v.id)
   })
 })
