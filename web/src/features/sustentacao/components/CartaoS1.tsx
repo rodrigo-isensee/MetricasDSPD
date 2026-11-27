@@ -10,7 +10,7 @@ import type { FiltrosSustentacao, ResultadoS1 } from '@metricas-dspd/contratos'
 import { entradaDoCatalogo } from '@/content/catalogo-metricas'
 import { useMetrica } from '@/data'
 import { fmtInteiro, fmtNumero, fmtPct, plural } from '@/lib/formatar'
-import { fmtPrazo, fmtPrazoLegivel } from '../formatar'
+import { fmtPrazoNaUnidade } from '../formatar'
 import { NOTAS_SUSTENTACAO } from '../notas'
 import { TextoInsuficiente } from './comuns'
 import { LeiaJunto } from '@/features/complementares/LeiaJunto'
@@ -24,14 +24,18 @@ const MEDIDAS: { chave: Medida; titulo: string; sigla: string }[] = [
   { chave: 'restauracao', titulo: 'Restauração', sigla: 'MTTR' },
 ]
 
-/** Todo número da célula (alvo e estatísticas) sai na unidade e no relógio do alvo da própria célula (K-314). */
-const prazo = (c: Classe, h: number, hd: number) => fmtPrazo(h, c.exibirEm, c.unidade, hd)
+/**
+ * Unidade da linha = a do alvo, a escrita no PROC 30.000.010 (decisão do dono Q-099-11): alvo, típico, P85, P95 e
+ * média saem nela, com o relógio da célula. Sem valor arredondável, "menos de 0,01 <unidade>".
+ */
+function formatadorDaLinha(c: Classe, hd: number) {
+  return (h: number) => fmtPrazoNaUnidade(h, c.exibirEm, c.unidade, hd)
+}
 
-/** Valor medido numa unidade legível (K-709); o alvo segue na unidade do PROC. */
-const medido = (c: Classe, h: number, hd: number) => fmtPrazoLegivel(h, c.exibirEm, c.unidade, hd)
+const prazo = (c: Classe, h: number, hd: number) => formatadorDaLinha(c, hd)(h)
 
 const celula = (c: Classe, campo: 'p50' | 'p85' | 'p95' | 'media', hd: number) =>
-  c.estatistica.status === 'ok' ? medido(c, c.estatistica.valor[campo], hd) : '—'
+  c.estatistica.status === 'ok' ? prazo(c, c.estatistica.valor[campo], hd) : '—'
 
 /** Acima disso o eixo em % vira "vezes o alvo": 22.000% não se lê (K-709). */
 const LIMITE_PERCENTUAL = 1000
@@ -99,6 +103,9 @@ function Bloco({
             })}
           </ul>
         )}
+        <p className="mt-2 text-sm text-texto-2" data-testid={`s1-unidade-${k.toLowerCase()}`}>
+          Cada prioridade usa a unidade do seu alvo.
+        </p>
         <div className="mt-2">
           <TabelaDados
             codigo={`S1-${k}-detalhe`}
@@ -169,7 +176,7 @@ export function CartaoS1({ filtros }: { filtros: FiltrosSustentacao }) {
   const leitura =
     d &&
     (primeira && e?.status === 'ok'
-      ? `${primeira.prioridade}: 50 de cada 100 chamados restauram em até ${medido(primeira.restauracao, e.valor.p50, d.horasPorDiaUtil)} (alvo: ${prazo(primeira.restauracao, primeira.restauracao.alvoHoras, d.horasPorDiaUtil)}); 85 de cada 100, em até ${medido(primeira.restauracao, e.valor.p85, d.horasPorDiaUtil)}.`
+      ? `${primeira.prioridade}: 50 de cada 100 chamados restauram em até ${prazo(primeira.restauracao, e.valor.p50, d.horasPorDiaUtil)} (alvo: ${prazo(primeira.restauracao, primeira.restauracao.alvoHoras, d.horasPorDiaUtil)}); 85 de cada 100, em até ${prazo(primeira.restauracao, e.valor.p85, d.horasPorDiaUtil)}.`
       : 'Nenhuma prioridade tem 20 chamados para publicar mediana e P85.')
   const todasInsuf = d?.prioridades.every(
     (l) => l.restauracao.estatistica.status === 'insuficiente',

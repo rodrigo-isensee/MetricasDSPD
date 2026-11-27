@@ -63,4 +63,27 @@ export function fmtPrazoLegivel(
   return fmtPrazo(h, exibirEm, relogio, horasPorDiaUtil)
 }
 
+/** Valor na unidade da linha, com 2 casas; positivo que arredonda para zero vira "menos de 0,01 <unidade>". */
+export function fmtPrazoNaUnidade(
+  h: number,
+  un: UnidadeExibicao | null,
+  relogio: Relogio,
+  horasPorDiaUtil: number,
+): string {
+  const horasDoDia = relogio === 'util' ? horasPorDiaUtil : 24
+  if (un !== null && h > 0) {
+    const v = un === 'min' ? h * 60 : un === 'dia' ? h / horasDoDia : h
+    if (Math.round(v * 100) / 100 === 0) {
+      const rotulo = fmtPrazo(
+        un === 'min' ? 1 / 60 : un === 'dia' ? horasDoDia : 1,
+        un,
+        relogio,
+        horasDoDia,
+      )
+      return `menos de 0,01 ${rotulo.slice(rotulo.indexOf(' ') + 1)}`
+    }
+  }
+  return fmtPrazo(h, un, relogio, horasDoDia)
+}
+
 export const minusculo = (p: string) => p.toLowerCase()

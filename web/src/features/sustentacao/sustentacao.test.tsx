@@ -477,7 +477,7 @@ describe('K-709: S1 com valor medido em unidade legível e eixo sem milhares de 
     expect(fmtPrazoLegivel(1.5, 'min', 'corrido', 8.8)).toBe('1,5 h corridas')
   })
 
-  it('P2 com 1.397 min no primeiro atendimento sai em horas e o eixo vira "vezes o alvo"', async () => {
+  it('P2 com 1.397 min no primeiro atendimento sai em min, a unidade do alvo no PROC, em todas as células da linha, e o eixo vira "vezes o alvo"', async () => {
     const fonte = Object.create(fonteDeTeste, {
       obter: {
         value: async (id: string, ...resto: unknown[]) => {
@@ -511,9 +511,17 @@ describe('K-709: S1 com valor medido em unidade legível e eixo sem milhares de 
       timeout: limiteEspera(8000),
     })
     const mtta = within(s1).getByTestId('s1-mtta')
-    expect(mtta).not.toHaveTextContent(/1\.397|22\.000/)
-    expect(mtta).toHaveTextContent('23,29 h corridas')
-    expect(mtta).toHaveTextContent('4,5 dias corridos')
+    expect(mtta).not.toHaveTextContent(/22\.000/)
+    // Unidade do alvo (PROC, Q-099-11): a linha P2 vai toda em min corridos, inclusive típico, P85, P95 e média.
+    const linhaP2 = within(mtta).getByRole('row', { name: /^P2/ })
+    expect(linhaP2).toHaveTextContent('30 min corridos')
+    expect(linhaP2).toHaveTextContent('1.397,4 min corridos')
+    expect(linhaP2).toHaveTextContent('6.486 min corridos')
+    expect(linhaP2).toHaveTextContent('14.400 min corridos')
+    expect(linhaP2).not.toHaveTextContent(/\d (h|dias?) /)
+    expect(within(mtta).getByTestId('s1-unidade-mtta')).toHaveTextContent(
+      'Cada prioridade usa a unidade do seu alvo.',
+    )
     expect(mtta).not.toHaveTextContent(/\d\.\d{3}%/)
   })
 })

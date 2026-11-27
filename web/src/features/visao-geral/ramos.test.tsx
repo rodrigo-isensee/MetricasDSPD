@@ -241,7 +241,10 @@ describe('Página Visão geral: ramos', () => {
     renderizarApp('/', new FonteSemDado())
     const el = await screen.findByTestId('sem-dado-real-VISAO_GERAL')
     expect(within(el).getByText('Sem dado real')).toBeInTheDocument()
-    expect(within(el).getByTestId('motivo-sem-dado-real-VISAO_GERAL')).toBeInTheDocument()
+    expect(within(el).getByTestId('motivo-sem-dado-real-VISAO_GERAL')).toHaveTextContent(
+      fraseDoMotivo(MOTIVO_ALVOS_NAO_CARREGADOS),
+    )
+    expect(el).not.toHaveTextContent(MOTIVO_ALVOS_NAO_CARREGADOS)
     expect(screen.queryByTestId('nivel-operacional')).not.toBeInTheDocument()
   })
 
