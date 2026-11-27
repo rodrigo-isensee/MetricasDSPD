@@ -6,7 +6,7 @@ import {
   estatisticaEspera,
   pontoEspera,
   pontoEsperaAmostraPequena,
-  type ParVisoes,
+  type ParVisoesSust,
 } from '../core/espera'
 import { JANELA_POR_GRANULARIDADE, janelaMovelDia } from '../core/janela'
 import { ordenarNeutro } from '../core/ordenar'
@@ -26,7 +26,8 @@ import type { ContextoAC } from './indice'
 interface ItemEI {
   prioridade: Prioridade
   dia: number
-  v: ParVisoes
+  /** Trio por chamado (K-705 L1); a saída segue nos pares até o L2 ligar os campos novos. */
+  v: ParVisoesSust
   /** Horas úteis por grupo de etapa, para a composição (contagem, nunca estatística). */
   filaInicial: number
   finais: number
@@ -81,7 +82,7 @@ export function calcularEIAcelerato(ctx: ContextoAC, f: FiltrosSustentacao): Res
     itens.push({
       prioridade: x.c.prioridade,
       dia,
-      v: { cliente, time: cliente - espera - filaInicial },
+      v: { cliente, time: cliente - espera - filaInicial, filaInicial, espera },
       filaInicial,
       finais,
       naoDecididas,
