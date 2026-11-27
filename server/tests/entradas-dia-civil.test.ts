@@ -31,17 +31,18 @@ vi.mock('../src/plataforma/log.js', dubles);
 vi.mock('../src/modulos/referencia/index.js', dubles);
 vi.mock('../src/modulos/businessmap/index.js', dubles);
 
-const ENTRADAS = [
-  'ref-sync-businessmap',
-  'ref-sync-ac',
-  'ref-sync-calendario',
-  'ref-sync-apontamento',
-  'ref-sync-sle',
-  'criterios-ac',
-  'criterios-apontamento',
-  'criterios-classe-servico',
-  'criterios-limite-o1',
-] as const;
+// Caminho literal em cada import(): o lint de fronteira recusa o import() calculado também nos testes (K-822).
+const ENTRADAS: Record<string, () => Promise<unknown>> = {
+  'ref-sync-businessmap': () => import('../src/entradas/ref-sync-businessmap.ts'),
+  'ref-sync-ac': () => import('../src/entradas/ref-sync-ac.ts'),
+  'ref-sync-calendario': () => import('../src/entradas/ref-sync-calendario.ts'),
+  'ref-sync-apontamento': () => import('../src/entradas/ref-sync-apontamento.ts'),
+  'ref-sync-sle': () => import('../src/entradas/ref-sync-sle.ts'),
+  'criterios-ac': () => import('../src/entradas/criterios-ac.ts'),
+  'criterios-apontamento': () => import('../src/entradas/criterios-apontamento.ts'),
+  'criterios-classe-servico': () => import('../src/entradas/criterios-classe-servico.ts'),
+  'criterios-limite-o1': () => import('../src/entradas/criterios-limite-o1.ts'),
+};
 
 describe('entradas: data padrão é o dia civil de Brasília (F6)', () => {
   const tzOriginal = process.env.TZ;
@@ -66,10 +67,10 @@ describe('entradas: data padrão é o dia civil de Brasília (F6)', () => {
   });
 
   for (const tz of ['UTC', 'America/Sao_Paulo', 'Pacific/Kiritimati']) {
-    for (const entrada of ENTRADAS) {
+    for (const [entrada, importar] of Object.entries(ENTRADAS)) {
       it(`${entrada} com TZ=${tz}, às 02:30 UTC, usa o dia anterior ao do UTC`, async () => {
         process.env.TZ = tz;
-        await import(`../src/entradas/${entrada}.ts`);
+        await importar();
         expect(datas.length).toBeGreaterThan(0);
         expect(new Set(datas)).toEqual(new Set(['2026-11-17']));
       });

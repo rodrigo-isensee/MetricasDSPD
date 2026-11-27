@@ -189,6 +189,19 @@ describe('fronteira do coletor no eslint (K-088)', () => {
     expect(await erros('src/plataforma/zz.ts', codigo)).toContain('fronteira/codigo-em-string');
   });
 
+  // K-822: em tests/** valem no-eval, no-new-func, import-calculado e codigo-em-string; a regra do coletor fica fora (o teste da biblioteca a importa).
+  it.each([
+    ['eval', 'no-eval', `export const x = eval(${ALVO_PARTIDO});\n`],
+    ['new Function', 'no-new-func', `export const x = new Function(${ALVO_PARTIDO})();\n`],
+    ['import() calculado', 'fronteira/import-calculado', 'export const m = (n: string) => import(`../src/entradas/${n}.ts`);\n'],
+    ['import de node:vm', 'fronteira/codigo-em-string', "import * as vm from 'node:vm';\nexport { vm };\n"],
+  ])('%s em tests/: recusa', async (_forma, regra, codigo) => {
+    expect(await erros('tests/zz.test.ts', codigo)).toContain(regra);
+  });
+  it('a biblioteca do coletor em tests/ segue livre', async () => {
+    expect(await erros('tests/zz.test.ts', `import { houveTroca } from '${PACOTE}';\nexport { houveTroca };\n`)).not.toContain('fronteira/coletor');
+  });
+
   // Reexportação por ligação local não é visível ao lint (A7 da segurança): o index do businessmap não publica a biblioteca.
   it('o index do businessmap não reexporta nome nem valor da biblioteca do coletor', () => {
     const nomes = Object.keys(coletor);
