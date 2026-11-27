@@ -463,6 +463,12 @@
 - E6.388 (react-frontend): retomada da cadeia da tela do K-600 com os pacotes 0.9.2.
 - E6.389 (tech-lead): revalida o review do K-750 (A1 e A2).
 - E6.390 (qa-engineer): revalida o QA do K-750 (texto novo e merge da develop do front).
+- E6.391 (agile-coach): quadro das 14h e cartões dos recomendados.
+- E6.392 (tech-lead): revalida o review do merge da develop no K-600 modos do back.
+- E6.393 (qa-engineer): revalida o QA do merge da develop no K-600 modos do back.
+- E6.394 (security-engineer): revalida a segurança do merge da develop no K-600 modos do back (parâmetros do SQL do filtro de pessoa).
+- E6.395 (tech-lead): revalida o review do merge da develop do front em FE e K-568.
+- E6.396 (qa-engineer): revalida o QA do merge da develop do front em FE e K-568.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1389,3 +1395,11 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 13:36: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-132.md 38803f1326e5ecbcff853724adf761a21316e2538be26895b9cafa5262a35397
 - 2026-11-27 13:36: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-117.md 6afed7ef61be4b4a1a14677c060aaf50b920f2106a1d50950abcdcc2327afbc3
 - 2026-11-27 13:36: Assistente 13:34: o 401 vinha da variável GITLAB_TOKEN vazia, não do token vencido; o pedido ao dono para renovar fica cancelado. E6.388 retoma a tela do K-600 nos pacotes 0.9.2. E6.380 K-750 A1 e A2 corrigidos (6441d14a, outro repositório; o texto diz 3 últimos meses); revalidação E6.389 e E6.390.
+- 2026-11-27 13:43: brief selado docs/briefs/118-varredura-de-sentido-agile-coach-20.md 7d86ebed3bec1261fda80180f1c164453d12fbea343940de26972f9832a87857
+- 2026-11-27 13:43: E6.383 QA do K-623b L2a aprovado (317cabd22; 11 de 12 mutantes mortos, o 12º equivalente). E6.390 QA do K-750 reprovado: A1 bloqueante, o teste de texto lê o contêiner e a meta do catálogo satisfaz a asserção (mutantes M1 e M2 sobrevivem); volta única ao autor depois do review E6.389.
+- 2026-11-27 13:45: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-133.md ad5fb1288c17d7dde436b0cb06385cbf2fec579276e1c0576f43d4d0585fc3f6
+- 2026-11-27 13:45: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-118.md 38e532a5b4ac77f05def621002e2e389429db7189a3d936c6df81a90caa7cd48
+- 2026-11-27 13:45: brief selado docs/briefs/118-varredura-de-sentido-security-engineer-17.md ba23006507cd494599fcb9139b2ab6bd5d940122779ac9d513d035a3048c4acb
+- 2026-11-27 13:45: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-134.md 3d638bb84d535fb4f7e787d11305897fd77db01e47a3f1174f5a7726e4d1eac1
+- 2026-11-27 13:45: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-119.md ffcab872c9b402eb6f02fd89b68c91c75d68b1b4130d04fbe983239b67608c41
+- 2026-11-27 13:46: E6.387 K-600 modos do back com a develop (8228ecf7e; parâmetro de pessoa passou ao 11 no SQL), revalidação em review, QA e segurança (E6.392 a E6.394). E6.378 FE (0a1f72c4) e K-568 (6b3be01c), outro repositório, com a develop do front; review E6.395 disparado, QA E6.396 espera vaga no teto de agentes (16 de 16).
