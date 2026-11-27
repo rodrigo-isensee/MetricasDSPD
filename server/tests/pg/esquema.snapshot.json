@@ -712,6 +712,8 @@
  "dspd_bm.vw_marca_dagua.tarefa text NULL",
  "dspd_bm.vw_marca_dagua.entidade character varying(40) NULL",
  "dspd_bm.vw_marca_dagua.marca_dagua_ate timestamp with time zone NULL",
+ "dspd_bm.vw_pessoas_por_time.equipe character varying(60) NULL",
+ "dspd_bm.vw_pessoas_por_time.pessoas integer NULL",
  "dspd_bm.vw_transicao_canonica.transicao_sk bigint NULL",
  "dspd_bm.vw_transicao_canonica.card_id character varying(32) NULL",
  "dspd_bm.vw_transicao_canonica.quadro_id character varying(32) NULL",

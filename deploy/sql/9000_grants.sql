@@ -180,6 +180,8 @@ GRANT SELECT ON dspd_bm.ref_workflow TO dspd_api;
 
 GRANT SELECT ON dspd_bm.vw_marca_dagua TO dspd_api;
 
+GRANT SELECT ON dspd_bm.vw_pessoas_por_time TO dspd_api;
+
 GRANT SELECT ON dspd_bm.vw_transicao_canonica TO dspd_api;
 
 GRANT SELECT (card_id, vigente_de, data_acordada) ON dspd_bm.dim_card_versao TO dspd_api;

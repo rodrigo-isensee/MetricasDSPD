@@ -4,6 +4,8 @@ import {
   cardDe,
   chamadoDe,
   colunasDe,
+  PISO_PESSOAS_POR_TIME,
+  comPisoDePessoas,
   configBM,
   etapaDe,
   extensaoVinculos,
@@ -304,6 +306,14 @@ describe('mapa: linhas do banco -> base da biblioteca', () => {
       configBM({ ...ref, pessoasPorTime: { Fluig: 5, Protheus: 3 } }).pessoas_por_time,
     ).toEqual({ Fluig: 5, Protheus: 3 })
     expect('pessoas_por_time' in configBM(ref)).toBe(false)
+    const c = configBM({ ...ref, pessoasPorTime: { Fluig: 5, Solo: 1 } })
+    expect(c.pessoas_por_time).toEqual({ Fluig: 5 })
+    expect(c.piso_pessoas_por_time).toBe(2)
+  })
+  it('piso de pessoas (K-737, P-K621-1 = 1a): piso 2; o time de 1 pessoa sai do mapa, fica sem limite e entra na lista do aviso', () => {
+    expect(PISO_PESSOAS_POR_TIME).toBe(2)
+    expect(comPisoDePessoas({ A: 1, B: 2 })).toEqual({ B: 2 })
+    expect(comPisoDePessoas({ A: 1, B: 2 }, 1)).toEqual({ A: 1, B: 2 })
   })
   it('ficha de resultado: jsonb + card_id; base completa do BM', () => {
     const f = {

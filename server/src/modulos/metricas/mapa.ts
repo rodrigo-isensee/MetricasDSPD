@@ -179,11 +179,22 @@ export function extensaoVinculos(linhas: readonly LinhaVinculo[]): ExtensaoTambe
 
 export const fichaDe = (l: LinhaFicha): FichaResultado => ({ ...(l.ficha as Omit<FichaResultado, 'card_id'>), card_id: l.card_id });
 
+/**
+ * Piso de pessoas por time para o limite de 2 por pessoa do O1 (K-737, decisão do dono P-K621-1 = 1a): time com menos de 2 pessoas sai do mapa, fica sem limite
+ * calculado e a resposta do O1 traz o aviso (`avisoPisoTime`).
+ */
+export const PISO_PESSOAS_POR_TIME = 2;
+export const comPisoDePessoas = (por: Record<string, number>, piso: number = PISO_PESSOAS_POR_TIME): Record<string, number> =>
+  Object.fromEntries(Object.entries(por).filter(([, n]) => n >= piso));
+
 export function configBM(r: RefBM, colunasReais?: readonly DimColuna[]): ConfigBM {
   return {
     ...(colunasReais === undefined ? {} : { limite_wip_por_coluna: true }),
     limite_wip_fluxo: colunasReais === undefined ? Object.fromEntries(r.limitesWip.map((x) => [x.equipe, x.limite])) : limitesDosTimes(colunasReais),
-    ...(r.pessoasPorTime === undefined ? {} : { pessoas_por_time: r.pessoasPorTime }),
+    ...(r.pessoasPorTime === undefined ? {} : {
+      pessoas_por_time: comPisoDePessoas(r.pessoasPorTime),
+      piso_pessoas_por_time: PISO_PESSOAS_POR_TIME,
+    }),
     limite_frentes: r.limiteFrentes,
     sle: r.sle.map((x) => ({ classe: campo(x.classe), dias_uteis: Number(x.valor), publicado_em: x.desde })),
     alocacao: r.alocacao.map((x) => ({ natureza: campo(x.classe), pct: Number(x.valor) })),

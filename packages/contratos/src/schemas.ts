@@ -105,6 +105,8 @@ export const resultadoO1 = z.object({
   diasDentroDoLimite: taxaSchema,
   statusMeta: statusMetaSchema,
   statusMetaAmostraPequena: statusMetaAmostraPequenaSchema.optional(),
+  /** K-737 (decisão P-K621-1 = 1a): times do recorte sem limite no BusinessMap e com menos pessoas que o piso ficam sem limite calculado; só nomes de time e o piso, nunca pessoa. Ausente = nenhum. */
+  avisoPisoTime: z.object({ piso: z.number(), times: z.array(z.string()) }).optional(),
   /** Notas do cartão (H-15 e H-24). Pedido 075, lote 9b: a nota de bloqueio sem dado real saiu do enum. */
   notas: z.array(notaCartaoIdSchema).optional(),
 })

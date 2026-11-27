@@ -55,7 +55,7 @@ const ALVOS = [
   ['P4', '4', 'util', '44', 'util', 'h', 'dia'], ['P5', '8.8', 'util', '88', 'util', 'dia', 'dia'],
 ].map(([prioridade, pa, upa, r, ur, epa, er]) => ({ prioridade, prazo_pa_horas: pa, unidade_pa: upa, prazo_r_horas: r, unidade_r: ur, exibir_pa: epa, exibir_r: er }));
 
-type OpcoesReal = { sle?: boolean; cards?: LinhaCard[]; chamados?: LinhaChamado[]; bloqueios?: LinhaBloqueio[]; coleta?: string; semAlvos?: boolean; fluxosProc?: string[]; etapas?: LinhaEtapa[]; entregues?: boolean | string[]; sprints?: LinhaSprint[]; sprintFilhos?: LinhaSprintFilho[]; toques?: LinhaToque[] };
+type OpcoesReal = { sle?: boolean; cards?: LinhaCard[]; chamados?: LinhaChamado[]; bloqueios?: LinhaBloqueio[]; coleta?: string; semAlvos?: boolean; fluxosProc?: string[]; etapas?: LinhaEtapa[]; entregues?: boolean | string[]; sprints?: LinhaSprint[]; sprintFilhos?: LinhaSprintFilho[]; toques?: LinhaToque[]; pessoasPorTime?: { equipe: string; pessoas: number }[] };
 /** Banco falso: o que é do schema `r_` é a base real mínima; qualquer leitura fora dele cairia no seed do mock (schemas sem prefixo), e os testes provam que não cai. */
 function banco(o: OpcoesReal = {}): Respondedor {
   const doSeed = bancoDoMock(seed);
@@ -69,6 +69,7 @@ function banco(o: OpcoesReal = {}): Respondedor {
     if (x.includes('FROM r_dspd_ac.ref_alvo_prioridade')) return o.semAlvos === true ? [] : ALVOS;
     if (x.includes('FROM r_dspd_bm.dim_sprint')) return o.sprints ?? [];
     if (x.includes('FROM r_dspd_bm.fato_sprint_filho')) return o.sprintFilhos ?? [];
+    if (x.includes('FROM r_dspd_bm.vw_pessoas_por_time')) return o.pessoasPorTime ?? [];
     if (x.includes('FROM r_dspd_bm.dim_card') && x.includes('toque_situacao IN')) return o.toques ?? [];
     if (x.includes('FROM r_dspd_bm.dim_card')) return cards;
     if (x.includes('vw_transicao_canonica')) return cards.flatMap((k) => [tr(k.card_id, null, '1', '2026-09-01T12:00:00Z'), tr(k.card_id, '1', '2', '2026-09-02T12:00:00Z'), tr(k.card_id, '2', '3', '2026-09-03T12:00:00Z'), ...(o.entregues === true ? [tr(k.card_id, '3', '4', '2026-09-08T12:00:00Z')] : Array.isArray(o.entregues) && o.entregues.includes(k.card_id) ? [tr(k.card_id, '3', '4', '2026-09-20T12:00:00Z')] : [])]);
@@ -98,6 +99,52 @@ async function montar(o: OpcoesReal = {}, extra: { linhas?: string[] } = {}) {
   });
   return { app, d };
 }
+
+describe('pedido 118 (K-621 e K-670): limite do O1 por pessoa, lido da view agregada', () => {
+  const semLimiteNoBM = (c: Chamada) => (/FROM r_dspd_bm\.ref_coluna c/.test(c.texto) ? COLUNAS.map((k) => ({ ...k, limite_wip: 0 })) : null);
+  const o1 = async (pessoasPorTime: { equipe: string; pessoas: number }[] | undefined, url: string) => {
+    const inner = banco(pessoasPorTime === undefined ? {} : { pessoasPorTime });
+    const d = criarDublePg((c) => semLimiteNoBM(c) ?? inner(c));
+    const app = await buildApp({ db: d.pool, S: REAL, agora: () => AGORA, nivelLog: 'silent' });
+    return { r: (await app.inject(url)).json() as { hoje: { limite: number } }, d };
+  };
+  it('time sem limite no BusinessMap usa 2 por pessoa (3 pessoas = 6), com uma equipe e sem filtro', async () => {
+    const pessoas = [{ equipe: 'Time A', pessoas: 3 }];
+    expect((await o1(pessoas, '/api/v1/metricas/O1?equipe=time-a')).r.hoje.limite).toBe(6);
+    expect((await o1(pessoas, '/api/v1/metricas/O1')).r.hoje.limite).toBe(6);
+  });
+  it('K-737 (P-K621-1 = 1a): time de 1 pessoa fica sem limite calculado e a resposta traz o aviso do piso; 2 pessoas calculam 4 e não avisam', async () => {
+    const um = (await o1([{ equipe: 'Time A', pessoas: 1 }], '/api/v1/metricas/O1?equipe=time-a')).r as { hoje: { limite: number }; avisoPisoTime?: { piso: number; times: string[] } };
+    expect(um.hoje.limite).toBe(0);
+    expect(um.avisoPisoTime).toEqual({ piso: 2, times: ['Time A'] });
+    const dois = (await o1([{ equipe: 'Time A', pessoas: 2 }], '/api/v1/metricas/O1?equipe=time-a')).r as { hoje: { limite: number }; avisoPisoTime?: unknown };
+    expect(dois.hoje.limite).toBe(4);
+    expect(dois.avisoPisoTime).toBeUndefined();
+  });
+  it('A3 da segurança: time ausente da view (0 pessoas com horas em 28 dias) conta como 0, fica sem limite e recebe o mesmo aviso do time de 1 pessoa', async () => {
+    const zero = (await o1([{ equipe: 'Outro time', pessoas: 5 }], '/api/v1/metricas/O1?equipe=time-a')).r as { hoje: { limite: number }; avisoPisoTime?: { piso: number; times: string[] } };
+    expect(zero.hoje.limite).toBe(0);
+    expect(zero.avisoPisoTime).toEqual({ piso: 2, times: ['Time A'] });
+  });
+  it('A9 do review e A1 do QA: time com limite no BusinessMap não usa o piso nem avisa, mesmo com 1 pessoa ou 0 na view', async () => {
+    const comLimiteNoBM = (c: Chamada) => (/FROM r_dspd_bm\.ref_coluna c/.test(c.texto) ? COLUNAS.map((k) => ({ ...k, limite_wip: k.coluna_id === '3' ? 3 : 0, equipe: 'Time A' })) : null);
+    for (const pessoasPorTime of [[{ equipe: 'Time A', pessoas: 1 }], [{ equipe: 'Outro time', pessoas: 5 }]]) {
+      const inner = banco({ pessoasPorTime });
+      const d = criarDublePg((c) => comLimiteNoBM(c) ?? inner(c));
+      const app = await buildApp({ db: d.pool, S: REAL, agora: () => AGORA, nivelLog: 'silent' });
+      const r = (await app.inject('/api/v1/metricas/O1?equipe=time-a')).json() as { hoje: { limite: number }; avisoPisoTime?: unknown };
+      expect(r.hoje.limite).toBe(3);
+      expect(r.avisoPisoTime).toBeUndefined();
+    }
+  });
+  it('sem a contagem (view vazia) o limite segue sem definir; a leitura toca só a view agregada, nunca fato_apontamento nem pessoa_ref', async () => {
+    const { r, d } = await o1(undefined, '/api/v1/metricas/O1');
+    expect(r.hoje.limite).toBe(0);
+    const lidas = d.chamadas.filter((c) => c.texto.includes('vw_pessoas_por_time'));
+    expect(lidas.length).toBeGreaterThan(0);
+    for (const c of d.chamadas) expect(c.texto).not.toMatch(/pessoa_ref|fato_apontamento/);
+  });
+});
 
 describe('pedido 113 (E18.138, decisão 44b): T12 com dado real e a linha "Área não informada"', () => {
   it('todas as demandas (sem área solicitante) ficam numa só linha "Área não informada", com o total certo e a nota; sem pessoa nem equipe', async () => {
