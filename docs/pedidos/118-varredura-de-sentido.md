@@ -552,6 +552,9 @@
 - E6.477 (node-backend): ponta do grupo 0.11.0 junta de novo a develop (o K-663 entrou sozinho).
 - E6.478 (tech-lead): code review do W2-B3 (K-704, K-755, K-765, K-696).
 - E6.479 (qa-engineer): QA do W2-B3.
+- E6.480 (tech-lead): code review do W2-F9 (K-771 e recomendados).
+- E6.481 (qa-engineer): QA do W2-F9.
+- E6.482 (ux-designer): revisão de UX dos textos do W2-F9.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1655,3 +1658,9 @@ DECISÃO DO DONO (2026-11-27 15:36): ritmo do dono às 15:35, pelo assistente �
 - 2026-11-27 15:38: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-138.md d0fb30b17075ee700b74f571895bd5755ba6aee1b035cda394508a4136718886
 - 2026-11-27 15:39: brief selado docs/briefs/118-varredura-de-sentido-node-backend-94.md 79ff3d0b6d47678a506a00f9f52c56cb793388515802b71ab13f5c5c46376783
 - 2026-11-27 15:39: Portão 15:38: K-663 verde e na develop do back (!320). E6.477 a ponta do grupo 0.11.0 junta a develop de novo. E6.473 W2-B3 entregue (7d2f54cbe; K-704, K-755, K-765 só teste, K-696 diagnóstico); portões E6.478 e E6.479. Observação do autor para o dono, sem bloquear: o briefing define frente concluída por todas as stories filhas entregues e capacidade disponível, e o código usa a data de entrega do card da frente; é regra de negócio, vira pergunta ao dono numa hora calma.
+- 2026-11-27 15:39: 15:39 o DevOps resolveu o runner do GitLab (runner_system_failure), pelo dono via assistente.
+- 2026-11-27 15:40: E6.475 review da ponta do grupo 0.11.0 aprovado (6498422c9, merge 9172576f6 com árvore igual à da cadeia). Aguarda E6.477 (develop com o K-663).
+- 2026-11-27 15:42: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-160.md a43f4374c25ce2688fa4192db32e424908a1ffbac2214931260234b46284145d
+- 2026-11-27 15:42: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-138.md 8ee4204d81b783a142869f335171e7a727816e1907de31d88889afad80973276
+- 2026-11-27 15:42: brief selado docs/briefs/118-varredura-de-sentido-ux-designer-25.md 66a0cc195c8edf0c2df107fcff155bb71056212a913fbd80f219ec3a696a00e4
+- 2026-11-27 15:42: E6.472 W2-F9 entregue (a212c801, outro repositório; K-771 e recomendados; A4 fluxo sem texto aprovado e A6 com a condição do briefing); portões E6.480 a E6.482. Assistente: o runner ainda depende de recursos do DevOps; portão e publicação rodam de novo sozinhos até 3 vezes.
