@@ -88,7 +88,7 @@ describe('K-303: o vazio da aba vale só para os cartões do período', () => {
     await userEvent.click(within(vazio).getByRole('button', { name: 'Remover filtro Tipo' }))
     await waitFor(() => expect(roteador.state.location.search).toBe('?equipe=portal'))
     await userEvent.click(within(vazio).getByRole('button', { name: 'Limpar filtros' }))
-    await waitFor(() => expect(roteador.state.location.search).toBe(''))
+    await waitFor(() => expect(roteador.state.location.search).toBe('?modo=equipe'))
   })
 
   it('CA-5: sem pessoa no mapa (vazia ou só Outra área), o vazio do período e o do mapa aparecem juntos', async () => {
@@ -125,7 +125,7 @@ describe('K-303: o vazio da aba vale só para os cartões do período', () => {
   })
 
   it('CA-6: no vazio do período não há índice de seções; com dados, há', async () => {
-    renderizar(URL_ABA, vazioSeEquipe)
+    renderizar(`${URL_ABA}?modo=equipe`, vazioSeEquipe)
     await screen.findByTestId('metrica-AP-KPIS')
     expect(screen.getByRole('navigation', { name: 'Ir para' })).toBeInTheDocument()
     await userEvent.click(await screen.findByRole('button', { name: /^Equipe: Todas/ }))
@@ -159,7 +159,7 @@ describe('K-303: o vazio da aba vale só para os cartões do período', () => {
   })
 
   it('CA-8: o vazio aparece sem tirar o foco do controle que a pessoa operou', async () => {
-    renderizar(URL_ABA, vazioSeEquipe)
+    renderizar(`${URL_ABA}?modo=equipe`, vazioSeEquipe)
     await userEvent.click(await screen.findByRole('button', { name: /^Equipe: Todas/ }))
     const caixa = await screen.findByLabelText('Portal')
     await userEvent.click(caixa)

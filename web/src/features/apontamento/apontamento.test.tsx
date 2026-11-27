@@ -255,7 +255,7 @@ describe('CA-2: vazio', () => {
     await userEvent.click(within(vazio).getByRole('button', { name: 'Remover filtro Tipo' }))
     await waitFor(() => expect(roteador.state.location.search).toBe('?equipe=portal'))
     await userEvent.click(within(vazio).getByRole('button', { name: 'Limpar filtros' }))
-    await waitFor(() => expect(roteador.state.location.search).toBe(''))
+    await waitFor(() => expect(roteador.state.location.search).toBe('?modo=equipe'))
   })
 })
 
@@ -290,10 +290,10 @@ describe('CA-3 e o3: amostra insuficiente', () => {
 
 describe('CA-4: filtros na URL', () => {
   it('escolher a equipe grava só o slug na URL e põe o chip nos cartões que a aplicam', async () => {
-    const { roteador } = await cartao('AP-KPIS')
+    const { roteador } = await cartao('AP-KPIS', `${URL_ABA}?modo=equipe`)
     await userEvent.click(screen.getByRole('button', { name: /^Equipe: Todas/ }))
     await userEvent.click(await screen.findByLabelText('Portal'))
-    await waitFor(() => expect(roteador.state.location.search).toBe('?equipe=portal'))
+    await waitFor(() => expect(roteador.state.location.search).toBe('?modo=equipe&equipe=portal'))
     const kpis = screen.getByTestId('metrica-AP-KPIS')
     await waitFor(() =>
       expect(within(kpis).getAllByText(/Filtros aplicados: Equipe Portal/).length).toBeGreaterThan(
@@ -306,14 +306,14 @@ describe('CA-4: filtros na URL', () => {
   })
 
   it('a opção sem equipe se chama "Sem equipe" na tela, não "Sem time" (rótulo do UX)', async () => {
-    await cartao('AP-KPIS')
+    await cartao('AP-KPIS', `${URL_ABA}?modo=equipe`)
     await userEvent.click(screen.getByRole('button', { name: /^Equipe: Todas/ }))
     expect(await screen.findByLabelText('Sem equipe')).toBeInTheDocument()
     expect(screen.queryByLabelText('Sem time')).toBeNull()
   })
 
   it('CA-7: o filtro Equipe vem logo depois do período e o filtro Pessoa não existe', async () => {
-    await cartao('AP-KPIS')
+    await cartao('AP-KPIS', `${URL_ABA}?modo=equipe`)
     const barra = screen.getByTestId('barra-filtros-apontamento')
     const rotulos = within(barra)
       .getAllByRole('button', { name: /^(Equipe|Projeto|Tipo|Pessoa)/ })
@@ -372,7 +372,7 @@ describe('CA-4: filtros na URL', () => {
 
   it('não grava o filtro em localStorage (AP-8)', async () => {
     const gravar = vi.spyOn(Storage.prototype, 'setItem')
-    await cartao('AP-KPIS')
+    await cartao('AP-KPIS', `${URL_ABA}?modo=equipe`)
     await userEvent.click(screen.getByRole('button', { name: /^Equipe: Todas/ }))
     await userEvent.click(await screen.findByLabelText('Portal'))
     await waitFor(() =>
@@ -721,12 +721,16 @@ describe('o4 e AP-8: exportação e nome real', () => {
   })
 
   it('com nome real, a barra não oferece pessoa: o link nunca leva nome nem pessoaRef', async () => {
-    const { roteador } = await cartao('AP-KPIS', URL_ABA, fonteCom(respostaComNomesReais()))
+    const { roteador } = await cartao(
+      'AP-KPIS',
+      `${URL_ABA}?modo=equipe`,
+      fonteCom(respostaComNomesReais()),
+    )
     const barra = screen.getByTestId('barra-filtros-apontamento')
     expect(within(barra).queryByText(/Bruno Exemplo/)).toBeNull()
     await userEvent.click(screen.getByRole('button', { name: /^Equipe: Todas/ }))
     await userEvent.click(await screen.findByLabelText('Portal'))
-    await waitFor(() => expect(roteador.state.location.search).toBe('?equipe=portal'))
+    await waitFor(() => expect(roteador.state.location.search).toBe('?modo=equipe&equipe=portal'))
     expect(roteador.state.location.search).not.toMatch(/Bruno|pessoa/)
   })
 })

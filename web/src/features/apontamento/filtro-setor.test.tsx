@@ -47,7 +47,7 @@ const semSetores = (): RespostaApontamento => {
 
 describe('filtro Setor no Apontamento', () => {
   it('aparece antes da Equipe, com "Todos", e lista as opções da resposta com "Sem setor"', async () => {
-    await pronto()
+    await pronto(`${URL_ABA}?modo=equipe`)
     const barra = screen.getByTestId('barra-filtros-apontamento')
     const botoes = within(barra)
       .getAllByRole('button')
@@ -62,20 +62,20 @@ describe('filtro Setor no Apontamento', () => {
   })
 
   it('a escolha vai para a URL (lista de slugs), vira chip e o chip a remove', async () => {
-    const roteador = await pronto()
+    const roteador = await pronto(`${URL_ABA}?modo=equipe`)
     await userEvent.click(screen.getByRole('button', { name: /^Setor: / }))
     await userEvent.click(await screen.findByLabelText('Plataformas'))
     await userEvent.click(await screen.findByLabelText('Sem setor'))
     await userEvent.keyboard('{Escape}')
     await waitFor(() =>
-      expect(roteador.state.location.search).toBe('?setor=plataformas%2Csem-setor'),
+      expect(roteador.state.location.search).toBe('?modo=equipe&setor=plataformas%2Csem-setor'),
     )
     const chips = await screen.findByRole('list', { name: 'Filtros ativos' })
     expect(within(chips).getByText('Setor: Sem setor')).toBeInTheDocument()
     await userEvent.click(
       within(chips).getByRole('button', { name: 'Remover filtro Setor: Plataformas' }),
     )
-    await waitFor(() => expect(roteador.state.location.search).toBe('?setor=sem-setor'))
+    await waitFor(() => expect(roteador.state.location.search).toBe('?modo=equipe&setor=sem-setor'))
   })
 
   it('link com setor reabre o filtro marcado; valor fora do formato é descartado e avisado', async () => {
@@ -87,7 +87,7 @@ describe('filtro Setor no Apontamento', () => {
   })
 
   it('resposta sem `setores` (contrato opcional): o filtro não aparece', async () => {
-    await pronto(URL_ABA, { buscar: () => Promise.resolve(semSetores()) })
+    await pronto(`${URL_ABA}?modo=equipe`, { buscar: () => Promise.resolve(semSetores()) })
     expect(screen.queryByRole('button', { name: /^Setor: / })).not.toBeInTheDocument()
     expect(screen.getByRole('button', { name: /^Equipe: / })).toBeInTheDocument()
     expect(opcoesDeSetor(semSetores().opcoes)).toBeUndefined()
@@ -107,7 +107,7 @@ describe('filtro Setor no Apontamento', () => {
       ...RESPOSTA_FICTICIA,
       opcoes: { ...RESPOSTA_FICTICIA.opcoes, setores: [] },
     }
-    await pronto(URL_ABA, { buscar: () => Promise.resolve(r) })
+    await pronto(`${URL_ABA}?modo=equipe`, { buscar: () => Promise.resolve(r) })
     await userEvent.click(screen.getByRole('button', { name: /^Setor: / }))
     expect(screen.queryAllByRole('checkbox', { name: /Plataformas/ })).toHaveLength(0)
   })
@@ -126,12 +126,14 @@ describe('filtro Setor no Apontamento', () => {
 
   it('a consulta leva o setor em CSV, e "Limpar filtros" o remove da URL', async () => {
     expect(consultaParaQuery({ ...PADRAO, setor: ['plataformas', 'sem-setor'] })).toBe(
-      'setor=plataformas%2Csem-setor&nivelMatriz=tipo&anomalos=incluir',
+      'modo=projeto&setor=plataformas%2Csem-setor&nivelMatriz=tipo&anomalos=incluir',
     )
-    expect(consultaParaQuery({ ...PADRAO, setor: [] })).toBe('nivelMatriz=tipo&anomalos=incluir')
+    expect(consultaParaQuery({ ...PADRAO, setor: [] })).toBe(
+      'modo=projeto&nivelMatriz=tipo&anomalos=incluir',
+    )
     const roteador = await pronto(`${URL_ABA}?setor=plataformas&equipe=portal`)
     await userEvent.click(screen.getByRole('button', { name: 'Limpar filtros' }))
-    await waitFor(() => expect(roteador.state.location.search).toBe(''))
+    await waitFor(() => expect(roteador.state.location.search).toBe('?modo=equipe'))
   })
 
   it('fonte fictícia: setor que existe nas opções filtra; que não existe devolve o recorte vazio', () => {

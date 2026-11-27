@@ -3,7 +3,7 @@ import type { EstadoCartao } from '@/components/ui'
 import { PESSOA_NAO_IDENTIFICADA } from './textos'
 import type { ChaveLista } from './filtros'
 import type { Ordem } from './ordem'
-import type { NivelMatriz, PessoaApontamento, RespostaApontamento } from './types'
+import type { ModoApontamento, NivelMatriz, PessoaApontamento, RespostaApontamento } from './types'
 
 /** O que os cartões leem da aba: a resposta (ou o estado de quem ainda não a tem), a ordem e as ações de filtro. */
 export interface DadosAba {
@@ -16,6 +16,8 @@ export interface DadosAba {
   chaveRecorte: string
   ordem: Ordem
   nivelMatriz: NivelMatriz
+  /** Modo de recorte da aba (K-600): muda a nota do mapa diário e a marca de critério do setor. */
+  modo: ModoApontamento
   definirNivel: (n: NivelMatriz) => void
   definirLista: (chave: ChaveLista, ids: string[]) => void
   diarioDe: string | undefined
