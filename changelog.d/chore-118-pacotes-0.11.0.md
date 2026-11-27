@@ -1,0 +1,3 @@
+### Alterado
+
+- Pacotes @metricas-dspd/contratos, @metricas-dspd/metricas e @metricas-dspd/mock sobem para 0.11.0, os três na mesma versão (ADR 0034): o grupo 0.11.0 junta BA (sustentação, sistema inativo junto), K-663 (alerta de amostra pequena na visão geral), K-728 (O4 sem bug interno), K-741 (E5 com a previsão do portfólio) e PN-4 (bases da sustentação, S7), e pode receber K-768, PN-6 e K-600 (modos do back) se aprovados a tempo. Sobe a versão menor porque o contrato ganha campos opcionais novos (`amostraPequena` e `portfolio`), acréscimo compatível, e a lista por projeto do E5 passa a vir sempre vazia (obsoleta até o `/api/v2`), como descrevem os fragmentos de cada item (pedido 118, E6.406).
