@@ -27,6 +27,8 @@ const RELOGIOS = [
 type Chave = (typeof RELOGIOS)[number]['chave']
 const fmtOuTraco = (v?: number) => (v === undefined ? '-' : fmtNumero(v, 0))
 const dias = (n: number) => `${fmtNumero(n, 0)} dias úteis`
+/** "tempo típico (P50)": o rótulo compartilhado em minúscula, para entrar no meio da frase (A1 e A2 da UX do W2-F8). */
+const nivelP50 = rotuloDoNivel('p50').replace(/^./, (l) => l.toLowerCase())
 
 /** O9: os três relógios, UM tipo por vez, mesma escala. Percentis e histogramas só com 20 itens ou mais. */
 export function CartaoO9({ filtros }: { filtros: FiltrosFluxo }) {
@@ -40,7 +42,7 @@ export function CartaoO9({ filtros }: { filtros: FiltrosFluxo }) {
   const h = c?.histogramas.status === 'ok' ? c.histogramas.valor : undefined
   const leitura =
     c && r
-      ? `Em ${c.tipo}, o pedido leva ${dias(r.cliente.p50)} do pedido à entrega (${rotuloDoNivel('p50')}); ${fmtNumero(r.equipe.p50, 0)} desde que o item saiu da fila (backlog); ${fmtNumero(r.ciclo.p50, 0)} desde que a equipe se comprometeu. Ou seja, ${fmtNumero(r.distanciaClienteCicloP50, 0)} dos ${fmtNumero(r.cliente.p50, 0)} dias passam antes do compromisso.`
+      ? `No ${nivelP50} de ${c.tipo}, o pedido leva ${dias(r.cliente.p50)} do pedido à entrega; ${fmtNumero(r.equipe.p50, 0)} desde que o item saiu da fila (backlog); ${fmtNumero(r.ciclo.p50, 0)} desde que a equipe se comprometeu. Ou seja, ${fmtNumero(r.distanciaClienteCicloP50, 0)} dos ${fmtNumero(r.cliente.p50, 0)} dias passam antes do compromisso.`
       : c
         ? `${c.tipo}: amostra pequena, ${fmtInteiro(c.n)} ${c.n === 1 ? 'item' : 'itens'}. Use com cuidado; os relógios ainda não aparecem.`
         : undefined
@@ -56,7 +58,7 @@ export function CartaoO9({ filtros }: { filtros: FiltrosFluxo }) {
         ? {
             selos: (
               <span className="rounded-full border border-borda bg-superficie-2 px-2 py-0.5 text-sm">
-                Antes do compromisso: {dias(r.distanciaClienteCicloP50)} ({rotuloDoNivel('p50')})
+                Antes do compromisso, no {nivelP50}: {dias(r.distanciaClienteCicloP50)}
               </span>
             ),
           }

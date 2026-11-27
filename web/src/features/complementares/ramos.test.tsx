@@ -341,8 +341,11 @@ describe('ramos dos componentes complementares', () => {
     })
     renderizarCartao(<CartaoS12 filtros={FILTROS_SUSTENTACAO} />, { fonte })
     expect(await screen.findByTestId('cobertura-S12')).toHaveTextContent(
-      'Campo preenchido em 30 de 50 chamados',
+      'Respondida em 30 de 50 chamados',
     )
+    // W2-F7 A10: a coluna usa o vocabulário da pergunta dos 90 dias, não o do campo.
+    expect(screen.getByRole('columnheader', { name: 'Com resposta' })).toBeInTheDocument()
+    expect(screen.queryByRole('columnheader', { name: 'Com campo informado' })).toBeNull()
   })
 
   it('S12 com cobertura total não mostra o aviso', async () => {

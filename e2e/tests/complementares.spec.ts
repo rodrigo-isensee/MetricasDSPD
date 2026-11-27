@@ -326,7 +326,7 @@ test.describe('complementares: fluxos a 1280 px', () => {
     await expect(s8).toContainText('com resposta à pergunta dos 90 dias')
     await expect(s8.getByRole('columnheader', { name: 'Com resposta' })).toBeVisible()
     const s12 = page.getByTestId('metrica-S12')
-    await expect(s12.getByRole('columnheader', { name: 'Com campo informado' })).toBeVisible()
+    await expect(s12.getByRole('columnheader', { name: 'Com resposta' })).toBeVisible()
     // Mock: a taxa de exceção segue (campo preenchido em todos os chamados, cobertura 100%): nenhum aviso de cobertura.
     // Na API real o S12 traz a exceção de SLA nula, e o cartão mostra "sem dado" (D9; provado nos testes de componente e do servidor).
     // O ramo parcial ("n de N" com n < N) é provado nos testes de componente, que ajustam a resposta.

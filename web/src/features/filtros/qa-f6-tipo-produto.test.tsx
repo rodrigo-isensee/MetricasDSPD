@@ -27,7 +27,7 @@ describe('QA F6: filtro por tipo (contrato 0.10.0)', () => {
   it('o link antigo tipo=trabalho-produto cai sem erro: sem chip, com o aviso de valor inexistente', async () => {
     const r = renderizarBarra('/operacional?tipo=trabalho-produto')
     expect(await screen.findByTestId('aviso-filtros-invalidos')).toHaveTextContent(
-      'trabalho-produto',
+      'O tipo "trabalho-produto" do link não existe mais e foi ignorado; escolha o tipo no filtro Tipo de demanda.',
     )
     expect(screen.queryByRole('button', { name: /^Remover filtro Tipo de demanda/ })).toBeNull()
     expect(busca(r).get('tipo')).toBeNull()

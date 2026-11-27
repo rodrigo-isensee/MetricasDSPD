@@ -26,6 +26,13 @@ const avisoPequena = (c: Classe) =>
     ? ` (amostra pequena: ${fmtInteiro(c.dentroDoSle.n)} ${c.dentroDoSle.n === 1 ? 'item' : 'itens'})`
     : ''
 
+// K-771 (decisão 11a): abaixo de 20 itens o prazo e o semáforo chegam nos campos de amostra pequena.
+const sleDe = (c: Classe) => c.sle ?? c.sleAmostraPequena?.valor ?? null
+const statusDe = (c: Classe) =>
+  c.statusMeta === 'sem-referencia' && c.statusMetaAmostraPequena
+    ? c.statusMetaAmostraPequena.valor
+    : c.statusMeta
+
 const ETAPAS = ['Fila', 'Espera', 'Execução', 'Homologação'] as const
 
 export function CartaoT2({ filtros }: { filtros: FiltrosFluxo }) {
@@ -77,6 +84,7 @@ export function CartaoT2({ filtros }: { filtros: FiltrosFluxo }) {
           <ul className="flex flex-col gap-2 text-sm" aria-label="Aderência por prioridade">
             {classes.map((c) => {
               const v = valorDe(c)
+              const sle = sleDe(c)
               return (
                 <li
                   key={c.classe}
@@ -88,12 +96,12 @@ export function CartaoT2({ filtros }: { filtros: FiltrosFluxo }) {
                     <>
                       <span>
                         {fmtInteiro(v.k)} de {fmtInteiro(v.n)} entregues dentro do SLE
-                        {c.sle
-                          ? ` de ${fmtDiasUteis(c.sle.diasUteis, 0)} (publicado em ${fmtData(c.sle.publicadoEm)})`
+                        {sle
+                          ? ` de ${fmtDiasUteis(sle.diasUteis, 0)} (publicado em ${fmtData(sle.publicadoEm)})`
                           : ''}
                         : <strong>{fmtPct(v.pct, 1)}</strong>
                       </span>
-                      <StatusMeta status={c.statusMeta} />
+                      <StatusMeta status={statusDe(c)} />
                       {c.dentroDoSle?.status === 'insuficiente' && (
                         <SeloAmostraPequena n={c.dentroDoSle.n} />
                       )}

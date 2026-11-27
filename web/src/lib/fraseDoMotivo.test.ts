@@ -35,7 +35,7 @@ const FRASES_LITERAIS: ReadonlyArray<readonly [string, string, string]> = [
   [
     'ESCALA_NAO_PROJETADA',
     MOTIVO_ESCALA_NAO_PROJETADA,
-    'A escala de prioridade (P1 a P5) dos chamados ainda não foi calculada na base.',
+    'Ainda não foi calculada a prioridade (P1 a P5) de cada chamado; por isso esta parte ainda não mostra dados.',
   ],
   [
     'FLUXOS_PROC_NAO_CARREGADOS',

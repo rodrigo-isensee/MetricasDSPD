@@ -53,7 +53,8 @@ export const NOTAS_SUSTENTACAO: Record<string, TextoNota> = {
     comoLer:
       'Cada motivo pede uma ação diferente: falta de conhecimento pede treinamento ou base de conhecimento; falta de acesso, liberação de acesso. Um motivo pequeno também merece leitura própria.',
     meta: 'Reduzir a escalação por falta de conhecimento técnico no primeiro nível (N1); meta acompanhada, sem número.',
-    cuidados: 'Distingue escalação legítima de escalação por comodidade.',
+    cuidados:
+      'Separa escalação por falta de conhecimento ou de acesso de escalação por outro motivo.',
   },
   S6: {
     oQueE:

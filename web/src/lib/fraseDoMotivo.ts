@@ -40,7 +40,7 @@ const FRASE_DO_MOTIVO: ReadonlyMap<string, string> = new Map([
   [MOTIVO_ALVOS_NAO_CARREGADOS, 'Os prazos combinados por prioridade ainda não foram carregados.'],
   [
     MOTIVO_ESCALA_NAO_PROJETADA,
-    'A escala de prioridade (P1 a P5) dos chamados ainda não foi calculada na base.',
+    'Ainda não foi calculada a prioridade (P1 a P5) de cada chamado; por isso esta parte ainda não mostra dados.',
   ],
   [MOTIVO_FLUXOS_PROC_NAO_CARREGADOS, 'Os fluxos de problema ainda não foram carregados.'],
   [MOTIVO_CALCULO_NAO_DEFINIDO, 'O cálculo desta métrica ainda não foi definido para o Acelerato.'],

@@ -430,7 +430,7 @@ export function CartaoS12({ filtros }: P) {
                 colunas={[
                   { chave: 's', titulo: 'Sistema' },
                   { chave: 'n', titulo: 'Chamados', alinhar: 'direita' },
-                  { chave: 'i', titulo: 'Com campo informado', alinhar: 'direita' },
+                  { chave: 'i', titulo: 'Com resposta', alinhar: 'direita' },
                   { chave: 'r', titulo: 'Reincidentes', alinhar: 'direita' },
                   { chave: 'p', titulo: 'Proporção', alinhar: 'direita' },
                 ]}
@@ -444,7 +444,7 @@ export function CartaoS12({ filtros }: P) {
               />
               {r.cobertura.n < r.cobertura.total && (
                 <p className="text-sm text-atencao" data-testid="cobertura-S12">
-                  Campo preenchido em {fmtInteiro(r.cobertura.n)} de {fmtInteiro(r.cobertura.total)}{' '}
+                  Respondida em {fmtInteiro(r.cobertura.n)} de {fmtInteiro(r.cobertura.total)}{' '}
                   chamados. A proporção considera só o que foi informado.
                 </p>
               )}

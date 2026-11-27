@@ -180,6 +180,23 @@ describe('T2 aderência ao SLE', () => {
     )
   })
 
+  it('K-771: com 5 itens o prazo em dias e o semáforo do back aparecem com o selo de amostra pequena', async () => {
+    const dto = comAmostra(5, 4)
+    Object.assign(dto.classes[0]!, {
+      sleAmostraPequena: { n: 5, valor: { diasUteis: 7, publicadoEm: '2026-03-02' } },
+      statusMetaAmostraPequena: { n: 5, valor: 'dentro' },
+    })
+    renderizarApp('/tatico', new FonteFixa({ T2: dto }))
+    const linha = await within(await cartao('T2')).findByTestId('t2-Crítica')
+    expect(linha).toHaveTextContent('4 de 5 entregues dentro do SLE de 7 dias úteis')
+    expect(linha).toHaveTextContent('publicado em 02/03/2026')
+    expect(linha.querySelector('[data-status="dentro"]')).not.toBeNull()
+    expect(linha.querySelector('[data-status="sem-referencia"]')).toBeNull()
+    expect(within(linha).getByTestId('selo-amostra-pequena')).toHaveTextContent(
+      'Amostra pequena: 5 itens',
+    )
+  })
+
   it('K-756: com 1 item o valor aparece com o selo no singular', async () => {
     renderizarApp('/tatico', new FonteFixa({ T2: comAmostra(1, 1) }))
     const linha = await within(await cartao('T2')).findByTestId('t2-Crítica')

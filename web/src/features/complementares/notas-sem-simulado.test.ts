@@ -3,6 +3,7 @@ import { NOTAS_COMPLEMENTARES } from './notas'
 import { NOTAS_TATICO } from '../tatico/notas'
 import { NOTAS_ESTRATEGICO } from '../estrategico/notas'
 import { NOTAS_OPERACIONAL } from '../operacional/notas'
+import { NOTAS_SUSTENTACAO } from '../sustentacao/notas'
 
 /** 099 L4 (ADR 0030): as notas não falam de dado fictício, mock nem simulado. */
 describe('notas sem texto de dado fictício', () => {
@@ -17,7 +18,7 @@ describe('notas sem texto de dado fictício', () => {
       'Os grupos se sobrepõem: um P1 pode ter contorno.',
     )
     expect(NOTAS_TATICO.T2.cuidados).toBe(
-      'O prazo combinado (SLE) é um valor de configuração com data de publicação; só é publicado após 60 dias de dados limpos e 20 itens por prioridade (a aderência, já, aparece desde 1 entrega com o aviso de amostra pequena). Enquanto o dono não aprovar os prazos, o SLE fica não definido.',
+      'O prazo combinado (SLE) é um valor de configuração, publicado com data, e só vale após 60 dias de dados limpos e 20 itens por prioridade. A aderência aparece desde a primeira entrega, com o aviso de amostra pequena. Enquanto os prazos não forem aprovados, o SLE fica não definido.',
     )
     expect(NOTAS_TATICO.T2.comoSeCalcula).toContain('A aderência aparece desde a primeira entrega')
     expect(NOTAS_TATICO.T2.comoSeCalcula).not.toContain(
@@ -43,10 +44,28 @@ describe('notas sem texto de dado fictício', () => {
     )
   })
 
+  it('W2-F7 A11: o Cuidados do S8 fala da pergunta dos 90 dias, não do campo', () => {
+    expect(NOTAS_COMPLEMENTARES.S8.cuidados).toContain(
+      'Depende do preenchimento da pergunta dos 90 dias no Acelerato',
+    )
+    expect(NOTAS_COMPLEMENTARES.S8.cuidados).toContain('até ela ser respondida')
+    expect(NOTAS_COMPLEMENTARES.S8.cuidados).not.toContain('campo')
+  })
+
+  it('W2-F8 A6 a A8: T2 sem jargão interno e S5 sem julgar conduta', () => {
+    const t2 = JSON.stringify(NOTAS_TATICO.T2)
+    expect(t2).not.toContain('lead time')
+    expect(t2).not.toContain('(o relógio)')
+    expect(t2).not.toContain('o dono')
+    expect(NOTAS_SUSTENTACAO.S5!.cuidados).toBe(
+      'Separa escalação por falta de conhecimento ou de acesso de escalação por outro motivo.',
+    )
+  })
+
   it('o Como é calculado do T2 traz o P85 do ciclo e a aderência desde a primeira entrega com aviso', () => {
     const texto = NOTAS_TATICO.T2.comoSeCalcula
     expect(texto).toContain(
-      'é o prazo seguro (P85) do ciclo, contado do início do trabalho até a entrega (sem a fila anterior ao início, ao contrário do lead time do T1)',
+      'é o prazo seguro (P85) do ciclo, contado do início do trabalho até a entrega (sem a fila anterior ao início, ao contrário do tempo total do pedido, que o T1 mostra)',
     )
     expect(texto).toContain(
       'A aderência aparece desde a primeira entrega e, com poucas entregas, vem marcada como "amostra pequena" com o número de itens: leia como indício, não como conclusão.',

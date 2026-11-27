@@ -78,7 +78,7 @@ describe('filtros ↔ URL', () => {
   it('valor inválido no link é ignorado, a URL é corrigida e aparece o aviso', async () => {
     const r = renderizarBarra('/operacional?equipe=fluig,xyz&tipo=nada&periodo=99x')
     expect(await screen.findByTestId('aviso-filtros-invalidos')).toHaveTextContent(
-      'Alguns filtros do link não existem e foram ignorados: equipe "xyz", tipo "nada", período "99x"',
+      'Alguns filtros do link não existem e foram ignorados: equipe "xyz", período "99x". O tipo "nada" do link não existe mais e foi ignorado; escolha o tipo no filtro Tipo de demanda.',
     )
     await waitFor(() => expect(busca(r).get('equipe')).toBe('fluig'))
     expect(busca(r).has('tipo')).toBe(false)

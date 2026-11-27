@@ -188,7 +188,7 @@ const NOTAS_COMPLEMENTARES_BASE: Record<Id, TextoNota> = {
       'A meta é abaixo de 5%. Taxa alta sugere que a correção anterior não resolveu a causa. Cada incidente responde "sim" ou "não" à pergunta "Este problema já ocorreu nos últimos 90 dias?"; reincidente é o "sim". Incidente sem resposta fica fora da conta, e o cartão diz quantos são. Quanto mais respostas, mais confiável a taxa.',
     meta: 'Abaixo de 5%.',
     cuidados:
-      'Depende do preenchimento do campo no Acelerato: com menos de 20 incidentes com resposta, o cartão mostra dados insuficientes até o campo ser preenchido.',
+      'Depende do preenchimento da pergunta dos 90 dias no Acelerato: com menos de 20 incidentes com resposta, o cartão mostra dados insuficientes até ela ser respondida.',
   },
   S9: {
     oQueE:

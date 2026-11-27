@@ -38,7 +38,10 @@ describe('comForaDoRecorte (K-568)', () => {
   })
 
   it('K-648: a frase do descartado diz "se e como" ele entra na conta (no O3 e no O12 ele não entra)', () => {
-    expect(TEXTO_NAO_CONFUNDA_COM_DESCARTADO).toContain('se e como ele entra na conta')
+    expect(TEXTO_NAO_CONFUNDA_COM_DESCARTADO).toContain(
+      'a nota deste cartão diz se e como o descartado entra na conta',
+    )
+    expect(TEXTO_NAO_CONFUNDA_COM_DESCARTADO).not.toContain('este cartão diz acima')
     expect(TEXTO_NAO_CONFUNDA_COM_DESCARTADO).not.toContain('acima como ele entra')
   })
 })
