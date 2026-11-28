@@ -336,17 +336,31 @@ describe('cascata Setor para Equipe (110, E2.270)', () => {
   it('ao trocar o setor, a equipe de outro setor sai da seleção e o anúncio acessível avisa', async () => {
     const r = renderizarBarra('/operacional?equipe=eq-plat', new FonteCascata())
     await marcar('Sistemas Corporativos')
-    await waitFor(() => expect(busca(r).get('equipe')).toBeNull())
+    await waitFor(() => expect(busca(r).get('equipe')).toBeNull(), {
+      timeout: limiteEspera(8000),
+    })
     expect(busca(r).get('setor')).toBe('sistemas-corporativos')
-    const status = await screen.findAllByRole('status')
+    expect((await screen.findByTestId('aviso-equipe-saiu-da-selecao')).textContent).toMatch(
+      /Plataformas Web saiu da seleção: não pertence ao setor escolhido\./,
+    )
+    const status = await screen.findAllByRole('status', undefined, {
+      timeout: limiteEspera(8000),
+    })
     expect(status.some((s) => /Plataformas Web saiu da seleção/.test(s.textContent))).toBe(true)
   })
 
   it('duas equipes que saem da seleção: o anúncio usa o plural', async () => {
     const r = renderizarBarra('/operacional?equipe=eq-plat,eq-mkt', new FonteCascata())
     await marcar('Sistemas Corporativos')
-    await waitFor(() => expect(busca(r).get('equipe')).toBeNull())
-    const status = await screen.findAllByRole('status')
+    await waitFor(() => expect(busca(r).get('equipe')).toBeNull(), {
+      timeout: limiteEspera(8000),
+    })
+    const status = await screen.findAllByRole('status', undefined, {
+      timeout: limiteEspera(8000),
+    })
+    const visivel = (await screen.findByTestId('aviso-equipe-saiu-da-selecao')).textContent
+    expect(visivel).toMatch(/saíram da seleção: não pertencem ao setor escolhido\.$/)
+    expect(visivel).not.toMatch(/ainda não/)
     expect(
       status.some((s) =>
         /Plataformas Web e Marketing Digital saíram da seleção: não pertencem ao setor escolhido/.test(
@@ -513,6 +527,57 @@ describe('Setor e Equipe na Sustentação (116 F1)', () => {
     await waitFor(() => expect(busca(r).has('equipe')).toBe(false))
     const status = await screen.findAllByRole('status')
     expect(status.some((x) => /SSSC SENIOR saiu da seleção/.test(x.textContent))).toBe(true)
+  })
+
+  it('K-886: Sustentação mostra o aviso visível com o texto da Sustentação, com ícone, e o anúncio o repete uma só vez', async () => {
+    const r = renderizarBarra('/sustentacao?equipe=sssc-senior', new FonteAC())
+    await userEvent.click(await botaoSetor('Setor: Todos'))
+    await userEvent.click(
+      within(await screen.findByRole('dialog', { name: 'Setor' })).getByRole('checkbox', {
+        name: 'Atendimento A',
+      }),
+    )
+    await waitFor(() => expect(busca(r).has('equipe')).toBe(false))
+    const aviso = await screen.findByTestId('aviso-equipe-saiu-da-selecao')
+    expect(aviso.textContent).toMatch(
+      /SSSC SENIOR saiu da seleção: não pertence ao setor escolhido ou ainda não tem setor definido\.$/,
+    )
+    // Além da cor: o aviso leva ícone, escondido da leitura de tela (o texto já diz tudo).
+    expect(aviso.querySelector('svg')).not.toBeNull()
+    // O aviso visível não é região viva: quem anuncia é só o `status` sr-only, uma vez.
+    expect(aviso.closest('[role="status"],[aria-live]')).toBeNull()
+    const anuncios = screen
+      .getAllByRole('status')
+      .filter((x) => /SSSC SENIOR saiu da seleção/.test(x.textContent))
+    expect(anuncios).toHaveLength(1)
+    const [anuncio] = anuncios
+    expect(anuncio).toBeDefined()
+    expect(anuncio?.className).toContain('sr-only')
+    expect(anuncio?.textContent.match(/saiu da seleção/g)).toHaveLength(1)
+  })
+
+  it('K-886: duas equipes saem da Sustentação (uma de outro setor, uma sem setor): aviso no plural, e some na mudança seguinte', async () => {
+    const r = renderizarBarra('/sustentacao?equipe=sssc-senior,sssc-fluig', new FonteAC())
+    await userEvent.click(await botaoSetor('Setor: Todos'))
+    await userEvent.click(
+      within(await screen.findByRole('dialog', { name: 'Setor' })).getByRole('checkbox', {
+        name: 'Atendimento A',
+      }),
+    )
+    await waitFor(() => expect(busca(r).has('equipe')).toBe(false))
+    const aviso = await screen.findByTestId('aviso-equipe-saiu-da-selecao')
+    expect(aviso.textContent).toMatch(
+      /SSSC SENIOR e SSSC FLUIG saíram da seleção: não pertencem ao setor escolhido ou ainda não têm setor definido\.$/,
+    )
+    // Mudança que não mexe no setor: o aviso antigo não fica parado na tela.
+    await userEvent.click(await botaoSetor(/^Prioridade:/))
+    await userEvent.click(
+      within(await screen.findByRole('dialog', { name: 'Prioridade' })).getByRole('checkbox', {
+        name: 'P1',
+      }),
+    )
+    await waitFor(() => expect(busca(r).get('prioridade')).toBe('p1'))
+    expect(screen.queryByTestId('aviso-equipe-saiu-da-selecao')).toBeNull()
   })
 
   it('dois setores mostram o aviso de consolidado', async () => {
