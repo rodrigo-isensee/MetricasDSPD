@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { render, screen, waitFor, within } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import ApontamentoPage from './ApontamentoPage'
 import { RESPOSTA_FICTICIA } from './fixture'
 import { CARTOES } from './textos'
@@ -70,6 +70,8 @@ async function renderizar(resposta: RespostaApontamento) {
   )
   return screen.getByTestId('metrica-AP-PROJETO')
 }
+
+afterEach(() => vi.unstubAllEnvs())
 
 describe('K-668 F1: o AP-PROJETO mostra todos os projetos, sem Outros nem Fora de projeto', () => {
   it('com 13 projetos, gráfico e tabela têm os 13, sem Demais, sem botão e sem frase de corte', async () => {
@@ -194,5 +196,21 @@ describe('K-668 F1: o aviso de amostra pequena usa a soma dos apontamentos de pr
   it('total da aba baixo, mas 25 apontamentos de projeto: sem aviso', async () => {
     const cartao = await renderizar(comAp(5, [15, 10]))
     expect(within(cartao).queryByTestId('amostra-insuficiente-AP-PROJETO')).toBeNull()
+  })
+})
+
+describe('K-841: marca de critério do AP-PROJETO', () => {
+  it('a marca de critério da família projeto-N aparece só no AP-PROJETO, com a data mais recente dela (K-841, A1)', async () => {
+    vi.stubEnv('VITE_MARCAS_CRITERIO', 'ligada')
+    const cartao = await renderizar({
+      ...com(13),
+      criterios: [
+        { id: 'projeto-1', data: '2026-10-05', descricao: 'p1' },
+        { id: 'projeto-2', data: '2026-11-20', descricao: 'p2' },
+        { id: 'dicionario-9', data: '2026-12-31', descricao: 'outra familia' },
+      ],
+    })
+    expect(within(cartao).getByText(/Versão vigente desde 20\/11\/2026\./)).toBeInTheDocument()
+    expect(within(cartao).queryByText(/31\/12\/2026/)).toBeNull()
   })
 })

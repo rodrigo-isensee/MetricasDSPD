@@ -399,7 +399,7 @@ export const INCOMPLETO = {
   comoLer: 'Cards com registro de horas incompleto entram nos totais só com o que já foi coletado.',
   projetosComSelo: 'Projetos com horas incompletas',
 } as const
-/** AP-PROJETO: os 10 projetos com mais horas e o "ver todos" (097, E5, CA-33 a CA-38). */
+// AP-PROJETO mostra todos os projetos, sem corte nem Outros (K-668, F1).
 /** Início da frase de leitura dos três cartões de horas (113, K-605 L3, A5). */
 export const FRASE_TOPO = {
   projeto: 'O projeto que mais recebeu horas',

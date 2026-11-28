@@ -1,21 +1,9 @@
-import fc from 'fast-check'
 import { describe, expect, it } from 'vitest'
-import {
-  cortarMaiores,
-  LIMITE_MAIORES,
-  LIMITE_TODAS,
-  maioresEDemais,
-  ordenarPorVolume,
-} from './agruparMaiores'
+import { cortarMaiores, LIMITE_MAIORES, LIMITE_TODAS, ordenarPorVolume } from './agruparMaiores'
 
 const item = (nome: string, v: number) => ({ nome, v })
 const volume = (i: { v: number }) => i.v
 const nome = (i: { nome: string }) => i.nome
-
-const lista = fc.array(
-  fc.record({ nome: fc.string({ minLength: 1, maxLength: 8 }), v: fc.nat(1_000_000) }),
-  { maxLength: 40 },
-)
 
 describe('ordenarPorVolume', () => {
   it('ordena por valor decrescente e desempata pela ordem alfabética pt-BR', () => {
@@ -46,23 +34,5 @@ describe('cortarMaiores', () => {
     const r = cortarMaiores(treze)
     expect(r.visiveis).toHaveLength(LIMITE_MAIORES)
     expect(r.demais).toHaveLength(3)
-  })
-
-  it('propriedade: visíveis mais demais são a lista inteira e a soma fecha', () => {
-    fc.assert(
-      fc.property(lista, (ls) => {
-        const r = maioresEDemais(ls, volume, nome)
-        expect(r.visiveis.length + r.demais.length).toBe(ls.length)
-        const total = ls.reduce((t, l) => t + l.v, 0)
-        const soma = [...r.visiveis, ...r.demais].reduce((t, l) => t + l.v, 0)
-        expect(soma).toBe(total)
-        if (r.demais.length > 0) {
-          expect(r.visiveis).toHaveLength(LIMITE_MAIORES)
-          expect(r.demais.length).toBeGreaterThanOrEqual(3)
-          const menor = Math.min(...r.visiveis.map(volume))
-          for (const d of r.demais) expect(d.v).toBeLessThanOrEqual(menor)
-        }
-      }),
-    )
   })
 })
