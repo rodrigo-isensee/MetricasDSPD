@@ -24,6 +24,7 @@ const dto = (chegada: number, vazao: number) => ({
           backlog: 0,
           semanasParaZerar: 2,
           filaCresce: false,
+          situacaoFila: 'diminui' as const,
           saldo: 0,
         },
       },

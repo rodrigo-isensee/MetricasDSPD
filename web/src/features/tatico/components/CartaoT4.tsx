@@ -23,6 +23,24 @@ const VALORES = NIVEIS_PRIORIDADE_BM.map(slug)
 const verboChegar = (v: number) => (fmtNumero(v) === '1' ? 'chega' : 'chegam')
 const verboSair = (v: number) => (fmtNumero(v) === '1' ? 'sai' : 'saem')
 
+const FILA_CRESCE = 'A fila cresce: chegam mais itens do que saem'
+const FILA_ESTAVEL = 'A fila fica estável: chegam tantos itens quanto saem'
+
+type SituacaoFila = 'cresce' | 'estavel' | 'diminui'
+
+/** Só a fila que diminui tem semanas para zerar; cresce e estável não dizem que a fila zera. */
+function fraseLeituraFila(situacao: SituacaoFila, semanas: number | null): string {
+  if (situacao === 'cresce') return `${FILA_CRESCE}.`
+  if (situacao === 'estavel') return `${FILA_ESTAVEL}.`
+  return semanas === null ? 'A fila diminui.' : `Semanas para zerar a fila: ${fmtNumero(semanas)}.`
+}
+
+function celulaZerar(situacao: SituacaoFila, semanas: number | null): string {
+  if (situacao === 'cresce') return FILA_CRESCE
+  if (situacao === 'estavel') return FILA_ESTAVEL
+  return semanas === null ? '—' : fmtNumero(semanas)
+}
+
 export function CartaoT4({ filtros }: { filtros: FiltrosFluxo }) {
   const q = useMetrica('T4', filtros)
   const d = q.dados
@@ -32,7 +50,7 @@ export function CartaoT4({ filtros }: { filtros: FiltrosFluxo }) {
   const e = sel?.estatistica
   const leitura =
     sel && e?.status === 'ok'
-      ? `${sel.classe}: ${verboChegar(e.valor.chegada.mediana)} ${fmtNumero(e.valor.chegada.mediana)} ${fmtNumero(e.valor.chegada.mediana) === '1' ? 'item' : 'itens'} por semana e ${verboSair(e.valor.vazao.mediana)} ${fmtNumero(e.valor.vazao.mediana)} (medianas). ${e.valor.filaCresce ? 'A fila cresce: chegam mais itens do que saem.' : `Semanas para zerar a fila: ${fmtNumero(e.valor.semanasParaZerar ?? 0)}.`}`
+      ? `${sel.classe}: ${verboChegar(e.valor.chegada.mediana)} ${fmtNumero(e.valor.chegada.mediana)} ${fmtNumero(e.valor.chegada.mediana) === '1' ? 'item' : 'itens'} por semana e ${verboSair(e.valor.vazao.mediana)} ${fmtNumero(e.valor.vazao.mediana)} (medianas). ${fraseLeituraFila(e.valor.situacaoFila, e.valor.semanasParaZerar)}`
       : sel && e
         ? `${sel.classe}: razão, faixas e semanas para zerar indisponíveis: amostra pequena, ${contagemDaAmostra(e.n, d?.base.unidade)}.`
         : undefined
@@ -85,11 +103,7 @@ export function CartaoT4({ filtros }: { filtros: FiltrosFluxo }) {
                     ? celula('Indefinida (sem chegadas)', null)
                     : celula(fmtNumero(v.valor.razao, 2), v.valor.razao),
                 backlog: celula(fmtInteiro(v.valor.backlog), v.valor.backlog),
-                zerar: v.valor.filaCresce
-                  ? 'A fila cresce: chegam mais itens do que saem'
-                  : v.valor.semanasParaZerar === null
-                    ? '—'
-                    : fmtNumero(v.valor.semanasParaZerar),
+                zerar: celulaZerar(v.valor.situacaoFila, v.valor.semanasParaZerar),
                 status: <StatusMeta status={c.statusMeta} />,
               }
             })}
