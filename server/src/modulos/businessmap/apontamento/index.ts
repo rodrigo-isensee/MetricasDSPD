@@ -14,6 +14,10 @@ export {
   analisarDicionario, carregarDicionario, ErroDicionario, lerDicionario, planejarDicionario, sincronizarDicionario, ARQUIVO_DICIONARIO,
   type ResultadoDicionario,
 } from './dicionario.js';
+export {
+  ARQUIVO_CATEGORIAS, CATEGORIAS, CATEGORIA_NAO_CLASSIFICADO, analisarCategorias, carregarRegrasCategoria, classificarCategoria, ErroCategorias, lerCategorias, planejarCategorias, sincronizarCategorias,
+  type ArquivoCategorias, type Categoria, type CardParaCategoria, type RegraCategoria, type ResultadoCategoria, type ResultadoCategorias,
+} from './categorias.js';
 export { analisarArgumentosEliminacao, eliminarPessoa, lerUsuarioDaEntrada, type ArgsEliminacao, type ArgsEliminacaoCli, type DepsEliminacao, type ResultadoEliminacao } from './eliminacao.js';
 export { montarDepsApontamento, type EntradaMontagem } from './montagem.js';
 export { contarComentarios, executarD1, lerContagemComentario, type ContagemComentario } from './d1-comentario.js';

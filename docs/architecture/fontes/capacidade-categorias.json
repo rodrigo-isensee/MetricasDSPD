@@ -1,0 +1,6 @@
+{
+  "versao": "2026-11-28-v1",
+  "regras": [
+    { "id": "regulatorio-objetivo-obrigacao-legal", "ordem": 10, "tipoRegra": "objetivo", "valor": "obrigacao-legal", "categoria": "regulatorio" }
+  ]
+}

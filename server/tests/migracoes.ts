@@ -52,6 +52,7 @@ import * as m0051 from '../migrations/0051_bm_ref_workflow_motivo.js';
 import * as m0052 from '../migrations/0052_bm_vw_pessoas_por_time.js';
 import * as m0053 from '../migrations/0053_bm_dim_card_etapa_deteccao.js';
 import * as m0054 from '../migrations/0054_bm_fora_do_recorte.js';
+import * as m0055 from '../migrations/0055_bm_ref_capacidade_categoria.js';
 import type { Ddl } from '../src/plataforma/db/ddl.js';
 import type { Esquemas } from '../src/plataforma/db/esquemas.js';
 
@@ -89,6 +90,7 @@ export const MIGRACOES: Record<string, Modulo> = {
   '0052_bm_vw_pessoas_por_time': m0052,
   '0053_bm_dim_card_etapa_deteccao': m0053,
   '0054_bm_fora_do_recorte': m0054,
+  '0055_bm_ref_capacidade_categoria': m0055,
 };
 
 export const arquivosDeMigracao = (): string[] =>
