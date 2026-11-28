@@ -11,7 +11,7 @@ interface Props {
   active?: boolean | undefined
   payload?: readonly Item[] | undefined
   label?: string | number | undefined
-  formatar?: ((v: number, chave: string) => string) | undefined
+  formatar?: ((v: number, chave: string, rotulo?: string | number) => string) | undefined
   rotuloX?: ((x: string | number) => string) | undefined
   /**
    * Total da coluna das barras empilhadas: única linha em negrito da dica, no lugar do cabeçalho (o rótulo já
@@ -72,7 +72,7 @@ export function TooltipTema({
                 {String(p.name)}:{' '}
                 {typeof v === 'number'
                   ? formatar
-                    ? formatar(v, String(p.dataKey))
+                    ? formatar(v, String(p.dataKey), label)
                     : String(v)
                   : typeof v === 'string'
                     ? v

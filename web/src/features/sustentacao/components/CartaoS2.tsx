@@ -19,7 +19,7 @@ function Resultado({ c }: { c: Celula }) {
   return (
     <div className="flex flex-col items-end gap-1">
       <span>
-        {t.pct !== undefined ? `${fmtPct(t.pct, 1)} · ` : ''}
+        {t.pct !== undefined ? `${fmtPct(t.pct, pequena ? 0 : 1)} · ` : ''}
         {fmtInteiro(t.k)} de {fmtInteiro(t.n)}
       </span>
       {status && (
@@ -47,7 +47,7 @@ export function CartaoS2({ filtros }: { filtros: FiltrosSustentacao }) {
     c.taxa.status === 'ok'
       ? `${rotulo} no prazo em ${fmtPct(c.taxa.pct, 1)} dos chamados (${fmtInteiro(c.taxa.k)} de ${fmtInteiro(c.taxa.n)})`
       : c.taxa.pct !== undefined
-        ? `${rotulo} no prazo em ${fmtPct(c.taxa.pct, 1)} (${fmtInteiro(c.taxa.k)} de ${fmtInteiro(c.taxa.n)}, amostra pequena)`
+        ? `${rotulo} no prazo em ${fmtPct(c.taxa.pct, 0)} dos chamados (${fmtInteiro(c.taxa.k)} de ${fmtInteiro(c.taxa.n)}, amostra pequena)`
         : `${rotulo} com amostra pequena (${fmtInteiro(c.taxa.k)} de ${fmtInteiro(c.taxa.n)}), sem percentual`
   const leitura = d
     ? ref
@@ -55,9 +55,30 @@ export function CartaoS2({ filtros }: { filtros: FiltrosSustentacao }) {
       : meia
         ? `${meia.prioridade}: ${frase('primeiro atendimento', meia.primeiroAtendimento)}; ${frase('restauração', meia.restauracao)}. Só uma das duas medidas chegou a 20 chamados nesta prioridade.`
         : d.prioridades.some((p) => pequena(p.primeiroAtendimento) || pequena(p.restauracao))
-          ? 'Nenhuma prioridade chegou a 20 chamados no período. Os percentuais de 1 a 19 chamados aparecem na tabela com o aviso de amostra pequena.'
+          ? 'Nenhuma prioridade chegou a 20 chamados no período. Os percentuais de 1 a 19 chamados aparecem no gráfico e na tabela, com o aviso de amostra pequena.'
           : 'Sem percentual para mostrar neste período: as prioridades têm poucos chamados e a tabela traz só o k de n.'
     : undefined
+  const rotuloDaCategoria = (p: ResultadoS2['prioridades'][number]) => {
+    const quais = [
+      pequena(p.primeiroAtendimento) ? 'primeiro atendimento' : null,
+      pequena(p.restauracao) ? 'restauração' : null,
+    ].filter((x) => x !== null)
+    return quais.length ? `${p.prioridade} (${quais.join(' e ')}: amostra pequena)` : p.prioridade
+  }
+  // A casa decimal é decidida pela célula (prioridade e medida), não pelo valor: uma barra ok com o mesmo
+  // percentual de uma pequena (3/7 e 9/21) mantém a casa.
+  const celulaPequena = new Set(
+    (d?.prioridades ?? []).flatMap((p) =>
+      (
+        [
+          ['pa', p.primeiroAtendimento],
+          ['re', p.restauracao],
+        ] as const
+      )
+        .filter(([, c]) => pequena(c))
+        .map(([chave]) => `${rotuloDaCategoria(p)}|${chave}`),
+    ),
+  )
   const pct = (c: Celula) => (c.taxa.pct === undefined ? null : c.taxa.pct)
   const insuficientes = (d?.prioridades ?? []).flatMap((p) =>
     (
@@ -66,7 +87,7 @@ export function CartaoS2({ filtros }: { filtros: FiltrosSustentacao }) {
         ['Restauração', p.restauracao],
       ] as const
     )
-      .filter(([, c]) => c.taxa.status === 'insuficiente')
+      .filter(([, c]) => c.taxa.status === 'insuficiente' && c.taxa.pct === undefined)
       .map(([rotulo, c]) => ({
         chave: `${p.prioridade}-${rotulo}`,
         p: p.prioridade,
@@ -108,10 +129,11 @@ export function CartaoS2({ filtros }: { filtros: FiltrosSustentacao }) {
             descricao="Chamados dentro do prazo, por prioridade, primeiro atendimento e restauração"
             unidade="% dentro do prazo"
             formatar={(v) => fmtPct(v, 1)}
+            formatarCelula={(v, chave, rotulo) =>
+              fmtPct(v, celulaPequena.has(`${rotulo}|${chave}`) ? 0 : 1)
+            }
             categorias={d.prioridades.map((p) => ({
-              rotulo: [p.primeiroAtendimento, p.restauracao].some(pequena)
-                ? `${p.prioridade} (amostra pequena)`
-                : p.prioridade,
+              rotulo: rotuloDaCategoria(p),
               valores: { pa: pct(p.primeiroAtendimento), re: pct(p.restauracao) },
             }))}
             series={[

@@ -46,7 +46,13 @@ describe('S2 com 1 a 19 chamados (K-859)', () => {
     const el = await pronto()
     expect(el).toHaveTextContent(/primeiro atendimento no prazo em .* \(18 de 20\)/)
     expect(el).toHaveTextContent(/restauração no prazo em .* \(19 de 25\)/)
+    expect(el).not.toHaveTextContent('18 de 20 chamados')
     expect(within(el).queryByTestId('s2-insuficientes')).toBeNull()
+    await userEvent.click(within(el).getByRole('button', { name: 'Ver como tabela' }))
+    const tabela = await within(el).findByTestId('tabela-S2')
+    // Rótulo puro: sem medida pequena não há selo na categoria.
+    expect(within(tabela).getByText('P1')).toBeInTheDocument()
+    expect(tabela).not.toHaveTextContent('amostra pequena')
   })
 
   it('só uma ok: a frase traz o número da ok e não diz que nenhuma chegou a 20', async () => {
@@ -55,10 +61,10 @@ describe('S2 com 1 a 19 chamados (K-859)', () => {
     expect(el).toHaveTextContent(/primeiro atendimento no prazo em .* \(18 de 20\)/)
     expect(el).toHaveTextContent(/restauração no prazo em .* \(3 de 5, amostra pequena\)/)
     expect(el).not.toHaveTextContent('Nenhuma prioridade chegou a 20 chamados')
-    expect(within(el).getByTestId('s2-insuficientes')).toHaveTextContent('5 chamados')
+    expect(within(el).queryByTestId('s2-insuficientes')).toBeNull()
     await userEvent.click(within(el).getByRole('button', { name: 'Ver como tabela' }))
     const tabela = await within(el).findByTestId('tabela-S2')
-    expect(within(tabela).getByText('P1 (amostra pequena)')).toBeInTheDocument()
+    expect(within(tabela).getByText('P1 (restauração: amostra pequena)')).toBeInTheDocument()
   })
 
   it('nenhuma ok: diz que nenhuma chegou a 20, mantém a barra e marca a amostra pequena', async () => {
@@ -67,19 +73,25 @@ describe('S2 com 1 a 19 chamados (K-859)', () => {
     expect(el).toHaveTextContent('Nenhuma prioridade chegou a 20 chamados no período')
     await userEvent.click(within(el).getByRole('button', { name: 'Ver como tabela' }))
     const tabela = await within(el).findByTestId('tabela-S2')
-    expect(within(tabela).getByText('P1 (amostra pequena)')).toBeInTheDocument()
+    expect(
+      within(tabela).getByText('P1 (primeiro atendimento e restauração: amostra pequena)'),
+    ).toBeInTheDocument()
     expect(tabela).toHaveTextContent(/60\s?%/)
-    expect(within(el).getByTestId('s2-insuficiente-p1-pa')).toHaveTextContent('5 chamados')
-    expect(within(el).getByTestId('s2-insuficiente-p1-re')).toHaveTextContent('8 chamados')
+    expect(tabela).not.toHaveTextContent(/60,0/)
+    expect(within(el).queryByTestId('s2-insuficientes')).toBeNull()
+    expect(el).toHaveTextContent('aparecem no gráfico e na tabela')
+    expect(el).not.toHaveTextContent('aparecem na tabela')
   })
 
-  it('a lista de insuficientes também aparece no modo tabela', async () => {
+  it('com percentual a lista não repete o selo da tabela (alinhado ao S1)', async () => {
     cartao(PEQ(3, 5), OK(19, 25))
     const el = await pronto()
     await userEvent.click(within(el).getByRole('button', { name: 'Ver como tabela' }))
     const tabela = await within(el).findByTestId('tabela-S2')
-    expect(within(tabela).getByText('P1 (amostra pequena)')).toBeInTheDocument()
-    expect(within(el).getByTestId('s2-insuficiente-p1-pa')).toHaveTextContent('5 chamados')
+    expect(
+      within(tabela).getByText('P1 (primeiro atendimento: amostra pequena)'),
+    ).toBeInTheDocument()
+    expect(within(el).queryByTestId('s2-insuficientes')).toBeNull()
   })
 
   it('prioridade com 0 chamados: frase sem percentual, lista com 0 chamados e tabela 0 de 0', async () => {
@@ -91,5 +103,32 @@ describe('S2 com 1 a 19 chamados (K-859)', () => {
     expect(detalhe).toHaveTextContent('P1')
     expect(detalhe.textContent.match(/0 de 0/g)).toHaveLength(2)
     expect(within(el).queryByText('P1 (amostra pequena)')).toBeNull()
+  })
+
+  it('percentual de amostra pequena sem casa decimal na tabela e na frase; ok mantém a casa', async () => {
+    cartao(OK(17, 23), PEQ(3, 7))
+    const el = await pronto()
+    const detalhe = within(el).getByTestId('tabela-S2-detalhe')
+    expect(detalhe).toHaveTextContent(/43\s?% · 3 de 7/)
+    expect(detalhe).toHaveTextContent(/73,9\s?% · 17 de 23/)
+    await userEvent.click(within(el).getByRole('button', { name: 'Ver como tabela' }))
+    const grafico = await within(el).findByTestId('tabela-S2')
+    expect(grafico).toHaveTextContent(/43\s?%/)
+    expect(grafico).not.toHaveTextContent(/42,9/)
+    expect(grafico).toHaveTextContent(/73,9\s?%/)
+    expect(el).toHaveTextContent(/em 43\s?% dos chamados \(3 de 7, amostra pequena\)/)
+  })
+
+  it('valor igual: a casa decimal segue a célula (pequena sem casa, ok com casa) na tabela do gráfico', async () => {
+    cartao(PEQ(3, 7), OK(9, 21))
+    const el = await pronto()
+    await userEvent.click(within(el).getByRole('button', { name: 'Ver como tabela' }))
+    const tabela = await within(el).findByTestId('tabela-S2')
+    const linha = within(tabela)
+      .getByText('P1 (primeiro atendimento: amostra pequena)')
+      .closest('tr')!
+    const celulas = within(linha).getAllByRole('cell')
+    expect(celulas[0]).toHaveTextContent(/^43\s?%$/)
+    expect(celulas[1]).toHaveTextContent(/^42,9\s?%$/)
   })
 })

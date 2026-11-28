@@ -215,9 +215,9 @@ describe('K-658 L8: S2 de 1 a 19 chamados', () => {
       14,
       15,
       'valor',
-      (t) => t.includes('93,3% · 14 de 15') && t.includes('Acima de 90%'),
+      (t) => t.includes('93% · 14 de 15') && t.includes('Acima de 90%'),
     )
-    expect(linha).toHaveTextContent('93,3% · 14 de 15')
+    expect(linha).toHaveTextContent('93% · 14 de 15')
     expect(linha).toHaveTextContent('Acima de 90%')
     expect(within(linha).getAllByTestId('selo-amostra-pequena')[0]).toHaveTextContent(
       'Amostra pequena: 15 chamados',
@@ -229,9 +229,9 @@ describe('K-658 L8: S2 de 1 a 19 chamados', () => {
       10,
       15,
       'valor',
-      (t) => t.includes('66,7% · 10 de 15') && t.includes('Abaixo de 90%'),
+      (t) => t.includes('67% · 10 de 15') && t.includes('Abaixo de 90%'),
     )
-    expect(linha).toHaveTextContent('66,7% · 10 de 15')
+    expect(linha).toHaveTextContent('67% · 10 de 15')
     expect(linha).toHaveTextContent('Abaixo de 90%')
   })
 
@@ -262,7 +262,7 @@ describe('K-658 L8: S2 de 1 a 19 chamados', () => {
   })
 
   it('(f) com percentual e sem o veredito do irmão: só o selo em cada célula, sem o aviso duplicado', async () => {
-    const linha = await linhaS2(14, 15, 'valor-sem-irmao', (t) => t.includes('93,3% · 14 de 15'))
+    const linha = await linhaS2(14, 15, 'valor-sem-irmao', (t) => t.includes('93% · 14 de 15'))
     expect(within(linha).getAllByTestId('selo-amostra-pequena')).toHaveLength(2)
     expect(linha.textContent.match(/Amostra pequena/g)).toHaveLength(2)
     expect(linha).not.toHaveTextContent('Acima de 90%')
@@ -278,7 +278,7 @@ describe('K-658 L8: S2 de 1 a 19 chamados', () => {
           celulaS2(l.restauracao, 14, 15, 'valor')
         }),
       ),
-      'Nenhuma prioridade chegou a 20 chamados no período. Os percentuais de 1 a 19 chamados aparecem na tabela com o aviso de amostra pequena.',
+      'Nenhuma prioridade chegou a 20 chamados no período. Os percentuais de 1 a 19 chamados aparecem no gráfico e na tabela, com o aviso de amostra pequena.',
     )
     expect(leitura).not.toHaveTextContent('publicar')
   })
