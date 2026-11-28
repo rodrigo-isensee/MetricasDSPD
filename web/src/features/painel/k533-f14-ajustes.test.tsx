@@ -1,5 +1,6 @@
-import { screen, within } from '@testing-library/react'
+import { screen, waitFor, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
+import { CLASSE_ABA, CLASSE_ABA_ATIVA, CLASSE_ABA_INATIVA } from '@/components/ui'
 import { renderizarApp } from '@/test/helpers'
 import { limiteEspera } from '@/test/espera'
 
@@ -20,15 +21,25 @@ describe('Ajustes baixos do K-074 (K-533 F14)', () => {
     expect(d.className).toContain('border-borda')
   })
 
-  it('P12: as abas de /dados seguem o desenho do SeletorLocal (sublinhado, sem botão preenchido)', async () => {
+  it('P12: as abas de /dados usam as classes do SeletorLocal: fundo de acento só na ativa, sublinhado nas duas', async () => {
     renderizarApp('/dados')
     const lista = await screen.findByRole('tablist', { name: 'Fonte de dados' })
-    expect(lista.className).toContain('border-b')
+    const tem = (el: HTMLElement, classes: string) =>
+      classes.split(' ').every((c) => el.classList.contains(c))
+    // A busca pode pegar a lista antes de a página assentar com o cache frio: confere com repetição.
+    await waitFor(() => expect(lista.className).toContain('border-b'), {
+      timeout: limiteEspera(8000),
+    })
     const abas = screen.getAllByRole('tab')
     expect(abas).toHaveLength(3)
+    const ativas = abas.filter((a) => a.getAttribute('aria-selected') === 'true')
+    expect(ativas).toHaveLength(1)
     for (const a of abas) {
-      expect(a.className).toContain('border-b-2')
-      expect(a.className).not.toMatch(/data-\[state=active\]:bg-acento(\s|$)/)
+      expect(tem(a, CLASSE_ABA)).toBe(true)
+      const ativa = ativas.includes(a)
+      expect(tem(a, CLASSE_ABA_ATIVA)).toBe(ativa)
+      expect(tem(a, CLASSE_ABA_INATIVA)).toBe(!ativa)
+      expect(a.classList.contains('bg-acento-fundo')).toBe(ativa)
     }
   })
 })

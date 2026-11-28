@@ -1,6 +1,11 @@
 import clsx from 'clsx'
 import { useId, useRef, type KeyboardEvent, type ReactNode } from 'react'
 
+/** Desenho único das abas (sublinhado, fundo de acento só na ativa): o SeletorLocal e as abas de /dados usam estas classes. */
+export const CLASSE_ABA = 'alvo -mb-px rounded-t-md border-b-2 px-3 py-1.5 text-sm'
+export const CLASSE_ABA_ATIVA = 'border-acento bg-acento-fundo font-semibold text-texto'
+export const CLASSE_ABA_INATIVA = 'border-transparent text-texto-2 hover:bg-superficie-2'
+
 export interface ItemSeletor {
   valor: string
   rotulo: string
@@ -70,12 +75,7 @@ export function SeletorLocal({ codigo, rotulo, valor, onChange, itens, anuncio, 
               tabIndex={ativo ? 0 : -1}
               onClick={() => onChange(it.valor)}
               onKeyDown={(e) => aoTeclar(e, i)}
-              className={clsx(
-                'alvo -mb-px rounded-t-md border-b-2 px-3 py-1.5 text-sm',
-                ativo
-                  ? 'border-acento bg-acento-fundo font-semibold text-texto'
-                  : 'border-transparent text-texto-2 hover:bg-superficie-2',
-              )}
+              className={clsx(CLASSE_ABA, ativo ? CLASSE_ABA_ATIVA : CLASSE_ABA_INATIVA)}
             >
               {it.rotulo}
               {it.contagem !== undefined && (

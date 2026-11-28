@@ -127,9 +127,15 @@ export function DialogoExportar({
     setAberto(v)
   }
 
+  // Mudar a seleção descarta o arquivo pronto e invalida a geração em curso (P8-CA-4).
+  const reiniciar = () => {
+    geracao.current++
+    setEstado(OCIOSO)
+  }
+
   const alternar = (chave: string, marcar: boolean) => {
     setSel((s) => (marcar ? [...s, chave] : s.filter((x) => x !== chave)))
-    setEstado(OCIOSO)
+    reiniciar()
   }
 
   const aoGerar = async () => {
@@ -147,9 +153,8 @@ export function DialogoExportar({
   }
 
   const trocarAba = (v: string) => {
-    geracao.current++
     setAba(v as AbaExportar)
-    setEstado(OCIOSO)
+    reiniciar()
   }
 
   const p = previa(baseEfetiva, selecionados, agora(), mock)
@@ -367,7 +372,7 @@ export function DialogoExportar({
                   <Botao
                     onClick={() => {
                       setSel(itensAtivos.slice(0, LIMITE_METRICAS).map((i) => i.chave))
-                      setEstado(OCIOSO)
+                      reiniciar()
                     }}
                   >
                     {`Marcar todas (até ${LIMITE_METRICAS})`}
@@ -377,7 +382,7 @@ export function DialogoExportar({
                 <Botao
                   onClick={() => {
                     setSel([])
-                    setEstado(OCIOSO)
+                    reiniciar()
                   }}
                 >
                   Limpar seleção
