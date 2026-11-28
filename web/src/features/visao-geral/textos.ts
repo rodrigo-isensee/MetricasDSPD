@@ -78,6 +78,9 @@ export function textoIndicador(i: Indicador): string {
   // K-734: informativo sem número publicável (amostra pequena) diz só isso; nunca um 0 inventado.
   if (i.informativo === true && (i.status === 'insuficiente' || i.valor === null))
     return `${ROTULO_INFORMATIVO[i.codigo] ?? i.codigo}: Amostra insuficiente`
+  // K-686: sem limite de WIP no recorte não há aderência a medir; nunca um 0% inventado.
+  if (i.codigo === 'O1' && i.semLimite === true)
+    return 'Sem limite de trabalho em progresso definido neste recorte (O1)'
   if (i.status !== 'insuficiente') return fraseIndicador(i)
   const n = i.amostra?.n ?? i.base.n
   const aviso = `amostra pequena: ${fmtInteiro(n)} ${n === 1 ? 'item' : 'itens'}`

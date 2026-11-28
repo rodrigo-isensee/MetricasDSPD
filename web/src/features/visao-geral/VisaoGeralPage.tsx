@@ -184,7 +184,7 @@ function CartaoNivel({ n, motivoS1 }: { n: Nivel; motivoS1?: string | undefined 
               {textoIndicador(i)}
               {termoIndicador(i) && <TermoDica id={termoIndicador(i) as string} />}
             </span>
-            {!(informativo(i) && i.valor === null) && (
+            {!(informativo(i) && i.valor === null) && i.semLimite !== true && (
               <span className="flex flex-wrap items-center gap-x-2 text-xs text-texto-2">
                 {informativo(i) && i.status !== 'insuficiente' ? (
                   <MarcadorInformativo i={i} />

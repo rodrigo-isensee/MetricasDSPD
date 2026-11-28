@@ -242,6 +242,43 @@ describe('demais números', () => {
       : { status: 'insuficiente', k: 1, n: 3, minimo: 20 },
     statusMeta: meta,
   })
+  it('K-708: a base do S2 explica os fechados sem agente e os sem primeiro atendimento', () => {
+    const s2 = (extra: object) =>
+      ({
+        base: { n: 500, unidade: 'chamados fechados' },
+        prioridades: [
+          {
+            prioridade: 'P1',
+            primeiroAtendimento: celula(true, 'dentro'),
+            restauracao: celula(true, 'dentro'),
+          },
+        ],
+        ...extra,
+      }) as never
+    const sem = numeroS2(s2({})).base
+    expect(sem).not.toContain('por não ter agente')
+    expect(sem).not.toContain('por não terem agente')
+    expect(sem).not.toContain('primeiro atendimento')
+    const com = numeroS2(s2({ foraSemAtribuicao: 7, semPrimeiroAtendimento: 1 })).base
+    expect(com).toContain('7 chamados fechados ficaram fora desta conta por não terem agente')
+    expect(com).toContain('1 chamado da base não tem o primeiro atendimento registrado')
+    expect(numeroS2(s2({ foraSemAtribuicao: 0, semPrimeiroAtendimento: 0 })).base).toBe(sem)
+    // Singular e plural de cada frase, e zero de um lado não apaga o outro.
+    const um = numeroS2(s2({ foraSemAtribuicao: 1 })).base
+    expect(um).toContain('1 chamado fechado ficou fora desta conta por não ter agente')
+    expect(um).not.toContain('chamados fechados ficaram')
+    expect(um).not.toContain('primeiro atendimento registrado')
+    const varios = numeroS2(s2({ semPrimeiroAtendimento: 3 })).base
+    expect(varios).toContain(
+      '3 chamados da base não têm o primeiro atendimento registrado e ficam fora da coluna de primeiro atendimento.',
+    )
+    expect(varios).not.toContain('por não ter')
+    expect(numeroS2(s2({ foraSemAtribuicao: 0, semPrimeiroAtendimento: 2 })).base).toContain(
+      '2 chamados da base não têm o primeiro atendimento registrado',
+    )
+    expect(com).toContain('fica fora da coluna de primeiro atendimento.')
+  })
+
   it('S2 e S1: k de m avaliadas, com status ou "não publicado"', () => {
     const base = { base: { n: 500, unidade: 'chamados fechados' } }
     const s2 = (ps: [boolean, string][]) =>

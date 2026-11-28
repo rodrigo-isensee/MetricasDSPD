@@ -67,6 +67,14 @@ describe('textos da Visão geral', () => {
     expect(textoIndicador(ind('BLOQUEADOS', null))).toBe('0 bloqueados agora')
   })
 
+  it('K-686: O1 sem limite de WIP diz que não há limite, nunca 0%', () => {
+    const o1 = { ...ind('O1', null, null, 'sem-meta'), semLimite: true } as unknown as Indicador
+    const texto = textoIndicador(o1)
+    expect(texto).toBe('Sem limite de trabalho em progresso definido neste recorte (O1)')
+    expect(texto).not.toContain('0%')
+    expect(textoIndicador(ind('O1', 0, null, 'fora'))).toContain('em 0% dos dias úteis')
+  })
+
   it('indicador sem amostra declarada: frase curta; com amostra: "Amostra pequena: n itens"', () => {
     expect(
       textoIndicador({ ...ind('O2', null), status: 'insuficiente' } as unknown as Indicador),

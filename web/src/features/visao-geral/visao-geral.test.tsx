@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { renderizarApp } from '@/test/helpers'
 import { resumirEspera, textoAlerta, textoIndicador, type SegmentoEI } from './textos'
 import { limiteEspera } from '@/test/espera'
+import { FonteAjustada } from '@/features/painel/testes/fonteFixa'
 
 const janela = { inicio: '2026-07-18', fim: '2026-10-09' }
 const seg = (
@@ -234,5 +235,43 @@ describe('tela Visão geral', () => {
     renderizarApp('/?mock=carregando')
     expect(await screen.findByTestId('estado-carregando-VISAO_GERAL')).toBeInTheDocument()
     expect(screen.queryByTestId('faixa-atencao')).toBeNull()
+  })
+
+  describe('K-686: O1 na Visão geral, linha "em N dias úteis"', () => {
+    const o1 = (semLimite: boolean) =>
+      new FonteAjustada({
+        VISAO_GERAL: (r: { niveis: { indicadores: Record<string, unknown>[] }[] }) => {
+          const nivel = r.niveis[0] as { indicadores: Record<string, unknown>[] }
+          // Só o O1 sob teste no nível, para não haver outro indicador com o mesmo código.
+          const i = nivel.indicadores[0] as Record<string, unknown>
+          nivel.indicadores = [i]
+          Object.assign(i, {
+            codigo: 'O1',
+            semLimite,
+            valor: semLimite ? null : 40,
+            status: 'fora',
+            informativo: false,
+            base: { n: 12, unidade: 'dias úteis' },
+          })
+        },
+      })
+
+    it('sem limite de WIP: diz que não há limite e some a linha "em N dias úteis"', async () => {
+      renderizarApp('/', o1(true))
+      const item = await screen.findByTestId('indicador-O1', undefined, {
+        timeout: limiteEspera(8000),
+      })
+      expect(item).toHaveTextContent('Sem limite de trabalho em progresso definido neste recorte')
+      expect(item).not.toHaveTextContent('em 12 dias úteis')
+    })
+
+    it('com limite de WIP: a linha "em N dias úteis" aparece', async () => {
+      renderizarApp('/', o1(false))
+      const item = await screen.findByTestId('indicador-O1', undefined, {
+        timeout: limiteEspera(8000),
+      })
+      expect(item).toHaveTextContent('em 12 dias úteis')
+      expect(item).not.toHaveTextContent('Sem limite')
+    })
   })
 })
