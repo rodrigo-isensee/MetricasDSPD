@@ -125,7 +125,7 @@ describe('Visão geral: Estratégico informativo (K-734)', () => {
     expect(li).not.toHaveTextContent(/\b0\b/)
   })
 
-  it('E9 se chama Projetos aguardando início, e a mediana fracionária do E5 não é arredondada', async () => {
+  it('E9 se chama Projetos aguardando início; E5 do back antigo não mostra a mediana como previsão', async () => {
     const c = await abrir((r) => {
       estrategico(r).indicadores = [
         info('E9', 3, 'projetos aguardando início'),
@@ -134,7 +134,81 @@ describe('Visão geral: Estratégico informativo (K-734)', () => {
     })
     expect(within(c).getByTestId('indicador-E9')).toHaveTextContent('Projetos aguardando início: 3')
     expect(within(c).getByTestId('indicador-E9')).not.toHaveTextContent('Portfólio')
-    expect(within(c).getByTestId('indicador-E5')).toHaveTextContent('mediana de 2,5 concluídas')
+    const e5 = within(c).getByTestId('indicador-E5')
+    expect(e5).toHaveTextContent('Previsão do portfólio: veja o cartão')
+    expect(e5).not.toHaveTextContent(/2,5|mediana/)
+  })
+
+  it('CA-19: E5 novo mostra o P85 em semanas, as frentes restantes e o crescimento de escopo', async () => {
+    const c = await abrir((r) => {
+      estrategico(r).indicadores = [
+        info('E5', 7, 'frentes concluídas', { de: 12, adicionadasAposInicio: 3 }),
+      ]
+    })
+    const e5 = within(c).getByTestId('indicador-E5')
+    expect(e5).toHaveTextContent(
+      'Previsão do portfólio: 12 frentes restantes terminam em até 7 semanas (P85) · 3 adicionadas depois do início (E5)',
+    )
+    expect(e5).not.toHaveTextContent(/mediana|por semana/)
+  })
+
+  it('CA-19: E5 com 1 frente restante e 1 adicionada usa o singular', async () => {
+    const c = await abrir((r) => {
+      estrategico(r).indicadores = [
+        info('E5', 1, 'frentes concluídas', { de: 1, adicionadasAposInicio: 1 }),
+      ]
+    })
+    expect(within(c).getByTestId('indicador-E5')).toHaveTextContent(
+      'Previsão do portfólio: 1 frente restante termina em até 1 semana (P85) · 1 adicionada depois do início (E5)',
+    )
+  })
+
+  it('CA-19: E5 sem frente adicionada diz nenhuma adicionada', async () => {
+    const c = await abrir((r) => {
+      estrategico(r).indicadores = [
+        info('E5', 7, 'frentes concluídas', { de: 12, adicionadasAposInicio: 0 }),
+      ]
+    })
+    expect(within(c).getByTestId('indicador-E5')).toHaveTextContent(
+      'Previsão do portfólio: 12 frentes restantes terminam em até 7 semanas (P85) · nenhuma adicionada depois do início (E5)',
+    )
+  })
+
+  it('CA-19: E5 mostra o P85 fracionado como inteiro arredondado para cima', async () => {
+    const c = await abrir((r) => {
+      estrategico(r).indicadores = [
+        info('E5', 7.2, 'frentes concluídas', { de: 12, adicionadasAposInicio: 3 }),
+      ]
+    })
+    expect(within(c).getByTestId('indicador-E5')).toHaveTextContent(
+      'terminam em até 8 semanas (P85)',
+    )
+  })
+
+  it('CA-19: E5 sem frente restante diz que não há, sem inventar semanas', async () => {
+    const c = await abrir((r) => {
+      estrategico(r).indicadores = [
+        info('E5', 0, 'frentes concluídas', { de: 0, adicionadasAposInicio: 0 }),
+      ]
+    })
+    const e5 = within(c).getByTestId('indicador-E5')
+    expect(e5).toHaveTextContent('Previsão do portfólio: nenhuma frente restante (E5)')
+    expect(e5).not.toHaveTextContent(/semanas/)
+  })
+
+  it('CA-19: E5 abaixo de 20 frentes concluídas diz Amostra insuficiente, sem previsão', async () => {
+    const c = await abrir((r) => {
+      estrategico(r).indicadores = [
+        info('E5', null, 'frentes concluídas', {
+          de: 12,
+          adicionadasAposInicio: 3,
+          amostra: { n: 8, minimo: 20 },
+        }),
+      ]
+    })
+    expect(within(c).getByTestId('indicador-E5')).toHaveTextContent(
+      'Previsão do portfólio: Amostra insuficiente',
+    )
   })
 
   it('valor nulo de informativo diz só Amostra insuficiente, sem selo de meta nem base', async () => {

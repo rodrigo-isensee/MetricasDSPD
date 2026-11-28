@@ -1,6 +1,6 @@
 import type { ResultadoVisaoGeral } from '@metricas-dspd/contratos'
 import { contagemDaAmostra } from '@/components/ui/BadgeBase'
-import { fmtInteiro, fmtNumero, fmtPct } from '@/lib/formatar'
+import { fmtInteiro, fmtPct, plural } from '@/lib/formatar'
 
 export type Alerta = ResultadoVisaoGeral['alertas'][number]
 export type Indicador = ResultadoVisaoGeral['niveis'][number]['indicadores'][number]
@@ -96,8 +96,26 @@ export function textoIndicador(i: Indicador): string {
 const ROTULO_INFORMATIVO: Record<string, string> = {
   E4: 'Entregas de projeto',
   E9: 'Projetos aguardando início',
-  E5: 'Frentes',
+  E5: 'Previsão do portfólio',
   E1: 'Tempo de projeto',
+}
+
+/**
+ * E5 (P-118-D, CA-19): previsão do portfólio, nunca data por projeto. O campo adicionadasAposInicio é o discriminador:
+ * sem ele o back é o antigo e `valor` ainda é a mediana da vazão, que não pode aparecer com o nome de previsão.
+ */
+function fraseE5(i: Indicador, v: number): string {
+  if (i.adicionadasAposInicio === undefined) return 'Previsão do portfólio: veja o cartão (E5)'
+  if ((i.de ?? 0) === 0) return 'Previsão do portfólio: nenhuma frente restante (E5)'
+  const restantes = i.de ?? 0
+  const semanas = Math.ceil(v)
+  const adicionadas = i.adicionadasAposInicio
+  const frentes = `${fmtInteiro(restantes)} ${plural(restantes, 'frente restante termina', 'frentes restantes terminam')}`
+  const quantas =
+    adicionadas === 0
+      ? 'nenhuma adicionada'
+      : `${fmtInteiro(adicionadas)} ${plural(adicionadas, 'adicionada', 'adicionadas')}`
+  return `Previsão do portfólio: ${frentes} em até ${fmtInteiro(semanas)} ${plural(semanas, 'semana', 'semanas')} (P85) · ${quantas} depois do início (E5)`
 }
 
 function fraseIndicador(i: Indicador): string {
@@ -128,7 +146,7 @@ function fraseIndicador(i: Indicador): string {
     case 'E9':
       return `Projetos aguardando início: ${fmtInteiro(v)} (E9)`
     case 'E5':
-      return `Frentes: mediana de ${fmtNumero(v, 1)} concluídas por semana (E5)`
+      return fraseE5(i, v)
     case 'E1':
       return `Tempo de projeto: mediana de ${fmtInteiro(v)} dias úteis (E1)`
     case 'S2_P1':
