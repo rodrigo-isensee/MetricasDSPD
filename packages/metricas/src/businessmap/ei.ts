@@ -22,6 +22,7 @@ import {
   tiposPresentes,
 } from './comum'
 import type { ContextoBM, MarcosCard } from './indice'
+import { concluidosDeProjeto } from './e1'
 import { relogiosDe } from './relogios'
 
 export type NivelBM = 'FL1' | 'FL2' | 'FL3'
@@ -70,12 +71,16 @@ export function calcularEIBM(ctx: ContextoBM, f: FiltrosFluxo, nivel: NivelBM): 
   const periodo = periodoDe(ctx, f)
   const janela = janelaPercentis(ctx, f, g)
   const espec = JANELA_POR_GRANULARIDADE[g]
-  const cards = selecionar(ctx, f, g, {
-    semTipo: true,
-    // Frente e projeto não têm time (K-671, decisão P-K671-1 = 1a): equipe e setor não atuam no FL2 nem no FL3.
-    semEquipe: nivel !== 'FL1',
-    semSetor: nivel !== 'FL1',
-  }).filter((m) => (g === 'story' ? ehDemanda(m) : true))
+  // K-740 (P-118-C = 1a): no FL3 os projetos são os concluídos do E1 (fonte única, já sem equipe e sem setor); FL1 e FL2 seguem pela seleção do nível.
+  // Frente e projeto não têm time (K-671, decisão P-K671-1 = 1a): equipe e setor não atuam no FL2 nem no FL3.
+  const cards =
+    nivel === 'FL3'
+      ? concluidosDeProjeto(ctx, f).map((i) => i.m)
+      : selecionar(ctx, f, g, {
+          semTipo: true,
+          semEquipe: nivel !== 'FL1',
+          semSetor: nivel !== 'FL1',
+        }).filter((m) => (g === 'story' ? ehDemanda(m) : true))
   const itens: ItemEI[] = []
   for (const m of cards) {
     const v = visoes(ctx, nivel, m)

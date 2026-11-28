@@ -784,6 +784,50 @@ export const VERSAO_CRITERIO_E6_REPLANEJAMENTO_ULTIMA_DATA: VersaoCriterio = {
 }
 
 /**
+ * Métricas do BusinessMap que NÃO leem a data de entrega (`marcos.entrega`), nem direto nem pelo caminho excluído e ativo. Só entra aqui a métrica que
+ * passa no teste de prova pela fonte (entrega.primeira-entrada.test.ts), com amostra não vazia, em duas mudanças: (1) a entrega de cada card entregue
+ * deslocada no índice; (2) um card excluído entregue antes ou depois da exclusão. O `afeta` da K-679 é o resto das métricas do BusinessMap. Métrica
+ * nova do BusinessMap entra marcada até alguém provar, no teste, que não lê a entrega.
+ * `entregueAntesDeExcluir` (businessmap/descartado.ts) lê a entrega ao montar `ativo`/`excluido` do card; por isso toda métrica que filtra por `ativo`
+ * (O1, O15, O19, O20, O24, T5, T10, T11, T12 e T15) muda de número quando a entrega cruza a data da exclusão e saiu desta lista na terceira volta do
+ * W6-12 (E1.100), passando a ser marcada. O10 (`idadesNaoIniciados` descarta `excluido`) e BLOQUEADOS (`selecionar` só traz `ativo`) também leem a entrega pela
+ * marca de excluído, mesmo olhando o card no backlog ou em WIP no instante da medida: `ativo` e `excluido` vêm da entrega vigente de hoje; saíram desta lista
+ * na quarta volta do W6-12 (E1.123), provados pelo controle do teste. Fica só o E8, que lê o agregado pronto do coletor. O6 e O8 leem a entrega por
+ * `entreguesDe` (o3.ts) e por isso não estão aqui.
+ */
+export const METRICAS_QUE_NAO_LEEM_A_ENTREGA: readonly MetricaId[] = ['E8']
+
+const METRICAS_QUE_LEEM_A_ENTREGA: MetricaId[] = METRICA_IDS.filter(
+  (id) => fonteDaMetrica(id) === 'businessmap' && !METRICAS_QUE_NAO_LEEM_A_ENTREGA.includes(id),
+)
+
+/**
+ * Pedido 120 (W6-12, K-679, decisão do dono P-K679-1 = 1a, 2026-11-26): a data de entrega do card passa a ser a primeira entrada na entrega, e só muda se o
+ * card voltou a trabalho e foi entregue de novo; mover o card entregue para outra coluna de entrega ou para coluna sem papel não re-data (fechamento em lote).
+ * Muda toda métrica do BusinessMap que lê o campo (o campo é um só, lido por quase todas; ver METRICAS_QUE_NAO_LEEM_A_ENTREGA). Data do PR (a do merge corrige se escorregar).
+ */
+export const VERSAO_CRITERIO_ENTREGA_PRIMEIRA_ENTRADA: VersaoCriterio = {
+  id: 'criterio-2026-11-28-entrega-primeira-entrada',
+  data: '2026-11-28',
+  descricao:
+    'A data de entrega do card passou a ser a primeira entrada na entrega (antes, a última movimentação do card); só muda se o card voltou a trabalho e foi entregue de novo, e mover o card já entregue para outra coluna não re-data; as entregas por semana e por mês deixam de empilhar o fechamento em lote',
+  afeta: METRICAS_QUE_LEEM_A_ENTREGA,
+}
+
+/**
+ * Pedido 120 (W6-12, K-740, decisão do dono P-118-C = 1a, 2026-11-26): um só projeto concluído em todo o Estratégico, o do E1 (projeto entregue, com a data
+ * em que passou a entregue). O E4 e o EI_FL3 passam a usar a mesma lista; o projeto entregue sem início deixa de contar como concluído no E4.
+ * Data do PR (a do merge corrige se escorregar).
+ */
+export const VERSAO_CRITERIO_PROJETO_CONCLUIDO_DO_E1: VersaoCriterio = {
+  id: 'criterio-2026-11-28-projeto-concluido-do-e1',
+  data: '2026-11-28',
+  descricao:
+    'O projeto concluído passou a ser um só em todo o Estratégico, o do E1 (entregue e com início, com a data em que o projeto passou a entregue); o E4 e a Espera invisível dos projetos usam a mesma lista, e o projeto entregue sem início deixa de contar como concluído no E4',
+  afeta: ['E4', 'EI_FL3'],
+}
+
+/**
  * Pedido 118 (K-728, decisão do dono P-S1-2, 2026-11-26): o O4 passa a contar Bug interno, com os mesmos tipos do O3; muda a vazão, a faixa e a mediana.
  * A tendência mensal (concluídos do mês) herda por ORIGEM_DA_TENDENCIA.
  */
@@ -944,6 +988,8 @@ export const VERSOES_DA_BIBLIOTECA: readonly VersaoCriterio[] = [
   VERSAO_CRITERIO_E7_NATUREZA_PELAS_FATIAS_T3,
   VERSAO_CRITERIO_PROJETO_TIPO_PROJETO_QUADRO_GERENTE,
   VERSAO_CRITERIO_MESES_PARCIAIS,
+  VERSAO_CRITERIO_ENTREGA_PRIMEIRA_ENTRADA,
+  VERSAO_CRITERIO_PROJETO_CONCLUIDO_DO_E1,
 ]
 
 /**
