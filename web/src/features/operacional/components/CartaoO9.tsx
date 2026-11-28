@@ -10,10 +10,19 @@ import {
 } from '@/components/ui'
 import { useMetrica } from '@/data'
 import { useParametroLocal } from '@/features/filtros'
-import { fmtMes, fmtNumero } from '@/lib/formatar'
+import { fmtMes } from '@/lib/formatar'
 import { LeiaJunto } from '@/features/complementares/LeiaJunto'
 import { fraseDeCada100, rotuloDoNivel } from '@/content/termos-base'
 import { NOTAS_OPERACIONAL } from '../notas'
+import {
+  MARCA_EM_ANDAMENTO,
+  distanciaExibidaO9,
+  fmtDiasTempo,
+  fmtTempo,
+  fraseDistanciaO9,
+  textoDistanciaO9,
+  mesEmAndamento,
+} from '../tempo'
 import { propsCartao, slug } from '@/features/painel/propsCartao'
 
 const VALORES = TIPOS_CARD.map(slug)
@@ -31,8 +40,8 @@ const RELOGIOS = [
   },
 ] as const
 type Chave = (typeof RELOGIOS)[number]['chave']
-const fmtOuTraco = (v?: number) => (v === undefined ? '-' : fmtNumero(v, 0))
-const dias = (n: number) => `${fmtNumero(n, 0)} dias úteis`
+const fmtOuTraco = (v?: number) => (v === undefined ? '-' : fmtTempo(v))
+const dias = fmtDiasTempo
 /** "tempo típico (P50)": o rótulo compartilhado em minúscula, para entrar no meio da frase (A1 e A2 da UX do W2-F8). */
 const nivelP50 = rotuloDoNivel('p50').replace(/^./, (l) => l.toLowerCase())
 
@@ -48,7 +57,7 @@ export function CartaoO9({ filtros }: { filtros: FiltrosFluxo }) {
   const h = c?.histogramas.status === 'ok' ? c.histogramas.valor : undefined
   const leitura =
     c && r
-      ? `No ${nivelP50} de ${c.tipo}, o pedido leva ${dias(r.cliente.p50)} do pedido à entrega; ${fmtNumero(r.equipe.p50, 0)} desde que o item saiu da fila (backlog); ${fmtNumero(r.ciclo.p50, 0)} desde que a equipe se comprometeu. Ou seja, ${fmtNumero(r.distanciaClienteCicloP50, 0)} dos ${fmtNumero(r.cliente.p50, 0)} dias passam antes do compromisso.`
+      ? `No ${nivelP50} de ${c.tipo}, o pedido leva ${dias(r.cliente.p50)} do pedido à entrega; ${fmtTempo(r.equipe.p50)} desde que o item saiu da fila (backlog); ${fmtTempo(r.ciclo.p50)} desde que a equipe se comprometeu. Ou seja, ${fraseDistanciaO9(r.cliente.p50, r.ciclo.p50)}.`
       : c
         ? `${c.tipo}: amostra pequena, ${contagemDaAmostra(c.n, d?.base.unidade)}. Use com cuidado; os relógios ainda não aparecem.`
         : undefined
@@ -64,7 +73,8 @@ export function CartaoO9({ filtros }: { filtros: FiltrosFluxo }) {
         ? {
             selos: (
               <span className="rounded-full border border-borda bg-superficie-2 px-2 py-0.5 text-sm">
-                Antes do compromisso, no {nivelP50}: {dias(r.distanciaClienteCicloP50)}
+                Antes do compromisso, no {nivelP50}: {textoDistanciaO9(r.cliente.p50, r.ciclo.p50)}{' '}
+                {distanciaExibidaO9(r.cliente.p50, r.ciclo.p50) === 1 ? 'dia útil' : 'dias úteis'}
               </span>
             ),
           }
@@ -130,9 +140,9 @@ export function CartaoO9({ filtros }: { filtros: FiltrosFluxo }) {
                     ]}
                     linhas={RELOGIOS.map((x) => ({
                       rel: x.rotulo,
-                      p50: fmtNumero(r[x.chave].p50, 0),
-                      p85: fmtNumero(r[x.chave].p85, 0),
-                      p95: fmtNumero(r[x.chave].p95, 0),
+                      p50: fmtTempo(r[x.chave].p50),
+                      p85: fmtTempo(r[x.chave].p85),
+                      p95: fmtTempo(r[x.chave].p95),
                     }))}
                   />
                 </div>
@@ -192,7 +202,9 @@ export function CartaoO9({ filtros }: { filtros: FiltrosFluxo }) {
                   ),
                 ]}
                 linhas={c.serieMensal.map((m) => ({
-                  mes: fmtMes(m.mes),
+                  mes:
+                    fmtMes(m.mes) +
+                    (mesEmAndamento(m.mes, d.janelaPercentis.fim) ? MARCA_EM_ANDAMENTO : ''),
                   ...Object.fromEntries(
                     RELOGIOS.flatMap((x) =>
                       (['p50', 'p85'] as const).map((n) => [

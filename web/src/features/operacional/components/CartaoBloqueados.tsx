@@ -9,7 +9,7 @@ import {
   textoMotivo,
 } from '@/components/ui'
 import { useMetrica } from '@/data'
-import { fmtDiasUteis, fmtInteiro, plural } from '@/lib/formatar'
+import { fmtDiasUteis, fmtInteiro, fmtNumero, plural } from '@/lib/formatar'
 import { NOTAS_OPERACIONAL } from '../notas'
 import { LeiaJunto } from '@/features/complementares/LeiaJunto'
 import { propsCartao } from '@/features/painel/propsCartao'
@@ -69,7 +69,7 @@ export function CartaoBloqueados({ filtros }: { filtros: FiltrosFluxo }) {
             etapa: i.etapa,
             motivo: celula(<MotivoBloqueio motivo={i.motivo} />, textoMotivo(i.motivo)),
             fornecedor: celula(i.fornecedor ?? '—', i.fornecedor ?? null),
-            ha: celula(fmtInteiro(i.bloqueadoHaDiasUteis), i.bloqueadoHaDiasUteis),
+            ha: celula(fmtNumero(i.bloqueadoHaDiasUteis, 1), i.bloqueadoHaDiasUteis),
           }))}
         />
       )}

@@ -13,22 +13,24 @@ import {
 import { NIVEIS_PERCENTIL, fraseDeCada100, leituraPercentil } from '@/content/termos-base'
 import { useMetrica } from '@/data'
 import { useParametroLocal } from '@/features/filtros'
-import { fmtData, fmtDataCurta, fmtDiasUteis, fmtInteiro, fmtNumero } from '@/lib/formatar'
+import { fmtData, fmtDataCurta, fmtInteiro } from '@/lib/formatar'
 import { NOTAS_OPERACIONAL } from '../notas'
+import { fmtDiasTempo, fmtTempo, valorExibidoTempo } from '../tempo'
 import { propsCartao, slug } from '@/features/painel/propsCartao'
 import { LeiaJunto } from '@/features/complementares/LeiaJunto'
 import { tipoPredominante } from '../resumo/modelo'
 import { HistogramaO3 } from './HistogramaO3'
 
 const VALORES = TIPOS_CARD.map(slug)
-const unidadeDias = (n: number) => (Math.round(n) === 1 ? 'dia útil' : 'dias úteis')
+const unidadeDias = (n: number) => (valorExibidoTempo(n) === 1 ? 'dia útil' : 'dias úteis')
 
 /** Dois prazos e o sentido da mudança, em palavras (menos dias é melhor). Sem os dois prazos, nada a dizer. */
 const textoVariacao = (anterior: number, atual: number): string => {
-  const a = Math.round(anterior)
-  const h = Math.round(atual)
+  // Compara os números exibidos (uma casa abaixo de 5 dias), para o sentido bater com o que se lê.
+  const a = valorExibidoTempo(anterior)
+  const h = valorExibidoTempo(atual)
   const sentido = h < a ? 'melhorou' : h > a ? 'piorou' : 'ficou igual'
-  return `${fmtDiasUteis(anterior, 0)} antes, ${fmtDiasUteis(atual, 0)} agora: o prazo seguro ${sentido}.`
+  return `${fmtDiasTempo(anterior)} antes, ${fmtDiasTempo(atual)} agora: o prazo seguro ${sentido}.`
 }
 
 /** O3: tempo de ciclo, UM tipo por vez. Com 20 itens ou mais, percentis normais; de 1 a 19, só com o valor do servidor e o selo de amostra pequena; sem valor, o aviso. Média nunca é exibida. */
@@ -42,7 +44,7 @@ export function CartaoO3({ filtros }: { filtros: FiltrosFluxo }) {
   // Decisão 11a: de 1 a 19 itens o servidor pode mandar o valor junto (com o selo); sem ele, segue o aviso.
   const p = est?.valor
   const frase = (n: 'p50' | 'p85', v: number) =>
-    fraseDeCada100(n, fmtDiasUteis(v, 0), { verbo: 'ficam prontos' })
+    fraseDeCada100(n, fmtDiasTempo(v), { verbo: 'ficam prontos' })
   const leitura =
     c && p
       ? `${c.tipo}: ${frase('p50', p.p50)}; ${frase('p85', p.p85)}.`
@@ -99,15 +101,15 @@ export function CartaoO3({ filtros }: { filtros: FiltrosFluxo }) {
                 n: celula(fmtInteiro(x.n), x.n),
                 p50:
                   e.status === 'ok'
-                    ? celula(fmtNumero(e.valor.p50, 0), e.valor.p50)
+                    ? celula(fmtTempo(e.valor.p50), e.valor.p50)
                     : celula(<CelulaInsuficiente />, null),
                 p85:
                   e.status === 'ok'
-                    ? celula(fmtNumero(e.valor.p85, 0), e.valor.p85)
+                    ? celula(fmtTempo(e.valor.p85), e.valor.p85)
                     : celula(<CelulaInsuficiente />, null),
                 p95:
                   e.status === 'ok'
-                    ? celula(fmtNumero(e.valor.p95, 0), e.valor.p95)
+                    ? celula(fmtTempo(e.valor.p95), e.valor.p95)
                     : celula(<CelulaInsuficiente />, null),
               }
             })}
@@ -137,18 +139,18 @@ export function CartaoO3({ filtros }: { filtros: FiltrosFluxo }) {
                           <SeloAmostraPequena n={c.faixasDiasAmostraPequena?.n ?? est.n} />
                         )}
                         <NumeroGrande
-                          valor={fmtNumero(p.p50, 0)}
+                          valor={fmtTempo(p.p50)}
                           rotulo={`${NIVEIS_PERCENTIL.p50.nome} · ${unidadeDias(p.p50)}`}
                           complemento={frase('p50', p.p50)}
                           termo="p50"
-                          textoCompleto={leituraPercentil('p50', fmtDiasUteis(p.p50, 0))}
+                          textoCompleto={leituraPercentil('p50', fmtDiasTempo(p.p50))}
                         />
                         <NumeroGrande
-                          valor={fmtNumero(p.p85, 0)}
+                          valor={fmtTempo(p.p85)}
                           rotulo={`${NIVEIS_PERCENTIL.p85.nome} · ${unidadeDias(p.p85)}`}
                           complemento={frase('p85', p.p85)}
                           termo="p85"
-                          textoCompleto={leituraPercentil('p85', fmtDiasUteis(p.p85, 0))}
+                          textoCompleto={leituraPercentil('p85', fmtDiasTempo(p.p85))}
                         />
                       </>
                     ) : (
@@ -169,7 +171,7 @@ export function CartaoO3({ filtros }: { filtros: FiltrosFluxo }) {
                     v.variacaoPct !== null &&
                     v.atual !== null &&
                     v.anterior !== null
-                      ? `Janela anterior (${fmtData(v.janelaAnterior.inicio)} a ${fmtData(v.janelaAnterior.fim)}): ${textoVariacao(v.anterior, v.atual)}`
+                      ? `Mesma janela, seis meses antes (${fmtData(v.janelaAnterior.inicio)} a ${fmtData(v.janelaAnterior.fim)}): ${textoVariacao(v.anterior, v.atual)}`
                       : 'Comparação indisponível: amostra insuficiente em uma das janelas.'}
                   </p>
                 )}

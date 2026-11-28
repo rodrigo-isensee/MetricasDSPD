@@ -5,6 +5,7 @@ import { useMetrica } from '@/data'
 import { useParametroLocal } from '@/features/filtros'
 import { fmtData, fmtInteiro, fmtMes, plural } from '@/lib/formatar'
 import { NOTAS_OPERACIONAL } from '../notas'
+import { mesEmAndamento } from '../tempo'
 import { propsCartao, slug } from '@/features/painel/propsCartao'
 import { LeiaJunto } from '@/features/complementares/LeiaJunto'
 
@@ -81,7 +82,11 @@ export function CartaoO10({ filtros }: { filtros: FiltrosFluxo }) {
                   descricao={`Evolução mensal da idade do backlog: mediana e P85 (${evo.tipo})`}
                   unidade="dias"
                   formatarX={fmtMes}
-                  pontos={evo.serie.map((s) => ({ x: s.mes, valores: { p50: s.p50, p85: s.p85 } }))}
+                  pontos={evo.serie.map((s) => ({
+                    x: s.mes,
+                    valores: { p50: s.p50, p85: s.p85 },
+                    emAndamento: mesEmAndamento(s.mes, d.referencia),
+                  }))}
                   series={[
                     { chave: 'p50', rotulo: 'Mediana (P50)', cor: 1, traco: 'solido' },
                     { chave: 'p85', rotulo: 'P85', cor: 2, traco: 'tracejado' },
