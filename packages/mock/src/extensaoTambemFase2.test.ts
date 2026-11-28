@@ -6,6 +6,7 @@ import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { SCHEMAS_RESULTADO } from '@metricas-dspd/contratos/validacao'
 import { businessmap, CALENDARIO_PADRAO, dataIso } from '@metricas-dspd/metricas'
 import { gerarBaseMock, gerarExtensaoTambemMock, PARAMETROS_FASE2 } from '.'
+import { gerarFase2 } from './businessmap/extensaoTambemFase2'
 import { hashJson } from './prng'
 
 /**
@@ -194,6 +195,21 @@ describe('ALVO DO T13: vínculos', () => {
       const b = gerarBaseMock({ semente, escala: 0.2 })
       for (const v of gerarExtensaoTambemMock(b).vinculos)
         expect(v.relacionado_id).not.toBe(v.card_id)
+    }
+  })
+  it('card com granularidade nula (K-796) fica fora dos vínculos, sem lançar e sem ser origem nem destino', () => {
+    const nulos = new Set<string>()
+    const cards = base.bm.cards.map((c, i) => {
+      if (c.eh_subtarefa || i % 3 !== 0) return c
+      nulos.add(c.card_id)
+      return { ...c, granularidade: null }
+    })
+    expect(nulos.size).toBeGreaterThan(0)
+    const { vinculos } = gerarFase2({ cards, equipes: base.bm.config.equipes, config: base.config })
+    expect(vinculos.length).toBeGreaterThan(0)
+    for (const v of vinculos) {
+      expect(nulos.has(v.card_id), v.card_id).toBe(false)
+      expect(nulos.has(v.relacionado_id), v.relacionado_id).toBe(false)
     }
   })
   it('demandas e frentes em blocos separados; ambos publicam o percentual em 12 meses', () => {

@@ -1035,7 +1035,13 @@ const indicadorVG = z.object({
   de: z.number().nullable(),
   base: z.object({ n: z.number(), unidade: z.string() }),
   status: z.enum(['dentro', 'fora', 'insuficiente', 'sem-meta']),
-  amostra: z.object({ n: z.number(), minimo: z.number() }).nullable(),
+  /**
+   * `unidade` (118 E6.653, D2 da UX): a base.unidade do próprio indicador, a unidade de `n`, para o texto "Amostra insuficiente (n de mínimo {unidade})".
+   * Opcional: ausente, o texto usa o neutro "itens".
+   */
+  amostra: z
+    .object({ n: z.number(), minimo: z.number(), unidade: z.string().optional() })
+    .nullable(),
   /** L6 (ADR 0039): veredito com amostra pequena (O1, E2, S2_P1), com o `n`; `status` segue `insuficiente`. */
   statusMetaAmostraPequena: statusMetaAmostraPequenaSchema.optional(),
   /** K-686: O1 sem limite de WIP no recorte; `valor` fica nulo e o painel diz que não há limite, sem número. Ausente = há limite. */
@@ -1070,6 +1076,11 @@ export const resultadoVisaoGeral = z.object({
       codigo: alertaCodigo,
       valor: z.number(),
       de: z.number().nullable(),
+      /**
+       * 118 E6.653 (D2 da UX): a base.unidade da métrica de origem, só quando `valor` e `de` contam essa mesma unidade (O1, O2, O10, O12, E3).
+       * Ausente quando contam classes, prioridades ou projetos (T2, T4, T9, E2, S1, S2): o front usa o neutro "itens".
+       */
+      unidade: z.string().optional(),
       /** Pedido 113, 5a (K-663): `true` quando alguma classe contada em `valor`/`de` tem de 1 a 19 itens. Ausente = nenhuma. */
       amostraPequena: z.literal(true).optional(),
     }),

@@ -161,7 +161,7 @@ export function gerarFase2(base: EntradaFase2): Fase2 {
   const vinculos: VinculoPredecessor[] = []
   const grupos = new Map<string, DimCard[]>()
   for (const c of cards) {
-    if (c.eh_subtarefa || c.granularidade === 'projeto') continue
+    if (c.eh_subtarefa || c.granularidade === null || c.granularidade === 'projeto') continue
     const k = `${c.granularidade}|${c.quadro_id}`
     const l = grupos.get(k)
     if (l) l.push(c)
@@ -173,16 +173,14 @@ export function gerarFase2(base: EntradaFase2): Fase2 {
     frente: chavesGrupos.filter((k) => k.startsWith('frente|')),
   }
   for (const c of cards) {
-    if (c.eh_subtarefa || c.granularidade === 'projeto') continue
+    if (c.eh_subtarefa || c.granularidade === null || c.granularidade === 'projeto') continue
     const par = c.granularidade === 'story' ? P.vinculoStory : P.vinculoFrente
     const r = posto.get(c.card_id) ?? 0.5
     if (!bernoulli(rV, par.base + par.acrescimo * r)) continue
     const mesmo = bernoulli(rV, P.vinculoMesmoQuadro)
     // Quadro do relacionado: o próprio (não conta) ou outro da mesma granularidade; depois, um card dele.
     const proprio = `${c.granularidade}|${c.quadro_id}`
-    const outros = chavesDaGranularidade[c.granularidade as 'story' | 'frente'].filter(
-      (k) => k !== proprio,
-    )
+    const outros = chavesDaGranularidade[c.granularidade].filter((k) => k !== proprio)
     const quadro = mesmo || outros.length === 0 ? proprio : escolha(rV, outros)
     // `quadro` é sempre uma chave de `grupos` (o próprio quadro do card ou um dos outros), logo o grupo existe e não é vazio.
     const alvo = grupos.get(quadro) as DimCard[]

@@ -96,6 +96,7 @@ JSON Schema gerado do Zod (`SCHEMAS_RESULTADO.VISAO_GERAL`); a fotografia versio
           },
           "valor": {"type":"number"},
           "de": {"type":["number","null"]},
+          "unidade": {"type":"string"},
           "amostraPequena": {"type":"boolean","const":true}
         },
         "required": ["nivel","metrica","ancora","codigo","valor","de"],
@@ -204,7 +205,7 @@ JSON Schema gerado do Zod (`SCHEMAS_RESULTADO.VISAO_GERAL`); a fotografia versio
                   "anyOf": [
                     {
                       "type": "object",
-                      "properties": {"n":{"type":"number"},"minimo":{"type":"number"}},
+                      "properties": {"n":{"type":"number"},"minimo":{"type":"number"},"unidade":{"type":"string"}},
                       "required": ["n","minimo"],
                       "additionalProperties": false
                     },
@@ -368,14 +369,23 @@ Resultado da base fictícia determinística (semente padrão), validado pelo sch
     "sustentacao": {"inicio":"2026-04-10","fim":"2026-10-09"}
   },
   "alertas": [
-    {"nivel":"operacional","metrica":"O2","ancora":"o2","codigo":"O2_ACIMA_P95","valor":12,"de":88},
+    {
+      "nivel": "operacional",
+      "metrica": "O2",
+      "ancora": "o2",
+      "codigo": "O2_ACIMA_P95",
+      "valor": 12,
+      "de": 88,
+      "unidade": "itens abertos"
+    },
     {
       "nivel": "operacional",
       "metrica": "O1",
       "ancora": "o1",
       "codigo": "O1_WIP_ACIMA_LIMITE",
       "valor": 44,
-      "de": 59
+      "de": 59,
+      "unidade": "dias úteis"
     }
   ],
   "niveis": [

@@ -50833,6 +50833,9 @@
                                   "null"
                                 ]
                               },
+                              "unidade": {
+                                "type": "string"
+                              },
                               "amostraPequena": {
                                 "type": "boolean",
                                 "enum": [
@@ -51011,6 +51014,9 @@
                                             },
                                             "minimo": {
                                               "type": "number"
+                                            },
+                                            "unidade": {
+                                              "type": "string"
                                             }
                                           },
                                           "required": [
