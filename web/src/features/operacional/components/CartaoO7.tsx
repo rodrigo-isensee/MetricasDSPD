@@ -68,7 +68,10 @@ export function CartaoO7({ filtros }: { filtros: FiltrosFluxo }) {
   const fechados = statusMeses.filter((s) => !s.andamento)
   const cumpridos = fechados.filter((s) => s.falham.length === 0).length
   // K-871 (A1): a frase dos tipos nasce dos mesmos meses fechados da contagem; nunca contradiz "Meta cumprida em X de Y".
-  const tiposAcima = [...new Set(fechados.flatMap((s) => s.falham))]
+  // K-879 (A1): tipo reunido em "Outros tipos" mantém o nome real, mas a frase diz onde ele está no gráfico (a legenda não tem o nome).
+  const nomeNoGrafico = (tipo: string) =>
+    reunidos.includes(tipo) ? `${tipo} (em ${OUTROS_TIPOS})` : tipo
+  const tiposAcima = [...new Set(fechados.flatMap((s) => s.falham))].map(nomeNoGrafico)
   const fraseTipos = !fechados.length
     ? ''
     : tiposAcima.length
@@ -176,7 +179,7 @@ export function CartaoO7({ filtros }: { filtros: FiltrosFluxo }) {
               tipos: s.andamento
                 ? 'Não avaliado'
                 : s.falham.length
-                  ? s.falham.join(', ')
+                  ? s.falham.map(nomeNoGrafico).join(', ')
                   : 'Nenhum',
             }))}
           />

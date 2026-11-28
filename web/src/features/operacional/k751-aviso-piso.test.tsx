@@ -24,7 +24,7 @@ describe('O1: aviso do piso de pessoas por equipe (K-751)', () => {
       r.avisoPisoTime = { piso: 2, times: ['Alfa'] }
     })
     expect(within(c).getByTestId('o1-aviso-piso')).toHaveTextContent(
-      'Sem limite de itens em progresso para a equipe Alfa: o limite é calculado pelo tamanho da equipe e só vale a partir de 2 pessoas.',
+      'Sem limite de itens em andamento para a equipe Alfa: o limite é calculado pelo tamanho da equipe e só vale a partir de 2 pessoas.',
     )
   })
 
@@ -33,7 +33,7 @@ describe('O1: aviso do piso de pessoas por equipe (K-751)', () => {
       r.avisoPisoTime = { piso: 2, times: ['Alfa', 'Beta', 'Gama'] }
     })
     expect(within(c).getByTestId('o1-aviso-piso')).toHaveTextContent(
-      'Sem limite de itens em progresso para as equipes Alfa, Beta e Gama: o limite é calculado pelo tamanho da equipe e só vale a partir de 2 pessoas.',
+      'Sem limite de itens em andamento para as equipes Alfa, Beta e Gama: o limite é calculado pelo tamanho da equipe e só vale a partir de 2 pessoas.',
     )
   })
 
@@ -42,7 +42,7 @@ describe('O1: aviso do piso de pessoas por equipe (K-751)', () => {
       r.avisoPisoTime = { piso: 3, times: ['Alfa', 'Beta'] }
     })
     expect(within(c).getByTestId('o1-aviso-piso')).toHaveTextContent(
-      'Sem limite de itens em progresso para as equipes Alfa e Beta: o limite é calculado pelo tamanho da equipe e só vale a partir de 3 pessoas.',
+      'Sem limite de itens em andamento para as equipes Alfa e Beta: o limite é calculado pelo tamanho da equipe e só vale a partir de 3 pessoas.',
     )
   })
 
@@ -62,7 +62,7 @@ describe('O1: aviso do piso de pessoas por equipe (K-751)', () => {
       r.porColuna = null
     })
     expect(within(c).getByTestId('leitura-O1')).toHaveTextContent(
-      'Sem limite de itens em progresso para as equipes do recorte.',
+      'Sem limite de itens em andamento para as equipes do recorte.',
     )
     expect(within(c).getByTestId('leitura-O1')).not.toHaveTextContent('Sem limite definido')
   })
@@ -83,7 +83,7 @@ describe('O1: aviso do piso de pessoas por equipe (K-751)', () => {
       r.porColuna = r.porColuna ?? [{ coluna: 'Em andamento', itens: 1, limite: 0 }]
     })
     expect(within(c).getByTestId('leitura-O1')).toHaveTextContent(
-      'Sem limite de itens em progresso para esta equipe.',
+      'Sem limite de itens em andamento para esta equipe.',
     )
   })
 

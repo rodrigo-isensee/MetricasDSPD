@@ -101,20 +101,20 @@ describe('K-605 L7, O1: nomes B6 e B7', () => {
   it('a frase bate com a linha de baixo: 15 dos últimos 20 dias úteis', async () => {
     const el = await montar('O1', <CartaoO1 filtros={FILTROS_FLUXO} />, dias(15, 20))
     expect(within(el).getByTestId('leitura-O1')).toHaveTextContent(
-      'O WIP ficou dentro do limite em 15 dos últimos 20 dias úteis.',
+      'Os itens em andamento ficaram dentro do limite em 15 dos últimos 20 dias úteis.',
     )
     expect(within(el).getByTestId('o1-dias-dentro')).toHaveTextContent('15 de 20 dias úteis')
   })
   it('um dia útil só: nunca "em 1 dos 1"; acima do limite quando k = 0', async () => {
     const el = await montar('O1', <CartaoO1 filtros={FILTROS_FLUXO} />, dias(0, 1))
     const t = within(el).getByTestId('leitura-O1').textContent
-    expect(t).toContain('No último dia útil o WIP ficou acima do limite.')
+    expect(t).toContain('No último dia útil, os itens em andamento ficaram acima do limite.')
     expect(t).not.toMatch(/dos 1\b|em 0\b/)
   })
   it('um dia útil só, dentro do limite: k = 1 diz "dentro"', async () => {
     const el = await montar('O1', <CartaoO1 filtros={FILTROS_FLUXO} />, dias(1, 1))
     expect(within(el).getByTestId('leitura-O1').textContent).toContain(
-      'No último dia útil o WIP ficou dentro do limite.',
+      'No último dia útil, os itens em andamento ficaram dentro do limite.',
     )
   })
   it('sem bloqueio coletado: a série única se chama "Itens em andamento", não "sem bloqueio"', async () => {

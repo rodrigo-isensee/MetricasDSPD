@@ -37,7 +37,7 @@ describe('O1: variações da leitura', () => {
     )
   })
 
-  it('com várias equipes somadas, avisa o limite somado; sem janela, não escreve o intervalo', async () => {
+  it('com várias equipes somadas, avisa o limite somado; a linha de dias acima do limite não repete a frase', async () => {
     renderizarCartao(<CartaoO1 filtros={FILTROS_FLUXO} />, {
       fonte: new FonteAjustada({
         O1: (r: { porColuna: unknown; equipesConsideradas: number; base: { janela: unknown } }) => {
@@ -51,7 +51,7 @@ describe('O1: variações da leitura', () => {
     expect(within(el).getByTestId('o1-selecione-equipe')).toHaveTextContent(
       'Limite somado de 3 equipes.',
     )
-    expect(within(el).getByText(/Dias acima do limite no período:/)).toHaveTextContent(/\(\)\.$/)
+    expect(within(el).queryByText(/Dias acima do limite no período:/)).not.toBeInTheDocument()
   })
 
   it('percentual dos dias dentro do limite só com 20 dias ou mais; abaixo mostra "k de n"', async () => {

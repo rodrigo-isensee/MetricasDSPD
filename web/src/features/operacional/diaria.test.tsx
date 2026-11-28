@@ -96,7 +96,7 @@ describe('O1 WIP e limite (A1, A2)', () => {
     )
     const el = await cartao('O1')
     expect(within(el).getByTestId('leitura-O1')).toHaveTextContent(
-      'Hoje há 4 itens em progresso para um limite de 3 (1 acima), 1 deles bloqueado',
+      'Hoje há 4 itens em andamento para um limite de 3 (1 acima), 1 deles bloqueado',
     )
     expect(within(el).getByText('Fora da meta')).toBeInTheDocument()
     // a área acima do limite é hachurada e tem legenda própria (nunca só cor)
@@ -152,7 +152,7 @@ describe('O1 número grande (K-587)', () => {
     expect(el.textContent).not.toMatch(/Dias acima do limite/)
     // leitor de tela: o resumo fala o número de itens e a frase, sem limite numérico
     expect(within(el).getByTestId('leitura-O1')).toHaveTextContent(
-      /5 itens em progresso, 0 deles bloqueados\. Sem limite definido para todas as equipes do recorte\./,
+      /5 itens em andamento, 0 deles bloqueados\. Sem limite definido para todas as equipes do recorte\./,
     )
     // a frase fala uma vez só ao leitor de tela: o número grande não a repete
     expect(g.textContent).not.toMatch(/Sem limite definido/)

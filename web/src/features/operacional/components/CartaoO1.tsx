@@ -2,13 +2,13 @@ import { TEXTO_HORAS_SEM_FONTE, type FiltrosFluxo } from '@metricas-dspd/contrat
 import { Barras, SerieLinhas, type SerieBarra } from '@/components/charts'
 import { AvisoInformativo, CartaoMetrica, NumeroGrande, SeloAmostraPequena } from '@/components/ui'
 import { useMetrica } from '@/data'
-import { fmtData, fmtDataCurta, fmtInteiro, fmtPct, plural } from '@/lib/formatar'
+import { fmtDataCurta, fmtInteiro, fmtPct, plural } from '@/lib/formatar'
 import { LeiaJunto } from '@/features/complementares/LeiaJunto'
 import { NOTAS_OPERACIONAL } from '../notas'
 import { propsCartao } from '@/features/painel/propsCartao'
 
 type Barra = { livres: number; bloqueados?: number }
-/** Sem bloqueio coletado (null) a barra mostra só o total em progresso: null nunca vira 0. */
+/** Sem bloqueio coletado (null) a barra mostra só o total em andamento: null nunca vira 0. */
 const valoresBarra = (itens: number, bloqueados: number | null): Barra =>
   bloqueados === null ? { livres: itens } : { livres: itens - bloqueados, bloqueados }
 /** B7: com bloqueio coletado a barra separa "sem bloqueio" de "Bloqueados"; sem ele (null) mostra só o total, que não é "sem bloqueio". */
@@ -20,11 +20,13 @@ const seriesBarra = (semBloqueio: boolean): SerieBarra[] =>
         { chave: 'bloqueados', rotulo: 'Bloqueados', papel: 'alerta' as const },
       ]
 
-/** Padrão da UX 113 (critério 2): a frase diz "k dos últimos n dias úteis" com os mesmos k e n da linha de baixo; um dia só não vira "em 1 dos 1". */
+/** Padrão da UX 113 (critério 2): a frase diz "k dos últimos n dias úteis" com os mesmos k e n da linha de baixo; um dia só não vira "em 1 dos 1" e nenhum dia não vira "0 dos 0". */
 const fraseDias = ({ k, n }: { k: number; n: number }): string =>
-  n === 1
-    ? `No último dia útil o WIP ficou ${k === 1 ? 'dentro' : 'acima'} do limite.`
-    : `O WIP ficou dentro do limite em ${fmtInteiro(k)} dos últimos ${fmtInteiro(n)} dias úteis.`
+  n === 0
+    ? 'Ainda não há dia útil para comparar com o limite.'
+    : n === 1
+      ? `No último dia útil, os itens em andamento ficaram ${k === 1 ? 'dentro' : 'acima'} do limite.`
+      : `Os itens em andamento ficaram dentro do limite em ${fmtInteiro(k)} dos últimos ${fmtInteiro(n)} dias úteis.`
 
 /** "Alfa", "Alfa e Beta", "Alfa, Beta e Gama". */
 const listaComE = (itens: readonly string[]): string =>
@@ -52,20 +54,20 @@ export function CartaoO1({ filtros }: { filtros: FiltrosFluxo }) {
   const avisoPiso =
     d?.avisoPisoTime && timesPiso.length > 0 ? { ...d.avisoPisoTime, times: timesPiso } : null
   // Com uma equipe (quebra por coluna) a frase fala dela; sem filtro, do recorte.
-  // Com o aviso do piso, a leitura usa o mesmo vocabulário dele ("sem limite de itens em progresso").
+  // Com o aviso do piso, a leitura usa o mesmo vocabulário dele ("sem limite de itens em andamento").
   const SEM_LIMITE =
     semHoras.length > 0 && !avisoPiso
       ? 'Limite não calculado: as horas não chegaram'
       : avisoPiso
         ? d?.porColuna
-          ? 'Sem limite de itens em progresso para esta equipe'
-          : 'Sem limite de itens em progresso para as equipes do recorte'
+          ? 'Sem limite de itens em andamento para esta equipe'
+          : 'Sem limite de itens em andamento para as equipes do recorte'
         : d?.porColuna
           ? 'Sem limite definido para esta equipe'
           : 'Sem limite definido para todas as equipes do recorte'
   const leitura =
     d && h
-      ? `Hoje há ${fmtInteiro(h.total)} ${plural(h.total, 'item', 'itens')} em progresso${temLimite ? ` para um limite de ${fmtInteiro(h.limite)} (${fmtInteiro(h.acimaDoLimite)} acima)` : ''}, ${h.bloqueados === null ? 'bloqueados: sem dado real' : `${fmtInteiro(h.bloqueados)} deles bloqueados`}.${temLimite ? ` ${fraseDias(d.diasDentroDoLimite)}` : ` ${SEM_LIMITE}.`}`
+      ? `Hoje há ${fmtInteiro(h.total)} ${plural(h.total, 'item', 'itens')} em andamento${temLimite ? ` para um limite de ${fmtInteiro(h.limite)} (${fmtInteiro(h.acimaDoLimite)} acima)` : ''}, ${h.bloqueados === null ? 'bloqueados: sem dado real' : `${fmtInteiro(h.bloqueados)} deles bloqueados`}.${temLimite ? ` ${fraseDias(d.diasDentroDoLimite)}` : ` ${SEM_LIMITE}.`}`
       : undefined
   return (
     <CartaoMetrica
@@ -82,10 +84,10 @@ export function CartaoO1({ filtros }: { filtros: FiltrosFluxo }) {
             valor={fmtInteiro(h.total)}
             rotulo={
               temLimite
-                ? `${plural(h.total, 'item', 'itens')} em progresso hoje (limite ${fmtInteiro(h.limite)})`
-                : `${plural(h.total, 'item', 'itens')} em progresso hoje`
+                ? `${plural(h.total, 'item', 'itens')} em andamento hoje (limite ${fmtInteiro(h.limite)})`
+                : `${plural(h.total, 'item', 'itens')} em andamento hoje`
             }
-            textoCompleto={`WIP de hoje: ${fmtInteiro(h.total)} ${plural(h.total, 'item', 'itens')} em progresso${temLimite ? `, limite ${fmtInteiro(h.limite)}` : ''}`}
+            textoCompleto={`Itens em andamento hoje: ${fmtInteiro(h.total)}${temLimite ? `, limite ${fmtInteiro(h.limite)}` : ''}`}
           />
           {semHoras.length > 0 && (
             <AvisoInformativo testid="o1-aviso-sem-horas">
@@ -101,7 +103,7 @@ export function CartaoO1({ filtros }: { filtros: FiltrosFluxo }) {
           )}
           {avisoPiso && (
             <p className="text-sm text-texto-2" data-testid="o1-aviso-piso">
-              {`Sem limite de itens em progresso para ${plural(avisoPiso.times.length, 'a equipe', 'as equipes')} ${listaComE(avisoPiso.times)}: o limite é calculado pelo tamanho da equipe e só vale a partir de ${fmtInteiro(avisoPiso.piso)} ${plural(avisoPiso.piso, 'pessoa', 'pessoas')}.`}
+              {`Sem limite de itens em andamento para ${plural(avisoPiso.times.length, 'a equipe', 'as equipes')} ${listaComE(avisoPiso.times)}: o limite é calculado pelo tamanho da equipe e só vale a partir de ${fmtInteiro(avisoPiso.piso)} ${plural(avisoPiso.piso, 'pessoa', 'pessoas')}.`}
             </p>
           )}
           {temLimite && (
@@ -195,6 +197,11 @@ export function CartaoO1({ filtros }: { filtros: FiltrosFluxo }) {
               />
             </div>
           )}
+          {!semBloqueio && (
+            <p className="text-sm text-texto-2" data-testid="o1-bloqueados-contam">
+              Os bloqueados também contam como itens em andamento.
+            </p>
+          )}
           {semBloqueio && (
             <p className="text-sm text-texto-2" data-testid="o1-bloqueados-sem-dado">
               Bloqueados: sem dado real. O total em andamento e o limite seguem valendo.
@@ -202,17 +209,7 @@ export function CartaoO1({ filtros }: { filtros: FiltrosFluxo }) {
           )}
           {colunaSemBloqueio && (
             <p className="text-sm text-texto-2" data-testid="o1-coluna-sem-bloqueio">
-              Há colunas sem dado real de bloqueio: nelas a barra mostra só o que está em progresso.
-            </p>
-          )}
-          {temLimite && (
-            <p className="text-sm text-texto-2">
-              Dias acima do limite no período:{' '}
-              {fmtInteiro(d.serie.filter((p) => p.acimaDoLimite).length)} (
-              {d.base.janela
-                ? `${fmtData(d.base.janela.inicio)} a ${fmtData(d.base.janela.fim)}`
-                : ''}
-              ).
+              Há colunas sem dado real de bloqueio: nelas a barra mostra só o que está em andamento.
             </p>
           )}
         </div>
