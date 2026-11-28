@@ -239,6 +239,14 @@
                       "filaCresce": {
                         "type": "boolean"
                       },
+                      "situacaoFila": {
+                        "type": "string",
+                        "enum": [
+                          "cresce",
+                          "estavel",
+                          "diminui"
+                        ]
+                      },
                       "saldo": {
                         "type": "number"
                       }
@@ -250,6 +258,7 @@
                       "backlog",
                       "semanasParaZerar",
                       "filaCresce",
+                      "situacaoFila",
                       "saldo"
                     ],
                     "additionalProperties": false
@@ -374,6 +383,14 @@
                       "filaCresce": {
                         "type": "boolean"
                       },
+                      "situacaoFila": {
+                        "type": "string",
+                        "enum": [
+                          "cresce",
+                          "estavel",
+                          "diminui"
+                        ]
+                      },
                       "saldo": {
                         "type": "number"
                       }
@@ -385,6 +402,7 @@
                       "backlog",
                       "semanasParaZerar",
                       "filaCresce",
+                      "situacaoFila",
                       "saldo"
                     ],
                     "additionalProperties": false

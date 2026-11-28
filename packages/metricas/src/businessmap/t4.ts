@@ -63,7 +63,13 @@ export function calcularT4(ctx: ContextoBM, f: FiltrosFluxo): ResultadoT4 {
     const mediaC = completas.length ? somaC / completas.length : 0
     const mediaV = completas.length ? somaV / completas.length : 0
     const est = estatistica(n, periodo, () => {
-      const filaCresce = mediaV <= mediaC
+      // Estado pela soma exata, não pela razão arredondada (A10, K-657 D1): igualdade é estável, não cresce.
+      const situacaoFila =
+        somaC > somaV
+          ? ('cresce' as const)
+          : somaC === somaV
+            ? ('estavel' as const)
+            : ('diminui' as const)
       return {
         chegada: faixa(
           completas.map((l) => l.chegada),
@@ -75,8 +81,9 @@ export function calcularT4(ctx: ContextoBM, f: FiltrosFluxo): ResultadoT4 {
         ),
         razao: somaV === 0 ? null : r2(somaC / somaV),
         backlog,
-        semanasParaZerar: filaCresce ? null : r2(backlog / (mediaV - mediaC)),
-        filaCresce,
+        semanasParaZerar: situacaoFila === 'diminui' ? r2(backlog / (mediaV - mediaC)) : null,
+        filaCresce: situacaoFila === 'cresce',
+        situacaoFila,
         saldo: somaV - somaC,
       }
     })

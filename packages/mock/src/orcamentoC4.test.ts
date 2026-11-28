@@ -86,6 +86,7 @@ const marcacaoPiorCaso = (painel: PainelFluxo): MarcacaoExibicao => ({
           (c) => [c.id, 'painel' as const],
         ),
       ),
+      desabilitar: [],
     },
   },
 })

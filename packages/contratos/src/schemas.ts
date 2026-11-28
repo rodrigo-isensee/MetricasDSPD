@@ -572,9 +572,12 @@ export const resultadoT4 = z.object({
           vazao: faixaSemanal,
           razao: z.number().nullable(),
           backlog: z.number(),
-          /** null quando a fila cresce (vazão <= chegada). */
+          /** null quando a fila não diminui (cresce ou estável). */
           semanasParaZerar: z.number().nullable(),
+          /** Igual a `situacaoFila === 'cresce'` (compatibilidade). */
           filaCresce: z.boolean(),
+          /** Pela soma exata das semanas completas: chegou mais que saiu (cresce), igual (estavel) ou menos (diminui). */
+          situacaoFila: z.enum(['cresce', 'estavel', 'diminui']),
           saldo: z.number(),
         }),
       ),

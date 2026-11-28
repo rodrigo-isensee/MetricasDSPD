@@ -1,0 +1,8 @@
+### Adicionado
+
+- A marcação de exibição ganha `desabilitar`, por painel: a lista dos cartões que somem só da tela, para todos (P1 do pedido 122). A exportação, o Resumo e a faixa "Pede atenção" não mudam (P2), o núcleo pode ser desabilitado (P3) e tudo começa habilitado (P5). Escrita estrita: id de outro painel, da Percepção de valor, desconhecido ou repetido é recusado. Leitura tolerante: id desconhecido ou repetido descarta só a entrada, e o lugar guardado de uma desabilitada fica preservado. Nova função `habilitadaEfetiva(painel, id, marcacao)` ao lado de `lugarEfetivo` (pedido 122, E1.14, lote B1').
+
+### Alterado
+
+- O schema da marcação de exibição passa de `versao: 1` para `versao: 2`, porque o bloco de cada painel ganha `desabilitar` e a 1 já estava publicada na homolog. A leitura aceita a 1 (sem `desabilitar` = tudo habilitado) e devolve a 2; a escrita só aceita a 2. Nenhuma rota, migração ou tela usa a marcação ainda, então nada gravado muda (pedido 122, E1.14).
+- Pacotes @metricas-dspd/contratos, @metricas-dspd/metricas e @metricas-dspd/mock sobem para 0.23.0, os três na mesma versão (ADR 0034): o grupo 0.23.0 leva o K-657 B3 (o valor do T4 ganha `situacaoFila`; com chegada igual à saída nas semanas completas a fila passa a "estável", versão de critério `criterio-2026-11-26-t4-situacao-da-fila`, descrita em `fix-115-t4-situacao-da-fila.md`) e o B1' do pedido 122 (marcação de exibição em `versao: 2` com `desabilitar`, acima). Sobe a versão menor, e não o patch, porque o contrato ganha campo e função; a leitura da marcação na `versao: 1` segue compatível (ADR 0007). O único número publicado que muda é a situação da fila do T4, coberto pela versão de critério do K-657; o B1' não muda número (pedido 121, E1.342; pedido 122, E1.14).
