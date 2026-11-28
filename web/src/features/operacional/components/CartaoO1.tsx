@@ -1,6 +1,6 @@
-import type { FiltrosFluxo } from '@metricas-dspd/contratos'
+import { TEXTO_HORAS_SEM_FONTE, type FiltrosFluxo } from '@metricas-dspd/contratos'
 import { Barras, SerieLinhas, type SerieBarra } from '@/components/charts'
-import { CartaoMetrica, NumeroGrande } from '@/components/ui'
+import { AvisoInformativo, CartaoMetrica, NumeroGrande } from '@/components/ui'
 import { useMetrica } from '@/data'
 import { fmtData, fmtDataCurta, fmtInteiro, fmtPct, plural } from '@/lib/formatar'
 import { LeiaJunto } from '@/features/complementares/LeiaJunto'
@@ -43,16 +43,23 @@ export function CartaoO1({ filtros }: { filtros: FiltrosFluxo }) {
     !semBloqueio && !!d && (d.porColuna ?? d.porTipoColuna).some((c) => c.bloqueados === null)
   const temLimite = !!h && h.limite > 0
   // K-751 (P-K621-1 = 1a): times com menos pessoas que o piso ficam sem limite calculado; o contrato traz só nomes de time e o piso.
-  const avisoPiso = d?.avisoPisoTime && d.avisoPisoTime.times.length > 0 ? d.avisoPisoTime : null
+  // K-754 (A2 = a): time com a fonte de horas vazia não tem número de pessoas conhecido; o aviso dele tem precedência sobre o do piso.
+  const semHoras = d?.semFonteHoras?.times ?? []
+  const timesPiso = (d?.avisoPisoTime?.times ?? []).filter((t) => !semHoras.includes(t))
+  const avisoPiso =
+    d?.avisoPisoTime && timesPiso.length > 0 ? { ...d.avisoPisoTime, times: timesPiso } : null
   // Com uma equipe (quebra por coluna) a frase fala dela; sem filtro, do recorte.
   // Com o aviso do piso, a leitura usa o mesmo vocabulário dele ("sem limite de itens em progresso").
-  const SEM_LIMITE = avisoPiso
-    ? d?.porColuna
-      ? 'Sem limite de itens em progresso para esta equipe'
-      : 'Sem limite de itens em progresso para as equipes do recorte'
-    : d?.porColuna
-      ? 'Sem limite definido para esta equipe'
-      : 'Sem limite definido para todas as equipes do recorte'
+  const SEM_LIMITE =
+    semHoras.length > 0 && !avisoPiso
+      ? 'Limite não calculado: as horas não chegaram'
+      : avisoPiso
+        ? d?.porColuna
+          ? 'Sem limite de itens em progresso para esta equipe'
+          : 'Sem limite de itens em progresso para as equipes do recorte'
+        : d?.porColuna
+          ? 'Sem limite definido para esta equipe'
+          : 'Sem limite definido para todas as equipes do recorte'
   const leitura =
     d && h
       ? `Hoje há ${fmtInteiro(h.total)} ${plural(h.total, 'item', 'itens')} em progresso${temLimite ? ` para um limite de ${fmtInteiro(h.limite)} (${fmtInteiro(h.acimaDoLimite)} acima)` : ''}, ${h.bloqueados === null ? 'bloqueados: sem dado real' : `${fmtInteiro(h.bloqueados)} deles bloqueados`}.${temLimite ? ` Nos últimos ${fmtInteiro(d.diasDentroDoLimite.n)} dias úteis o WIP ficou dentro do limite em ${fmtInteiro(d.diasDentroDoLimite.k)}.` : ` ${SEM_LIMITE}.`}`
@@ -77,6 +84,18 @@ export function CartaoO1({ filtros }: { filtros: FiltrosFluxo }) {
             }
             textoCompleto={`WIP de hoje: ${fmtInteiro(h.total)} ${plural(h.total, 'item', 'itens')} em progresso${temLimite ? `, limite ${fmtInteiro(h.limite)}` : ''}`}
           />
+          {semHoras.length > 0 && (
+            <AvisoInformativo testid="o1-aviso-sem-horas">
+              <p>{TEXTO_HORAS_SEM_FONTE}</p>
+              <ul className="flex flex-col gap-0.5">
+                {semHoras.map((t) => (
+                  <li key={t} data-testid={`o1-sem-horas-${t}`}>
+                    {t}: limite Não calculado
+                  </li>
+                ))}
+              </ul>
+            </AvisoInformativo>
+          )}
           {avisoPiso && (
             <p className="text-sm text-texto-2" data-testid="o1-aviso-piso">
               {`Sem limite de itens em progresso para ${plural(avisoPiso.times.length, 'a equipe', 'as equipes')} ${listaComE(avisoPiso.times)}: o limite é calculado pelo tamanho da equipe e só vale a partir de ${fmtInteiro(avisoPiso.piso)} ${plural(avisoPiso.piso, 'pessoa', 'pessoas')}.`}

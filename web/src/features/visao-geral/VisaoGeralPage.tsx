@@ -7,6 +7,7 @@ import {
   FaixaAtencao,
   SeloCalibracao,
   EstadoSemDadoReal,
+  Icone,
   SeloOrigem,
   StatusMeta,
   TermoDica,
@@ -81,6 +82,25 @@ function StatusIndicador({ i }: { i: Indicador }) {
   return <StatusMeta status={i.status === 'sem-meta' ? 'sem-meta' : i.status} />
 }
 
+const informativo = (i: Indicador) => i.informativo === true
+
+/** K-734: marcador neutro (ícone + texto) e o período; em calibração o selo de calibração tem precedência. */
+function MarcadorInformativo({ i }: { i: Indicador }) {
+  if (useEmCalibracao()(i.codigo)) return <SeloCalibracao testid={`calibracao-${i.codigo}`} />
+  return (
+    <>
+      <span
+        data-testid={`informativo-${i.codigo}`}
+        className="inline-flex items-center gap-1 rounded bg-superficie-2 px-2 py-0.5 font-semibold text-texto-2"
+      >
+        <Icone nome="info" className="size-3.5" />
+        Informativo
+      </span>
+      {i.periodo && <span>{intervalo(i.periodo)}</span>}
+    </>
+  )
+}
+
 const ROTULO_STATUS: Record<
   StatusNivel,
   { status: 'dentro' | 'fora' | 'sem-referencia' | 'sem-meta'; texto: string }
@@ -122,6 +142,13 @@ function CartaoNivel({ n, motivoS1 }: { n: Nivel; motivoS1?: string | undefined 
       : ROTULO_STATUS[n.status]
   const emCalibracao = useEmCalibracao()
   const calibrando = n.indicadores.some((i) => emCalibracao(i.codigo))
+  // K-734: indicador só informativo não entra no corte de 3 nem no status do nível; a regra é por campo, não por nível.
+  const mostrados = [
+    ...n.indicadores.filter((i) => !informativo(i)).slice(0, 3),
+    ...n.indicadores.filter(informativo),
+  ]
+  const soInformativo = mostrados.length > 0 && mostrados.every(informativo)
+  const semDadoEstrategico = n.nivel === 'estrategico' && n.indicadores.length === 0
   return (
     <section
       aria-labelledby={`nivel-${n.nivel}-titulo`}
@@ -136,11 +163,18 @@ function CartaoNivel({ n, motivoS1 }: { n: Nivel; motivoS1?: string | undefined 
         <span className="w-fit">
           <SeloCalibracao testid={`calibracao-nivel-${n.nivel}`} />
         </span>
+      ) : semDadoEstrategico ? null : soInformativo ? (
+        <StatusMeta status="sem-meta" texto="Só informação, sem meta" className="w-fit" />
       ) : (
         <StatusMeta status={st.status} texto={st.texto} className="w-fit" />
       )}
+      {semDadoEstrategico && (
+        <p className="text-sm" data-testid="estrategico-sem-dado">
+          Ainda não há dado do Estratégico para mostrar aqui.
+        </p>
+      )}
       <ul className="flex flex-1 flex-col gap-2 text-sm">
-        {n.indicadores.slice(0, 3).map((i) => (
+        {mostrados.map((i) => (
           <li
             key={i.codigo}
             data-testid={`indicador-${i.codigo}`}
@@ -150,10 +184,16 @@ function CartaoNivel({ n, motivoS1 }: { n: Nivel; motivoS1?: string | undefined 
               {textoIndicador(i)}
               {termoIndicador(i) && <TermoDica id={termoIndicador(i) as string} />}
             </span>
-            <span className="flex flex-wrap items-center gap-x-2 text-xs text-texto-2">
-              <StatusIndicador i={i} />
-              {i.status !== 'insuficiente' && `em ${fmtInteiro(i.base.n)} ${i.base.unidade}`}
-            </span>
+            {!(informativo(i) && i.valor === null) && (
+              <span className="flex flex-wrap items-center gap-x-2 text-xs text-texto-2">
+                {informativo(i) && i.status !== 'insuficiente' ? (
+                  <MarcadorInformativo i={i} />
+                ) : (
+                  <StatusIndicador i={i} />
+                )}
+                {i.status !== 'insuficiente' && `em ${fmtInteiro(i.base.n)} ${i.base.unidade}`}
+              </span>
+            )}
           </li>
         ))}
         {motivoS1 !== undefined && (
@@ -167,6 +207,12 @@ function CartaoNivel({ n, motivoS1 }: { n: Nivel; motivoS1?: string | undefined 
           </li>
         )}
       </ul>
+      {soInformativo && (
+        <p className="text-xs text-texto-2" data-testid="nota-informativo">
+          Estes números são só informação: ainda não há meta combinada para eles. Não comparam
+          equipes nem pessoas.
+        </p>
+      )}
       <p className="text-xs text-texto-2">Fonte: {n.fonte}</p>
       <Link
         to={ROTA_DO_NIVEL[n.nivel]}
@@ -290,14 +336,22 @@ export default function VisaoGeralPage() {
     return <ErroPagina erro="Erro simulado (mock=erro)" onTentarDeNovo={() => undefined} />
   // Antes de saber o que está em calibração, nenhum status é mostrado (some depois = pior que esperar).
   const d = pronta ? q.dados : undefined
+  // K-734: indicador só informativo nunca gera alerta na faixa, mesmo que o contrato traga um.
+  const infoDoNivel = new Set(
+    d?.niveis.flatMap((n) =>
+      n.indicadores.filter(informativo).map((i) => `${n.nivel}:${i.metrica}`),
+    ),
+  )
   const itens: ItemAtencao[] =
-    d?.alertas.map((a) => ({
-      id: `${a.nivel}-${a.codigo}`,
-      texto: `${NOME_DO_NIVEL[a.nivel]}: ${textoAlerta(a)}`,
-      para: destinoAlerta(a),
-      codigo: a.metrica,
-      ...(termoAlerta(a) ? { termo: termoAlerta(a) as string } : {}),
-    })) ?? []
+    d?.alertas
+      .filter((a) => !infoDoNivel.has(`${a.nivel}:${a.metrica}`))
+      .map((a) => ({
+        id: `${a.nivel}-${a.codigo}`,
+        texto: `${NOME_DO_NIVEL[a.nivel]}: ${textoAlerta(a)}`,
+        para: destinoAlerta(a),
+        codigo: a.metrica,
+        ...(termoAlerta(a) ? { termo: termoAlerta(a) as string } : {}),
+      })) ?? []
   const semDado = d?.semDadoReal
   // Parte sem dado real: a faixa nunca afirma "Nada pede atenção"; com todos os níveis sem dado, vira sem-dado-real.
   const estadoDaFaixa: EstadoFaixa = !semDado?.length
