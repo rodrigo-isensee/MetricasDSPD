@@ -13,11 +13,11 @@
     "size": "node scripts/size.mjs",
     "sem-mock": "node scripts/sem-mock.mjs",
     "typecheck": "tsc -b",
-    "test": "TZ=UTC vitest run",
-    "test:paridade": "vitest run --config vitest.paridade.config.ts",
-    "test:watch": "TZ=UTC vitest",
+    "test": "TZ=UTC vitest run --maxWorkers=${VITEST_MAX_WORKERS:-2}",
+    "test:paridade": "vitest run --maxWorkers=${VITEST_MAX_WORKERS:-2} --config vitest.paridade.config.ts",
+    "test:watch": "TZ=UTC vitest --maxWorkers=${VITEST_MAX_WORKERS:-2}",
     "check": "pnpm run typecheck && npm test",
-    "cobertura": "TZ=UTC vitest run --coverage",
+    "cobertura": "TZ=UTC vitest run --maxWorkers=${VITEST_MAX_WORKERS:-2} --coverage",
     "pronto": "pnpm run typecheck && pnpm run cobertura && pnpm run build && pnpm run sem-mock && pnpm run size"
   },
   "dependencies": {
