@@ -13,15 +13,16 @@ const json = (corpo: unknown) =>
   })
 const FLUXO = { equipe: [], tipo: [], sistema: [], periodo: { tipo: '12s' as const } }
 
-describe('contrato atual (0.10.0): estado das coletas', () => {
-  it('o pin do web é o 0.10.0 exato e o instalado é o 0.10.0', () => {
+describe('contrato atual: estado das coletas', () => {
+  it('o pin do web é exato (sem ^ nem ~) e a versão instalada é a mesma do pin, sem número fixo no teste', () => {
     const lido = (c: string) =>
       JSON.parse(readFileSync(c, 'utf8')) as {
         version?: string
         dependencies?: Record<string, string>
       }
-    expect(lido('package.json').dependencies?.['@metricas-dspd/contratos']).toBe('0.10.0')
-    expect(lido('node_modules/@metricas-dspd/contratos/package.json').version).toBe('0.10.0')
+    const pin = lido('package.json').dependencies?.['@metricas-dspd/contratos']
+    expect(pin).toMatch(/^\d+\.\d+\.\d+$/)
+    expect(lido('node_modules/@metricas-dspd/contratos/package.json').version).toBe(pin)
   })
 
   it.each([
@@ -74,7 +75,7 @@ describe('contrato atual (0.10.0): estado das coletas', () => {
   })
 })
 
-describe('contrato atual (0.10.0): O22 com foraDoCalculo', () => {
+describe('contrato atual: O22 com foraDoCalculo', () => {
   it.each([
     ['preenchido', { leituraIncompleta: 3, origemPendente: 2 }],
     ['ausente', undefined],
