@@ -79,14 +79,42 @@ FRONTEIRAS_RAIZ="$TMP/nao-existe" node "$CLI" >/dev/null 2>&1
 rc=$?
 verifica "raiz inexistente sai com 1" "$([ "$rc" -eq 1 ] && echo 0 || echo 1)"
 
-# isenções: arquivo de teste e linha de comentário não contam
-nova iso
-printf 'export const t = Date.now()\n' >"$TMP/iso/$M/a.test.ts"
-printf '// usa Date.now() so no comentario\n/* new Date() */\nexport const u = 1\n' >"$TMP/iso/$M/c.ts"
-roda iso
-rc=$?
-verifica "teste e comentário com global não contam (sai com 0)" "$([ "$rc" -eq 0 ] && echo 0 || echo 1)"
-
+# isenções (K-585 A3): cada uma tem o seu caso, para que tirar uma só derrube um teste
+passa() { # nome: arquivo (relativo à raiz), conteúdo; a árvore precisa sair com 0
+  nova "$1"
+  mkdir -p "$(dirname "$TMP/$1/$2")"
+  printf '%s\n' "$3" >"$TMP/$1/$2"
+  roda "$1"
+  rc=$?
+  verifica "$1 sai com 0" "$([ "$rc" -eq 0 ] && echo 0 || echo 1)"
+}
+passa iso-teste "$M/a.test.ts" 'export const t = Date.now()'
+passa iso-teste-mock packages/mock/src/a.test.ts 'export const t = Math.random()'
+passa iso-linha "$M/c.ts" '// usa Date.now() so no comentario'
+passa iso-bloco-linha "$M/c.ts" '/* new Date() */'
+passa iso-bloco-abre "$M/c.ts" '/* Math.random() mora aqui'
+passa iso-bloco-meio "$M/c.ts" '/*
+ * d.getHours() no meio do bloco
+ */'
+passa iso-codigo-bloco "$M/c.ts" 'export const u = 1 /* Date.now() fora do codigo */'
+passa iso-codigo-linha "$M/c.ts" 'export const u = 1 // Math.random() fora do codigo'
+passa iso-indentado "$M/c.ts" '    // d.getDay() com indentação'
+# a isenção não vaza: código com comentário no fim, ou teste com import cruzado, continua violação
+cai nao-iso-fim "$M/g.ts" 'export const t = Date.now() // hora do sistema' 'g.ts:1'
+cai nao-iso-fim-bloco "$M/g.ts" 'export const t = Date.now() /* hora */' 'g.ts:1'
+cai nao-iso-teste-import "$M/businessmap/x.test.ts" "import { a } from '../acelerato/a'" 'businessmap -> acelerato: packages/metricas/src/businessmap/x.test.ts'
+# E6.720: // e /* dentro de string não são comentário; linha que começa com * e é código (multiplicação) não é comentário
+cai str-url "$M/g.ts" 'export const u = "http://x"; export const t = Date.now()' 'g.ts:1'
+cai str-aspa-simples "$M/g.ts" "export const u = 'a // b'; export const t = Math.random()" 'g.ts:1'
+cai str-bloco "$M/g.ts" 'export const u = "/*"; export const t = Date.now()' 'g.ts:1'
+cai str-crase "$M/g.ts" 'export const u = `http://x`; export const t = Date.now()' 'g.ts:1'
+cai str-escape "$M/g.ts" 'export const u = "a\" // b"; export const t = Date.now()' 'g.ts:1'
+cai multiplicacao "$M/g.ts" 'export const k = 2
+  * Date.now()' 'g.ts:2'
+cai import-apos-url "$M/businessmap/u.ts" "export const u = 'http://x'; import('../acelerato/a')" 'businessmap -> acelerato: packages/metricas/src/businessmap/u.ts'
+# e o comentário de verdade continua isento, também depois de uma string
+passa iso-apos-string "$M/c.ts" 'export const u = "http://x" // Date.now() no comentario'
+passa iso-string-no-bloco "$M/c.ts" '/* "http://x" Date.now() */'
 # globais só valem em metricas e mock: o mesmo código em outro pacote (contratos) não é violação
 nova fora
 mkdir -p "$TMP/fora/packages/contratos/src"

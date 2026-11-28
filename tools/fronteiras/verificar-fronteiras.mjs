@@ -31,13 +31,42 @@ const listar = (dir) =>
         ? [join(dir, e.name)]
         : [],
   )
+// Tira comentários respeitando strings: // e /* dentro de "...", '...' ou `...` não abrem comentário.
+// Mantém as quebras de linha (os números de linha não mudam) e o conteúdo das strings (o import usa).
+// Aspas simples e duplas fecham no fim da linha; crase e bloco de comentário seguem por várias linhas.
+const semComentarios = (t) => {
+  let saida = ''
+  let aspa = null
+  let bloco = false
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i]
+    const d = t[i + 1]
+    if (bloco) {
+      if (c === '*' && d === '/') {
+        bloco = false
+        i++
+      } else if (c === '\n') saida += c
+    } else if (aspa) {
+      saida += c
+      if (c === '\\' && d !== undefined && d !== '\n') saida += t[++i]
+      else if (c === aspa || (c === '\n' && aspa !== '`')) aspa = null
+    } else if (c === '/' && d === '/') {
+      while (i < t.length && t[i] !== '\n') i++
+      saida += '\n'
+    } else if (c === '/' && d === '*') {
+      bloco = true
+      i++
+    } else {
+      if (c === '"' || c === "'" || c === '`') aspa = c
+      saida += c
+    }
+  }
+  return saida
+}
 const importsDe = (t) =>
-  [
-    ...t
-      .replace(/\/\*[\s\S]*?\*\//g, '')
-      .replace(/^\s*\/\/.*$/gm, '')
-      .matchAll(/(?:from\s*|import\s*\(\s*|import\s+)["']([^"']+)["']/g),
-  ].map((m) => m[1])
+  [...semComentarios(t).matchAll(/(?:from\s*|import\s*\(\s*|import\s+)["']([^"']+)["']/g)].map(
+    (m) => m[1],
+  )
 
 const violacoes = []
 const proibidos =
@@ -61,11 +90,9 @@ for (const { nome, src } of pacotes)
           violacoes.push(`${lado} -> ${outro}: ${rel} importa "${spec}"`)
       }
     if (/\.test\.ts$/.test(arq) || !comGlobais.includes(nome)) continue
+    const codigo = semComentarios(texto).split('\n')
     texto.split('\n').forEach((l, i) => {
-      if (
-        !/^\s*(\*|\/\*)/.test(l) &&
-        proibidos.test(l.replace(/\/\/.*$/, '').replace(/\/\*.*?\*\//g, ''))
-      )
+      if (proibidos.test(codigo[i] ?? ''))
         violacoes.push(`global proibido: ${rel}:${i + 1}  ${l.trim()}`)
     })
   }
