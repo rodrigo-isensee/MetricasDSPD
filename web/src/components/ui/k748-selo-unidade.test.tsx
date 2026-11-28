@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { AmostraInsuficiente, BadgeBase, CelulaInsuficiente } from '.'
+import { contagemDaAmostra } from './BadgeBase'
 
 const janela = { inicio: '2026-07-18', fim: '2026-10-09' }
 const selo = (n: number, unidade: string, extra = {}) => ({ n, unidade, janela, ...extra })
@@ -31,14 +32,14 @@ describe('K-748: o selo de amostra pequena diz a unidade da base', () => {
     }
   })
 
-  it('CA-3: unidade fora da lista segue como veio', () => {
+  it('CA-3 e D3 CA-16: frase fora da tabela com n = 1 vai entre parênteses', () => {
     render(<BadgeBase base={selo(1, 'bugs por card')} variante="insuficiente" data-testid="s" />)
-    expect(screen.getByTestId('s')).toHaveTextContent('Amostra pequena: 1 bugs por card')
+    expect(screen.getByTestId('s')).toHaveTextContent('Amostra pequena: 1 (bugs por card)')
   })
 
-  it('CA-3: unidade fora da lista terminada em s e n = 1 não perde a letra', () => {
+  it('D3 CA-16: dias úteis com n = 1 vai entre parênteses', () => {
     render(<BadgeBase base={selo(1, 'dias úteis')} variante="insuficiente" data-testid="s" />)
-    expect(screen.getByTestId('s')).toHaveTextContent('Amostra pequena: 1 dias úteis')
+    expect(screen.getByTestId('s')).toHaveTextContent('Amostra pequena: 1 (dias úteis)')
   })
 
   it('unidade ausente: só o número, sem palavra inventada', () => {
@@ -105,7 +106,7 @@ describe('K-748: o selo de amostra pequena diz a unidade da base', () => {
 
   it('UX A1: o parágrafo do bloco usa a unidade, sem itens solto', () => {
     render(<AmostraInsuficiente n={7} unidade="bugs" codigo="O15" oQue="percentis" />)
-    expect(screen.getByText(/com tão poucos bugs, mudaria/)).toBeInTheDocument()
+    expect(screen.getByText(/com amostra tão pequena, mudaria/)).toBeInTheDocument()
     expect(screen.getByTestId('amostra-insuficiente-O15').textContent).not.toMatch(/itens/)
   })
 
@@ -136,12 +137,65 @@ describe('K-748: o selo de amostra pequena diz a unidade da base', () => {
       />,
     )
     const lenta = screen.getByTestId('amostra-insuficiente-E1')
-    expect(lenta).toHaveTextContent('Foram concluídos 2 frentes')
-    expect(lenta).toHaveTextContent('Cada frente concluído')
+    expect(lenta).toHaveTextContent('Foram concluídas 2 frentes')
+    expect(lenta).toHaveTextContent('Cada frente concluída')
     expect(lenta).toHaveTextContent('Outra ação')
     rerender(<AmostraInsuficiente n={5} unidade="bugs" />)
     const padrao = screen.getByTestId('amostra-insuficiente')
     expect(padrao).toHaveTextContent('Esta estatística: ainda sem valor calculado')
-    expect(padrao).toHaveTextContent('Esta classe tem poucos bugs mesmo sem filtros.')
+    expect(padrao).toHaveTextContent('Mesmo sem filtros, a amostra desta classe é pequena.')
+  })
+
+  it('E6.669: unidade feminina e em frase não ganham adjetivo que discorda (sem "poucos")', () => {
+    const { rerender } = render(<AmostraInsuficiente n={7} unidade="entregas" codigo="O21" />)
+    const txt = () => screen.getByTestId('amostra-insuficiente-O21').textContent
+    expect(txt()).toContain('com amostra tão pequena')
+    expect(txt()).not.toMatch(/poucos/)
+    rerender(<AmostraInsuficiente n={1} unidade="itens concluídos" codigo="O21" />)
+    expect(txt()).toContain('Aqui há 1 item concluído.')
+    expect(txt()).not.toMatch(/poucos/)
+    rerender(<AmostraInsuficiente n={1} unidade="demandas com time informado" codigo="O21" />)
+    expect(txt()).toContain('Aqui há 1 (demandas com time informado).')
+    rerender(<AmostraInsuficiente n={4} unidade="demandas" codigo="O21" />)
+    expect(screen.getByText(/Mesmo sem filtros, a amostra/)).toBeInTheDocument()
+  })
+
+  it('D3 CA-18: variante lenta com n = 1 diz "Foi concluído 1 projeto" e "Foi concluída 1 frente"', () => {
+    const { rerender } = render(<AmostraInsuficiente n={1} variante="lenta" codigo="E1" />)
+    expect(screen.getByTestId('amostra-insuficiente-E1')).toHaveTextContent(
+      'Foi concluído 1 projeto nas últimas',
+    )
+    rerender(<AmostraInsuficiente n={1} variante="lenta" entidade="frentes" codigo="E1" />)
+    expect(screen.getByTestId('amostra-insuficiente-E1')).toHaveTextContent(
+      'Foi concluída 1 frente nas últimas',
+    )
+  })
+
+  it.each([
+    ['itens concluídos', '1 item concluído', '12 itens concluídos'],
+    [
+      'projetos iniciados e não concluídos',
+      '1 projeto iniciado e não concluído',
+      '12 projetos iniciados e não concluídos',
+    ],
+    [
+      'bloqueios encerrados esperando fornecedor',
+      '1 bloqueio encerrado esperando fornecedor',
+      '12 bloqueios encerrados esperando fornecedor',
+    ],
+    ['bugs no estoque', '1 bug no estoque', '12 bugs no estoque'],
+  ])('D3 CA-14/15/17: "%s" no singular, plural e na linha de base', (unidade, um, doze) => {
+    expect(contagemDaAmostra(1, unidade)).toBe(um)
+    expect(contagemDaAmostra(12, unidade)).toBe(doze)
+    expect(contagemDaAmostra(0, unidade)).toBe(`0 ${unidade}`)
+    const { rerender } = render(<BadgeBase base={{ n: 1, unidade, janela: null }} />)
+    expect(screen.getByText(`Base: ${um}`)).toBeInTheDocument()
+    rerender(<BadgeBase base={{ n: 12, unidade, janela: null }} />)
+    expect(screen.getByText(`Base: ${doze}`)).toBeInTheDocument()
+  })
+
+  it('D3 CA-16: frase fora da tabela com n = 1 sai entre parênteses, nunca o plural colado', () => {
+    expect(contagemDaAmostra(1, 'chamados P1')).toBe('1 (chamados P1)')
+    expect(contagemDaAmostra(12, 'chamados P1')).toBe('12 chamados P1')
   })
 })
