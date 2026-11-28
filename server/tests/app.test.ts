@@ -190,12 +190,12 @@ describe('LGPD: nenhuma rota expõe dado por pessoa', () => {
     const termo = TERMOS_DE_PESSOA;
     const rotas = Object.keys(app.swagger().paths ?? {});
     for (const r of rotas) expect(r).not.toMatch(termo);
-    const corpos = [
-      (await app.inject('/api/v1/filtros/businessmap')).body,
-      (await app.inject('/api/v1/filtros/acelerato')).body,
-      (await app.inject('/api/v1/referencia')).body,
-    ].join('');
-    expect(termosDePessoaNoTexto(corpos)).toEqual([]);
+    const corpos: [string, string][] = [
+      ['/api/v1/filtros/{dominio}', (await app.inject('/api/v1/filtros/businessmap')).body],
+      ['/api/v1/filtros/{dominio}', (await app.inject('/api/v1/filtros/acelerato')).body],
+      ['/api/v1/referencia', (await app.inject('/api/v1/referencia')).body],
+    ];
+    for (const [rota, corpo] of corpos) expect(termosDePessoaNoTexto(corpo, rota), rota).toEqual([]);
   });
 });
 
