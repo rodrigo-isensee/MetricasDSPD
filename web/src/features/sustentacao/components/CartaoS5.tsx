@@ -1,16 +1,16 @@
 import type { FiltrosSustentacao } from '@metricas-dspd/contratos'
 import { entradaDoCatalogo } from '@/content/catalogo-metricas'
-import { useMetrica } from '@/data'
 import { fmtInteiro, fmtPct } from '@/lib/formatar'
 import { NOTAS_SUSTENTACAO } from '../notas'
 import { CartaoMotivos } from './CartaoMotivos'
 import { NotaForaDoFluxo } from './comuns'
+import { useMetricaDoCartao } from '@/features/painel/useMetricaDoCartao'
 
 const FOCO = 'Sem conhecimento técnico no N1'
 
 export function CartaoS5({ filtros }: { filtros: FiltrosSustentacao }) {
   const m = entradaDoCatalogo('S5')
-  const q = useMetrica('S5', filtros)
+  const q = useMetricaDoCartao('S5', filtros)
   const d = q.dados
   const dois = d?.motivos.slice(0, 2)
   const leitura = d

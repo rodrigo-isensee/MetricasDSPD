@@ -9,11 +9,11 @@ import {
   celula,
 } from '@/components/ui'
 import { LegendaPercentis } from '@/components/ui/LegendaPercentis'
-import { useMetrica } from '@/data'
 import { fmtDiasUteis, fmtInteiro, plural } from '@/lib/formatar'
 import { NOTAS_TATICO } from '../notas'
 import { rotulosDeProjetos } from '../rotuloProjeto'
 import { propsCartao } from '@/features/painel/propsCartao'
+import { useMetricaDoCartao } from '@/features/painel/useMetricaDoCartao'
 
 /** `projetoId` da linha das frentes sem projeto (docs/architecture/118-varredura-de-sentido.md). */
 const PROJETO_NAO_IDENTIFICADO = 'Projeto não identificado'
@@ -22,7 +22,7 @@ const ehSemProjeto = (p: { projetoId: string; projeto: string }) =>
   p.projetoId === SEM_PROJETO || p.projeto === 'Sem projeto'
 
 export function CartaoT7({ filtros }: { filtros: FiltrosFluxo }) {
-  const q = useMetrica('T7', filtros)
+  const q = useMetricaDoCartao('T7', filtros)
   const d = q.dados
   const ref = d?.referencia
   const hist = d?.histograma

@@ -1,11 +1,11 @@
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { CartaoMetrica, RegiaoRolavel } from '@/components/ui'
-import { useMetrica } from '@/data'
 import { fmtInteiro, fmtPct } from '@/lib/formatar'
 import { NOTAS_TATICO } from '../notas'
 import { rotulosDeProjetos } from '../rotuloProjeto'
 import { propsCartao } from '@/features/painel/propsCartao'
 import { LeiaJunto } from '@/features/complementares/LeiaJunto'
+import { useMetricaDoCartao } from '@/features/painel/useMetricaDoCartao'
 
 const ESTILOS = {
   concluidas: { background: 'var(--serie-1)' },
@@ -20,7 +20,7 @@ const ESTILOS = {
 } as const
 
 export function CartaoT9({ filtros }: { filtros: FiltrosFluxo }) {
-  const q = useMetrica('T9', filtros)
+  const q = useMetricaDoCartao('T9', filtros)
   const d = q.dados
   // Ordem padrão da spec: maior crescimento de escopo (é por projeto, não por pessoa).
   const projetos = d

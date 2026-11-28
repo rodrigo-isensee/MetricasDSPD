@@ -13,11 +13,12 @@ import {
 import type { FiltrosFluxo, FiltrosSustentacao, ResultadoEI } from '@metricas-dspd/contratos'
 import type { FiltroCartaoChave, LeituraParte } from '@/components/ui/CartaoMetrica'
 import { entradaDoCatalogo } from '@/content/catalogo-metricas'
-import { useMetrica, type MetricaQuery } from '@/data'
+import { type MetricaQuery } from '@/data'
 import { useParametroLocal } from '@/features/filtros'
 import { aplicaveisDe } from '@/features/painel/propsCartao'
 import { fmtDiasUteis, fmtInteiro, fmtMes, fmtNumero, fmtPct } from '@/lib/formatar'
 import { NOTAS_EI } from '../notas'
+import { useMetricaDoCartao } from '@/features/painel/useMetricaDoCartao'
 
 /** A evolução tem a própria tabela equivalente: testid `tabela-EI-FL1-evolucao`, sem repetir o do par. */
 function ComTabelaPropria({ codigo, children }: { codigo: string; children: ReactNode }) {
@@ -413,7 +414,7 @@ export function CartaoEIFL1({
   return (
     <CartaoEI
       nivel="FL1"
-      q={useMetrica('EI_FL1', filtros)}
+      q={useMetricaDoCartao('EI_FL1', filtros)}
       aplicaveis={aplicaveisDe('EI_FL1')}
       periodo={filtros.periodo}
       {...p}
@@ -427,7 +428,7 @@ export function CartaoEIFL2({
   return (
     <CartaoEI
       nivel="FL2"
-      q={useMetrica('EI_FL2', filtros)}
+      q={useMetricaDoCartao('EI_FL2', filtros)}
       aplicaveis={aplicaveisDe('EI_FL2')}
       periodo={filtros.periodo}
       {...p}
@@ -441,7 +442,7 @@ export function CartaoEIFL3({
   return (
     <CartaoEI
       nivel="FL3"
-      q={useMetrica('EI_FL3', filtros)}
+      q={useMetricaDoCartao('EI_FL3', filtros)}
       aplicaveis={aplicaveisDe('EI_FL3')}
       periodo={filtros.periodo}
       {...p}
@@ -454,6 +455,11 @@ export function CartaoEISust({
   ...p
 }: { filtros: FiltrosSustentacao } & Omit<Props, 'nivel' | 'q' | 'periodo' | 'aplicaveis'>) {
   return (
-    <CartaoEI nivel="SUST" q={useMetrica('EI_SUST', filtros)} periodo={filtros.periodo} {...p} />
+    <CartaoEI
+      nivel="SUST"
+      q={useMetricaDoCartao('EI_SUST', filtros)}
+      periodo={filtros.periodo}
+      {...p}
+    />
   )
 }

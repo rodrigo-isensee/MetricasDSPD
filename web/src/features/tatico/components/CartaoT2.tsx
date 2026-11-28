@@ -8,14 +8,14 @@ import {
   SeloAmostraPequena,
   StatusMeta,
 } from '@/components/ui'
-import { useMetrica } from '@/data'
 import { fmtData, fmtDiasUteis, fmtInteiro, fmtPct } from '@/lib/formatar'
 import { META_ADERENCIA_SLE_PCT } from '@metricas-dspd/contratos'
 import { LeiaJunto } from '@/features/complementares/LeiaJunto'
 import { NOTAS_TATICO } from '../notas'
 import { propsCartao } from '@/features/painel/propsCartao'
+import { useMetricaDoCartao } from '@/features/painel/useMetricaDoCartao'
 
-type Classe = NonNullable<ReturnType<typeof useMetrica<'T2'>>['dados']>['classes'][number]
+type Classe = NonNullable<ReturnType<typeof useMetricaDoCartao<'T2'>>['dados']>['classes'][number]
 const valorDe = (c: Classe) => {
   const t = c.dentroDoSle
   if (!t || t.n < 1 || t.pct === undefined) return null
@@ -32,7 +32,7 @@ const statusDe = (c: Classe) =>
 const ETAPAS = ['Fila', 'Espera', 'Execução', 'Homologação'] as const
 
 export function CartaoT2({ filtros }: { filtros: FiltrosFluxo }) {
-  const q = useMetrica('T2', filtros)
+  const q = useMetricaDoCartao('T2', filtros)
   const d = q.dados
   const classes = d?.classes ?? []
   // Decisão 11a: o valor aparece a partir de 1 item, com o selo de amostra pequena; quem manda o valor é o servidor.

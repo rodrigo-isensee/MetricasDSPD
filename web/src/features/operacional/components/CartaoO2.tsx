@@ -21,7 +21,6 @@ import {
   textoMotivo,
 } from '@/components/ui'
 import { LegendaPercentis } from '@/components/ui/LegendaPercentis'
-import { useMetrica } from '@/data'
 import { useParametroLocal } from '@/features/filtros'
 import {
   fmtDiasUteis,
@@ -33,6 +32,7 @@ import {
 } from '@/lib/formatar'
 import { NOTAS_OPERACIONAL } from '../notas'
 import { propsCartao, slug } from '@/features/painel/propsCartao'
+import { useMetricaDoCartao } from '@/features/painel/useMetricaDoCartao'
 
 const VALORES = TIPOS_CARD.map(slug)
 const SITUACAO: Record<string, ReactNode> = {
@@ -59,7 +59,7 @@ type Ordem = 'idade' | 'parado'
 
 /** O2: idade do WIP. Pontos do tipo escolhido contra as linhas de percentil do tipo; a lista traz todos os tipos. */
 export function CartaoO2({ filtros }: { filtros: FiltrosFluxo }) {
-  const q = useMetrica('O2', filtros)
+  const q = useMetricaDoCartao('O2', filtros)
   const d = q.dados
   const sugerido = slug(d?.tipoSugerido ?? d?.tipos[0]?.tipo ?? TIPOS_CARD[0])
   const [aba, setAba] = useParametroLocal('o2', VALORES, sugerido)

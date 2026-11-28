@@ -8,15 +8,15 @@ import {
   celula,
   textoMotivo,
 } from '@/components/ui'
-import { useMetrica } from '@/data'
 import { fmtDiasUteis, fmtInteiro, fmtNumero, plural } from '@/lib/formatar'
 import { NOTAS_OPERACIONAL } from '../notas'
 import { LeiaJunto } from '@/features/complementares/LeiaJunto'
 import { propsCartao } from '@/features/painel/propsCartao'
+import { useMetricaDoCartao } from '@/features/painel/useMetricaDoCartao'
 
 /** Bloqueados agora: lista (sem responsável), do mais antigo ao mais novo. Zero bloqueados é sucesso, não "vazio". */
 export function CartaoBloqueados({ filtros }: { filtros: FiltrosFluxo }) {
-  const q = useMetrica('BLOQUEADOS', filtros)
+  const q = useMetricaDoCartao('BLOQUEADOS', filtros)
   const d = q.dados
   const itens = d
     ? [...d.itens].sort((a, b) => b.bloqueadoHaDiasUteis - a.bloqueadoHaDiasUteis)

@@ -1,9 +1,9 @@
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { CartaoMetrica, RegiaoRolavel } from '@/components/ui'
-import { useMetrica } from '@/data'
 import { propsCartao } from '@/features/painel/propsCartao'
 import { fmtInteiro, fmtPct } from '@/lib/formatar'
 import { NOTAS_ESTRATEGICO } from '../notas'
+import { useMetricaDoCartao } from '@/features/painel/useMetricaDoCartao'
 
 const TETO = 150
 
@@ -26,7 +26,7 @@ function BarraAtingimento({ pct }: { pct: number }) {
 }
 
 export function CartaoE3({ filtros }: { filtros: FiltrosFluxo }) {
-  const q = useMetrica('E3', filtros)
+  const q = useMetricaDoCartao('E3', filtros)
   const d = q.dados
   // Sem ficha primeiro (é o que pede ação); depois pelo nome (ordem neutra).
   const lista = d

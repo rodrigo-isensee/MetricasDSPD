@@ -13,6 +13,8 @@ export function FaixaOcultas() {
   const ocultas = p.cartoes.filter((c) => p.ocultos.has(c.id))
   // Com os marcadores escondidos a faixa é a única marca na tela: traz o nome (UX A4 do K-445) e diz por que não há marcador.
   const escondidos = p.marcadoresVisiveis === false
+  // B-122-2: "N de M" conta o núcleo; com complementar oculta a faixa diz os dois grupos, para não contradizer "N ocultas".
+  const complementarOculta = p.complementaresVisiveis < p.complementaresTotal
   const ids = ocultas.map((c) => nomeComCodigo(c.rotulo, c.codigo))
   return (
     <>
@@ -26,7 +28,9 @@ export function FaixaOcultas() {
           {ids.join(', ')}
         </span>
         <span className="text-texto-2" data-testid="faixa-visiveis">
-          {p.visiveis} de {p.total} métricas visíveis
+          {complementarOculta
+            ? `${p.visiveis} de ${p.total} do núcleo e ${p.complementaresVisiveis} de ${p.complementaresTotal} complementares visíveis`
+            : `${p.visiveis} de ${p.total} do núcleo visíveis`}
         </span>
         {escondidos && (
           <span className="text-texto-2">

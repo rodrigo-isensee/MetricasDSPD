@@ -2,15 +2,15 @@ import { useState } from 'react'
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { Barras } from '@/components/charts'
 import { AmostraInsuficiente, CartaoMetrica, contagemDaAmostra, Dica } from '@/components/ui'
-import { useMetrica } from '@/data'
 import { fmtInteiro, fmtPct } from '@/lib/formatar'
 import { NOTAS_TATICO } from '../notas'
 import { propsCartao } from '@/features/painel/propsCartao'
+import { useMetricaDoCartao } from '@/features/painel/useMetricaDoCartao'
 
 type Contagem = 'itens' | 'tempo'
 
 export function CartaoT3({ filtros }: { filtros: FiltrosFluxo }) {
-  const q = useMetrica('T3', filtros)
+  const q = useMetricaDoCartao('T3', filtros)
   const [contagem, setContagem] = useState<Contagem>('itens')
   const d = q.dados
   const ok = d?.status === 'ok'

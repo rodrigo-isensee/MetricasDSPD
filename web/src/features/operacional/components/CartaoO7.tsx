@@ -1,18 +1,18 @@
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { Barras, marcaDoTipo, marcasDosTipos } from '@/components/charts'
 import { CartaoMetrica, Icone, TabelaDados, celula } from '@/components/ui'
-import { useMetrica } from '@/data'
 import { diffDias, fmtInteiro, fmtMes } from '@/lib/formatar'
 import { LeiaJunto } from '@/features/complementares/LeiaJunto'
 import { NOTAS_OPERACIONAL } from '../notas'
 import { OUTROS_TIPOS, agruparTipos, notaOutrosTipos } from '../tiposOutros'
 import { propsCartao } from '@/features/painel/propsCartao'
+import { useMetricaDoCartao } from '@/features/painel/useMetricaDoCartao'
 
 const SITUACAO = { cresce: 'A fila cresce', estavel: 'Estável', diminui: 'A fila diminui' } as const
 
 /** O7: entrada x saída por tipo, um gráfico só, entrada e saída por mês lado a lado, empilhadas por tipo. Saldo acumulado conforme a decisão F4 (calculado na biblioteca). */
 export function CartaoO7({ filtros }: { filtros: FiltrosFluxo }) {
-  const q = useMetrica('O7', filtros)
+  const q = useMetricaDoCartao('O7', filtros)
   const d = q.dados
   const p = filtros.periodo
   // O cartão mostra no mínimo 6 meses; avisa quando o período escolhido é menor.

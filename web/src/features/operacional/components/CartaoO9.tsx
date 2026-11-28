@@ -9,7 +9,6 @@ import {
   TabelaDados,
   contagemDaAmostra,
 } from '@/components/ui'
-import { useMetrica } from '@/data'
 import { useParametroLocal } from '@/features/filtros'
 import { fmtMes } from '@/lib/formatar'
 import { LeiaJunto } from '@/features/complementares/LeiaJunto'
@@ -25,6 +24,7 @@ import {
   mesEmAndamento,
 } from '../tempo'
 import { propsCartao, slug } from '@/features/painel/propsCartao'
+import { useMetricaDoCartao } from '@/features/painel/useMetricaDoCartao'
 
 const VALORES = TIPOS_CARD.map(slug)
 const RELOGIOS = [
@@ -62,7 +62,7 @@ const nivelP50 = rotuloDoNivel('p50').replace(/^./, (l) => l.toLowerCase())
 
 /** O9: os três relógios, UM tipo por vez, mesma escala. Percentis e histogramas só com 20 itens ou mais. */
 export function CartaoO9({ filtros }: { filtros: FiltrosFluxo }) {
-  const q = useMetrica('O9', filtros)
+  const q = useMetricaDoCartao('O9', filtros)
   const d = q.dados
   const maior = d ? [...d.classes].sort((a, b) => b.n - a.n)[0]?.tipo : undefined
   const [aba, setAba] = useParametroLocal('o9', VALORES, slug(maior ?? TIPOS_CARD[0]))

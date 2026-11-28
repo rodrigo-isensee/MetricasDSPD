@@ -12,7 +12,6 @@ import {
   contagemDaAmostra,
 } from '@/components/ui'
 import { NIVEIS_PERCENTIL, fraseDeCada100, leituraPercentil } from '@/content/termos-base'
-import { useMetrica } from '@/data'
 import { useParametroLocal } from '@/features/filtros'
 import { fmtData, fmtDataCurta, fmtInteiro } from '@/lib/formatar'
 import { NOTAS_OPERACIONAL } from '../notas'
@@ -21,6 +20,7 @@ import { propsCartao, slug } from '@/features/painel/propsCartao'
 import { LeiaJunto } from '@/features/complementares/LeiaJunto'
 import { tipoPredominante } from '../resumo/modelo'
 import { HistogramaO3 } from './HistogramaO3'
+import { useMetricaDoCartao } from '@/features/painel/useMetricaDoCartao'
 
 const VALORES = TIPOS_CARD.map(slug)
 const unidadeDias = (n: number) => (valorExibidoTempo(n) === 1 ? 'dia útil' : 'dias úteis')
@@ -36,7 +36,7 @@ const textoVariacao = (anterior: number, atual: number): string => {
 
 /** O3: tempo de ciclo, UM tipo por vez. Com 20 itens ou mais, percentis normais; de 1 a 19, só com o valor do servidor e o selo de amostra pequena; sem valor, o aviso. Média nunca é exibida. */
 export function CartaoO3({ filtros }: { filtros: FiltrosFluxo }) {
-  const q = useMetrica('O3', filtros)
+  const q = useMetricaDoCartao('O3', filtros)
   const d = q.dados
   const maior = d ? tipoPredominante(d)?.tipo : undefined
   const [aba, setAba] = useParametroLocal('o3', VALORES, slug(maior ?? TIPOS_CARD[0]))

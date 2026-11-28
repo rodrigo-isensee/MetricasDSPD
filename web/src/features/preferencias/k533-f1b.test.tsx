@@ -62,12 +62,12 @@ describe('K-533 F1b', () => {
     expect(botao.className).not.toContain('ml-2')
   })
 
-  it('F1b-CA-4: o resumo "N de M métricas visíveis" aparece em texto na faixa, só com o núcleo, e o da seção em cada título', async () => {
+  it('F1b-CA-4: o resumo "N de M do núcleo visíveis" aparece em texto na faixa, e o da seção em cada título', async () => {
     guardar(['o3'])
     renderizarApp('/operacional?cadencia=semanal')
     const faixa = await screen.findByTestId('faixa-ocultas')
     expect(within(faixa).getByTestId('faixa-visiveis')).toHaveTextContent(
-      '11 de 12 métricas visíveis',
+      '11 de 12 do núcleo visíveis',
     )
     const resumos = screen.getAllByTestId('resumo-visiveis').map((e) => e.textContent)
     // Só a seção do O3 (2 métricas, 1 oculta) tem resumo: "N de M" com os números, não só o formato.

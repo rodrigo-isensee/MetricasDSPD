@@ -7,11 +7,11 @@ import {
   SeloAmostraPequena,
   useMarcarSemDadoReal,
 } from '@/components/ui'
-import { useMetrica } from '@/data'
 import { fmtInteiro, fmtMes, fmtPct, plural } from '@/lib/formatar'
 import { NOTAS_OPERACIONAL } from '../notas'
 import { VerOsCards } from './VerOsCards'
 import { propsCartao, textoTaxa } from '@/features/painel/propsCartao'
+import { useMetricaDoCartao } from '@/features/painel/useMetricaDoCartao'
 
 type Taxa = { status: 'ok' | 'insuficiente'; k: number; n: number; pct?: number }
 
@@ -34,7 +34,7 @@ const textoMes = (t: Taxa) =>
  * a parte vem nula com o motivo: "Sem dado real" no lugar do número, uma série só de vencidos, nunca 0. % só com 20 acordos no mês; abaixo, "k de n".
  */
 export function CartaoO12({ filtros }: { filtros: FiltrosFluxo }) {
-  const q = useMetrica('O12', filtros)
+  const q = useMetricaDoCartao('O12', filtros)
   const d = q.dados
   const t = d?.totais
   const semResponsabilidade = d?.vencidosCausaInterna === null

@@ -10,12 +10,12 @@ import {
   TabelaDados,
   useCartaoVisivel,
 } from '@/components/ui'
-import { useMetrica } from '@/data'
 import { useParametroLocal } from '@/features/filtros/useParametroLocal'
 import { fmtDiasUteis, fmtNumero, fmtPct, textoJanela } from '@/lib/formatar'
 import { NOTAS_TATICO } from '../notas'
 import { propsCartao, slug } from '@/features/painel/propsCartao'
 import { LeiaJunto } from '@/features/complementares/LeiaJunto'
+import { useMetricaDoCartao } from '@/features/painel/useMetricaDoCartao'
 
 /** Bloco do lead time e a chave correspondente no DTO. */
 const BLOCOS = [
@@ -35,7 +35,7 @@ const VALORES = NIVEIS_PRIORIDADE_BM.map(slug)
 
 export function CartaoT1({ filtros }: { filtros: FiltrosFluxo }) {
   const t4Visivel = useCartaoVisivel('t4')
-  const q = useMetrica('T1', filtros)
+  const q = useMetricaDoCartao('T1', filtros)
   const d = q.dados
   const [aba, setAba] = useParametroLocal('t1', VALORES, 'media')
   const classes = d?.classes ?? []

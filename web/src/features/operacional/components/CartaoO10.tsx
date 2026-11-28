@@ -8,7 +8,6 @@ import {
   SeloAmostraPequena,
   contagemDaAmostra,
 } from '@/components/ui'
-import { useMetrica } from '@/data'
 import { useParametroLocal } from '@/features/filtros'
 import { fmtData, fmtInteiro, fmtMes, plural } from '@/lib/formatar'
 import { NOTAS_OPERACIONAL } from '../notas'
@@ -16,6 +15,7 @@ import { mesEmAndamento } from '../tempo'
 import { propsCartao, slug } from '@/features/painel/propsCartao'
 import { VerOsCards } from './VerOsCards'
 import { LeiaJunto } from '@/features/complementares/LeiaJunto'
+import { useMetricaDoCartao } from '@/features/painel/useMetricaDoCartao'
 
 const VALORES = TIPOS_CARD.map(slug)
 
@@ -27,7 +27,7 @@ function baseSoDoTime(base: BaseAmostral): BaseAmostral {
 
 /** O10: envelhecimento do backlog (dias corridos). O contador ">180 dias" é contagem e fica com n<20; histogramas e evolução somem. */
 export function CartaoO10({ filtros }: { filtros: FiltrosFluxo }) {
-  const q = useMetrica('O10', filtros)
+  const q = useMetricaDoCartao('O10', filtros)
   const d = q.dados
   const [aba, setAba] = useParametroLocal('o10', VALORES, slug(TIPOS_CARD[0]))
   const evo = d?.evolucao.find((e) => slug(e.tipo) === aba)
