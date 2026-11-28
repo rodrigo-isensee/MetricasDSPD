@@ -301,7 +301,7 @@ describe('L11: T1, T6, T8 e T15 com 1 a 19 itens', () => {
     })
     const c = await abrir('T1', <CartaoT1 filtros={FILTROS_FLUXO} />, fonte)
     expect((await within(c).findAllByTestId('selo-amostra-pequena'))[0]).toHaveTextContent(
-      'Amostra pequena: 6 itens',
+      'Amostra pequena: 6 demandas entregues',
     )
     expect(c).not.toHaveTextContent('sem barra')
     expect(c.textContent).toMatch(/amostra pequena: 6 demandas entregues/)

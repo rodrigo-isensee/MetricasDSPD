@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { leituraS12 } from './sustentacao'
 
 type Entrada = Parameters<typeof leituraS12>[0]
-const base = (excecaoSla: unknown) => ({ excecaoSla }) as unknown as Entrada
+const base = (excecaoSla: unknown) => ({ excecaoSla, meses: [] }) as unknown as Entrada
 
 describe('leituraS12', () => {
   it('com exceção de SLA nula mostra "sem dado" e nunca 0%', () => {

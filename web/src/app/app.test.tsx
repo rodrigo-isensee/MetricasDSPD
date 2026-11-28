@@ -168,12 +168,15 @@ describe('cartão de referência O4 e estados simulados (?mock=)', () => {
     expect(within(cartao).getByTestId('base-O4')).toHaveAttribute('data-variante', 'ok')
   })
 
-  it('filtro estreito deixa a vazão abaixo de 20 itens: faixa some e aparece "amostra insuficiente" com a base', async () => {
+  it('filtro estreito deixa a vazão abaixo de 20 itens: faixa e mediana do servidor aparecem com o selo de amostra pequena e a base (K-658 L2)', async () => {
     renderizarApp('/operacional?cadencia=semanal&tipo=divida-tecnica')
     const cartao = await screen.findByTestId('metrica-O4')
-    expect(await within(cartao).findByTestId('amostra-insuficiente-O4')).toBeInTheDocument()
+    expect((await within(cartao).findAllByTestId('selo-amostra-pequena'))[0]).toHaveTextContent(
+      /Amostra pequena: \d+ itens concluídos/,
+    )
+    expect(within(cartao).queryByTestId('amostra-insuficiente-O4')).not.toBeInTheDocument()
     expect(within(cartao).getByTestId('leitura-O4')).toHaveTextContent(
-      /Faixa e mediana indisponíveis: amostra pequena, \d+ itens concluídos\./,
+      /a mediana é \d+\. Amostra pequena: \d+ itens concluídos\./,
     )
   })
 
