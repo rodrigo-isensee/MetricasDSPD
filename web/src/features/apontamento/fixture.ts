@@ -1,4 +1,4 @@
-import { ID_SEM_PROJETO, MINIMO_AMOSTRA, type Taxa } from '@metricas-dspd/contratos'
+import { MINIMO_AMOSTRA, type Taxa } from '@metricas-dspd/contratos'
 import { PESSOA_OUTRA_AREA } from './types'
 import type {
   CapacidadeApontamento,
@@ -332,12 +332,17 @@ export const RESPOSTA_FICTICIA: RespostaApontamento = {
   distribuicao: {
     base: { n: TOTAL_AP, unidade: 'apontamentos' },
     porProjeto: [
-      linha('1042', 'Iniciativa Portal do Cliente', 215, 128),
+      linha('1042', 'Iniciativa Portal do Cliente', 201, 114),
       linha('1077', 'Iniciativa Integração Financeira', 180, 119),
       linha('1103', 'Iniciativa Migração de Relatórios', 130, 84),
       linha('1190', 'Iniciativa Apoio ao Fiscal', 110, 62, { foraDoEscopo: true }),
       linha('1201', 'Iniciativa Piloto', 28, 19),
       linha('1250', 'Iniciativa Estudo', 10.5, 9),
+      // Sete projetos pequenos (14 h, 14 apontamentos tirados do primeiro): com 13 no total, a tela prova que
+      // nada é agrupado em Outros (K-668, F1).
+      ...['Alfa', 'Beta', 'Gama', 'Delta', 'Épsilon', 'Zeta', 'Eta'].map((nome, i) =>
+        linha(`13${String(10 + i)}`, `Iniciativa ${nome}`, 2, 2),
+      ),
     ],
     porTipo: [
       linha('3', 'Tarefa', 330, 205),
@@ -546,23 +551,6 @@ export function respostaComOutraArea(
     matriz: { ...base.matriz, linhas: deOutra(base.matriz.linhas) },
     capacidade: { ...base.capacidade, porPessoa: deOutra(base.capacidade.porPessoa) },
     diario: { ...base.diario, linhas: deOutra(base.diario.linhas) },
-  }
-}
-
-/**
- * Resposta com a linha sem projeto (K-324) no AP-PROJETO. Com `soEla`, é a única linha. A resposta padrão não muda.
- */
-export function respostaComLinhaSemProjeto(
-  soEla = false,
-  base: RespostaApontamento = RESPOSTA_FICTICIA,
-): RespostaApontamento {
-  const semProjeto = linha(ID_SEM_PROJETO, 'Sem iniciativa', 12, 7)
-  return {
-    ...base,
-    distribuicao: {
-      ...base.distribuicao,
-      porProjeto: soEla ? [semProjeto] : [...base.distribuicao.porProjeto, semProjeto],
-    },
   }
 }
 

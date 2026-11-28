@@ -1,6 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { cleanup, render, screen, waitFor, within } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { afterEach, describe, expect, it } from 'vitest'
 import ApontamentoPage from './ApontamentoPage'
@@ -53,18 +52,14 @@ const anunciados = (c: HTMLElement) =>
     .getAllByRole('status')
     .filter((e) => e.textContent !== '')
 
-describe('114 E2.22: AP-PROJETO sem seletor e com um só anúncio', () => {
-  it('com 13 projetos: sem seletor; depois de Ver todos, um só anúncio e nenhum rodapé "Mostrando N de"', async () => {
-    const u = userEvent.setup()
+describe('114 E2.22: AP-PROJETO sem seletor de linhas', () => {
+  it('K-668: com 13 projetos há todos na tabela, sem seletor, sem botão, sem anúncio de corte e sem rodapé "Mostrando N de"', async () => {
     const cartao = await renderizar()
     expect(within(cartao).queryByLabelText('Linhas visíveis')).toBeNull()
-    expect(anunciados(cartao)).toHaveLength(1)
-    await u.click(within(cartao).getByRole('button', { name: 'Ver todos os 13 projetos' }))
-    expect(within(cartao).queryByLabelText('Linhas visíveis')).toBeNull()
+    expect(within(cartao).queryByRole('button', { name: /Ver todos|Ver só/ })).toBeNull()
     expect(within(cartao).queryByText(/Mostrando \d+ de \d+ itens/)).toBeNull()
-    const anuncios = anunciados(cartao)
-    expect(anuncios).toHaveLength(1)
-    expect(anuncios[0]).toHaveTextContent('Mostrando todos os 13 projetos.')
+    expect(anunciados(cartao)).toHaveLength(0)
+    expect(within(cartao).getAllByRole('row')).toHaveLength(14)
   })
 
   it('controle: AP-TIPO com 8 linhas mantém o seletor (a exceção é só do AP-PROJETO)', async () => {

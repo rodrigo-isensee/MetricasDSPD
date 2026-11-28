@@ -1,5 +1,4 @@
 import type { TextoNota } from '@/components/ui'
-import { LIMITE_MAIORES } from '@/components/charts'
 import { fmtInteiro, fmtMes, fmtNumero } from '@/lib/formatar'
 import { fmtApontamentos } from './formatar'
 import type { FaixaDiario, FiltroQualidade, FlagQualidade, NivelMatriz } from './types'
@@ -217,8 +216,9 @@ export const CARTOES = {
   projeto: {
     pergunta: 'Quais projetos receberam mais horas apontadas?',
     comoLer:
-      "Horas apontadas agrupadas pela iniciativa raiz do card. 'Projeto' aqui é só um rótulo de agrupamento das horas, não mede entrega nem esforço de conclusão. Projetos marcados 'Fora dos quadros coletados' têm a raiz em um quadro que o painel não lê; o título mostrado é o do card mais alto conhecido.",
-    criterio: 'Hierarquia pela relação de card pai, até 10 níveis.',
+      "Só entram cards do tipo Projeto do quadro do Gerente. Cada barra é um projeto, com as horas apontadas nele. A parte (%) é sobre as horas de projeto, e não sobre todas as horas da aba. Horas fora de projeto aparecem nos outros cartões desta aba. 'Projeto' aqui é só um rótulo para agrupar as horas: não mede entrega nem esforço de conclusão.",
+    criterio:
+      'Cards do tipo Projeto no quadro do Gerente; cada apontamento conta no projeto do seu card.',
   },
   tipo: {
     pergunta: 'Em que tipos de card o tempo foi apontado?',
@@ -337,12 +337,8 @@ export function fraseDoAchado(a: AchadoLido, rotuloForaDoEscopo = false): FraseD
       if (pct === null) return null
       const nome = txt(a.rotuloRef)
       const sufixo = rotuloForaDoEscopo ? ' (fora dos quadros coletados)' : ''
-      // Horas sem projeto (K-324, decisão 1a): dito à parte, sem entrar como projeto que concentra. Vêm em horas.
-      const semProjeto = num(v.horasSemProjeto)
-      const aParte =
-        semProjeto === null ? '' : ` À parte, ${fmtNumero(semProjeto, 1)} h ficaram sem projeto.`
       return {
-        frase: `${nome ? `O projeto '${nome}${sufixo}'` : 'Um projeto'} concentra ${fmtNumero(pct, 0)}% das horas apontadas no período.${aParte}`,
+        frase: `${nome ? `O projeto '${nome}${sufixo}'` : 'Um projeto'} concentra ${fmtNumero(pct, 0)}% das horas de projeto no período.`,
         atalho: { tipo: 'projeto', rotulo: 'Ver apontamentos' },
       }
     }
@@ -424,24 +420,14 @@ export const TIPO_SEM_TIPO = {
     `${horas}${pct ? ` (${pct})` : ''} foram apontadas em cards sem tipo no BusinessMap; não dá para dizer em que tipo foram gastas.`,
 } as const
 
-export const MAIORES = {
-  mostrando: (n: number) => `Mostrando os ${LIMITE_MAIORES} projetos com mais horas, de ${n}.`,
-  demais: (n: number, horas: string) => `Demais ${n} projetos: ${horas}`,
-  mostrandoTodos: (n: number) => `Mostrando todos os ${n} projetos.`,
-  verTodos: (n: number) => `Ver todos os ${n} projetos`,
-  verMaiores: `Ver só os ${LIMITE_MAIORES} maiores`,
-  regiao: 'Todos os projetos, com rolagem',
-  semProjeto: (rotulo: string, horas: string) => `${rotulo}, não conta como projeto: ${horas}`,
-} as const
+/** Região rolável do gráfico do AP-PROJETO: todos os projetos, sem corte (K-668, F1). */
+export const REGIAO_PROJETOS = 'Todos os projetos, com rolagem'
 
-/**
- * AP-PROJETO recolhido (097, K-324): `n` conta só projetos de verdade; a linha sem projeto fica fora da contagem e
- * dentro das horas. Sempre que a linha existe, o texto diz "e horas sem projeto" (desenho, parte B; UX, L8b).
- */
-export const RESUMO_PROJETO = (n: number, horas: string, temSemProjeto: boolean) =>
-  n === 0 && temSemProjeto
-    ? `Recolhido. Nenhum projeto, só horas sem projeto, ${horas} no total.`
-    : `Recolhido. ${fmtInteiro(n)} ${n === 1 ? 'projeto' : 'projetos'}${temSemProjeto ? ' e horas sem projeto' : ''}, ${horas} no total.`
+/** AP-PROJETO recolhido (CA-32: total de projetos e de horas de projeto, nunca nome, pessoa, equipe ou setor). */
+export const RESUMO_PROJETO = (n: number, horas: string) =>
+  n === 0
+    ? 'Recolhido. Nenhum projeto com horas apontadas no período.'
+    : `Recolhido. ${fmtInteiro(n)} ${n === 1 ? 'projeto' : 'projetos'}, ${horas} no total.`
 
 export const ID_AVISO_INCOMPLETO = 'aviso-registro-incompleto'
 

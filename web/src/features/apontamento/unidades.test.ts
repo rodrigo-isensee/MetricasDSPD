@@ -190,7 +190,7 @@ describe('fraseDoAchado', () => {
     expect(
       fraseDoAchado({ codigo: 'concentracao-em-projeto', valores: { pct: 40 }, rotuloRef: null })
         ?.frase,
-    ).toBe('Um projeto concentra 40% das horas apontadas no período.')
+    ).toBe('Um projeto concentra 40% das horas de projeto no período.')
   })
 })
 

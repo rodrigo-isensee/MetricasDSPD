@@ -5,7 +5,7 @@ import { createMemoryRouter, RouterProvider } from 'react-router'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { CHAVE_RECOLHIDOS } from '@/components/ui'
 import ApontamentoPage from './ApontamentoPage'
-import { RESPOSTA_FICTICIA, fonteFicticia, respostaComLinhaSemProjeto } from './fixture'
+import { RESPOSTA_FICTICIA, fonteFicticia } from './fixture'
 import { RESUMO_PROJETO } from './textos'
 import type { FonteApontamento } from './types'
 import { limiteEspera } from '@/test/espera'
@@ -99,37 +99,20 @@ describe('recolher cartão na aba Apontamento (097 E5, L8b)', () => {
     return screen.getByTestId('resumo-recolhido-AP-PROJETO')
   }
 
-  it('sem a linha sem projeto, o resumo conta todos os projetos (K-324)', async () => {
+  it('o resumo conta todos os projetos e soma as horas de projeto (K-668)', async () => {
+    const n = RESPOSTA_FICTICIA.distribuicao.porProjeto.length
     expect(await resumoCom(RESPOSTA_FICTICIA)).toHaveTextContent(
-      /^Recolhido\. 6 projetos, 673,5 h no total\.$/,
+      new RegExp(`^Recolhido\\. ${n} projetos, 673,5 h no total\\.$`),
     )
   })
 
-  it('com a linha sem projeto, a contagem a exclui e as horas a incluem (K-324)', async () => {
-    expect(await resumoCom(respostaComLinhaSemProjeto())).toHaveTextContent(
-      'Recolhido. 6 projetos e horas sem projeto, 685,5 h no total.',
+  it('sem projeto, o texto diz que não há projeto com horas no período', () => {
+    expect(RESUMO_PROJETO(0, '0 h')).toBe(
+      'Recolhido. Nenhum projeto com horas apontadas no período.',
     )
   })
 
-  it('só com a linha sem projeto, o resumo diz Nenhum projeto, só horas sem projeto (K-324)', async () => {
-    expect(await resumoCom(respostaComLinhaSemProjeto(true))).toHaveTextContent(
-      'Recolhido. Nenhum projeto, só horas sem projeto, 12 h no total.',
-    )
-  })
-
-  it('sem projeto e sem a linha sem projeto, o texto mantém a contagem (0 projetos)', () => {
-    expect(RESUMO_PROJETO(0, '0 h', false)).toBe('Recolhido. 0 projetos, 0 h no total.')
-  })
-
-  it('com um projeto e a linha sem projeto, o resumo usa o singular (K-324)', async () => {
-    const base = respostaComLinhaSemProjeto()
-    const um = {
-      ...base,
-      distribuicao: {
-        ...base.distribuicao,
-        porProjeto: [base.distribuicao.porProjeto[0]!, base.distribuicao.porProjeto[6]!],
-      },
-    }
-    expect(await resumoCom(um)).toHaveTextContent('Recolhido. 1 projeto e horas sem projeto, ')
+  it('com um projeto, o resumo usa o singular', () => {
+    expect(RESUMO_PROJETO(1, '10 h')).toBe('Recolhido. 1 projeto, 10 h no total.')
   })
 })
