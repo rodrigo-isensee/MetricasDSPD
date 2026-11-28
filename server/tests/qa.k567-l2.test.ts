@@ -23,7 +23,8 @@ async function rodar(cards: Record<string, Cartao[]>, excluidos: { id_origem: st
     if (t.startsWith('SELECT id_origem, quadro_id FROM (')) return excluidos;
     if (t.startsWith('INSERT INTO dspd_bm.stg_card')) {
       const ids = (c.valores[0] as string[]).filter((i) => excluidos.some((b) => b.id_origem === i));
-      if (c.valores[3] === false) voltas.push(ids);
+      // o gravador atual (marcarVersao) fixa as marcas no SQL: a volta é a cópia com as duas desligadas (false, false), não mais um parâmetro
+      if (/\bfalse, false, \$2/.test(t)) voltas.push(ids);
       return { rows: [], rowCount: ids.length };
     }
     if (t.includes('SET status = $2, finalizado_em')) return { rows: [], rowCount: 1 };
