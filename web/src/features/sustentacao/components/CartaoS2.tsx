@@ -38,23 +38,42 @@ export function CartaoS2({ filtros }: { filtros: FiltrosSustentacao }) {
   const m = entradaDoCatalogo('S2')
   const q = useMetrica('S2', filtros)
   const d = q.dados
-  const ref = d?.prioridades.find(
-    (p) => p.primeiroAtendimento.taxa.status === 'ok' && p.restauracao.taxa.status === 'ok',
-  )
-  const pa = ref?.primeiroAtendimento.taxa
-  const re = ref?.restauracao.taxa
+  const ok = (c: Celula) => c.taxa.status === 'ok'
+  const pequena = (c: Celula) => c.taxa.status === 'insuficiente' && c.taxa.pct !== undefined
+  const ref = d?.prioridades.find((p) => ok(p.primeiroAtendimento) && ok(p.restauracao))
+  // K-859: uma prioridade com só uma das medidas em 20 chamados ou mais também tem número a dizer.
+  const meia = d?.prioridades.find((p) => ok(p.primeiroAtendimento) !== ok(p.restauracao))
+  const frase = (rotulo: string, c: Celula) =>
+    c.taxa.status === 'ok'
+      ? `${rotulo} no prazo em ${fmtPct(c.taxa.pct, 1)} dos chamados (${fmtInteiro(c.taxa.k)} de ${fmtInteiro(c.taxa.n)})`
+      : c.taxa.pct !== undefined
+        ? `${rotulo} no prazo em ${fmtPct(c.taxa.pct, 1)} (${fmtInteiro(c.taxa.k)} de ${fmtInteiro(c.taxa.n)}, amostra pequena)`
+        : `${rotulo} com amostra pequena (${fmtInteiro(c.taxa.k)} de ${fmtInteiro(c.taxa.n)}), sem percentual`
   const leitura = d
-    ? ref && pa?.status === 'ok' && re?.status === 'ok'
-      ? `${ref.prioridade}: primeiro atendimento no prazo em ${fmtPct(pa.pct, 1)} dos chamados (${fmtInteiro(pa.k)} de ${fmtInteiro(pa.n)}); restauração no prazo em ${fmtPct(re.pct, 1)} (${fmtInteiro(re.k)} de ${fmtInteiro(re.n)}).`
-      : d.prioridades.some((p) =>
-            [p.primeiroAtendimento, p.restauracao].some(
-              (c) => c.taxa.status === 'insuficiente' && c.taxa.pct !== undefined,
-            ),
-          )
-        ? 'Nenhuma prioridade chegou a 20 chamados no período. Os percentuais de 1 a 19 chamados aparecem na tabela com o aviso de amostra pequena.'
-        : 'Sem percentual para mostrar neste período: as prioridades têm poucos chamados e a tabela traz só o k de n.'
+    ? ref
+      ? `${ref.prioridade}: ${frase('primeiro atendimento', ref.primeiroAtendimento)}; ${frase('restauração', ref.restauracao)}.`
+      : meia
+        ? `${meia.prioridade}: ${frase('primeiro atendimento', meia.primeiroAtendimento)}; ${frase('restauração', meia.restauracao)}. Só uma das duas medidas chegou a 20 chamados nesta prioridade.`
+        : d.prioridades.some((p) => pequena(p.primeiroAtendimento) || pequena(p.restauracao))
+          ? 'Nenhuma prioridade chegou a 20 chamados no período. Os percentuais de 1 a 19 chamados aparecem na tabela com o aviso de amostra pequena.'
+          : 'Sem percentual para mostrar neste período: as prioridades têm poucos chamados e a tabela traz só o k de n.'
     : undefined
-  const pct = (c: Celula) => (c.taxa.status === 'ok' ? c.taxa.pct : null)
+  const pct = (c: Celula) => (c.taxa.pct === undefined ? null : c.taxa.pct)
+  const insuficientes = (d?.prioridades ?? []).flatMap((p) =>
+    (
+      [
+        ['Primeiro atendimento', p.primeiroAtendimento],
+        ['Restauração', p.restauracao],
+      ] as const
+    )
+      .filter(([, c]) => c.taxa.status === 'insuficiente')
+      .map(([rotulo, c]) => ({
+        chave: `${p.prioridade}-${rotulo}`,
+        p: p.prioridade,
+        rotulo,
+        n: c.taxa.n,
+      })),
+  )
   return (
     <CartaoMetrica
       codigo="S2"
@@ -90,7 +109,9 @@ export function CartaoS2({ filtros }: { filtros: FiltrosSustentacao }) {
             unidade="% dentro do prazo"
             formatar={(v) => fmtPct(v, 1)}
             categorias={d.prioridades.map((p) => ({
-              rotulo: p.prioridade,
+              rotulo: [p.primeiroAtendimento, p.restauracao].some(pequena)
+                ? `${p.prioridade} (amostra pequena)`
+                : p.prioridade,
               valores: { pa: pct(p.primeiroAtendimento), re: pct(p.restauracao) },
             }))}
             series={[
@@ -99,6 +120,19 @@ export function CartaoS2({ filtros }: { filtros: FiltrosSustentacao }) {
             ]}
             referencias={[{ valor: 90, rotulo: 'Meta: acima de 90%' }]}
           />
+          {insuficientes.length > 0 && (
+            <ul className="text-sm" data-testid="s2-insuficientes">
+              {insuficientes.map((x) => (
+                <li key={x.chave}>
+                  {x.p}, {x.rotulo.toLowerCase()}:{' '}
+                  <TextoInsuficiente
+                    n={x.n}
+                    testid={`s2-insuficiente-${x.p.toLowerCase()}-${x.rotulo === 'Restauração' ? 're' : 'pa'}`}
+                  />
+                </li>
+              ))}
+            </ul>
+          )}
           <TabelaDados
             codigo="S2-detalhe"
             legenda="Chamados dentro do prazo (k de n) por prioridade; de 1 a 19 chamados o percentual vem com o aviso de amostra pequena"
