@@ -1,5 +1,5 @@
 import { screen, waitFor, within } from '@testing-library/react'
-import { metaMensalDoDado } from './o7-meta-fixture'
+import { metaMensalDoDado, type TipoComMeses } from './o7-meta-fixture'
 import { describe, expect, it } from 'vitest'
 import { renderizarCartao } from '@/test/helpers'
 import { COMUM, FILTROS_FLUXO, FonteFixa, J } from '@/features/painel/testes/fonteFixa'
@@ -18,7 +18,7 @@ const mes = (m: string, entrada: number, saida: number, emAndamento = false) => 
 // Cada caso monta só o cartão O7, com a própria fonte (sem painel inteiro nem observador compartilhado):
 // leve e sem estado de um caso para o outro (K-871, A1 do review).
 const montar = async (
-  porTipo: unknown[],
+  porTipo: TipoComMeses[],
   mesesExibidos: number,
   totais: { entrou: number; saiu: number },
 ) => {
@@ -29,7 +29,7 @@ const montar = async (
         base: { n: 30, unidade: 'cards', janela: J },
         mesesExibidos,
         totais,
-        metaMensal: metaMensalDoDado(porTipo as never),
+        metaMensal: metaMensalDoDado(porTipo),
         porTipo,
       },
     }),
