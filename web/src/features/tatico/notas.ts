@@ -41,7 +41,7 @@ const NOTAS_TATICO_BASE = {
     comoSeCalcula:
       'Chegada: pedidos criados na semana. Vazão: demandas entregues na semana. A tabela mostra a faixa das últimas semanas (do menor ao maior valor) e a mediana, que é o valor típico. Razão: total de pedidos que chegaram ÷ total de entregas, nas semanas completas do período. Razão 1,0 quer dizer que chega tanto quanto sai; acima de 1,0 a fila cresce; abaixo, ela encolhe. Backlog: pedidos que já chegaram e ainda esperam. Semanas para zerar: quantas semanas a fila levaria para acabar; só existe quando a fila está diminuindo. Entram as semanas completas do período escolhido no painel; prioridade com menos de 20 itens não mostra razão, faixas nem semanas para zerar.',
     comoLer:
-      'A meta é razão entre 0,9 e 1,0: a chegada quase igual à capacidade. Enquanto a chegada ficar acima da vazão (linha tracejada acima da linha cheia, com a faixa colorida entre as duas), a fila só cresce e o prazo não estabiliza, por mais que se trabalhe. A diferença entre as linhas é o tamanho desse crescimento.',
+      'A meta é razão entre 0,9 e 1,0: a chegada quase igual à capacidade. Enquanto a chegada ficar acima da vazão (linha tracejada acima da linha cheia, com a faixa colorida entre as duas), a fila só cresce e o prazo não estabiliza, por mais que se trabalhe. A diferença entre as linhas é o tamanho desse crescimento. Este cartão conta tanto os pedidos que chegaram quanto os que foram entregues no período; por isso o total de itens aqui não fecha com o do tempo total (T1) nem com o do prazo combinado (T2), que contam só entregas.',
     meta: 'Razão entre 0,9 e 1,0.',
     cuidados: 'Calcule por prioridade; leia junto do tempo total do pedido (T1).',
   },
