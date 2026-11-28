@@ -133,7 +133,7 @@ describe('S3: entrada de chamados', () => {
     })
     const el = await pronto('S3')
     expect(within(el).getByTestId('leitura-S3')).toHaveTextContent(
-      'a proporção de P1 e P2 não é publicada com menos de 20 chamados no mês.',
+      'a proporção de P1 e P2 deste mês não foi calculada.',
     )
   })
 
@@ -180,7 +180,7 @@ describe('S3: entrada de chamados', () => {
     })
     const el = await pronto('S3')
     expect(within(el).getByTestId('s3-sem-proporcao')).toHaveTextContent(
-      /Sem proporção \(menos de 20 chamados no mês; o absoluto permanece\): .*\./,
+      /Sem proporção \(o servidor não devolveu o cálculo; o absoluto permanece\): .*\./,
     )
   })
 })

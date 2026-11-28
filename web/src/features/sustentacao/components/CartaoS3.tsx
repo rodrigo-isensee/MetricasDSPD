@@ -1,6 +1,6 @@
 import { Barras } from '@/components/charts'
-import { CartaoMetrica, TabelaDados } from '@/components/ui'
-import { PRIORIDADES, type FiltrosSustentacao } from '@metricas-dspd/contratos'
+import { CartaoMetrica, SeloAmostraPequena, TabelaDados } from '@/components/ui'
+import { PRIORIDADES, type FiltrosSustentacao, type ResultadoS3 } from '@metricas-dspd/contratos'
 import { entradaDoCatalogo } from '@/content/catalogo-metricas'
 import { useMetrica } from '@/data'
 import { fmtInteiro, fmtMes, fmtPct, plural } from '@/lib/formatar'
@@ -10,6 +10,18 @@ import { LeiaJunto } from '@/features/complementares/LeiaJunto'
 
 const MODOS = ['absoluto', 'proporcao'] as const
 const SEM_PRIORIDADE = 'Sem prioridade (P1 a P5)'
+type Mes = ResultadoS3['meses'][number]
+/** Regra 4a (11a): de 1 a 19 chamados no mês o percentual vem do irmão `AmostraPequena`; o `pct` segue null. Cada irmão por si. */
+const p1p2De = (x: Mes) => x.p1p2Pct ?? x.p1p2PctAmostraPequena?.valor ?? null
+const pctDe = (p: Mes['porPrioridade'][number]) => p.pct ?? p.pctAmostraPequena?.valor ?? null
+const temIrmao = (x: Mes) =>
+  x.p1p2Pct === null &&
+  (x.p1p2PctAmostraPequena !== undefined || x.porPrioridade.some((p) => p.pctAmostraPequena))
+/** "n chamados" do mês: o n do irmão do P1 + P2 (a base do percentual), ou o total quando só as prioridades têm irmão. */
+const contagem = (x: Mes) => {
+  const n = x.p1p2PctAmostraPequena?.n ?? x.total
+  return `${fmtInteiro(n)} ${plural(n, 'chamado', 'chamados')}`
+}
 const soma = (x: { porPrioridade: readonly { n: number }[] }) =>
   x.porPrioridade.reduce((a, p) => a + p.n, 0)
 
@@ -27,12 +39,17 @@ export function CartaoS3({ filtros }: { filtros: FiltrosSustentacao }) {
         .filter((x) => x.prioridade === 'P1' || x.prioridade === 'P2')
         .reduce((a, x) => a + x.n, 0)
     : 0
+  const pequena = ultimo?.p1p2PctAmostraPequena
   const leitura = d
     ? ultimo
-      ? `Em ${fmtMes(ultimo.mes)} ${plural(ultimo.total, 'entrou', 'entraram')} ${fmtInteiro(ultimo.total)} ${plural(ultimo.total, 'chamado', 'chamados')}${ultimo.p1p2Pct === null ? '; a proporção de P1 e P2 não é publicada com menos de 20 chamados no mês.' : `; ${fmtInteiro(p1p2)} (${fmtPct(ultimo.p1p2Pct, 0)}) ${plural(p1p2, 'foi', 'foram')} P1 ou P2.`}${foraDaEscala > 0 ? ` ${fmtInteiro(foraDaEscala)} ${plural(foraDaEscala, 'chamado não tem', 'chamados não têm')} prioridade de P1 a P5.` : ''}`
+      ? `Em ${fmtMes(ultimo.mes)} ${plural(ultimo.total, 'entrou', 'entraram')} ${fmtInteiro(ultimo.total)} ${plural(ultimo.total, 'chamado', 'chamados')}${ultimo.p1p2Pct !== null ? `; ${fmtInteiro(p1p2)} (${fmtPct(ultimo.p1p2Pct, 0)}) ${plural(p1p2, 'foi', 'foram')} P1 ou P2.` : pequena ? `; ${fmtInteiro(p1p2)} (${fmtPct(pequena.valor, 0)}, amostra pequena: ${fmtInteiro(pequena.n)} ${plural(pequena.n, 'chamado', 'chamados')}) ${plural(p1p2, 'foi', 'foram')} P1 ou P2.` : '; a proporção de P1 e P2 deste mês não foi calculada.'}${foraDaEscala > 0 ? ` ${fmtInteiro(foraDaEscala)} ${plural(foraDaEscala, 'chamado não tem', 'chamados não têm')} prioridade de P1 a P5.` : ''}`
       : 'Sem mês fechado com chamados no período.'
     : undefined
-  const semProporcao = d?.meses.filter((x) => x.total < 20) ?? []
+  const comAviso = d?.meses.filter(temIrmao) ?? []
+  // Mês sem chamado não tem o que calcular e não sugere falha do servidor; com 20 ou mais e sem valor, entra na lista.
+  const semProporcao =
+    d?.meses.filter((x) => x.total > 0 && x.p1p2Pct === null && !temIrmao(x)) ?? []
+  const semP1p2 = comAviso.filter((x) => x.p1p2PctAmostraPequena === undefined)
   return (
     <CartaoMetrica
       codigo="S3"
@@ -83,10 +100,10 @@ export function CartaoS3({ filtros }: { filtros: FiltrosSustentacao }) {
               emAndamento: x.emAndamento,
               valores: {
                 ...Object.fromEntries(
-                  x.porPrioridade.map((p) => [p.prioridade, prop ? p.pct : p.n]),
+                  x.porPrioridade.map((p) => [p.prioridade, prop ? pctDe(p) : p.n]),
                 ),
                 ...(!prop && x.total > soma(x) ? { [SEM_PRIORIDADE]: x.total - soma(x) } : {}),
-                ...(prop ? { p1p2: x.p1p2Pct } : {}),
+                ...(prop ? { p1p2: p1p2De(x) } : {}),
               },
             }))}
             series={[
@@ -104,9 +121,20 @@ export function CartaoS3({ filtros }: { filtros: FiltrosSustentacao }) {
                 }
               : {})}
           />
+          {prop && comAviso.length > 0 && (
+            <p className="text-sm text-texto-2" data-testid="s3-amostra-pequena">
+              Amostra pequena (menos de 20 chamados no mês;{' '}
+              {semP1p2.length === comAviso.length
+                ? 'as proporções por prioridade vêm com o aviso'
+                : 'a proporção vem com o aviso'}
+              ): {comAviso.map((x) => `${fmtMes(x.mes)} (${contagem(x)})`).join(', ')}.
+              {semP1p2.length > 0 &&
+                ` A proporção de P1 + P2 não foi calculada em: ${semP1p2.map((x) => fmtMes(x.mes)).join(', ')}.`}
+            </p>
+          )}
           {prop && semProporcao.length > 0 && (
             <p className="text-sm text-texto-2" data-testid="s3-sem-proporcao">
-              Sem proporção (menos de 20 chamados no mês; o absoluto permanece):{' '}
+              Sem proporção (o servidor não devolveu o cálculo; o absoluto permanece):{' '}
               {semProporcao.map((x) => fmtMes(x.mes)).join(', ')}.
             </p>
           )}
@@ -126,7 +154,17 @@ export function CartaoS3({ filtros }: { filtros: FiltrosSustentacao }) {
             linhas={d.meses.map((x) => ({
               mes: x.emAndamento ? `${fmtMes(x.mes)} (em andamento)` : fmtMes(x.mes),
               total: fmtInteiro(x.total),
-              p1p2: x.p1p2Pct === null ? '— menos de 20 chamados' : fmtPct(x.p1p2Pct, 0),
+              p1p2:
+                x.p1p2Pct !== null ? (
+                  fmtPct(x.p1p2Pct, 0)
+                ) : x.p1p2PctAmostraPequena ? (
+                  <div className="flex flex-col items-end gap-1">
+                    {fmtPct(x.p1p2PctAmostraPequena.valor, 0)}
+                    <SeloAmostraPequena n={x.p1p2PctAmostraPequena.n} unidade="chamado" />
+                  </div>
+                ) : (
+                  '— sem percentual neste mês'
+                ),
               aj: x.ajustesManuais === null ? 'sem dado' : fmtInteiro(x.ajustesManuais),
             }))}
           />
