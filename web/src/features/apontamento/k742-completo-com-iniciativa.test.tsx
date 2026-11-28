@@ -98,7 +98,9 @@ describe('K-742 F1, CA-10: o completo com iniciativa na qualidade geral', () => 
     const linha = within(el).getByTestId('linha-sem-iniciativa')
     expect(tabela).not.toContainElement(linha)
     expect(linha).toHaveTextContent(
-      new RegExp(`^Sem iniciativa: ${f.apontamentos} de ${f.pct.n} apontamentos \\(\\d+%\\)$`),
+      new RegExp(
+        `^Fora da base do Completo, sem iniciativa: ${f.apontamentos} de ${f.pct.n} apontamentos \\(\\d+%\\)$`,
+      ),
     )
     // As outras quatro flags seguem na tabela de problemas.
     for (const rotulo of [
@@ -138,6 +140,50 @@ describe('K-742 F1, CA-10: o completo com iniciativa na qualidade geral', () => 
     expect(
       within(tabela).getByRole('columnheader', { name: /Completo \(com iniciativa\)/ }),
     ).toBeVisible()
+  })
+})
+
+const COMO_LER_KPI =
+  "'Completos' é a parte dos apontamentos de card com iniciativa sem nenhum problema de qualidade; só aparece como percentual com 20 apontamentos com iniciativa ou mais."
+
+const umSo: RespostaApontamento = {
+  ...RESPOSTA_FICTICIA,
+  qualidade: {
+    ...RESPOSTA_FICTICIA.qualidade,
+    geral: {
+      ...RESPOSTA_FICTICIA.qualidade.geral,
+      completos: { status: 'insuficiente', k: 1, n: 1, minimo: 20 },
+    },
+  },
+}
+
+describe('K-885: textos do completo com iniciativa', () => {
+  it('o Como ler do KPI Completos cita a base card com iniciativa e o piso sobre ela', async () => {
+    renderizar(RESPOSTA_FICTICIA)
+    const el = await cartao('AP-KPIS')
+    expect(within(el).getByTestId('nota-AP-KPIS')).toHaveTextContent(COMO_LER_KPI)
+  })
+
+  it('a linha à parte diz que está fora da base do Completo', async () => {
+    renderizar(RESPOSTA_FICTICIA)
+    const el = await cartao('AP-QUALIDADE')
+    expect(within(el).getByTestId('linha-sem-iniciativa')).toHaveTextContent(
+      /^Fora da base do Completo, sem iniciativa: /,
+    )
+  })
+
+  it('com n = 1, a base fica no singular: "1 apontamento com iniciativa"', async () => {
+    renderizar(umSo)
+    const el = await cartao('AP-QUALIDADE')
+    expect(within(el).getByTestId('amostra-insuficiente-AP-QUALIDADE')).toHaveTextContent(
+      '1 apontamento com iniciativa',
+    )
+    expect(within(el).getByTestId('base-AP-QUALIDADE')).toHaveTextContent(
+      '1 apontamento com iniciativa',
+    )
+    expect(within(el).getByTestId('base-AP-QUALIDADE')).not.toHaveTextContent(
+      '1 apontamentos com iniciativa',
+    )
   })
 })
 
