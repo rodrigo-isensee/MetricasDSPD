@@ -67,7 +67,7 @@ describe('O3 histograma: bordas (QA K-594 F3)', () => {
     expect(within(el).queryByText(/Prazo seguro:/)).not.toBeInTheDocument()
     expect(within(el).queryByText(/Demoraram mais/)).not.toBeInTheDocument()
     expect(within(el).getByTestId('leitura-O3')).toHaveTextContent(
-      'percentis indisponíveis, 5 de 20 itens mínimos',
+      'percentis indisponíveis: amostra pequena, 5 itens.',
     )
   })
 
