@@ -700,7 +700,7 @@ export const VERSAO_CRITERIO_O7_MESES_MOSTRADOS: VersaoCriterio = {
 export type VersaoCriterioApontamento = VersaoCriterio & {
   ocultaNaHomologacao: boolean
   /** Prefixo do `id` na resposta da aba: o front desenha a marca pelo prefixo (`calendario-` é a família dos gráficos de capacidade). */
-  familia: 'calendario' | 'regularidade'
+  familia: 'calendario' | 'regularidade' | 'qualidade'
 }
 
 /**
@@ -747,8 +747,23 @@ export const VERSAO_CRITERIO_APONTAMENTO_REGULARIDADE: VersaoCriterioApontamento
   familia: 'regularidade',
 }
 
+/**
+ * K-742 (pedido 121, P-118-A = 1a de 2026-11-26 e P-K742-1 = a de 2026-11-28, T2.6): o "completo" da aba Apontamento mede só o texto. O apontamento de card
+ * sem iniciativa sai do numerador e do denominador; o valor atípico continua tirando o completo. Data provisória (a do PR): o dono confirma a da release.
+ */
+export const VERSAO_CRITERIO_APONTAMENTO_COMPLETO_SO_TEXTO: VersaoCriterioApontamento = {
+  id: 'criterio-2026-11-28-apontamento-completo-so-texto',
+  data: '2026-11-28',
+  descricao:
+    "O 'completo' da aba Apontamento passou a medir só o texto: apontamento de card sem iniciativa sai da base e aparece em linha própria; o valor atípico continua contando",
+  afeta: [],
+  ocultaNaHomologacao: true,
+  familia: 'qualidade',
+}
+
 /** Versões do apontamento, à parte das métricas. */
 export const VERSOES_DO_APONTAMENTO: readonly VersaoCriterioApontamento[] = [
+  VERSAO_CRITERIO_APONTAMENTO_COMPLETO_SO_TEXTO,
   VERSAO_CRITERIO_APONTAMENTO_CAPACIDADE,
   VERSAO_CRITERIO_APONTAMENTO_REGULARIDADE,
 ]
@@ -828,7 +843,7 @@ export const VERSAO_CRITERIO_ENTREGA_PRIMEIRA_ENTRADA: VersaoCriterio = {
   id: 'criterio-2026-11-28-entrega-primeira-entrada',
   data: '2026-11-28',
   descricao:
-    'A data de entrega do card passou a ser a primeira entrada na entrega (antes, a última movimentação do card); só muda se o card voltou a trabalho e foi entregue de novo, e mover o card já entregue para outra coluna não re-data; as entregas por semana e por mês deixam de empilhar o fechamento em lote',
+    'A data de entrega do card passou a ser a primeira entrada na entrega (antes, a última movimentação do card); só muda se o card voltou a trabalho ou a coluna de fila e foi entregue de novo, e mover o card já entregue para outra coluna não re-data; as entregas por semana e por mês deixam de empilhar o fechamento em lote',
   afeta: METRICAS_QUE_LEEM_A_ENTREGA,
 }
 

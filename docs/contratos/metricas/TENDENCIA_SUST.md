@@ -1,6 +1,6 @@
 # Contrato da métrica TENDENCIA_SUST
 
-Propósito: descrever a rota, os filtros, as regras de cálculo, o schema do resultado e um exemplo da métrica TENDENCIA_SUST. Público: time (back-end, front-end, QA). Revisão: 2026-11-24.
+Propósito: descrever a rota, os filtros, as regras de cálculo, o schema do resultado e um exemplo da métrica TENDENCIA_SUST. Público: time (back-end, front-end, QA). Revisão: 2026-11-28.
 
 <!-- gerado:inicio -->
 Gerado por `pnpm run docs:gerar` a partir do código e do OpenAPI; não edite entre as marcas.
@@ -13,10 +13,11 @@ Gerado por `pnpm run docs:gerar` a partir do código e do OpenAPI; não edite en
 |---|---|---|---|
 | `dataReferencia` | string | não | formato: date |
 | `equipe` | string | não |  |
+| `setor` | string | não |  |
 
 ## Filtros
 
-- Atuam nesta métrica: equipe, prioridade, periodo.
+- Atuam nesta métrica: equipe, setor, prioridade, periodo.
 - Não atuam: nenhuma.
 
 ## Regras de cálculo

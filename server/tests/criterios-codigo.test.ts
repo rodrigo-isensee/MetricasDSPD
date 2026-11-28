@@ -12,6 +12,11 @@ describe('juntarCriteriosDoCodigo (113 B2, A9)', () => {
     for (const c of doCodigo) expect(r).toContainEqual(c);
   });
 
+  it('K-742 CA-9: a resposta traz o id qualidade-criterio-... com a data da versão', () => {
+    const q = juntarCriteriosDoCodigo([]).find((c) => c.id === 'qualidade-criterio-2026-11-28-apontamento-completo-so-texto');
+    expect(q?.data).toBe('2026-11-28');
+  });
+
   it('não repete o id que já veio do banco: vale a linha do banco, uma só vez', () => {
     const doBanco = [{ id: doCodigo[0]!.id, data: '2026-01-01', descricao: 'versão do banco' }];
     const r = juntarCriteriosDoCodigo(doBanco);

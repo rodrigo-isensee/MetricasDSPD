@@ -63,6 +63,11 @@ export type FiltrosFluxo = z.infer<typeof filtrosFluxoSchema>
 export const filtrosSustentacaoSchema = z.object({
   /** Slugs do nome da equipe (`dim_chamado.equipe`); só slug (os ids antigos saíram, K-287). */
   equipe: z.array(idEquipeSlug),
+  /**
+   * Setores (slug do nome do setor, `OpcoesFiltroSustentacao.setores`; K-664 B3a): recorte pela equipe atual do chamado, em interseção com `equipe`.
+   * Ausente ou vazio = "Todos". Só do Acelerato; nunca bloco, série ou ordenação por setor.
+   */
+  setor: z.array(z.string()).optional(),
   prioridade: z.array(z.enum(PRIORIDADES)),
   periodo: periodoSchema,
 })

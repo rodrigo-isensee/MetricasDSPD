@@ -269,7 +269,7 @@ const exibirDe = (u: string | null): UnidadeExibicao | null => {
   throw new Error('unidade de exibição desconhecida em ref_alvo_prioridade');
 };
 
-export type LinhasAC = { chamados: LinhaChamado[]; etapas: LinhaEtapa[]; alvos: LinhaAlvo[]; criterios: VersaoCriterio[]; fluxosProc?: string[] };
+export type LinhasAC = { chamados: LinhaChamado[]; etapas: LinhaEtapa[]; alvos: LinhaAlvo[]; criterios: VersaoCriterio[]; fluxosProc?: string[]; setoresEquipe?: { equipe: string; setor: string }[] };
 
 export const montarBaseAC = (l: LinhasAC): BaseAC => ({
   chamados: l.chamados.map(chamadoDe), etapas: l.etapas.map(etapaDe),
@@ -282,6 +282,8 @@ export const montarBaseAC = (l: LinhasAC): BaseAC => ({
       exibir_primeiro_atendimento: exibirDe(a.exibir_pa), exibir_restauracao: exibirDe(a.exibir_r),
     })),
     criterios: l.criterios,
+    // Setor de cada equipe (116, B2/B3b): sem mapa, o recorte por setor não casa chamado algum.
+    ...(l.setoresEquipe === undefined || l.setoresEquipe.length === 0 ? {} : { setores_equipe: l.setoresEquipe }),
   },
 });
 

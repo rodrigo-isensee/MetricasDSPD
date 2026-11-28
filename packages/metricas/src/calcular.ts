@@ -101,7 +101,7 @@ const CALCULOS: {
   EI_SUST: (f, c) => AC.calcularEIAcelerato(c.ac, f),
   PV1: (_f, c) => PESQ.calcularPV1(c.pesq),
   TENDENCIA_FLUXO: (f, c) => BM.calcularTendenciaFluxo(c.bm, f.equipe ?? [], f.setor ?? []),
-  TENDENCIA_SUST: (f, c) => AC.calcularTendenciaSust(c.ac, f.equipe ?? []),
+  TENDENCIA_SUST: (f, c) => AC.calcularTendenciaSust(c.ac, f.equipe ?? [], f.setor ?? []),
   VISAO_GERAL: (_f, ctx) =>
     calcularVisaoGeral(ctx.bm, ctx.ac, ctx.soDadoReal === true, ctx.s1SemEscala),
 }

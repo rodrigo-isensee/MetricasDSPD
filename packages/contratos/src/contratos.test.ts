@@ -216,6 +216,7 @@ describe('período e filtros', () => {
       'equipe',
       'periodo',
       'prioridade',
+      'setor', // K-664 B3a: recorte opcional por setor, sem filtro por agente
     ])
   })
 

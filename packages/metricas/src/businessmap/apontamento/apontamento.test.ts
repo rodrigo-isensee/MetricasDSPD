@@ -41,6 +41,7 @@ import {
   type EntradaApontamento,
   type LinhaApontamento,
 } from './index'
+import { ehCompleto, FLAGS_DO_COMPLETO } from './filtros'
 
 // ---------- fixtures sintéticas: pessoas fictícias, nenhum nome real ----------
 const H = 3600
@@ -501,12 +502,88 @@ describe('distribuição por projeto, tipo e subgrupo', () => {
   })
 })
 
+describe('K-742: o completo mede só o texto (base = card com iniciativa)', () => {
+  const comIni = (n: number, o: Partial<LinhaApontamento> = {}) =>
+    muitas(n, { pessoaRef: 'p1', ...o })
+  const semIni = (n: number, o: Partial<LinhaApontamento> = {}) =>
+    muitas(n, { pessoaRef: 'p1', semIniciativa: true, ...o })
+
+  it('CA-1: 3 completos de 4 com iniciativa; 6 sem iniciativa ficam fora do k e do n e aparecem em porFlag sobre o total de 10', () => {
+    const ls = [...comIni(3), ...comIni(1, { flags: ['sem-comentario'] }), ...semIni(6)]
+    const q = calcularQualidade(ls, new Set())
+    expect(q.geral.completos).toEqual({ status: 'insuficiente', k: 3, n: 4, minimo: 20, pct: 75 })
+    const f = q.geral.porFlag.find((x) => x.flag === 'sem-iniciativa')
+    expect(f?.apontamentos).toBe(6)
+    expect(f?.pct).toEqual({ status: 'insuficiente', n: 10, minimo: 20, pct: 60 })
+  })
+
+  it('CA-2: a linha sem iniciativa e sem outra flag não entra no k nem no n (mata o mutante do filtro de iniciativa)', () => {
+    const q = calcularQualidade([...comIni(20), ...semIni(30)], new Set())
+    expect(q.geral.completos).toEqual({ status: 'ok', k: 20, n: 20, pct: 100 })
+    expect(ehCompleto(linha({ semIniciativa: true }), new Set())).toBe(false)
+    expect(ehCompleto(linha(), new Set())).toBe(true)
+  })
+
+  it('CA-3 (P-K742-1 = a): valor atípico com iniciativa continua tirando o completo', () => {
+    const ls = comIni(20, { segundos: 2 * H })
+    expect(FLAGS_DO_COMPLETO).toContain('valor-atipico')
+    expect(calcularQualidade(ls, diasAtipicos(ls, 10 * H)).geral.completos).toMatchObject({
+      k: 0,
+      n: 20,
+    })
+    expect(ehCompleto(ls[0] as LinhaApontamento, diasAtipicos(ls, 10 * H))).toBe(false)
+  })
+
+  it('CA-4: só linhas sem iniciativa dão insuficiente, k 0, n 0 e sem pct', () => {
+    const r = calcularQualidade(semIni(30), new Set()).geral.completos
+    expect(r).toEqual({ status: 'insuficiente', k: 0, n: 0, minimo: 20 })
+    expect('pct' in r).toBe(false)
+  })
+
+  it('CA-5: fronteira do piso sobre a base com iniciativa: 19 com e 100 no total = insuficiente com pct; 20 com = ok', () => {
+    const q19 = calcularQualidade([...comIni(19), ...semIni(81)], new Set()).geral.completos
+    expect(q19).toEqual({ status: 'insuficiente', k: 19, n: 19, minimo: 20, pct: 100 })
+    const q20 = calcularQualidade([...comIni(20), ...semIni(80)], new Set()).geral.completos
+    expect(q20).toEqual({ status: 'ok', k: 20, n: 20, pct: 100 })
+  })
+
+  it('CA-6: o filtro qualidade=completo devolve exatamente completos.k, com o mesmo predicado', () => {
+    const ls = [
+      ...comIni(22, { segundos: 60 }),
+      ...comIni(3, { flags: ['generico'], segundos: 60 }),
+      ...semIni(7, { segundos: 60 }),
+      ...comIni(2, { segundos: 6 * H, data: '2026-09-02', pessoaRef: 'p9' }),
+    ]
+    const at = diasAtipicos(ls, 10 * H)
+    const k = calcularQualidade(ls, at).geral.completos.k
+    expect(filtrar(ls, { anomalos: 'incluir', qualidade: ['completo'] }, at)).toHaveLength(k)
+    expect(k).toBe(22)
+    // a linha sem iniciativa só sai pelo filtro da própria flag
+    expect(filtrar(ls, { anomalos: 'incluir', qualidade: ['sem-iniciativa'] }, at)).toHaveLength(7)
+  })
+
+  it('CA-7: por pessoa segue a mesma regra sobre as linhas da pessoa; outra-area fica fora', () => {
+    const ls = [...comIni(20), ...semIni(5), ...muitas(3, { pessoaRef: 'outra-area' })]
+    const q = calcularQualidade(ls, new Set())
+    expect(q.porPessoa.map((p) => p.pessoaRef)).toEqual(['p1'])
+    expect(q.porPessoa[0]?.completos).toEqual({ status: 'ok', k: 20, n: 20, pct: 100 })
+    expect(q.porPessoa[0]?.apontamentos).toBe(25)
+  })
+
+  it('CA-8: porFlag segue sobre todas as linhas, como antes', () => {
+    const ls = [...comIni(2, { flags: ['generico'] }), ...semIni(3, { flags: ['generico'] })]
+    const g = calcularQualidade(ls, new Set()).geral.porFlag.find((x) => x.flag === 'generico')
+    expect(g?.apontamentos).toBe(5)
+    expect(g?.pct).toMatchObject({ n: 5 })
+  })
+})
+
 describe('qualidade: flags não excludentes, completo e o3', () => {
   it('geral: completos k de n e as cinco flags na ordem do contrato', () => {
     const q = calcularQualidade(cenario(), new Set())
     expect(q.flagsNaoExcludentes).toBe(true)
-    // completos: p1 sem flag = 20, sem pessoa = 2; p2 e p1 "sem-comentario" têm flag
-    expect(q.geral.completos).toEqual({ status: 'ok', k: 22, n: 32, pct: (22 / 32) * 100 })
+    // completos (K-742): a base são os 27 com iniciativa (p1 e sem pessoa); p2 (5, sem iniciativa) sai do n. p1 sem flag = 20, sem pessoa = 2
+    expect(q.geral.completos).toEqual({ status: 'ok', k: 22, n: 27, pct: (22 / 27) * 100 })
     expect(q.geral.porFlag.map((f) => f.flag)).toEqual([
       'sem-comentario',
       'generico',
@@ -523,13 +600,9 @@ describe('qualidade: flags não excludentes, completo e o3', () => {
     expect(q.porPessoa.map((p) => p.pessoaRef)).toEqual(['p1', 'p2'])
     const [p1, p2] = q.porPessoa
     expect(p1?.completos).toMatchObject({ status: 'ok', k: 20, n: 25 })
-    expect(p2?.completos).toEqual({
-      status: 'insuficiente',
-      k: 0,
-      n: 5,
-      minimo: 20,
-      pct: 0,
-    })
+    // p2 só tem apontamento sem iniciativa: base vazia, sem pct (K-742)
+    expect(p2?.completos).toEqual({ status: 'insuficiente', k: 0, n: 0, minimo: 20 })
+    expect(p2?.apontamentos).toBe(5)
     expect(p2?.porFlag.every((f) => f.pct.status === 'insuficiente')).toBe(true)
     expect(p1?.porFlag.every((f) => f.pct.status === 'ok')).toBe(true)
   })
@@ -1157,7 +1230,7 @@ describe('calcularApontamento (blocos da resposta)', () => {
       pessoasAtivas: 2,
       atipicos: 0,
     })
-    expect(r.kpis.completos).toMatchObject({ status: 'ok', k: 22, n: 32 })
+    expect(r.kpis.completos).toMatchObject({ status: 'ok', k: 22, n: 27 })
   })
 
   it('outra-area não é pessoa ativa: três pessoas de outra área no mesmo dia contam nas horas e não nas pessoas', () => {
@@ -1483,9 +1556,10 @@ describe('propriedades do cálculo da aba', () => {
         const r = rodar(ls)
         const ats = diasAtipicos(ls, 10 * H)
         const noPeriodo = ls
-        expect(r.kpis.completos.n).toBe(r.kpis.apontamentos)
-        const comFlag = noPeriodo.filter((l) => flagsEfetivas(l, ats).length > 0).length
-        expect(r.kpis.completos.k + comFlag).toBe(noPeriodo.length)
+        const comIniciativa = noPeriodo.filter((l) => !l.semIniciativa)
+        expect(r.kpis.completos.n).toBe(comIniciativa.length)
+        const comFlag = comIniciativa.filter((l) => flagsEfetivas(l, ats).length > 0).length
+        expect(r.kpis.completos.k + comFlag).toBe(comIniciativa.length)
       }),
       OPCOES,
     )

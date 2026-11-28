@@ -228,9 +228,9 @@ export const APLICABILIDADE_FLUXO: Partial<Record<MetricaId, readonly FiltroFlux
   T3: ['equipe', 'sistema', 'periodo'],
   T4: ['equipe', 'tipo', 'sistema', 'periodo'],
   T5: ['equipe', 'tipo', 'periodo'],
-  // T7 e T9 (frente e projeto não têm time; K-671, decisão P-K671-1 = 1a): equipe e setor não atuam, e o cartão avisa "Não afetado por".
-  T7: ['sistema', 'periodo'],
-  T9: ['sistema', 'periodo'],
+  // T7 e T9 (frente e projeto não têm time nem sistema mapeado; K-671, decisões do dono P-K671-1 = 1a e de 2026-11-28): equipe, setor e sistema não atuam, e o cartão avisa "Não afetado por".
+  T7: ['periodo'],
+  T9: ['periodo'],
   E1: ['sistema', 'periodo'],
   E2: ['sistema', 'periodo'],
   E3: ['sistema', 'periodo'],
@@ -271,6 +271,7 @@ export const APLICABILIDADE_FLUXO: Partial<Record<MetricaId, readonly FiltroFlux
   E9: ['sistema'],
   // EI-FL1: o tipo é a dimensão (abas, um por vez), não filtro. EI-FL2 não usa tipo (tipos são de story). EI-FL3 é de segmento único (todos os projetos juntos, decisão do dono Q-5), sem abas por tipo.
   EI_FL1: ['equipe', 'sistema', 'periodo'],
-  EI_FL2: ['sistema', 'periodo'],
+  // EI-FL2 (frentes): sistema não atua, como no T7 (K-671, decisão do dono de 2026-11-28); o aviso fica pronto para quando o sistema for mapeado.
+  EI_FL2: ['periodo'],
   EI_FL3: ['sistema', 'periodo'],
 }

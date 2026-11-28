@@ -5,6 +5,7 @@ import {
   PARAMETROS_CAPACIDADE_APONTAMENTO,
   PARAMETROS_REGULARIDADE_APONTAMENTO,
   VERSAO_CRITERIO_APONTAMENTO_CAPACIDADE,
+  VERSAO_CRITERIO_APONTAMENTO_COMPLETO_SO_TEXTO,
   VERSAO_CRITERIO_APONTAMENTO_REGULARIDADE,
   VERSOES_DA_BIBLIOTECA,
   VERSOES_DO_APONTAMENTO,
@@ -367,12 +368,26 @@ describe('capacidade da aba com 31.680 s por dia útil (46c)', () => {
     expect(VERSAO_CRITERIO_APONTAMENTO_REGULARIDADE.id).not.toBe(
       VERSAO_CRITERIO_APONTAMENTO_CAPACIDADE.id,
     )
-    expect(VERSOES_DO_APONTAMENTO).toHaveLength(2)
+    expect(VERSOES_DO_APONTAMENTO).toHaveLength(3)
     // não é métrica do catálogo: não entra na lista das métricas, que marcaria gráfico
     for (const v of VERSOES_DO_APONTAMENTO) {
       expect(v.afeta).toEqual([])
       expect(VERSOES_DA_BIBLIOTECA.some((m) => m.id === v.id)).toBe(false)
     }
+  })
+
+  it('K-742 CA-9: a versão do completo só do texto é da família qualidade, com data, fora da biblioteca e oculta na homologação', () => {
+    expect(VERSAO_CRITERIO_APONTAMENTO_COMPLETO_SO_TEXTO).toMatchObject({
+      id: 'criterio-2026-11-28-apontamento-completo-so-texto',
+      data: '2026-11-28',
+      familia: 'qualidade',
+      afeta: [],
+      ocultaNaHomologacao: true,
+    })
+    expect(VERSOES_DO_APONTAMENTO).toContain(VERSAO_CRITERIO_APONTAMENTO_COMPLETO_SO_TEXTO)
+    expect(
+      VERSOES_DA_BIBLIOTECA.some((m) => m.id === VERSAO_CRITERIO_APONTAMENTO_COMPLETO_SO_TEXTO.id),
+    ).toBe(false)
   })
 
   it('a partir da data da versão o dia útil vale 31.680 s; antes dela, a jornada do calendário', () => {

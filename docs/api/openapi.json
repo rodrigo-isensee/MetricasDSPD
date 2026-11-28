@@ -15658,6 +15658,14 @@
               "type": "string"
             },
             "in": "query",
+            "name": "setor",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
             "name": "prioridade",
             "required": false
           },
@@ -38344,6 +38352,14 @@
               "type": "string"
             },
             "in": "query",
+            "name": "setor",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
             "name": "prioridade",
             "required": false
           },
@@ -39283,6 +39299,14 @@
               "type": "string"
             },
             "in": "query",
+            "name": "setor",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
             "name": "prioridade",
             "required": false
           },
@@ -39904,6 +39928,14 @@
               "type": "string"
             },
             "in": "query",
+            "name": "setor",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
             "name": "prioridade",
             "required": false
           },
@@ -40462,6 +40494,14 @@
             },
             "in": "query",
             "name": "equipe",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "setor",
             "required": false
           },
           {
@@ -41104,6 +41144,14 @@
               "type": "string"
             },
             "in": "query",
+            "name": "setor",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
             "name": "prioridade",
             "required": false
           },
@@ -41609,6 +41657,14 @@
             },
             "in": "query",
             "name": "equipe",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "setor",
             "required": false
           },
           {
@@ -42180,6 +42236,14 @@
             },
             "in": "query",
             "name": "equipe",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "setor",
             "required": false
           },
           {
@@ -42828,6 +42892,14 @@
               "type": "string"
             },
             "in": "query",
+            "name": "setor",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
             "name": "prioridade",
             "required": false
           },
@@ -43416,6 +43488,14 @@
             },
             "in": "query",
             "name": "equipe",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "setor",
             "required": false
           },
           {
@@ -44047,6 +44127,14 @@
             },
             "in": "query",
             "name": "equipe",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "setor",
             "required": false
           },
           {
@@ -44813,6 +44901,14 @@
               "type": "string"
             },
             "in": "query",
+            "name": "setor",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
             "name": "prioridade",
             "required": false
           },
@@ -45432,6 +45528,14 @@
             },
             "in": "query",
             "name": "equipe",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "setor",
             "required": false
           },
           {
@@ -49882,6 +49986,14 @@
               "type": "string"
             },
             "in": "query",
+            "name": "setor",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
             "name": "prioridade",
             "required": false
           },
@@ -52156,6 +52268,14 @@
             },
             "in": "query",
             "name": "equipe",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "setor",
             "required": false
           }
         ],

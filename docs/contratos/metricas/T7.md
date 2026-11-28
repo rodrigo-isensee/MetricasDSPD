@@ -24,8 +24,8 @@ Gerado por `pnpm run docs:gerar` a partir do código e do OpenAPI; não edite en
 
 ## Filtros
 
-- Atuam nesta métrica: sistema, periodo.
-- Não atuam: equipe, tipo.
+- Atuam nesta métrica: periodo.
+- Não atuam: equipe, tipo, sistema.
 
 ## Regras de cálculo
 

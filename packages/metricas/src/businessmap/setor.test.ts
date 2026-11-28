@@ -364,11 +364,11 @@ describe('097 L10b: filtro Setor (quadro atual do card)', () => {
     expect(soma(um)).toBeGreaterThan(0)
   })
 
-  it('o Setor é só do BusinessMap: as métricas da sustentação ignoram setor e nenhum resultado traz bloco por setor', () => {
+  it('o setor do BusinessMap não entra na sustentação (K-664 B3a): sem mapa do Acelerato, o setor do quadro dá o mesmo recorte vazio de um slug desconhecido, e nenhum resultado traz bloco por setor', () => {
     for (const id of METRICA_IDS.filter((x) => fonteDaMetrica(x) === 'acelerato')) {
       const fs = { equipe: [], prioridade: [], periodo: PERIODO }
       expect(plano(calcularMetrica(id, { ...fs, setor: ['plataformas'] }, ctx as never))).toBe(
-        plano(calcularMetrica(id, fs as never, ctx as never)),
+        plano(calcularMetrica(id, { ...fs, setor: ['sem-mapa-no-acelerato'] }, ctx as never)),
       )
     }
     const todos = POR_QUADRO.map((id) => calc(id, f({ setor: ['plataformas'] }))).join('')
