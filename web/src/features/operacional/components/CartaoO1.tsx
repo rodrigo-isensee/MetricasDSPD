@@ -11,19 +11,20 @@ type Barra = { livres: number; bloqueados?: number }
 /** Sem bloqueio coletado (null) a barra mostra só o total em progresso: null nunca vira 0. */
 const valoresBarra = (itens: number, bloqueados: number | null): Barra =>
   bloqueados === null ? { livres: itens } : { livres: itens - bloqueados, bloqueados }
-const seriesBarra = (semBloqueio: boolean): SerieBarra[] => [
-  { chave: 'livres', rotulo: 'Em progresso', cor: 1 as const, padrao: 'liso' as const },
-  ...(semBloqueio
-    ? []
+/** B7: com bloqueio coletado a barra separa "sem bloqueio" de "Bloqueados"; sem ele (null) mostra só o total, que não é "sem bloqueio". */
+const seriesBarra = (semBloqueio: boolean): SerieBarra[] =>
+  semBloqueio
+    ? [{ chave: 'livres', rotulo: 'Itens em andamento', papel: 'neutra' as const }]
     : [
-        {
-          chave: 'bloqueados',
-          rotulo: 'Bloqueados (contam no WIP)',
-          cor: 2 as const,
-          padrao: 'hachura' as const,
-        },
-      ]),
-]
+        { chave: 'livres', rotulo: 'Em andamento, sem bloqueio', papel: 'neutra' as const },
+        { chave: 'bloqueados', rotulo: 'Bloqueados', papel: 'alerta' as const },
+      ]
+
+/** Padrão da UX 113 (critério 2): a frase diz "k dos últimos n dias úteis" com os mesmos k e n da linha de baixo; um dia só não vira "em 1 dos 1". */
+const fraseDias = ({ k, n }: { k: number; n: number }): string =>
+  n === 1
+    ? `No último dia útil o WIP ficou ${k === 1 ? 'dentro' : 'acima'} do limite.`
+    : `O WIP ficou dentro do limite em ${fmtInteiro(k)} dos últimos ${fmtInteiro(n)} dias úteis.`
 
 /** "Alfa", "Alfa e Beta", "Alfa, Beta e Gama". */
 const listaComE = (itens: readonly string[]): string =>
@@ -64,7 +65,7 @@ export function CartaoO1({ filtros }: { filtros: FiltrosFluxo }) {
           : 'Sem limite definido para todas as equipes do recorte'
   const leitura =
     d && h
-      ? `Hoje há ${fmtInteiro(h.total)} ${plural(h.total, 'item', 'itens')} em progresso${temLimite ? ` para um limite de ${fmtInteiro(h.limite)} (${fmtInteiro(h.acimaDoLimite)} acima)` : ''}, ${h.bloqueados === null ? 'bloqueados: sem dado real' : `${fmtInteiro(h.bloqueados)} deles bloqueados`}.${temLimite ? ` ${d.diasDentroDoLimite.n === 1 ? 'No último dia útil' : `Nos últimos ${fmtInteiro(d.diasDentroDoLimite.n)} dias úteis`} o WIP ficou dentro do limite em ${fmtInteiro(d.diasDentroDoLimite.k)}.` : ` ${SEM_LIMITE}.`}`
+      ? `Hoje há ${fmtInteiro(h.total)} ${plural(h.total, 'item', 'itens')} em progresso${temLimite ? ` para um limite de ${fmtInteiro(h.limite)} (${fmtInteiro(h.acimaDoLimite)} acima)` : ''}, ${h.bloqueados === null ? 'bloqueados: sem dado real' : `${fmtInteiro(h.bloqueados)} deles bloqueados`}.${temLimite ? ` ${fraseDias(d.diasDentroDoLimite)}` : ` ${SEM_LIMITE}.`}`
       : undefined
   return (
     <CartaoMetrica
@@ -112,12 +113,49 @@ export function CartaoO1({ filtros }: { filtros: FiltrosFluxo }) {
             </p>
           )}
           {temLimite && pequena && <SeloAmostraPequena n={pequena.n} unidade="dias úteis" />}
+          <SerieLinhas
+            descricao="Itens em andamento por dia útil, com o limite"
+            unidade="itens"
+            formatarX={(x) => fmtDataCurta(x)}
+            pontos={d.serie.map((p) => ({
+              x: p.data,
+              valores: temLimite ? { wip: p.wip, limite: p.limite } : { wip: p.wip },
+            }))}
+            series={[
+              { chave: 'wip', rotulo: 'Itens em andamento', cor: 1, traco: 'solido' },
+              ...(temLimite
+                ? [
+                    {
+                      chave: 'limite',
+                      rotulo: 'Limite',
+                      cor: 7 as const,
+                      traco: 'tracejado' as const,
+                    },
+                  ]
+                : []),
+            ]}
+            faixas={
+              temLimite
+                ? [
+                    {
+                      de: 'limite',
+                      ate: 'wip',
+                      rotulo: 'Itens acima do limite',
+                      cor: 2 as const,
+                      padrao: 'hachura' as const,
+                      somenteAcima: true,
+                    },
+                  ]
+                : []
+            }
+            marcacoes={d.criterios.serie}
+          />
           {d.porColuna ? (
             <Barras
               descricao={
                 semBloqueio
-                  ? 'WIP por coluna do fluxo'
-                  : 'WIP por coluna do fluxo, com bloqueados dentro do total'
+                  ? 'Itens em andamento por coluna do fluxo'
+                  : 'Itens em andamento por coluna do fluxo; os bloqueados também contam como em andamento'
               }
               orientacao="horizontal"
               modo="empilhado"
@@ -141,8 +179,8 @@ export function CartaoO1({ filtros }: { filtros: FiltrosFluxo }) {
               <Barras
                 descricao={
                   semBloqueio
-                    ? 'WIP em Fila e em Execução'
-                    : 'WIP em Fila e em Execução, com bloqueados dentro do total'
+                    ? 'Itens em andamento em Fila e em Execução'
+                    : 'Itens em andamento em Fila e em Execução; os bloqueados também contam como em andamento'
                 }
                 orientacao="horizontal"
                 modo="empilhado"
@@ -159,7 +197,7 @@ export function CartaoO1({ filtros }: { filtros: FiltrosFluxo }) {
           )}
           {semBloqueio && (
             <p className="text-sm text-texto-2" data-testid="o1-bloqueados-sem-dado">
-              Bloqueados: sem dado real. O WIP total e o limite seguem valendo.
+              Bloqueados: sem dado real. O total em andamento e o limite seguem valendo.
             </p>
           )}
           {colunaSemBloqueio && (
@@ -167,43 +205,6 @@ export function CartaoO1({ filtros }: { filtros: FiltrosFluxo }) {
               Há colunas sem dado real de bloqueio: nelas a barra mostra só o que está em progresso.
             </p>
           )}
-          <SerieLinhas
-            descricao="WIP total por dia útil, com o limite"
-            unidade="itens"
-            formatarX={(x) => fmtDataCurta(x)}
-            pontos={d.serie.map((p) => ({
-              x: p.data,
-              valores: temLimite ? { wip: p.wip, limite: p.limite } : { wip: p.wip },
-            }))}
-            series={[
-              { chave: 'wip', rotulo: 'WIP total', cor: 1, traco: 'solido' },
-              ...(temLimite
-                ? [
-                    {
-                      chave: 'limite',
-                      rotulo: 'Limite',
-                      cor: 7 as const,
-                      traco: 'tracejado' as const,
-                    },
-                  ]
-                : []),
-            ]}
-            faixas={
-              temLimite
-                ? [
-                    {
-                      de: 'limite',
-                      ate: 'wip',
-                      rotulo: 'WIP acima do limite',
-                      cor: 2 as const,
-                      padrao: 'hachura' as const,
-                      somenteAcima: true,
-                    },
-                  ]
-                : []
-            }
-            marcacoes={d.criterios.serie}
-          />
           {temLimite && (
             <p className="text-sm text-texto-2">
               Dias acima do limite no período:{' '}

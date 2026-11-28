@@ -5,6 +5,7 @@ import { useMetrica } from '@/data'
 import { diffDias, fmtInteiro, fmtMes } from '@/lib/formatar'
 import { LeiaJunto } from '@/features/complementares/LeiaJunto'
 import { NOTAS_OPERACIONAL } from '../notas'
+import { OUTROS_TIPOS, agruparTipos, notaOutrosTipos } from '../tiposOutros'
 import { propsCartao } from '@/features/painel/propsCartao'
 
 const SITUACAO = { cresce: 'A fila cresce', estavel: 'Estável', diminui: 'A fila diminui' } as const
@@ -20,25 +21,44 @@ export function CartaoO7({ filtros }: { filtros: FiltrosFluxo }) {
   // A ordem (saldo acumulado decrescente, F4) vem da biblioteca.
   const ordenado = d?.porTipo ?? []
   const acima = ordenado.filter((t) => t.entradaAcimaDaSaidaNosMeses === true)
+  // Mais de 6 tipos: os 5 maiores (entrada mais saída) e "Outros tipos"; a tabela traz todos.
+  const { destino, reunidos } = agruparTipos(
+    new Map(ordenado.map((t) => [t.tipo, t.entrou + t.saiu])),
+  )
   // Um gráfico só: por mês, a barra de entrada e a de saída lado a lado, cada uma empilhada por tipo,
   // com a mesma cor e o mesmo padrão do tipo nas duas (uma série por tipo, uma legenda).
+  const valoresDoMes = (mes: string, lado: 'entrada' | 'saida') => {
+    const soma: Record<string, number | null> = {}
+    for (const t of ordenado) {
+      const v = t.meses.find((m) => m.mes === mes)?.[lado] ?? null
+      const g = destino(t.tipo)
+      soma[g] = v === null ? (soma[g] ?? null) : (soma[g] ?? 0) + v
+    }
+    return soma
+  }
   const meses = [...new Set(ordenado.flatMap((t) => t.meses.map((m) => m.mes)))].sort()
   const categorias = meses.flatMap((mes) =>
     (['entrada', 'saida'] as const).map((lado) => ({
       rotulo: `${fmtMes(mes)} - ${lado === 'entrada' ? 'Entrada' : 'Saída'}`,
-      // Eixo curto (UX O7-1): E e S em cada barra e o mês uma vez, sob a barra de entrada.
-      eixo: lado === 'entrada' ? { curto: 'E', mes: fmtMes(mes) } : { curto: 'S' },
+      // Eixo curto (UX O7-1, critério 7): "entrou" e "saiu" em cada barra e o mês uma vez, sob a barra de entrada.
+      eixo: lado === 'entrada' ? { curto: 'entrou', mes: fmtMes(mes) } : { curto: 'saiu' },
       emAndamento: ordenado.some((t) => t.meses.some((m) => m.mes === mes && m.emAndamento)),
-      valores: Object.fromEntries(
-        ordenado.map((t) => [t.tipo, t.meses.find((m) => m.mes === mes)?.[lado] ?? null]),
-      ),
+      valores: valoresDoMes(mes, lado),
     })),
   )
-  const marcas = marcasDosTipos(ordenado.map((t) => t.tipo))
-  const series = ordenado.map((t) => {
-    const { cor, padrao } = marcas.find((m) => m.tipo === t.tipo) ?? marcaDoTipo(t.tipo)
-    return { chave: t.tipo, rotulo: t.tipo, cor, padrao }
-  })
+  const grupos = [...new Set(ordenado.map((t) => destino(t.tipo)))]
+  const nomes = grupos.filter((g) => g !== OUTROS_TIPOS)
+  const marcas = marcasDosTipos(nomes)
+  const series = [
+    ...nomes.map((nome) => {
+      const { cor, padrao } = marcas.find((m) => m.tipo === nome) ?? marcaDoTipo(nome)
+      return { chave: nome, rotulo: nome, cor, padrao }
+    }),
+    ...(reunidos.length > 0
+      ? [{ chave: OUTROS_TIPOS, rotulo: OUTROS_TIPOS, papel: 'neutra' as const }]
+      : []),
+  ]
+  const nota = notaOutrosTipos(reunidos)
   // K-797: a meta é mensal. Em cada mês fechado, cumprida = saída >= entrada em todos os tipos; nada é somado sobre o período.
   const statusMeses = meses.map((mes) => {
     const dosTipos = ordenado.map((t) => ({ tipo: t.tipo, m: t.meses.find((x) => x.mes === mes) }))
@@ -64,6 +84,20 @@ export function CartaoO7({ filtros }: { filtros: FiltrosFluxo }) {
               <Icone nome="info" className="size-4" /> Este gráfico mostra no mínimo 6 meses.
             </p>
           )}
+          <p className="text-sm">
+            Em cada mês, a primeira barra é o que entrou e a segunda, o que saiu. Cada cor é um
+            tipo.
+          </p>
+          <Barras
+            descricao="Entrada e saída por mês, empilhadas por tipo"
+            unidade="cards"
+            modo="empilhado"
+            somaTotal
+            altura={300}
+            categorias={categorias}
+            series={series}
+            {...(nota ? { notaDaCategoria: () => nota } : {})}
+          />
           <TabelaDados
             codigo="O7-resumo"
             legenda="Entrada e saída por tipo no período"
@@ -128,18 +162,6 @@ export function CartaoO7({ filtros }: { filtros: FiltrosFluxo }) {
                   : 'Meta não cumprida',
               tipos: s.falham.length ? s.falham.join(', ') : 'Nenhum',
             }))}
-          />
-          <p className="text-sm">
-            Em cada mês, a barra E é a entrada e a barra S é a saída. Cada cor é um tipo.
-          </p>
-          <Barras
-            descricao="Entrada e saída por mês, empilhadas por tipo"
-            unidade="cards"
-            modo="empilhado"
-            somaTotal
-            altura={300}
-            categorias={categorias}
-            series={series}
           />
         </div>
       )}
