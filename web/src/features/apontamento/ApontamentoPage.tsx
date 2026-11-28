@@ -38,7 +38,7 @@ import { ProvedorDadosAba, type DadosAba } from './dados'
 import { fonteHttpApontamento } from './api'
 import { equipesLevaveis } from './equipesDoFluxo'
 import { chaveDoRecorte, filtrosAtivos, useFiltrosApontamento } from './filtros'
-import { AVISO_NOME_REAL, CARREGANDO, SECOES, VAZIO } from './textos'
+import { AVISO_NOME_REAL, CARREGANDO, SECOES, textoDoVazio, VAZIO } from './textos'
 import type { FonteApontamento } from './types'
 import { useApontamento } from './useApontamento'
 
@@ -179,7 +179,15 @@ export default function ApontamentoPage({
               <RestaurarRecolhidos />
               {vazio ? (
                 <Secao id="secao-periodo" titulo={VAZIO.secao}>
-                  <EstadoVazio codigo="AP" titulo={VAZIO.titulo} texto={VAZIO.texto} />
+                  <EstadoVazio
+                    codigo="AP"
+                    titulo={VAZIO.titulo}
+                    texto={textoDoVazio(uso.consulta.modo ?? 'projeto', {
+                      projeto: ativos.some((a) => a.chave === 'projeto'),
+                      setor: ativos.some((a) => a.chave === 'setor'),
+                      equipe: ativos.some((a) => a.chave === 'equipe'),
+                    })}
+                  />
                 </Secao>
               ) : (
                 <>
