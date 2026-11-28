@@ -157,30 +157,26 @@ describe('K-741: E5 com o back antigo (sem portfolio)', () => {
   })
 })
 
-describe('K-741: E5 com projetos vazio e sem portfolio (back novo, front no contrato antigo)', () => {
-  it('diz que a previsão do conjunto ainda não está disponível, sem aviso de amostra insuficiente e sem número', async () => {
+describe('K-772: leitura do E5 com o portfolio do contrato 0.12.0', () => {
+  it('a leitura conta os projetos em andamento do portfolio, não os projetos por linha (vazio)', async () => {
+    const c = await abrir(new FonteAjustada({ E5: comPortfolio(previsaoOk) }))
+    expect(within(c).getByTestId('leitura-E5')).toHaveTextContent(
+      /^17 projetos com frentes no escopo\./,
+    )
+    expect(within(c).queryByTestId('previsao-portfolio-indisponivel-E5')).toBeNull()
+  })
+
+  it('com um projeto em andamento a leitura fica no singular', async () => {
     const c = await abrir(
       new FonteAjustada({
         E5: (r: never) => {
-          // A biblioteca 0.12.0 sempre traz `portfolio`; o contrato antigo o descartava: tira-o de propósito.
-          delete (r as Qualquer).portfolio
-          ;(r as Qualquer).projetos = []
+          comPortfolio(previsaoOk)(r)
+          ;(r as Qualquer).portfolio.projetosEmAndamento = 1
         },
       }),
     )
-    expect(within(c).getByTestId('previsao-portfolio-indisponivel-E5')).toHaveTextContent(
-      'previsão do conjunto de projetos em andamento ainda não está disponível neste painel. Ela aparece aqui assim que for liberada',
-    )
-    expect(within(c).queryByTestId('amostra-insuficiente-E5')).toBeNull()
-    expect(within(c).queryByTestId('selo-amostra-pequena')).toBeNull()
-    expect(within(c).queryByRole('table')).toBeNull()
-    expect(within(c).getByTestId('base-E5')).toHaveAttribute('data-variante', 'ok')
-    expect(within(c).getByTestId('base-E5')).not.toHaveTextContent(/Amostra pequena/)
-    expect(c.textContent).not.toMatch(/Para compromisso externo use o P85/)
-    expect(within(c).queryByText(/Previsão pela vazão/)).toBeNull()
-    expect(within(c).queryByText(/nesta versão/)).toBeNull()
-    expect(within(c).getByTestId('previsao-portfolio-indisponivel-E5').textContent).not.toMatch(
-      /\d/,
+    expect(within(c).getByTestId('leitura-E5')).toHaveTextContent(
+      /^1 projeto com frentes no escopo\./,
     )
   })
 })
