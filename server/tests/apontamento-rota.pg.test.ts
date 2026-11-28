@@ -383,6 +383,10 @@ d('059: papel dspd_api_apontamento e rota da aba no PostgreSQL', () => {
       expect(achado?.descricao).toContain('não classificado 20%');
       // pedido 089 (A): o id leva o prefixo da família, que o front usa para a marca; o critério de sem-vinculo é da família do dicionário
       expect(achado?.id).toMatch(/^achados-\d+$/);
+      // K-837 (K-668 B2b): a entrada do 113 (agrupa por projeto) sai na família projeto-, nunca em achados- (o ramo fica antes do ELSE)
+      const porProjeto = criterios.find((x) => x.data === '2031-02-10' && x.id.startsWith('projeto-'));
+      expect(porProjeto?.id).toMatch(/^projeto-\d+$/);
+      expect(porProjeto?.descricao).toContain('só o card do tipo Projeto');
       const semVinculo = criterios.find((x) => x.data === '2031-02-10' && x.descricao.includes('Execução técnica deixa de contar'));
       expect(semVinculo?.id).toMatch(/^dicionario-\d+$/);
       expect(achado?.descricao).toContain('variação de utilização 10 pontos');
