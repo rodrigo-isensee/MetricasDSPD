@@ -115,6 +115,17 @@ cai import-apos-url "$M/businessmap/u.ts" "export const u = 'http://x'; import('
 # e o comentário de verdade continua isento, também depois de uma string
 passa iso-apos-string "$M/c.ts" 'export const u = "http://x" // Date.now() no comentario'
 passa iso-string-no-bloco "$M/c.ts" '/* "http://x" Date.now() */'
+# K-832: os números de linha sobrevivem à retirada dos comentários; aspa simples sem fechar acaba na linha; crase segue por várias linhas
+cai linha-apos-bloco "$M/g.ts" '/*
+ * texto
+ */
+export const t = Date.now()' 'g.ts:4'
+cai linha-apos-comentario "$M/g.ts" '// comentario
+export const t = Date.now()' 'g.ts:2'
+passa iso-aspa-sem-fechar "$M/c.ts" "export const u = 'sem fechar
+// Date.now() no comentario"
+cai crase-varias-linhas "$M/g.ts" 'export const u = `a
+// b`; export const t = Date.now()' 'g.ts:2'
 # globais só valem em metricas e mock: o mesmo código em outro pacote (contratos) não é violação
 nova fora
 mkdir -p "$TMP/fora/packages/contratos/src"
