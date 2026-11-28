@@ -13,6 +13,7 @@ import { ordenarPorTotal } from '../ordem'
 import { CARTOES, EXECUCAO_TECNICA, FLAGS } from '../textos'
 import type { PctComPiso, QualidadePorFlag, RespostaApontamento } from '../types'
 import { CartaoApontamento } from './CartaoApontamento'
+import { AvisoOrdemEscolhida } from './AvisoOrdemEscolhida'
 import { NotaNaoIdentificada } from './NotaNaoIdentificada'
 import { NotaNomesOcultos } from './NotaNomesOcultos'
 import { NotaOutraArea } from './NotaOutraArea'
@@ -156,9 +157,11 @@ function QualidadePessoa({ r }: { r: RespostaApontamento }) {
   const flags = r.qualidade.geral.porFlag.map((f) => f.flag)
   return (
     <div className="flex flex-col gap-2">
+      <AvisoOrdemEscolhida />
       <TabelaDados
         codigo="AP-QUALIDADE-PESSOA-detalhe"
         comPessoa
+        avisoOrdemFora={ordem === 'total'}
         legenda="Qualidade por pessoa: contagem por problema; o percentual só aparece com 20 apontamentos ou mais"
         colunas={[
           { chave: 'p', titulo: 'Pessoa', ordenar: 'texto' },

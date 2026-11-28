@@ -13,6 +13,7 @@ import {
 } from '../textos'
 import { PESSOA_OUTRA_AREA, type PctComPiso, type RespostaApontamento } from '../types'
 import { CartaoApontamento } from './CartaoApontamento'
+import { AvisoOrdemEscolhida } from './AvisoOrdemEscolhida'
 import { NotaNaoIdentificada } from './NotaNaoIdentificada'
 import { NotaNomesOcultos } from './NotaNomesOcultos'
 import { SeloLeituraRelativa } from './SeloLeituraRelativa'
@@ -130,9 +131,11 @@ function CapacidadePessoa({ r }: { r: RespostaApontamento }) {
           {NOTA_OUTRA_AREA_FORA_CAPACIDADE}
         </p>
       )}
+      <AvisoOrdemEscolhida />
       <TabelaDados
         codigo="AP-CAPACIDADE-PESSOA-detalhe"
         comPessoa
+        avisoOrdemFora={ordem === 'total'}
         legenda="Capacidade por pessoa: intervalo, dias úteis, capacidade, apontado e utilização; sem meta nem faixa de bom ou ruim"
         colunas={[
           { chave: 'p', titulo: 'Pessoa', ordenar: 'texto' },
