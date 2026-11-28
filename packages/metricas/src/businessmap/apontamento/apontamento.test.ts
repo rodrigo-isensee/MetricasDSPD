@@ -769,7 +769,7 @@ describe('capacidade com calendário e feriados', () => {
     })
 
     it('K-807 (A1 do review E6.471): coleta depois do fim do período, com pessoa ativa além do fim, não estende o mês à coleta', () => {
-      // p1 e p2 têm intervalo que passa de 10/09 (p1 até 30/09); só o fim do período segura setembro em 10/09
+      // só a p1 tem intervalo que passa de 10/09 (até 30/09; a p2 acaba em 02/09); só o fim do período segura setembro em 10/09
       const emAndamento = { de: '2026-08-01', ate: '2026-09-10' }
       const m = capacidadeMensal(ls, CAL, emAndamento, '2026-09-20')
       // setembro até 10/09: p1 7 dias + p2 2 dias = 9 (até a coleta de 20/09 seriam 15)

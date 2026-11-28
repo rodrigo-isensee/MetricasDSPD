@@ -74,12 +74,11 @@ describe('filtro de sistema no T7, no T9 e na EI_FL2 (K-746)', () => {
   it('T9: projeto e frentes passam pelo filtro; frente de outro sistema não entra na conta do projeto', () => {
     const ctx = ctxDe(CARDS)
     const todos = calcularT9(ctx, filtro([]))
-    expect(todos.projetos.map((p) => [p.projetoId, p.totalFrentes])).toEqual(
-      expect.arrayContaining([
-        ['P1', 3],
-        ['P2', 2],
-      ]),
-    )
+    // Todos: o total de projetos é conferido (toEqual), não só que P1 e P2 aparecem
+    expect(todos.projetos.map((p) => [p.projetoId, p.totalFrentes])).toEqual([
+      ['P1', 3],
+      ['P2', 2],
+    ])
     const protheus = calcularT9(ctx, filtro(['protheus']))
     expect(protheus.projetos.map((p) => [p.projetoId, p.totalFrentes, p.concluidas])).toEqual([
       ['P1', 2, 2],
