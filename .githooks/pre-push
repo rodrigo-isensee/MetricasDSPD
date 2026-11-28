@@ -3,7 +3,9 @@
 # história, bloqueio da main, só branch e tag, nomes permitidos, uma branch com código e uma remoção por envio);
 # (2) lint e typecheck dos alterados (K-317, K-322); (3) desvio spec<->código do Siegard, se instalado.
 # Envio só de remoções (local_sha zerado em todos os refs): só a política de refs; sai sem lint nem typecheck.
+# Envio cujos commits só mudam docs/ ou arquivos .md: pula lint e typecheck (PREPUSH-DOCS, decisão do dono de 27/11).
 refs_branches=0; refs_remocoes=0; refs_outros=0  # PREPUSH-REFS: contadores do laço (nunca herdados do ambiente)
+alc_base=(); alc_ponta=(); so_docs=1  # PREPUSH-DOCS: alcance de cada ref com código (base..ponta)
 while read -r _ local_sha remote_ref remote_sha; do
   case "$local_sha" in *[!0]*) refs_outros=$((refs_outros + 1)) ;; esac
   # R-VERIFY: reescrever histórico de ref remota existente (não fast-forward) é decisão do usuário.
@@ -79,6 +81,16 @@ while read -r _ local_sha remote_ref remote_sha; do
     echo "pre-push: R-FLUXO: mais de uma remoção de branch ou tag no mesmo envio bloqueada; apague uma por envio (git push origin --delete <ref>)." >&2
     exit 1
   fi
+  # PREPUSH-DOCS: ref existente compara com o que o remoto já tem; ref nova, com o merge-base de origin/develop.
+  # Ref nova sem merge-base (origin/develop ausente, história sem raiz comum): alcance desconhecido, nada se pula.
+  case "$local_sha" in *[!0]*)
+    case "$remote_sha" in
+      *[!0]*) alc_base+=("$remote_sha"); alc_ponta+=("$local_sha") ;;
+      *) if mb_envio="$(git merge-base refs/remotes/origin/develop "$local_sha" 2>/dev/null)"; then
+           alc_base+=("$mb_envio"); alc_ponta+=("$local_sha")
+         else so_docs=0; fi ;;
+    esac ;;
+  esac
 done
 
 # Envio que só apaga refs (as checagens de política acima já passaram, inclusive a recusa de apagar develop,
@@ -87,11 +99,28 @@ if [ "$refs_remocoes" -gt 0 ] && [ "$refs_outros" -eq 0 ]; then
   exit 0
 fi
 
+# PREPUSH-DOCS: só docs quando, em todo alcance, há mudança e nenhuma fora de docs/ e *.md (renomear server/x.ts para
+# docs/x.md conta a remoção do .ts). Erro do git (código > 1) ou alcance vazio: não é só docs.
+for i in "${!alc_base[@]}"; do
+  git diff --quiet "${alc_base[$i]}" "${alc_ponta[$i]}" -- ':(top)' ':(top,exclude)docs/' ':(top,exclude)*.md'; rc_fora=$?
+  git diff --quiet "${alc_base[$i]}" "${alc_ponta[$i]}"; rc_tudo=$?
+  if [ "$rc_fora" -ne 0 ] || [ "$rc_tudo" -ne 1 ]; then so_docs=0; fi
+done
+
+# K-776: árvore suja = mudança em arquivo rastreado ou arquivo novo que o lint e o typecheck leem (os mesmos padrões
+# de scripts/lint-alterados.sh e scripts/typecheck-alterados.sh). Não rastreado fora disso (brief, relatório) não suja.
+arvore_suja() {
+  [ -n "$(git status --porcelain --untracked-files=no)" ] && return 0
+  [ -n "$(git ls-files --others --exclude-standard -- '*.ts' '*.tsx' '*tsconfig*.json' '*package.json' 'pnpm-lock.yaml' 'pnpm-workspace.yaml')" ]
+}
+
 # Checagem rápida antes de enviar (lint + typecheck); o resto fica com o CI.
 # Com alterações não commitadas (ex.: outro agente trabalhando na mesma árvore), uma falha pode não ser do commit
 # enviado: nesse caso só avisa, e o CI valida o commit de verdade.
-if ! { bash scripts/lint-alterados.sh && bash scripts/typecheck-alterados.sh; } >&2; then
-  if [ -n "$(git status --porcelain)" ]; then
+if [ "$so_docs" -eq 1 ]; then
+  echo "pre-push: envio só de docs/ e .md; lint e typecheck pulados (a CI roda os dois no PR)." >&2
+elif ! { bash scripts/lint-alterados.sh && bash scripts/typecheck-alterados.sh; } >&2; then
+  if arvore_suja; then
     echo "pre-push: lint/typecheck falharam com a árvore suja; seguindo (o CI valida o commit enviado)." >&2
   else
     echo "pre-push: lint/typecheck falharam; corrija antes de enviar." >&2
