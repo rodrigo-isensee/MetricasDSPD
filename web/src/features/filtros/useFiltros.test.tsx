@@ -7,6 +7,7 @@ import type { Dominio, OpcoesFiltro } from '@metricas-dspd/contratos'
 import { MockFonteMetricas } from '@/data/mock/MockFonteMetricas'
 import { fonteDeTeste } from '@/test/helpers'
 import { useFiltros } from './useFiltros'
+import { useMemoriaAtual } from './memoria'
 
 function montar<P extends 'operacional' | 'estrategico' | 'sustentacao'>(
   painel: P,
@@ -217,6 +218,36 @@ describe('useFiltros: definir, limpar e normalização da URL', () => {
     expect(r.result.current.es.guardadosNaoAplicaveis).toEqual([])
     act(() => r.result.current.es.definir({ sistema: ['protheus'], periodo: { tipo: '6m' } }))
     expect(r.result.current.loc.search).toContain('sistema=protheus')
+  })
+})
+
+describe('useFiltros: período do Estratégico e memória (K-852)', () => {
+  it('escolher 6 meses no Estratégico não troca o período guardado do fluxo; a memória segue com as 4 semanas e o aviso continua', async () => {
+    const wrapper = ({ children }: { children: ReactNode }) => (
+      <Provedores fonte={fonteDeTeste}>
+        <MemoryRouter initialEntries={['/operacional?periodo=4s']}>{children}</MemoryRouter>
+      </Provedores>
+    )
+    const r = renderHook(
+      () => {
+        const loc = useLocation()
+        const nav = useNavigate()
+        const uso = useFiltros(loc.pathname === '/estrategico' ? 'estrategico' : 'operacional')
+        const guardado = useMemoriaAtual()
+        return { uso, nav, loc, guardado }
+      },
+      { wrapper },
+    )
+    await waitFor(() => expect(r.result.current.uso.opcoes).toBeDefined())
+    act(() => void r.result.current.nav('/estrategico'))
+    await waitFor(() =>
+      expect(r.result.current.uso.periodoGuardadoNaoAplicavel).toBe('Período de 4 semanas'),
+    )
+    act(() => r.result.current.uso.definir({ periodo: { tipo: '6m' } }))
+    await waitFor(() => expect(r.result.current.loc.search).toContain('periodo=6m'))
+    expect(r.result.current.uso.periodoGuardadoNaoAplicavel).toBe('Período de 4 semanas')
+    // a memória (de onde o painel de fluxo restaura ao voltar) segue com as 4 semanas
+    expect(r.result.current.guardado.periodo).toBe('4s')
   })
 })
 
