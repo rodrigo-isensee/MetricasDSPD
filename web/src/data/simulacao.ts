@@ -199,6 +199,32 @@ export async function aplicarSimulacao<F, R>(
     const r = (await obter(filtros)) as { base: object }
     return { ...r, base: { ...r.base, n: 0 }, sistemasComEntrega: 0, faixas: null } as R
   }
+  // T7, T9 e EI_FL2 não filtram por equipe, setor nem sistema (K-671, contratos 0.21.0): nenhum filtro os esvazia, então o
+  // vazio é o resultado real sem nenhuma frente.
+  if (modo === 'vazio' && id === 'T7') {
+    const r = (await obter(filtros)) as { base: object; kpis: object }
+    return {
+      ...r,
+      base: { ...r.base, n: 0 },
+      kpis: { ...r.kpis, frentesEmAndamento: 0, projetosComFrentes: 0, acimaDoLimite: false },
+      porProjeto: [],
+      idades: [],
+    } as R
+  }
+  if (modo === 'vazio' && id === 'T9') {
+    const r = (await obter(filtros)) as { base: object }
+    return {
+      ...r,
+      base: { ...r.base, n: 0, unidade: 'frentes (0 originais, 0 adicionadas)' },
+      projetos: [],
+      projetosComEscopoCrescido: 0,
+      projetosSemInicio: 0,
+    } as R
+  }
+  if (modo === 'vazio' && id === 'EI_FL2') {
+    const r = (await obter(filtros)) as { base: object }
+    return { ...r, base: { ...r.base, n: 0 }, segmentos: [] } as R
+  }
   if (modo === 'vazio' && id !== 'VISAO_GERAL') return obter(filtrosSemDados(id, filtros))
   return obter(filtros)
 }

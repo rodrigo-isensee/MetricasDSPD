@@ -37,9 +37,9 @@ describe('K-748: o selo de amostra pequena diz a unidade da base', () => {
     expect(screen.getByTestId('s')).toHaveTextContent('Amostra pequena: 1 (bugs por card)')
   })
 
-  it('D3 CA-16: dias úteis com n = 1 vai entre parênteses', () => {
+  it('K-658 L2: dias úteis com n = 1 vai no singular (dia útil), não entre parênteses', () => {
     render(<BadgeBase base={selo(1, 'dias úteis')} variante="insuficiente" data-testid="s" />)
-    expect(screen.getByTestId('s')).toHaveTextContent('Amostra pequena: 1 (dias úteis)')
+    expect(screen.getByTestId('s')).toHaveTextContent('Amostra pequena: 1 dia útil')
   })
 
   it('unidade ausente: só o número, sem palavra inventada', () => {

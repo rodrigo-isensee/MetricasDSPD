@@ -172,6 +172,21 @@ describe('parâmetro oculto ?mock=', () => {
       if (id !== 'O1') expect((r as { base: { n: number } }).base.n, id).toBe(0)
     }
   }, 60_000)
+
+  it('vazio de T7, T9 e EI_FL2 esvazia também as listas (frentes, projetos, segmentos e idades), sem depender dos filtros', async () => {
+    const f = fluxo({ tipo: '12s' })
+    for (const id of ['T7', 'T9', 'EI_FL2'] as const) {
+      // O resultado real tem lista: sem isso o teste não distinguiria o vazio.
+      const real = (await fonte.obter(id, f)) as unknown as Record<string, unknown[]>
+      const chaves =
+        id === 'T7' ? ['porProjeto', 'idades'] : id === 'T9' ? ['projetos'] : ['segmentos']
+      for (const k of chaves) expect(real[k]?.length, `${id}.${k} real`).toBeGreaterThan(0)
+      const r = (await aplicarSimulacao('vazio', id, f, (x) =>
+        fonte.obter(id, x as never),
+      )) as unknown as Record<string, unknown>
+      for (const k of chaves) expect(r[k], `${id}.${k}`).toStrictEqual([])
+    }
+  }, 60_000)
 })
 
 describe('O2 alinhado à API (R3)', () => {

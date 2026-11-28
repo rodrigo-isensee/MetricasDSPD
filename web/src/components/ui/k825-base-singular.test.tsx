@@ -33,7 +33,7 @@ describe('K-825: base do CartaoMetrica com n = 1', () => {
   it.each([
     [1, 'itens concluídos', 'Recolhido. 1 item concluído.', 'Base amostral: 1 item concluído'],
     [1, 'cards', 'Recolhido. 1 card.', 'Base amostral: 1 card'],
-    [1, 'dias úteis', 'Recolhido. 1 (dias úteis).', 'Base amostral: 1 (dias úteis)'],
+    [1, 'dias úteis', 'Recolhido. 1 dia útil.', 'Base amostral: 1 dia útil'],
     [12, 'cards', 'Recolhido. 12 cards.', 'Base amostral: 12 cards'],
     [1312, 'itens concluídos', 'Recolhido. 1.312 itens concluídos.', 'Base amostral: 1.312 itens'],
   ])('n = %i, %s', async (n, unidade, recolhido, amostral) => {

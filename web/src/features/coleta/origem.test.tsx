@@ -250,7 +250,7 @@ describe('Visão geral sem dado real', () => {
     renderizarApp('/', fonteApi())
     const estado = await screen.findByTestId('estado-sem-dado-real-VISAO_GERAL')
     expect(estado).toHaveTextContent('Sem dado real')
-    expect(estado).toHaveTextContent(corpoSemDadoReal('VISAO_GERAL').motivo)
+    expect(estado).toHaveTextContent(fraseDoMotivo(corpoSemDadoReal('VISAO_GERAL').motivo))
     expect(screen.queryByTestId('selo-ficticio')).not.toBeInTheDocument()
     expect(screen.queryByTestId('recorte-visao-geral')).not.toBeInTheDocument()
   })

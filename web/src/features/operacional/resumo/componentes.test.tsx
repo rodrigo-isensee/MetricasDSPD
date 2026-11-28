@@ -389,6 +389,7 @@ describe('TendenciaFluxo e TendenciaSustentacao (sem painel de preferências)', 
   })
   it('sem o O3 (falhou), a série não diz o tipo e os pontos ficam sem valor', () => {
     const t = {
+      base: { n: 0, unidade: 'cards' },
       criterios: { serie: [], janela: [] },
       meses: [
         {
@@ -409,6 +410,7 @@ describe('TendenciaFluxo e TendenciaSustentacao (sem painel de preferências)', 
   })
   it('O3 com erro: a série de P85 mostra o próprio erro (não diz que falta histórico) e a de concluídos segue', async () => {
     const t = {
+      base: { n: 0, unidade: 'cards' },
       criterios: { serie: [], janela: [] },
       meses: [
         {
@@ -551,7 +553,8 @@ describe('TendenciaFluxo e TendenciaSustentacao (sem painel de preferências)', 
 
 describe('contagem parcial (077, Lote 8b, P-077-5 = A)', () => {
   const parcial = { historicoDesde: '2026-08-14' }
-  const fluxo = (meses: object[]) => ({ criterios: { serie: [], janela: [] }, meses }) as never
+  const fluxo = (meses: object[]) =>
+    ({ base: { n: 0, unidade: 'cards' }, criterios: { serie: [], janela: [] }, meses }) as never
   const mesFluxo = (mes: string, concluidos: number, extra: object = {}) => ({
     mes,
     fimDoMes: `${mes}-28`,
