@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+
 /**
  * K-775 (segurança E6.229; volta E6.585, achados A1 e A2 da segurança): guarda de campo de pessoa do contrato OpenAPI.
  * A regra antiga só olhava o NOME do campo contra uma regex de termos de pessoa; um campo de pessoa com nome inocente
@@ -9,10 +12,15 @@
  *  2. a regex de termos de pessoa continua valendo, e o que casa com ela só passa se estiver em `pessoaOpaca` (chave opaca
  *     `pessoaRef`, ADR 0020 R4-4, nunca nome nem id da origem) E a rota for a da aba Apontamento (ADR 0020 R4-1: nas demais
  *     rotas do papel `dspd_api` não há pessoa).
+ * K-829: a guarda lê também `components.schemas` (segue `$ref`; cada schema entra por inteiro) e a regex única passou a
+ * cobrir também nome, email e solicitante (owner, assignee e ranking já estavam na regex anterior); `termoNaoPessoa` registra, por rota, o campo de nome de coisa.
  * `pessoaNominal` lista o campo que leva o nome real de pessoa por desenho (R4-5, K-627 = b): só vale na rota da aba.
  */
 export const TERMOS_DE_PESSOA =
-  /responsavel|responsaveis|agente|autor|usuario|pessoa|ranking|assignee|owner/i
+  /responsavel|responsaveis|agente|autor|usuario|pessoa|ranking|assignee|owner|e-?mail|nome|solicitante/i
+
+/** Prefixo da chave que representa cada `components.schemas.<Nome>` na guarda (o schema é lido por inteiro, citado ou não). */
+export const PREFIXO_COMPONENTE = '#/components/schemas/'
 
 /** Única rota em que pessoa (chave opaca e nome real) pode aparecer no contrato (ADR 0020 R4-1 e R4-5). */
 export const ROTA_DA_ABA_APONTAMENTO = '/api/apontamento'
@@ -20,17 +28,40 @@ export const ROTA_DA_ABA_APONTAMENTO = '/api/apontamento'
 export interface ListaRevisada {
   /** Campos inocentes revisados, por rota. */
   revisados: Readonly<Record<string, readonly string[]>>
+  /**
+   * K-829: campo que casa com o termo de pessoa mas foi revisado e NAO é dado de pessoa (nome de filtro, de sprint, de
+   * sistema; chave de classificação), por rota. Também precisa estar em `revisados`.
+   */
+  termoNaoPessoa: Readonly<Record<string, readonly string[]>>
   /** Chave opaca de pessoa; só vale na rota da aba. */
   pessoaOpaca: Readonly<Record<string, readonly string[]>>
   /** Campo que leva nome real de pessoa por desenho; só vale na rota da aba. */
   pessoaNominal: Readonly<Record<string, readonly string[]>>
 }
 
-function coletar(no: unknown, out: Set<string>): void {
+const REF_LOCAL = /^#\/components\/schemas\/([^/]+)$/
+
+function coletar(
+  no: unknown,
+  out: Set<string>,
+  componentes: Readonly<Record<string, unknown>>,
+  visitados: Set<string>,
+): void {
   if (Array.isArray(no)) {
-    no.forEach((x) => coletar(x, out))
+    no.forEach((x) => coletar(x, out, componentes, visitados))
   } else if (no !== null && typeof no === 'object') {
     for (const [k, v] of Object.entries(no)) {
+      if (k === '$ref' && typeof v === 'string') {
+        // K-829: segue o $ref para components.schemas (com trava de ciclo); ref que não resolve é violação, não silêncio.
+        const alvo = REF_LOCAL.exec(v)?.[1]
+        if (alvo === undefined || !(alvo in componentes)) {
+          out.add(`$ref-nao-resolvido:${v}`)
+        } else if (!visitados.has(alvo)) {
+          visitados.add(alvo)
+          coletar(componentes[alvo], out, componentes, visitados)
+        }
+        continue
+      }
       if (k === 'properties' && v !== null && typeof v === 'object' && !Array.isArray(v)) {
         Object.keys(v).forEach((n) => out.add(n))
       }
@@ -40,20 +71,32 @@ function coletar(no: unknown, out: Set<string>): void {
           if (typeof nome === 'string') out.add(nome)
         }
       }
-      coletar(v, out)
+      coletar(v, out, componentes, visitados)
     }
   }
 }
 
-/** Campos (`properties`) e parâmetros (`parameters[].name`) de cada rota de `paths`, por chave de rota. */
-export function nomesDoOpenapi(paths: unknown): Map<string, Set<string>> {
+const objeto = (x: unknown): Record<string, unknown> =>
+  x !== null && typeof x === 'object' && !Array.isArray(x) ? (x as Record<string, unknown>) : {}
+
+/**
+ * Campos (`properties`) e parâmetros (`parameters[].name`) de cada rota de `paths`, por chave de rota, seguindo `$ref` para
+ * `components.schemas`; cada schema de `components.schemas` entra também por inteiro, sob `#/components/schemas/<Nome>`.
+ * Recebe o documento OpenAPI (`{ paths, components }`).
+ */
+export function nomesDoOpenapi(doc: unknown): Map<string, Set<string>> {
   const porRota = new Map<string, Set<string>>()
-  if (paths !== null && typeof paths === 'object' && !Array.isArray(paths)) {
-    for (const [rota, definicao] of Object.entries(paths)) {
-      const campos = new Set<string>()
-      coletar(definicao, campos)
-      porRota.set(rota, campos)
-    }
+  const { paths, components } = objeto(doc)
+  const schemas = objeto(objeto(components).schemas)
+  for (const [rota, definicao] of Object.entries(objeto(paths))) {
+    const campos = new Set<string>()
+    coletar(definicao, campos, schemas, new Set())
+    porRota.set(rota, campos)
+  }
+  for (const [nome, definicao] of Object.entries(schemas)) {
+    const campos = new Set<string>()
+    coletar(definicao, campos, schemas, new Set([nome]))
+    porRota.set(`${PREFIXO_COMPONENTE}${nome}`, campos)
   }
   return porRota
 }
@@ -72,14 +115,51 @@ export function violacoesDaGuarda(
     const naAba = rota === ROTA_DA_ABA_APONTAMENTO
     const revisados = daRota(lista.revisados, rota)
     const opacos = naAba ? daRota(lista.pessoaOpaca, rota) : new Set<string>()
+    const naoPessoa = daRota(lista.termoNaoPessoa, rota)
     const nominais = naAba ? daRota(lista.pessoaNominal, rota) : new Set<string>()
     for (const campo of campos) {
       const chave = `${rota}::${campo}`
       if (!revisados.has(campo) && !opacos.has(campo) && !nominais.has(campo)) {
         naoRevisados.push(chave)
       }
-      if (TERMOS_DE_PESSOA.test(campo) && !opacos.has(campo)) pessoaNaoAutorizada.push(chave)
+      if (TERMOS_DE_PESSOA.test(campo) && !opacos.has(campo) && !naoPessoa.has(campo)) {
+        pessoaNaoAutorizada.push(chave)
+      }
     }
   }
   return { naoRevisados: naoRevisados.sort(), pessoaNaoAutorizada: pessoaNaoAutorizada.sort() }
+}
+
+const lerLista = (): ListaRevisada =>
+  JSON.parse(
+    readFileSync(
+      fileURLToPath(new URL('./fixtures/campos-revisados-openapi.json', import.meta.url)),
+      'utf8',
+    ),
+  ) as ListaRevisada
+
+/** `termoNaoPessoa` por rota (K-829, A2): o nome de coisa só é isento na rota que o revisou. */
+const NAO_PESSOA_POR_ROTA = lerLista().termoNaoPessoa
+
+/** Nomes revisados como não-pessoa em alguma rota; só para quem não informa a rota (legado: isenção global por nome). */
+const NAO_PESSOA = new Set(Object.values(NAO_PESSOA_POR_ROTA).flat())
+
+/** Isenções que valem para o corpo: as da rota declarada, ou (sem rota) as de qualquer rota. */
+const isentos = (rota?: string): ReadonlySet<string> =>
+  rota === undefined ? NAO_PESSOA : new Set(NAO_PESSOA_POR_ROTA[rota] ?? [])
+
+/**
+ * Chaves que casam com TERMOS_DE_PESSOA, descontadas as revisadas como não-pessoa. Com `rota`, só vale a isenção
+ * declarada em `termoNaoPessoa` para ela (`nome` em rota sem exceção é barrado); sem `rota`, vale a de qualquer rota.
+ */
+export const chavesDePessoa = (chaves: Iterable<string>, rota?: string): string[] => {
+  const livres = isentos(rota)
+  return [...chaves].filter((k) => TERMOS_DE_PESSOA.test(k) && !livres.has(k))
+}
+
+/** Trechos de texto JSON que casam com TERMOS_DE_PESSOA, depois de tirar as chaves isentas (mesma regra de `rota`). */
+export const termosDePessoaNoTexto = (texto: string, rota?: string): string[] => {
+  let limpo = texto
+  for (const k of isentos(rota)) limpo = limpo.split(`"${k}":`).join('"":')
+  return limpo.match(new RegExp(TERMOS_DE_PESSOA.source, 'gi')) ?? []
 }

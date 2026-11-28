@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { buildApp } from '../src/app.js';
+import { TERMOS_DE_PESSOA, termosDePessoaNoTexto } from './guarda-campo-pessoa.js';
 import { criarDublePg, type Respondedor } from './duble-pg.js';
 
 const AGORA = new Date('2026-10-10T15:00:00Z');
@@ -186,7 +187,7 @@ describe('LGPD: nenhuma rota expõe dado por pessoa', () => {
   it('nenhuma rota/parâmetro com termo de pessoa e nenhum campo de pessoa nas respostas', async () => {
     const { app } = await montar(responder);
     await app.ready();
-    const termo = /responsavel|responsaveis|agente|assignee|autor|ranking|usuario/i;
+    const termo = TERMOS_DE_PESSOA;
     const rotas = Object.keys(app.swagger().paths ?? {});
     for (const r of rotas) expect(r).not.toMatch(termo);
     const corpos = [
@@ -194,7 +195,7 @@ describe('LGPD: nenhuma rota expõe dado por pessoa', () => {
       (await app.inject('/api/v1/filtros/acelerato')).body,
       (await app.inject('/api/v1/referencia')).body,
     ].join('');
-    expect(corpos).not.toMatch(termo);
+    expect(termosDePessoaNoTexto(corpos)).toEqual([]);
   });
 });
 
