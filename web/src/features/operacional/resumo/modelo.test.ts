@@ -30,7 +30,8 @@ const classe = (tipo: string, n: number, status: 'ok' | 'insuficiente' = 'ok') =
       ? { status, n, valor: { p50: 4.4, p85: 9.4, p95: 15 }, janela: J }
       : { status, n, minimo: 20, janela: J },
 })
-const o3 = (...cs: ReturnType<typeof classe>[]) => ({ classes: cs }) as never
+const o3 = (...cs: ReturnType<typeof classe>[]) =>
+  ({ classes: cs, base: { n: 0, unidade: 'itens' } }) as never
 
 describe('número P85 (P1: tipo predominante, nunca entre tipos)', () => {
   it('escolhe o tipo com mais itens e rotula com ele', () => {
@@ -94,6 +95,7 @@ describe('número P85 (P1: tipo predominante, nunca entre tipos)', () => {
   it('L11 (11a): na série mensal, o ponto pequeno com valor leva o n no texto', () => {
     const p = serieP85(
       {
+        base: { n: 0, unidade: 'itens' },
         meses: [
           {
             mes: '2026-09',
@@ -367,6 +369,7 @@ describe('séries mensais', () => {
     `Amostra pequena: ${n} ${n === 1 ? 'item' : 'itens'}, sem valor calculado.`
   it('P85 do tipo escolhido; mês sem o tipo ou insuficiente fica sem valor', () => {
     const t = {
+      base: { n: 0, unidade: 'itens' },
       meses: [
         mes('2026-08', { p85PorTipo: [classe('Melhoria', 40)], concluidos: 10 }),
         mes('2026-09', { p85PorTipo: [classe('Melhoria', 14, 'insuficiente')], concluidos: 0 }),
@@ -386,6 +389,7 @@ describe('séries mensais', () => {
   })
   it('mês de janela incompleta (CA-1, CA-4): sem valor e sem base, mesmo com poucos itens ou com 30', () => {
     const t = {
+      base: { n: 0, unidade: 'itens' },
       meses: [
         mes('2026-08', { p85PorTipo: [], janelaIncompleta: { historicoDesde: '2026-08-14' } }),
         mes('2026-09', {
@@ -672,6 +676,7 @@ describe('L11 (11a): singular e plural da amostra pequena', () => {
       p85PorTipo: [c],
     })
     const t = {
+      base: { n: 0, unidade: 'itens' },
       meses: [
         mes('2026-08', pequena(1)),
         mes('2026-09', pequena(2, V)),
@@ -688,5 +693,25 @@ describe('L11 (11a): singular e plural da amostra pequena', () => {
     expect(s[1]?.texto).toBe('5 dias úteis (amostra pequena: 2 itens)')
     expect(s[2]?.texto).toBe('5 dias úteis (amostra pequena: 1 item)')
     expect(s[3]?.texto).toBe('5 dias úteis')
+  })
+})
+
+describe('K-826: o aviso do Resumo usa a unidade da base', () => {
+  it('P85 com valor e amostra pequena diz "card" e "cards", nunca "item"', () => {
+    const pequena = (n: number) => ({
+      tipo: 'Bug',
+      n,
+      estatistica: {
+        status: 'insuficiente',
+        n,
+        minimo: 20,
+        janela: J,
+        valor: { p50: 2, p85: 5, p95: 6 },
+      },
+    })
+    const o3Cards = (n: number) =>
+      ({ classes: [pequena(n)], base: { n, unidade: 'cards' } }) as never
+    expect(numeroP85(o3Cards(1)).pequena).toBe('Amostra pequena: 1 card. Use com cuidado.')
+    expect(numeroP85(o3Cards(4)).pequena).toBe('Amostra pequena: 4 cards. Use com cuidado.')
   })
 })

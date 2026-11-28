@@ -1,4 +1,5 @@
 import type { ResultadoVisaoGeral } from '@metricas-dspd/contratos'
+import { contagemDaAmostra } from '@/components/ui/BadgeBase'
 import { fmtInteiro, fmtNumero, fmtPct } from '@/lib/formatar'
 
 export type Alerta = ResultadoVisaoGeral['alertas'][number]
@@ -83,10 +84,10 @@ export function textoIndicador(i: Indicador): string {
     return 'Sem limite de trabalho em progresso definido neste recorte (O1)'
   if (i.status !== 'insuficiente') return fraseIndicador(i)
   const n = i.amostra?.n ?? i.base.n
-  const aviso = `amostra pequena: ${fmtInteiro(n)} ${n === 1 ? 'item' : 'itens'}`
+  const aviso = `amostra pequena: ${contagemDaAmostra(n, i.base.unidade)}`
   if (i.valor === null)
     return i.amostra
-      ? `Amostra pequena: ${fmtInteiro(i.amostra.n)} ${i.amostra.n === 1 ? 'item' : 'itens'}`
+      ? `Amostra pequena: ${contagemDaAmostra(i.amostra.n, i.base.unidade)}`
       : 'Amostra pequena'
   return `${fraseIndicador(i)} · ${aviso}`
 }

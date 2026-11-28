@@ -116,7 +116,7 @@ export function CartaoT1({ filtros }: { filtros: FiltrosFluxo }) {
                 insuficiente: pequena,
               }))}
             >
-              {atual?.pequena && <SeloAmostraPequena n={atual.c.n} />}
+              {atual?.pequena && <SeloAmostraPequena n={atual.c.n} unidade={d.base.unidade} />}
               {atual && (
                 <TabelaDados
                   ordemFixa

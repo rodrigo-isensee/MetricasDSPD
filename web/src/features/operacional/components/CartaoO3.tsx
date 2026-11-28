@@ -130,13 +130,16 @@ export function CartaoO3({ filtros }: { filtros: FiltrosFluxo }) {
               <div className="flex flex-col gap-4">
                 <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
                   <div className="lg:col-span-8">
-                    <HistogramaO3 classe={c} valor={p} />
+                    <HistogramaO3 classe={c} valor={p} unidade={d.base.unidade} />
                   </div>
                   <div className="flex flex-col gap-2 lg:col-span-4">
                     {p ? (
                       <>
                         {est.status === 'insuficiente' && (
-                          <SeloAmostraPequena n={c.faixasDiasAmostraPequena?.n ?? est.n} />
+                          <SeloAmostraPequena
+                            n={c.faixasDiasAmostraPequena?.n ?? est.n}
+                            unidade={d.base.unidade}
+                          />
                         )}
                         <NumeroGrande
                           valor={fmtTempo(p.p50)}
