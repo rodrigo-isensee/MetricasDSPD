@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
-  analisarCategorias, carregarRegrasCategoria, CATEGORIAS, classificarCategoria, ErroCategorias, lerCategorias, planejarCategorias, referenciaDasCategorias,
-  sincronizarCategorias, slug, TIPOS_DE_REGRA, type ArquivoCategorias, type CardParaCategoria, type RegraBanco,
+  analisarCategorias, CATEGORIAS, classificarCategoria, ErroCategorias, lerCategorias, slug, TIPOS_DE_REGRA, type ArquivoCategorias, type CardParaCategoria,
 } from '../src/modulos/businessmap/apontamento/categorias.js';
+import {
+  carregarRegrasCategoria, planejarCategorias, referenciaDasCategorias, sincronizarCategorias, type RegraBanco,
+} from '../src/modulos/businessmap/apontamento/categorias-carga.js';
 import { montarEsquemas, S_PADRAO } from '../src/plataforma/db/esquemas.js';
 import * as m0055 from '../migrations/0055_bm_ref_capacidade_categoria.js';
 import { criarDublePg, type Chamada, type Resposta } from './duble-pg.js';

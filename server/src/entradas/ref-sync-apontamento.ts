@@ -14,7 +14,7 @@ import { dataCivilValida } from '../modulos/referencia/index.js';
 // o dicionário de subgrupo do arquivo versionado `docs/architecture/fontes/apontamento-dicionario.json`, com versão de critério (T2.6) e o hash
 // do arquivo. Usa o papel `dspd_ref` (`PG_REF_URL`); INSERT e UPDATE de `vigente_ate`, idempotente: termo novo abre vigência, mudado fecha a antiga e abre a nova, retirado só fecha (nada é apagado). Imprime só contagens e o hash: nunca a URL, a senha nem o
 // texto do erro do banco (na falha, só a categoria de `categoriaDoErro`). Depois do dicionário, na mesma entrada e com o mesmo papel, carrega as regras de categoria de investimento
-// da aba Capacidade (`docs/architecture/fontes/capacidade-categorias.json` em `ref_capacidade_categoria`; pedido 119, L4), com a mesma vigência e a mesma versão de critério. O `.env` da raiz é lido só aqui, pelo programa (como nos comandos `bm:*`); nada dele é impresso.
+// da aba Capacidade (`docs/architecture/fontes/capacidade-categorias.json` em `ref_capacidade_categoria`; pedido 119, L4), com a mesma data de vigência e versão de critério própria (`sincronizarCategorias` a registra, em transação separada). O `.env` da raiz é lido só aqui, pelo programa (como nos comandos `bm:*`); nada dele é impresso.
 const raiz = fileURLToPath(new URL('../../../', import.meta.url));
 try {
   process.loadEnvFile(join(raiz, '.env'));
