@@ -10,7 +10,7 @@ export function contarAtivos(
   params: URLSearchParams,
   dominio: DominioFiltros,
   prefixo = '',
-  /** O Resumo tem os filtros Equipe (nos dois blocos) e Setor (no Fluxo): eles não são "guardados" ali. */
+  /** O Resumo tem os filtros Equipe e Setor (nos dois blocos): eles não são "guardados" ali. */
   semEquipe = false,
 ): number {
   const ativos = new Set<string>()

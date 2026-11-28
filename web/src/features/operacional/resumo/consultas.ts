@@ -42,8 +42,8 @@ export function useReferenciaDasTendencias(): {
 }
 
 /**
- * Filtros das tendências: a data de referência e, só com seleção, a equipe do bloco (L4) e o setor do bloco Fluxo
- * (L11; o servidor passa a aceitá-lo com o L10b). Sem seleção a consulta é idêntica à de antes (mesma chave de
+ * Filtros das tendências: a data de referência e, só com seleção, a equipe do bloco (L4) e o setor do bloco
+ * (L11 no Fluxo; F2 do K-664 na Sustentação, que o servidor aceita desde o B3b). Sem seleção a consulta é idêntica à de antes (mesma chave de
  * cache, mesma URL).
  */
 export const filtrosTendencia = (
