@@ -72,8 +72,10 @@ describe('K-734 Estratégico da Visão geral com os quatro de dado real', () => 
     expect(por('E9')?.valor).toBe(2)
     expect(por('E9')?.valor).toBe(e9.projetos.length)
     expect(por('E9')?.periodo).toEqual({ inicio: '2026-10-09', fim: '2026-10-09' })
-    expect(por('E5')?.valor).toBe(e5.vazaoSemanal.mediana)
+    // E6.722: o E5 da Visão geral é a previsão do portfólio (P85), não a vazão semanal
     expect(por('E5')?.base.n).toBe(e5.vazaoSemanal.n)
+    expect(por('E5')?.de).toBe(e5.portfolio?.frentesRestantes)
+    expect(por('E5')?.adicionadasAposInicio).toBe(e5.portfolio?.frentesAdicionadasAposInicio)
     const est = e1.segmentos[0]?.estatistica
     expect(est?.status).toBe('ok')
     expect(por('E1')?.valor).toBe(est?.status === 'ok' ? est.valor.total.p50 : undefined)
@@ -94,8 +96,25 @@ describe('K-734 Estratégico da Visão geral com os quatro de dado real', () => 
     expect(e1?.amostra).toEqual({ n: 3, minimo: 20, unidade: 'projetos concluídos' })
   })
 
-  it('abaixo de 20 frentes concluídas o E5 não publica o número (valor nulo e amostra); com 25 publica a mediana', () => {
-    const frentes = (n: number): EspecCard[] =>
+  describe('E5 = previsão do portfólio (E6.722)', () => {
+    const proj = (id: string): EspecCard => ({
+      id,
+      gran: 'projeto',
+      criado: '2026-06-01T09:00-03:00',
+      trilha: [
+        ['Aguardando priorização', '2026-06-01T09:00-03:00'],
+        ['Pronto para desenvolver', '2026-06-02T09:00-03:00'],
+        ['Em desenvolvimento', '2026-07-01T09:00-03:00'],
+      ],
+    })
+    const aberta = (id: string, pai: string, criado = '2026-06-10T09:00-03:00'): EspecCard => ({
+      id,
+      gran: 'frente',
+      pai,
+      criado,
+      trilha: [['Aguardando priorização', criado]],
+    })
+    const concluidas = (n: number): EspecCard[] =>
       Array.from({ length: n }, (_, i) => ({
         id: `F${i}`,
         gran: 'frente' as const,
@@ -108,25 +127,76 @@ describe('K-734 Estratégico da Visão geral com os quatro de dado real', () => 
           `2026-${i < 28 ? '08' : '09'}-${String(1 + (i % 28)).padStart(2, '0')}T15:00-03:00`,
         ),
       }))
-    const e5De = (n: number) =>
-      calcularVisaoGeral(
-        criarContextoBM(umaBase(frentes(n)), HOJE_TESTE, CALENDARIO_PADRAO),
-        ac,
-        true,
-      )
+    const e5De = (espec: EspecCard[]) => {
+      const ctx = criarContextoBM(umaBase(espec), HOJE_TESTE, CALENDARIO_PADRAO)
+      const linha = calcularVisaoGeral(ctx, ac, true)
         .niveis.find((x) => x.nivel === 'estrategico')
         ?.indicadores.find((i) => i.codigo === 'E5')
-    const poucas = e5De(3)
-    expect(poucas?.valor).toBeNull()
-    expect(poucas?.amostra).toEqual({
-      n: poucas?.base.n,
-      minimo: 20,
-      unidade: 'frentes concluídas',
+      return { linha, e5: calcularE5(ctx, F12M) }
+    }
+
+    it('com 25 frentes concluídas: valor = P85 do cartão, de = restantes, adicionadas ao lado', () => {
+      const { linha, e5 } = e5De([
+        proj('P1'),
+        aberta('A1', 'P1'),
+        aberta('A2', 'P1', '2026-08-02T09:00-03:00'),
+        aberta('A3', 'P1', '2026-09-02T09:00-03:00'),
+        ...concluidas(25),
+      ])
+      const prev = e5.portfolio?.previsao
+      expect(prev?.status).toBe('ok')
+      expect(linha?.valor).toBe(prev?.status === 'ok' ? prev.valor.periodos.p85 : undefined)
+      expect(linha?.valor).not.toBe(e5.vazaoSemanal.mediana)
+      expect(linha?.de).toBe(3)
+      expect(linha?.adicionadasAposInicio).toBe(2)
+      expect(linha?.base).toEqual({ n: e5.vazaoSemanal.n, unidade: 'frentes concluídas' })
+      expect(linha?.amostra).toBeNull()
+      expect(linha?.informativo).toBe(true)
+      expect(linha?.status).toBe('sem-meta')
     })
-    expect(poucas?.base.n).toBeLessThan(20)
-    const muitas = e5De(25)
-    expect(muitas?.valor).not.toBeNull()
-    expect(muitas?.amostra).toBeNull()
+
+    it('abaixo de 20 frentes concluídas e com restantes: valor nulo e amostra, sem irmão', () => {
+      const { linha } = e5De([proj('P1'), aberta('A1', 'P1'), ...concluidas(3)])
+      expect(linha?.valor).toBeNull()
+      expect(linha?.de).toBe(1)
+      expect(linha?.adicionadasAposInicio).toBe(0)
+      expect(linha?.amostra).toEqual({
+        n: linha?.base.n,
+        minimo: 20,
+        unidade: 'frentes concluídas',
+      })
+      expect(linha?.base.n).toBeLessThan(20)
+      expect(linha).not.toHaveProperty('statusMetaAmostraPequena')
+    })
+
+    it('fronteira da amostra: com 19 frentes concluídas não publica, com 20 publica o P85', () => {
+      const com = (n: number) => e5De([proj('P1'), aberta('A1', 'P1'), ...concluidas(n)])
+      const { linha: l19 } = com(19)
+      expect(l19?.base.n).toBe(19)
+      expect(l19?.valor).toBeNull()
+      expect(l19?.amostra).toEqual({ n: 19, minimo: 20, unidade: 'frentes concluídas' })
+      const { linha: l20, e5 } = com(20)
+      const prev = e5.portfolio?.previsao
+      expect(l20?.base.n).toBe(20)
+      expect(prev?.status).toBe('ok')
+      expect(l20?.valor).toBe(prev?.status === 'ok' ? prev.valor.periodos.p85 : undefined)
+      expect(l20?.amostra).toBeNull()
+    })
+
+    it('sem frente restante e com menos de 20 concluídas: valor 0 e sem amostra', () => {
+      const { linha } = e5De([proj('P1'), ...concluidas(19)])
+      expect(linha?.valor).toBe(0)
+      expect(linha?.de).toBe(0)
+      expect(linha?.amostra).toBeNull()
+    })
+
+    it('sem frente restante: valor 0, de 0, sem amostra', () => {
+      const { linha } = e5De([proj('P1'), ...concluidas(25)])
+      expect(linha?.valor).toBe(0)
+      expect(linha?.de).toBe(0)
+      expect(linha?.adicionadasAposInicio).toBe(0)
+      expect(linha?.amostra).toBeNull()
+    })
   })
 
   it('no mock (sem a opção): E3 e E2 com meta seguem e os quatro informativos vêm depois, fora do status do nível', () => {

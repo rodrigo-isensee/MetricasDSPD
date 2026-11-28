@@ -37,7 +37,7 @@ export function calcularT9(ctx: ContextoBM, f: FiltrosFluxo): ResultadoT9 {
     semSetor: true,
     semTipo: true,
   }).filter((p) => p.entrega === null && !p.arquivadoSemDesfecho)
-  const frentes = selecionar(ctx, f, 'frente', { semTipo: true })
+  const frentes = selecionar(ctx, f, 'frente', { semTipo: true, semEquipe: true, semSetor: true })
   let projetosSemInicio = 0
   const linhasBrutas = projetos
     .map((p) => {

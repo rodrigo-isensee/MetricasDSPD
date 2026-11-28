@@ -333,6 +333,11 @@
                   "type": "boolean",
                   "const": true
                 },
+                "adicionadasAposInicio": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
                 "periodo": {
                   "type": "object",
                   "properties": {

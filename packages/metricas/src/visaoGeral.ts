@@ -351,17 +351,23 @@ export function calcularVisaoGeral(
   if (real('E5')) {
     const e5 = calcularE5(bm, f12m)
     const baseE5 = { n: e5.vazaoSemanal.n, unidade: 'frentes concluídas' }
+    // E6.722: a linha é a previsão do portfólio (P85 em semanas, o mesmo número do cartão E5, pela mesma simulação); a vazão é só a entrada.
+    const pf = e5.portfolio
+    const restantes = pf?.frentesRestantes ?? 0
+    const prev = pf?.previsao ?? null
+    const p85 = prev !== null && prev.status === 'ok' ? prev.valor.periodos.p85 : null
+    const semPrevisao = restantes > 0 && p85 === null
     informativos.push({
       metrica: 'E5',
       codigo: 'E5',
-      valor: e5.vazaoSemanal.mediana,
-      de: null,
+      valor: restantes === 0 ? 0 : p85,
+      de: restantes,
       base: baseE5,
       ...informativo,
-      amostra:
-        e5.vazaoSemanal.mediana === null
-          ? { n: baseE5.n, minimo: MINIMO_AMOSTRA, unidade: baseE5.unidade }
-          : null,
+      amostra: semPrevisao
+        ? { n: baseE5.n, minimo: MINIMO_AMOSTRA, unidade: baseE5.unidade }
+        : null,
+      adicionadasAposInicio: pf?.frentesAdicionadasAposInicio ?? 0,
       periodo: { inicio: e5.janelaPercentis.inicio, fim: e5.janelaPercentis.fim },
     })
   }

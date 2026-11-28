@@ -1048,6 +1048,8 @@ const indicadorVG = z.object({
   semLimite: z.literal(true).optional(),
   /** K-734: indicador só informativo (o número e de quando é): sem meta, sem alerta e fora do status do nível. Ausente = indicador com meta ou com regra própria. */
   informativo: z.literal(true).optional(),
+  /** E6.722: só no E5 informativo. Frentes adicionadas depois do início nos projetos em andamento (T9), mostradas sempre ao lado da previsão (T1.7). Ausente = indicador sem previsão (ou back antigo). */
+  adicionadasAposInicio: z.number().int().min(0).optional(),
   /** K-734: de quando é o número do indicador informativo (a janela do cálculo; retrato de hoje = início e fim iguais). */
   periodo: intervaloSchema.optional(),
 })

@@ -72,8 +72,9 @@ export function calcularEIBM(ctx: ContextoBM, f: FiltrosFluxo, nivel: NivelBM): 
   const espec = JANELA_POR_GRANULARIDADE[g]
   const cards = selecionar(ctx, f, g, {
     semTipo: true,
-    semEquipe: nivel === 'FL3',
-    semSetor: nivel === 'FL3',
+    // Frente e projeto não têm time (K-671, decisão P-K671-1 = 1a): equipe e setor não atuam no FL2 nem no FL3.
+    semEquipe: nivel !== 'FL1',
+    semSetor: nivel !== 'FL1',
   }).filter((m) => (g === 'story' ? ehDemanda(m) : true))
   const itens: ItemEI[] = []
   for (const m of cards) {

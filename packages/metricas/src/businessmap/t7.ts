@@ -25,7 +25,7 @@ export function calcularT7(ctx: ContextoBM, f: FiltrosFluxo): ResultadoT7 {
   const periodo = periodoDe(ctx, f)
   const janela = janelaPercentis(ctx, f, 'frente')
   const t = Math.min(ctx.hoje, fimDoExpediente(diaDeIso(periodo.fim), ctx.cal))
-  const frentes = selecionar(ctx, f, 'frente', { semTipo: true })
+  const frentes = selecionar(ctx, f, 'frente', { semTipo: true, semEquipe: true, semSetor: true })
   const concluidas = frentes.filter((m) => m.cicloHU !== null && dentro(ctx, m.entrega, janela))
   const amostra = amostraBM(
     'frente',

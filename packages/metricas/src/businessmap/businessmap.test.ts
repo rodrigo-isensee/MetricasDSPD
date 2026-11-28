@@ -577,6 +577,16 @@ describe('filtros e aplicabilidade (IF-003, IF-004)', () => {
     expect(fluig).toEqual(todos)
   })
 
+  it('EI-FL1 segue recortado por equipe (K-671: só FL2 e FL3 ignoram)', () => {
+    const e = [
+      ...cards(25, { tipo: 'Melhoria', equipe: 'Fluig' }),
+      ...cards(30, { tipo: 'Melhoria', equipe: 'Dados' }),
+    ]
+    const soma = (r: ReturnType<typeof calcularEIBM>) => r.segmentos.reduce((t, s) => t + s.n, 0)
+    expect(soma(calcularEIBM(ctxDe(e), F, 'FL1'))).toBe(55)
+    expect(soma(calcularEIBM(ctxDe(e), { ...F, equipe: ['fluig'] }, 'FL1'))).toBe(25)
+  })
+
   it('EI-FL3 tem um segmento só (Q-5): Iniciativa e Melhoria juntas, chave todos', () => {
     const e = [
       ...cards(12, { gran: 'projeto', tipo: 'Iniciativa' }),

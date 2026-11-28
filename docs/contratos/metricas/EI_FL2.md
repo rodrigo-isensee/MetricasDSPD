@@ -1,6 +1,6 @@
 # Contrato da métrica EI_FL2
 
-Propósito: descrever a rota, os filtros, as regras de cálculo, o schema do resultado e um exemplo da métrica EI_FL2. Público: time (back-end, front-end, QA). Revisão: 2026-11-27.
+Propósito: descrever a rota, os filtros, as regras de cálculo, o schema do resultado e um exemplo da métrica EI_FL2. Público: time (back-end, front-end, QA). Revisão: 2026-11-28.
 
 <!-- gerado:inicio -->
 Gerado por `pnpm run docs:gerar` a partir do código e do OpenAPI; não edite entre as marcas.
@@ -24,8 +24,8 @@ Gerado por `pnpm run docs:gerar` a partir do código e do OpenAPI; não edite en
 
 ## Filtros
 
-- Atuam nesta métrica: equipe, sistema, periodo.
-- Não atuam: tipo.
+- Atuam nesta métrica: sistema, periodo.
+- Não atuam: equipe, tipo.
 
 ## Regras de cálculo
 
