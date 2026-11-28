@@ -76,6 +76,8 @@ for (const largura of [1280, 375]) {
       const { regiao } = await abrirO5(page, painel)
       await expect(regiao).toHaveAttribute('role', 'region')
       await expect(regiao).toHaveAttribute('aria-label', /\d+ categorias, role para ver todas/)
+      // O axe não cai sem o tabIndex da região: o SVG do recharts já é focável. Quem pega a perda do
+      // tabIndex em GraficoBase.tsx é o teste do Tab, logo abaixo.
       const { violations } = await new AxeBuilder({ page }).include(REGIAO).analyze()
       expect(
         violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`),
