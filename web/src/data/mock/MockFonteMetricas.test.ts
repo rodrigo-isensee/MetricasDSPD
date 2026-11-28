@@ -84,6 +84,22 @@ describe('MockFonteMetricas', () => {
     expect((await fonte.criterios()).length).toBeGreaterThanOrEqual(2)
   })
 
+  it('K-887: escolher um Setor recorta os dados e Setor = Todos não muda nada (S1)', async () => {
+    const base = sust({ tipo: '6m' })
+    const semSetor = await fonte.obter('S1', base)
+    const porEquipe = await fonte.obter('S1', { ...base, equipe: ['sssc-totvs'] })
+    const porSetor = await fonte.obter('S1', { ...base, setor: ['sistemas-corporativos'] })
+    // Sistemas Corporativos = só a SSSC TOTVS: o recorte por setor é o da equipe, e difere do total.
+    expect(porSetor).toEqual(porEquipe)
+    expect(porSetor).not.toEqual(semSetor)
+    // Os dois setores cobrem todas as equipes: o mesmo que sem setor.
+    const todos = await fonte.obter('S1', {
+      ...base,
+      setor: ['plataformas', 'sistemas-corporativos'],
+    })
+    expect(todos).toEqual(semSetor)
+  })
+
   it('nenhum DTO expõe pessoa (responsaveis, usuario, agente)', async () => {
     const texto = JSON.stringify(
       await Promise.all(

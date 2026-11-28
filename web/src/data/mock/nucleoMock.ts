@@ -31,7 +31,6 @@ type Carregado = {
   sorteio: () => number
 }
 
-/** Métricas complementares: as únicas que precisam das extensões mockadas. */
 /** Equipes da Sustentação no mock (as do gerador) e o setor de cada uma (K-887): dados fictícios, só do Acelerato. */
 const EQUIPES_AC_MOCK = ['SSSC TOTVS', 'SSSC SENIOR', 'SSSC FLUIG'] as const
 const SETORES_EQUIPE_AC_MOCK: readonly { equipe: string; setor: string }[] = [
@@ -40,6 +39,7 @@ const SETORES_EQUIPE_AC_MOCK: readonly { equipe: string; setor: string }[] = [
   { equipe: 'SSSC FLUIG', setor: 'Plataformas' },
 ]
 
+/** Métricas complementares: as únicas que precisam das extensões mockadas. */
 const COMPLEMENTARES: ReadonlySet<MetricaId> = new Set<MetricaId>([
   'O5',
   'O6',
