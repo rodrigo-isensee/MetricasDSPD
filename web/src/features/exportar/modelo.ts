@@ -193,6 +193,12 @@ export function textoFiltros(
   const partes = [`${ROTULO_FILTRO.equipe}: ${lista(equipes)}`]
   if (fonteDaMetrica(id) === 'acelerato') {
     partes.push(`${ROTULO_FILTRO.prioridade}: ${lista((filtros as FiltrosSustentacao).prioridade)}`)
+    // Setor da Sustentação (116 F1): só com seleção, com o nome vindo das opções do Acelerato.
+    const setores = (filtros as FiltrosSustentacao).setor ?? []
+    if (setores.length > 0)
+      partes.unshift(
+        `${ROTULO_FILTRO.setor}: ${lista(setores.map((x) => nomeDe(opcoes?.dominio === 'acelerato' ? opcoes.setores : undefined, x)))}`,
+      )
   } else {
     const f = filtros as FiltrosFluxo
     const aplicaveis = APLICABILIDADE_FLUXO[id] as readonly FiltroFluxoChave[]

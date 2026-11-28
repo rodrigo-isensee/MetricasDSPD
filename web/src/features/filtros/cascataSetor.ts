@@ -1,11 +1,11 @@
-import type { OpcoesFiltroDto } from '@metricas-dspd/contratos'
+import type { OpcaoFiltro } from '@metricas-dspd/contratos'
 
 /**
  * Relação equipe para setor (pedido 110, E2.270). A API traz, em cada opção de equipe, o id do setor
- * (`setorId`, o mesmo id das opções de `setores`). Tipo do contrato (0.3.0); campo opcional: sem ele em
- * nenhuma equipe (resposta antiga), a lista não é restringida.
+ * (`setorId`, o mesmo id das opções de `setores`). Vale para os dois domínios (116, F1), sempre com as equipes e os
+ * setores do próprio domínio; campo opcional: sem ele em nenhuma equipe (resposta antiga), a lista não é restringida.
  */
-export type OpcaoEquipe = Extract<OpcoesFiltroDto, { dominio: 'businessmap' }>['equipes'][number]
+export type OpcaoEquipe = OpcaoFiltro & { setorId?: string | undefined }
 
 const setorDe = (o: OpcaoEquipe): string | undefined => o.setorId
 

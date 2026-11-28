@@ -55,14 +55,17 @@ function Controles({ uso, variante }: { uso: Uso; variante: 'popover' | 'lista' 
   const bm = opcoes?.dominio === 'businessmap' ? opcoes : undefined
   const ac = opcoes?.dominio === 'acelerato' ? opcoes : undefined
   const tiposOpc: OpcaoFiltro[] = bm?.tipos ?? []
+  // Setor da Sustentação só aparece quando a resposta traz `setores` (servidor antigo: some e não restringe, 116 F1).
+  const mostraSetor =
+    config.filtros.includes('setor') && (config.dominio === 'fluxo' || !!opcoes?.setores?.length)
   return (
     <>
-      {config.filtros.includes('setor') && (
+      {mostraSetor && (
         <FiltroMulti
           id="setor"
           rotulo={ROTULO_FILTRO.setor}
           genero="m"
-          opcoes={bm?.setores ?? []}
+          opcoes={opcoes?.setores ?? []}
           vazio={sem('setores')}
           aoTentar={aoTentar}
           tentando={tentando}
@@ -76,7 +79,7 @@ function Controles({ uso, variante }: { uso: Uso; variante: 'popover' | 'lista' 
         <FiltroMulti
           id="equipe"
           rotulo={rotuloEquipe}
-          opcoes={equipesDoSetor(opcoes?.equipes ?? [], bm ? f.setor : undefined)}
+          opcoes={equipesDoSetor(opcoes?.equipes ?? [], f.setor)}
           vazio={sem('equipes', 'f')}
           aoTentar={aoTentar}
           tentando={tentando}
@@ -189,11 +192,7 @@ export function BarraFiltros({
   // Equipes somadas no resultado: seleção, ou todas (padrão) quando o painel tem filtro de equipe.
   const reservaAviso = uso.config.filtros.includes('equipe') && f.equipe.length === 0 && !uso.opcoes
   const equipes = uso.config.filtros.includes('equipe')
-    ? f.equipe.length ||
-      equipesDoSetor(
-        uso.opcoes?.equipes ?? [],
-        uso.opcoes?.dominio === 'businessmap' ? f.setor : undefined,
-      ).length
+    ? f.equipe.length || equipesDoSetor(uso.opcoes?.equipes ?? [], f.setor).length
     : 0
 
   // Anúncio agrupado por filtro: "Equipe: A e B. Período: Últimas 4 semanas."
@@ -231,14 +230,9 @@ export function BarraFiltros({
   ) => {
     const o = uso.opcoes
     const fora =
-      'setor' in parcial && o?.dominio === 'businessmap'
-        ? equipesForaDoSetor(o.equipes, f.equipe, parcial.setor)
-        : []
+      'setor' in parcial && o ? equipesForaDoSetor(o.equipes, f.equipe, parcial.setor) : []
     // Só ids que a leitura já validou contra as opções chegam aqui: o nome vem sempre da própria opção.
-    const nomes =
-      o?.dominio === 'businessmap'
-        ? o.equipes.filter((e) => fora.includes(e.id)).map((e) => e.nome)
-        : []
+    const nomes = o ? o.equipes.filter((e) => fora.includes(e.id)).map((e) => e.nome) : []
     setSaiuDaSelecao(nomes)
     ;(uso.definir as (p: unknown, o?: unknown) => void)(parcial, op)
   }

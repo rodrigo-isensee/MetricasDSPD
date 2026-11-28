@@ -133,7 +133,7 @@ function comCascata<F extends FiltrosFluxo | FiltrosSustentacao>(
   filtros: F,
   opcoes: OpcoesFiltro | undefined,
 ): F {
-  if (opcoes?.dominio !== 'businessmap') return filtros
+  if (!opcoes) return filtros
   const f = filtros as FiltrosFluxo
   if (!f.setor || f.setor.length === 0 || f.equipe.length === 0) return filtros
   const fora = equipesForaDoSetor(opcoes.equipes, f.equipe, f.setor)
@@ -151,7 +151,7 @@ function chipsDe(
 ): ChipFiltro[] {
   const chips: ChipFiltro[] = []
   const sistemas = opcoes?.dominio === 'businessmap' ? opcoes.sistemas : undefined
-  const setores = opcoes?.dominio === 'businessmap' ? opcoes.setores : undefined
+  const setores = opcoes?.setores
   const f = filtros as FiltrosFluxo & FiltrosSustentacao
   if (visiveis.includes('setor'))
     for (const id of f.setor ?? [])
@@ -244,7 +244,7 @@ export function useFiltros(
     // Equipe de outro setor na URL: a cascata a tira da seleção, e a tela avisa quem saiu (K-691). Só nos painéis
     // com filtro de equipe: no Estratégico a equipe nunca vale (sai em silêncio, 2.6.1), então não há o que avisar (K-761).
     const fora =
-      opcoes?.dominio === 'businessmap' && config.filtros.includes('equipe') && 'setor' in l.filtros
+      opcoes && config.filtros.includes('equipe') && 'setor' in l.filtros
         ? equipesForaDoSetor(opcoes.equipes, l.filtros.equipe, l.filtros.setor)
         : []
     // Id desconhecido já saiu em `lerFluxo` (valor inexistente); quem chega aqui está nas opções, então há nome.

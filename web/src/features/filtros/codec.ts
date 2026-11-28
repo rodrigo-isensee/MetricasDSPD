@@ -94,9 +94,8 @@ function lerPeriodo(
 const idsDe = (o: Opcoes, campo: 'equipes' | 'sistemas' | 'setores'): string[] | null => {
   if (!o) return null
   if (campo === 'sistemas') return o.dominio === 'businessmap' ? o.sistemas.map((x) => x.id) : null
-  // Setor só existe no BusinessMap; resposta sem `setores` (servidor antigo) equivale a lista vazia.
-  if (campo === 'setores')
-    return o.dominio === 'businessmap' ? (o.setores ?? []).map((x) => x.id) : null
+  // Cada domínio com os seus setores; resposta sem `setores` (servidor antigo) equivale a lista vazia.
+  if (campo === 'setores') return (o.setores ?? []).map((x) => x.id)
   return o.equipes.map((x) => x.id)
 }
 
@@ -133,8 +132,10 @@ export function lerSustentacao(
 ): Leitura<FiltrosSustentacao> {
   const p = prefixar(params, prefixo)
   const invalidos: string[] = []
+  const setor = lerLista(p, 'setor', idsDe(opcoes, 'setores'), 'setor', invalidos)
   return {
     filtros: {
+      ...(setor.length > 0 ? { setor } : {}),
       equipe: lerLista(p, 'equipe', idsDe(opcoes, 'equipes'), 'equipe', invalidos),
       prioridade: lerLista(p, 'prioridade', idsPrioridade(opcoes), 'prioridade', invalidos).map(
         (x) => x.toUpperCase() as Prioridade,
@@ -243,6 +244,7 @@ export function escreverSustentacao(
   prefixo = '',
 ): URLSearchParams {
   const p = new URLSearchParams(base)
+  gravar(p, prefixo, 'setor', f.setor?.join(',') || null)
   gravar(p, prefixo, 'equipe', f.equipe.join(',') || null)
   gravar(p, prefixo, 'prioridade', f.prioridade.map((x) => x.toLowerCase()).join(',') || null)
   gravarPeriodo(p, prefixo, f.periodo, padrao)
