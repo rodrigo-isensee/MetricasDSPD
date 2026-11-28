@@ -8,7 +8,7 @@ const f: FiltrosFluxo = { equipe: [], tipo: [], sistema: [], periodo: { tipo: '1
 
 describe('Setor por cartão (097 L11)', () => {
   it('o setor atua onde a equipe atua (recorte por cards), e vem primeiro na lista', () => {
-    for (const id of ['O1', 'O3', 'T1', 'T5', 'O12', 'EI_FL1', 'EI_FL2'] as const)
+    for (const id of ['O1', 'O3', 'T1', 'T5', 'O12', 'EI_FL1'] as const)
       expect(aplicaveisDe(id)[0]).toBe('setor')
     expect(aplicaveisDe('O3')).toContain('setor')
   })
@@ -25,6 +25,9 @@ describe('Setor por cartão (097 L11)', () => {
       'E9',
       'EI_FL3',
       'T14',
+      'T7',
+      'T9',
+      'EI_FL2',
     ] as const)
       expect(aplicaveisDe(id)).not.toContain('setor')
   })

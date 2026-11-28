@@ -352,6 +352,8 @@ export default function VisaoGeralPage() {
         texto: `${NOME_DO_NIVEL[a.nivel]}: ${textoAlerta(a)}`,
         para: destinoAlerta(a),
         codigo: a.metrica,
+        // K-663: o marcador vem do servidor; o front só o mostra (sem recontar a classe).
+        ...(a.amostraPequena === true ? { amostraPequena: true } : {}),
         ...(termoAlerta(a) ? { termo: termoAlerta(a) as string } : {}),
       })) ?? []
   const semDado = d?.semDadoReal
