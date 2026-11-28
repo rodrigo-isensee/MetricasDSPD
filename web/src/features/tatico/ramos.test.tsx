@@ -133,6 +133,7 @@ describe('T4: demanda x capacidade', () => {
       backlog: 10,
       semanasParaZerar: 4,
       filaCresce: false,
+      situacaoFila: 'diminui',
       saldo: 0,
       ...extra,
     },
@@ -153,20 +154,52 @@ describe('T4: demanda x capacidade', () => {
     expect(within(el).getByTestId('leitura-T4')).toHaveTextContent('Semanas para zerar a fila: 4.')
   })
 
-  it('sem semanas para zerar e sem fila crescendo: a leitura usa 0 e a tabela mostra "—"', async () => {
+  it('K-657: fila estável não diz que zera nem que cresce, na leitura e na tabela', async () => {
+    renderizarCartao(<CartaoT4 filtros={FILTROS_FLUXO} />, {
+      fonte: comClasse(
+        (c) => (c.estatistica = ok({ situacaoFila: 'estavel', semanasParaZerar: null, razao: 1 })),
+      ),
+    })
+    const el = await pronto('T4')
+    const leitura = within(el).getByTestId('leitura-T4')
+    expect(leitura).toHaveTextContent('A fila fica estável: chegam tantos itens quanto saem.')
+    expect(leitura).not.toHaveTextContent('Semanas para zerar')
+    expect(leitura).not.toHaveTextContent('cresce')
+    const tabela = within(el).getByTestId('tabela-T4-classes')
+    const linha = within(tabela).getByRole('row', { name: /^Média/ })
+    expect(linha).toHaveTextContent('A fila fica estável: chegam tantos itens quanto saem')
+    expect(linha).not.toHaveTextContent('cresce')
+  })
+
+  it('razão indefinida (sem chegadas) com fila que diminui sem número: tabela mostra "—"', async () => {
     renderizarCartao(<CartaoT4 filtros={FILTROS_FLUXO} />, {
       fonte: comClasse((c) => (c.estatistica = ok({ semanasParaZerar: null, razao: null }))),
     })
     const el = await pronto('T4')
-    expect(within(el).getByTestId('leitura-T4')).toHaveTextContent('Semanas para zerar a fila: 0.')
     const tabela = within(el).getByTestId('tabela-T4-classes')
     expect(within(tabela).getByText('Indefinida (sem chegadas)')).toBeInTheDocument()
+    const leitura = within(el).getByTestId('leitura-T4')
+    expect(leitura).toHaveTextContent('A fila diminui.')
+    expect(leitura).not.toHaveTextContent('cresce')
+    expect(leitura).not.toHaveTextContent('Semanas para zerar a fila')
+    const linha = within(tabela).getByRole('row', { name: /^Média/ })
+    const colunaZerar = within(tabela)
+      .getAllByRole('columnheader')
+      .findIndex((h) => h.textContent.includes('Semanas para zerar'))
+    expect(colunaZerar).toBeGreaterThan(-1)
+    expect(linha.children[colunaZerar]).toHaveTextContent(/^—$/)
   })
 
   it('fila que cresce: a leitura e a tabela avisam', async () => {
     renderizarCartao(<CartaoT4 filtros={FILTROS_FLUXO} />, {
       fonte: comClasse(
-        (c) => (c.estatistica = ok({ filaCresce: true, semanasParaZerar: null, razao: 1.5 })),
+        (c) =>
+          (c.estatistica = ok({
+            filaCresce: true,
+            situacaoFila: 'cresce',
+            semanasParaZerar: null,
+            razao: 1.5,
+          })),
       ),
     })
     const el = await pronto('T4')
