@@ -530,7 +530,7 @@ d('F4 do plano 052: projetor contra PostgreSQL', () => {
     // sem tabela: nenhuma fase e nenhuma contagem de fase
     const sem = await projetar();
     expect(await fases()).toEqual(todos.map(() => null));
-    expect(sem.fasesDeteccaoGravadas).toBe(0);
+    expect(sem.deteccoesGravadas).toBe(0);
     expect(sem.notas.fase_sem_mapa).toBeUndefined();
     const v0 = await versoes(emDev);
 
@@ -545,7 +545,7 @@ d('F4 do plano 052: projetor contra PostgreSQL', () => {
       expect(r.notas.fase_pai_antes_do_desenvolvimento).toBeGreaterThanOrEqual(2);
       expect(r.notas.bug_pai_fora_da_base).toBeGreaterThanOrEqual(1);
       expect(r.notas.bug_sem_card_pai).toBeGreaterThanOrEqual(1);
-      expect(r.fasesDeteccaoGravadas).toBeGreaterThanOrEqual(3);
+      expect(r.deteccoesGravadas).toBeGreaterThanOrEqual(3);
       // a história fica: a versão sem fase continua, e entra uma nova com a fase
       expect(await versoes(emDev)).toBe(v0 + 1);
       expect((await dono.query(`SELECT fase_deteccao FROM ${E.bm}.dim_card_versao WHERE card_id = $1 ORDER BY vigente_de`, [emDev])).rows).toEqual([{ fase_deteccao: null }, { fase_deteccao: 'Desenvolvimento' }]);
@@ -553,7 +553,7 @@ d('F4 do plano 052: projetor contra PostgreSQL', () => {
 
       // idempotente: nada novo
       const depois = await projetar();
-      expect(depois.fasesDeteccaoGravadas).toBe(0);
+      expect(depois.deteccoesGravadas).toBe(0);
       expect(depois.versoes).toBe(0);
       expect(await versoes(emDev)).toBe(v0 + 1);
 
@@ -600,7 +600,7 @@ d('F4 do plano 052: projetor contra PostgreSQL', () => {
       for (const [codigo, rotulo] of [[String(COL.F), 'Desenvolvimento'], [String(COL.P), 'Revisão pronta'], [String(COL.E), 'Em produção']] as const) await insere('etapa_deteccao_coluna', codigo, rotulo);
       const r = await projetar();
       expect(await etapas()).toEqual(['Desenvolvimento', 'Revisão pronta', 'Em produção', null]);
-      expect(r.fasesDeteccaoGravadas).toBeGreaterThanOrEqual(3);
+      expect(r.deteccoesGravadas).toBeGreaterThanOrEqual(3);
       // a história fica: a versão sem etapa continua, e entra uma nova com a etapa
       expect(await versoes(emDev)).toBe(v0 + 1);
       expect((await dono.query(`SELECT etapa_deteccao FROM ${E.bm}.dim_card_versao WHERE card_id = $1 ORDER BY vigente_de`, [emDev])).rows.at(-1)).toEqual({ etapa_deteccao: 'Desenvolvimento' });
@@ -609,7 +609,7 @@ d('F4 do plano 052: projetor contra PostgreSQL', () => {
 
       // idempotente: nada novo
       const depois = await projetar();
-      expect(depois.fasesDeteccaoGravadas).toBe(0);
+      expect(depois.deteccoesGravadas).toBe(0);
       expect(depois.versoes).toBe(0);
       expect(await versoes(emDev)).toBe(v0 + 1);
 

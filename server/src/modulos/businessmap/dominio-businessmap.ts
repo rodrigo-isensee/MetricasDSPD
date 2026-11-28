@@ -109,7 +109,8 @@ export const criarEsquemaDominioBm = (tipos: readonly string[] = TIPOS_SELECAO_U
       .strict(),
     schema: z.literal('dspd_bm'),
     tabela: z.literal('ref_dominio'),
-    regra: textoSeguro(3000),
+    // K-799 (A2 do L2a): só documentação do arquivo, nunca gravada nem exibida; 6000 dá folga às próximas seções (o arquivo inteiro tem teto de 512 KB).
+    regra: textoSeguro(6000),
     campos: z.array(criarCampo(tipos)).max(40),
     motivo_bloqueio: z.array(valorMotivo).max(500).default([]),
     setores: z.array(valorSetor).max(50).default([]),
@@ -197,7 +198,7 @@ export interface DominioBmLido { arquivo: ArquivoDominioBm; sha256: string }
 
 /**
  * K-385: texto acima do limite do esquema nomeia o campo (caminho do esquema, índices como `#`) e o tamanho, nunca o valor.
- * Ex.: `campo regra tem 3012 caracteres, limite 3000`.
+ * Ex.: `campo regra tem 6012 caracteres, limite 6000`.
  */
 function descreverExcessoDeTexto(bruto: unknown, issue: { code: string; path: PropertyKey[]; origin?: unknown; maximum?: unknown }): string[] {
   if (issue.code !== 'too_big' || issue.origin !== 'string') return [];

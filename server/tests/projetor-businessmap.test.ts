@@ -419,7 +419,7 @@ describe('comando bm:projetar', () => {
 
 // Pedido 105 (E7.5): a passada da fase de detecção, depois dos lotes. O que muda no banco é conferido pelo SQL; o comportamento real fica no `.pg`.
 describe('projetarFasesDeteccao (105, E7.5)', () => {
-  const acc = () => ({ notas: {} as Record<string, number>, fasesDeteccaoGravadas: 0 }) as unknown as Parameters<typeof projetarFasesDeteccao>[5];
+  const acc = () => ({ notas: {} as Record<string, number>, deteccoesGravadas: 0 }) as unknown as Parameters<typeof projetarFasesDeteccao>[5];
   const ref = (fases: [string, 'Desenvolvimento' | 'Produção'][]): Referencia => ({
     colunas: agrupar([{ ...V, quadro_id: 'Q', coluna_id: '2', workflow_id: 'W', section: 2, eh_descarte: false, papel: 'compromisso', tipo_coluna: 'fila' as const, ordem: 2 }], (c) => `${c.quadro_id}|${c.coluna_id}`),
     workflows: new Map(), timesDoWorkflow: new Map(), times: new Map(), tipos: new Map(), camposLista: new Map(), tipoProjeto: null, fasesDeteccao: new Map(fases),
@@ -444,7 +444,7 @@ describe('projetarFasesDeteccao (105, E7.5)', () => {
     const a = acc();
     await projetarFasesDeteccao(d.pool, S, ref([['3', 'Desenvolvimento']]), 88, AGORA, a);
     expect(a.notas).toEqual({ fase_sem_mapa: 1 });
-    expect(a.fasesDeteccaoGravadas).toBe(0);
+    expect(a.deteccoesGravadas).toBe(0);
   });
 
   it('sem tabela carregada não lê nem escreve nada', async () => {
@@ -462,7 +462,7 @@ describe('projetarFasesDeteccao (105, E7.5)', () => {
     const a = acc();
     await projetarFasesDeteccao(d.pool, S, ref([['3', 'Desenvolvimento']]), 88, AGORA, a);
     expect(a.notas).toEqual({ bug_sem_card_pai: 1, bug_pai_fora_da_base: 1, fase_pai_antes_do_desenvolvimento: 1 });
-    expect(a.fasesDeteccaoGravadas).toBe(1);
+    expect(a.deteccoesGravadas).toBe(1);
     const escritas = d.chamadas.filter((x) => /^(UPDATE|INSERT|DELETE)/.test(x.texto));
     expect(escritas.map((x) => x.texto.split(' ').slice(0, 3).join(' '))).toEqual(['UPDATE dspd_bm.dim_card SET', 'INSERT INTO dspd_bm.dim_card_versao']);
     expect(escritas[0]!.valores).toEqual(['1', 'Desenvolvimento', 88, null]);
@@ -486,7 +486,7 @@ describe('projetarFasesDeteccao (105, E7.5)', () => {
 
 // Pedido 113 (K-623b L2b): a etapa é gravada na mesma passada da fase, pela mesma coluna do pai; o `.pg` confere o efeito no banco.
 describe('projetarFasesDeteccao: etapa do bug (113, K-623b L2b)', () => {
-  const acc = () => ({ notas: {} as Record<string, number>, fasesDeteccaoGravadas: 0 }) as unknown as Parameters<typeof projetarFasesDeteccao>[5];
+  const acc = () => ({ notas: {} as Record<string, number>, deteccoesGravadas: 0 }) as unknown as Parameters<typeof projetarFasesDeteccao>[5];
   const ref = (etapas: [string, EtapaDeteccao][]): Referencia => ({
     colunas: agrupar([{ ...V, quadro_id: 'Q', coluna_id: '2', workflow_id: 'W', section: 2, eh_descarte: false, papel: 'compromisso', tipo_coluna: 'fila' as const, ordem: 2 }], (c) => `${c.quadro_id}|${c.coluna_id}`),
     workflows: new Map(), timesDoWorkflow: new Map(), times: new Map(), tipos: new Map(), camposLista: new Map(),
@@ -513,13 +513,18 @@ describe('projetarFasesDeteccao: etapa do bug (113, K-623b L2b)', () => {
     expect(d.chamadas.some((x) => x.texto.includes('DELETE'))).toBe(false);
   });
 
-  it('fase igual e etapa nova: ainda escreve; fase e etapa iguais: nada é escrito', async () => {
+  // K-799 (A2 do L2b): a contagem é de bugs regravados (fase ou etapa), por isso se chama deteccoesGravadas.
+  it('fase igual e etapa nova: ainda escreve e conta em deteccoesGravadas; fase e etapa iguais: nada é escrito nem contado', async () => {
     const a = montarFase([BUG('1', '9', null, 'Desenvolvimento')], [PAI_EM_3], []);
-    await projetarFasesDeteccao(a.pool, S, ref([['3', 'Desenvolvimento']]), 88, AGORA, acc());
+    const contaA = acc();
+    await projetarFasesDeteccao(a.pool, S, ref([['3', 'Desenvolvimento']]), 88, AGORA, contaA);
     expect(a.chamadas.filter((x) => x.texto.startsWith('UPDATE')).map((x) => x.valores)).toEqual([['1', 'Desenvolvimento', 88, 'Desenvolvimento']]);
+    expect(contaA.deteccoesGravadas).toBe(1);
     const b = montarFase([BUG('1', '9', 'Desenvolvimento', 'Desenvolvimento')], [PAI_EM_3], []);
-    await projetarFasesDeteccao(b.pool, S, ref([['3', 'Desenvolvimento']]), 88, AGORA, acc());
+    const contaB = acc();
+    await projetarFasesDeteccao(b.pool, S, ref([['3', 'Desenvolvimento']]), 88, AGORA, contaB);
     expect(b.chamadas.filter((x) => /^(UPDATE|INSERT)/.test(x.texto))).toEqual([]);
+    expect(contaB.deteccoesGravadas).toBe(0);
   });
 
   it('conta as notas das etapas só como números: coluna com fase e sem etapa, e pai entregue fora de etapa de Produção (a etapa vira Em produção)', async () => {

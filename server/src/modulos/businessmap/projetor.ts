@@ -66,8 +66,8 @@ export interface ResultadoProjecao {
   vinculosSprint: { lidos: number; inseridos: number };
   /** 110 (L7, Q-12): vínculos predecessor lidos do staging e inseridos em `fato_vinculo` (só contagens). */
   vinculos: { lidos: number; inseridos: number };
-  /** 105: bugs cuja fase de detecção mudou (primeira carga ou troca de linha da tabela) e foi gravada. */
-  fasesDeteccaoGravadas: number;
+  /** 105 e 113 (K-623b L2b): bugs cuja fase ou etapa de detecção mudou (primeira carga ou troca de linha da tabela) e foi regravada, um por bug. */
+  deteccoesGravadas: number;
   /** 105 (segurança A1): linhas da régua de tamanho ignoradas por time inexistente em `ref_time` (só a contagem; nunca o time nem o valor). */
   reguaLinhasDescartadas: number;
 }
@@ -437,7 +437,7 @@ export async function projetarFasesDeteccao(db: Consultavel, S: Esquemas, ref: R
          AND v.vigente_de = (SELECT max(vigente_de) FROM ${S.bm}.dim_card_versao WHERE card_id = $1)
        ON CONFLICT ON CONSTRAINT uq_dim_card_versao DO NOTHING`,
       [m.card_id, inicio, m.fase, coletaId, m.etapa]);
-    acc.fasesDeteccaoGravadas += 1;
+    acc.deteccoesGravadas += 1;
   }
 }
 
@@ -455,7 +455,7 @@ export async function projetarBusinessMap(d: DepsProjecao): Promise<ResultadoPro
     const coletaId = Number(ctl.rows[0]!.coleta_id);
     const acc: ResultadoProjecao = {
       coletaId, cards: 0, semCriacao: 0, versoes: 0, eventos: { lidos: 0, inseridos: 0 }, transicoes: { lidas: 0, inseridas: 0, semInstante: 0 }, bloqueios: { lidos: 0, inseridos: 0 }, fatosBloqueio: { lidos: 0, inseridos: 0 }, notas: {},
-      responsaveisGravados: 0, sprints: { projetadas: 0 }, vinculosSprint: { lidos: 0, inseridos: 0 }, vinculos: { lidos: 0, inseridos: 0 }, fasesDeteccaoGravadas: 0, reguaLinhasDescartadas: 0,
+      responsaveisGravados: 0, sprints: { projetadas: 0 }, vinculosSprint: { lidos: 0, inseridos: 0 }, vinculos: { lidos: 0, inseridos: 0 }, deteccoesGravadas: 0, reguaLinhasDescartadas: 0,
     };
     if (d.reconstruir === true) for (const t of TABELAS_LIMPAS_NA_RECONSTRUCAO) await db.query(`DELETE FROM ${S.bm}.${t}`);
     const ref = { ...(await carregarReferencia(db, S)), tiposNomeReal: d.tiposNomeReal === true };

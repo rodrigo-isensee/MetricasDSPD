@@ -35,13 +35,14 @@ const recusa = (texto: string, tipos: readonly string[] = TIPOS_DO_TESTE): strin
 };
 
 describe('K-385: texto acima do limite nomeia o campo e o tamanho', () => {
-  it('regra com 3001 caracteres: a mensagem diz o campo e o tamanho, sem o valor', () => {
-    const msg = recusa(arquivo([campo()], { regra: 'x'.repeat(3001) }));
-    expect(msg).toContain('campo regra tem 3001 caracteres, limite 3000');
+  // K-799 (A2 do L2a): o limite da regra subiu de 3000 para 6000; a regra é só documentação do arquivo (nunca gravada) e já usava 2989.
+  it('regra com 6001 caracteres: a mensagem diz o campo e o tamanho, sem o valor', () => {
+    const msg = recusa(arquivo([campo()], { regra: 'x'.repeat(6001) }));
+    expect(msg).toContain('campo regra tem 6001 caracteres, limite 6000');
     expect(msg).not.toContain('xxxxx');
   });
-  it('texto aninhado acima do limite também nomeia o campo; regra no limite (3000) passa', () => {
-    expect(() => analisarDominioBm(arquivo([campo()], { regra: 'x'.repeat(3000) }), TIPOS_DO_TESTE)).not.toThrow();
+  it('texto aninhado acima do limite também nomeia o campo; regra no limite (6000) passa', () => {
+    expect(() => analisarDominioBm(arquivo([campo()], { regra: 'x'.repeat(6000) }), TIPOS_DO_TESTE)).not.toThrow();
     const msg = recusa(arquivo([campo({ valores: [{ codigo: 'a1', rotulo: 'r'.repeat(121) }] })]));
     expect(msg).toContain('campo campos.#.valores.#.rotulo tem 121 caracteres, limite 120');
   });
