@@ -58,30 +58,25 @@ export function CartaoO7({ filtros }: { filtros: FiltrosFluxo }) {
       : []),
   ]
   const nota = notaOutrosTipos(reunidos)
-  // K-797: a meta é mensal. Em cada mês fechado, cumprida = saída >= entrada em todos os tipos; nada é somado sobre o período.
-  const statusMeses = meses.map((mes) => {
-    const dosTipos = ordenado.map((t) => ({ tipo: t.tipo, m: t.meses.find((x) => x.mes === mes) }))
-    const andamento = dosTipos.some((x) => x.m?.emAndamento)
-    const falham = dosTipos.filter((x) => x.m && x.m.entrada > x.m.saida).map((x) => x.tipo)
-    return { mes, andamento, falham }
-  })
-  const fechados = statusMeses.filter((s) => !s.andamento)
-  const cumpridos = fechados.filter((s) => s.falham.length === 0).length
-  // K-871 (A1): a frase dos tipos nasce dos mesmos meses fechados da contagem; nunca contradiz "Meta cumprida em X de Y".
+  // K-797/K-872: a meta é mensal e vem calculada da biblioteca (metaMensal). Sem o campo (servidor antigo),
+  // o cartão não mostra a parte da meta mensal: a regra não é refeita aqui.
+  const meta = d?.metaMensal
+  const statusMeses = meta?.meses ?? []
   // K-879 (A1): tipo reunido em "Outros tipos" mantém o nome real, mas a frase diz onde ele está no gráfico (a legenda não tem o nome).
   const nomeNoGrafico = (tipo: string) =>
     reunidos.includes(tipo) ? `${tipo} (em ${OUTROS_TIPOS})` : tipo
-  const tiposAcima = [...new Set(fechados.flatMap((s) => s.falham))].map(nomeNoGrafico)
-  const fraseTipos = !fechados.length
+  const fraseTipos = !meta?.mesesFechados
     ? ''
-    : tiposAcima.length
-      ? `Em algum mês fechado a entrada ficou acima da saída em: ${tiposAcima.join(', ')}.`
+    : meta.tiposEmFaltaNosFechados.length
+      ? `Em algum mês fechado a entrada ficou acima da saída em: ${meta.tiposEmFaltaNosFechados.map(nomeNoGrafico).join(', ')}.`
       : 'Em nenhum mês fechado algum tipo teve entrada acima da saída.'
-  const fraseMeta = fechados.length
-    ? `Meta cumprida em ${fmtInteiro(cumpridos)} de ${fmtInteiro(fechados.length)} meses fechados.`
-    : 'Ainda não há mês fechado para avaliar a meta.'
+  const fraseMeta = !meta
+    ? ''
+    : meta.mesesFechados
+      ? `Meta cumprida em ${fmtInteiro(meta.mesesCumpridos)} de ${fmtInteiro(meta.mesesFechados)} meses fechados.`
+      : 'Ainda não há mês fechado para avaliar a meta.'
   const leitura = d
-    ? `A meta é por mês: em cada mês, a saída deve ser maior ou igual à entrada em cada tipo. ${fraseMeta} Entraram ${fmtInteiro(d.totais.entrou)} e saíram ${fmtInteiro(d.totais.saiu)} cards em ${fmtInteiro(d.mesesExibidos)} meses.${fraseTipos ? ` ${fraseTipos}` : ''}`
+    ? `${meta ? `A meta é por mês: em cada mês, a saída deve ser maior ou igual à entrada em cada tipo. ${fraseMeta} ` : ''}Entraram ${fmtInteiro(d.totais.entrou)} e saíram ${fmtInteiro(d.totais.saiu)} cards em ${fmtInteiro(d.mesesExibidos)} meses.${fraseTipos ? ` ${fraseTipos}` : ''}`
     : undefined
   return (
     <CartaoMetrica
@@ -157,32 +152,36 @@ export function CartaoO7({ filtros }: { filtros: FiltrosFluxo }) {
               ),
             }))}
           />
-          <p className="text-sm" data-testid="o7-leitura-meta">
-            {fraseMeta}
-            {fraseTipos ? ` ${fraseTipos}` : ''}
-          </p>
-          <TabelaDados
-            codigo="O7-meta-mes"
-            legenda="Meta do O7 em cada mês mostrado (saída maior ou igual à entrada em cada tipo)"
-            colunas={[
-              { chave: 'mes', titulo: 'Mês' },
-              { chave: 'meta', titulo: 'Meta do mês' },
-              { chave: 'tipos', titulo: 'Tipos com entrada acima da saída' },
-            ]}
-            linhas={statusMeses.map((s) => ({
-              mes: fmtMes(s.mes),
-              meta: s.andamento
-                ? 'Mês em andamento, ainda não avaliado'
-                : s.falham.length === 0
-                  ? 'Meta cumprida'
-                  : 'Meta não cumprida',
-              tipos: s.andamento
-                ? 'Não avaliado'
-                : s.falham.length
-                  ? s.falham.map(nomeNoGrafico).join(', ')
-                  : 'Nenhum',
-            }))}
-          />
+          {meta && (
+            <>
+              <p className="text-sm" data-testid="o7-leitura-meta">
+                {fraseMeta}
+                {fraseTipos ? ` ${fraseTipos}` : ''}
+              </p>
+              <TabelaDados
+                codigo="O7-meta-mes"
+                legenda="Meta do O7 em cada mês mostrado (saída maior ou igual à entrada em cada tipo)"
+                colunas={[
+                  { chave: 'mes', titulo: 'Mês' },
+                  { chave: 'meta', titulo: 'Meta do mês' },
+                  { chave: 'tipos', titulo: 'Tipos com entrada acima da saída' },
+                ]}
+                linhas={statusMeses.map((s) => ({
+                  mes: fmtMes(s.mes),
+                  meta: s.emAndamento
+                    ? 'Mês em andamento, ainda não avaliado'
+                    : s.cumprida
+                      ? 'Meta cumprida'
+                      : 'Meta não cumprida',
+                  tipos: s.emAndamento
+                    ? 'Não avaliado'
+                    : s.tiposEmFalta.length
+                      ? s.tiposEmFalta.map(nomeNoGrafico).join(', ')
+                      : 'Nenhum',
+                }))}
+              />
+            </>
+          )}
         </div>
       )}
       <LeiaJunto id="o7" />

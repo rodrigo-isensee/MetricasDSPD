@@ -8,6 +8,7 @@ import { FILTROS_FLUXO, FonteAjustada } from '@/features/painel/testes/fonteFixa
 import { renderizarCartao } from '@/test/helpers'
 import { limiteEspera } from '@/test/espera'
 import { CartaoO7 } from './components/CartaoO7'
+import { metaMensalDoDado } from './o7-meta-fixture'
 
 vi.setConfig({ testTimeout: 45000 })
 
@@ -29,7 +30,8 @@ afterAll(() => definirFilaImediata(false))
 
 type Mes = { mes: string; entrada: number; saida: number; emAndamento: boolean }
 type Tipo = { tipo: string; entrou: number; saiu: number; meses: Mes[] }
-const dto = (tipos: Tipo[]) => (r: { porTipo: unknown[] }) => {
+const dto = (tipos: Tipo[]) => (r: { porTipo: unknown[]; metaMensal?: unknown }) => {
+  r.metaMensal = metaMensalDoDado(tipos)
   r.porTipo = tipos.map((t) => ({
     ...t,
     saldoPeriodo: t.entrou - t.saiu,
