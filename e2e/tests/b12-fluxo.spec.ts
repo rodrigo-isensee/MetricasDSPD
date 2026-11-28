@@ -202,7 +202,10 @@ test.describe('K-023 Operacional semanal', () => {
     for (const p of ['P50', 'P85', 'P95']) await expect(o3.raiz).toContainText(p)
     await o3.raiz.getByRole('tab', { name: /Dívida técnica/ }).click()
     await expect(o3.raiz.getByRole('meter')).toHaveCount(0)
-    await expect(o3.raiz).toContainText(/Amostra pequena: \d+ \S+/)
+    // K-824: o aviso diz a unidade da base ("item concluído" com 1, "itens concluídos" de 2 a 19), nunca só "itens".
+    await expect(o3.raiz.getByTestId('amostra-insuficiente-O3')).toHaveText(
+      /^\s*Amostra pequena: (?:1 item concluído|(?:[2-9]|1\d) itens concluídos)(?=Aqui há)/,
+    )
   })
 
   test('OP-13 O4: semana em andamento rotulada e faixa/mediana só com >= 20', async ({
