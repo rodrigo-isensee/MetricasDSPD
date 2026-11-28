@@ -49,13 +49,11 @@ describe('GET /api/v1/metricas/:id', () => {
 
   it('todas as métricas respondem 200 dentro do schema e nenhuma chave de pessoa aparece', async () => {
     const { app } = await montar();
-    const todas = new Set<string>();
     for (const id of METRICA_IDS) {
       const r = await get(app, `/api/v1/metricas/${id}`);
       expect(r.statusCode, id).toBe(200);
-      chaves(r.json(), todas);
+      expect(chavesDePessoa(chaves(r.json()), `/api/v1/metricas/${id}`), id).toEqual([]);
     }
-    expect(chavesDePessoa(todas)).toEqual([]);
   }, 60_000);
 
   it('T11 (pedido 011, B11b): 200 no schema, 24 meses mais o corrente, picos de janeiro e julho, período ignorado e sem pessoa', async () => {
@@ -71,7 +69,7 @@ describe('GET /api/v1/metricas/:id', () => {
     expect(t11.historicoCurto).toBe(false);
     const media = t11.mediaMensal as number;
     for (const m of meses.filter((x) => x.entradas !== null && !x.emAndamento && (x.mes === 1 || x.mes === 7))) expect(m.entradas as number).toBeGreaterThanOrEqual(1.25 * media);
-    expect(chavesDePessoa(chaves(t11))).toEqual([]);
+    expect(chavesDePessoa(chaves(t11), '/api/v1/metricas/T11')).toEqual([]);
     // CA-12: o período não muda a resposta; equipe, tipo e sistema mudam
     expect((await get(app, '/api/v1/metricas/T11?periodo=4s')).json()).toEqual(t11);
     expect((await get(app, '/api/v1/metricas/T11?periodo=abc')).statusCode).toBe(400);
@@ -301,7 +299,7 @@ describe('GET /api/v1/metricas/:id', () => {
     const { app } = await montar();
     await app.ready();
     const doc = app.swagger();
-    expect(chavesDePessoa(chaves(doc.paths))).toEqual([]);
+    for (const [rota, item] of Object.entries(doc.paths ?? {})) expect(chavesDePessoa(chaves(item), rota), rota).toEqual([]);
     expect(Object.keys(doc.paths ?? {}).filter((p) => TERMOS_DE_PESSOA.test(p))).toEqual([]);
   });
 
@@ -625,7 +623,7 @@ describe('fase 2 do pedido 011 (E1 e E2): O22, O26, T13, E6, E8 e T14 em mock', 
     expect(r.statusCode).toBe(200);
     expect(SCHEMAS_RESULTADO[id].safeParse(r.json()).success).toBe(true);
     expect(r.headers['cache-control']).toBe('private, max-age=60');
-    expect(chavesDePessoa(chaves(r.json()))).toEqual([]);
+    expect(chavesDePessoa(chaves(r.json()), `/api/v1/metricas/${id}`)).toEqual([]);
     expect((await get(app, `/api/v1/metricas/${id}?periodo=12m&tipo=melhoria&equipe=fluig&sistema=fluig`)).statusCode).toBe(200);
     expect((await get(app, `/api/v1/metricas/${id}?periodo=abc`)).statusCode).toBe(400);
     expect((await get(app, `/api/v1/metricas/${id}?periodo=12m&responsavel=x`)).statusCode).toBe(400);
@@ -671,7 +669,7 @@ describe('fase 2 do pedido 011 (E1 e E2): O22, O26, T13, E6, E8 e T14 em mock', 
     const txt = JSON.stringify(t14);
     // só os nomes de equipe que não coincidem com nome de sistema (o título do projeto cita o sistema, como "Fluig" e "Senior")
     for (const outro of ['ERP Protheus', 'Marketing e Vendas']) expect(txt).not.toContain(outro);
-    expect(chavesDePessoa(chaves(t14))).toEqual([]);
+    expect(chavesDePessoa(chaves(t14), '/api/v1/metricas/T14')).toEqual([]);
     // filtro de tipo não se aplica ao T14 (o recorte vem do projeto): a rota o aceita e o resultado não muda
     expect((await get(app, '/api/v1/metricas/T14?equipe=plataforma-5g&periodo=12m&tipo=melhoria')).json()).toEqual(t14);
   }, 60_000);

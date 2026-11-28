@@ -141,24 +141,20 @@ const lerLista = (): ListaRevisada =>
 /** `termoNaoPessoa` por rota (K-829, A2): o nome de coisa só é isento na rota que o revisou. */
 const NAO_PESSOA_POR_ROTA = lerLista().termoNaoPessoa
 
-/** Nomes revisados como não-pessoa em alguma rota; só para quem não informa a rota (legado: isenção global por nome). */
-const NAO_PESSOA = new Set(Object.values(NAO_PESSOA_POR_ROTA).flat())
-
-/** Isenções que valem para o corpo: as da rota declarada, ou (sem rota) as de qualquer rota. */
-const isentos = (rota?: string): ReadonlySet<string> =>
-  rota === undefined ? NAO_PESSOA : new Set(NAO_PESSOA_POR_ROTA[rota] ?? [])
+/** Isenções que valem para o corpo: só as da rota declarada (K-834: a rota é obrigatória, sem isenção global). */
+const isentos = (rota: string): ReadonlySet<string> => new Set(NAO_PESSOA_POR_ROTA[rota] ?? [])
 
 /**
- * Chaves que casam com TERMOS_DE_PESSOA, descontadas as revisadas como não-pessoa. Com `rota`, só vale a isenção
- * declarada em `termoNaoPessoa` para ela (`nome` em rota sem exceção é barrado); sem `rota`, vale a de qualquer rota.
+ * Chaves que casam com TERMOS_DE_PESSOA, descontadas as revisadas como não-pessoa. Só vale a isenção
+ * declarada em `termoNaoPessoa` para a `rota` (`nome` em rota sem exceção é barrado).
  */
-export const chavesDePessoa = (chaves: Iterable<string>, rota?: string): string[] => {
+export const chavesDePessoa = (chaves: Iterable<string>, rota: string): string[] => {
   const livres = isentos(rota)
   return [...chaves].filter((k) => TERMOS_DE_PESSOA.test(k) && !livres.has(k))
 }
 
 /** Trechos de texto JSON que casam com TERMOS_DE_PESSOA, depois de tirar as chaves isentas (mesma regra de `rota`). */
-export const termosDePessoaNoTexto = (texto: string, rota?: string): string[] => {
+export const termosDePessoaNoTexto = (texto: string, rota: string): string[] => {
   let limpo = texto
   for (const k of isentos(rota)) limpo = limpo.split(`"${k}":`).join('"":')
   return limpo.match(new RegExp(TERMOS_DE_PESSOA.source, 'gi')) ?? []
