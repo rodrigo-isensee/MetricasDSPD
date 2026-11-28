@@ -49,8 +49,12 @@ export function SecaoPainel({
         {corpo}
       </div>
     )
+  // F1b: N de M visíveis no título da seção, em texto, só quando algo dela está oculto.
+  const naSecao = p ? cartoes.filter((c) => !p.estaOculto(c)).length : cartoes.length
+  const resumo =
+    p && naSecao < cartoes.length ? `${naSecao} de ${cartoes.length} visíveis` : undefined
   return (
-    <Secao titulo={titulo} {...resto}>
+    <Secao titulo={titulo} {...(resumo ? { resumo } : {})} {...resto}>
       {corpo}
     </Secao>
   )

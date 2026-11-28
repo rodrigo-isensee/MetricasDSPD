@@ -25,6 +25,9 @@ export function FaixaOcultas() {
           {p.ocultos.size} {p.ocultos.size === 1 ? 'métrica oculta' : 'métricas ocultas'}:{' '}
           {ids.join(', ')}
         </span>
+        <span className="text-texto-2" data-testid="faixa-visiveis">
+          {p.visiveis} de {p.total} métricas visíveis
+        </span>
         {escondidos && (
           <span className="text-texto-2">
             Os marcadores estão escondidos nas{' '}

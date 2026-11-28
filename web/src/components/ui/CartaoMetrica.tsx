@@ -316,17 +316,6 @@ function CartaoMetricaVisivel(p: CartaoMetricaProps) {
                 codigo={p.codigo}
               />
             )}
-            {prefs?.cartoes.some((c) => c.id === id) && (
-              <button
-                type="button"
-                onClick={() => prefs.ocultarCartao(id)}
-                aria-label={`Ocultar esta métrica ${p.codigo}`}
-                data-testid={`ocultar-${p.codigo}`}
-                className="alvo inline-flex items-center rounded text-sm text-acento underline"
-              >
-                Ocultar
-              </button>
-            )}
             {recolhivel && (
               <button
                 ref={botaoRecolher}
@@ -340,6 +329,18 @@ function CartaoMetricaVisivel(p: CartaoMetricaProps) {
               >
                 <Icone nome="chevron" className={clsx('size-4', !recolhido && 'rotate-180')} />
                 {recolhido ? 'Expandir' : 'Recolher'}
+              </button>
+            )}
+            {prefs?.cartoes.some((c) => c.id === id) && (
+              <button
+                type="button"
+                onClick={() => prefs.ocultarCartao(id)}
+                aria-label={`Ocultar esta métrica ${p.codigo}`}
+                data-testid={`ocultar-${p.codigo}`}
+                className="alvo inline-flex items-center gap-1 rounded border border-borda-controle px-2 text-sm text-texto hover:bg-superficie-2"
+              >
+                <Icone nome="olho-cortado" className="size-4" />
+                Ocultar
               </button>
             )}
           </div>

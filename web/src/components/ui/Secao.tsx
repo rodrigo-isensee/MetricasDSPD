@@ -6,11 +6,14 @@ export function Secao({
   titulo,
   pergunta,
   id,
+  resumo,
   children,
 }: {
   titulo: string
   pergunta?: string
   id?: string
+  /** Texto curto ao lado do título (ex.: 11 de 12 visíveis), fora do h2 para não entrar no nome da seção. */
+  resumo?: string
   children: ReactNode
 }) {
   const grade = useRef<HTMLDivElement>(null)
@@ -22,14 +25,21 @@ export function Secao({
       className="flex flex-col gap-3"
     >
       <div>
-        <h2
-          id={id ? `${id}-titulo` : undefined}
-          tabIndex={-1}
-          data-cartao-titulo
-          className="text-lg font-bold outline-offset-2"
-        >
-          {titulo}
-        </h2>
+        <div className="flex flex-wrap items-baseline gap-x-3">
+          <h2
+            id={id ? `${id}-titulo` : undefined}
+            tabIndex={-1}
+            data-cartao-titulo
+            className="text-lg font-bold outline-offset-2"
+          >
+            {titulo}
+          </h2>
+          {resumo && (
+            <span className="text-sm text-texto-2" data-testid="resumo-visiveis">
+              {resumo}
+            </span>
+          )}
+        </div>
         {pergunta && <p className="text-sm text-texto-2">{pergunta}</p>}
       </div>
       <div ref={grade} className="grade-sem-vazios grid grid-cols-1 gap-4 lg:grid-cols-12">

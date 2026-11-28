@@ -115,7 +115,6 @@ function Casca({
                   <div className="flex flex-wrap items-center gap-2" data-testid="barra-metricas">
                     <BotaoMetricas />
                     <BotaoExportar base={painelDoCorpo} />
-                    <BotaoExportar base="personalizada" />
                   </div>
                   <BarraFiltros
                     uso={uso}

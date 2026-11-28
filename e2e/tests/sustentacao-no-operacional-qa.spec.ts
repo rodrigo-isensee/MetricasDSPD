@@ -362,7 +362,7 @@ test.describe('CT-25 e CT-63: conteúdo do arquivo exportado', () => {
   }) => {
     await painel.ir('/operacional')
     await new PainelPage(page).esperarPronto({ resumo: true })
-    await page.getByTestId('botao-exportar-personalizada').click()
+    await page.getByTestId('botao-exportar').click()
     const texto = await baixar(page)
     const bm = texto.indexOf('Fonte: BusinessMap')
     const ac = texto.indexOf('Fonte: Acelerato')

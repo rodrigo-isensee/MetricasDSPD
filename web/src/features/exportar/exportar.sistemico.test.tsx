@@ -21,6 +21,11 @@ const abrir = async (user: ReturnType<typeof userEvent.setup>, nome: string) => 
   await user.click(await screen.findByRole('button', { name: nome }))
   return screen.findByRole('dialog')
 }
+const abrirVarios = async (user: ReturnType<typeof userEvent.setup>) => {
+  const dlg = await abrir(user, 'Exportar')
+  await user.click(within(dlg).getByRole('tab', { name: 'Vários painéis' }))
+  return dlg
+}
 const gerar = async (user: ReturnType<typeof userEvent.setup>, dlg: HTMLElement) => {
   await user.click(within(dlg).getByRole('button', { name: 'Gerar arquivo' }))
   return within(dlg).findByRole('link', { name: 'Baixar' }, { timeout: limiteEspera(15000) })
@@ -95,7 +100,7 @@ describe('Exportação personalizada (sistêmico)', () => {
   it('um PDF só com métricas de níveis e fontes diferentes: BusinessMap antes de Acelerato', async () => {
     const user = userEvent.setup()
     renderizarApp('/operacional?cadencia=diaria')
-    const dlg = await abrir(user, 'Exportação personalizada')
+    const dlg = await abrirVarios(user)
     await user.click(within(dlg).getByRole('checkbox', { name: /S1 .*Acelerato/ }))
     await user.click(within(dlg).getByRole('checkbox', { name: /T2 .*BusinessMap/ }))
     await user.click(within(dlg).getByRole('checkbox', { name: /O3 .*BusinessMap/ }))
@@ -121,8 +126,8 @@ describe('Exportação personalizada (sistêmico)', () => {
       }),
     )
     const user = userEvent.setup()
-    renderizarApp('/')
-    const dlg = await abrir(user, 'Exportação personalizada')
+    renderizarApp('/tatico')
+    const dlg = await abrirVarios(user)
     expect(within(dlg).queryByRole('checkbox', { name: /T2 / })).not.toBeInTheDocument()
     expect(within(dlg).getByRole('checkbox', { name: /T1 / })).toBeInTheDocument()
     expect(within(dlg).getByRole('button', { name: 'Gerar arquivo' })).toBeDisabled()

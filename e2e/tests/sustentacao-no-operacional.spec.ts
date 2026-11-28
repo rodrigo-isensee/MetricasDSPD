@@ -362,7 +362,8 @@ test.describe('Sustentação no Operacional: redirecionamentos, hash, preferênc
     await page.getByTestId('botao-exportar').click()
     await expect(page.getByTestId('dialogo-exportar')).not.toContainText('(Acelerato)')
     await page.keyboard.press('Escape')
-    await page.getByTestId('botao-exportar-personalizada').click()
+    await page.getByTestId('botao-exportar').click()
+    await page.getByRole('tab', { name: 'Vários painéis' }).click()
     await expect(
       page.getByTestId('dialogo-exportar').getByText('Operacional · Sustentação', { exact: true }),
     ).toBeVisible()
@@ -379,9 +380,10 @@ test.describe('Sustentação no Operacional: redirecionamentos, hash, preferênc
         .getByTestId('nivel-sustentacao')
         .getByRole('link', { name: 'Abrir Operacional · Sustentação' }),
     ).toHaveAttribute('href', '/operacional?cadencia=sustentacao')
+    // K-687: o link do resumo da espera invisível leva também à aba (ei_sust) do bloco.
     await expect(page.getByTestId('ei-resumo-sust').getByRole('link')).toHaveAttribute(
       'href',
-      '/operacional?cadencia=sustentacao#ei-sust',
+      /^\/operacional\?cadencia=sustentacao&ei_sust=[^&#]+#ei-sust$/,
     )
     await expect(
       page.getByRole('link', { name: 'Revisão da sustentação · semanal' }),
@@ -681,7 +683,7 @@ test.describe('Visão Resumo', () => {
     )
     await expect(p85.getByTestId('marcador-vazado')).toHaveCount(1)
     await expect(p85.getByTestId('tendencia-fluxo-p85-sem-valor')).toContainText(
-      'jun/2026 · Poucos itens (14) para uma conta confiável; o mínimo é 20.',
+      'jun/2026 · Amostra pequena: 14 itens concluídos, sem valor calculado.',
     )
     await p85.getByRole('button', { name: 'Ver como tabela' }).click()
     const linhas = p85.getByRole('table').getByRole('row')
@@ -752,8 +754,9 @@ test.describe('Visão Resumo', () => {
   }) => {
     await painel.ir('/operacional')
     await new PainelPage(page).esperarPronto({ resumo: true })
-    await expect(page.getByTestId('botao-exportar')).toHaveCount(0)
-    await page.getByTestId('botao-exportar-personalizada').click()
+    await expect(page.getByTestId('botao-exportar-personalizada')).toHaveCount(0)
+    await expect(page.getByTestId('botao-exportar')).toHaveCount(1)
+    await page.getByTestId('botao-exportar').click()
     const d = page.getByTestId('dialogo-exportar')
     for (const c of [/O3 /, /O4 /, /O2 /, /O12 /, /S2 /, /S1 /, /S3 /])
       await expect(d.getByRole('checkbox', { name: c })).toBeChecked()

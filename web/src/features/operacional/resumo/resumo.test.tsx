@@ -292,7 +292,7 @@ describe('Resumo: tendência (CA-27)', () => {
       timeout: limiteEspera(15000),
     })
     expect(within(p85).getByTestId('tendencia-fluxo-p85-sem-valor')).toHaveTextContent(
-      'jun/2026 · Amostra pequena: 14 itens, sem valor calculado.',
+      'jun/2026 · Amostra pequena: 14 itens concluídos, sem valor calculado.',
     )
     expect(within(p85).getByTestId('marcador-vazado')).toBeInTheDocument()
     await userEvent.click(within(p85).getByRole('button', { name: 'Ver como tabela' }))
@@ -555,8 +555,9 @@ describe('Resumo: filtros, preferências e exportação (CA-29, CA-30)', () => {
   it('só existe a exportação de vários painéis, com Operacional e Operacional · Sustentação já marcados', async () => {
     renderizarApp('/operacional')
     await bloco('resumo-fluxo')
-    expect(screen.queryByTestId('botao-exportar')).toBeNull()
-    await userEvent.click(await screen.findByTestId('botao-exportar-personalizada'))
+    expect(screen.queryByTestId('botao-exportar-personalizada')).toBeNull()
+    expect(screen.getAllByTestId('botao-exportar')).toHaveLength(1)
+    await userEvent.click(await screen.findByTestId('botao-exportar'))
     const dialogo = await screen.findByTestId('dialogo-exportar')
     const marcado = (nome: RegExp) =>
       within(dialogo).getByRole<HTMLInputElement>('checkbox', { name: nome }).checked
