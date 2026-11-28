@@ -124,7 +124,7 @@ describe('O7 entrada x saída (A1 a A5, R9)', () => {
     // Eixo curto: E e S em cada barra e o mês uma vez (UX O7-1).
     expect(
       within(el).getByText(
-        'Em cada mês, a barra E é a entrada e a barra S é a saída. Cada cor é um tipo.',
+        'Em cada mês, a primeira barra é o que entrou e a segunda, o que saiu. Cada cor é um tipo.',
       ),
     ).toBeInTheDocument()
     expect(within(el).getByRole('columnheader', { name: /Saldo acumulado/i })).toBeInTheDocument()

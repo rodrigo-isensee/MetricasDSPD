@@ -18,6 +18,7 @@ import {
 } from '@/lib/formatar'
 import { aplicaveisDe } from '@/features/painel/propsCartao'
 import { NOTAS_OPERACIONAL } from '../notas'
+import { OUTROS_TIPOS, agruparTipos, notaOutrosTipos } from '../tiposOutros'
 import { LeiaJunto } from '@/features/complementares/LeiaJunto'
 
 /**
@@ -45,11 +46,28 @@ export function CartaoO4({ filtros }: { filtros: FiltrosFluxo }) {
         ? `Faixa e mediana indisponíveis: amostra pequena, ${contagemDaAmostra(faixa.n, d.base.unidade)}.`
         : undefined
 
+  // Mais de 6 tipos: os 5 maiores e "Outros tipos" (critério 3); a soma da semana não muda.
+  const volumes = new Map<string, number>()
+  for (const w of d?.semanas ?? [])
+    for (const p of w.porTipo) volumes.set(p.tipo, (volumes.get(p.tipo) ?? 0) + p.itens)
+  const { destino, reunidos } = agruparTipos(volumes)
+  const nomes = marcasDosTipos(
+    (d?.semanas ?? []).flatMap((s) => s.porTipo.map((p) => destino(p.tipo))),
+  ).filter(({ tipo }) => tipo !== OUTROS_TIPOS)
   const series = porTipo
-    ? marcasDosTipos((d?.semanas ?? []).flatMap((s) => s.porTipo.map((p) => p.tipo))).map(
-        ({ tipo, cor, padrao }) => ({ chave: tipo, rotulo: tipo, cor, padrao }),
-      )
+    ? [
+        ...nomes.map(({ tipo, cor, padrao }) => ({ chave: tipo, rotulo: tipo, cor, padrao })),
+        ...(reunidos.length > 0
+          ? [{ chave: OUTROS_TIPOS, rotulo: OUTROS_TIPOS, papel: 'neutra' as const }]
+          : []),
+      ]
     : [{ chave: 'itens', rotulo: 'Itens concluídos', cor: 1 as const }]
+  const valoresDaSemana = (porTipoSemana: { tipo: string; itens: number }[]) => {
+    const soma: Record<string, number> = {}
+    for (const p of porTipoSemana) soma[destino(p.tipo)] = (soma[destino(p.tipo)] ?? 0) + p.itens
+    return soma
+  }
+  const nota = porTipo ? notaOutrosTipos(reunidos) : undefined
 
   return (
     <CartaoMetrica
@@ -97,13 +115,12 @@ export function CartaoO4({ filtros }: { filtros: FiltrosFluxo }) {
             categorias={d.semanas.map((s) => ({
               rotulo: fmtDataCurta(s.semana),
               emAndamento: s.emAndamento,
-              valores: porTipo
-                ? Object.fromEntries(s.porTipo.map((p) => [p.tipo, p.itens]))
-                : { itens: s.itens },
+              valores: porTipo ? valoresDaSemana(s.porTipo) : { itens: s.itens },
             }))}
             series={series}
             modo={porTipo ? 'empilhado' : 'agrupado'}
             somaTotal={porTipo}
+            {...(nota ? { notaDaCategoria: () => nota } : {})}
             unidade="itens"
             semLegenda={!porTipo}
             {...(valor

@@ -132,6 +132,8 @@ export interface BarrasProps {
    * somam com sentido; tempos (medianas por bloco, T1) e proporções ficam sem total (K-604).
    */
   somaTotal?: boolean
+  /** Frase extra na dica de uma categoria (ex.: os tipos reunidos em "Outros tipos"); a dica da barra "Outros" do agrupamento tem precedência. */
+  notaDaCategoria?: (rotulo: string) => string | undefined
   /** Unidade para eixo e tabela ("itens", "dias úteis", "%"). */
   unidade?: string
   formatar?: (v: number) => string
@@ -338,6 +340,7 @@ export function Barras({
   descricao,
   altura: alturaInformada,
   agrupar,
+  notaDaCategoria,
   espaco,
   larguraRotulos: larguraInformada = 110,
   semLegenda,
@@ -718,13 +721,14 @@ export function Barras({
                   ? {
                       total: (rotulo: string | number) => totais.get(String(rotulo)),
                       unidade,
-                      cores: Object.fromEntries(cfg.map((s) => [s.chave, corSerie(s.cor)])),
+                      cores: Object.fromEntries(cfg.map((s) => [s.chave, corDaSerie(s)])),
                     }
                   : {})}
-                {...(plano?.outros
+                {...(plano?.outros || notaDaCategoria
                   ? {
                       nota: (rotulo: string | number) =>
-                        rotulo === plano.outros?.rotulo ? textoOutros : undefined,
+                        (rotulo === plano?.outros?.rotulo ? textoOutros : undefined) ??
+                        notaDaCategoria?.(String(rotulo)),
                     }
                   : {})}
               />

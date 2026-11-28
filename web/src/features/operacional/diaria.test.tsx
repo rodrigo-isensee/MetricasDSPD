@@ -100,9 +100,9 @@ describe('O1 WIP e limite (A1, A2)', () => {
     )
     expect(within(el).getByText('Fora da meta')).toBeInTheDocument()
     // a área acima do limite é hachurada e tem legenda própria (nunca só cor)
-    expect(within(el).getAllByText('WIP acima do limite').length).toBeGreaterThan(0)
+    expect(within(el).getAllByText('Itens acima do limite').length).toBeGreaterThan(0)
     await userEvent.click(within(el).getByRole('button', { name: 'Ver como tabela' }))
-    const tab = within(el).getAllByRole('table')[0] as HTMLElement
+    const tab = within(el).getAllByRole('table')[1] as HTMLElement
     expect(tab).toHaveTextContent('Fila · Aguardando QA')
     expect(tab).toHaveTextContent('limite 3')
   })
@@ -158,7 +158,7 @@ describe('O1 número grande (K-587)', () => {
     expect(g.textContent).not.toMatch(/Sem limite definido/)
     // sem limite, a série Limite e a faixa acima do limite saem do gráfico
     expect(within(el).queryAllByText('Limite')).toHaveLength(0)
-    expect(within(el).queryAllByText('WIP acima do limite')).toHaveLength(0)
+    expect(within(el).queryAllByText('Itens acima do limite')).toHaveLength(0)
     expect(within(el).queryByTestId('o1-dias-dentro')).not.toBeInTheDocument()
   })
   it('com limite: o número grande é o WIP de hoje e dias dentro do limite fica como informação secundária', async () => {
@@ -171,7 +171,7 @@ describe('O1 número grande (K-587)', () => {
     )
     expect(within(el).queryByTestId('o1-sem-limite')).not.toBeInTheDocument()
     expect(within(el).getAllByText('Limite').length).toBeGreaterThan(0)
-    expect(within(el).getAllByText('WIP acima do limite').length).toBeGreaterThan(0)
+    expect(within(el).getAllByText('Itens acima do limite').length).toBeGreaterThan(0)
   })
   it('sem limite e sem filtro: não soma limite de equipes; com uma equipe a frase fala dela', async () => {
     renderizarApp(
