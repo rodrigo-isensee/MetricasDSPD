@@ -658,8 +658,11 @@ describe('nenhuma outra rota expõe pessoa (CA-AP-5)', () => {
     const caminhos = Object.keys(doc.paths);
     expect(caminhos.length).toBeGreaterThanOrEqual(10); // guarda de suíte vazia
     expect(caminhos).toContain('/api/apontamento');
-    for (const c of caminhos.filter((x) => x !== '/api/apontamento'))
+    // a regularidade (pedido 113, B3) é rota irmã no mesmo perímetro e também traz `pessoaRef`; a prova dela está em `apontamento-regularidade.test.ts`
+    for (const c of caminhos.filter((x) => x !== '/api/apontamento' && x !== '/api/apontamento/regularidade'))
       expect(JSON.stringify(doc.paths[c]), c).not.toMatch(/pessoaRef|responsavel|user_?id|realname/i);
+    // A5: a rota irmã só tem a exceção do pessoaRef; responsável, user_id e realname seguem proibidos nela
+    expect(JSON.stringify(doc.paths['/api/apontamento/regularidade']), 'regularidade').not.toMatch(/responsavel|user_?id|realname/i);
     await app.close();
   });
   it('a consulta da aba usa só colunas e tabelas do papel dedicado (esquema do BusinessMap e referência)', async () => {

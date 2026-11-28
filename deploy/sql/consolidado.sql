@@ -1784,6 +1784,14 @@ ALTER TABLE dspd_bm.dim_card_versao ADD COLUMN etapa_deteccao varchar(80) NULL;
 
 INSERT INTO dspd_core.pgmigrations (name, run_on) VALUES ('0053_bm_dim_card_etapa_deteccao', now());
 
+ALTER TABLE dspd_bm.stg_card ADD COLUMN IF NOT EXISTS fora_do_recorte boolean NOT NULL DEFAULT false;
+
+ALTER TABLE dspd_bm.dim_card ADD COLUMN IF NOT EXISTS fora_do_recorte boolean NOT NULL DEFAULT false;
+
+ALTER TABLE dspd_bm.dim_card_versao ADD COLUMN IF NOT EXISTS fora_do_recorte boolean NOT NULL DEFAULT false;
+
+INSERT INTO dspd_core.pgmigrations (name, run_on) VALUES ('0054_bm_fora_do_recorte', now());
+
 REVOKE ALL ON SCHEMA dspd_bm FROM PUBLIC, dspd_coletor, dspd_api, dspd_ref, dspd_webhook, dspd_automacao, dspd_pesquisa, dspd_api_apontamento;
 
 REVOKE ALL ON ALL TABLES IN SCHEMA dspd_bm FROM PUBLIC, dspd_coletor, dspd_api, dspd_ref, dspd_webhook, dspd_automacao, dspd_pesquisa, dspd_api_apontamento;
@@ -1912,7 +1920,7 @@ GRANT SELECT ON dspd_bm.ref_tipo_card TO dspd_coletor;
 
 GRANT SELECT ON dspd_bm.ref_workflow TO dspd_coletor;
 
-GRANT SELECT (card_id, tipo, classe_servico, sistema, area_solicitante, fornecedor, objetivo_estrategico, card_pai, criado_em, comprometido_em, iniciado_em, concluido_em, arquivado_em, motivo_descarte, tamanho_declarado, titulo, granularidade, equipe, quadro_id, coluna_atual_id, excluido_em, eh_subtarefa, data_acordada, responsabilidade_atraso, origem_demanda, fase_deteccao, severidade, causa_raiz, origem_bug, adicionado_apos_inicio_pai, coletado_em, atualizado_por_coleta_id, sistema_origem, primeiro_toque_em, toque_situacao, saiu_backlog_em, etapa_deteccao) ON dspd_bm.dim_card TO dspd_api;
+GRANT SELECT (card_id, tipo, classe_servico, sistema, area_solicitante, fornecedor, objetivo_estrategico, card_pai, criado_em, comprometido_em, iniciado_em, concluido_em, arquivado_em, motivo_descarte, tamanho_declarado, titulo, granularidade, equipe, quadro_id, coluna_atual_id, excluido_em, eh_subtarefa, data_acordada, responsabilidade_atraso, origem_demanda, fase_deteccao, severidade, causa_raiz, origem_bug, adicionado_apos_inicio_pai, coletado_em, atualizado_por_coleta_id, sistema_origem, primeiro_toque_em, toque_situacao, saiu_backlog_em, etapa_deteccao, fora_do_recorte) ON dspd_bm.dim_card TO dspd_api;
 
 GRANT SELECT ON dspd_bm.dim_sprint TO dspd_api;
 

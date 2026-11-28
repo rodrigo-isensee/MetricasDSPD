@@ -154,7 +154,7 @@ function linhaDaBiblioteca(l: LinhaBruta, rotulosSubgrupo: ReadonlyMap<string, s
   };
 }
 
-const eventoDe = (c: ColetaLida): EventoColeta => ({
+export const eventoDe = (c: ColetaLida): EventoColeta => ({
   id: `bm-apontamento-${c.id}`, inicio: isoLocal(c.iniciadoEm.getTime()), fim: isoLocal(c.finalizadoEm.getTime()),
   duracaoMs: c.finalizadoEm.getTime() - c.iniciadoEm.getTime(), resultado: RESULTADO[c.status], tipoErro: null, efeito: EFEITO[c.status], contagens: null,
 });

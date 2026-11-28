@@ -122,6 +122,8 @@ export interface EntradaCard {
   card: Record<string, unknown>;
   coletadoEm: Date;
   excluidoDetectado: boolean;
+  /** K-567 L3a: a última versão da staging marca o card como fora da lista de quadros (mudou de quadro ou o quadro saiu da lista); ausente = `false`. */
+  foraDoRecorte?: boolean;
   /**
    * K-567 (A2 do review do 112): a cadeia inteira de versões do `stg_card` (marca de exclusão e instante da coleta, em ordem). Presente, os
    * eventos `excluido_detectado` e `restaurado` saem dela; ausente, só da última versão (`excluidoDetectado`).
@@ -137,6 +139,8 @@ export interface LinhaDimCard {
   iniciado_em: Date | null; saiu_backlog_em: Date | null; concluido_em: Date | null; arquivado_em: Date | null; motivo_descarte: string | null;
   titulo: string | null; granularidade: string | null; equipe: string | null; quadro_id: string | null;
   coluna_atual_id: string | null; excluido_em: Date | null;
+  /** K-567 L3a: card fora do recorte (BusinessMap), a forma de `dim_chamado.fora_do_recorte`; `CORTE_CARDS` o tira das métricas. */
+  fora_do_recorte: boolean;
   classe_servico: string | null; sistema: string | null; area_solicitante: string | null; fornecedor: string | null; objetivo_estrategico: string | null;
   tamanho_declarado: string | null; responsabilidade_atraso: string | null; origem_demanda: string | null; fase_deteccao: string | null; severidade: string | null;
   /** Etapa do bug (113, K-623b): projetada depois dos cards, pela mesma coluna do pai que dá a fase; nula aqui, o projetor preserva o valor já gravado. */
@@ -440,7 +444,7 @@ export function projetarCard(e: EntradaCard, ref: Referencia): CardProjetado | n
       comprometido_em: data(marcos.comprometido_em), iniciado_em: data(marcos.iniciado_em), saiu_backlog_em: data(marcos.saiu_backlog_em), concluido_em: data(marcos.concluido_em),
       arquivado_em: data(descartadoEm ?? arquivadoNativo), motivo_descarte: motivo, titulo: titulo === null ? null : titulo.slice(0, 500),
       granularidade: dentro ? granularidade : null, equipe: dentro ? equipe : null, quadro_id: quadro, coluna_atual_id: texto(e.card.column_id),
-      excluido_em: e.excluidoDetectado ? e.coletadoEm : null, data_acordada: dataAcordada(e.card.deadline, notas), origem_bug: origemBug, ...colunasDeLista(e.card, ref.camposLista, notas), classe_servico: classeDeServicoDasTags(e.card, notas),
+      excluido_em: e.excluidoDetectado ? e.coletadoEm : null, fora_do_recorte: e.foraDoRecorte === true, data_acordada: dataAcordada(e.card.deadline, notas), origem_bug: origemBug, ...colunasDeLista(e.card, ref.camposLista, notas), classe_servico: classeDeServicoDasTags(e.card, notas),
       // 105: a fase de detecção não vem do card; é projetada depois, pela coluna do pai do bug (`projetarFasesDeteccao`). O projetor preserva o valor já gravado.
       fase_deteccao: null,
       etapa_deteccao: null,

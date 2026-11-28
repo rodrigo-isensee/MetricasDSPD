@@ -167,6 +167,16 @@ describe('projetarCard: marcos, transições e eventos (H-9, H-10, H-11, H-23, b
     expect(em(p.dim.excluido_em)).toBe('2026-10-30T10:00:00.000Z');
   });
 
+  it('K-567 L3a: fora_do_recorte vem da staging; ausente é false; não vira exclusão (sem evento nem excluido_em)', () => {
+    expect(proj(card(), []).dim.fora_do_recorte).toBe(false);
+    expect(proj(card(), [], { foraDoRecorte: false }).dim.fora_do_recorte).toBe(false);
+    const fora = proj(card(), [], { foraDoRecorte: true });
+    expect(fora.dim.fora_do_recorte).toBe(true);
+    expect(fora.dim.excluido_em).toBeNull();
+    expect(fora.eventos.map((e) => e.tipo)).toEqual(['criado']);
+    expect(fora.dim.motivo_descarte).toBeNull();
+  });
+
   it('card sem transição usa o workflow do próprio card; coluna sem referência existe no histórico, sem tipo nem marco', () => {
     const p = proj(card({ column_id: null, title: '' }), []);
     expect(p.dim).toMatchObject({ granularidade: 'story', equipe: TIME_A, coluna_atual_id: null, titulo: null, comprometido_em: null });
@@ -490,7 +500,7 @@ describe('L2-b: colunas de lista a partir de custom_fields e do mapa field_id ->
     for (const c of LISTA) expect(sem.dim[c]).toBeNull();
     const antes = Object.fromEntries(Object.entries(sem.dim).filter(([k]) => !(LISTA as readonly string[]).includes(k)));
     expect(Object.keys(antes)).toEqual(['card_id', 'tipo', 'card_pai', 'criado_em', 'comprometido_em', 'iniciado_em', 'saiu_backlog_em', 'concluido_em', 'arquivado_em',
-      'motivo_descarte', 'titulo', 'granularidade', 'equipe', 'quadro_id', 'coluna_atual_id', 'excluido_em', 'data_acordada', 'origem_bug', 'classe_servico', 'etapa_deteccao', 'severidade']);
+      'motivo_descarte', 'titulo', 'granularidade', 'equipe', 'quadro_id', 'coluna_atual_id', 'excluido_em', 'fora_do_recorte', 'data_acordada', 'origem_bug', 'classe_servico', 'etapa_deteccao', 'severidade']);
     expect(sem.dim.classe_servico).toBeNull();
   });
 });

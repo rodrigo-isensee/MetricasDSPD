@@ -85,11 +85,16 @@ export async function subirServidorBm(cenario: Cenario = cenarioVazio()): Promis
     };
     if (u.pathname === '/cards') {
       const estado = u.searchParams.get('state') ?? '';
-      const chave = `${u.searchParams.get('board_ids')}|${estado}`;
+      // K-567 L3b (conferência da varredura): `card_ids` procura o card em qualquer quadro do cenário, no estado pedido; o cartão leva o seu `board_id`
+      const porIds = u.searchParams.get('card_ids');
+      const chave = porIds === null ? `${u.searchParams.get('board_ids')}|${estado}` : `card_ids|${estado}`;
       const forcado = cenario.status[chave];
       if (forcado !== undefined) return enviar(forcado, {});
       if (!consultaValida(u.searchParams)) return enviar(400, { error: { code: 'validation', message: MENSAGEM_400 } });
-      const todos = filtrar(cenario.cards[chave] ?? [], estado, u.searchParams).map((c) => expandir(c, u.searchParams));
+      const doEstado = porIds === null
+        ? cenario.cards[chave] ?? []
+        : cenario.cards[chave] ?? Object.entries(cenario.cards).filter(([k]) => k.endsWith(`|${estado}`)).flatMap(([, v]) => v).filter((c) => porIds.split(',').includes(String(c.card_id)));
+      const todos = filtrar(doEstado, estado, u.searchParams).map((c) => expandir(c, u.searchParams));
       const pagina = Number(u.searchParams.get('page') ?? '1');
       const paginas = Math.max(1, Math.ceil(todos.length / cenario.porPagina));
       const itens = todos.slice((pagina - 1) * cenario.porPagina, pagina * cenario.porPagina);

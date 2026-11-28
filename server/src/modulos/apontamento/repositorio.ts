@@ -241,3 +241,48 @@ export async function lerCardsIncompletos(
      pessoas === undefined ? null : [...pessoas]]);
   return r.rows.map((l) => ({ cardId: l.card_id, titulo: l.titulo, projetoId: l.projeto_id, projetoTitulo: l.projeto_titulo, foraDoEscopo: l.fora }));
 }
+
+// ---------- Regularidade do apontamento (pedido 113, ADR 0020 R10-1 a R10-5): mesmas regras de acesso da aba (papel `dspd_api_apontamento`, GRANT por coluna) ----------
+
+/** Código do subgrupo Ausência (R10-7, 49a), gravado pelo coletor (B1); vai por parâmetro, nunca concatenado. */
+export const SUBGRUPO_AUSENCIA = 'ausencia';
+
+/** Um dia de uma pessoa: soma de segundos no banco (nunca a linha) e se algum lançamento do dia é do subgrupo Ausência. Sem card, projeto, subgrupo nem comentário. */
+export interface DiaDePessoa { pessoaRef: string; data: string; segundos: number; ausencia: boolean }
+
+/**
+ * Soma por pessoa e dia civil no banco (R10-3, 4.1 do plano): `excluido_em` nulo e `pessoa_ref` não nulo (nulo é pessoa eliminada a pedido, R4-6, e nunca aparece).
+ * Só `pessoa_ref`, `data_apontamento`, `segundos`, `subgrupo_codigo` e `excluido_em`, colunas do GRANT da aba. Datas e subgrupo por parâmetro.
+ */
+export async function lerDiasPorPessoa(db: Consultavel, S: Esquemas, de: string, ate: string): Promise<DiaDePessoa[]> {
+  const r = await db.query<{ pessoa_ref: string; data: string; segundos: number; ausencia: boolean }>(
+    `SELECT f.pessoa_ref, f.data_apontamento AS data, sum(f.segundos)::int AS segundos, bool_or(f.subgrupo_codigo = $3::text) AS ausencia
+     FROM ${S.bm}.fato_apontamento f
+     WHERE f.excluido_em IS NULL AND f.pessoa_ref IS NOT NULL AND f.data_apontamento BETWEEN $1::date AND $2::date
+     GROUP BY f.pessoa_ref, f.data_apontamento
+     ORDER BY f.pessoa_ref, f.data_apontamento`,
+    [de, ate, SUBGRUPO_AUSENCIA]);
+  return r.rows.map((l) => ({ pessoaRef: l.pessoa_ref, data: l.data, segundos: l.segundos, ausencia: l.ausencia }));
+}
+
+/**
+ * Quem está na lista do RH (R10-5): `pessoa_ref` de `ref_pessoa_setor` e se tem vigência aberta (`vigente_ate` nulo). Só chave opaca e um booleano: nunca o centro
+ * de custo (a tela não separa por setor). Quem não tem linha alguma é terceiro; quem só tem vigência fechada saiu da lista e não aparece.
+ */
+export async function lerVinculosRh(db: Consultavel, S: Esquemas): Promise<Map<string, boolean>> {
+  const r = await db.query<{ pessoa_ref: string; vigente: boolean }>(
+    `SELECT pessoa_ref, bool_or(vigente_ate IS NULL) AS vigente FROM ${S.bm}.ref_pessoa_setor GROUP BY pessoa_ref`);
+  return new Map(r.rows.map((l) => [l.pessoa_ref, l.vigente]));
+}
+
+/**
+ * Primeiro dia coberto pela carga do worklog (`inicio_carga` da carga inicial concluída mais antiga, 4.4 do plano): mês antes dele sai `sem-dado`, nunca
+ * `sem apontamento`. Não vem da data do primeiro lançamento de ninguém. `null` sem carga inicial concluída.
+ */
+export async function lerInicioDaCarga(db: Consultavel, S: Esquemas): Promise<string | null> {
+  const r = await db.query<{ inicio: string | null }>(
+    `SELECT min(parametros ->> 'inicio_carga') AS inicio FROM ${S.bm}.ctl_coleta
+     WHERE tarefa = 'apontamento' AND status = 'sucesso' AND parametros ->> 'tipo' = 'carga_inicial'`);
+  const inicio = r.rows[0]?.inicio;
+  return typeof inicio === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(inicio) ? inicio : null;
+}

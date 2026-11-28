@@ -50,5 +50,6 @@
   "0050_bm_ref_apontamento_termo_forma": "80e133bd44f0bba2ddfcbdf8f628741ebf596277f25878fb97318ba026473189",
   "0051_bm_ref_workflow_motivo": "e62281cecb782a0ba00f0aab783a85845d0f0e7495209e723bcf5534ccd308c3",
   "0052_bm_vw_pessoas_por_time": "290bd44a85537e029479b2e19ea2c70478d561410f73b0cebd81cc781099347d",
-  "0053_bm_dim_card_etapa_deteccao": "46f40957af148802e1cddad2401dc3848f7e40332f4bce82072975ae9505c06e"
+  "0053_bm_dim_card_etapa_deteccao": "46f40957af148802e1cddad2401dc3848f7e40332f4bce82072975ae9505c06e",
+  "0054_bm_fora_do_recorte": "83d23eb2f124ce69c6fc732728c826512fb05fb19df7b23e5e8340d4723746e1"
 }

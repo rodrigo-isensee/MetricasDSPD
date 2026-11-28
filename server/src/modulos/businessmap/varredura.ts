@@ -8,12 +8,17 @@ import { fecharColeta, type StatusFinal } from '../operacao/index.js';
 import { ORIENTACAO_RECONHECER, recusaSemReconhecimento, quadrosSha256 } from './controle-coleta.js';
 import { ErroColetaBm, ESTADOS, exigirEsquemaSemSeedNoPool, type EstadoCard } from './coleta.js';
 import { desembrulhar } from './spike-forma.js';
+import { lerTodasAsPaginas } from './toque-leitura.js';
 
 // F5 do plano 052 (T2.2, parte 2; K-530): varredura semanal de PRESENÇA dos cards e reconciliação de contagem. Só GET `/cards` com `fields`
 // mínimo (`card_id`, `archived_at`, `discarded_at`: nenhuma pessoa, título nem descrição), nos três estados de cada quadro configurado, sob a
 // trava da fonte. Nada é apagado nem sobrescrito: o card que sumiu da ferramenta ganha uma NOVA versão de `stg_card` (cópia da última com
 // `excluido_detectado = true`, `anterior_sk` = a última); o projetor lê o que ficou como atual. A contagem da ferramenta contra a da base vai a
 // `ctl_reconciliacao` (append-only por privilégio; uma linha por dia, quadro e tipo: a primeira do dia vale).
+// K-567 L3b (6a e 29a): o card que some da lista de todos os quadros é conferido por `card_ids` (`card_id,board_id`): achado num quadro fora da
+// lista ganha versão nova com `fora_do_recorte = true` (não é excluído); não achado vira excluído; achado num quadro da lista não é marcado.
+// Com todos os quadros lidos por inteiro, o card cujo último quadro gravado saiu da lista e que nenhum quadro da lista mostra também vira
+// `fora_do_recorte` (29a), sem a guarda de massa (a lista só muda com o reconhecimento do dono) e com a contagem por quadro de origem.
 
 export const VERSAO_COLETOR_VARREDURA = 'bm-varredura/1';
 export const TAREFA_VARREDURA = 'varredura';
@@ -54,6 +59,8 @@ export interface ResultadoVarredura {
   recorteDesde: string;
   quadros: ResumoQuadroVarredura[];
   excluidos: { candidatos: number; marcados: number; guardaDeMassa: boolean; adiadosPorLeituraIncompleta: boolean };
+  /** K-567 L3b: `movidos` = candidatos achados em quadro fora da lista (6a); `quadroRetirado` = 29a (e por quadro de origem); `foraVisto` = marcado e visto num quadro da lista; `conferenciaFalhou` = nenhuma marca na execução. */
+  foraDoRecorte: { movidos: number; marcados: number; quadroRetirado: number; quadroRetiradoPorQuadro: Record<string, number>; foraVisto: number; conferenciaFalhou: boolean };
   /** K-567: card marcado como excluído que reapareceu: `restaurados` (visto no mesmo quadro, versão nova sem a marca) e `outroQuadro` (só contados). */
   reaparecidos: { restaurados: number; outroQuadro: number };
   /** Códigos das falhas (nunca mensagens), com a contagem. */
@@ -150,19 +157,23 @@ interface CardDaBase { id_origem: string; quadro_id: string; arquivado: boolean;
 const baseNoRecorte = (c: CardDaBase, desde: number): boolean =>
   c.arquivado ? dentroDoRecorte(c.archived_at, desde) : c.discarded_at !== null ? dentroDoRecorte(c.discarded_at, desde) : true;
 
-/** Última versão de cada card (de qualquer quadro) que não está marcada como excluída, só dos quadros configurados. */
+/** Última versão de cada card (de qualquer quadro) que não está marcada (excluído nem fora do recorte), só dos quadros configurados. */
 async function cardsDaBase(db: Consultavel, S: Esquemas, quadros: readonly number[]): Promise<CardDaBase[]> {
   const r = await db.query<CardDaBase>(
     `SELECT u.id_origem, u.quadro_id, u.arquivado, s.payload ->> 'archived_at' AS archived_at, s.payload ->> 'discarded_at' AS discarded_at FROM (
-       SELECT DISTINCT ON (id_origem) id_origem, quadro_id, arquivado, excluido_detectado, stg_sk FROM ${S.bm}.stg_card ORDER BY id_origem, stg_sk DESC
-     ) u JOIN ${S.bm}.stg_card s ON s.stg_sk = u.stg_sk WHERE NOT u.excluido_detectado AND u.quadro_id = ANY($1::text[])`, [quadros.map(String)]);
+       SELECT DISTINCT ON (id_origem) id_origem, quadro_id, arquivado, excluido_detectado, fora_do_recorte, stg_sk FROM ${S.bm}.stg_card ORDER BY id_origem, stg_sk DESC
+     ) u JOIN ${S.bm}.stg_card s ON s.stg_sk = u.stg_sk WHERE NOT u.excluido_detectado AND NOT u.fora_do_recorte AND u.quadro_id = ANY($1::text[])`, [quadros.map(String)]);
   return r.rows;
 }
+
+type Marca = 'excluido' | 'fora_do_recorte' | 'reaparecido';
+interface ItemMarca { id: string; /** Quadro novo (6a: o `board_id` conferido); ausente = o quadro da última versão. */ quadro?: string }
 
 /**
  * K-567 (5a, A1 do review do 112): última versão dos cards marcados como excluídos cujo quadro gravado está na lista. Reaparece (volta a contar)
  * só o visto no MESMO quadro da última versão; o visto em outro quadro da lista só é contado (a coleta o relê, pois mudar de quadro muda o
- * `last_modified`). A volta é um INSERT por cópia com a marca desligada; não exige quadros completos (ver o card é prova positiva).
+ * `last_modified`). A volta é um INSERT por cópia com as duas marcas desligadas; não exige quadros completos (ver o card é prova positiva).
+ * Só o card marcado como excluído volta por aqui; o marcado fora do recorte volta pela coleta (a releitura grava a versão sem a marca).
  */
 async function restaurarReaparecidos(d: DepsVarredura, S: Esquemas, coletaId: number, leituras: ReadonlyMap<number, LeituraQuadro>): Promise<{ restaurados: number; outroQuadro: number }> {
   const r = await d.pool.query<{ id_origem: string; quadro_id: string }>(
@@ -175,35 +186,91 @@ async function restaurarReaparecidos(d: DepsVarredura, S: Esquemas, coletaId: nu
     if (leituras.get(Number(c.quadro_id))?.todos.has(c.id_origem) === true) voltam.push(c.id_origem);
     else if ([...leituras.values()].some((l) => l.todos.has(c.id_origem))) outroQuadro += 1;
   }
-  const restaurados = voltam.length === 0 ? 0 : await emTransacao(d.pool, (db) => gravarMarcaExcluido(db, S, voltam, coletaId, d.agora(), false));
+  const restaurados = voltam.length === 0 ? 0 : await emTransacao(d.pool, (db) => marcarVersao(db, S, voltam.map((id) => ({ id })), 'reaparecido', coletaId, d.agora()));
   await registrarContagem(d.pool, S, coletaId, 'varredura_reaparecido', { lidos: voltam.length, inseridos: restaurados, jaExistentes: voltam.length - restaurados, falhas: 0 });
   await registrarContagem(d.pool, S, coletaId, 'varredura_reaparecido_outro_quadro', { lidos: outroQuadro, inseridos: 0, jaExistentes: outroQuadro, falhas: 0 });
   return { restaurados, outroQuadro };
 }
 
 /**
- * Grava a marca de exclusão (`excluido = true`) ou a volta dela (K-567, `false`): uma versão nova por card, cópia da última com a marca
- * pedida. Nunca UPDATE nem DELETE; a restrição `uq_stg_card` (id_origem, anterior_sk) impede a duplicata (outra execução na mesma versão).
- * Só copia a última versão que está com a marca contrária. Devolve quantas versões entraram.
+ * Grava a marca do card, ou a volta dela (K-567): uma versão nova por card, cópia da última com a marca pedida (`excluido_detectado` ou
+ * `fora_do_recorte`, nunca as duas; `reaparecido` desliga as duas) e, no 6a, o `quadro_id` novo (o payload não muda). Nunca UPDATE nem DELETE;
+ * `excluido` e `fora_do_recorte` só partem de última versão sem marca; `reaparecido` só da marcada como excluída; a restrição `uq_stg_card`
+ * (id_origem, anterior_sk) impede a duplicata (outra execução na mesma versão). Devolve quantas versões entraram.
  */
-async function gravarMarcaExcluido(db: Consultavel, S: Esquemas, ids: readonly string[], coletaId: number, agora: Date, excluido: boolean): Promise<number> {
+async function marcarVersao(db: Consultavel, S: Esquemas, itens: readonly ItemMarca[], marca: Marca, coletaId: number, agora: Date): Promise<number> {
+  // literais fixos no SQL: nunca valor de fora
+  const excluido = marca === 'excluido';
+  const fora = marca === 'fora_do_recorte';
+  const partida = marca === 'reaparecido' ? 's.excluido_detectado' : 'NOT s.excluido_detectado AND NOT s.fora_do_recorte';
   let marcados = 0;
-  for (let i = 0; i < ids.length; i += LOTE_MARCACAO) {
+  for (let i = 0; i < itens.length; i += LOTE_MARCACAO) {
+    const lote = itens.slice(i, i + LOTE_MARCACAO);
     const r = await db.query(
-      `INSERT INTO ${S.bm}.stg_card (id_origem, anterior_sk, payload_sha256, payload, quadro_id, arquivado, excluido_detectado, coletado_em, coleta_id)
-       SELECT s.id_origem, s.stg_sk, s.payload_sha256, s.payload, s.quadro_id, s.arquivado, $4::boolean, $2, $3 FROM ${S.bm}.stg_card s
-        WHERE s.id_origem = ANY($1::text[]) AND s.excluido_detectado <> $4::boolean
+      `INSERT INTO ${S.bm}.stg_card (id_origem, anterior_sk, payload_sha256, payload, quadro_id, arquivado, excluido_detectado, fora_do_recorte, coletado_em, coleta_id)
+       SELECT s.id_origem, s.stg_sk, s.payload_sha256, s.payload, COALESCE(n.quadro, s.quadro_id), s.arquivado, ${excluido ? 'true' : 'false'}, ${fora ? 'true' : 'false'}, $2, $3
+         FROM unnest($1::text[], $4::text[]) AS n(id, quadro) JOIN ${S.bm}.stg_card s ON s.id_origem = n.id
+        WHERE ${partida}
           AND s.stg_sk = (SELECT max(u.stg_sk) FROM ${S.bm}.stg_card u WHERE u.id_origem = s.id_origem)
        ON CONFLICT ON CONSTRAINT uq_stg_card DO NOTHING`,
-      [ids.slice(i, i + LOTE_MARCACAO), agora, coletaId, excluido]);
+      [lote.map((x) => x.id), agora, coletaId, lote.map((x) => x.quadro ?? null)]);
     marcados += r.rowCount ?? 0;
   }
   return marcados;
 }
 
+const inteiroPositivo = (v: unknown): v is number => typeof v === 'number' && Number.isSafeInteger(v) && v > 0;
+const TAMANHO_CONFERENCIA = 200;
+
+/**
+ * 6a: onde está cada candidato? `GET /cards?card_ids=<até 200>&fields=card_id,board_id&state=<estado>`, nos três estados, só dos ainda não achados.
+ * Devolve id -> `board_id` do que foi achado; o que não consta foi excluído. Resposta fora do formato (A2 do parecer de segurança) é erro de
+ * formato: `card_id` só entre os pedidos e `board_id` só inteiro positivo (como `idDeCard`); nada é marcado com valor estranho.
+ */
+async function conferirOndeEstao(cliente: Pick<ClienteHttp, 'get'>, ids: readonly string[]): Promise<Map<string, string>> {
+  const achados = new Map<string, string>();
+  for (const estado of ESTADOS) {
+    const faltam = ids.filter((id) => !achados.has(id));
+    for (let i = 0; i < faltam.length; i += TAMANHO_CONFERENCIA) {
+      const pedido = faltam.slice(i, i + TAMANHO_CONFERENCIA);
+      const pedidos = new Set(pedido);
+      const itens = await lerTodasAsPaginas(cliente, '/cards', { card_ids: pedido.join(','), fields: 'card_id,board_id', state: estado, per_page: String(TAMANHO_CONFERENCIA) });
+      for (const item of itens) {
+        const id = idDeCard(item);
+        const quadro = typeof item === 'object' && item !== null ? (item as Record<string, unknown>).board_id : undefined;
+        if (id === null || !pedidos.has(id) || !inteiroPositivo(quadro)) throw new ErroBusinessMap('formato', 'conferência de card fora do formato');
+        achados.set(id, String(quadro));
+      }
+    }
+  }
+  return achados;
+}
+
+/** Última versão sem marca dos cards cujo quadro gravado NÃO está na lista (29a). */
+async function cardsDeQuadroRetirado(db: Consultavel, S: Esquemas, quadros: readonly number[]): Promise<{ id_origem: string; quadro_id: string }[]> {
+  const r = await db.query<{ id_origem: string; quadro_id: string }>(
+    `SELECT id_origem, quadro_id FROM (
+       SELECT DISTINCT ON (id_origem) id_origem, quadro_id, excluido_detectado, fora_do_recorte FROM ${S.bm}.stg_card ORDER BY id_origem, stg_sk DESC
+     ) u WHERE NOT u.excluido_detectado AND NOT u.fora_do_recorte AND u.quadro_id <> ALL($1::text[])`, [quadros.map(String)]);
+  return r.rows;
+}
+
+/** Ids cuja última versão está marcada como fora do recorte (sem exclusão): quem aparecer num quadro da lista é alerta de carga inicial que faltou. */
+async function idsForaDoRecorte(db: Consultavel, S: Esquemas): Promise<string[]> {
+  const r = await db.query<{ id_origem: string }>(
+    `SELECT id_origem FROM (
+       SELECT DISTINCT ON (id_origem) id_origem, excluido_detectado, fora_do_recorte FROM ${S.bm}.stg_card ORDER BY id_origem, stg_sk DESC
+     ) u WHERE u.fora_do_recorte AND NOT u.excluido_detectado`);
+  return r.rows.map((l) => l.id_origem);
+}
+
+/** Entidade de contagem por quadro de origem (`varchar(40)`): só dígitos entram no nome. */
+const entidadeDoQuadro = (quadro: string): string => `varredura_quadro_retirado_${/^\d{1,12}$/.test(quadro) ? quadro : 'outro'}`;
+
 /**
  * Varredura de presença e reconciliação de contagem. Exclusão só com TODOS os quadros lidos por inteiro (um card movido de quadro some da
- * lista de um e aparece na de outro) e só do que não aparece em nenhum deles; a guarda de massa segura a execução inteira. A reconciliação de
+ * lista de um e aparece na de outro) e só do que não aparece em nenhum deles; a guarda de massa segura a execução inteira; antes de marcar, a
+ * conferência por `card_ids` separa o excluído do movido (6a). A reconciliação de
  * um quadro só é gravada se as três leituras dele fecharam. Quem chama segura a trava da fonte (`executarVarredura`).
  */
 export async function varrerPresenca(d: DepsVarredura): Promise<ResultadoVarredura> {
@@ -259,21 +326,65 @@ export async function varrerPresenca(d: DepsVarredura): Promise<ResultadoVarredu
     for (const l of leituras.values()) for (const id of l.todos) vistos.add(id);
     const candidatos = todosCompletos ? base.filter((c) => !vistos.has(c.id_origem)).map((c) => c.id_origem) : [];
 
-    let marcados = 0;
     let guardaDeMassa = false;
+    let conferenciaFalhou = false;
+    const paraExcluir: ItemMarca[] = [];
+    const paraFora: ItemMarca[] = [];
     if (candidatos.length > 0) {
       if (candidatos.length * 100 > (d.limiteMassaPercentual ?? LIMITE_MASSA_PERCENTUAL) * base.length) {
         guardaDeMassa = true;
         falhas.push('exclusao_em_massa');
         await registrarFalha(d.pool, S, coletaId, 'varredura_exclusao', 'exclusao_em_massa');
       } else {
-        marcados = await emTransacao(d.pool, (db) => gravarMarcaExcluido(db, S, candidatos, coletaId, d.agora(), true));
+        // 6a: a guarda mediu os candidatos; só depois da conferência por `card_ids` se sabe quem foi excluído e quem foi para quadro de fora
+        try {
+          const achados = await conferirOndeEstao(d.cliente, candidatos);
+          const naLista = new Set(d.quadros.map(String));
+          for (const id of candidatos) {
+            const quadro = achados.get(id);
+            if (quadro === undefined) paraExcluir.push({ id });
+            else if (!naLista.has(quadro)) paraFora.push({ id, quadro });
+            // achado num quadro da lista: nada é marcado, a coleta relê o card (mudar de quadro muda o `last_modified`)
+          }
+        } catch (e) {
+          if (!(e instanceof ErroBusinessMap)) throw e;
+          conferenciaFalhou = true;
+          falhas.push(e.tipo === 'formato' ? 'conferencia_formato' : 'conferencia');
+          await registrarFalha(d.pool, S, coletaId, 'varredura_conferencia', falhaGravada(e));
+        }
       }
     }
-    await registrarContagem(d.pool, S, coletaId, 'varredura_excluido_detectado', { lidos: candidatos.length, inseridos: marcados, jaExistentes: guardaDeMassa ? 0 : candidatos.length - marcados, falhas: guardaDeMassa ? candidatos.length : 0 });
+    // 29a: quadro retirado da lista (a lista só muda com o reconhecimento do dono). Sem GET; só com todos os quadros lidos por inteiro e sem falha de conferência
+    const deQuadroRetirado = todosCompletos && !conferenciaFalhou
+      ? (await cardsDeQuadroRetirado(d.pool, S, d.quadros)).filter((c) => !vistos.has(c.id_origem))
+      : [];
+    const retiradoPorQuadro: Record<string, number> = {};
+    for (const c of deQuadroRetirado) retiradoPorQuadro[c.quadro_id] = (retiradoPorQuadro[c.quadro_id] ?? 0) + 1;
+    const foraVisto = (await idsForaDoRecorte(d.pool, S)).filter((id) => vistos.has(id)).length;
+
+    let marcados = 0;
+    let marcadosFora = 0;
+    let marcadosRetirado = 0;
+    if (!conferenciaFalhou && paraExcluir.length + paraFora.length + deQuadroRetirado.length > 0) {
+      const t = d.agora();
+      await emTransacao(d.pool, async (db) => {
+        if (paraExcluir.length > 0) marcados = await marcarVersao(db, S, paraExcluir, 'excluido', coletaId, t);
+        if (paraFora.length > 0) marcadosFora = await marcarVersao(db, S, paraFora, 'fora_do_recorte', coletaId, t);
+        if (deQuadroRetirado.length > 0) marcadosRetirado = await marcarVersao(db, S, deQuadroRetirado.map((c) => ({ id: c.id_origem })), 'fora_do_recorte', coletaId, t);
+      });
+    }
+    const semResposta = guardaDeMassa || conferenciaFalhou;
+    await registrarContagem(d.pool, S, coletaId, 'varredura_excluido_detectado', { lidos: candidatos.length, inseridos: marcados, jaExistentes: semResposta ? 0 : paraExcluir.length - marcados, falhas: semResposta ? candidatos.length : 0 });
+    await registrarContagem(d.pool, S, coletaId, 'varredura_fora_do_recorte', { lidos: paraFora.length, inseridos: marcadosFora, jaExistentes: paraFora.length - marcadosFora, falhas: 0 });
+    await registrarContagem(d.pool, S, coletaId, 'varredura_quadro_retirado', { lidos: deQuadroRetirado.length, inseridos: marcadosRetirado, jaExistentes: deQuadroRetirado.length - marcadosRetirado, falhas: 0 });
+    // A1 do parecer de segurança: o tamanho do efeito do 29a por quadro de origem, para o dono ver qual quadro saiu
+    for (const [quadro, n] of Object.entries(retiradoPorQuadro)) {
+      await registrarContagem(d.pool, S, coletaId, entidadeDoQuadro(quadro), { lidos: n, inseridos: 0, jaExistentes: 0, falhas: 0 });
+    }
+    await registrarContagem(d.pool, S, coletaId, 'varredura_fora_visto', { lidos: foraVisto, inseridos: 0, jaExistentes: 0, falhas: 0 });
 
     // reconciliação: o que a base tem do quadro (sem os recém-marcados) contra o que a ferramenta lista no recorte
-    const retirados = new Set(guardaDeMassa ? [] : candidatos);
+    const retirados = new Set([...paraExcluir, ...paraFora].map((x) => x.id));
     const quadros: ResumoQuadroVarredura[] = [];
     for (const quadro of d.quadros) {
       const l = leituras.get(quadro)!;
@@ -306,6 +417,7 @@ export async function varrerPresenca(d: DepsVarredura): Promise<ResultadoVarredu
     return {
       coletaId, estado, dia, recorteDesde, quadros, reaparecidos: { restaurados: reaparecidos.restaurados, outroQuadro: reaparecidos.outroQuadro },
       excluidos: { candidatos: candidatos.length, marcados, guardaDeMassa, adiadosPorLeituraIncompleta: !todosCompletos },
+      foraDoRecorte: { movidos: paraFora.length, marcados: marcadosFora, quadroRetirado: marcadosRetirado, quadroRetiradoPorQuadro: retiradoPorQuadro, foraVisto, conferenciaFalhou },
       falhas: porCodigo,
     };
   } catch (e) {

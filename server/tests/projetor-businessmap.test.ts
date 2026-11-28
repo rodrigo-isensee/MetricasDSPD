@@ -30,7 +30,7 @@ const REF_LINHAS: Record<string, unknown[]> = {
   ref_tipo_card: [{ ...V, tipo_id: '10', eh_item: true, categoria: 'bug_interno' }, { ...V, tipo_id: '12', eh_item: false, categoria: null }],
 };
 const stg = (id: string, payload: Record<string, unknown> = {}, sk = Number(id) * 10) => ({
-  stg_sk: String(sk), id_origem: id, excluido_detectado: false, coletado_em: new Date('2026-11-01T09:00:00Z'),
+  stg_sk: String(sk), id_origem: id, excluido_detectado: false, fora_do_recorte: false, coletado_em: new Date('2026-11-01T09:00:00Z'),
   payload: { card_id: Number(id), type_id: 10, created_at: '2026-10-01T10:00:00Z', board_id: 'Q', workflow_id: 'W', column_id: 3, title: 'T', ...payload },
 });
 const rev = (card: string, coluna: number, start: unknown, end: string | null = null): { card_id: string; payload: Record<string, unknown> } => ({ card_id: card, payload: { board_id: 'Q', workflow_id: 'W', column_id: coluna, start, end } });
@@ -146,7 +146,7 @@ describe('projetarBusinessMap (F4)', () => {
   it('105: a fase de detecção já gravada na versão vigente passa adiante: não conta como mudança e vai na versão nova, sem sobrescrever', async () => {
     const atual = (id: string, titulo: string) => ({
       card_id: id, vigente_de: new Date('2026-10-01T00:00:00Z'), responsaveis: ['7'], titulo, tipo: 'Bug interno', granularidade: 'story', equipe: 'Time A', quadro_id: 'Q', coluna_atual_id: '3', card_pai: null,
-      motivo_descarte: null, fase_deteccao: 'Produção',
+      motivo_descarte: null, fase_deteccao: 'Produção', fora_do_recorte: false,
     });
     const d = montar({ stg: [stg('1'), stg('2')], versoes: [atual('1', 'T'), atual('2', 'Outro título')], dimCard: [{ card_id: '1', responsaveis: ['7'] }, { card_id: '2', responsaveis: ['7'] }] });
     const r = await proj(d);
@@ -159,7 +159,7 @@ describe('projetarBusinessMap (F4)', () => {
   it('SCD2: versão igual não gera versão; atributo mudado gera uma, com vigente_de depois da anterior; o conjunto de responsáveis é copiado', async () => {
     const atual = (id: string, titulo: string, vigente: string) => ({
       card_id: id, vigente_de: new Date(vigente), responsaveis: ['7'], titulo, tipo: 'Bug interno', granularidade: 'story', equipe: 'Time A', quadro_id: 'Q', coluna_atual_id: '3', card_pai: null,
-      motivo_descarte: null,
+      motivo_descarte: null, fora_do_recorte: false,
     });
     const d = montar({
       stg: [stg('1'), stg('2')],
@@ -174,6 +174,26 @@ describe('projetarBusinessMap (F4)', () => {
     expect(v.valores).toContainEqual(['7']);
     // dim_card refeita com o conjunto que já estava gravado, não com o do staging (que não tem responsável)
     expect(com(d, 'INSERT INTO dspd_bm.dim_card ')[0]!.valores).toContainEqual(['7']);
+  });
+
+  it('K-567 L3a: a marca fora_do_recorte da staging vai a dim_card e à versão nova (saída gera versão); sem mudança de marca, nenhuma versão', async () => {
+    const vigente = (id: string, fora: boolean) => ({
+      card_id: id, vigente_de: new Date('2026-10-01T00:00:00Z'), responsaveis: ['7'], titulo: 'T', tipo: 'Bug interno', granularidade: 'story', equipe: 'Time A', quadro_id: 'Q', coluna_atual_id: '3', card_pai: null,
+      motivo_descarte: null, fora_do_recorte: fora,
+    });
+    const d = montar({
+      stg: [stg('1'), { ...stg('2'), fora_do_recorte: true }],
+      versoes: [vigente('1', false), vigente('2', false)],
+      dimCard: [{ card_id: '1', responsaveis: ['7'] }, { card_id: '2', responsaveis: ['7'] }],
+    });
+    const r = await proj(d);
+    expect(r.versoes).toBe(1);
+    const v = com(d, 'INSERT INTO dspd_bm.dim_card_versao')[0]!;
+    expect(v.valores[0]).toBe('2');
+    expect(v.texto).toContain('fora_do_recorte');
+    expect(v.valores).toContain(true);
+    expect(com(d, 'SELECT DISTINCT ON (id_origem) stg_sk')[0]!.texto).toContain('fora_do_recorte');
+    expect(com(d, 'INSERT INTO dspd_bm.dim_card ')[0]!.texto).toContain('fora_do_recorte');
   });
 
   it('I-2: o conjunto lido pela coleta da mesma execução entra por gravarResponsaveis; null e card sem entrada não mudam nada', async () => {

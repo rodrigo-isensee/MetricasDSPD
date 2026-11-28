@@ -139,7 +139,7 @@ export async function lerPrioridadesAC(db: Consultavel, S: Esquemas = esquemasDo
  */
 export async function lerInicioBM(db: Consultavel, S: Esquemas = esquemasDoAmbiente()): Promise<string | null> {
   const r = await db.query<{ inicio: string | null }>(
-    `SELECT to_char(min(criado_em) AT TIME ZONE 'America/Sao_Paulo', 'YYYY-MM-DD') AS inicio FROM ${S.bm}.dim_card`);
+    `SELECT to_char(min(criado_em) AT TIME ZONE 'America/Sao_Paulo', 'YYYY-MM-DD') AS inicio FROM ${S.bm}.dim_card WHERE ${CORTE_CARDS}`);
   return r.rows[0]?.inicio ?? null;
 }
 export async function lerInicioAC(db: Consultavel, S: Esquemas = esquemasDoAmbiente()): Promise<string | null> {

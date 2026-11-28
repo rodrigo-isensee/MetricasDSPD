@@ -1,0 +1,3 @@
+### Alterado
+
+- Pacotes @metricas-dspd/contratos, @metricas-dspd/metricas e @metricas-dspd/mock sobem para 0.20.0, os três na mesma versão (ADR 0034): o grupo 0.20.0 leva o K-790 B3 (rota `GET /api/apontamento/regularidade`, contrato `respostaRegularidadeSchema` e `regularidadeMensal` na biblioteca, atrás do interruptor `REGULARIDADE_APONTAMENTO`) e o L3b do K-567 (marca "fora do recorte" do BusinessMap na varredura, migração 0054 e a versão de critério `criterio-2026-11-28-bm-fora-do-recorte`, datada no merge do grupo). Sobe a versão menor, e não o patch, porque o contrato e a biblioteca ganham exportações novas; nada existente muda de forma, então a mudança é compatível com a 0.19.0 (ADR 0007) (pedido 121, E1.115).

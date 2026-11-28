@@ -1,5 +1,6 @@
 import { pino } from 'pino';
 import { buildApp } from '../app.js';
+import { regularidadeLigada } from './interruptores.js';
 import { abrirPoolApontamento, criarRede } from '../modulos/apontamento/index.js';
 import { carregarConfigApi } from '../plataforma/config.js';
 import { criarPool } from '../plataforma/db/pool.js';
@@ -15,7 +16,7 @@ const pool = criarPool(cfg.PG_API_URL, { statementTimeoutMs: 10_000, log: avisar
 const poolWebhook = cfg.PG_WEBHOOK_URL === undefined ? null : criarPool(cfg.PG_WEBHOOK_URL, { statementTimeoutMs: 5_000, max: 4, log: avisar });
 const webhook = poolWebhook === null ? undefined : { pool: poolWebhook, segredo: cfg.WEBHOOK_BM_SEGREDO as string };
 const poolApontamento = cfg.PG_APONTAMENTO_URL === undefined ? null : abrirPoolApontamento(cfg.PG_APONTAMENTO_URL, avisar);
-const apontamento = poolApontamento === null ? undefined : { pool: poolApontamento, nomesReais: cfg.APONTAMENTO_NOMES === '1', redeLocal: cfg.APONTAMENTO_REDE_LOCAL, hosts: cfg.APONTAMENTO_HOSTS, rede: cfg.APONTAMENTO_REDE_INTERNA && cfg.APONTAMENTO_PROXIES ? criarRede(cfg.APONTAMENTO_REDE_INTERNA, cfg.APONTAMENTO_PROXIES) : undefined };
+const apontamento = poolApontamento === null ? undefined : { pool: poolApontamento, nomesReais: cfg.APONTAMENTO_NOMES === '1', regularidade: regularidadeLigada(cfg.REGULARIDADE_APONTAMENTO), redeLocal: cfg.APONTAMENTO_REDE_LOCAL, hosts: cfg.APONTAMENTO_HOSTS, rede: cfg.APONTAMENTO_REDE_INTERNA && cfg.APONTAMENTO_PROXIES ? criarRede(cfg.APONTAMENTO_REDE_INTERNA, cfg.APONTAMENTO_PROXIES) : undefined };
 const S = montarEsquemas(cfg.DSPD_SCHEMA_PREFIXO);
 const modoMock = cfg.DSPD_MODO_MOCK === 'homologacao';
 // Modo mock nunca sobe sobre base com coleta real (revisão de segurança A1): recusa antes de abrir a porta.

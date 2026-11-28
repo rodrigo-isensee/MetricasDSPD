@@ -34,6 +34,27 @@ describe('gravarStgCard', () => {
     expect(await gravarStgCard(pool, entrada())).toBe('ja_existente');
     expect(chamadas).toHaveLength(1);
   });
+  it('K-567 L3b: hash igual com marca diferente (excluido_detectado ou fora_do_recorte) vira versão nova, encadeada na última (a volta ao recorte)', async () => {
+    for (const marca of [{ excluido_detectado: true, fora_do_recorte: false }, { excluido_detectado: false, fora_do_recorte: true }]) {
+      const { pool, chamadas } = criarDublePg((c) => (ehSelect(c) ? [{ stg_sk: '3', payload_sha256: sha('{"card_id":1}'), ...marca }] : [{ stg_sk: '4' }]));
+      expect(await gravarStgCard(pool, entrada())).toBe('inserido');
+      expect(chamadas[1]!.valores[1]).toBe('3');
+    }
+  });
+  it('K-567 L3b: hash igual e as duas marcas iguais continua já existente; a marca da entrada que difere da última também gera versão', async () => {
+    const igual = criarDublePg(() => [{ stg_sk: '3', payload_sha256: sha('{"card_id":1}'), excluido_detectado: true, fora_do_recorte: true }]);
+    expect(await gravarStgCard(igual.pool, entrada({ excluidoDetectado: true, foraDoRecorte: true }))).toBe('ja_existente');
+    expect(igual.chamadas).toHaveLength(1);
+    const difere = criarDublePg((c) => (ehSelect(c) ? [{ stg_sk: '3', payload_sha256: sha('{"card_id":1}'), excluido_detectado: false, fora_do_recorte: false }] : [{ stg_sk: '4' }]));
+    expect(await gravarStgCard(difere.pool, entrada({ foraDoRecorte: true }))).toBe('inserido');
+    expect(difere.chamadas[1]!.valores.slice(6, 8)).toEqual([false, true]);
+  });
+  it('K-567 L3b: sem foraDoRecorte na entrada grava false (a coleta só lê quadros da lista)', async () => {
+    const { pool, chamadas } = criarDublePg((c) => (ehSelect(c) ? [] : [{ stg_sk: '1' }]));
+    await gravarStgCard(pool, entrada());
+    expect(chamadas[1]!.texto).toContain('fora_do_recorte');
+    expect(chamadas[1]!.valores.slice(6, 8)).toEqual([false, false]);
+  });
   it('K-567: hash igual com a marca de exclusão diferente da entrada vira versão nova, encadeada na última', async () => {
     const { pool, chamadas } = criarDublePg((c) => (ehSelect(c) ? [{ stg_sk: '3', payload_sha256: sha('{"card_id":1}'), excluido_detectado: true }] : [{ stg_sk: '4' }]));
     expect(await gravarStgCard(pool, entrada({ excluidoDetectado: false }))).toBe('inserido');

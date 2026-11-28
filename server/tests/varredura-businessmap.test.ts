@@ -18,11 +18,12 @@ afterEach(async () => { for (const s of abertos.splice(0)) await s.fechar(); });
 const card = (id: number, extra: Cartao = {}): Cartao => ({ card_id: id, ...extra });
 interface Base { id_origem: string; quadro_id: string; arquivado: boolean; archived_at: string | null; discarded_at: string | null }
 /** `inicioCarga` fica só para provar que uma carga inicial recente não muda o recorte (o código não consulta mais inicio_carga). */
-interface OpBanco { base?: Base[]; inicioCarga?: string; travaOcupada?: boolean; reconciliacaoJaGravada?: boolean; interrompidas?: string[]; baseFalha?: boolean; fechamentoFalha?: boolean; semRowCount?: boolean; baseCtl?: Record<string, string>; excluidos?: { id_origem: string; quadro_id: string }[] }
+interface OpBanco { base?: Base[]; inicioCarga?: string; travaOcupada?: boolean; reconciliacaoJaGravada?: boolean; interrompidas?: string[]; baseFalha?: boolean; /** K-567 L3b: última versão sem marca de quadro fora da lista (29a) e ids já marcados fora do recorte. */ retirada?: { id_origem: string; quadro_id: string }[]; foraNaBase?: string[]; fechamentoFalha?: boolean; semRowCount?: boolean; baseCtl?: Record<string, string>; /** K-567 (5a): última versão marcada como excluída, num quadro da lista. */ excluidos?: { id_origem: string; quadro_id: string }[] }
 
 function banco(op: OpBanco = {}) {
   const marcados: string[][] = [];
   const voltas: string[][] = [];
+  const marcas: { tipo: 'excluido' | 'fora_do_recorte'; ids: string[]; quadros: (string | null)[] }[] = [];
   const reconciliacoes: unknown[][] = [];
   const falhas: unknown[][] = [];
   const contagens: unknown[][] = [];
@@ -36,11 +37,13 @@ function banco(op: OpBanco = {}) {
     if (t.includes('AS valor FROM dspd_bm.ctl_coleta')) { const b = op.baseCtl?.[v[1] as string]; return b === undefined ? [] : [{ valor: b }]; }
     if (t.startsWith('INSERT INTO dspd_bm.ctl_coleta (')) { aberturas.push(JSON.parse(v[2] as string) as Record<string, unknown>); return [{ coleta_id: '77' }]; }
     if (t.includes('SELECT DISTINCT ON (id_origem) id_origem, quadro_id, arquivado, excluido_detectado')) return op.baseFalha === true ? new Error('banco caiu: valor-sensivel') : op.base ?? [];
-    if (t.startsWith('SELECT id_origem, quadro_id FROM (')) return op.excluidos ?? [];
+    if (t.startsWith('SELECT id_origem, quadro_id FROM (')) return t.includes('NOT u.excluido_detectado') ? op.retirada ?? [] : op.excluidos ?? [];
+    if (t.startsWith('SELECT id_origem FROM (')) return (op.foraNaBase ?? []).map((id) => ({ id_origem: id }));
     if (t.startsWith('INSERT INTO dspd_bm.stg_card')) {
-      if (v[3] === false) { const ids = (v[0] as string[]).filter((i) => (op.excluidos ?? []).some((b) => b.id_origem === i)); voltas.push(ids); return { rows: [], rowCount: ids.length }; }
-      const ids = (v[0] as string[]).filter((i) => (op.base ?? []).some((b) => b.id_origem === i));
+      if (t.includes(', false, false, $2')) { const ids = (v[0] as string[]).filter((i) => (op.excluidos ?? []).some((b) => b.id_origem === i)); voltas.push(ids); return { rows: [], rowCount: ids.length }; }
+      const ids = (v[0] as string[]).filter((i) => (op.base ?? []).some((b) => b.id_origem === i) || (op.retirada ?? []).some((b) => b.id_origem === i));
       marcados.push(ids);
+      marcas.push({ tipo: t.includes(', true, false, $2') ? 'excluido' : 'fora_do_recorte', ids: v[0] as string[], quadros: v[3] as (string | null)[] });
       return { rows: [], rowCount: op.semRowCount === true ? undefined : ids.length };
     }
     if (t.startsWith('INSERT INTO dspd_bm.ctl_reconciliacao')) { reconciliacoes.push([...v]); return { rows: [], rowCount: op.semRowCount === true ? undefined : op.reconciliacaoJaGravada === true ? 0 : 1 }; }
@@ -50,7 +53,7 @@ function banco(op: OpBanco = {}) {
     if (t.includes('INSERT INTO dspd_core.outbox')) return [{ evento_id: '1' }];
     return [];
   };
-  return { ...criarDublePg(responder), marcados, voltas, reconciliacoes, falhas, contagens, fechamentos, aberturas };
+  return { ...criarDublePg(responder), marcados, voltas, marcas, reconciliacoes, falhas, contagens, fechamentos, aberturas };
 }
 
 async function montar(cards: Record<string, Cartao[]>, op: OpBanco = {}, quadros: number[] = [35], status: Record<string, number> = {}) {
@@ -79,8 +82,8 @@ describe('K-530: varredura de presença', () => {
     const sql = bd.chamadas.map((c) => c.texto).join('\n');
     expect(sql).not.toMatch(/\b(UPDATE|DELETE)\b[^;]*stg_card/);
     expect(sql).not.toMatch(/(DELETE FROM|TRUNCATE)/);
-    expect(sql).toMatch(/INSERT INTO dspd_bm\.stg_card[\s\S]*\$4::boolean/);
-    expect(bd.chamadas.find((c) => c.texto.startsWith('INSERT INTO dspd_bm.stg_card'))!.valores[3]).toBe(true);
+    expect(sql).toMatch(/INSERT INTO dspd_bm\.stg_card[\s\S]*, true, false, \$2/);
+    expect(bd.marcas).toEqual([{ tipo: 'excluido', ids: ['99'], quadros: [null] }]);
     // recorte: o arquivado de 2024 fica fora da contagem da ferramenta; a base tem os 3 arquivados e 19 ativos (sem o 99)
     const [dia, entidade, tipo, ferr, naBase] = bd.reconciliacoes[0]!;
     expect([dia, entidade, tipo, ferr, naBase]).toEqual(['2026-11-22', 'card_35', 'cards_no_recorte', 21, 22]);
@@ -444,14 +447,20 @@ describe('K-567: card excluído que reaparece volta a contar', () => {
     expect(r.reaparecidos.restaurados).toBe(1);
     expect(bd.marcados).toEqual([]);
   });
-  it('A5: o INSERT da volta e o da marca só copiam a última versão com a marca CONTRÁRIA (<> $4), e $4 é a marca pedida', async () => {
+  it('A5: o INSERT da volta só copia a última versão marcada como excluída (e desliga as duas marcas); o da marca só copia a sem marca (e liga só a pedida)', async () => {
     const vistos = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => card(i));
     const { bd, deps } = await montar({ '35|active': vistos }, { base: base([1, 3, 4, 5, 6, 7, 8, 9, 10]), excluidos: [{ id_origem: '2', quadro_id: '35' }] });
     await varrerPresenca(deps);
     const inserts = bd.chamadas.filter((c) => c.texto.startsWith('INSERT INTO dspd_bm.stg_card'));
     expect(inserts.length).toBeGreaterThanOrEqual(2);
-    for (const i of inserts) expect(i.texto).toMatch(/s\.excluido_detectado <> \$4::boolean/);
-    expect(inserts.map((i) => i.valores[3]).sort()).toEqual([false, true]);
+    const volta = inserts.filter((i) => i.texto.includes(', false, false, $2'));
+    const marca = inserts.filter((i) => i.texto.includes(', true, false, $2'));
+    expect(volta).toHaveLength(1);
+    expect(marca).toHaveLength(1);
+    expect(volta[0]!.texto).toMatch(/WHERE s\.excluido_detectado\n/);
+    expect(marca[0]!.texto).toMatch(/WHERE NOT s\.excluido_detectado AND NOT s\.fora_do_recorte/);
+    expect(volta[0]!.valores[0]).toEqual(['2']);
+    expect(marca[0]!.valores[0]).toEqual(['10']);
   });
   it('a guarda de massa não conta as voltas: restaurar não é candidato à exclusão', async () => {
     const { deps } = await montar({ '35|active': [card(1), card(2), card(3)] }, { base: base([1, 2, 3]), excluidos: [{ id_origem: '4', quadro_id: '35' }] });
@@ -540,6 +549,168 @@ describe('K-569: a reconciliação conta arquivados e descartados a partir de 01
     const sql = bd.chamadas.map((c) => c.texto).find((t) => t.includes('SELECT DISTINCT ON (id_origem)') && t.includes('payload'))!;
     expect(sql).toContain("payload ->> 'archived_at'");
     expect(sql).toContain("payload ->> 'discarded_at'");
+  });
+});
+
+describe('K-567 L3b: card movido (6a) e quadro retirado (29a)', () => {
+  const dez = base([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  const ativos = [1, 2, 3, 4, 5, 6, 7, 8].map((i) => card(i));
+  const conferencias = (servidor: ServidorBm) => servidor.pedidos.filter((p) => p.caminho === '/cards' && p.consulta.has('card_ids'));
+
+  it('6a: achado em quadro fora da lista vira fora do recorte (quadro novo, não excluído); não achado vira excluído, na mesma execução', async () => {
+    const { bd, deps } = await montar({ '35|active': ativos, '99|active': [card(9, { board_id: 99 })] }, { base: dez });
+    const r = await varrerPresenca(deps);
+    expect(r.estado).toBe('sucesso');
+    expect(bd.marcas).toEqual([
+      { tipo: 'excluido', ids: ['10'], quadros: [null] },
+      { tipo: 'fora_do_recorte', ids: ['9'], quadros: ['99'] },
+    ]);
+    expect(r.excluidos).toEqual({ candidatos: 2, marcados: 1, guardaDeMassa: false, adiadosPorLeituraIncompleta: false });
+    expect(r.foraDoRecorte).toMatchObject({ movidos: 1, marcados: 1, quadroRetirado: 0, conferenciaFalhou: false });
+    // [coleta, entidade, lidos, inseridos, ja_existentes, falhas]
+    expect(bd.contagens.find((c) => c[1] === 'varredura_excluido_detectado')).toEqual([77, 'varredura_excluido_detectado', 2, 1, 0, 0]);
+    expect(bd.contagens.find((c) => c[1] === 'varredura_fora_do_recorte')).toEqual([77, 'varredura_fora_do_recorte', 1, 1, 0, 0]);
+    // os dois saíram da contagem da base na reconciliação
+    expect(bd.reconciliacoes[0]!.slice(2, 5)).toEqual(['cards_no_recorte', 8, 8]);
+  });
+
+  it('6a: achado num quadro da lista não é marcado (a coleta relê o card); o achado fora da lista e o não achado seguem', async () => {
+    const { bd, deps, servidor } = await montar({ '35|active': ativos, 'card_ids|active': [card(9, { board_id: 35 })] }, { base: dez });
+    const r = await varrerPresenca(deps);
+    expect(r.estado).toBe('sucesso');
+    expect(bd.marcas).toEqual([{ tipo: 'excluido', ids: ['10'], quadros: [null] }]);
+    expect(r.foraDoRecorte.movidos).toBe(0);
+    expect(r.excluidos.marcados).toBe(1);
+    expect(bd.contagens.find((c) => c[1] === 'varredura_excluido_detectado')).toEqual([77, 'varredura_excluido_detectado', 2, 1, 0, 0]);
+    expect(conferencias(servidor).length).toBeGreaterThan(0);
+  });
+
+  it('a conferência é só GET de /cards com card_ids e fields=card_id,board_id, nos três estados e só para quem ainda não foi achado', async () => {
+    const { servidor, deps } = await montar({ '35|active': ativos, '99|active': [card(9, { board_id: 99 })] }, { base: dez });
+    await varrerPresenca(deps);
+    const c = conferencias(servidor);
+    expect(c.every((p) => p.metodo === 'GET' && p.consulta.get('fields') === 'card_id,board_id' && !p.consulta.has('expand'))).toBe(true);
+    expect(c.map((p) => [p.consulta.get('state'), p.consulta.get('card_ids')])).toEqual([['active', '9,10'], ['archived', '10'], ['discarded', '10']]);
+  });
+
+  it('a conferência pede no máximo 200 ids por chamada', async () => {
+    const { servidor, bd, deps } = await montar({ '35|active': [card(1)] }, { base: base(Array.from({ length: 250 }, (_, i) => i + 1)) });
+    const r = await varrerPresenca({ ...deps, limiteMassaPercentual: 100 });
+    const ativos2 = conferencias(servidor).filter((p) => p.consulta.get('state') === 'active').map((p) => p.consulta.get('card_ids')!.split(',').length);
+    expect(ativos2).toEqual([200, 49]);
+    expect(r.excluidos.marcados).toBe(249);
+    expect(bd.marcas.map((m) => m.tipo)).toEqual(['excluido']);
+  });
+
+  it('falha da conferência: nenhuma marca na execução (nem a do quadro retirado), execução parcial com o código da falha', async () => {
+    const { bd, deps } = await montar({ '35|active': ativos }, { base: dez, retirada: [{ id_origem: '50', quadro_id: '77' }] }, [35], { 'card_ids|active': 500 });
+    const r = await varrerPresenca(deps);
+    expect(r.estado).toBe('parcial');
+    expect(bd.marcas).toEqual([]);
+    expect(r.foraDoRecorte).toMatchObject({ movidos: 0, marcados: 0, quadroRetirado: 0, conferenciaFalhou: true });
+    expect(r.excluidos.marcados).toBe(0);
+    expect(Object.keys(r.falhas)).toEqual(['conferencia']);
+    expect(bd.falhas.some((f) => f[1] === 'varredura_conferencia')).toBe(true);
+    // lidos, inseridos, ja_existentes, falhas: os candidatos ficam como falha
+    expect(bd.contagens.find((c) => c[1] === 'varredura_excluido_detectado')).toEqual([77, 'varredura_excluido_detectado', 2, 0, 0, 2]);
+  });
+
+  it.each([
+    ['board_id em texto', [card(9, { board_id: '99' })]],
+    ['board_id zero', [card(9, { board_id: 0 })]],
+    ['board_id negativo', [card(9, { board_id: -3 })]],
+    ['board_id fracionário', [card(9, { board_id: 1.5 })]],
+    ['board_id ausente', [card(9)]],
+    ['card que ninguém pediu', [card(777, { board_id: 99 })]],
+    ['card sem id', [{ board_id: 99 } as Cartao]],
+  ])('A2: resposta fora do formato (%s) é falha da conferência: nenhuma marca, parcial, nada estranho gravado', async (_nome, resposta) => {
+    const { bd, deps } = await montar({ '35|active': ativos, 'card_ids|active': resposta }, { base: dez });
+    const r = await varrerPresenca(deps);
+    expect(r.estado).toBe('parcial');
+    expect(bd.marcas).toEqual([]);
+    expect(r.falhas).toEqual({ conferencia_formato: 1 });
+    expect(r.foraDoRecorte.conferenciaFalhou).toBe(true);
+    expect(JSON.stringify(bd.chamadas.map((c) => c.valores))).not.toContain('777');
+  });
+
+  it('guarda de massa: conta os candidatos ANTES da conferência; acima do limite não há GET por card_ids nem marca', async () => {
+    const { servidor, bd, deps } = await montar({ '35|active': [card(1)] }, { base: base([1, 2, 3, 4, 5]) });
+    const r = await varrerPresenca(deps);
+    expect(r.excluidos).toMatchObject({ candidatos: 4, marcados: 0, guardaDeMassa: true });
+    expect(conferencias(servidor)).toEqual([]);
+    expect(bd.marcas).toEqual([]);
+    expect(r.foraDoRecorte.conferenciaFalhou).toBe(false);
+  });
+
+  it('leitura incompleta de um quadro: não confere nem marca ninguém', async () => {
+    const { servidor, bd, deps } = await montar({ '35|active': ativos }, { base: dez, retirada: [{ id_origem: '50', quadro_id: '77' }] }, [35], { '35|archived': 500 });
+    const r = await varrerPresenca(deps);
+    expect(r.estado).toBe('parcial');
+    expect(conferencias(servidor)).toEqual([]);
+    expect(bd.marcas).toEqual([]);
+    expect(r.foraDoRecorte.quadroRetirado).toBe(0);
+  });
+
+  it('29a: com todos os quadros completos, marca só quem nenhum quadro da lista mostra, sem GET e sem a guarda de massa, e conta por quadro de origem', async () => {
+    const { servidor, bd, deps } = await montar({ '35|active': [card(1), card(2), card(51)] }, {
+      base: base([1, 2]),
+      retirada: [{ id_origem: '50', quadro_id: '77' }, { id_origem: '51', quadro_id: '77' }, { id_origem: '52', quadro_id: '88' }, { id_origem: '53', quadro_id: '88' }],
+    });
+    const r = await varrerPresenca(deps);
+    expect(r.estado).toBe('sucesso');
+    // 3 de 2 cards da base: acima de qualquer limite da guarda, e mesmo assim marca (a lista só muda com o reconhecimento do dono)
+    expect(bd.marcas).toEqual([{ tipo: 'fora_do_recorte', ids: ['50', '52', '53'], quadros: [null, null, null] }]);
+    expect(r.foraDoRecorte).toMatchObject({ movidos: 0, quadroRetirado: 3, quadroRetiradoPorQuadro: { 77: 1, 88: 2 }, conferenciaFalhou: false });
+    expect(r.excluidos.guardaDeMassa).toBe(false);
+    expect(conferencias(servidor)).toEqual([]);
+    expect(bd.contagens.find((c) => c[1] === 'varredura_quadro_retirado')).toEqual([77, 'varredura_quadro_retirado', 3, 3, 0, 0]);
+    expect(bd.contagens.find((c) => c[1] === 'varredura_quadro_retirado_77')).toEqual([77, 'varredura_quadro_retirado_77', 1, 0, 0, 0]);
+    expect(bd.contagens.find((c) => c[1] === 'varredura_quadro_retirado_88')).toEqual([77, 'varredura_quadro_retirado_88', 2, 0, 0, 0]);
+  });
+
+  it('29a: o nome da contagem por quadro só leva dígitos (cabe em varchar(40))', async () => {
+    const { bd, deps } = await montar({ '35|active': [card(1)] }, { base: base([1]), retirada: [{ id_origem: '50', quadro_id: 'x; DROP' }, { id_origem: '51', quadro_id: '123456789012' }] });
+    await varrerPresenca(deps);
+    const nomes = bd.contagens.map((c) => c[1] as string).filter((n) => n.startsWith('varredura_quadro_retirado_'));
+    expect(nomes.sort()).toEqual(['varredura_quadro_retirado_123456789012', 'varredura_quadro_retirado_outro']);
+    expect(nomes.every((n) => n.length <= 40)).toBe(true);
+  });
+
+  it('quadro vazio com cards na base (quadro_vazio): a leitura incompleta também segura o 29a', async () => {
+    const { bd, deps } = await montar({}, { base: base([1, 2]), retirada: [{ id_origem: '50', quadro_id: '77' }] });
+    const r = await varrerPresenca(deps);
+    expect(r.falhas).toEqual({ quadro_vazio: 1 });
+    expect(bd.marcas).toEqual([]);
+  });
+
+  it('card marcado fora do recorte e visto num quadro da lista: só a contagem varredura_fora_visto (a volta é da coleta)', async () => {
+    const { bd, deps } = await montar({ '35|active': [card(1), card(5)] }, { base: base([1]), foraNaBase: ['5', '6'] });
+    const r = await varrerPresenca(deps);
+    expect(r.foraDoRecorte.foraVisto).toBe(1);
+    expect(bd.marcas).toEqual([]);
+    expect(bd.contagens.find((c) => c[1] === 'varredura_fora_visto')).toEqual([77, 'varredura_fora_visto', 1, 0, 0, 0]);
+  });
+
+  it('nenhuma marca nova usa UPDATE nem DELETE em stg_card, e a marca copia a última versão sem marca (nunca parte de card já marcado)', async () => {
+    const { bd, deps } = await montar({ '35|active': ativos, '99|active': [card(9, { board_id: 99 })] }, { base: dez, retirada: [{ id_origem: '50', quadro_id: '77' }] });
+    await varrerPresenca(deps);
+    const sql = bd.chamadas.map((c) => c.texto).join('\n');
+    expect(sql).not.toMatch(/\b(UPDATE|DELETE)\b[^;]*stg_card/);
+    const ins = bd.chamadas.map((c) => c.texto).filter((t) => t.startsWith('INSERT INTO dspd_bm.stg_card'));
+    expect(ins.length).toBe(3);
+    for (const t of ins) {
+      expect(t).toContain('WHERE NOT s.excluido_detectado AND NOT s.fora_do_recorte');
+      expect(t).toContain('ON CONFLICT ON CONSTRAINT uq_stg_card DO NOTHING');
+    }
+    expect(ins.filter((t) => t.includes(', false, true, $2')).length).toBe(2); // 6a e 29a
+    expect(ins.filter((t) => t.includes(', true, false, $2')).length).toBe(1);
+  });
+
+  it('a base da contagem e dos candidatos não traz card já marcado fora do recorte', async () => {
+    const { bd, deps } = await montar({ '35|active': [card(1)] }, { base: base([1]) });
+    await varrerPresenca(deps);
+    const sql = bd.chamadas.map((c) => c.texto).find((t) => t.includes('SELECT DISTINCT ON (id_origem) id_origem, quadro_id, arquivado'))!;
+    expect(sql).toContain('NOT u.excluido_detectado AND NOT u.fora_do_recorte');
   });
 });
 
