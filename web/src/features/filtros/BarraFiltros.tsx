@@ -200,10 +200,17 @@ export function BarraFiltros({
   for (const c of uso.chips) grupos.set(c.rotulo, [...(grupos.get(c.rotulo) ?? []), c.valor])
   const resumo = [...grupos].map(([rotulo, valores]) => `${rotulo}: ${listaE(valores)}`).join('. ')
   const base = n === 0 ? 'Filtros limpos.' : `Filtros atualizados. ${resumo}.`
-  const anuncio =
+  // Texto curto da equipe que saiu da seleção: visível junto da barra e repetido no anúncio (K-886).
+  const plural = saiuDaSelecao.length > 1
+  const motivo =
+    uso.config.dominio === 'fluxo'
+      ? `não ${plural ? 'pertencem' : 'pertence'} ao setor escolhido.`
+      : `não ${plural ? 'pertencem' : 'pertence'} ao setor escolhido ou ainda não ${plural ? 'têm' : 'tem'} setor definido.`
+  const avisoSaiu =
     saiuDaSelecao.length > 0
-      ? `${base} ${rotuloDoFiltro('equipe', uso.config.dominio)} ${listaE(saiuDaSelecao)} ${saiuDaSelecao.length > 1 ? 'saíram' : 'saiu'} da seleção: não ${saiuDaSelecao.length > 1 ? 'pertencem' : 'pertence'} ao setor escolhido.`
-      : base
+      ? `${rotuloDoFiltro('equipe', uso.config.dominio)} ${listaE(saiuDaSelecao)} ${plural ? 'saíram' : 'saiu'} da seleção: ${motivo}`
+      : ''
+  const anuncio = avisoSaiu ? `${base} ${avisoSaiu}` : base
 
   // Último chip removido: o foco vai ao primeiro controle da barra que o aceite (o oculto pelo CSS não aceita).
   const recuarFoco = () => {
@@ -372,6 +379,15 @@ export function BarraFiltros({
             ? 'Seus filtros foram guardados e voltam'
             : 'Seu filtro foi guardado e volta'}{' '}
           quando você abrir outro painel de fluxo.
+        </p>
+      )}
+      {avisoSaiu && (
+        <p
+          className="flex items-center gap-2 text-sm text-texto-2"
+          data-testid="aviso-equipe-saiu-da-selecao"
+        >
+          <Icone nome="info" className="size-4" />
+          {avisoSaiu}
         </p>
       )}
       <ChipsFiltros chips={uso.chips} onRemover={usoA.remover} recuarFoco={recuarFoco} />
