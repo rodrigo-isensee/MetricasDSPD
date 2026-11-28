@@ -561,7 +561,9 @@ describe('Setor e Equipe na Sustentação (116 F1)', () => {
       /SSSC SENIOR saiu da seleção: não pertence ao setor escolhido ou ainda não tem setor definido\.$/,
     )
     // Além da cor: o aviso leva ícone, escondido da leitura de tela (o texto já diz tudo).
-    expect(aviso.querySelector('svg')).not.toBeNull()
+    const icone = aviso.querySelector('svg')
+    expect(icone).not.toBeNull()
+    expect(icone?.getAttribute('aria-hidden')).toBe('true')
     // O aviso visível não é região viva: quem anuncia é só o `status` sr-only, uma vez.
     expect(aviso.closest('[role="status"],[aria-live]')).toBeNull()
     const anuncios = screen
