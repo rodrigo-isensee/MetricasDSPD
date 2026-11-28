@@ -1,6 +1,6 @@
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { Barras, SerieLinhas } from '@/components/charts'
-import { CartaoMetrica, Icone, NumeroGrande, SeloAmostraPequena } from '@/components/ui'
+import { CartaoMetrica, NumeroGrande, SeloAmostraPequena } from '@/components/ui'
 import { contagemDaAmostra } from '@/components/ui/BadgeBase'
 import { useMetrica } from '@/data'
 import { fmtInteiro, fmtMes, plural } from '@/lib/formatar'
@@ -53,7 +53,7 @@ function montarLeitura(d: DadosO15): string {
     return `${taxas} Fases sem contagem publicada aparecem sem número (—).`
   return d.base.n === 0
     ? `${taxas} Nenhum bug com fase de detecção no período.`
-    : `${taxas} Nenhuma fase chegou a 20 bugs, por isso o gráfico não mostra contagens.`
+    : `${taxas} Nenhuma fase tem contagem publicada, por isso o gráfico não mostra contagens.`
 }
 
 /** Sem percentual: n = 0 diz "nenhum bug"; de 1 a 19, "poucos bugs" (sem repetir o mínimo, 11a). */
@@ -69,13 +69,16 @@ function irmaosPequenosDoMes(m: MesO15) {
   ].filter(({ t }) => t.pct !== undefined && t.status !== 'ok')
 }
 
-/** "mar/2026 (2 bugs)"; com os dois irmãos pequenos e de n diferentes, cada um com o seu: "(contenção 2 bugs, escape 3 bugs)". */
+/**
+ * "mar/2026 (2 bugs)" com os dois irmãos pequenos e do mesmo n; com só um irmão pequeno ou n diferentes, cada linha
+ * com o seu nome e o seu n: "(escape 3 bugs)", "(contenção 2 bugs, escape 3 bugs)".
+ */
 function textoDoMes(m: MesO15, unidade: string): string {
   const irmaos = irmaosPequenosDoMes(m)
   const conta = (n: number) => contagemDaAmostra(n, unidade)
   const ns = new Set(irmaos.map(({ t }) => t.n))
   const dentro =
-    ns.size <= 1
+    ns.size <= 1 && irmaos.length !== 1
       ? conta(irmaos[0]?.t.n ?? 0)
       : irmaos.map(({ rotulo, t }) => `${rotulo} ${conta(t.n)}`).join(', ')
   return `${fmtMes(m.mes)} (${dentro})`
@@ -225,17 +228,9 @@ export function CartaoO15({ filtros }: { filtros: FiltrosFluxo }) {
             />
           )}
           {mesesPequenos.length > 0 && (
-            <p
-              className="inline-flex items-center gap-1.5 rounded-md border border-atencao bg-atencao-fundo px-2 py-0.5 text-xs font-medium text-atencao"
-              data-testid="selo-amostra-pequena"
-            >
-              <Icone nome="alerta" className="size-3.5" />
-              <span>
-                Amostra pequena na série mensal:{' '}
-                {mesesPequenos.map((m) => textoDoMes(m, d.base.unidade)).join(', ')}. Use com
-                cuidado.
-              </span>
-            </p>
+            <SeloAmostraPequena
+              texto={`Amostra pequena na série mensal: ${mesesPequenos.map((m) => textoDoMes(m, d.base.unidade)).join(', ')}.`}
+            />
           )}
           <LeiaJunto id="o15" />
         </div>

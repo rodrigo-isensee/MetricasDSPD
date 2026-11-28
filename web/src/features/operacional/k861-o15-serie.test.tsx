@@ -111,7 +111,7 @@ describe('K-861, O15: série mensal com amostra pequena', () => {
     })
     await temSerie(el)
     expect(seloSerie(el)[0]?.textContent).toBe(
-      'Amostra pequena na série mensal: ago/2026 (4 bugs registrados). Use com cuidado.',
+      'Amostra pequena na série mensal: ago/2026 (escape 4 bugs registrados). Use com cuidado.',
     )
   })
   it('totais ok e um mês de 1 a 19: o mês não vira percentual nem selo (regra dos 20 itens)', async () => {
@@ -146,9 +146,13 @@ describe('K-861, O15: série mensal com amostra pequena', () => {
       ]
     })
     expect(await temSerie(el)).toBe(true)
+    // K-874: a tabela da série traz o percentual do irmão pequeno (10%) ao lado do ok (20%).
+    const tabela = within(el).getByRole('table', { name: /Contenção e escape por mês/ })
+    expect(tabela).toHaveTextContent('10%')
+    expect(tabela).toHaveTextContent('20%')
     expect(seloSerie(el)).toHaveLength(1)
     expect(seloSerie(el)[0]?.textContent).toBe(
-      'Amostra pequena na série mensal: ago/2026 (5 bugs registrados). Use com cuidado.',
+      'Amostra pequena na série mensal: ago/2026 (escape 5 bugs registrados). Use com cuidado.',
     )
   })
   it('sem nenhum percentual: sem série e sem selo da série', async () => {

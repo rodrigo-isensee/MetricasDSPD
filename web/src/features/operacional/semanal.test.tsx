@@ -422,7 +422,7 @@ describe('O15 fase de detecção com dado real (CA-1 a CA-11)', () => {
   it('CA-4, CA-5 e CA-7: todas nulas com base', async () => {
     const el = await abrir(mk([null, null, null, null, null], 12, 0))
     expect(el).toHaveTextContent(
-      'Percentuais indisponíveis: amostra pequena, 12 bugs. Nenhuma fase chegou a 20 bugs, por isso o gráfico não mostra contagens.',
+      'Percentuais indisponíveis: amostra pequena, 12 bugs. Nenhuma fase tem contagem publicada, por isso o gráfico não mostra contagens.',
     )
     expect(el).not.toHaveTextContent('As contagens por fase estão no gráfico')
     await userEvent.click(within(el).getByRole('button', { name: 'Ver como tabela' }))
@@ -448,7 +448,7 @@ describe('O15 fase de detecção com dado real (CA-1 a CA-11)', () => {
   it('CA-7: taxas ok com todas as fases nulas', async () => {
     const el = await abrir(mk([null, null, null, null, null], 30, 0))
     expect(el).toHaveTextContent(
-      'dos bugs foram contidos antes da homologação; 3,3% chegaram à produção. Nenhuma fase chegou a 20 bugs, por isso o gráfico não mostra contagens.',
+      'dos bugs foram contidos antes da homologação; 3,3% chegaram à produção. Nenhuma fase tem contagem publicada, por isso o gráfico não mostra contagens.',
     )
     expect(within(el).queryByRole('img', { name: /Bugs por fase de detecção/ })).toBeNull()
     await userEvent.click(within(el).getByRole('button', { name: 'Ver como tabela' }))
