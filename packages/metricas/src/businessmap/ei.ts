@@ -80,6 +80,8 @@ export function calcularEIBM(ctx: ContextoBM, f: FiltrosFluxo, nivel: NivelBM): 
           semTipo: true,
           semEquipe: nivel !== 'FL1',
           semSetor: nivel !== 'FL1',
+          // K-671 (decisão do dono de 2026-11-28): o sistema não atua no FL2 (frente e projeto não têm sistema mapeado); no FL1 segue.
+          semSistema: nivel === 'FL2',
         }).filter((m) => (g === 'story' ? ehDemanda(m) : true))
   const itens: ItemEI[] = []
   for (const m of cards) {

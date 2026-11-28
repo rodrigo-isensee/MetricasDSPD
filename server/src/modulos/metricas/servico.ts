@@ -11,7 +11,7 @@ import type { Esquemas } from '../../plataforma/db/esquemas.js';
 import type { Consultavel } from '../../plataforma/db/pool.js';
 import { resolverTipoDasTransicoes } from '../businessmap/index.js';
 import { lerVersoes, marcaDagua } from '../operacao/index.js';
-import { dataCivil, lerCalendarioVigente, lerEquipesBM, lerSetoresBM, lerTurnosVigentes, lerSistemasBM, lerTimesAtivos, lerVersaoCriterioVigente } from '../referencia/index.js';
+import { dataCivil, lerCalendarioVigente, lerEquipesBM, lerSetoresAC, lerSetoresBM, lerTurnosVigentes, lerSistemasBM, lerTimesAtivos, lerVersaoCriterioVigente } from '../referencia/index.js';
 import {
   comCorteDaSerieO1, comNotaExcecaoSlaSemFonte, comNotaS12SemFonte, semExcecaoSlaS12, comNotaS1PrimeiroAtendimento, comNotaS5SemRisco, comNotaAjusteNaoIgualVazio, semParteDeAjusteDePrioridade, semParteDeBloqueio,
 } from './parte-sem-dado.js';
@@ -208,6 +208,7 @@ export class ServicoMetricas {
     const chamados = await lerChamados(db, S);
     const base = montarBaseAC({
       chamados, etapas: await lerEtapas(db, S), alvos: await lerAlvos(db, S), criterios: await lerVersoes(db, 'acelerato', S), fluxosProc: await lerFluxosProc(db, S),
+      setoresEquipe: await lerSetoresAC(db, S),
     });
     EXTRAS_AC.set(base, extrasAC(base, chamados));
     const cal = await calendarioDaReferencia(db, S, 'acelerato', 'sustentacao');

@@ -296,6 +296,8 @@ Legenda de unidade: DU = dias úteis; HU = horas úteis; DC = dias corridos. "Cl
 
 ### 5.4 Acelerato, sustentação
 
+Recorte por setor (K-664 B3a): `ConfigAC.setores_equipe` (equipe e setor, só de `dspd_ac`) dá a cada chamado o `setorId` pela equipe atual dele; `filtrarAC` aplica `setor` e `equipe` juntos, como interseção, e `calcularTendenciaSust` recebe o mesmo `setor`. Setor ausente ou vazio é "Todos"; setor sem chamado, ou base sem o mapa, dá recorte vazio, nunca erro. O setor só recorta: nada agrupa, conta ou ordena por setor, e a Sustentação nunca lê o BusinessMap.
+
 | Métrica | Função                | Fórmula resumida                                                                                                                                 | Segmentação             | Unidade     | Mínimo                             | Ref. briefing  |
 | ------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------- | ----------- | ---------------------------------- | -------------- |
 | S1      | `calcularS1`          | primeiro atendimento e restauração (pendências descontadas) dos apuráveis fechados na janela: P50/P85/P95 + média; razão mediana/alvo e P85/alvo | prioridade              | HU          | 20                                 | 06 S1; 3.2; Q2 |

@@ -16,6 +16,8 @@ export interface ChamadoCalc {
   c: Chamado
   /** `slug(c.equipe)`: o mesmo id das opções de filtro. */
   equipeId: string
+  /** Slug do setor da equipe atual do chamado; `''` quando a equipe não tem setor (K-664 B3a). */
+  setorId: string
   /** Concluído, com data de finalização, não excluído. */
   fechado: boolean
   /** Fechado e fora da exceção de SLA por registro posterior: entra em tempos e aderência. */
@@ -62,6 +64,9 @@ function construir(base: BaseAC, cal: Calendario, hoje: number): IndiceAC {
     else porChamado.set(e.chamado_id, [e])
   }
   const corrido = calendarioCorrido(cal)
+  const setorDaEquipe = new Map(
+    (base.config.setores_equipe ?? []).map((x) => [slug(x.equipe), slug(x.setor)]),
+  )
   const chamados = base.chamados.map((c): ChamadoCalc => {
     const etapas = ordenarNeutro(porChamado.get(c.chamado_id) ?? [], (e) => [e.entrada, e.etapa])
     const fechado = c.status === 'Concluído' && c.data_finalizado !== null && !c.excluido
@@ -91,6 +96,7 @@ function construir(base: BaseAC, cal: Calendario, hoje: number): IndiceAC {
     return {
       c,
       equipeId: slug(c.equipe),
+      setorId: setorDaEquipe.get(slug(c.equipe)) ?? '',
       fechado,
       apuravel: fechado && !c.excecao_sla_registro_posterior,
       etapas,

@@ -31,11 +31,13 @@ function filtrarAC(
   naturezaOk: (x: ChamadoCalc) => boolean,
 ): ChamadoCalc[] {
   const equipes = f.equipe
+  const setores = f.setor ?? []
   return ctx.idx.chamados.filter(
     (x) =>
       naturezaOk(x) &&
       !x.c.excluido &&
       (equipes.length === 0 || equipes.includes(x.equipeId)) &&
+      (setores.length === 0 || setores.includes(x.setorId)) &&
       (o.semPrioridade ||
         f.prioridade.length === 0 ||
         (x.c.prioridade !== undefined && f.prioridade.includes(x.c.prioridade))),

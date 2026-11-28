@@ -9,6 +9,8 @@ import { ID_PRODUTO_AGREGADO, ROTULO_PRODUTO_AGREGADO } from '../../plataforma/p
 const csv = z.string().transform((s) => s.split(',').map((x) => x.trim()).filter((x) => x !== ''));
 const lista = <O>(item: z.ZodType<O, string>) => csv.pipe(z.array(item)).optional();
 const idSlug = z.string().regex(/^[a-z0-9][a-z0-9-]{0,59}$/);
+/** Teto de setores por consulta da Sustentação (116 B3b, como o do apontamento): 51 dão 400. */
+const setoresSust = csv.pipe(z.array(idSlug).max(50)).optional();
 const data = z.iso.date();
 const NOME_POR_ID = new Map<string, TipoFiltro>([...Object.entries(TIPO_ID).map(([nome, id]) => [id, nome] as const), [ID_PRODUTO_AGREGADO, ROTULO_PRODUTO_AGREGADO]]);
 
@@ -40,7 +42,7 @@ function periodoDe(q: { periodo: string; de?: string | undefined; ate?: string |
 /** Fluxo (BusinessMap). Parâmetro desconhecido (inclusive qualquer filtro de pessoa ou de sustentação) reprova (400). */
 export const queryFluxoSchema = z.object({
   equipe: lista(idSlug),
-  /** Setores (slug do nome sem sobrenome, `opcoes.setores`; 097, L10b). Só o fluxo: a sustentação continua a recusar `setor` (400). */
+  /** Setores (slug do nome sem sobrenome, `opcoes.setores`; 097, L10b). O setor da Sustentação (equipe do chamado, mapa `setor_equipe`; pedido 116, B3b) é outro conjunto: ver `querySustentacaoSchema`. */
   setor: lista(idSlug),
   /** Id fixo (`melhoria`) ou slug do nome real do tipo do BusinessMap (`item-de-trabalho`; pedido 113, E13.20): id sem tipo na base só não casa com card algum. */
   tipo: lista(idSlug),
@@ -62,11 +64,13 @@ export const queryFluxoSchema = z.object({
 /** Sustentação (Acelerato): equipe (slug do nome, ex.: `sssc-totvs`) e prioridade (`P1..P5`, aceita minúscula). */
 export const querySustentacaoSchema = z.object({
   equipe: lista(idSlug),
+  /** Setores da Sustentação (slug do nome do setor, `opcoes.setores` do Acelerato; pedido 116, B3b): recorte pela equipe atual do chamado, nunca o setor do BusinessMap. */
+  setor: setoresSust,
   prioridade: lista(z.string().transform((p) => p.toUpperCase()).pipe(z.enum(PRIORIDADES))),
   ...comumQuery,
 }).strict().transform((q, ctx): ConsultaCalculo<FiltrosSustentacao> => {
   const r: ConsultaCalculo<FiltrosSustentacao> = {
-    filtros: { equipe: q.equipe ?? [], prioridade: q.prioridade ?? [], periodo: periodoDe(q, ctx) },
+    filtros: { equipe: q.equipe ?? [], setor: q.setor ?? [], prioridade: q.prioridade ?? [], periodo: periodoDe(q, ctx) },
   };
   if (q.dataReferencia !== undefined) r.dataReferencia = q.dataReferencia;
   return r;
@@ -86,6 +90,14 @@ export const queryTendenciaSchema = z.object({ dataReferencia: data.optional(), 
 
 /** Tendência mensal do fluxo (TENDENCIA_FLUXO): a da sustentação mais `setor` (CSV de slugs; 097, L10b). Sem período, tipo nem prioridade. */
 export const queryTendenciaFluxoSchema = z.object({ dataReferencia: data.optional(), equipe: lista(idSlug), setor: lista(idSlug) }).strict()
+  .transform((q): ConsultaCalculo<{ equipe: string[]; setor: string[] }> => {
+    const r: ConsultaCalculo<{ equipe: string[]; setor: string[] }> = { filtros: { equipe: q.equipe ?? [], setor: q.setor ?? [] } };
+    if (q.dataReferencia !== undefined) r.dataReferencia = q.dataReferencia;
+    return r;
+  });
+
+/** Tendência mensal da sustentação (TENDENCIA_SUST): `dataReferencia`, `equipe` e `setor` (CSV de slugs; pedido 116, B3b). Sem período nem prioridade. */
+export const queryTendenciaSustSchema = z.object({ dataReferencia: data.optional(), equipe: lista(idSlug), setor: setoresSust }).strict()
   .transform((q): ConsultaCalculo<{ equipe: string[]; setor: string[] }> => {
     const r: ConsultaCalculo<{ equipe: string[]; setor: string[] }> = { filtros: { equipe: q.equipe ?? [], setor: q.setor ?? [] } };
     if (q.dataReferencia !== undefined) r.dataReferencia = q.dataReferencia;

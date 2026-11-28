@@ -20,12 +20,20 @@ import type { ContextoBM } from './indice'
 import type { DimCard } from './modelo'
 import { ordenarNeutro } from '../core/ordenar'
 
-/** T7: fluxo de frentes. Granularidade frente: nunca entra em histograma de story. */
+/**
+ * T7: fluxo de frentes. Granularidade frente: nunca entra em histograma de story.
+ * Equipe, setor e sistema não atuam (K-671, decisão do dono de 2026-11-28: o sistema ainda não é mapeado em frente e projeto).
+ */
 export function calcularT7(ctx: ContextoBM, f: FiltrosFluxo): ResultadoT7 {
   const periodo = periodoDe(ctx, f)
   const janela = janelaPercentis(ctx, f, 'frente')
   const t = Math.min(ctx.hoje, fimDoExpediente(diaDeIso(periodo.fim), ctx.cal))
-  const frentes = selecionar(ctx, f, 'frente', { semTipo: true, semEquipe: true, semSetor: true })
+  const frentes = selecionar(ctx, f, 'frente', {
+    semTipo: true,
+    semEquipe: true,
+    semSetor: true,
+    semSistema: true,
+  })
   const concluidas = frentes.filter((m) => m.cicloHU !== null && dentro(ctx, m.entrega, janela))
   const amostra = amostraBM(
     'frente',

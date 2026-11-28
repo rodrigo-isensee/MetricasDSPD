@@ -92,4 +92,14 @@ describe('tabela de times: só filtro, nunca comparação entre times (regra inv
       expect(readFileSync(new URL(`../../packages/contratos/src/${c}`, import.meta.url).pathname, 'utf8'), c).not.toMatch(/porSetor|rankingSetor|compararSetor|blocoSetor/i);
     }
   });
+  it('K-664 B3a: o setor da Sustentação é só recorte: nada no Acelerato agrupa, conta, ordena ou compara por setor, e nada cita o setor do BusinessMap', () => {
+    const lib = new URL('../../packages/metricas/src/acelerato', import.meta.url).pathname;
+    const fontes = readdirSync(lib).filter((n) => n.endsWith('.ts') && !n.endsWith('.test.ts'));
+    const usam = fontes.filter((n) => /setorId|setores_equipe|\.setor\b/.test(readFileSync(join(lib, n), 'utf8')));
+    expect(usam).toEqual(['comum.ts', 'indice.ts', 'modelo.ts', 'tendencia.ts']);
+    for (const n of fontes) {
+      const fonte = readFileSync(join(lib, n), 'utf8');
+      expect(fonte, n).not.toMatch(/GROUP BY|porSetor|Map<[^>]*[sS]etor|\.sort\([^)]*[sS]etor|\.reduce\([^)]*[sS]etor|count\([^)]*setor|slugSetor|setorDoQuadro|dspd_bm/);
+    }
+  });
 });

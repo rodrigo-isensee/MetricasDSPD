@@ -31,6 +31,21 @@ export function flagsEfetivas(
   return [...f]
 }
 
+/**
+ * Flags que tiram o apontamento do "completo" (K-742, P-118-A = 1a e P-K742-1 = a): problema de texto e valor atípico. `sem-iniciativa` não
+ * entra aqui porque a linha sem iniciativa nem faz parte da base do completo. Um conjunto só, lido pela qualidade e pelo filtro.
+ */
+export const FLAGS_DO_COMPLETO: readonly FlagQualidade[] = [
+  'sem-comentario',
+  'generico',
+  'sem-vinculo',
+  'valor-atipico',
+]
+
+/** O predicado único do completo: card com iniciativa e nenhuma flag de `FLAGS_DO_COMPLETO` (qualidade e filtro `qualidade=completo`). */
+export const ehCompleto = (l: LinhaApontamento, atipicos: ReadonlySet<string>): boolean =>
+  !l.semIniciativa && !flagsEfetivas(l, atipicos).some((f) => FLAGS_DO_COMPLETO.includes(f))
+
 const passa = <T>(escolhidos: readonly T[] | undefined, valor: T): boolean =>
   escolhidos === undefined || escolhidos.length === 0 || escolhidos.includes(valor)
 
@@ -61,6 +76,6 @@ export function filtrar(
     if (f.anomalos === 'ocultar' && flags.includes('valor-atipico')) return false
     const q = f.qualidade ?? []
     if (q.length === 0) return true
-    return flags.length === 0 ? q.includes('completo') : flags.some((x) => q.includes(x))
+    return ehCompleto(l, atipicos) ? q.includes('completo') : flags.some((x) => q.includes(x))
   })
 }

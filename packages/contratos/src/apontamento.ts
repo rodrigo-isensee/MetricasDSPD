@@ -65,7 +65,7 @@ export type PessoaRef = z.infer<typeof pessoaRefSchema>
  */
 export const ID_SEM_PROJETO = 'sem-projeto'
 
-/** Flags de qualidade (§3.4; não excludentes, M-11 do UX). "completo" = nenhuma flag. */
+/** Flags de qualidade (§3.4; não excludentes, M-11 do UX). "completo" (K-742) = card com iniciativa sem flag de texto nem valor-atipico. */
 export const FLAGS_QUALIDADE = [
   'sem-comentario',
   'generico',
@@ -255,7 +255,7 @@ export const kpisApontamentoSchema = z
     segundos,
     apontamentos: contagem,
     pessoasAtivas: contagem,
-    completos: taxaSchema, // k de n apontamentos sem flag; % a partir de 1 (abaixo de 20, amostra pequena)
+    completos: taxaSchema, // k de n apontamentos de card COM iniciativa sem flag de texto nem valor-atipico (K-742); % a partir de 1 (abaixo de 20, amostra pequena)
     atipicos: contagem, // apontamentos com valor-atipico no recorte (CA-7)
   })
   .strict()

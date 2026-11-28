@@ -108,6 +108,11 @@ export interface ConfigAC {
    * nenhum chamado fica de fora. Presente, chamado de outro fluxo, sem fluxo ou com fluxo múltiplo fica fora e vai para `foraDoFluxo`.
    */
   fluxos_proc?: readonly string[]
+  /**
+   * K-664 B3a: equipe (nome, como em `dim_chamado.equipe`) -> nome do setor, só de `dspd_ac`. Ausente = a base não tem mapa (mock e testes):
+   * com `setor` no filtro o recorte é vazio; sem `setor` nada muda. Só recorte, nunca agrupamento.
+   */
+  setores_equipe?: readonly { equipe: string; setor: string }[]
   alvos: AlvoPrioridade[]
   criterios: VersaoCriterio[]
 }

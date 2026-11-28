@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import type { FiltrosFluxo } from '@metricas-dspd/contratos'
+import { APLICABILIDADE_FLUXO, type FiltrosFluxo } from '@metricas-dspd/contratos'
 import { CALENDARIO_PADRAO } from '../core/calendario'
 import { calcularEIBM, calcularT7, calcularT9 } from './index'
 import { criarContextoBM } from './indice'
 import { HOJE_TESTE, umaBase, type EspecCard } from './testing'
 
-// K-746 (recomendado do K-728 e do K-738): o filtro de sistema chega ao cálculo do T7, do T9 e da EI_FL2.
-// O filtro casa pelo slug do sistema; lista vazia é "Todos". Cada caso confere o valor calculado, não só que a chamada roda.
+// K-671 (decisão do dono de 2026-11-28, substitui o K-746): o filtro de sistema não atua em T7, T9 e EI_FL2.
+// Frente e projeto não têm sistema mapeado; com sistema, o resultado é igual ao de sem sistema, e a aplicabilidade não o declara.
 const filtro = (sistema: string[]): FiltrosFluxo => ({
   equipe: [],
   tipo: [],
@@ -50,42 +50,84 @@ const CARDS: EspecCard[] = [
   frente('F5', 'P2', 'Fluig', false),
 ]
 
-describe('filtro de sistema no T7, no T9 e na EI_FL2 (K-746)', () => {
-  it('T7: concluídas e abertas contam só as frentes do sistema escolhido', () => {
-    const ctx = ctxDe(CARDS)
-    const todos = calcularT7(ctx, filtro([]))
-    expect([todos.base.complemento?.n, todos.kpis.frentesEmAndamento]).toEqual([3, 2])
-    const protheus = calcularT7(ctx, filtro(['protheus']))
-    expect([protheus.base.complemento?.n, protheus.kpis.frentesEmAndamento]).toEqual([2, 0])
-    const fluig = calcularT7(ctx, filtro(['fluig']))
-    expect([fluig.base.complemento?.n, fluig.kpis.frentesEmAndamento]).toEqual([1, 2])
-    expect(fluig.idades.map((i) => i.cardId).sort()).toEqual(['F3', 'F5'])
+describe.each([['protheus'], ['fluig'], ['naoexiste'], ['protheus', 'fluig']])(
+  'filtro de sistema %s no T7, no T9 e na EI_FL2 (K-671)',
+  (...sistemas) => {
+    it('T7: concluídas, abertas e idades iguais às de sem sistema', () => {
+      const ctx = ctxDe(CARDS)
+      const sem = calcularT7(ctx, filtro([]))
+      const com = calcularT7(ctx, filtro(sistemas))
+      expect([sem.base.complemento?.n, sem.kpis.frentesEmAndamento]).toEqual([3, 2])
+      expect([com.base.complemento?.n, com.kpis.frentesEmAndamento]).toEqual([3, 2])
+      expect(com.idades.map((i) => i.cardId).sort()).toEqual(['F3', 'F5'])
+    })
+
+    it('EI_FL2: o único segmento tem os mesmos itens de sem sistema', () => {
+      const ctx = ctxDe(CARDS)
+      const n = (s: string[]) => calcularEIBM(ctx, filtro(s), 'FL2').segmentos[0]!.n
+      expect(n(sistemas)).toBe(n([]))
+      expect(n(sistemas)).toBe(3)
+    })
+
+    it('T9: projetos e frentes iguais aos de sem sistema, nenhum projeto some', () => {
+      const ctx = ctxDe(CARDS)
+      const linhas = (s: string[]) =>
+        calcularT9(ctx, filtro(s)).projetos.map((p) => [p.projetoId, p.totalFrentes, p.concluidas])
+      expect(linhas(sistemas)).toEqual([
+        ['P1', 3, 2],
+        ['P2', 2, 1],
+      ])
+      expect(linhas(sistemas)).toEqual(linhas([]))
+    })
+  },
+)
+
+describe('aplicabilidade do sistema (K-671)', () => {
+  it.each(['T7', 'T9', 'EI_FL2'] as const)('%s não declara sistema; o período segue', (id) => {
+    expect(APLICABILIDADE_FLUXO[id]).toEqual(['periodo'])
   })
 
-  it('EI_FL2: o único segmento tem os itens do sistema escolhido', () => {
-    const ctx = ctxDe(CARDS)
-    const n = (s: string[]) => calcularEIBM(ctx, filtro(s), 'FL2').segmentos[0]!.n
+  it('a EI_FL1 segue com sistema (o recorte só sai do nível das frentes)', () => {
+    expect(APLICABILIDADE_FLUXO.EI_FL1).toContain('sistema')
+  })
+})
+
+// A1 do QA e A2 do review (E1.198): o cálculo do FL1 e do FL3 segue filtrando por sistema (mata o mutante semSistema: true).
+const story = (id: string, sistema: string): EspecCard => ({
+  id,
+  sistema,
+  criado: '2026-08-03T09:00-03:00',
+  trilha: [
+    ['Pronto para desenvolver', '2026-08-03T09:00-03:00'],
+    ['Em desenvolvimento', '2026-08-04T09:00-03:00'],
+    ['Entregue', '2026-09-01T09:00-03:00'],
+  ],
+})
+const projetoEntregue = (id: string, sistema: string): EspecCard => ({
+  ...projeto(id, sistema),
+  trilha: [...projeto(id, sistema).trilha, ['Entregue', '2026-09-01T09:00-03:00']],
+})
+
+describe('o sistema segue atuando no FL1 e no FL3 (E1.198)', () => {
+  it('EI_FL1: com sistema o n é o dos itens do sistema, menor que sem sistema', () => {
+    const ctx = ctxDe([story('S1', 'Protheus'), story('S2', 'Protheus'), story('S3', 'Fluig')])
+    const n = (s: string[]) =>
+      calcularEIBM(ctx, filtro(s), 'FL1').segmentos.reduce((t, x) => t + x.n, 0)
     expect(n([])).toBe(3)
     expect(n(['protheus'])).toBe(2)
     expect(n(['fluig'])).toBe(1)
     expect(n(['naoexiste'])).toBe(0)
   })
 
-  it('T9: projeto e frentes passam pelo filtro; frente de outro sistema não entra na conta do projeto', () => {
-    const ctx = ctxDe(CARDS)
-    const todos = calcularT9(ctx, filtro([]))
-    // Todos: o total de projetos é conferido (toEqual), não só que P1 e P2 aparecem
-    expect(todos.projetos.map((p) => [p.projetoId, p.totalFrentes])).toEqual([
-      ['P1', 3],
-      ['P2', 2],
+  it('EI_FL3: com sistema o n é o dos projetos do sistema, menor que sem sistema', () => {
+    const ctx = ctxDe([
+      projetoEntregue('P1', 'Protheus'),
+      projetoEntregue('P2', 'Protheus'),
+      projetoEntregue('P3', 'Fluig'),
     ])
-    const protheus = calcularT9(ctx, filtro(['protheus']))
-    expect(protheus.projetos.map((p) => [p.projetoId, p.totalFrentes, p.concluidas])).toEqual([
-      ['P1', 2, 2],
-    ])
-    const fluig = calcularT9(ctx, filtro(['fluig']))
-    expect(fluig.projetos.map((p) => [p.projetoId, p.totalFrentes, p.concluidas])).toEqual([
-      ['P2', 2, 1],
-    ])
+    const n = (s: string[]) => calcularEIBM(ctx, filtro(s), 'FL3').segmentos[0]!.n
+    expect(n([])).toBe(3)
+    expect(n(['protheus'])).toBe(2)
+    expect(n(['naoexiste'])).toBe(0)
   })
 })

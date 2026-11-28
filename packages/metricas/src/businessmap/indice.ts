@@ -150,6 +150,7 @@ function construir(base: BaseBM, cal: Calendario): IndiceBM {
     let aberto: Segmento | null = null
     let entregue = false
     // K-679 (P-K679-1 = 1a): instante em que o card entrou na entrega e ficou entregue; só muda se voltou a trabalho e entregou de novo.
+    // K-844 (P-K679-1 = a): sair da entrega para coluna de fila (compromisso ou Aguardando revisão) também conta como voltar a trabalho (ramo `else if` abaixo).
     let entrouNaEntregaEm: number | null = null
     let ultima: DimColuna | undefined
     let entradaCompromisso: number | null = null
@@ -178,6 +179,7 @@ function construir(base: BaseBM, cal: Calendario): IndiceBM {
           aberto = { ini: t.timestamp, fim: null }
         entregue = false
       } else if (!aberto && entregue) {
+        // Coluna de fila depois da entrega (K-844): o card deixou de estar entregue; a próxima entrada na entrega é a nova entrega.
         entregue = false
       }
     }

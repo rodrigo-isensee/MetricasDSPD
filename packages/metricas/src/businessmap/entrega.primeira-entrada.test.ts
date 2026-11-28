@@ -104,6 +104,43 @@ describe('K-679: data de entrega é a primeira entrada na entrega', () => {
     expect(entregaDe(b, 'C')).toBe(t('2026-06-20T09:00-03:00'))
   })
 
+  it('K-844: entregue, fila de compromisso e entregue de novo: vale a nova entrega', () => {
+    const b = umaBase([
+      {
+        id: 'F1',
+        criado: '2026-06-01T09:00-03:00',
+        trilha: [
+          ...cabeca,
+          ['Entregue', '2026-06-10T09:00-03:00'],
+          ['Pronto para desenvolver', '2026-06-15T09:00-03:00'],
+          ['Entregue', '2026-06-20T09:00-03:00'],
+        ],
+      },
+      {
+        id: 'F2',
+        criado: '2026-06-01T09:00-03:00',
+        trilha: [
+          ...cabeca,
+          ['Entregue', '2026-06-10T09:00-03:00'],
+          ['Aguardando revisão', '2026-06-15T09:00-03:00'],
+          ['Entregue', '2026-06-20T09:00-03:00'],
+        ],
+      },
+      {
+        id: 'F3',
+        criado: '2026-06-01T09:00-03:00',
+        trilha: [
+          ...cabeca,
+          ['Entregue', '2026-06-10T09:00-03:00'],
+          ['Aguardando revisão', '2026-06-15T09:00-03:00'],
+        ],
+      },
+    ])
+    expect(entregaDe(b, 'F1')).toBe(t('2026-06-20T09:00-03:00'))
+    expect(entregaDe(b, 'F2')).toBe(t('2026-06-20T09:00-03:00'))
+    expect(entregaDe(b, 'F3')).toBeNull()
+  })
+
   it('card que voltou a trabalho e não foi entregue segue sem entrega', () => {
     const b = umaBase([
       {
