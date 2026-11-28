@@ -268,8 +268,21 @@ const NENHUMA = `Nenhuma prioridade tem chamados suficientes (mínimo de ${MINIM
 /** S2 pela 11a: entram todas as prioridades com chamado resolvido; as de menos de 20 levam o aviso de amostra pequena. */
 const NENHUMA_S2 = `Nenhuma prioridade teve chamado resolvido nas últimas ${J}, então não há número para mostrar.`
 
-const baseChamadosS2 = (n: number) =>
-  `${calculado(`${fmtInteiro(n)} ${plural(n, 'chamado já resolvido', 'chamados já resolvidos')}`)} nas últimas ${J}. Entram todas as prioridades; as de menos de ${MINIMO_AMOSTRA} chamados aparecem com o aviso de amostra pequena.`
+/** K-708: o S2 explica a diferença para a base do S4 (fechados sem agente) e os sem primeiro atendimento; zero não escreve nada. */
+const explicacaoBaseS2 = (foraSemAtribuicao = 0, semPrimeiroAtendimento = 0): string => {
+  const f =
+    foraSemAtribuicao > 0
+      ? ` ${fmtInteiro(foraSemAtribuicao)} ${plural(foraSemAtribuicao, 'chamado fechado ficou fora desta conta por não ter agente', 'chamados fechados ficaram fora desta conta por não terem agente')}.`
+      : ''
+  const p =
+    semPrimeiroAtendimento > 0
+      ? ` ${fmtInteiro(semPrimeiroAtendimento)} ${plural(semPrimeiroAtendimento, 'chamado da base não tem o primeiro atendimento registrado e fica fora da coluna de primeiro atendimento', 'chamados da base não têm o primeiro atendimento registrado e ficam fora da coluna de primeiro atendimento')}.`
+      : ''
+  return f + p
+}
+
+const baseChamadosS2 = (n: number, foraSemAtribuicao?: number, semPrimeiroAtendimento?: number) =>
+  `${calculado(`${fmtInteiro(n)} ${plural(n, 'chamado já resolvido', 'chamados já resolvidos')}`)} nas últimas ${J}. Entram todas as prioridades; as de menos de ${MINIMO_AMOSTRA} chamados aparecem com o aviso de amostra pequena.${explicacaoBaseS2(foraSemAtribuicao, semPrimeiroAtendimento)}`
 
 const baseChamados = (n: number) =>
   `${calculado(`${fmtInteiro(n)} ${plural(n, 'chamado já resolvido', 'chamados já resolvidos')}`)} nas últimas ${J}. Só entram prioridades com ${MINIMO_AMOSTRA} chamados ou mais.`
@@ -302,7 +315,7 @@ export function numeroS2(s2: ResultadoDe<'S2'>): NumeroModelo {
               : `Atenção: ${m === 1 ? 'na única prioridade avaliada' : `em ${fmtInteiro(k)} de ${fmtInteiro(m)} prioridades`}, menos de ${META_SLA_TEXTO} dos chamados foram atendidos ou resolvidos no prazo.`,
         }
       : {}),
-    base: baseChamadosS2(s2.base.n),
+    base: baseChamadosS2(s2.base.n, s2.foraSemAtribuicao, s2.semPrimeiroAtendimento),
     meta: `Esperado: em cada prioridade, pelo menos ${Math.round(META_RAZAO_MIN * 100)} de cada 100 chamados dentro do prazo.`,
     ...(m > 0 && pequenas.length ? { pequena: avisoPequenasS2(pequenas) } : {}),
     ...(m > 0 ? { status: k > 0 ? ('fora' as const) : ('dentro' as const) } : {}),
