@@ -75,6 +75,8 @@ const ehFixo = (tipo: string): boolean => (ORDEM_TIPOS as readonly string[]).inc
  * Cor por tipo de demanda, sempre sólida, sem hachura nem textura (pedido 113, E13.1) e sem sentido de bom ou ruim.
  * Tipo da lista fixa: cor fixa. Nome real do BusinessMap (K-630, K-636): cor pelo hash do nome, a mesma em todo gráfico.
  * Dois nomes reais podem cair na mesma cor; numa legenda com vários tipos use `marcasDosTipos`.
+ * K-820: a cor pode variar entre gráficos (colisão na mesma legenda) e nunca identifica sozinha um nome real;
+ * o identificador é o nome, sempre junto da cor (legenda com amostra e nome, tooltip e tabela alternativa).
  */
 export function marcaDoTipo(tipo: string): { cor: IndiceCor; padrao: Padrao } {
   const i = (ORDEM_TIPOS as readonly string[]).indexOf(tipo)
