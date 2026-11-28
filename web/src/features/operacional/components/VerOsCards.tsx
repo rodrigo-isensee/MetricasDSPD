@@ -2,6 +2,7 @@ import { useId, useState, type ReactNode } from 'react'
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import {
   Botao,
+  EsqueletoCartao,
   EstadoErro,
   EstadoSemDadoReal,
   TabelaDados,
@@ -28,6 +29,7 @@ const TEXTOS = {
     titulo: 'Cards vencidos',
     vazioCartao: 'Nenhum acordo vencido neste período.',
     maisAntigos: 'com maior atraso',
+    ordemPadrao: 'na ordem do maior atraso',
     legenda: 'cards vencidos, na ordem do maior atraso',
   },
   O10: {
@@ -35,9 +37,21 @@ const TEXTOS = {
     titulo: 'Cards do backlog da visão do time',
     vazioCartao: 'Nenhum card no backlog da visão do time.',
     maisAntigos: 'mais antigos',
+    ordemPadrao: 'na ordem da idade',
     legenda: 'cards do backlog da visão do time, na ordem da idade',
   },
-} as const
+} as const satisfies Record<
+  Metrica,
+  {
+    botao: string
+    titulo: string
+    vazioCartao: string
+    maisAntigos: string
+    /** Trecho da `legenda` que diz a ordem do servidor: a tabela o troca quando o usuário ordena uma coluna. */
+    ordemPadrao: string
+    legenda: string
+  }
+>
 
 const COLUNAS_O12: readonly ColunaTabela[] = [
   { chave: 'card', titulo: 'Card', ordenar: 'texto' },
@@ -68,14 +82,8 @@ function CelulaCard({
   return link ? (
     <>
       <span className="tabular-nums">{cardId}</span>{' '}
-      <a
-        href={link}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`Abrir o card ${cardId} no BusinessMap (abre em outra aba)`}
-        className="break-words underline"
-      >
-        {titulo}
+      <a href={link} target="_blank" rel="noopener noreferrer" className="break-words underline">
+        {titulo} <span className="sr-only">(abre em outra aba)</span>
       </a>
     </>
   ) : (
@@ -173,7 +181,7 @@ function PainelCards({
   amostraPequena: boolean
 }) {
   const t = TEXTOS[metrica]
-  const q = useListaCards(metrica, filtros, true)
+  const q = useListaCards(metrica, filtros)
   const carregados = q.itens.length
   const semLink = q.itens.some((i) => i.link === null)
   const anuncio =
@@ -182,7 +190,11 @@ function PainelCards({
       : q.estado === 'erro'
         ? 'Não foi possível carregar os cards.'
         : q.estado === 'ok'
-          ? `${fmtInteiro(carregados)} ${plural(carregados, 'card carregado', 'cards carregados')}.`
+          ? q.carregandoMais
+            ? 'Carregando mais cards.'
+            : q.erroMais
+              ? 'Não foi possível carregar mais cards.'
+              : `${fmtInteiro(carregados)} ${plural(carregados, 'card carregado', 'cards carregados')}.`
           : ''
   return (
     <section
@@ -209,9 +221,7 @@ function PainelCards({
         {amostraPequena ? ' Poucos cards: ainda não dá para ler tendência.' : ''}
       </p>
       {q.estado === 'carregando' && (
-        <p role="status" className="text-sm text-texto-2">
-          Carregando os cards…
-        </p>
+        <EsqueletoCartao codigo={`${metrica}-cards`} titulo={t.titulo} altura={120} />
       )}
       {q.estado === 'sem-dado-real' && (
         <EstadoSemDadoReal
@@ -237,7 +247,7 @@ function PainelCards({
             codigo={`cards-${metrica}`}
             unidade="cards"
             ordemFixa={q.temMais}
-            ordemPadrao={t.legenda.split(', ')[1] as string}
+            ordemPadrao={t.ordemPadrao}
             colunas={metrica === 'O12' ? COLUNAS_O12 : COLUNAS_O10}
             linhas={
               metrica === 'O12' ? linhasO12(q.itens as ItemO12[]) : linhasO10(q.itens as ItemO10[])
@@ -254,9 +264,24 @@ function PainelCards({
                 Mostrando os {fmtInteiro(carregados)} cards {t.maisAntigos} de {fmtInteiro(q.total)}
                 . A ordenação por coluna liga depois de carregar todos.
               </p>
-              <Botao className="min-h-11" disabled={q.carregandoMais} onClick={q.carregarMais}>
-                Carregar mais 200
-              </Botao>
+              {q.erroMais ? (
+                <EstadoErro
+                  codigo={`${metrica}-cards-mais`}
+                  titulo="Não foi possível carregar mais cards."
+                  texto="Os cards já carregados continuam na tabela."
+                  onTentarDeNovo={q.carregarMais}
+                />
+              ) : (
+                <Botao
+                  className="min-h-11 aria-disabled:opacity-50"
+                  aria-disabled={q.carregandoMais}
+                  onClick={() => {
+                    if (!q.carregandoMais) q.carregarMais()
+                  }}
+                >
+                  Carregar mais 200
+                </Botao>
+              )}
             </div>
           )}
         </>

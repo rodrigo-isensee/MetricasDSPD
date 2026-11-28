@@ -20,24 +20,25 @@ export interface ListaCardsQuery<L extends keyof ListasCards> {
   /** Há mais itens que os carregados. */
   temMais: boolean
   carregandoMais: boolean
+  /** A página seguinte falhou: as linhas já carregadas ficam e `carregarMais` repete a página. */
+  erroMais: boolean
   carregarMais: () => void
   recarregar: () => void
 }
 
 /**
- * Lista de cards por trás do O10 ou do O12 (K-620). Sob demanda: `habilitada` só fica true com o painel aberto, e a chave
- * leva os filtros do cartão (mudou o filtro, a lista é refeita). Sem lógica de cálculo: a ordem e o total são do servidor.
+ * Lista de cards por trás do O10 ou do O12 (K-620). Sob demanda: quem chama só monta o hook com o painel aberto, e a
+ * consulta nasce ligada (sem parâmetro de habilitar). A chave leva os filtros do cartão (mudou o filtro, a lista é
+ * refeita). Sem lógica de cálculo: a ordem e o total são do servidor.
  */
 export function useListaCards<L extends keyof ListasCards>(
   id: L,
   filtros: FiltrosFluxo,
-  habilitada: boolean,
 ): ListaCardsQuery<L> {
   const fonte = useFonte()
   const q = useInfiniteQuery({
     queryKey: ['lista-cards', id, filtros],
     initialPageParam: 1,
-    enabled: habilitada,
     queryFn: ({ pageParam, signal }) =>
       fonte.listaCards(id, filtros, { page: pageParam, pageSize: PAGINA_LISTA_CARDS, signal }),
     getNextPageParam: (ultima, todas) => {
@@ -49,21 +50,24 @@ export function useListaCards<L extends keyof ListasCards>(
   })
   const paginas = q.data?.pages ?? []
   const itens = paginas.flatMap((p) => p.itens as ItemDe<L>[])
-  const estado = q.isError
-    ? q.error instanceof SemDadoRealErro
-      ? 'sem-dado-real'
-      : 'erro'
-    : q.data === undefined
-      ? 'carregando'
-      : 'ok'
+  // Erro da lista inteira só sem dados; com dados, a falha é da página seguinte (`erroMais`) e as linhas ficam.
+  const estado =
+    q.data !== undefined
+      ? 'ok'
+      : q.isError
+        ? q.error instanceof SemDadoRealErro
+          ? 'sem-dado-real'
+          : 'erro'
+        : 'carregando'
   return {
     estado,
-    erro: q.error,
+    erro: q.data === undefined ? q.error : null,
     itens,
     total: paginas[paginas.length - 1]?.itensMeta.total ?? 0,
     dataReferencia: paginas[0]?.dataReferencia,
     temMais: q.hasNextPage,
-    carregandoMais: q.isFetchNextPageError ? false : q.isFetchingNextPage,
+    carregandoMais: q.isFetchingNextPage,
+    erroMais: q.isFetchNextPageError && !q.isFetchingNextPage,
     carregarMais: () => void q.fetchNextPage(),
     recarregar: () => void q.refetch(),
   }

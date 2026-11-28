@@ -1,4 +1,5 @@
 // K-620 front: "Ver os cards" no O12 e no O10 (corte de UX 118-k620-ver-os-cards, CA-1 a CA-25).
+import { useState } from 'react'
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
@@ -117,9 +118,8 @@ describe('K-620 VerOsCards: conteúdo, só dado de card', () => {
       'Card|Tipo|Mês do acordo|Acordado em|Situação|Atraso em dias úteis',
     )
     expect(tabela.textContent).not.toMatch(/respons|solicitante|pessoa/i)
-    const link = within(tabela).getByRole('link', {
-      name: 'Abrir o card 101 no BusinessMap (abre em outra aba)',
-    })
+    // UX A1 (WCAG 2.5.3): o nome acessível começa pelo texto visível (o título) e só acrescenta o aviso.
+    const link = within(tabela).getByRole('link', { name: 'Acordo 1 (abre em outra aba)' })
     expect(link).toHaveAttribute('href', 'https://bm.exemplo/card/1')
     expect(link).toHaveAttribute('target', '_blank')
     expect(link).toHaveAttribute('rel', 'noopener noreferrer')
@@ -194,6 +194,54 @@ describe('K-620 VerOsCards: mais de 200 e estados', () => {
     expect(screen.getAllByRole('button', { name: /Ordenar por/ }).length).toBeGreaterThan(0)
   })
 
+  it('UX A2: falha em "Carregar mais 200" mantém as linhas, avisa junto da tabela e "Tentar de novo" repete a página', async () => {
+    const todos = Array.from({ length: 250 }, (_, i) => o12(i))
+    let falhar = true
+    const f = new FonteLista((_, page, size) => {
+      if (page === 2 && falhar) throw new Error('falhou a página 2')
+      return lista('O12', todos.slice((page - 1) * size, page * size), 250, page)
+    })
+    montar(f, 'O12', 250)
+    await abrir(/Ver os cards vencidos/)
+    await screen.findByRole('table')
+    await userEvent.click(screen.getByRole('button', { name: 'Carregar mais 200' }))
+    const erro = await screen.findByTestId('estado-erro-O12-cards-mais')
+    expect(erro).toHaveTextContent('Não foi possível carregar mais cards.')
+    expect(screen.getByRole('table')).toBeInTheDocument()
+    expect(screen.getAllByRole('row')).toHaveLength(201)
+    expect(screen.queryByTestId('estado-erro-O12-cards')).toBeNull()
+    falhar = false
+    await userEvent.click(within(erro).getByRole('button', { name: 'Tentar de novo' }))
+    await waitFor(() => expect(screen.getByText('250 cards carregados.')).toBeInTheDocument())
+    expect(screen.queryByTestId('estado-erro-O12-cards-mais')).toBeNull()
+    expect(f.chamadas.map((c) => c.page)).toEqual([1, 2, 2])
+  })
+
+  it('UX A3: durante "Carregar mais 200" o botão segue focável (aria-disabled), anuncia e não repete a chamada', async () => {
+    const todos = Array.from({ length: 250 }, (_, i) => o12(i))
+    let liberar: () => void = () => undefined
+    const f = new FonteLista((_, page, size) =>
+      page === 2
+        ? new Promise((resolve) => {
+            liberar = () => resolve(lista('O12', todos.slice(size), 250, 2))
+          })
+        : lista('O12', todos.slice(0, size), 250, 1),
+    )
+    montar(f, 'O12', 250)
+    await abrir(/Ver os cards vencidos/)
+    await screen.findByRole('table')
+    const botao = screen.getByRole('button', { name: 'Carregar mais 200' })
+    await userEvent.click(botao)
+    await waitFor(() => expect(botao).toHaveAttribute('aria-disabled', 'true'))
+    expect(botao).not.toBeDisabled()
+    expect(botao).toHaveFocus()
+    expect(screen.getByText('Carregando mais cards.')).toBeInTheDocument()
+    await userEvent.click(botao)
+    expect(f.chamadas.map((c) => c.page)).toEqual([1, 2])
+    liberar()
+    await waitFor(() => expect(screen.getByText('250 cards carregados.')).toBeInTheDocument())
+  })
+
   it('O10 com mais de 200 diz "mais antigos"', async () => {
     const todos = Array.from({ length: 205 }, (_, i) => o10(i))
     const f = new FonteLista((_, page, size) =>
@@ -204,6 +252,52 @@ describe('K-620 VerOsCards: mais de 200 e estados', () => {
     expect(
       await screen.findByText(/Mostrando os 200 cards mais antigos de 205/),
     ).toBeInTheDocument()
+  })
+
+  it('CA-16: enquanto carrega, o painel mostra o esqueleto do cartão e anuncia o carregamento', async () => {
+    const f = new FonteLista(() => lista('O12', [o12(1)], 1))
+    f.listaCards = () => new Promise(() => undefined)
+    montar(f, 'O12', 1)
+    await abrir(/Ver os cards vencidos/)
+    const painel = await screen.findByRole('region', { name: /Cards vencidos/ })
+    expect(within(painel).getByTestId('estado-carregando-O12-cards')).toBeInTheDocument()
+    expect(painel).toHaveAttribute('aria-busy', 'true')
+    expect(painel).toHaveTextContent('Carregando os cards.')
+    expect(within(painel).queryByRole('table')).toBeNull()
+  })
+
+  it('K-783: ordenada por coluna, a legenda troca a ordem do servidor e a ordem padrão volta ao limpar', async () => {
+    const f = new FonteLista(() => lista('O12', [o12(1), o12(2), o12(3)], 3))
+    montar(f, 'O12', 3)
+    await abrir(/Ver os cards vencidos/)
+    const tabela = await screen.findByRole('table')
+    expect(tabela).toHaveTextContent('cards vencidos, na ordem do maior atraso')
+    await userEvent.click(screen.getAllByRole('button', { name: /Ordenar por/ })[0] as HTMLElement)
+    expect(tabela).toHaveTextContent(/cards vencidos, ordenada por .+, crescente/)
+    expect(tabela).not.toHaveTextContent('na ordem do maior atraso')
+    await userEvent.click(screen.getByRole('button', { name: /Voltar à ordem padrão/ }))
+    expect(tabela).toHaveTextContent('cards vencidos, na ordem do maior atraso')
+  })
+
+  it('CA-20: mudar o filtro com o painel aberto refaz a lista com o filtro novo e a página 1', async () => {
+    const f = new FonteLista(() => lista('O12', [o12(1)], 1))
+    const outro = { ...FILTROS_FLUXO, dataReferencia: '2026-09-30' } as FiltrosFluxo
+    function Casca() {
+      const [filtros, setFiltros] = useState<FiltrosFluxo>(FILTROS_FLUXO)
+      return (
+        <>
+          <button onClick={() => setFiltros(outro)}>trocar filtro</button>
+          <VerOsCards metrica="O12" filtros={filtros} total={1} />
+        </>
+      )
+    }
+    renderizarCartao(<Casca />, { fonte: f })
+    await abrir(/Ver os cards vencidos/)
+    await screen.findByRole('table')
+    expect(f.chamadas).toHaveLength(1)
+    await userEvent.click(screen.getByRole('button', { name: 'trocar filtro' }))
+    await waitFor(() => expect(f.chamadas).toHaveLength(2))
+    expect(f.chamadas[1]).toMatchObject({ filtros: outro, page: 1 })
   })
 
   it('CA-18: erro mostra a mensagem e "Tentar de novo" refaz a chamada', async () => {
