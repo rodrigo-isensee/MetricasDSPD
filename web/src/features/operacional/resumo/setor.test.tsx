@@ -75,7 +75,7 @@ const marcar = async (...nomes: string[]) => {
 }
 
 describe('Resumo: filtro Setor no bloco Fluxo (097 L11)', () => {
-  it('CA-39 e CA-43: o bloco Fluxo tem "Setor: Todos"; o bloco Sustentação não tem Setor', async () => {
+  it('CA-39 e CA-43: o bloco Fluxo tem "Setor: Todos"; o Setor do Fluxo não aparece no bloco Sustentação (que tem o seu, K-664 F2)', async () => {
     renderizarApp('/operacional', new FonteSetor())
     const fluxo = await bloco('resumo-fluxo')
     expect(
@@ -87,8 +87,13 @@ describe('Resumo: filtro Setor no bloco Fluxo (097 L11)', () => {
     ).toBeInTheDocument()
     const sust = await bloco('resumo-sustentacao')
     await within(sust).findByTestId('filtro-bloco-sustentacao')
-    expect(within(sust).queryByText(/Setor/)).toBeNull()
-    expect(within(sust).queryByRole('button', { name: /Setor/ })).toBeNull()
+    expect(within(fluxo).queryByTestId('filtro-setor-bloco-sustentacao')).toBeNull()
+    expect(within(sust).queryByTestId('filtro-setor-bloco-fluxo')).toBeNull()
+    // Só o do Acelerato, que aqui não tem setores na base: "sem opções", nunca os setores do BusinessMap.
+    expect(await within(sust).findByTestId('setor-sustentacao-vazio')).toHaveTextContent(
+      'Setor: sem opções',
+    )
+    expect(within(sust).queryByText(/Plataformas/)).toBeNull()
   })
 
   it('marcar um setor põe `setor` na URL, mostra o chip e manda o setor nas consultas do bloco Fluxo', async () => {

@@ -11,6 +11,7 @@ import { FILTROS_SUST_RESUMO, filtrosTendencia, useReferenciaDasTendencias } fro
 import { useDestinoDaVisao, useDestinoNaVisao } from './destinos'
 import { ROTULO_NUMERO, alertasDoResumo, numeroS1, numeroS2, numeroS3 } from './modelo'
 import { FiltroEquipeBloco } from './FiltroEquipeBloco'
+import { FiltroSetorBloco } from './FiltroSetorBloco'
 import { NumeroChave } from './NumeroChave'
 import { TendenciaSustentacao } from './TendenciaSustentacao'
 
@@ -20,9 +21,15 @@ const JANELA_ALERTA = textoPeriodoCurto(FILTROS_SUST_RESUMO.periodo)
 function ConteudoSustentacao() {
   // Mesmo prefixo da visão Sustentação (`sust_equipe`): o link "Abrir a aba Sustentação" leva a equipe junto.
   const uso = useFiltros('sustentacao', { prefixo: 'sust_' })
+  // O setor (`sust_setor`) tem controle no bloco, o mesmo do bloco Fluxo (P-116-4 = b); sem setor o objeto não ganha a chave (mesmo cache).
+  const setor = uso.filtros.setor
   const f = useMemo(
-    () => ({ ...FILTROS_SUST_RESUMO, equipe: uso.filtros.equipe }),
-    [uso.filtros.equipe],
+    () => ({
+      ...FILTROS_SUST_RESUMO,
+      ...(setor && setor.length > 0 ? { setor } : {}),
+      equipe: uso.filtros.equipe,
+    }),
+    [uso.filtros.equipe, setor],
   )
   const destinoDe = useDestinoNaVisao()
   const destinoVisao = useDestinoDaVisao()
@@ -30,16 +37,21 @@ function ConteudoSustentacao() {
   const qS2 = useMetrica('S2', f)
   const qS1 = useMetrica('S1', f)
   const qS3 = useMetrica('S3', f)
-  const qT = useMetrica('TENDENCIA_SUST', filtrosTendencia(referencia.dataReferencia, f.equipe), {
-    habilitada: referencia.pronta && [qS2, qS1, qS3].every((q) => q.estado !== 'carregando'),
-  })
+  const qT = useMetrica(
+    'TENDENCIA_SUST',
+    filtrosTendencia(referencia.dataReferencia, f.equipe, setor),
+    { habilitada: referencia.pronta && [qS2, qS1, qS3].every((q) => q.estado !== 'carregando') },
+  )
   const itens = alertasDoResumo(
     itensSustentacao(qS2.dados, qS1.dados).map((i) => ({ ...i, para: destinoDe(i.para) })),
   )
   const { estado, recarregar } = estadoFaixa([qS2, qS1])
   return (
     <>
-      <FiltroEquipeBloco bloco="sustentacao" uso={uso} />
+      <div className="flex flex-wrap items-start gap-x-4 gap-y-2">
+        <FiltroSetorBloco bloco="sustentacao" uso={uso} />
+        <FiltroEquipeBloco bloco="sustentacao" uso={uso} />
+      </div>
       <FaixaAtencao
         nivel="h3"
         titulo="Pede atenção · Chamados de suporte (Acelerato)"

@@ -4,7 +4,14 @@ import { textoBusca } from '@/features/filtros/codec'
 const PREFIXO_SUST = 'sust_'
 
 /** Filtros da página antiga, que passam a viver com o prefixo `sust_` na URL do Operacional. */
-const FILTROS_RENOMEADOS: readonly string[] = ['equipe', 'prioridade', 'periodo', 'de', 'ate']
+const FILTROS_RENOMEADOS: readonly string[] = [
+  'setor',
+  'equipe',
+  'prioridade',
+  'periodo',
+  'de',
+  'ate',
+]
 /** Parâmetros de cartão da Sustentação e o simulador de estados: seguem como estão. */
 const INTACTOS: readonly string[] = ['s3', 's4', 's5', 's6', 'ei_sust', 'mock']
 
