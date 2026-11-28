@@ -70,7 +70,7 @@ d('QA 105 S1 escala P (pg)', () => {
     }
     const tabela = [[701, 'P2 - Alta'], [702, 'SSSC - INCIDENTE - BAIXA'], [703, 'DHO - X'], [704, null]].map(([k, p]) => linha({ ticket_key: k as number, prioridade: p as string | null }));
     await coletarAcelerato({ pool: coletor, config: CONFIG, tls: TLS, S: E, agora: () => relogio, log: { info: () => undefined, error: () => undefined, warn: () => undefined }, cliente: { conectar: criarMysqlFalso(tabela).conectar }, dormir: () => Promise.resolve() }, 'releitura');
-    await projetarAcelerato(coletor, E, () => relogio);
+    await projetarAcelerato(coletor, E, () => relogio, 'producao');
     const r = (await dono.query<{ chamado_id: string; prioridade: string | null; escala_p: boolean | null }>(`SELECT chamado_id, prioridade, escala_p FROM ${E.ac}.dim_chamado ORDER BY chamado_id`)).rows;
     expect(r).toEqual([{ chamado_id: '701', prioridade: 'P2', escala_p: true }, { chamado_id: '702', prioridade: 'P5', escala_p: false }, { chamado_id: '703', prioridade: null, escala_p: null }, { chamado_id: '704', prioridade: null, escala_p: null }]);
     await coletor.end();

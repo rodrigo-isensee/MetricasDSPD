@@ -98,7 +98,7 @@ d('P1 do plano 060: seed e coleta real não dividem o esquema (PostgreSQL 17)', 
     await expect(coletarCards({ cliente: { get }, pool: db, S: E, quadros: [1], hostBase: 'h', agora }, { tipo: 'incremental' })).rejects.toMatchObject({ codigo: 'esquema-com-seed' });
     expect(get).not.toHaveBeenCalled();
     await expect(projetarBusinessMap({ pool: db, S: E, agora })).rejects.toMatchObject({ codigo: 'esquema-com-seed' });
-    await expect(projetarAcelerato(db, E, agora)).rejects.toBeInstanceOf(ErroColeta);
+    await expect(projetarAcelerato(db, E, agora, 'producao')).rejects.toBeInstanceOf(ErroColeta);
     await expect(coletarAcelerato({ pool: db, S: E, agora, config: {}, log: { info: vi.fn(), error: vi.fn() } } as never, 'incremental')).rejects.toMatchObject({ codigo: 'esquema-com-seed' });
     expect([await n(`${E.bm}.ctl_coleta`), await n(`${E.ac}.ctl_coleta`)]).toEqual(antes);
     expect(await n(`${E.ac}.ctl_coleta_falha`)).toBe(0);

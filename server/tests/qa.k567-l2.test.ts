@@ -43,6 +43,7 @@ async function rodar(cards: Record<string, Cartao[]>, excluidos: { id_origem: st
   const servidor = await subirServidorBm({ cards, porPagina: 100, users: {}, status, corpos: {} });
   abertos.push(servidor);
   const voltas: string[][] = [];
+  const copias = { reconhecidas: 0, naoReconhecidas: 0 };
   const bd = criarDublePg((c: Chamada): Resposta => {
     const t = c.texto;
     if (t.includes('pg_try_advisory_lock')) return [{ ok: true }];
@@ -51,7 +52,10 @@ async function rodar(cards: Record<string, Cartao[]>, excluidos: { id_origem: st
     if (t.startsWith('INSERT INTO dspd_bm.stg_card')) {
       const ids = (c.valores[0] as string[]).filter((i) => excluidos.some((b) => b.id_origem === i));
       // o gravador atual (marcarVersao) fixa as marcas no SQL, não em parâmetro: a volta é a cópia com as duas marcas desligadas
-      if (marcasDaCopia(t)?.excluido_detectado === 'false' && marcasDaCopia(t)?.fora_do_recorte === 'false') voltas.push(ids);
+      const marcas = marcasDaCopia(t);
+      if (marcas === undefined) copias.naoReconhecidas += 1;
+      else copias.reconhecidas += 1;
+      if (marcas?.excluido_detectado === 'false' && marcas.fora_do_recorte === 'false') voltas.push(ids);
       return { rows: [], rowCount: ids.length };
     }
     if (t.includes('SET status = $2, finalizado_em')) return { rows: [], rowCount: 1 };
@@ -60,23 +64,27 @@ async function rodar(cards: Record<string, Cartao[]>, excluidos: { id_origem: st
   });
   const cliente = criarClienteHttp({ urlBase: servidor.url, apikey: 'chave-qa-k567-de-teste-0123456789', limitePorMinuto: 1000, timeoutMs: 2000 }, { dormir: () => Promise.resolve() });
   const r = await varrerPresenca({ cliente, pool: bd.pool, S, quadros, hostBase: 'bm.exemplo.test', agora: () => new Date('2026-11-22T12:00:00Z') });
-  return { r, voltas };
+  return { r, voltas, copias };
 }
 
 describe('qa.k567-l2: fronteiras da volta (CA K-567 L2)', () => {
   it('qa.k567-l2.visto nos dois quadros: o do quadro gravado vence, restaura e não conta como outro quadro', async () => {
-    const { r, voltas } = await rodar({ '35|active': [card(2)], '36|active': [card(2)] }, [{ id_origem: '2', quadro_id: '35' }], [35, 36]);
+    const { r, voltas, copias } = await rodar({ '35|active': [card(2)], '36|active': [card(2)] }, [{ id_origem: '2', quadro_id: '35' }], [35, 36]);
     expect(r.reaparecidos).toEqual({ restaurados: 1, outroQuadro: 0 });
+    expect(copias).toEqual({ reconhecidas: 1, naoReconhecidas: 0 });
     expect(voltas).toEqual([['2']]);
   });
   it('qa.k567-l2.card visto só em estado archived do próprio quadro também volta (ver o card é prova positiva)', async () => {
-    const { r } = await rodar({ '35|active': [card(1)], '35|archived': [card(2)] }, [{ id_origem: '2', quadro_id: '35' }], [35]);
+    const { r, copias } = await rodar({ '35|active': [card(1)], '35|archived': [card(2)] }, [{ id_origem: '2', quadro_id: '35' }], [35]);
     expect(r.reaparecidos.restaurados).toBe(1);
+    expect(copias.naoReconhecidas).toBe(0);
+    expect(copias.reconhecidas).toBeGreaterThan(0);
   });
   it('qa.k567-l2.leitura do quadro do card falhou (500 em todos os estados) e outro quadro o vê: só conta, nada restaura nem marca', async () => {
-    const { r, voltas } = await rodar({ '36|active': [card(2)] }, [{ id_origem: '2', quadro_id: '35' }], [35, 36], { '35|active': 500, '35|archived': 500, '35|discarded': 500 });
+    const { r, voltas, copias } = await rodar({ '36|active': [card(2)] }, [{ id_origem: '2', quadro_id: '35' }], [35, 36], { '35|active': 500, '35|archived': 500, '35|discarded': 500 });
     expect(r.estado).toBe('parcial');
     expect(r.reaparecidos).toEqual({ restaurados: 0, outroQuadro: 1 });
+    expect(copias).toEqual({ reconhecidas: 0, naoReconhecidas: 0 });
     expect(voltas).toEqual([]);
     expect(r.excluidos.marcados).toBe(0);
   });

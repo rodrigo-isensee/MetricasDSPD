@@ -56,13 +56,13 @@ describe('projetarAcelerato (F2)', () => {
 
     it('hash igual ao do último sucesso: projeta', async () => {
       const d = rodar({ natureza_sha256: hashDe(LIDAS) });
-      expect((await projetarAcelerato(d.pool, S, () => AGORA)).coletaId).toBe(77);
+      expect((await projetarAcelerato(d.pool, S, () => AGORA, 'producao')).coletaId).toBe(77);
     });
 
     it('lista editada entre a coleta e a projeção (rótulo trocado): recusa com lista-sobrescrita, só o nome da chave, sem gravar nada', async () => {
       const editada = [{ codigo: 'PFX-I', rotulo: 'requisicao' }, { codigo: 'PFX-R', rotulo: 'incidente' }, { codigo: 'PFX-X', rotulo: 'outro' }];
       const d = rodar({ natureza_sha256: hashDe(LIDAS) }, editada);
-      const erro = await projetarAcelerato(d.pool, S, () => AGORA).catch((e: unknown) => e);
+      const erro = await projetarAcelerato(d.pool, S, () => AGORA, 'producao').catch((e: unknown) => e);
       expect(erro).toMatchObject({ codigo: 'lista-sobrescrita', coluna: 'natureza_sha256' });
       expect(JSON.stringify(erro)).not.toContain('PFX');
       expect(d.chamadas.some((x) => /INSERT|UPDATE|DELETE/.test(x.texto))).toBe(false);
@@ -75,19 +75,19 @@ describe('projetarAcelerato (F2)', () => {
       const d = rodar(parametros, editada);
       await expect(projetarAcelerato(d.pool, S, () => AGORA, 'homologacao')).rejects.toMatchObject({ codigo: 'lista-sobrescrita', coluna: 'natureza_sha256' });
       expect(d.chamadas.some((x) => /INSERT|UPDATE|DELETE/.test(x.texto))).toBe(false);
-      expect((await projetarAcelerato(rodar(parametros, editada).pool, S, () => AGORA)).coletaId).toBe(77);
+      expect((await projetarAcelerato(rodar(parametros, editada).pool, S, () => AGORA, 'producao')).coletaId).toBe(77);
       expect((await projetarAcelerato(rodar(parametros).pool, S, () => AGORA, 'homologacao')).coletaId).toBe(77);
     });
 
     it('sem natureza_sha256 no último sucesso (primeira coleta após o deploy) ou sem último sucesso: não confere e projeta', async () => {
-      expect((await projetarAcelerato(rodar({ recorte_sha256: 'x' }).pool, S, () => AGORA)).coletaId).toBe(77);
-      expect((await projetarAcelerato(rodar(undefined).pool, S, () => AGORA)).coletaId).toBe(77);
+      expect((await projetarAcelerato(rodar({ recorte_sha256: 'x' }).pool, S, () => AGORA, 'producao')).coletaId).toBe(77);
+      expect((await projetarAcelerato(rodar(undefined).pool, S, () => AGORA, 'producao')).coletaId).toBe(77);
     });
   });
 
   it('sem versão do staging pendente: nada é gravado e não há ctl_coleta de projeção', async () => {
     const d = montar({ pendentes: [], semPendencia: true });
-    const r = await projetarAcelerato(d.pool, S, () => AGORA);
+    const r = await projetarAcelerato(d.pool, S, () => AGORA, 'producao');
     expect(r).toEqual({ coletaId: null, versoes: 0, chamados: 0, etapas: 0, semIntervalo: 0, contagens: {} });
     expect(d.chamadas.some((x) => /INSERT|UPDATE|DELETE/.test(x.texto.replace('BEGIN', '')))).toBe(false);
     expect(d.chamadas.map((x) => x.texto)).toContain('COMMIT');
@@ -98,7 +98,7 @@ describe('projetarAcelerato (F2)', () => {
       pendentes: [[stg(10, '1', {}), stg(11, '1', { status: 'Concluído', com_agente: false }), stg(12, '2', { data_pronto: null, prioridade: 'DHO - ALTA' })]],
       etapas: [etapaStg('1', '5', 'Pendente', 7200), etapaStg('1', '6', 'Em Atendimento N2', 3600), etapaStg('2', '5', 'Pendente', 900)],
     });
-    const r = await projetarAcelerato(d.pool, S, () => AGORA);
+    const r = await projetarAcelerato(d.pool, S, () => AGORA, 'producao');
     expect(r).toMatchObject({ coletaId: 77, versoes: 3, chamados: 2, etapas: 2, semIntervalo: 0 });
     expect(r.contagens).toMatchObject({ sem_agente: 1, prioridade_fora_da_escala_p: 1 });
     const v = com(d, 'INSERT INTO dspd_ac.dim_chamado_versao')[0]!;
@@ -121,7 +121,7 @@ describe('projetarAcelerato (F2)', () => {
 
   it('Q-099-5b: primeiro_atendimento_em segue para a versão e para a vigente, com o instante do primeiro comentário (nulo sem comentário)', async () => {
     const d = montar({ pendentes: [[stg(10, '1', { data_primeiro_comentario: '2026-09-01 09:20:00' }), stg(11, '2', { data_primeiro_comentario: null })]] });
-    await projetarAcelerato(d.pool, S, () => AGORA);
+    await projetarAcelerato(d.pool, S, () => AGORA, 'producao');
     for (const trecho of ['INSERT INTO dspd_ac.dim_chamado_versao', 'INSERT INTO dspd_ac.dim_chamado ']) {
       const q = com(d, trecho)[0]!;
       const colunas = /\(([^)]*)\) VALUES/.exec(q.texto)![1]!.split(',').map((x) => x.trim());
@@ -138,14 +138,14 @@ describe('projetarAcelerato (F2)', () => {
       pendentes: [[stg(20, '3', { data_pronto: null }), stg(21, '4', { lixeira: true }), stg(22, '5', {}, { fora: true }), stg(23, '5', {}, { ausente: true })]],
       etapas: ['3', '4', '5'].map((c) => etapaStg(c, '9', 'Pendente', 3600)),
     });
-    const r = await projetarAcelerato(d.pool, S, () => AGORA);
+    const r = await projetarAcelerato(d.pool, S, () => AGORA, 'producao');
     expect(r).toMatchObject({ versoes: 4, chamados: 3, etapas: 0 });
     expect(com(d, 'INSERT INTO dspd_ac.fato_etapa_chamado')).toHaveLength(0);
   });
 
   it('etapa cujo total não cabe na busca é contada em projecao_etapa_sem_intervalo', async () => {
     const d = montar({ pendentes: [[stg(30, '6', {})]], etapas: [etapaStg('6', '1', 'Pendente', 1e15)] });
-    const r = await projetarAcelerato(d.pool, S, () => AGORA);
+    const r = await projetarAcelerato(d.pool, S, () => AGORA, 'producao');
     expect(r).toMatchObject({ etapas: 0, semIntervalo: 1 });
     expect(com(d, 'INSERT INTO dspd_ac.ctl_coleta_contagem').map((x) => x.valores[1])).toContain('projecao_etapa_sem_intervalo');
   });
@@ -153,7 +153,7 @@ describe('projetarAcelerato (F2)', () => {
   it('vários lotes: continua do último stg_sk até acabar', async () => {
     const l1 = Array.from({ length: TAMANHO_LOTE }, (_, i) => stg(100 + i, String(1000 + i), {}));
     const d = montar({ pendentes: [l1, [stg(5000, '2000', {})]] });
-    const r = await projetarAcelerato(d.pool, S, () => AGORA);
+    const r = await projetarAcelerato(d.pool, S, () => AGORA, 'producao');
     expect(r.versoes).toBe(TAMANHO_LOTE + 1);
     const consultas = com(d, 'FROM dspd_ac.stg_chamado s').filter((x) => !x.texto.startsWith('SELECT 1'));
     expect(consultas.map((x) => x.valores[0])).toEqual(['0', String(100 + TAMANHO_LOTE - 1), '5000']);
@@ -163,7 +163,7 @@ describe('projetarAcelerato (F2)', () => {
     const SUST = acelerato.CALENDARIO_SUSTENTACAO_PADRAO;
     const rodar = async (versaoD7: boolean) => {
       const d = montar({ pendentes: [[stg(40, '7', {})]], etapas: [etapaStg('7', '1', 'Pendente', 16 * 3600)], versaoD7 });
-      await projetarAcelerato(d.pool, S, () => AGORA);
+      await projetarAcelerato(d.pool, S, () => AGORA, 'producao');
       const [, , entrada, saida] = com(d, 'INSERT INTO dspd_ac.fato_etapa_chamado')[0]!.valores as string[];
       const gate = d.chamadas.filter((x) => x.texto.includes('ref_versao_criterio'));
       expect(gate).toHaveLength(1); // uma vez por rodada
@@ -179,7 +179,7 @@ describe('projetarAcelerato (F2)', () => {
 
   it('falha no meio desfaz tudo (ROLLBACK) e propaga', async () => {
     const d = criarDublePg((q) => (q.texto.includes('INSERT INTO dspd_ac.dim_chamado_versao') ? new Error('falhou') : q.texto.includes("campo = 'natureza_prefixo'") ? [{ codigo: 'PFX-I', rotulo: 'incidente' }] : q.texto.startsWith('SELECT 1 FROM') ? [{ x: 1 }] : q.texto.includes('INSERT INTO dspd_ac.ctl_coleta ') ? [{ coleta_id: '1' }] : q.texto.includes('FROM dspd_ac.stg_chamado s') ? [stg(1, '1', {})] : []));
-    await expect(projetarAcelerato(d.pool, S, () => AGORA)).rejects.toThrow('falhou');
+    await expect(projetarAcelerato(d.pool, S, () => AGORA, 'producao')).rejects.toThrow('falhou');
     expect(d.chamadas.map((x) => x.texto)).toContain('ROLLBACK');
   });
 });
@@ -214,7 +214,7 @@ describe('fluxo do chamado (pedido 099, D1 1a)', () => {
       pendentes: [[stg(10, '1', { com_agente: false }), stg(11, '1', { com_agente: false })]],
       etapas: [etapaStg('1', '5', 'Pendente', 60, 'SSVO'), etapaStg('1', '6', 'Em Atendimento N2', 60, 'PROC')],
     });
-    const r = await projetarAcelerato(d.pool, S, () => AGORA);
+    const r = await projetarAcelerato(d.pool, S, () => AGORA, 'producao');
     expect(r).toMatchObject({ versoes: 2, chamados: 1 });
     expect(r.contagens).toMatchObject({ fluxo_multiplo: 1, sem_agente: 1 });
   });
@@ -224,7 +224,7 @@ describe('fluxo do chamado (pedido 099, D1 1a)', () => {
       etapas: [etapaStg('1', '5', 'Pendente', 60, 'SSVO'), etapaStg('1', '6', 'Em Atendimento N2', 60, 'SSVO'),
         etapaStg('2', '5', 'Pendente', 60, 'SSVO'), etapaStg('2', '6', 'Em Atendimento N2', 60, 'PROC')],
     });
-    const r = await projetarAcelerato(d.pool, S, () => AGORA);
+    const r = await projetarAcelerato(d.pool, S, () => AGORA, 'producao');
     expect(r.contagens).toMatchObject({ fluxo_multiplo: 1 });
     const dim = com(d, 'INSERT INTO dspd_ac.dim_chamado ')[0]!;
     const cols = /\(([^)]*)\) VALUES/.exec(dim.texto)![1]!.split(',').map((x) => x.trim());

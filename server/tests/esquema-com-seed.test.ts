@@ -70,7 +70,7 @@ describe('Acelerato recusa esquema com seed', () => {
   });
   it('projeção: recusa dentro da transação, sem escrever', async () => {
     const { pool, chamadas } = comSeed();
-    await expect(projetarAcelerato(pool, S, agora)).rejects.toMatchObject({ codigo: 'esquema-com-seed' });
+    await expect(projetarAcelerato(pool, S, agora, 'producao')).rejects.toMatchObject({ codigo: 'esquema-com-seed' });
     expect(chamadas.some(eTrava)).toBe(true);
     expect(escritas(chamadas)).toHaveLength(0);
     expect(chamadas.at(-1)!.texto).toBe('ROLLBACK');
