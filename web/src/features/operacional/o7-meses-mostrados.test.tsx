@@ -1,4 +1,5 @@
 import { screen, waitFor, within } from '@testing-library/react'
+import { metaMensalDoDado } from './o7-meta-fixture'
 import { describe, expect, it } from 'vitest'
 import { renderizarApp } from '@/test/helpers'
 import { COMUM, FonteFixa, J } from '@/features/painel/testes/fonteFixa'
@@ -29,6 +30,7 @@ const leituraDoO7 = async (acima: boolean) => {
         base: { n: 6, unidade: 'cards', janela: J },
         mesesExibidos: 6,
         totais: { entrou: 5, saiu: 1 },
+        metaMensal: metaMensalDoDado([tipo(acima)]),
         porTipo: [tipo(acima)],
       },
     }),

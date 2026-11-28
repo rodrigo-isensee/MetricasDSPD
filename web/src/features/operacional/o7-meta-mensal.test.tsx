@@ -1,4 +1,5 @@
 import { screen, waitFor, within } from '@testing-library/react'
+import { metaMensalDoDado } from './o7-meta-fixture'
 import { describe, expect, it } from 'vitest'
 import { renderizarCartao } from '@/test/helpers'
 import { COMUM, FILTROS_FLUXO, FonteFixa, J } from '@/features/painel/testes/fonteFixa'
@@ -28,6 +29,7 @@ const montar = async (
         base: { n: 30, unidade: 'cards', janela: J },
         mesesExibidos,
         totais,
+        metaMensal: metaMensalDoDado(porTipo as never),
         porTipo,
       },
     }),
@@ -165,5 +167,27 @@ describe('O7 meta mensal (K-797)', () => {
     )
     expect(within(el).getByTestId('o7-leitura-meta')).not.toHaveTextContent(/acima da saída/)
     expect(within(el).queryByText(/Meta cumprida em/)).not.toBeInTheDocument()
+  })
+
+  it('K-872 L2: sem metaMensal (servidor antigo), o cartão não mostra a meta mensal nem refaz a regra', async () => {
+    renderizarCartao(<CartaoO7 filtros={FILTROS_FLUXO} />, {
+      fonte: new FonteFixa({
+        O7: {
+          ...COMUM,
+          base: { n: 30, unidade: 'cards', janela: J },
+          mesesExibidos: 1,
+          totais: { entrou: 5, saiu: 1 },
+          porTipo: [tipo('Melhoria', [mes('2026-09', 5, 1)], 5, 1)],
+        },
+      }),
+    })
+    const el = await screen.findByTestId('metrica-O7')
+    await waitFor(() => expect(el).toHaveAttribute('data-estado', 'ok'), {
+      timeout: limiteEspera(4000),
+    })
+    expect(within(el).queryByTestId('o7-leitura-meta')).not.toBeInTheDocument()
+    expect(within(el).queryByRole('table', { name: /Meta do O7 em cada mês/ })).toBeNull()
+    expect(el).not.toHaveTextContent(/Meta cumprida|A meta é por mês/)
+    expect(within(el).getByRole('table', { name: /Entrada e saída por tipo/ })).toBeInTheDocument()
   })
 })
