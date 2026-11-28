@@ -101,7 +101,7 @@ const NOTAS_OPERACIONAL_BASE: Record<
   O15: {
     oQueE: 'Distribuição dos bugs pela fase em que foram detectados.',
     comoSeCalcula:
-      'Cada bug entra na fase em que estava a demanda quando o bug foi aberto (a fase é a coluna do quadro). Contenção: dos bugs, quantos foram achados antes da homologação (a etapa em que o negócio valida antes de ir para produção). Escape: dos bugs, quantos foram achados já em produção. Fase com menos de 20 bugs não mostra contagem.',
+      'Cada bug entra na fase em que estava a demanda quando o bug foi aberto (a fase é a coluna do quadro). Contenção: dos bugs, quantos foram achados antes da homologação (a etapa em que o negócio valida antes de ir para produção). Escape: dos bugs, quantos foram achados já em produção. Fase com menos de 20 bugs mostra a contagem com o aviso de amostra pequena.',
     comoLer:
       'Olhe onde os bugs aparecem, mais do que quantos são: quanto mais cedo achamos, mais barato é corrigir. Muitos bugs achados cedo é bom sinal, porque a detecção funciona. A meta é subir a contenção e baixar o escape.',
     meta: 'Elevar a contenção e reduzir o escape; não há meta sobre o volume de bugs internos.',

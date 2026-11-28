@@ -422,7 +422,7 @@ describe('O15 fase de detecção com dado real (CA-1 a CA-11)', () => {
   it('CA-4, CA-5 e CA-7: todas nulas com base', async () => {
     const el = await abrir(mk([null, null, null, null, null], 12, 0))
     expect(el).toHaveTextContent(
-      'Percentuais indisponíveis: 12 de 20 bugs mínimos. Nenhuma fase chegou a 20 bugs, por isso o gráfico não mostra contagens.',
+      'Percentuais indisponíveis: amostra pequena, 12 bugs. Nenhuma fase chegou a 20 bugs, por isso o gráfico não mostra contagens.',
     )
     expect(el).not.toHaveTextContent('As contagens por fase estão no gráfico')
     await userEvent.click(within(el).getByRole('button', { name: 'Ver como tabela' }))
@@ -435,7 +435,7 @@ describe('O15 fase de detecção com dado real (CA-1 a CA-11)', () => {
       '1 de 1 bug do período ficou fora desta conta: não tem fase de detecção na base. O O15 conta só bugs ligados a um card da demanda;',
     )
     expect(el).toHaveTextContent(
-      'Percentuais indisponíveis: 0 de 20 bugs mínimos. Nenhum bug com fase de detecção no período.',
+      'Percentuais indisponíveis: amostra pequena, 0 bugs. Nenhum bug com fase de detecção no período.',
     )
   })
   it('K-365: base.n = 0 e sem bug fora segue no estado vazio, sem a nota', async () => {
@@ -456,9 +456,9 @@ describe('O15 fase de detecção com dado real (CA-1 a CA-11)', () => {
   })
   it('CA-6, CA-8 e CA-9: parte nula mantém gráfico com traço e lista a fase', async () => {
     const el = await abrir(mk([25, null, 22, null, 21], 90, 0))
-    expect(el).toHaveTextContent('Fases com menos de 20 bugs aparecem sem contagem (—).')
+    expect(el).toHaveTextContent('Fases sem contagem publicada aparecem sem número (—).')
     expect(within(el).getByTestId('o15-fases-sem-contagem')).toHaveTextContent(
-      'Fases sem contagem (menos de 20 bugs cada): Revisão de código e Homologação do negócio.',
+      'Fases sem contagem publicada: Revisão de código e Homologação do negócio.',
     )
     await userEvent.click(within(el).getByRole('button', { name: 'Ver como tabela' }))
     const linhas = within(el).getAllByRole('row').slice(1)
@@ -468,7 +468,7 @@ describe('O15 fase de detecção com dado real (CA-1 a CA-11)', () => {
   it('CA-8: singular com uma fase nula', async () => {
     const el = await abrir(mk([25, null, 22, 20, 21], 90, 0))
     expect(within(el).getByTestId('o15-fases-sem-contagem')).toHaveTextContent(
-      'Fase sem contagem (menos de 20 bugs): Revisão de código.',
+      'Fase sem contagem publicada: Revisão de código.',
     )
   })
   it('CA-10 e CA-11: sem fase nula, sem linha nem frase; números mantidos', async () => {

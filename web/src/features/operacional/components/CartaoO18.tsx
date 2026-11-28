@@ -1,7 +1,8 @@
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { Barras } from '@/components/charts'
-import { CartaoMetrica, NumeroGrande, useCartaoVisivel } from '@/components/ui'
+import { CartaoMetrica, NumeroGrande, SeloAmostraPequena, useCartaoVisivel } from '@/components/ui'
 import { useMetrica } from '@/data'
+import { contagemDaAmostra } from '@/components/ui/BadgeBase'
 import { fmtDataCurta, fmtInteiro, fmtMes, fmtNumero, plural } from '@/lib/formatar'
 import { NOTAS_OPERACIONAL } from '../notas'
 import { propsCartao, textoTaxa } from '@/features/painel/propsCartao'
@@ -12,8 +13,24 @@ export function CartaoO18({ filtros }: { filtros: FiltrosFluxo }) {
   const q = useMetrica('O18', filtros)
   const d = q.dados
   const t = d?.totais
-  const dens = (e: { status: 'ok' | 'insuficiente'; n: number; valor?: number }) =>
-    e.status === 'ok' && e.valor !== undefined ? fmtNumero(e.valor, 2) : 'indisponível'
+  // Regra 4a: de 1 a 19 cards o envelope "insuficiente" traz o valor; a tela o mostra com o selo e o n.
+  type Dens = { status: 'ok' | 'insuficiente'; n: number; valor?: number }
+  const dens = (e: Dens) => (e.valor !== undefined ? fmtNumero(e.valor, 2) : 'indisponível')
+  const selo = (e: Dens) =>
+    e.status === 'insuficiente' &&
+    e.valor !== undefined && <SeloAmostraPequena n={e.n} unidade={d?.base.unidade} />
+  // Sem valor (1 a 19 cards, sem irmão): o aviso diz o porquê, com o n, e o texto completo não lê "bugs por card".
+  const semValor = (e: Dens, testid: string) =>
+    e.status === 'insuficiente' &&
+    e.valor === undefined && (
+      <p className="text-xs text-texto-2" data-testid={testid}>
+        Sem valor: amostra pequena, {contagemDaAmostra(e.n, d?.base.unidade)}.
+      </p>
+    )
+  const textoDens = (rotulo: string, e: Dens) =>
+    e.valor !== undefined
+      ? `${rotulo}: ${dens(e)} bugs por card`
+      : `${rotulo}: indisponível, amostra pequena`
   // Bugs do período que o cálculo não põe em nenhum mês (W5-12 D6): dizer quantos e por quê.
   const partesForaTodas: [number, string, string][] = [
     [
@@ -38,14 +55,14 @@ export function CartaoO18({ filtros }: { filtros: FiltrosFluxo }) {
     .filter(([n]) => n > 0)
     .map(([n, um, varios]) => fmtInteiro(n) + ' ' + (n === 1 ? um : varios))
   const fechados = d ? [...d.meses].reverse().filter((m) => !m.emAndamento && !m.emApuracaoAte) : []
-  const fechado = fechados.find((m) => m.taxaLimpa.status === 'ok')
+  const fechado = fechados.find((m) => m.taxaLimpa.pct !== undefined)
   // O rótulo "último mês fechado" só vale quando o mês mostrado é de fato o último fechado;
-  // se esse tinha menos de 20 entregas e o cartão recuou, o mês aparece sem o rótulo.
+  // se esse não tinha percentual e o cartão recuou, o mês aparece sem o rótulo.
   const ehUltimoFechado = fechado !== undefined && fechado.mes === fechados[0]?.mes
   const leitura =
     d && t
       ? fechado
-        ? `Em ${fmtMes(fechado.mes)}${ehUltimoFechado ? ' (último mês fechado)' : ''}, ${textoTaxa(fechado.taxaLimpa)} das entregas saíram sem bug.${fechado.densidadeGeral.status === 'ok' && fechado.densidadeAfetados.status === 'ok' ? ` A densidade foi de ${fmtNumero(fechado.densidadeGeral.valor, 2)} bug por card; entre os cards com bug, ${fmtNumero(fechado.densidadeAfetados.valor, 2)}.` : ''}`
+        ? `Em ${fmtMes(fechado.mes)}${ehUltimoFechado ? ' (último mês fechado)' : ''}, ${textoTaxa(fechado.taxaLimpa)} das entregas saíram sem bug.${fechado.densidadeGeral.valor !== undefined && fechado.densidadeAfetados.valor !== undefined ? ` A densidade foi de ${fmtNumero(fechado.densidadeGeral.valor, 2)} bug por card; entre os cards com bug, ${fmtNumero(fechado.densidadeAfetados.valor, 2)}${fechado.densidadeAfetados.status === 'ok' && fechado.densidadeGeral.status === 'ok' ? '' : ' (amostra pequena)'}.` : ''}`
         : `No período, ${fmtInteiro(t.comBug)} de ${fmtInteiro(t.entregues)} cards entregues tiveram bug vinculado.`
       : undefined
   return (
@@ -57,28 +74,41 @@ export function CartaoO18({ filtros }: { filtros: FiltrosFluxo }) {
       {d && t && (
         <div className="flex flex-col gap-4">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <NumeroGrande
-              data-testid="o18-taxa-limpa"
-              valor={textoTaxa(t.taxaLimpa)}
-              rotulo={
-                t.taxaLimpa.status === 'ok'
-                  ? 'taxa de entrega limpa'
-                  : 'cards (taxa só com 20 cards)'
-              }
-              textoCompleto={`Taxa de entrega limpa: ${textoTaxa(t.taxaLimpa)}`}
-            />
-            <NumeroGrande
-              data-testid="o18-dens-geral"
-              valor={dens(t.densidadeGeral)}
-              rotulo="bugs por card, no geral"
-              textoCompleto={`Densidade geral: ${dens(t.densidadeGeral)} bugs por card`}
-            />
-            <NumeroGrande
-              data-testid="o18-dens-afetados"
-              valor={dens(t.densidadeAfetados)}
-              rotulo="bugs por card, entre os afetados"
-              textoCompleto={`Densidade entre os cards afetados: ${dens(t.densidadeAfetados)} bugs por card`}
-            />
+            <div className="flex flex-col gap-1">
+              <NumeroGrande
+                data-testid="o18-taxa-limpa"
+                valor={textoTaxa(t.taxaLimpa)}
+                rotulo={
+                  t.taxaLimpa.pct !== undefined
+                    ? 'taxa de entrega limpa'
+                    : 'cards entregues (sem percentual: poucos cards)'
+                }
+                textoCompleto={`Taxa de entrega limpa: ${textoTaxa(t.taxaLimpa)}`}
+              />
+              {t.taxaLimpa.status === 'insuficiente' && t.taxaLimpa.pct !== undefined && (
+                <SeloAmostraPequena n={t.taxaLimpa.n} unidade={d.base.unidade} />
+              )}
+            </div>
+            <div className="flex flex-col gap-1">
+              <NumeroGrande
+                data-testid="o18-dens-geral"
+                valor={dens(t.densidadeGeral)}
+                rotulo="bugs por card, no geral"
+                textoCompleto={textoDens('Densidade geral', t.densidadeGeral)}
+              />
+              {selo(t.densidadeGeral)}
+              {semValor(t.densidadeGeral, 'o18-dens-geral-aviso')}
+            </div>
+            <div className="flex flex-col gap-1">
+              <NumeroGrande
+                data-testid="o18-dens-afetados"
+                valor={dens(t.densidadeAfetados)}
+                rotulo="bugs por card, entre os afetados"
+                textoCompleto={textoDens('Densidade entre os cards afetados', t.densidadeAfetados)}
+              />
+              {selo(t.densidadeAfetados)}
+              {semValor(t.densidadeAfetados, 'o18-dens-afetados-aviso')}
+            </div>
           </div>
           {foraDasBarras > 0 && (
             <p className="text-sm text-texto-2" data-testid="o18-bugs-fora">
@@ -100,7 +130,7 @@ export function CartaoO18({ filtros }: { filtros: FiltrosFluxo }) {
               valores: {
                 semBug: m.semBug,
                 comBug: m.comBug,
-                densidade: m.densidadeGeral.status === 'ok' ? m.densidadeGeral.valor : null,
+                densidade: m.densidadeGeral.valor ?? null,
               },
             }))}
             series={[
