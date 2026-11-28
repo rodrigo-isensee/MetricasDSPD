@@ -568,7 +568,7 @@ describe('K-567 L3b: card movido (6a) e quadro retirado (29a)', () => {
     expect(r.excluidos).toEqual({ candidatos: 2, marcados: 1, guardaDeMassa: false, adiadosPorLeituraIncompleta: false });
     expect(r.foraDoRecorte).toMatchObject({ movidos: 1, marcados: 1, quadroRetirado: 0, conferenciaFalhou: false });
     // [coleta, entidade, lidos, inseridos, ja_existentes, falhas]
-    expect(bd.contagens.find((c) => c[1] === 'varredura_excluido_detectado')).toEqual([77, 'varredura_excluido_detectado', 2, 1, 0, 0]);
+    expect(bd.contagens.find((c) => c[1] === 'varredura_excluido_detectado')).toEqual([77, 'varredura_excluido_detectado', 1, 1, 0, 0]);
     expect(bd.contagens.find((c) => c[1] === 'varredura_fora_do_recorte')).toEqual([77, 'varredura_fora_do_recorte', 1, 1, 0, 0]);
     // os dois saíram da contagem da base na reconciliação
     expect(bd.reconciliacoes[0]!.slice(2, 5)).toEqual(['cards_no_recorte', 8, 8]);
@@ -581,7 +581,7 @@ describe('K-567 L3b: card movido (6a) e quadro retirado (29a)', () => {
     expect(bd.marcas).toEqual([{ tipo: 'excluido', ids: ['10'], quadros: [null] }]);
     expect(r.foraDoRecorte.movidos).toBe(0);
     expect(r.excluidos.marcados).toBe(1);
-    expect(bd.contagens.find((c) => c[1] === 'varredura_excluido_detectado')).toEqual([77, 'varredura_excluido_detectado', 2, 1, 0, 0]);
+    expect(bd.contagens.find((c) => c[1] === 'varredura_excluido_detectado')).toEqual([77, 'varredura_excluido_detectado', 1, 1, 0, 0]);
     expect(conferencias(servidor).length).toBeGreaterThan(0);
   });
 
@@ -613,6 +613,36 @@ describe('K-567 L3b: card movido (6a) e quadro retirado (29a)', () => {
     expect(bd.falhas.some((f) => f[1] === 'varredura_conferencia')).toBe(true);
     // lidos, inseridos, ja_existentes, falhas: os candidatos ficam como falha
     expect(bd.contagens.find((c) => c[1] === 'varredura_excluido_detectado')).toEqual([77, 'varredura_excluido_detectado', 2, 0, 0, 2]);
+    // K-646: a guarda !conferenciaFalhou do 29a: o quadro retirado nem é calculado (sem contagem por quadro, sem total) quando a conferência falhou
+    expect(r.foraDoRecorte.quadroRetiradoPorQuadro).toEqual({});
+    expect(bd.contagens.find((c) => c[1] === 'varredura_quadro_retirado')).toEqual([77, 'varredura_quadro_retirado', 0, 0, 0, 0]);
+    expect(bd.contagens.some((c) => String(c[1]).startsWith('varredura_quadro_retirado_'))).toBe(false);
+  });
+
+  it('K-645: erro que não é do BusinessMap na conferência (programação) não vira falha de conferência: fecha como erro-interno, sem marca, e sobe', async () => {
+    const { bd, deps } = await montar({ '35|active': ativos }, { base: dez });
+    const real = deps.cliente;
+    const cliente = {
+      get: (caminho: string, opcoes?: { consulta?: Record<string, string | number> }) =>
+        opcoes?.consulta?.card_ids !== undefined ? Promise.reject(new TypeError('bug-sensivel')) : real.get(caminho, opcoes),
+    } as unknown as DepsVarredura['cliente'];
+    await expect(varrerPresenca({ ...deps, cliente })).rejects.toThrow('bug-sensivel');
+    expect(bd.marcas).toEqual([]);
+    expect(bd.falhas.some((f) => f[1] === 'varredura_conferencia')).toBe(false);
+    expect(bd.contagens.some((c) => c[1] === 'varredura_excluido_detectado')).toBe(false);
+    expect(bd.fechamentos).toHaveLength(1);
+    expect(bd.fechamentos[0]!.map(String).join('|')).toContain('desconhecido: erro-interno');
+  });
+
+  it('K-647: varredura_excluido_detectado fecha: lidos = inseridos + já existentes + falhas, com card movido e achado na lista entre os candidatos', async () => {
+    const { bd, deps } = await montar({ '35|active': ativos.slice(0, 7), 'card_ids|active': [card(8, { board_id: 35 }), card(9, { board_id: 99 })] }, { base: dez });
+    const r = await varrerPresenca({ ...deps, limiteMassaPercentual: 100 });
+    expect(r.excluidos.candidatos).toBe(3);
+    const c = bd.contagens.find((x) => x[1] === 'varredura_excluido_detectado')!;
+    const [lidos, inseridos, jaExistentes, falhas] = [c[2], c[3], c[4], c[5]] as number[];
+    expect(lidos).toBe(inseridos! + jaExistentes! + falhas!);
+    expect(c).toEqual([77, 'varredura_excluido_detectado', 1, 1, 0, 0]);
+    expect(bd.contagens.find((x) => x[1] === 'varredura_fora_do_recorte')).toEqual([77, 'varredura_fora_do_recorte', 1, 1, 0, 0]);
   });
 
   it.each([
