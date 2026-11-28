@@ -6,6 +6,10 @@ import { DOMINIO_DA_SIGLA, NOME_FONTE, SIGLA_FONTE } from '@/features/coleta/fon
 import { MudancasCriterio } from './MudancasCriterio'
 import { PainelFonte } from './PainelFonte'
 
+/** Mesmo desenho das abas locais (`SeletorLocal`): sublinhado e fundo de acento só na ativa (P12 do K-074). */
+const ABA =
+  'alvo -mb-px rounded-t-md border-b-2 border-transparent px-3 py-1.5 text-sm text-texto-2 hover:bg-superficie-2 data-[state=active]:border-acento data-[state=active]:bg-acento-fundo data-[state=active]:font-semibold data-[state=active]:text-texto'
+
 const FONTES: readonly Dominio[] = ['businessmap', 'acelerato']
 
 /** Terceira aba: a pesquisa de percepção não tem coleta, só critérios de cálculo (T2.6). */
@@ -53,20 +57,16 @@ export default function DadosPage() {
         onValueChange={trocar}
         className="flex flex-col gap-3"
       >
-        <Tabs.List aria-label="Fonte de dados" className="flex flex-wrap gap-1">
+        <Tabs.List
+          aria-label="Fonte de dados"
+          className="flex flex-wrap gap-1 border-b border-borda"
+        >
           {FONTES.map((d) => (
-            <Tabs.Trigger
-              key={d}
-              value={SIGLA_FONTE[d]}
-              className="alvo rounded-md border border-borda-controle bg-superficie px-4 py-2 text-sm font-medium data-[state=active]:border-acento data-[state=active]:bg-acento data-[state=active]:font-semibold data-[state=active]:text-acento-texto"
-            >
+            <Tabs.Trigger key={d} value={SIGLA_FONTE[d]} className={ABA}>
               {NOME_FONTE[d]}
             </Tabs.Trigger>
           ))}
-          <Tabs.Trigger
-            value={SIGLA_PESQUISA}
-            className="alvo rounded-md border border-borda-controle bg-superficie px-4 py-2 text-sm font-medium data-[state=active]:border-acento data-[state=active]:bg-acento data-[state=active]:font-semibold data-[state=active]:text-acento-texto"
-          >
+          <Tabs.Trigger value={SIGLA_PESQUISA} className={ABA}>
             {NOME_PESQUISA}
           </Tabs.Trigger>
         </Tabs.List>

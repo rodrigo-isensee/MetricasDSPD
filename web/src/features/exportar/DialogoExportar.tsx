@@ -137,7 +137,7 @@ export function DialogoExportar({
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-40 bg-black/40" />
         <Dialog.Content
-          className="fixed inset-x-0 bottom-0 z-50 flex max-h-[90dvh] flex-col overflow-hidden rounded-t-lg border border-borda-controle bg-superficie shadow-xl lg:inset-auto lg:left-1/2 lg:top-1/2 lg:max-h-[85dvh] lg:w-[52rem] lg:-translate-x-1/2 lg:-translate-y-1/2 lg:rounded-lg"
+          className="fixed inset-x-0 bottom-0 z-50 flex max-h-[90dvh] flex-col overflow-hidden rounded-t-lg border border-borda-controle bg-superficie shadow-xl md:inset-auto md:left-1/2 md:top-1/2 md:max-h-[85dvh] md:w-[min(52rem,calc(100vw-3rem))] md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-lg"
           data-testid="dialogo-exportar"
         >
           <div className="min-h-0 flex-1 overflow-y-auto p-4" data-testid="exportar-corpo">

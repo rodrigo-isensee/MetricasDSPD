@@ -1,3 +1,4 @@
+import { AguardandoColeta } from '@/components/ui/AguardandoColeta'
 import type { ReactNode } from 'react'
 import {
   CabecalhoPainel,
@@ -106,7 +107,7 @@ function Casca({
                 {...(base.publico ? { publico: base.publico } : {})}
               />
               {aguardando ? (
-                <div className="min-h-screen" aria-hidden="true" data-testid="aguardando-coleta" />
+                <AguardandoColeta />
               ) : (
                 <>
                   <AvisosDeContextoFontes dominios={[dominio]} />
