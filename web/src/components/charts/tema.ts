@@ -9,6 +9,21 @@ export type Padrao = 'liso' | 'listras' | 'pontos' | 'hachura' | 'cruzado' | 'co
 
 export const PADROES: readonly Padrao[] = ['liso', 'listras', 'pontos', 'hachura', 'cruzado']
 
+/**
+ * Únicas texturas com sentido no sistema (K-605 L5a): `listras` = em andamento (fora das estatísticas);
+ * `cruzado` = acima do limite. `pontos` e `hachura` valem como `liso` até os cartões saírem delas (L5b).
+ */
+export const PADROES_DEFINIDOS = ['listras', 'cruzado'] as const
+
+/** Papel de série para estado: `neutra` = parte "sem problema"; `alerta` = parte "problema" (nunca tipo, prioridade ou categoria). */
+export type PapelSerie = 'neutra' | 'alerta'
+
+export const corDoPapel = (papel: PapelSerie): string => `var(--serie-${papel})`
+
+/** Contorno de 1,5 px da série neutra (a cor sozinha tem 1,5:1 contra a superfície); o alerta não precisa. */
+export const bordaDoPapel = (papel: PapelSerie | undefined): string | undefined =>
+  papel === 'neutra' ? 'var(--serie-neutra-borda)' : undefined
+
 export const corSerie = (i: CorGrafico): string =>
   i > 10 ? `var(--tamanho-${i - 10})` : `var(--serie-${i})`
 
@@ -115,8 +130,9 @@ export const idPadrao = (p: Padrao, cor: CorGrafico, uid = ''): string =>
 export const uidSvg = (id: string): string => id.replace(/[^a-zA-Z0-9_-]/g, '_')
 
 /** Preenchimento de uma série: cor lisa ou referência ao padrão definido em <PadroesSvg />. */
-export function preenchimento(p: Padrao, cor: CorGrafico, uid = ''): string {
-  if (p === 'liso') return corSerie(cor)
+export function preenchimento(p: Padrao, cor: CorGrafico, uid = '', papel?: PapelSerie): string {
+  const base = papel ? corDoPapel(papel) : corSerie(cor)
+  if (p === 'liso' || p === 'pontos' || p === 'hachura') return base
   if (p === 'contorno') return 'transparent'
   return `url(#${idPadrao(p, cor, uid)})`
 }
