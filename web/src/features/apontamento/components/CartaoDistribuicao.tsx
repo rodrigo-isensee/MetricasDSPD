@@ -1,17 +1,15 @@
-import { useState } from 'react'
 import { ID_SEM_PROJETO } from '@metricas-dspd/contratos'
-import { alturaCompleta, Barras, maioresEDemais, ordenarPorVolume } from '@/components/charts'
+import { alturaCompleta, Barras, ordenarPorVolume } from '@/components/charts'
 import { AmostraInsuficiente, Botao, CelulaInsuficiente, TabelaDados } from '@/components/ui'
 import { fmtInteiro, fmtNumero } from '@/lib/formatar'
 import { useDadosAba } from '../dados'
-import { separarSemProjeto } from '../dezMaiores'
 import { fmtApontamentos, fmtHoras } from '../formatar'
 import {
   CARTOES,
   FRASE_MAIOR_FATIA,
   FRASE_TOPO,
   INCOMPLETO,
-  MAIORES,
+  REGIAO_PROJETOS,
   RESUMO_PROJETO,
   SUBGRUPO_SEM_COMENTARIO,
   TIPO_SEM_TIPO,
@@ -57,46 +55,38 @@ const rotuloLinha = (l: LinhaDistribuicao): string =>
       ? `${l.rotulo} (Fora dos quadros coletados)`
       : l.rotulo
 
+const UNIDADE_PROJETO = 'apontamentos de projeto'
+
+/** Base do AP-PROJETO: só os apontamentos feitos em cards de projeto, e não o total da aba (K-668, F1). */
+const apontamentosDeProjeto = (ls: readonly LinhaDistribuicao[]): number =>
+  ls.reduce((t, l) => t + l.apontamentos, 0)
+
 function Corpo({ bloco, r }: { bloco: Bloco; r: RespostaApontamento }) {
   const cfg = CFG[bloco]
   const recebidas = r.distribuicao[cfg.chave]
-  const { chaveRecorte } = useDadosAba()
-  const [verTodos, setVerTodos] = useState(false)
-  // Trocar o recorte (filtro ou Limpar filtros) devolve a lista longa ao padrão: o N mudou (118, K-724).
-  const [chaveVista, setChaveVista] = useState(chaveRecorte)
-  if (chaveVista !== chaveRecorte) {
-    setChaveVista(chaveRecorte)
-    setVerTodos(false)
-  }
-  // AP-PROJETO: a linha sem projeto sai das dez vagas e das contagens e fica fixa no fim (097, K-341, decisão 3a).
-  // AP-TIPO: a linha sem tipo no BusinessMap tem o mesmo tratamento (113, K-605 L3).
+  // AP-PROJETO: só projetos, todos, sem Outros nem Fora de projeto (K-668, F1; decisão do dono de 26/11).
+  // O filtro protege de uma resposta antiga em cache que ainda traga a linha sem projeto.
+  // AP-TIPO: a linha sem tipo no BusinessMap fica fora das barras e ganha frase própria (113, K-605 L3).
   const { projetos, semProjeto } =
     bloco === 'projeto'
-      ? separarSemProjeto(recebidas)
+      ? { projetos: recebidas.filter((l) => l.id !== ID_SEM_PROJETO), semProjeto: undefined }
       : bloco === 'tipo'
         ? {
             projetos: recebidas.filter((l) => l.id !== ID_SEM_TIPO),
             semProjeto: recebidas.find((l) => l.id === ID_SEM_TIPO),
           }
         : { projetos: recebidas, semProjeto: undefined }
-  // Padrão 10 maiores + Outros do componente de barras (111, G-1): até 12 projetos mostra todos; com 13 ou mais,
-  // os 10 maiores e a barra Outros. A mesma ordenação vale para o gráfico, a tabela e a soma dos demais.
-  const corte =
-    bloco === 'projeto' ? maioresEDemais(projetos, (l) => l.segundos, rotuloLinha) : undefined
-  const cortado = corte !== undefined && corte.demais.length > 0
-  const projetosOrdenados =
+  const projetosMostrados =
     bloco === 'projeto' ? ordenarPorVolume(projetos, (l) => l.segundos, rotuloLinha) : projetos
-  const projetosMostrados = corte && cortado && !verTodos ? corte.visiveis : projetosOrdenados
-  // A tabela de dados leva a linha sem projeto por último; o gráfico só tem projetos.
+  // A tabela de dados leva a linha sem tipo por último; o gráfico só tem as demais.
   const linhas = semProjeto ? [...projetosMostrados, semProjeto] : projetosMostrados
-  const n = r.distribuicao.base.n
+  const n = bloco === 'projeto' ? apontamentosDeProjeto(projetos) : r.distribuicao.base.n
   const incompletos = new Set(
     bloco === 'projeto' && temIncompleto(r.registroIncompleto)
       ? r.registroIncompleto.projetoIds
       : [],
   )
-  const comSelo = recebidas.filter((l) => incompletos.has(l.id))
-  const demaisIncompleto = corte !== undefined && corte.demais.some((l) => incompletos.has(l.id))
+  const comSelo = projetos.filter((l) => incompletos.has(l.id))
   const grafico = (
     <Barras
       orientacao="horizontal"
@@ -105,15 +95,11 @@ function Corpo({ bloco, r }: { bloco: Bloco; r: RespostaApontamento }) {
       formatar={(v) => fmtNumero(v, 1)}
       larguraRotulos={200}
       semLegenda
-      {...(bloco === 'projeto' && !verTodos
-        ? { agrupar: { substantivo: 'projetos', unidade: 'h' } }
-        : { altura: alturaCompleta(projetosMostrados.length) })}
-      categorias={(bloco === 'projeto' && !verTodos ? projetosOrdenados : projetosMostrados).map(
-        (l) => ({
-          rotulo: rotuloLinha(l),
-          valores: { h: l.segundos / 3600 },
-        }),
-      )}
+      altura={alturaCompleta(projetosMostrados.length)}
+      categorias={projetosMostrados.map((l) => ({
+        rotulo: rotuloLinha(l),
+        valores: { h: l.segundos / 3600 },
+      }))}
       series={[{ chave: 'h', rotulo: 'Horas apontadas', cor: 1 }]}
     />
   )
@@ -124,16 +110,11 @@ function Corpo({ bloco, r }: { bloco: Bloco; r: RespostaApontamento }) {
           {SUBGRUPO_SEM_COMENTARIO.explicacao}
         </p>
       )}
-      {cortado && (
-        <p role="status" className="text-sm text-texto-2" data-testid="projetos-mostrando">
-          {verTodos ? MAIORES.mostrandoTodos(projetos.length) : MAIORES.mostrando(projetos.length)}
-        </p>
-      )}
-      {projetosMostrados.length === 0 ? null : cortado && verTodos ? (
+      {projetosMostrados.length === 0 ? null : bloco === 'projeto' ? (
         <div
           role="region"
           tabIndex={0}
-          aria-label={MAIORES.regiao}
+          aria-label={REGIAO_PROJETOS}
           className="max-h-[360px] overflow-y-auto"
           data-testid="projetos-todos"
         >
@@ -141,27 +122,6 @@ function Corpo({ bloco, r }: { bloco: Bloco; r: RespostaApontamento }) {
         </div>
       ) : (
         grafico
-      )}
-      {cortado && !verTodos && (
-        <p className="flex flex-wrap items-center gap-2 text-sm" data-testid="projetos-demais">
-          {MAIORES.demais(
-            corte.demais.length,
-            fmtHoras(corte.demais.reduce((t, l) => t + l.segundos, 0)),
-          )}
-          {demaisIncompleto && <SeloHorasIncompletas />}
-        </p>
-      )}
-      {cortado && (
-        <div>
-          <Botao className="text-xs" onClick={() => setVerTodos((v) => !v)}>
-            {verTodos ? MAIORES.verMaiores : MAIORES.verTodos(projetos.length)}
-          </Botao>
-        </div>
-      )}
-      {semProjeto && bloco === 'projeto' && (
-        <p className="text-sm text-texto-2" data-testid="linha-sem-projeto">
-          {MAIORES.semProjeto(rotuloLinha(semProjeto), fmtHoras(semProjeto.segundos))}
-        </p>
       )}
       {semProjeto && bloco === 'tipo' && (
         <p className="text-sm text-texto-2" data-testid="linha-sem-tipo">
@@ -190,20 +150,28 @@ function Corpo({ bloco, r }: { bloco: Bloco; r: RespostaApontamento }) {
       {n < 20 && (
         <AmostraInsuficiente
           n={n}
-          unidade="apontamentos"
+          unidade={bloco === 'projeto' ? UNIDADE_PROJETO : 'apontamentos'}
           codigo={cfg.codigo}
-          oQue="Os percentuais"
+          oQue={bloco === 'projeto' ? 'As partes das horas de projeto' : 'Os percentuais'}
         />
       )}
       <TabelaDados
         codigo={`${cfg.codigo}-detalhe`}
         semSeletorLinhas={bloco === 'projeto'}
-        legenda={`${cfg.titulo}: horas, apontamentos e parte das horas; a parte só aparece com 20 apontamentos ou mais`}
+        legenda={
+          bloco === 'projeto'
+            ? `${cfg.titulo}: horas, apontamentos e parte das horas de projeto; a parte só aparece com 20 apontamentos de projeto ou mais`
+            : `${cfg.titulo}: horas, apontamentos e parte das horas; a parte só aparece com 20 apontamentos ou mais`
+        }
         colunas={[
           { chave: 'r', titulo: cfg.coluna },
           { chave: 'h', titulo: 'Horas', alinhar: 'direita' },
           { chave: 'a', titulo: 'Apontamentos', alinhar: 'direita' },
-          { chave: 'p', titulo: 'Parte das horas', alinhar: 'direita' },
+          {
+            chave: 'p',
+            titulo: bloco === 'projeto' ? 'Parte das horas de projeto' : 'Parte das horas',
+            alinhar: 'direita',
+          },
           ...(comSelo.length > 0 ? [{ chave: 'o', titulo: INCOMPLETO.colunaObservacao }] : []),
         ]}
         linhas={linhas.map((l) => ({
@@ -241,7 +209,7 @@ export function CartaoDistribuicao({ bloco }: { bloco: Bloco }) {
   const medida = (l: LinhaDistribuicao) =>
     `${fmtHoras(l.segundos)}${
       l.participacao.status === 'ok'
-        ? ` (${fmtNumero(l.participacao.pct, 0)}% do total)`
+        ? ` (${fmtNumero(l.participacao.pct, 0)}${bloco === 'projeto' ? '% das horas de projeto' : '% do total'})`
         : ` em ${fmtApontamentos(l.apontamentos)}`
     }`
   const semClasseLidera =
@@ -257,17 +225,16 @@ export function CartaoDistribuicao({ bloco }: { bloco: Bloco }) {
       ? `${FRASE_TOPO[bloco]} é ${rotuloLinha(topo)}: ${medida(topo)}.`
       : undefined
   // Resumo do AP-PROJETO recolhido (CA-32: total de projetos e de horas, nunca por pessoa, equipe ou setor).
-  const totalSegundos = linhas.reduce((t, l) => t + l.segundos, 0)
-  const projetos = linhas.filter((l) => l.id !== ID_SEM_PROJETO).length
+  const linhasProjeto = linhas.filter((l) => l.id !== ID_SEM_PROJETO)
+  const totalSegundos = linhasProjeto.reduce((t, l) => t + l.segundos, 0)
   const resumoRecolhido =
-    bloco === 'projeto'
-      ? RESUMO_PROJETO(
-          projetos,
-          fmtHoras(totalSegundos),
-          linhas.some((l) => l.id === ID_SEM_PROJETO),
-        )
-      : undefined
+    bloco === 'projeto' ? RESUMO_PROJETO(linhasProjeto.length, fmtHoras(totalSegundos)) : undefined
   const marcasDicionario = (r?.criterios ?? []).filter((c) => c.id.startsWith('dicionario'))
+  const marcasProjeto = (r?.criterios ?? []).filter((c) => c.id.startsWith('projeto'))
+  const baseDoCartao =
+    bloco === 'projeto'
+      ? { n: apontamentosDeProjeto(linhasProjeto), unidade: UNIDADE_PROJETO }
+      : { n: r?.distribuicao.base.n ?? 0, unidade: 'apontamentos' }
   return (
     <CartaoApontamento
       codigo={cfg.codigo}
@@ -277,11 +244,13 @@ export function CartaoDistribuicao({ bloco }: { bloco: Bloco }) {
       comoLerExtra={
         bloco === 'projeto' && temIncompleto(r?.registroIncompleto) ? INCOMPLETO.comoLer : undefined
       }
-      base={r ? { n: r.distribuicao.base.n, unidade: 'apontamentos' } : undefined}
-      baseInsuficiente={!!r && r.distribuicao.base.n < 20}
+      base={r ? baseDoCartao : undefined}
+      baseInsuficiente={!!r && baseDoCartao.n < 20}
       {...(bloco === 'subgrupo'
         ? { criterios: marcasDicionario, familiaCriterio: 'dicionario' as const }
-        : {})}
+        : bloco === 'projeto'
+          ? { criterios: marcasProjeto, familiaCriterio: 'projeto' as const }
+          : {})}
       {...(bloco === 'subgrupo'
         ? {
             acoes: (

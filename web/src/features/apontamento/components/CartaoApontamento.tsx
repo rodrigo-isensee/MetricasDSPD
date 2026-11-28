@@ -21,7 +21,7 @@ interface Props {
   /** Mudanças de critério que a série atravessa (T2.6). */
   criterios?: readonly MarcacaoCriterio[]
   /** Família do critério cuja versão vigente (a mais recente de `criterios[]`) é datada na linha "Critério" (A-9). */
-  familiaCriterio?: 'dicionario' | 'calendario'
+  familiaCriterio?: 'dicionario' | 'calendario' | 'projeto'
   acoes?: ReactNode
   /** Frase acrescentada ao "Como ler" (063: só com o sinal de registro incompleto). */
   comoLerExtra?: string | undefined
