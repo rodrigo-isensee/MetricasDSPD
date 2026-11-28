@@ -341,7 +341,7 @@ describe('CA-4: filtros na URL', () => {
     expect(
       within(tabela)
         .getAllByRole('columnheader')
-        .map((c) => c.textContent),
+        .map((c) => c.getAttribute('aria-label') ?? c.textContent),
     ).toEqual([
       'Pessoa',
       'Intervalo',

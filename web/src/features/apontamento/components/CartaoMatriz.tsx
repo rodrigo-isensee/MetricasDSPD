@@ -21,6 +21,8 @@ function Matriz({ r }: { r: RespostaApontamento }) {
     <div className="flex flex-col gap-2">
       <TabelaDados
         codigo="AP-MATRIZ-detalhe"
+        ordemFixa
+        comPessoa
         legenda={`Pessoa por ${nivel.toLowerCase()}: horas e parte da linha; a parte só aparece com 20 apontamentos ou mais`}
         colunas={[
           { chave: 'p', titulo: 'Pessoa' },

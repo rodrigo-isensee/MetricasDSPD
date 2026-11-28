@@ -152,7 +152,7 @@ describe('113 K-605 L3 (QA): lacunas apontadas', () => {
     expect(
       within(tabela)
         .getAllByRole('columnheader')
-        .map((c) => [c.textContent, c.getAttribute('scope')]),
+        .map((c) => [c.getAttribute('aria-label') ?? c.textContent, c.getAttribute('scope')]),
     ).toEqual([
       ['Tipo', 'col'],
       ['Horas', 'col'],

@@ -1,5 +1,11 @@
 import { Barras } from '@/components/charts'
-import { AmostraInsuficiente, Botao, CelulaInsuficiente, TabelaDados } from '@/components/ui'
+import {
+  AmostraInsuficiente,
+  Botao,
+  celula,
+  CelulaInsuficiente,
+  TabelaDados,
+} from '@/components/ui'
 import { fmtInteiro, fmtNumero } from '@/lib/formatar'
 import { useDadosAba, useRotulos, useTotaisPorPessoa } from '../dados'
 import { fmtApontamentos } from '../formatar'
@@ -139,7 +145,7 @@ export function CartaoQualidadeGeral() {
 
 const celulaFlag = (porFlag: QualidadePorFlag[], flag: QualidadePorFlag['flag']) => {
   const f = porFlag.find((x) => x.flag === flag)
-  return f ? <ContagemEPct ap={f.apontamentos} pct={f.pct} /> : '—'
+  return f ? celula(<ContagemEPct ap={f.apontamentos} pct={f.pct} />, f.apontamentos) : '—'
 }
 
 function QualidadePessoa({ r }: { r: RespostaApontamento }) {
@@ -152,17 +158,23 @@ function QualidadePessoa({ r }: { r: RespostaApontamento }) {
     <div className="flex flex-col gap-2">
       <TabelaDados
         codigo="AP-QUALIDADE-PESSOA-detalhe"
+        comPessoa
         legenda="Qualidade por pessoa: contagem por problema; o percentual só aparece com 20 apontamentos ou mais"
         colunas={[
-          { chave: 'p', titulo: 'Pessoa' },
-          { chave: 'a', titulo: 'Apontamentos', alinhar: 'direita' },
-          { chave: 'c', titulo: FLAGS.completo, alinhar: 'direita' },
-          ...flags.map((f) => ({ chave: f, titulo: FLAGS[f], alinhar: 'direita' as const })),
+          { chave: 'p', titulo: 'Pessoa', ordenar: 'texto' },
+          { chave: 'a', titulo: 'Apontamentos', alinhar: 'direita', ordenar: 'numero' },
+          { chave: 'c', titulo: FLAGS.completo, alinhar: 'direita', ordenar: 'numero' },
+          ...flags.map((f) => ({
+            chave: f,
+            titulo: FLAGS[f],
+            alinhar: 'direita' as const,
+            ordenar: 'numero' as const,
+          })),
         ]}
         linhas={linhas.map((l) => ({
           p: rotulos.de(l.pessoaRef),
-          a: fmtInteiro(l.apontamentos),
-          c:
+          a: celula(fmtInteiro(l.apontamentos), l.apontamentos),
+          c: celula(
             l.completos.status === 'ok' ? (
               <span>
                 {fmtInteiro(l.completos.k)} ({fmtNumero(l.completos.pct, 0)}%)
@@ -172,6 +184,8 @@ function QualidadePessoa({ r }: { r: RespostaApontamento }) {
                 {fmtInteiro(l.completos.k)} <CelulaInsuficiente />
               </span>
             ),
+            l.completos.k,
+          ),
           ...Object.fromEntries(flags.map((f) => [f, celulaFlag(l.porFlag, f)])),
         }))}
       />

@@ -1,6 +1,6 @@
 import { useId, useRef, useState, type KeyboardEvent } from 'react'
 import clsx from 'clsx'
-import { Icone, RegiaoRolavel, TabelaDados, useModoTabela } from '@/components/ui'
+import { celula, Icone, RegiaoRolavel, TabelaDados, useModoTabela } from '@/components/ui'
 import { fmtData, fmtDataCurta, fmtNumero } from '@/lib/formatar'
 import { useDadosAba, useRotulos } from '../dados'
 import { diaMes, fmtHoras } from '../formatar'
@@ -267,12 +267,13 @@ function TabelaDoMapa({
     <TabelaDados
       codigo="AP-DIARIO"
       linhasVisiveis={LINHAS_VISIVEIS_DIARIO}
+      comPessoa
       legenda={`Horas apontadas por pessoa e dia${doRecorte(setores, equipes)}, de ${fmtData(diario.de)} a ${fmtData(diario.ate)}`}
       colunas={[
-        { chave: 'p', titulo: 'Pessoa' },
-        { chave: 'd', titulo: 'Dia' },
-        { chave: 'h', titulo: 'Horas', alinhar: 'direita' },
-        { chave: 'f', titulo: 'Faixa' },
+        { chave: 'p', titulo: 'Pessoa', ordenar: 'texto' },
+        { chave: 'd', titulo: 'Dia', ordenar: 'data' },
+        { chave: 'h', titulo: 'Horas', alinhar: 'direita', ordenar: 'numero' },
+        { chave: 'f', titulo: 'Faixa', ordenar: 'texto' },
         { chave: 'o', titulo: 'Observação' },
       ]}
       linhas={linhas.flatMap((l) =>
@@ -280,8 +281,8 @@ function TabelaDoMapa({
           .filter((c) => c.faixa !== 'zero')
           .map((c) => ({
             p: rotulos.de(l.pessoaRef),
-            d: fmtData(c.data),
-            h: fmtHoras(c.segundos),
+            d: celula(fmtData(c.data), c.data),
+            h: celula(fmtHoras(c.segundos), c.segundos),
             f: FAIXAS[c.faixa],
             o: c.atipico ? ANOMALIA.marca : '',
           })),
