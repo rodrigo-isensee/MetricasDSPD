@@ -247,10 +247,16 @@ describe('L11: n nas células do T6 e do E5, e tooltip do T8', () => {
   it('E5: o selo conta frentes e cada célula diz "amostra pequena: n frentes"', async () => {
     const fonte = new FonteAjustada({
       E5: (r: never) => {
-        const d = r as { vazaoSemanal: { n: number }; projetos: { previsao: unknown }[] }
+        // Desde a biblioteca 0.12.0 a previsão está em `portfolio` (projetos vazio).
+        const d = r as {
+          vazaoSemanal: { n: number }
+          portfolio: { previsao: unknown }
+        }
         d.vazaoSemanal.n = 6
-        for (const p of d.projetos)
-          p.previsao = pequena(p.previsao as { valor?: unknown; janela: unknown }, 6)
+        d.portfolio.previsao = pequena(
+          d.portfolio.previsao as { valor?: unknown; janela: unknown },
+          6,
+        )
       },
     })
     renderizarCartao(<CartaoE5 filtros={FILTROS_FLUXO} />, { fonte })
