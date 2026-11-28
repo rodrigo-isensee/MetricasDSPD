@@ -12,6 +12,8 @@ const cartao = async (c: string) => {
 }
 
 // K-851: o setor que chega na URL é mantido e aparece como filtro; T7, T9 e EI-FL2 dizem "Não afetado por: Setor".
+// K-850 (fundido aqui, K-880): o mock padrão devolve `setores`; sem isso o chip não aparece e a URL perderia o setor.
+// Espera-se pelo elemento (chip), nunca por tempo fixo.
 describe('K-851: setor da URL no Tático e no Operacional', () => {
   it.each(['/tatico', '/operacional'])(
     '%s mantém ?setor=plataformas na URL e mostra o chip Setor depois das opções carregarem',
