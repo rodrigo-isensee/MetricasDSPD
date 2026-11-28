@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { type FiltrosFluxo } from '@metricas-dspd/contratos'
+import type { FiltrosFluxo, ResultadoDe } from '@metricas-dspd/contratos'
 import { Barras } from '@/components/charts'
 import {
   AmostraInsuficiente,
@@ -412,26 +412,7 @@ export function CartaoE4({ filtros }: P) {
   )
 }
 
-/**
- * K-741 (P-118-D, 4a): previsão do portfólio do E5. Tipo LOCAL e mínimo, porque o contrato instalado (sem `portfolio`) ainda não o traz.
- * REMOVER quando o front subir para o contrato 0.9.0: o tipo vem de `ResultadoDe<'E5'>` e o `portfolioDe` some.
- */
-type PortfolioE5 = {
-  projetosEmAndamento: number
-  frentesRestantes: number
-  frentesAdicionadasAposInicio: number
-  /** null = nenhuma frente restante. */
-  previsao: PrevisaoServidor<{
-    periodos: Pct
-    granularidade: 'dia' | 'semana'
-    itens: number
-    simulacoes: number
-  }> | null
-}
-
-/** Lê o `portfolio` da resposta; ausente (back antigo) devolve undefined. REMOVER com o contrato 0.9.0. */
-const portfolioDe = (d: unknown): PortfolioE5 | undefined =>
-  (d as { portfolio?: PortfolioE5 } | undefined)?.portfolio
+type PortfolioE5 = NonNullable<ResultadoDe<'E5'>['portfolio']>
 
 /** E5 (K-741): previsão do portfólio, SEMPRE com as frentes adicionadas após o início ao lado; sem data por projeto. */
 function CorpoPortfolioE5({
@@ -510,14 +491,12 @@ function CorpoPortfolioE5({
 export function CartaoE5({ filtros }: P) {
   const q = useMetrica('E5', filtros)
   const d = q.dados
-  const portfolio = portfolioDe(d)
+  const portfolio = d?.portfolio
   const algumaOk = portfolio
     ? !!portfolio.previsao && temValor(portfolio.previsao)
     : !!d?.projetos.some((p) => temValor(p.previsao))
-  // Back novo (projetos vazio) com o front no contrato antigo: o `portfolio` foi descartado na validação.
-  // REMOVER na subida do front para o contrato 0.9.0: com ele o `portfolio` chega e este caso vazio some
-  // (junto com o tipo local PortfolioE5 e o portfolioDe); "ainda não disponível" não pode virar texto permanente.
-  const aindaSemPortfolio = !portfolio && !!d && d.projetos.length === 0
+  // Com o portfolio (contrato 0.12.0) `projetos` vem vazio: a contagem é a dos projetos em andamento.
+  const nProjetos = portfolio ? portfolio.projetosEmAndamento : (d?.projetos.length ?? 0)
   return (
     <CartaoComplementar
       id="E5"
@@ -525,13 +504,11 @@ export function CartaoE5({ filtros }: P) {
       semTabela
       periodo={filtros.periodo}
       janelaPercentis={d?.janelaPercentis}
-      baseVariante={
-        algumaOk || (portfolio && !portfolio.previsao) || aindaSemPortfolio ? 'ok' : 'insuficiente'
-      }
+      baseVariante={algumaOk || (portfolio && !portfolio.previsao) ? 'ok' : 'insuficiente'}
       className="lg:col-span-12"
       leitura={
-        d && !aindaSemPortfolio
-          ? `${fmtInteiro(d.projetos.length)} ${plural(d.projetos.length, 'projeto com frentes no escopo', 'projetos com frentes no escopo')}. Previsão pela vazão de frentes das últimas ${textoJanela(d.janelaPercentis)}. Para compromisso externo use o P85.`
+        d
+          ? `${fmtInteiro(nProjetos)} ${plural(nProjetos, 'projeto com frentes no escopo', 'projetos com frentes no escopo')}. Previsão pela vazão de frentes das últimas ${textoJanela(d.janelaPercentis)}. Para compromisso externo use o P85.`
           : undefined
       }
     >
@@ -543,11 +520,6 @@ export function CartaoE5({ filtros }: P) {
             unidade={r.base.unidade}
             janela={r.janelaPercentis}
           />
-        ) : aindaSemPortfolio ? (
-          <p className="text-sm" data-testid="previsao-portfolio-indisponivel-E5">
-            A previsão do conjunto de projetos em andamento ainda não está disponível neste painel.
-            Ela aparece aqui assim que for liberada.
-          </p>
         ) : (
           <div className="flex flex-col gap-3">
             {d?.projetos.some((p) => ePequena(p.previsao)) && (
