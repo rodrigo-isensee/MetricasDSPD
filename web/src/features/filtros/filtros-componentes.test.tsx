@@ -587,6 +587,20 @@ describe('BarraFiltros: folha em tela estreita e avisos', () => {
     expect(screen.queryByTestId('aviso-filtros-nao-aplicaveis')).toBeNull()
   })
 
+  it('K-852 (QA): escolher 6 meses no Estratégico e voltar pelo link do Tático restaura as 4 semanas', async () => {
+    const roteador = renderizarComMemoria('/operacional?periodo=4s')
+    await aguardarMemoria('4s')
+    await userEvent.click(screen.getByRole('link', { name: 'Estratégico' }))
+    await screen.findByTestId('aviso-filtros-nao-aplicaveis')
+    await userEvent.click(screen.getByTestId('filtro-periodo'))
+    await userEvent.click(await screen.findByRole('radio', { name: /6 meses/ }))
+    await waitFor(() => expect(roteador.state.location.search).toContain('periodo=6m'))
+    expect(screen.getByTestId('memoria-periodo')).toHaveTextContent('4s')
+    await userEvent.click(screen.getByRole('link', { name: 'Tático' }))
+    await waitFor(() => expect(roteador.state.location.pathname).toBe('/tatico'))
+    expect(roteador.state.location.search).toBe('?periodo=4s')
+  })
+
   it('K-761 A2: período personalizado guardado entra no aviso como "Período personalizado"', async () => {
     const roteador = renderizarComMemoria(
       '/operacional?periodo=custom&de=2026-03-01&ate=2026-04-01',

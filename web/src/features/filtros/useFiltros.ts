@@ -295,8 +295,11 @@ export function useFiltros(
       livre.periodo.tipo === 'custom'
         ? config.personalizado
         : (config.periodos as readonly string[]).includes(livre.periodo.tipo)
+    // K-852: painel que só oferece 6m/12m (Estratégico) não grava período: o guardado do fluxo
+    // (por exemplo 4 semanas) volta ao retornar a um painel de fluxo.
+    const periodoDoFluxo = config.periodos.length === PAINEIS.operacional.periodos.length
     if (params.has('periodo')) {
-      if (periodoOferecido) {
+      if (periodoOferecido && periodoDoFluxo) {
         upd.periodo = txt.periodo
         upd.de = txt.de
         upd.ate = txt.ate
@@ -449,9 +452,14 @@ export function useFiltros(
           ...(config.filtros.includes('equipe') ? { equipe: txt.equipe } : {}),
           ...(config.filtros.includes('tipo') ? { tipo: txt.tipo } : {}),
           sistema: txt.sistema,
-          periodo: padraoP ? null : txt.periodo,
-          de: padraoP ? null : txt.de,
-          ate: padraoP ? null : txt.ate,
+          // K-852: o período de 6m/12m do Estratégico não é do fluxo e não entra na memória.
+          ...(config.periodos.length === PAINEIS.operacional.periodos.length
+            ? {
+                periodo: padraoP ? null : txt.periodo,
+                de: padraoP ? null : txt.de,
+                ate: padraoP ? null : txt.ate,
+              }
+            : {}),
         })
       }
       const search = textoBusca(p)
