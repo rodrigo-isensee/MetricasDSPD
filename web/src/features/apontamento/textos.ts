@@ -56,6 +56,10 @@ export const NOTA_OUTRA_AREA_FORA_CAPACIDADE =
 export const NOTA_MESES_SO_TIME =
   'Os meses contam só as horas das pessoas do time. As horas e os apontamentos de outra área e sem pessoa identificada ficam apenas nos totais do topo, por isso a soma dos meses pode ser menor que eles.'
 
+/** K-743: com equipe escolhida a capacidade não se calcula (a pessoa pode estar em mais de um time). */
+export const NOTA_CAPACIDADE_POR_EQUIPE =
+  'Com equipe escolhida, a capacidade não é calculada: a mesma pessoa pode estar em mais de um time e as horas seriam contadas duas vezes. Para ver capacidade e utilização, remova o filtro de equipe.'
+
 export const PESSOA_NAO_IDENTIFICADA = 'Pessoa não identificada'
 export const DICA_NAO_IDENTIFICADA =
   'Não foi possível ligar este apontamento a uma pessoa. Ele não é somado a outra.'

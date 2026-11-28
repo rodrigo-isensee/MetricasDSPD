@@ -26,6 +26,8 @@ export interface DadosAba {
   /** Rótulos das equipes escolhidas no filtro (nunca pessoa); vazio sem filtro. */
   equipes: string[]
   removerEquipe: () => void
+  /** Há equipe na consulta (K-743): a resposta traz capacidade vazia por desenho, e não por falta de dado. */
+  porEquipe: boolean
   /** Rótulos dos setores escolhidos no filtro (nunca pessoa); vazio sem filtro. */
   setores: string[]
   removerSetor: () => void
@@ -63,11 +65,14 @@ export function useRotulos(r: RespostaApontamento): Rotulos {
   }, [pessoas])
 }
 
-/** Total de segundos por pessoa, para a ordenação local "Total de horas" (a mesma em todos os blocos). */
+/**
+ * Total de segundos por pessoa, para a ordenação local "Total de horas" (a mesma em todos os blocos). Vem da matriz, que
+ * existe também com equipe escolhida; a capacidade por pessoa vem vazia nesse caso (K-743).
+ */
 export function useTotaisPorPessoa(r: RespostaApontamento): (ref: string) => number {
-  const porPessoa = r.capacidade.porPessoa
+  const linhas = r.matriz.linhas
   return useMemo(() => {
-    const mapa = new Map<string, number>(porPessoa.map((p) => [p.pessoaRef, p.realizadoSegundos]))
+    const mapa = new Map<string, number>(linhas.map((l) => [l.pessoaRef, l.segundos]))
     return (ref) => mapa.get(ref) ?? 0
-  }, [porPessoa])
+  }, [linhas])
 }
