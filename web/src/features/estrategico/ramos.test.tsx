@@ -94,7 +94,7 @@ describe('E2: ramos', () => {
     })
     const el = await pronto('E2')
     expect(within(el).getByTestId('leitura-E2')).toHaveTextContent(
-      'Percentuais indisponíveis: 12 de 20 itens mínimos.',
+      'Percentuais indisponíveis: amostra pequena, 12 itens entregues.',
     )
   })
 })

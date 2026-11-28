@@ -108,7 +108,7 @@ export function CartaoMotivos({
             />
             {total < 20 && (
               <p className="text-sm text-atencao" data-testid={`${chave}-sem-percentual`}>
-                Percentuais não publicados (mínimo de 20 itens); as contagens permanecem.
+                Percentuais não publicados: amostra pequena; as contagens permanecem.
               </p>
             )}
           </>

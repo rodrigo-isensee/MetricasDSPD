@@ -1,6 +1,12 @@
 import { ORIGENS_DEMANDA, type FiltrosFluxo } from '@metricas-dspd/contratos'
 import { Barras } from '@/components/charts'
-import { CartaoMetrica, SeletorLocal, TabelaDados, celula } from '@/components/ui'
+import {
+  CartaoMetrica,
+  SeletorLocal,
+  TabelaDados,
+  celula,
+  contagemDaAmostra,
+} from '@/components/ui'
 import { useMetrica } from '@/data'
 import { useParametroLocal } from '@/features/filtros/useParametroLocal'
 import { fmtInteiro, fmtPct } from '@/lib/formatar'
@@ -27,7 +33,7 @@ export function CartaoT5({ filtros }: { filtros: FiltrosFluxo }) {
   const leitura = primeiro
     ? `${primeiro.g.nome}, de maior volume: ${fmtPct(primeiro.e.valor.pctFalha)} dos pedidos existem porque algo antes falhou${primeiro.e.valor.origemMaior ? `; a maior origem é "${primeiro.e.valor.origemMaior}"` : ''}.`
     : d
-      ? 'Nenhum grupo tem 20 itens ou mais para publicar a parcela de falha.'
+      ? 'Nenhum grupo tem amostra suficiente para publicar a parcela de falha.'
       : undefined
   return (
     <CartaoMetrica
@@ -121,7 +127,7 @@ export function CartaoT5({ filtros }: { filtros: FiltrosFluxo }) {
                   <ul className="text-sm">
                     {faltam.map((g) => (
                       <li key={g.id}>
-                        {g.nome}: {fmtInteiro(g.n)} de 20 itens mínimos
+                        {g.nome}: amostra pequena, {contagemDaAmostra(g.n, d.base.unidade)}
                       </li>
                     ))}
                   </ul>

@@ -104,6 +104,7 @@ const tri = (t: string, n: number, pct: number | null, fora = 14) => ({
 })
 const e2 = (pct: number, st: 'dentro' | 'fora') => ({
   ...COMUM,
+  base: { n: 64, unidade: 'itens entregues', janela: J },
   trimestres: [tri('2026-T1', 12, null), tri('2026-T2', 180, pct)],
   evolucaoVinculada: { status: 'ok' as const, k: pct, n: 100, pct },
   statusMeta: st,
@@ -129,7 +130,7 @@ describe('E2 capacidade por objetivo', () => {
     renderizarApp('/estrategico', new FonteFixa({ E2: e2(61, 'dentro') }))
     const el = await cartao('E2')
     expect(await within(el).findByTestId('e2-sem-percentual')).toHaveTextContent(
-      '12 itens entregues; percentuais indisponíveis (12 de 20 itens mínimos)',
+      '1º tri/2026: percentuais indisponíveis: amostra pequena, 12 itens entregues.',
     )
   })
 })

@@ -46,6 +46,19 @@ describe('BadgeBase e AmostraInsuficiente', () => {
     expect(screen.getByText(/18\/07 a 09\/10\/2026/)).toBeInTheDocument()
   })
 
+  it.each([
+    ['chegadas e entregas', 'chegada e entrega'],
+    ['chamados encerrados', 'chamado encerrado'],
+    ['itens entregues', 'item entregue'],
+  ])('selo de amostra pequena: unidade em frase "%s" no singular com n = 1', (frase, singular) => {
+    const { rerender } = render(
+      <BadgeBase base={{ ...base, unidade: frase, n: 1 }} variante="insuficiente" />,
+    )
+    expect(screen.getByText(`Amostra pequena: 1 ${singular}`)).toBeInTheDocument()
+    rerender(<BadgeBase base={{ ...base, unidade: frase, n: 12 }} variante="insuficiente" />)
+    expect(screen.getByText(`Amostra pequena: 12 ${frase}`)).toBeInTheDocument()
+  })
+
   it('selo de amostra pequena: singular com 1 item, plural com 12', () => {
     const itens = { ...base, unidade: 'itens' }
     const { rerender } = render(<BadgeBase base={{ ...itens, n: 1 }} variante="insuficiente" />)

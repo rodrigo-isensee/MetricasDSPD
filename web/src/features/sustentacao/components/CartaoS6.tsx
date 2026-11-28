@@ -1,4 +1,4 @@
-import { NumeroGrande } from '@/components/ui'
+import { NumeroGrande, contagemDaAmostra } from '@/components/ui'
 import type { FiltrosSustentacao } from '@metricas-dspd/contratos'
 import { entradaDoCatalogo } from '@/content/catalogo-metricas'
 import { useMetrica } from '@/data'
@@ -15,7 +15,7 @@ export function CartaoS6({ filtros }: { filtros: FiltrosSustentacao }) {
   const leitura = d
     ? d.taxaContorno.status === 'ok'
       ? `${fmtPct(d.taxaContorno.pct, 0)} dos encerramentos foram por contorno (${fmtInteiro(d.taxaContorno.k)} de ${fmtInteiro(d.taxaContorno.n)}): cada um é candidato a Registro de Problema.`
-      : `Taxa de contorno indisponível: ${fmtInteiro(d.taxaContorno.n)} de 20 itens mínimos (${fmtInteiro(d.taxaContorno.k)} de ${fmtInteiro(d.taxaContorno.n)} por contorno).`
+      : `Taxa de contorno indisponível: amostra pequena, ${contagemDaAmostra(d.taxaContorno.n, d.base.unidade)} (${fmtInteiro(d.taxaContorno.k)} por contorno).`
     : undefined
   return (
     <CartaoMotivos
