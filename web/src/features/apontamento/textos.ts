@@ -95,7 +95,7 @@ export const COMPLETO = {
   /** Complemento do KPI e da linha da tabela: "k de n com iniciativa". */
   comIniciativa: 'com iniciativa',
   /** Linha à parte da qualidade geral: o que ficou fora da base do completo. */
-  semIniciativaRotulo: 'Sem iniciativa',
+  semIniciativaRotulo: 'Fora da base do Completo, sem iniciativa',
   /** n = 0: nunca "0 de 0 completos". */
   nenhum: 'Nenhum apontamento de card com iniciativa no recorte.',
   kpiNenhum: 'nenhum apontamento de card com iniciativa no recorte',
@@ -241,7 +241,7 @@ export const CARTOES = {
   kpis: {
     pergunta: 'Quanto foi apontado neste período?',
     comoLer:
-      "Horas, apontamentos e pessoas que apontaram no período e nos filtros escolhidos. As horas incluem as de Outra área; o número de pessoas conta só as do time, sem Outra área. Horas são a soma do tempo registrado no BusinessMap, não a jornada de trabalho. 'Completos' é a parte dos apontamentos sem nenhum problema de qualidade; só aparece como percentual com 20 apontamentos ou mais.",
+      "Horas, apontamentos e pessoas que apontaram no período e nos filtros escolhidos. As horas incluem as de Outra área; o número de pessoas conta só as do time, sem Outra área. Horas são a soma do tempo registrado no BusinessMap, não a jornada de trabalho. 'Completos' é a parte dos apontamentos de card com iniciativa sem nenhum problema de qualidade; só aparece como percentual com 20 apontamentos com iniciativa ou mais.",
     criterio: 'Fonte: apontamentos de horas do BusinessMap. O Acelerato não entra.',
   },
   qualidadeGeral: {
