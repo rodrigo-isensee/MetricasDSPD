@@ -86,7 +86,9 @@ describe('K-658 L2, O1: veredito do irmão', () => {
     const el = await montar('O1', <CartaoO1 filtros={FILTROS_FLUXO} />, o1(1, true))
     expect(selos(el)[0]).toHaveTextContent('Amostra pequena: 1 dia útil.')
     expect(within(el).getByTestId('o1-dias-dentro')).toHaveTextContent('0 de 1 dia útil (60%)')
-    expect(within(el).getByTestId('leitura-O1')).toHaveTextContent('No último dia útil o WIP')
+    expect(within(el).getByTestId('leitura-O1')).toHaveTextContent(
+      'No último dia útil, os itens em andamento',
+    )
   })
   it('(e) a nota não cita o mínimo', () => expect(nota('O1')).not.toMatch(SEM_MINIMO))
 })

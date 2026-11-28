@@ -51,9 +51,12 @@ export function CartaoO4({ filtros }: { filtros: FiltrosFluxo }) {
   for (const w of d?.semanas ?? [])
     for (const p of w.porTipo) volumes.set(p.tipo, (volumes.get(p.tipo) ?? 0) + p.itens)
   const { destino, reunidos } = agruparTipos(volumes)
+  // "Outros tipos" sai antes de `marcasDosTipos`: ele não é nome real e não pode gastar cor de tipo (mesma cor do tipo no O4 e no O7).
   const nomes = marcasDosTipos(
-    (d?.semanas ?? []).flatMap((s) => s.porTipo.map((p) => destino(p.tipo))),
-  ).filter(({ tipo }) => tipo !== OUTROS_TIPOS)
+    (d?.semanas ?? [])
+      .flatMap((s) => s.porTipo.map((p) => destino(p.tipo)))
+      .filter((tipo) => tipo !== OUTROS_TIPOS),
+  )
   const series = porTipo
     ? [
         ...nomes.map(({ tipo, cor, padrao }) => ({ chave: tipo, rotulo: tipo, cor, padrao })),
@@ -136,6 +139,11 @@ export function CartaoO4({ filtros }: { filtros: FiltrosFluxo }) {
                 }
               : {})}
           />
+          {nota && (
+            <p className="mt-2 text-sm text-texto-2" data-testid="o4-outros-tipos">
+              {nota}
+            </p>
+          )}
           {pequena && <SeloAmostraPequena n={d.faixa.n} unidade={d.base.unidade} />}
           {faixa?.status === 'insuficiente' && !valor && (
             <AmostraInsuficiente
