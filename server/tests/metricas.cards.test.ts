@@ -3,6 +3,7 @@ import { SCHEMAS_LISTA_CARDS, TIPO_ID, type ResultadoO10, type ResultadoO12 } fr
 import { gerarBaseMock } from '@metricas-dspd/mock';
 import { describe, expect, it } from 'vitest';
 import { buildApp } from '../src/app.js';
+import { chavesDePessoa, TERMOS_DE_PESSOA } from './guarda-campo-pessoa.js';
 import { paginarLista } from '../src/modulos/metricas/rotas.js';
 import { bancoDoMock } from './base-duble.js';
 import { criarDublePg } from './duble-pg.js';
@@ -11,7 +12,12 @@ import { criarDublePg } from './duble-pg.js';
 const AGORA = new Date('2026-10-10T15:00:00Z');
 const base = gerarBaseMock({ escala: 0.25 });
 const MODELO = 'https://conta.exemplo.com/ctrl_board/{quadro}/cards/{card}/details/';
-const PESSOA = /responsavel|responsaveis|agente|autor|usuario|pessoa|ranking|assignee|owner|email|nome|area|solicitante|responsabilidade/i;
+
+/** Complemento local (K-620): a regex única não traz área nem responsabilidade do atraso; a lista as barra em todo o corpo. */
+export const AREA_OU_RESPONSABILIDADE = /area|responsabilidade/i;
+/** Chaves de pessoa (regex única, isenção só da rota) ou de área e responsabilidade, em qualquer ponto do corpo. */
+export const chavesProibidas = (ch: Iterable<string>, rota: string): string[] =>
+  [...ch].filter((k) => chavesDePessoa([k], rota).length > 0 || AREA_OU_RESPONSABILIDADE.test(k));
 
 const chaves = (v: unknown, out = new Set<string>()): Set<string> => {
   if (Array.isArray(v)) v.forEach((x) => chaves(x, out));
@@ -86,7 +92,7 @@ describe('GET /api/v1/metricas/O12/cards', () => {
   it('nenhuma chave de pessoa, de responsabilidade do atraso ou de área no corpo', async () => {
     const app = await montar();
     const corpo = await json(app, '/api/v1/metricas/O12/cards?pageSize=200');
-    expect([...chaves(corpo)].filter((k) => PESSOA.test(k))).toEqual([]);
+    expect(chavesProibidas(chaves(corpo), '/api/v1/metricas/O12/cards')).toEqual([]);
     expect([...chaves(corpo.itens[0])].sort()).toEqual(['cardId', 'dataAcordada', 'diasAtrasoUteis', 'link', 'mesAcordo', 'situacao', 'tipo', 'titulo']);
   });
 
@@ -149,7 +155,7 @@ describe('GET /api/v1/metricas/O10/cards', () => {
   it('sem nenhuma chave de pessoa ou de área solicitante (a visão do cliente não entra)', async () => {
     const app = await montar();
     const corpo = await json(app, '/api/v1/metricas/O10/cards?pageSize=200');
-    expect([...chaves(corpo)].filter((k) => PESSOA.test(k))).toEqual([]);
+    expect(chavesProibidas(chaves(corpo), '/api/v1/metricas/O10/cards')).toEqual([]);
     expect([...chaves(corpo.itens[0])].sort()).toEqual(['cardId', 'faixa', 'idadeDiasCorridos', 'idadeDiasUteis', 'link', 'tipo', 'titulo']);
   });
 
@@ -169,6 +175,22 @@ describe('GET /api/v1/metricas/O10/cards', () => {
     const { itens } = await json(app, '/api/v1/metricas/O10/cards?pageSize=200');
     const cheios = Array.from({ length: 200 }, (_, i) => ({ ...(itens[i % Math.max(1, itens.length)] ?? {}), titulo: 'T'.repeat(120), cardId: String(100000 + i), link: MODELO.replace('{quadro}', '1234').replace('{card}', String(100000 + i)) }));
     expect(gzipSync(JSON.stringify(paginarLista('O10', cheios, '2026-10-09', 1, 200))).length).toBeLessThan(50 * 1024);
+  });
+});
+
+describe('K-829 A1: a checagem local barra área e responsabilidade em qualquer item, não só no primeiro', () => {
+  it('area ou responsabilidade fora de itens[0] reprova; pessoa por nome também; corpo limpo passa', () => {
+    const limpo = { itens: [{ cardId: '1' }, { cardId: '2' }] };
+    expect(chavesProibidas(chaves(limpo), '/api/v1/metricas/O12/cards')).toEqual([]);
+    for (const k of ['area', 'areaDoCard', 'responsabilidade', 'responsabilidadeAtraso']) {
+      const corpo = { itens: [{ cardId: '1' }, { cardId: '2', [k]: 'x' }] };
+      expect(chavesProibidas(chaves(corpo), '/api/v1/metricas/O12/cards'), k).toEqual([k]);
+      expect(chavesDePessoa(chaves(corpo), '/api/v1/metricas/O12/cards'), `${k} escapa só da regex única`).toEqual([]);
+    }
+    expect(chavesProibidas(chaves({ itens: [{ nome: 'x' }] }), '/api/v1/metricas/O12/cards')).toEqual(['nome']);
+  });
+  it('a regex do complemento não pega o que a lista permite', () => {
+    expect(TERMOS_DE_PESSOA.test('area')).toBe(false);
   });
 });
 
