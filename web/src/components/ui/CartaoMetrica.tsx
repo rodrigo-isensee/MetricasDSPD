@@ -23,10 +23,10 @@ import type { FiltroFluxoChave } from '@metricas-dspd/contratos'
 export type FiltroCartaoChave = FiltroFluxoChave | 'setor'
 import { SemDadoRealErro } from '@/data/http/SemDadoRealErro'
 import { fraseDoMotivo } from '@/lib/fraseDoMotivo'
-import { fmtInteiro, fmtIntervalo } from '@/lib/formatar'
+import { fmtIntervalo } from '@/lib/formatar'
 import { AlternarTabela } from './AlternarTabela'
 import { AvisoCriterio } from './AvisoCriterio'
-import { BadgeBase } from './BadgeBase'
+import { BadgeBase, contagemDaAmostra } from './BadgeBase'
 import { ContextoCartaoLargo } from './CartaoLargo'
 import { Botao } from './Botao'
 import {
@@ -160,7 +160,7 @@ function resumoDoRecolhido(
   if (estado === 'sem-dado-real') return 'Recolhido. Sem dado real nesta fonte.'
   if (estado === 'vazio') return resumoVazio ?? 'Recolhido. Sem dados no período.'
   const total =
-    resumoRecolhido ?? `Recolhido.${base ? ` ${fmtInteiro(base.n)} ${base.unidade}.` : ''}`
+    resumoRecolhido ?? `Recolhido.${base ? ` ${contagemDaAmostra(base.n, base.unidade)}.` : ''}`
   return atualizando ? `${total} ${TEXTO_ATUALIZANDO}` : total
 }
 
@@ -232,7 +232,7 @@ function CartaoMetricaVisivel(p: CartaoMetricaProps) {
   const nesta = {
     janela: j ? fmtIntervalo(j.inicio, j.fim) : null,
     filtros: textoAplicados.length ? textoAplicados.join(' · ') : null,
-    base: p.base ? `${p.base.n} ${p.base.unidade}` : null,
+    base: p.base ? contagemDaAmostra(p.base.n, p.base.unidade) : null,
   }
   // A barra de atualização só aparece se a demora passar de 150 ms (6.1): resposta rápida não faz o cartão piscar.
   const [demora, setDemora] = useState(false)

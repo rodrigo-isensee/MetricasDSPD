@@ -55,7 +55,10 @@ test('ST-05b amostra insuficiente (1 a 19 itens) mostra o estado próprio, com f
   await painel.ir('/operacional?tipo=divida-tecnica&equipe=plataforma-5g&cadencia=semanal')
   const o4 = painel.cartao('O4')
   await o4.esperarPronto()
-  await expect(o4.raiz).toContainText(/Amostra pequena: \d+ \S+/)
+  // K-824: o aviso diz a unidade da base ("item concluído" com 1, "itens concluídos" de 2 a 19), nunca só "itens".
+  await expect(o4.raiz.getByTestId('amostra-insuficiente-O4')).toHaveText(
+    /^\s*Amostra pequena: (?:1 item concluído|(?:[2-9]|1\d) itens concluídos)(?=Aqui há)/,
+  )
   await expect(o4.raiz).toContainText('Faixa e mediana indisponíveis')
   await expect(o4.raiz).not.toContainText('Nenhum item encontrado')
 })
