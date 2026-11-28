@@ -2,6 +2,7 @@ import { Barras } from '@/components/charts'
 import {
   CartaoMetrica,
   ModoTabelaContext,
+  SeloAmostraPequena,
   StatusMeta,
   TabelaDados,
   useModoTabela,
@@ -34,8 +35,13 @@ function formatadorDaLinha(c: Classe, hd: number) {
 
 const prazo = (c: Classe, h: number, hd: number) => formatadorDaLinha(c, hd)(h)
 
+/** Regra 4a (resposta 11a): o valor é o do servidor, de 1 a 19 também (`estatistica.valor` no `insuficiente`); sem ele, "—". */
 const celula = (c: Classe, campo: 'p50' | 'p85' | 'p95' | 'media', hd: number) =>
-  c.estatistica.status === 'ok' ? prazo(c, c.estatistica.valor[campo], hd) : '—'
+  c.estatistica.valor ? prazo(c, c.estatistica.valor[campo], hd) : '—'
+
+/** Veredito: o do `statusMeta`; com `sem-referencia` e amostra pequena, o do irmão (sempre com o selo). */
+const statusDe = (c: Classe) =>
+  c.statusMeta === 'sem-referencia' ? c.statusMetaAmostraPequena?.valor : c.statusMeta
 
 /** Acima disso o eixo em % vira "vezes o alvo": 22.000% não se lê (K-709). */
 const LIMITE_PERCENTUAL = 1000
@@ -91,7 +97,7 @@ function Bloco({
           <ul className="mt-1 text-sm">
             {linhas.map((l) => {
               const c = l[medida.chave]
-              return c.estatistica.status === 'insuficiente' ? (
+              return c.estatistica.status === 'insuficiente' && !c.estatistica.valor ? (
                 <li key={l.prioridade}>
                   {l.prioridade}:{' '}
                   <TextoInsuficiente
@@ -130,25 +136,30 @@ function Bloco({
                 p95: celula(c, 'p95', horasPorDiaUtil),
                 media: celula(c, 'media', horasPorDiaUtil),
                 base: `${fmtInteiro(c.n)} ${plural(c.n, 'chamado', 'chamados')}`,
-                status:
-                  c.statusMeta === 'sem-referencia' ? (
-                    <TextoInsuficiente n={c.n} />
-                  ) : (
-                    <StatusMeta
-                      status={c.statusMeta}
-                      texto={
-                        c.statusMeta === 'dentro'
-                          ? 'Tempo típico dentro do alvo'
-                          : 'Tempo típico acima do alvo'
-                      }
-                    />
-                  ),
+                status: <StatusDaLinha c={c} />,
               }
             })}
           />
         </div>
       </section>
     </ModoTabelaContext.Provider>
+  )
+}
+
+function StatusDaLinha({ c }: { c: Classe }) {
+  const status = statusDe(c)
+  const pequena = c.estatistica.status === 'insuficiente' && c.estatistica.valor !== undefined
+  if (!status && !pequena) return <TextoInsuficiente n={c.n} />
+  return (
+    <div className="flex flex-col items-start gap-1">
+      {status && (
+        <StatusMeta
+          status={status}
+          texto={status === 'dentro' ? 'Tempo típico dentro do alvo' : 'Tempo típico acima do alvo'}
+        />
+      )}
+      {pequena && <SeloAmostraPequena n={c.estatistica.n} unidade="chamado" />}
+    </div>
   )
 }
 
@@ -177,7 +188,13 @@ export function CartaoS1({ filtros }: { filtros: FiltrosSustentacao }) {
     d &&
     (primeira && e?.status === 'ok'
       ? `${primeira.prioridade}: 50 de cada 100 chamados restauram em até ${prazo(primeira.restauracao, e.valor.p50, d.horasPorDiaUtil)} (alvo: ${prazo(primeira.restauracao, primeira.restauracao.alvoHoras, d.horasPorDiaUtil)}); 85 de cada 100, em até ${prazo(primeira.restauracao, e.valor.p85, d.horasPorDiaUtil)}.`
-      : 'Nenhuma prioridade tem 20 chamados para publicar mediana e P85.')
+      : d.prioridades.some(
+            (l) =>
+              l.restauracao.estatistica.status === 'insuficiente' &&
+              l.restauracao.estatistica.valor !== undefined,
+          )
+        ? 'Nenhuma prioridade chegou a 20 chamados no período. Os tempos de 1 a 19 chamados aparecem na tabela com o aviso de amostra pequena.'
+        : 'Sem tempos para mostrar neste período: as prioridades têm poucos chamados e o servidor não devolveu o cálculo.')
   const todasInsuf = d?.prioridades.every(
     (l) => l.restauracao.estatistica.status === 'insuficiente',
   )

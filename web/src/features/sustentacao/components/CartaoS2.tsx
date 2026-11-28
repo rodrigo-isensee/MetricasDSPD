@@ -1,5 +1,5 @@
 import { Barras } from '@/components/charts'
-import { CartaoMetrica, StatusMeta, TabelaDados } from '@/components/ui'
+import { CartaoMetrica, SeloAmostraPequena, StatusMeta, TabelaDados } from '@/components/ui'
 import type { FiltrosSustentacao, ResultadoS2 } from '@metricas-dspd/contratos'
 import { entradaDoCatalogo } from '@/content/catalogo-metricas'
 import { useMetrica } from '@/data'
@@ -12,20 +12,24 @@ type Celula = ResultadoS2['prioridades'][number]['restauracao']
 
 function Resultado({ c }: { c: Celula }) {
   const t = c.taxa
+  // Regra 4a: com n de 1 a 19 o `pct` e o veredito (irmão) chegam do servidor; sem eles, só "k de n" e o aviso.
+  const status =
+    c.statusMeta === 'sem-referencia' ? c.statusMetaAmostraPequena?.valor : c.statusMeta
+  const pequena = t.status === 'insuficiente' && t.pct !== undefined
   return (
     <div className="flex flex-col items-end gap-1">
       <span>
-        {t.status === 'ok' ? `${fmtPct(t.pct, 1)} · ` : ''}
+        {t.pct !== undefined ? `${fmtPct(t.pct, 1)} · ` : ''}
         {fmtInteiro(t.k)} de {fmtInteiro(t.n)}
       </span>
-      {t.status === 'ok' ? (
+      {status && (
         <StatusMeta
-          status={c.statusMeta}
-          texto={c.statusMeta === 'dentro' ? 'Acima de 90%' : 'Abaixo de 90%'}
+          status={status}
+          texto={status === 'dentro' ? 'Acima de 90%' : 'Abaixo de 90%'}
         />
-      ) : (
-        <TextoInsuficiente n={t.n} />
       )}
+      {pequena && <SeloAmostraPequena n={t.n} unidade="chamado" />}
+      {!status && !pequena && <TextoInsuficiente n={t.n} />}
     </div>
   )
 }
@@ -42,7 +46,13 @@ export function CartaoS2({ filtros }: { filtros: FiltrosSustentacao }) {
   const leitura = d
     ? ref && pa?.status === 'ok' && re?.status === 'ok'
       ? `${ref.prioridade}: primeiro atendimento no prazo em ${fmtPct(pa.pct, 1)} dos chamados (${fmtInteiro(pa.k)} de ${fmtInteiro(pa.n)}); restauração no prazo em ${fmtPct(re.pct, 1)} (${fmtInteiro(re.k)} de ${fmtInteiro(re.n)}).`
-      : 'Nenhuma prioridade tem 20 chamados para publicar o percentual dentro do prazo.'
+      : d.prioridades.some((p) =>
+            [p.primeiroAtendimento, p.restauracao].some(
+              (c) => c.taxa.status === 'insuficiente' && c.taxa.pct !== undefined,
+            ),
+          )
+        ? 'Nenhuma prioridade chegou a 20 chamados no período. Os percentuais de 1 a 19 chamados aparecem na tabela com o aviso de amostra pequena.'
+        : 'Sem percentual para mostrar neste período: as prioridades têm poucos chamados e a tabela traz só o k de n.'
     : undefined
   const pct = (c: Celula) => (c.taxa.status === 'ok' ? c.taxa.pct : null)
   return (
@@ -91,7 +101,7 @@ export function CartaoS2({ filtros }: { filtros: FiltrosSustentacao }) {
           />
           <TabelaDados
             codigo="S2-detalhe"
-            legenda="Chamados dentro do prazo (k de n) por prioridade; abaixo de 20 chamados só o k de n"
+            legenda="Chamados dentro do prazo (k de n) por prioridade; de 1 a 19 chamados o percentual vem com o aviso de amostra pequena"
             colunas={[
               { chave: 'p', titulo: 'Prioridade' },
               { chave: 'pa', titulo: 'Primeiro atendimento', alinhar: 'direita' },
