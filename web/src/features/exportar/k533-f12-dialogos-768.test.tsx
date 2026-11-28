@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { renderizarApp } from '@/test/helpers'
 import { limiteEspera } from '@/test/espera'
 
-// K-533 F12 (MOB-CA-13): exportação e popover "Métricas" viram diálogo/popover a partir de 768 px (md), não só de 1024 (lg).
+// K-533 F12 (MOB-CA-21): o diálogo de exportação e o popover "Métricas" viram diálogo/popover a partir de 768 px (md), não só de 1024 (lg), com no máximo 100vw - 48 px.
 // jsdom não mede viewport: a prova é a classe de breakpoint do conteúdo (a folha inferior continua abaixo de md).
 describe('Exportar e Métricas viram diálogo a partir de 768 px (K-533 F12)', () => {
   it('o diálogo de exportação posiciona-se como diálogo em md e cabe em 768 px', async () => {

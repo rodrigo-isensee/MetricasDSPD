@@ -163,6 +163,55 @@ describe('K-533 F14 P8: um botão Exportar com as abas dentro', () => {
     expect(within(dlg).queryByRole('link', { name: 'Baixar' })).toBeNull()
   })
 
+  it.each([
+    [
+      'marcar ou desmarcar uma caixa',
+      (d: HTMLElement) => within(d).getByRole('checkbox', { name: /T4 / }),
+    ],
+    [
+      'Limpar seleção',
+      (d: HTMLElement) => within(d).getByRole('button', { name: 'Limpar seleção' }),
+    ],
+  ])('K-849: %s durante a geração invalida o arquivo em curso, sem Baixar', async (_nome, alvo) => {
+    let concluir: (a: ReturnType<typeof arquivo>) => void = () => {}
+    const gerar = vi.fn(
+      () =>
+        new Promise<ReturnType<typeof arquivo>>((r) => {
+          concluir = r
+        }),
+    )
+    const { user } = montar('tatico', itensDoNivel('tatico', []), { gerar })
+    const dlg = await abrir(user)
+    await user.click(within(dlg).getByRole('button', { name: 'Gerar arquivo' }))
+    expect(within(dlg).getByTestId('exportar-status')).toHaveTextContent('Gerando...')
+    await user.click(alvo(dlg))
+    concluir(arquivo())
+    await new Promise((r) => setTimeout(r, 20))
+    expect(within(dlg).queryByRole('link', { name: 'Baixar' })).toBeNull()
+    expect(within(dlg).getByTestId('exportar-status')).toBeEmptyDOMElement()
+    expect(URL.createObjectURL).not.toHaveBeenCalled()
+  })
+
+  it('K-849: Marcar todas durante a geração invalida o arquivo em curso, sem Baixar', async () => {
+    let concluir: (a: ReturnType<typeof arquivo>) => void = () => {}
+    const gerar = vi.fn(
+      () =>
+        new Promise<ReturnType<typeof arquivo>>((r) => {
+          concluir = r
+        }),
+    )
+    const { user } = montar('tatico', itensDoNivel('tatico', []), { gerar })
+    const dlg = await abrir(user)
+    await user.click(within(dlg).getByRole('checkbox', { name: /T4 / }))
+    await user.click(within(dlg).getByRole('button', { name: 'Gerar arquivo' }))
+    expect(within(dlg).getByTestId('exportar-status')).toHaveTextContent('Gerando...')
+    await user.click(within(dlg).getByRole('button', { name: /^Marcar todas/ }))
+    concluir(arquivo())
+    await new Promise((r) => setTimeout(r, 20))
+    expect(within(dlg).queryByRole('link', { name: 'Baixar' })).toBeNull()
+    expect(URL.createObjectURL).not.toHaveBeenCalled()
+  })
+
   it('P8-CA-5: fechar devolve o foco ao botão e reabrir restaura "Este painel" e a marcação inicial', async () => {
     const itens = itensDoNivel('tatico', [])
     const { user } = montar('tatico', itens)

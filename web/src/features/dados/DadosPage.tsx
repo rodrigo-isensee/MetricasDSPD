@@ -1,14 +1,15 @@
+import clsx from 'clsx'
 import { Tabs } from 'radix-ui'
 import { useSearchParams } from 'react-router'
 import type { Dominio } from '@metricas-dspd/contratos'
-import { Icone } from '@/components/ui'
+import { CLASSE_ABA, CLASSE_ABA_ATIVA, CLASSE_ABA_INATIVA, Icone } from '@/components/ui'
 import { DOMINIO_DA_SIGLA, NOME_FONTE, SIGLA_FONTE } from '@/features/coleta/fontes'
 import { MudancasCriterio } from './MudancasCriterio'
 import { PainelFonte } from './PainelFonte'
 
-/** Mesmo desenho das abas locais (`SeletorLocal`): sublinhado e fundo de acento só na ativa (P12 do K-074). */
-const ABA =
-  'alvo -mb-px rounded-t-md border-b-2 border-transparent px-3 py-1.5 text-sm text-texto-2 hover:bg-superficie-2 data-[state=active]:border-acento data-[state=active]:bg-acento-fundo data-[state=active]:font-semibold data-[state=active]:text-texto'
+/** Mesmas classes das abas locais (`SeletorLocal`), fonte única (P12 do K-074, A3 do K-849). */
+const classeAba = (ativa: boolean) =>
+  clsx(CLASSE_ABA, ativa ? CLASSE_ABA_ATIVA : CLASSE_ABA_INATIVA)
 
 const FONTES: readonly Dominio[] = ['businessmap', 'acelerato']
 
@@ -62,11 +63,15 @@ export default function DadosPage() {
           className="flex flex-wrap gap-1 border-b border-borda"
         >
           {FONTES.map((d) => (
-            <Tabs.Trigger key={d} value={SIGLA_FONTE[d]} className={ABA}>
+            <Tabs.Trigger
+              key={d}
+              value={SIGLA_FONTE[d]}
+              className={classeAba(!naPesquisa && d === dominio)}
+            >
               {NOME_FONTE[d]}
             </Tabs.Trigger>
           ))}
-          <Tabs.Trigger value={SIGLA_PESQUISA} className={ABA}>
+          <Tabs.Trigger value={SIGLA_PESQUISA} className={classeAba(naPesquisa)}>
             {NOME_PESQUISA}
           </Tabs.Trigger>
         </Tabs.List>
