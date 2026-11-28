@@ -22,6 +22,8 @@ export type ParametrosColeta = {
   reconhecimento?: { modo: 'pessoa' | 'automatico-homologacao'; chaves: string[] };
   /** K-593: gravado em toda linha de sucesso da coleta na homologação (com ou sem reconhecimento); a produção ignora essas linhas como base. Não entra em `CHAVES_COMPARADAS`. */
   ambiente?: 'homologacao';
+  /** K-235 (P-112-K235-2, 21a): hash de `natureza_prefixo`; fora de `CHAVES_COMPARADAS` (a mudança legítima não pede reconhecimento, P-E3-1), conferido por `exigirVersaoDaNatureza`. */
+  natureza_sha256?: string;
 };
 /** Mudança de qualquer uma destas, sem a opção de reconhecer e fora da homologação (reconhecimento automático, K-593), recusa a coleta (CA-8); com a opção, as listas ainda exigem versão de critério (`exigirVersaoDasListas`). */
 export const CHAVES_COMPARADAS = ['host_sha256', 'banco_sha256', 'tabela', 'colunas_sha256', 'campos_sha256', 'sql_sha256', 'tls_sha256', 'fluxo_sha256', 'recorte_sha256', 'vocabulario_sha256'] as const;
@@ -64,10 +66,14 @@ export const hashesDoCodigo = (): HashesDoCodigo => ({
   campos_sha256: sha256Texto([...NOMES_CAMPO_FATIA_F1, ...CAMPOS_ETAPA_F3.map((c) => `${c.nome}|${c.tratamento}`)].join('\n')),
 });
 
-export function montarParametros(config: ConfigAcelerato, sincronizadoEmMax: string | null, ordemFluxo: ReadonlyMap<number, number>, listas: HashesListas): ParametrosColeta {
+/** `natureza_sha256`: `natureza_prefixo` vigente (`campo|codigo|rotulo`, mesma regra das outras listas), fora do recorte e do vocabulário. */
+export const naturezaSha256 = (linhas: readonly LinhaLista[]): string => listasSha256(linhas.filter((l) => l.campo === 'natureza_prefixo'));
+
+export function montarParametros(config: ConfigAcelerato, sincronizadoEmMax: string | null, ordemFluxo: ReadonlyMap<number, number>, listas: HashesListas, natureza?: string): ParametrosColeta {
   return {
     host_sha256: sha256Texto(config.host), banco_sha256: sha256Texto(config.banco), tabela: TABELA_ORIGEM, ...hashesDoCodigo(),
     tls_sha256: config.tlsSha256, fluxo_sha256: fluxoSha256(ordemFluxo), ...listas, sincronizado_em_max: sincronizadoEmMax,
+    ...(natureza === undefined ? {} : { natureza_sha256: natureza }),
   };
 }
 
@@ -82,6 +88,7 @@ export const GRUPOS_DE_LISTA = {
   recorte_sha256: [...CAMPOS_RECORTE],
   vocabulario_sha256: [...CAMPOS_VOCABULARIO, ...CAMPOS_ETAPA_F3.filter((c) => c.tratamento === 'lista').map((c) => campoDominioEtapa(c.chave))],
   fluxo_sha256: [CAMPO_ETAPA_FLUXO],
+  natureza_sha256: ['natureza_prefixo'],
 } as const satisfies Partial<Record<keyof ParametrosColeta, readonly string[]>>;
 const PREFIXO_VERSAO_LISTA = '056:ref-dominio:';
 const FUSO_MS = 3 * 3_600_000; // -03:00 (P-DS-2)
@@ -94,17 +101,33 @@ const FUSO_MS = 3 * 3_600_000; // -03:00 (P-DS-2)
 export async function exigirVersaoDasListas(
   db: Consultavel, S: Esquemas, atual: ParametrosColeta, anterior: Partial<ParametrosColeta>, finalizadoEm: Date | null,
 ): Promise<void> {
-  const dia = finalizadoEm === null ? '1970-01-01' : new Date(finalizadoEm.getTime() - FUSO_MS).toISOString().slice(0, 10);
-  for (const chave of Object.keys(GRUPOS_DE_LISTA) as (keyof typeof GRUPOS_DE_LISTA)[]) {
-    if (anterior[chave] === undefined || anterior[chave] === atual[chave]) continue;
-    const datas = await db.query<{ tem_versao: boolean }>(
-      `SELECT EXISTS (SELECT 1 FROM ${S.core}.ref_versao_criterio v WHERE v.dominio = 'acelerato' AND starts_with(v.referencia, $3) AND v.vigente_desde = d.data) AS tem_versao
-         FROM (SELECT vigente_de AS data FROM ${S.ac}.ref_dominio WHERE campo = ANY($1::text[]) AND vigente_de >= $2::date
-               UNION SELECT vigente_ate FROM ${S.ac}.ref_dominio WHERE campo = ANY($1::text[]) AND vigente_ate >= $2::date) d`,
-      [GRUPOS_DE_LISTA[chave], dia, PREFIXO_VERSAO_LISTA]);
-    if (datas.rows.length === 0) throw new ErroColeta('lista-sobrescrita', { coluna: chave });
-    if (datas.rows.some((r) => !r.tem_versao)) throw new ErroColeta('reconhecimento-sem-versao', { coluna: chave });
+  for (const chave of Object.keys(GRUPOS_DE_LISTA) as ChaveDeLista[]) {
+    if (chave !== 'natureza_sha256') await conferirGrupo(db, S, chave, atual, anterior, finalizadoEm);
   }
+}
+
+/**
+ * K-235 (P-112-K235-2, decisão 21a): `natureza_prefixo` mudou desde o último sucesso. Com vigência nova e a versão `056:ref-dominio:` do `ac:ref-sync` na data, a coleta
+ * segue SEM reconhecimento (P-E3-1); edição direta no banco recusa (`lista-sobrescrita` ou `reconhecimento-sem-versao`, só com o nome da chave; P-E10-1). Vale em todo modo
+ * (`nenhum`, `--reconhecer-mudanca` e `automatico-homologacao`). Chave ausente na linha anterior não é conferida.
+ */
+export const exigirVersaoDaNatureza = (
+  db: Consultavel, S: Esquemas, atual: ParametrosColeta, anterior: Partial<ParametrosColeta>, finalizadoEm: Date | null,
+): Promise<void> => conferirGrupo(db, S, 'natureza_sha256', atual, anterior, finalizadoEm);
+
+type ChaveDeLista = keyof typeof GRUPOS_DE_LISTA;
+async function conferirGrupo(
+  db: Consultavel, S: Esquemas, chave: ChaveDeLista, atual: ParametrosColeta, anterior: Partial<ParametrosColeta>, finalizadoEm: Date | null,
+): Promise<void> {
+  if (anterior[chave] === undefined || anterior[chave] === atual[chave]) return;
+  const dia = finalizadoEm === null ? '1970-01-01' : new Date(finalizadoEm.getTime() - FUSO_MS).toISOString().slice(0, 10);
+  const datas = await db.query<{ tem_versao: boolean }>(
+    `SELECT EXISTS (SELECT 1 FROM ${S.core}.ref_versao_criterio v WHERE v.dominio = 'acelerato' AND starts_with(v.referencia, $3) AND v.vigente_desde = d.data) AS tem_versao
+       FROM (SELECT vigente_de AS data FROM ${S.ac}.ref_dominio WHERE campo = ANY($1::text[]) AND vigente_de >= $2::date
+             UNION SELECT vigente_ate FROM ${S.ac}.ref_dominio WHERE campo = ANY($1::text[]) AND vigente_ate >= $2::date) d`,
+    [GRUPOS_DE_LISTA[chave], dia, PREFIXO_VERSAO_LISTA]);
+  if (datas.rows.length === 0) throw new ErroColeta('lista-sobrescrita', { coluna: chave });
+  if (datas.rows.some((r) => !r.tem_versao)) throw new ErroColeta('reconhecimento-sem-versao', { coluna: chave });
 }
 
 /** Entrada de critério com os hashes do código que tinha quando foi escrita (injetada pela entrada; o módulo não importa a referência, ADR 0013 §9). */

@@ -35,7 +35,7 @@ try {
   // F2: projeta o staging na dimensão e nos intervalos por etapa (independente e repetível; só roda depois de uma coleta concluída).
   // F4: a projeção toma a trava da fonte numa chamada própria, depois que o coletor soltou a dele (aninhar faria a coleta sair 3 sempre).
   // Com uma reprojeção em curso a trava não vem: a projeção fica para a próxima coleta e o job sai 3.
-  const travada = r.estado === 'ok' ? await comTravaDaFonte(pool, 'acelerato', () => projetarAcelerato(p, S, () => new Date())) : null;
+  const travada = r.estado === 'ok' ? await comTravaDaFonte(pool, 'acelerato', () => projetarAcelerato(p, S, () => new Date(), ambiente)) : null;
   const projecao = travada?.executou ? travada.valor : null;
   process.stdout.write(`${JSON.stringify({ coleta: r, projecao }, null, 2)}\n`);
   if (r.estado === 'ok' && r.foraOrganizacoes !== null && r.foraOrganizacoes > 0) {

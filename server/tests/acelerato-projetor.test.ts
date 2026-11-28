@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { montarEsquemas } from '../src/plataforma/db/esquemas.js';
 import { Contadores } from '../src/modulos/acelerato/allow-list.js';
 import { fluxoDoChamado } from '../src/modulos/acelerato/normalizador.js';
+import { naturezaSha256 } from '../src/modulos/acelerato/controle.js';
 import { carregarNaturezaPorPrefixo, projetarAcelerato, TAMANHO_LOTE } from '../src/modulos/acelerato/projetor.js';
 import { criarDublePg, type Chamada } from './duble-pg.js';
 
@@ -19,11 +20,13 @@ const etapaStg = (chamado: string, id: string, descricao: string, tempo: number,
   chamado_id: chamado, id_origem: id, stg_sk: '1', payload_sha256: Buffer.alloc(32), ausente_na_extracao: false, payload: { descricao, descricao_workflow: workflow, tempo_sla_segundos: tempo, quantidade_vezes: 1 },
 });
 
-type Cenario = { pendentes: ReturnType<typeof stg>[][]; etapas?: ReturnType<typeof etapaStg>[]; naturezas?: { codigo: string; rotulo: string }[]; semPendencia?: boolean; versaoD7?: boolean };
+type Cenario = { pendentes: ReturnType<typeof stg>[][]; etapas?: ReturnType<typeof etapaStg>[]; naturezas?: { codigo: string; rotulo: string }[]; semPendencia?: boolean; versaoD7?: boolean; parametros?: Record<string, unknown> };
 function montar(c: Cenario) {
   let lote = 0;
   const d = criarDublePg((q: Chamada) => {
     const t = q.texto;
+    // Espelha o filtro de `ultimoSucesso` da produção (K-593): ignora a linha de sucesso da homologação se a consulta o traz.
+    if (t.startsWith('SELECT parametros')) return c.parametros === undefined || (t.includes("<> 'homologacao'") && c.parametros.ambiente === 'homologacao') ? [] : [{ parametros: c.parametros, finalizado_em: new Date('2026-10-29T10:00:00Z') }];
     if (t.includes('ref_versao_criterio')) return c.versaoD7 === true ? [{ '?column?': 1 }] : [];
     if (t.startsWith('SELECT 1 FROM')) return c.semPendencia === true ? [] : [{ '?column?': 1 }];
     if (t.includes("campo = 'natureza_prefixo'")) return c.naturezas ?? [{ codigo: 'PFX-I', rotulo: 'incidente' }, { codigo: 'PFX-R', rotulo: 'requisicao' }, { codigo: 'PFX-X', rotulo: 'outro' }];
@@ -45,6 +48,43 @@ describe('carregarNaturezaPorPrefixo', () => {
 });
 
 describe('projetarAcelerato (F2)', () => {
+  describe('K-235 A1: a natureza projetada é a que a coleta conferiu', () => {
+    const LIDAS = [{ codigo: 'PFX-I', rotulo: 'incidente' }, { codigo: 'PFX-R', rotulo: 'requisicao' }, { codigo: 'PFX-X', rotulo: 'outro' }];
+    const hashDe = (l: { codigo: string; rotulo: string }[]): string => naturezaSha256(l.map((x) => ({ campo: 'natureza_prefixo', ...x })));
+    const rodar = (parametros: Record<string, unknown> | undefined, naturezas = LIDAS) =>
+      montar({ pendentes: [[stg(10, '1', {})]], naturezas, ...(parametros === undefined ? {} : { parametros }) });
+
+    it('hash igual ao do último sucesso: projeta', async () => {
+      const d = rodar({ natureza_sha256: hashDe(LIDAS) });
+      expect((await projetarAcelerato(d.pool, S, () => AGORA)).coletaId).toBe(77);
+    });
+
+    it('lista editada entre a coleta e a projeção (rótulo trocado): recusa com lista-sobrescrita, só o nome da chave, sem gravar nada', async () => {
+      const editada = [{ codigo: 'PFX-I', rotulo: 'requisicao' }, { codigo: 'PFX-R', rotulo: 'incidente' }, { codigo: 'PFX-X', rotulo: 'outro' }];
+      const d = rodar({ natureza_sha256: hashDe(LIDAS) }, editada);
+      const erro = await projetarAcelerato(d.pool, S, () => AGORA).catch((e: unknown) => e);
+      expect(erro).toMatchObject({ codigo: 'lista-sobrescrita', coluna: 'natureza_sha256' });
+      expect(JSON.stringify(erro)).not.toContain('PFX');
+      expect(d.chamadas.some((x) => /INSERT|UPDATE|DELETE/.test(x.texto))).toBe(false);
+      expect(d.chamadas.map((x) => x.texto)).toContain('ROLLBACK');
+    });
+
+    it('homologação: todo sucesso é de homologação e o ambiente tem de chegar à conferência; natureza editada recusa lá, e a produção ignora essa linha', async () => {
+      const editada = [{ codigo: 'PFX-I', rotulo: 'requisicao' }, { codigo: 'PFX-R', rotulo: 'incidente' }, { codigo: 'PFX-X', rotulo: 'outro' }];
+      const parametros = { natureza_sha256: hashDe(LIDAS), ambiente: 'homologacao' };
+      const d = rodar(parametros, editada);
+      await expect(projetarAcelerato(d.pool, S, () => AGORA, 'homologacao')).rejects.toMatchObject({ codigo: 'lista-sobrescrita', coluna: 'natureza_sha256' });
+      expect(d.chamadas.some((x) => /INSERT|UPDATE|DELETE/.test(x.texto))).toBe(false);
+      expect((await projetarAcelerato(rodar(parametros, editada).pool, S, () => AGORA)).coletaId).toBe(77);
+      expect((await projetarAcelerato(rodar(parametros).pool, S, () => AGORA, 'homologacao')).coletaId).toBe(77);
+    });
+
+    it('sem natureza_sha256 no último sucesso (primeira coleta após o deploy) ou sem último sucesso: não confere e projeta', async () => {
+      expect((await projetarAcelerato(rodar({ recorte_sha256: 'x' }).pool, S, () => AGORA)).coletaId).toBe(77);
+      expect((await projetarAcelerato(rodar(undefined).pool, S, () => AGORA)).coletaId).toBe(77);
+    });
+  });
+
   it('sem versão do staging pendente: nada é gravado e não há ctl_coleta de projeção', async () => {
     const d = montar({ pendentes: [], semPendencia: true });
     const r = await projetarAcelerato(d.pool, S, () => AGORA);

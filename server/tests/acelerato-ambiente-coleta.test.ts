@@ -210,3 +210,29 @@ describe('K-593 T9: alcance da variável (teste estático)', () => {
     expect(alvos.filter((f) => readFileSync(f, 'utf8').includes('DSPD_AMBIENTE'))).toEqual([]);
   });
 });
+
+describe('K-235 (21a): a natureza editada direto no banco recusa a coleta também na homologação', () => {
+  const NATUREZA_ANTES = [...LISTAS_BANCO, L('natureza_prefixo', 'SSSC-I', 'incidente')];
+  const NATUREZA_EDITADA = [...LISTAS_BANCO, L('natureza_prefixo', 'SSSC-I', 'requisicao')];
+  it.each([
+    ['sem vigência nova (edição direta)', () => [] as { tem_versao: boolean }[], 'lista-sobrescrita'],
+    ['vigência nova sem versão de critério', () => [{ tem_versao: false }], 'reconhecimento-sem-versao'],
+  ])('reconhecimento automático não libera a natureza: %s', async (_n, vigencias, codigo) => {
+    const { mysql, deps, comListas, primeira } = montar();
+    const base = comListas(await primeira(), NATUREZA_ANTES);
+    await coletarAcelerato(deps(base, { ambiente: 'homologacao' }), 'incremental');
+    const banco = comListas(base, NATUREZA_EDITADA, vigencias);
+    const conexoes = mysql.reg.conexoes;
+    await expect(coletarAcelerato(deps(banco, { ambiente: 'homologacao' }), 'incremental')).rejects.toMatchObject({ codigo, coluna: 'natureza_sha256' });
+    expect(banco.estado.ctl.at(-1)).toMatchObject({ status: 'falha', marcaAte: null });
+    expect(mysql.reg.conexoes).toBe(conexoes);
+  });
+  it('natureza mudada pelo ac:ref-sync (vigência com versão): a homologação segue sem registrar reconhecimento', async () => {
+    const { deps, comListas, primeira } = montar();
+    const base = comListas(await primeira(), NATUREZA_ANTES);
+    await coletarAcelerato(deps(base, { ambiente: 'homologacao' }), 'incremental');
+    const banco = comListas(base, NATUREZA_EDITADA, () => [{ tem_versao: true }]);
+    ok(await coletarAcelerato(deps(banco, { ambiente: 'homologacao' }), 'incremental'));
+    expect(reconhecimento(banco)).toBeUndefined();
+  });
+});

@@ -7,7 +7,7 @@ import {
 import { comSessaoMysql, type DepsCliente, type SessaoMysql } from './cliente-mysql.js';
 import { modoDeReconhecimento, type AmbienteColeta, type ConfigAcelerato } from './config.js';
 import {
-  exigirVersaoDasListas, exigirVersaoDoCodigo, hashesDasListas, montarParametros, parametrosDiferentes, registrarContagens, registrarFalha, registrarSucesso, ultimoSucesso,
+  exigirVersaoDaNatureza, exigirVersaoDasListas, exigirVersaoDoCodigo, hashesDasListas, montarParametros, naturezaSha256, parametrosDiferentes, registrarContagens, registrarFalha, registrarSucesso, ultimoSucesso,
   type Contagem, type CriterioDoCodigo, type ParametrosColeta, type TarefaAcelerato,
 } from './controle.js';
 import { ErroColeta, comoErroColeta, exigirEsquemaSemSeedNoPool, repetivel } from './erros.js';
@@ -223,9 +223,12 @@ async function executar(
   const hashes = hashesDasListas(linhas, linhasDominiosEtapa);
 
   // CA-8: mudança de origem, de lista (recorte, vocabulário, ordem das etapas do fluxo) ou de SQL sem reconhecimento recusa a coleta, antes de abrir qualquer conexão.
-  const base = montarParametros(d.config, null, ordemFluxo, hashes);
+  const natureza = naturezaSha256(linhas);
+  const base = montarParametros(d.config, null, ordemFluxo, hashes, natureza);
   let reconhecimento: ParametrosColeta['reconhecimento'];
   if (anterior.parametros !== null) {
+    // K-235 (21a): `natureza_prefixo` só muda pelo `ac:ref-sync` (versão datada); passa sem reconhecimento, e a edição direta recusa em todo modo (inclusive o automático da homologação).
+    await exigirVersaoDaNatureza(d.pool, d.S, base, anterior.parametros, anterior.finalizadoEm);
     const mudou = parametrosDiferentes(base, anterior.parametros);
     const como = modoDeReconhecimento(d.reconhecerMudanca === true, ambiente);
     if (como === 'nenhum') {
@@ -282,7 +285,7 @@ async function executar(
   }
   const lido = leitura;
   return emTransacao(d.pool, async (db) => {
-    const parametros = { ...montarParametros(d.config, lido.maxSincronizado, ordemFluxo, hashes), ...(reconhecimento !== undefined ? { reconhecimento } : {}), ...(ambiente === 'homologacao' ? { ambiente } : {}) };
+    const parametros = { ...montarParametros(d.config, lido.maxSincronizado, ordemFluxo, hashes, natureza), ...(reconhecimento !== undefined ? { reconhecimento } : {}), ...(ambiente === 'homologacao' ? { ambiente } : {}) };
     const coletaId = await registrarSucesso(db, d.S, {
       tarefa, iniciadoEm, finalizadoEm: d.agora(), marcaDe: inicioInstante, marcaAte,
       sobreposicaoS: modo === 'incremental' ? d.config.margemHoras * 3600 : 0, parametros,

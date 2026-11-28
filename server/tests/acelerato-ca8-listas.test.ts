@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { CHAVES_COMPARADAS, hashesDasListas, listasSha256, montarParametros } from '../src/modulos/acelerato/controle.js';
+import { CHAVES_COMPARADAS, hashesDasListas, listasSha256, montarParametros, naturezaSha256 } from '../src/modulos/acelerato/controle.js';
 import { coletarAcelerato, type DepsColeta, type ResultadoColeta } from '../src/modulos/acelerato/index.js';
+import { carregarListasLidas } from '../src/modulos/acelerato/referencia.js';
 import { campoDominioEtapa } from '../src/modulos/acelerato/listas-fechadas.js';
 import { sha256Texto } from '../src/modulos/acelerato/sql.js';
 import { montarEsquemas } from '../src/plataforma/db/esquemas.js';
-import { CONFIG, LISTAS_BANCO, TLS, criarBancoMemoria, criarMysqlFalso, linha } from './acelerato-duble.js';
+import { CONFIG, LISTAS_BANCO, TLS, criarBancoMemoria, filtrarPorCampos, criarMysqlFalso, linha } from './acelerato-duble.js';
 
 /** K-224 (pedido 073, E3.1): as listas de recorte e de vocabulário de `ref_dominio` entram no CA-8 (`recorte_sha256`, `vocabulario_sha256`). */
 const AGORA = new Date('2026-11-05T12:00:00Z');
@@ -151,5 +152,26 @@ describe('P-E3-2: reconhecer mudança de recorte relê o recorte inteiro', () =>
     const novo = comListas(banco, nova);
     await expect(coletarAcelerato(deps(novo, mysql), 'incremental')).rejects.toMatchObject({ codigo: 'parametros-mudaram', coluna: 'recorte_sha256' });
     expect(novo.estado.ctl.at(-1)).toMatchObject({ status: 'falha', tarefa: 'coleta_incremental' });
+  });
+});
+
+describe('K-235 (review A1): o dublê de ref_dominio respeita os campos pedidos', () => {
+  const sem = filtrarPorCampos([L('a', '1'), L('b', '2')], "SELECT x FROM ref_dominio WHERE campo IN ('a')", []);
+  it('filtra pela lista literal, pelo parâmetro em lista e pelo campo único; sem filtro no texto devolve tudo', () => {
+    expect(sem).toEqual([L('a', '1')]);
+    expect(filtrarPorCampos([L('a', '1'), L('b', '2')], 'WHERE campo IN ($1, $2)', ['b', 'c'])).toEqual([L('b', '2')]);
+    expect(filtrarPorCampos([L('a', '1'), L('b', '2')], 'WHERE campo = ANY($1::text[])', [['a']])).toEqual([L('a', '1')]);
+    expect(filtrarPorCampos([L('a', '1'), L('b', '2')], 'WHERE campo = $1', ['b'])).toEqual([L('b', '2')]);
+    expect(filtrarPorCampos([L('a', '1'), L('b', '2')], 'SELECT 1', [])).toHaveLength(2);
+  });
+
+  it('carregarListasLidas só traz natureza_prefixo se a consulta a pede, e só mudar a natureza muda natureza_sha256', async () => {
+    const S = montarEsquemas('');
+    const lidas = async (nat: string) => (await carregarListasLidas(criarBancoMemoria({ listas: [...LISTAS_BANCO, L('natureza_prefixo', 'SSSC-I', nat), L('outro_campo', 'x')] }).pool, S)).linhas;
+    const a = await lidas('incidente'), b = await lidas('requisicao');
+    expect(a.map((x) => x.campo)).toContain('natureza_prefixo');
+    expect(a.map((x) => x.campo)).not.toContain('outro_campo');
+    expect(naturezaSha256(a)).not.toBe(naturezaSha256(b));
+    expect(hashesDasListas(a, [])).toEqual(hashesDasListas(b, []));
   });
 });

@@ -2,7 +2,8 @@ import type { Esquemas } from '../../plataforma/db/esquemas.js';
 import { emTransacao, type Consultavel, type PoolLike } from '../../plataforma/db/pool.js';
 import { Contadores, type RegistroChamado } from './allow-list.js';
 import { ErroColeta, exigirEsquemaSemSeed } from './erros.js';
-import { registrarContagens, type Contagem } from './controle.js';
+import { naturezaSha256, registrarContagens, ultimoSucesso, type Contagem, type LinhaLista } from './controle.js';
+import type { AmbienteColeta } from './config.js';
 import * as acelerato from '@metricas-dspd/metricas/acelerato';
 import { CALENDARIO_PADRAO, type Calendario } from '@metricas-dspd/metricas/core';
 import { intervalosDasEtapas } from './etapas-sinteticas.js';
@@ -40,13 +41,18 @@ export type ResultadoProjecao = {
 
 /** Natureza pelo prefixo da categoria: `ref_dominio` campo `natureza_prefixo` (código = prefixo, rótulo = natureza). Rótulo desconhecido não entra. */
 export async function carregarNaturezaPorPrefixo(db: Consultavel, S: Esquemas): Promise<NaturezaPorPrefixo> {
+  return (await carregarNaturezaLida(db, S)).natureza;
+}
+
+/** Como `carregarNaturezaPorPrefixo`, mais as linhas vigentes lidas (o mesmo retrato alimenta o mapa e o hash conferido com o da coleta, K-235). */
+export async function carregarNaturezaLida(db: Consultavel, S: Esquemas): Promise<{ natureza: NaturezaPorPrefixo; linhas: LinhaLista[] }> {
   const r = await db.query<{ codigo: string; rotulo: string }>(
     `SELECT codigo, rotulo FROM ${S.ac}.ref_dominio WHERE campo = 'natureza_prefixo' AND vigente_ate IS NULL ORDER BY ordem, codigo`);
   const m = new Map<string, Natureza>();
   for (const l of r.rows) if (l.rotulo === 'incidente' || l.rotulo === 'requisicao') m.set(l.codigo, l.rotulo);
   // Sem prefixo nenhum a natureza sairia nula em todo chamado, em silêncio (E4.39): a projeção não começa.
   if (m.size === 0) throw new ErroColeta('listas-vazias', { entidade: 'ref_dominio', coluna: 'natureza_prefixo' });
-  return m;
+  return { natureza: m, linhas: r.rows.map((l) => ({ campo: 'natureza_prefixo', codigo: l.codigo, rotulo: l.rotulo })) };
 }
 
 async function pendentes(db: Consultavel, S: Esquemas, depoisDe: string): Promise<LinhaStaging[]> {
@@ -147,12 +153,17 @@ async function projetarLote(
  * Projeta o que ainda não foi projetado, numa transação. Sem novidade: nada é gravado e `coletaId` é `null`. O corte por `stg_sk` entre
  * lotes só evita reler o lote anterior; quem decide o que falta é o `NOT EXISTS`.
  */
-export async function projetarAcelerato(pool: PoolLike, S: Esquemas, agora: () => Date): Promise<ResultadoProjecao> {
+export async function projetarAcelerato(pool: PoolLike, S: Esquemas, agora: () => Date, ambiente: AmbienteColeta = 'producao'): Promise<ResultadoProjecao> {
   return emTransacao(pool, async (db) => {
     await exigirEsquemaSemSeed(db, S);
     if (!(await haPendentes(db, S))) return { coletaId: null, versoes: 0, chamados: 0, etapas: 0, semIntervalo: 0, contagens: {} };
     const inicio = agora();
-    const natureza = await carregarNaturezaPorPrefixo(db, S);
+    const { natureza, linhas: linhasNatureza } = await carregarNaturezaLida(db, S);
+    // K-235: a natureza que esta projeção carregou tem de ser a que a coleta conferiu; edição direta entre as duas recusa antes de escrever.
+    // O ambiente vai até aqui: na homologação todo sucesso é de homologação, e sem ele o filtro da produção não acharia nenhuma linha e a guarda ficaria inerte.
+    // Sem hash no último sucesso (primeira coleta após o deploy da chave) não há o que conferir.
+    const gravado = (await ultimoSucesso(db, S, ambiente)).parametros?.natureza_sha256;
+    if (gravado !== undefined && gravado !== naturezaSha256(linhasNatureza)) throw new ErroColeta('lista-sobrescrita', { coluna: 'natureza_sha256' });
     const cal = await calendarioDaMontagem(db, S);
     const ctl = await db.query<{ coleta_id: string }>(
       `INSERT INTO ${S.ac}.ctl_coleta (tarefa, iniciado_em, status, versao_coletor) VALUES ('projecao', $1, 'em_andamento', $2) RETURNING coleta_id`, [inicio, VERSAO_PROJETOR]);

@@ -157,3 +157,48 @@ describe('E10 Lote 3: reconhecer mudança de SQL, colunas ou campos exige a vers
     expect((await coletarAcelerato(deps(banco, { reconhecerMudanca: true }), 'incremental')).estado).toBe('ok');
   });
 });
+
+describe('K-235 natureza_prefixo (21a): só a sincronização oficial muda a natureza sem parar a coleta', () => {
+  const NATUREZA = [...LISTAS_BANCO, L('natureza_prefixo', 'SSSC-I', 'incidente')];
+  it('natureza mudou com vigência e versão do ac:ref-sync: a coleta segue SEM reconhecimento; a consulta usa só o grupo natureza_prefixo', async () => {
+    const recebidos: string[][] = [];
+    const { deps, comListas } = await cenario((c) => { recebidos.push(c); return [{ tem_versao: true }]; });
+    expect((await coletarAcelerato(deps(comListas(NATUREZA)), 'incremental')).estado).toBe('ok');
+    expect(recebidos).toEqual([['natureza_prefixo']]);
+  });
+  it.each([
+    ['sem versão na data', () => [{ tem_versao: false }], 'reconhecimento-sem-versao'],
+    ['edição direta sem vigência nova', () => [], 'lista-sobrescrita'],
+  ] as const)('natureza mudou %s (edição direta no banco): recusa sem conexão, falha sem marca e só o nome da chave, com ou sem reconhecimento', async (_n, vigencias, codigo) => {
+    for (const reconhecerMudanca of [false, true]) {
+      const { mysql, deps, comListas } = await cenario(vigencias);
+      const antes = mysql.reg.conexoes;
+      const banco = comListas([...LISTAS_BANCO, L('natureza_prefixo', 'SSSC-I', 'valor secreto')]);
+      const erro = await coletarAcelerato(deps(banco, { reconhecerMudanca }), 'incremental').catch((e: unknown) => e);
+      expect(erro).toMatchObject({ codigo, coluna: 'natureza_sha256' });
+      expect(JSON.stringify(erro)).not.toContain('secreto');
+      expect(mysql.reg.conexoes).toBe(antes);
+      expect(banco.estado.ctl.at(-1)).toMatchObject({ status: 'falha', marcaAte: null, erro: `${codigo} (natureza_sha256)` });
+    }
+  });
+  it('natureza sem mudança, ou chave ausente na linha anterior (primeira coleta após o deploy): não consulta nada', async () => {
+    const consultas: unknown[] = [];
+    const { deps, comListas } = await cenario(() => { consultas.push(1); return []; });
+    expect((await coletarAcelerato(deps(comListas([...LISTAS_BANCO])), 'incremental')).estado).toBe('ok');
+    const banco = comListas(NATUREZA);
+    delete banco.estado.ctl[0]!.parametros!.natureza_sha256;
+    expect((await coletarAcelerato(deps(banco), 'incremental')).estado).toBe('ok');
+    expect(consultas).toHaveLength(0);
+  });
+  it('exigirVersaoDasListas (caminho do reconhecimento) não confere a natureza: ela tem a conferência própria, uma vez só', async () => {
+    const consultas: unknown[] = [];
+    const db = { query: (_t: string, v: unknown[]) => { consultas.push(v[0]); return Promise.resolve({ rows: [] }); } };
+    await exigirVersaoDasListas(db as never, montarEsquemas(''), { natureza_sha256: 'b' } as ParametrosColeta, { natureza_sha256: 'a' } as ParametrosColeta, null);
+    expect(consultas).toEqual([]);
+  });
+  it('natureza não é chave comparada: o reconhecimento de outra lista não a deixa passar sem versão', async () => {
+    const { deps, comListas } = await cenario((c) => (c.includes('natureza_prefixo') ? [] : [{ tem_versao: true }]));
+    const banco = comListas([...NATUREZA, L('prioridade', 'Crítica')]);
+    await expect(coletarAcelerato(deps(banco, { reconhecerMudanca: true }), 'incremental')).rejects.toMatchObject({ codigo: 'lista-sobrescrita', coluna: 'natureza_sha256' });
+  });
+});

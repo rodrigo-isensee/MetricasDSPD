@@ -12,7 +12,7 @@ afterEach(() => {
   for (const m of ['plataforma/config.js', 'plataforma/db/pool.js', 'plataforma/db/trava.js', 'plataforma/job.js', 'modulos/acelerato/index.js']) vi.doUnmock(`../src/${m}`);
 });
 
-async function rodar(estado: 'ok' | 'em-uso') {
+async function rodar(estado: 'ok' | 'em-uso', ambiente?: 'homologacao') {
   const end = vi.fn(() => Promise.resolve());
   const projetarAcelerato = vi.fn(() => Promise.resolve({ chamados: 1 }));
   const coletarAcelerato = vi.fn(() => Promise.resolve(estado === 'ok' ? { estado, foraOrganizacoes: 0 } : { estado }));
@@ -27,7 +27,7 @@ async function rodar(estado: 'ok' | 'em-uso') {
     },
   }));
   vi.doMock('../src/modulos/acelerato/index.js', () => ({
-    carregarConfigColetaAcelerato: () => ({ worker: { DSPD_SCHEMA_PREFIXO: 't', LOG_LEVEL: 'silent', PG_COLETOR_URL: 'postgres://x@h/d' }, config: { tlsSha256: 'a' } }),
+    carregarConfigColetaAcelerato: () => ({ worker: { DSPD_SCHEMA_PREFIXO: 't', LOG_LEVEL: 'silent', PG_COLETOR_URL: 'postgres://x@h/d' }, config: { tlsSha256: 'a' }, ambiente }),
     prepararTlsDaConfig: () => ({}),
     ErroColeta: class extends Error {},
     coletarAcelerato,
@@ -53,6 +53,11 @@ describe('entrada coleta ac: sinais e trava da projeção', () => {
     expect(r.projetarAcelerato).toHaveBeenCalledOnce();
     expect(process.exitCode).toBe(0);
     expect(r.end).toHaveBeenCalledOnce();
+  });
+
+  it('K-235: a projeção recebe o ambiente da coleta (na homologação a conferência da natureza lê as linhas de homologação)', async () => {
+    const r = await rodar('ok', 'homologacao');
+    expect(r.projetarAcelerato).toHaveBeenCalledWith(expect.anything(), expect.anything(), expect.any(Function), 'homologacao');
   });
 
   it('K-607: repassa ao coletor as entradas de critério que trazem os hashes do código (e só elas)', async () => {
