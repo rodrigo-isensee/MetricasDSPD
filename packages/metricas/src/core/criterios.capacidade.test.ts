@@ -1,0 +1,38 @@
+import { describe, expect, it } from 'vitest'
+import {
+  VERSOES_DA_CAPACIDADE,
+  VERSOES_DO_APONTAMENTO,
+  type VersaoCriterioApontamento,
+} from './criterios.js'
+
+describe('versões da família capacidade (119 L1: P6, P7, P8)', () => {
+  const capacidade: readonly VersaoCriterioApontamento[] = VERSOES_DA_CAPACIDADE
+
+  it('são três, uma por regra (lista do RH, horas extras, ausência)', () => {
+    expect(capacidade.map((v) => v.id).sort()).toEqual([
+      'criterio-2026-11-28-capacidade-ausencia',
+      'criterio-2026-11-28-capacidade-horas-extras',
+      'criterio-2026-11-28-capacidade-lista-do-rh',
+    ])
+  })
+
+  it('cada uma tem afeta vazio, data ISO e descrição', () => {
+    for (const v of capacidade) {
+      expect(v.afeta).toEqual([])
+      expect(v.data).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+      expect(v.descricao.length).toBeGreaterThan(20)
+    }
+  })
+
+  it('todas são da família capacidade e nenhuma entra no Apontamento', () => {
+    for (const v of capacidade) expect(v.familia).toBe('capacidade')
+    expect(VERSOES_DO_APONTAMENTO.filter((v) => v.familia === 'capacidade')).toEqual([])
+  })
+
+  it('não repete id em todo o apontamento', () => {
+    const ids = [...VERSOES_DA_CAPACIDADE, ...VERSOES_DO_APONTAMENTO].map(
+      (v) => `${v.familia}-${v.id}`,
+    )
+    expect(new Set(ids).size).toBe(ids.length)
+  })
+})

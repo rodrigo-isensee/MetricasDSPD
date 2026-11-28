@@ -710,8 +710,8 @@ export const VERSAO_CRITERIO_O7_MESES_MOSTRADOS: VersaoCriterio = {
  */
 export type VersaoCriterioApontamento = VersaoCriterio & {
   ocultaNaHomologacao: boolean
-  /** Prefixo do `id` na resposta da aba: o front desenha a marca pelo prefixo (`calendario-` é a família dos gráficos de capacidade). */
-  familia: 'calendario' | 'regularidade' | 'qualidade'
+  /** Prefixo do `id` na resposta da aba: o front desenha a marca pelo prefixo (`calendario-` é a família da capacidade de 8 h 48 min do apontamento; `capacidade-` é a das regras da aba Capacidade, fora do Apontamento). */
+  familia: 'calendario' | 'regularidade' | 'qualidade' | 'capacidade'
 }
 
 /**
@@ -771,6 +771,58 @@ export const VERSAO_CRITERIO_APONTAMENTO_COMPLETO_SO_TEXTO: VersaoCriterioAponta
   ocultaNaHomologacao: true,
   familia: 'qualidade',
 }
+
+/**
+ * Pedido 119 (P6, decisão do dono de 2026-11-28, T2.6): a capacidade da aba Capacidade do apontamento parte da lista do RH (`ref_pessoa_setor`):
+ * pessoa ativa em cada dia x dia útil x 8 h 48 min. Vale só na aba nova. Data provisória (a do PR): o dono confirma a da release.
+ */
+export const VERSAO_CRITERIO_CAPACIDADE_LISTA_DO_RH: VersaoCriterioApontamento = {
+  id: 'criterio-2026-11-28-capacidade-lista-do-rh',
+  data: '2026-11-28',
+  descricao:
+    'Capacidade da aba Capacidade do apontamento: pessoa ativa na lista do RH em cada dia, vezes dia útil, vezes 8 h 48 min; vale só na aba nova',
+  afeta: [],
+  ocultaNaHomologacao: true,
+  familia: 'capacidade',
+}
+
+/**
+ * Pedido 119 (P7, decisão do dono de 2026-11-28, T2.6): horas extras são tudo o que passa de 8 h 48 min no dia útil, mais o trabalho em feriado e fim de semana.
+ * Data provisória (a do PR): o dono confirma a da release.
+ */
+export const VERSAO_CRITERIO_CAPACIDADE_HORAS_EXTRAS: VersaoCriterioApontamento = {
+  id: 'criterio-2026-11-28-capacidade-horas-extras',
+  data: '2026-11-28',
+  descricao:
+    'Horas extras: tudo o que passa de 8 h 48 min no dia útil e todo o trabalho apontado em feriado e fim de semana',
+  afeta: [],
+  ocultaNaHomologacao: true,
+  familia: 'capacidade',
+}
+
+/**
+ * Pedido 119 (P8, decisão do dono de 2026-11-28, T2.6): ausência é o que falta para 8 h 48 min no dia útil, e o dia útil sem apontamento conta inteiro;
+ * feriado e fim de semana não geram ausência. Data provisória (a do PR): o dono confirma a da release.
+ */
+export const VERSAO_CRITERIO_CAPACIDADE_AUSENCIA: VersaoCriterioApontamento = {
+  id: 'criterio-2026-11-28-capacidade-ausencia',
+  data: '2026-11-28',
+  descricao:
+    'Ausência: o que falta para 8 h 48 min no dia útil, e o dia útil sem apontamento conta inteiro; feriado e fim de semana não geram ausência',
+  afeta: [],
+  ocultaNaHomologacao: true,
+  familia: 'capacidade',
+}
+
+/**
+ * Versões da aba Capacidade (pedido 119, P6 a P8), à parte do Apontamento: as regras da aba nova não mudam o Apontamento,
+ * então `GET /api/apontamento` não as devolve. A rota da Capacidade (L8 e L9) lê esta lista.
+ */
+export const VERSOES_DA_CAPACIDADE: readonly VersaoCriterioApontamento[] = [
+  VERSAO_CRITERIO_CAPACIDADE_LISTA_DO_RH,
+  VERSAO_CRITERIO_CAPACIDADE_HORAS_EXTRAS,
+  VERSAO_CRITERIO_CAPACIDADE_AUSENCIA,
+]
 
 /** Versões do apontamento, à parte das métricas. */
 export const VERSOES_DO_APONTAMENTO: readonly VersaoCriterioApontamento[] = [
