@@ -22,6 +22,20 @@ export interface ItemAtencao {
   rotuloMostrar?: string
   /** Id do termo em `content/termos.ts` citado na frase: dica ao lado, fora do link (CA-11). */
   termo?: string
+  /** K-663: o servidor marcou que alguma classe contada tem de 1 a 19 itens; o item mostra o selo "Amostra pequena" (nunca decidido aqui). */
+  amostraPequena?: boolean
+}
+
+/** Selo curto do item da faixa com amostra pequena: texto sempre visível, com a mesma frase do selo dos cartões. */
+function SeloItem({ id }: { id: string }) {
+  return (
+    <span
+      className="rounded border border-atencao bg-atencao-fundo px-1.5 text-xs font-medium text-atencao"
+      data-testid={`atencao-amostra-pequena-${id}`}
+    >
+      Amostra pequena. Use com cuidado.
+    </span>
+  )
 }
 
 /** Nome e código do item para os rótulos: o nome vem antes do código (K-533). */
@@ -209,6 +223,7 @@ export function FaixaAtencao({
                   >
                     <Icone nome="alerta" className="size-4 text-alerta" />
                     <span>{i.texto}</span>
+                    {i.amostraPequena === true && <SeloItem id={i.id} />}
                     {i.termo && <TermoDica id={i.termo} />}
                     <span className="rounded border border-borda-controle px-1.5 text-xs font-semibold">
                       métrica oculta
@@ -229,6 +244,7 @@ export function FaixaAtencao({
               <>
                 <Icone nome="alerta" className="size-4 text-alerta" />
                 <span className="min-w-0">{i.texto}</span>
+                {i.amostraPequena === true && <SeloItem id={i.id} />}
                 <span className="text-acento underline">
                   {i.rotuloLink ?? `Ver ${nomeDoItem(i)}`}
                 </span>
