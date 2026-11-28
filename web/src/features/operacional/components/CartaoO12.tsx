@@ -10,6 +10,7 @@ import {
 import { useMetrica } from '@/data'
 import { fmtInteiro, fmtMes, fmtPct, plural } from '@/lib/formatar'
 import { NOTAS_OPERACIONAL } from '../notas'
+import { VerOsCards } from './VerOsCards'
 import { propsCartao, textoTaxa } from '@/features/painel/propsCartao'
 
 type Taxa = { status: 'ok' | 'insuficiente'; k: number; n: number; pct?: number }
@@ -141,6 +142,15 @@ export function CartaoO12({ filtros }: { filtros: FiltrosFluxo }) {
               </li>
             ))}
           </ul>
+          <VerOsCards
+            metrica="O12"
+            filtros={filtros}
+            total={d.totais.vencidos}
+            amostraPequena={
+              d.totais.pctVencidos.status === 'insuficiente' &&
+              d.totais.pctVencidos.pct !== undefined
+            }
+          />
         </div>
       )}
     </CartaoMetrica>
