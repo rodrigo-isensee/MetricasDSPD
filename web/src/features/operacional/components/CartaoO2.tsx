@@ -246,7 +246,7 @@ export function CartaoO2({ filtros }: { filtros: FiltrosFluxo }) {
                 tipo: i.tipo,
                 etapa: i.etapa,
                 idade: celula(fmtInteiro(i.idadeDiasUteis), i.idadeDiasUteis),
-                parado: celula(fmtInteiro(i.semMoverHaDiasUteis), i.semMoverHaDiasUteis),
+                parado: celula(fmtNumero(i.semMoverHaDiasUteis, 1), i.semMoverHaDiasUteis),
                 situacao: celula(SITUACAO[i.situacao], TEXTO_SITUACAO[i.situacao] ?? null),
                 bloqueio: i.bloqueioMotivo
                   ? celula(

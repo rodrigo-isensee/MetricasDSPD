@@ -2,7 +2,7 @@ import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { Barras } from '@/components/charts'
 import { CartaoMetrica, NumeroGrande, useCartaoVisivel } from '@/components/ui'
 import { useMetrica } from '@/data'
-import { fmtDataCurta, fmtInteiro, fmtMes, fmtNumero } from '@/lib/formatar'
+import { fmtDataCurta, fmtInteiro, fmtMes, fmtNumero, plural } from '@/lib/formatar'
 import { NOTAS_OPERACIONAL } from '../notas'
 import { propsCartao, textoTaxa } from '@/features/painel/propsCartao'
 
@@ -14,6 +14,29 @@ export function CartaoO18({ filtros }: { filtros: FiltrosFluxo }) {
   const t = d?.totais
   const dens = (e: { status: 'ok' | 'insuficiente'; n: number; valor?: number }) =>
     e.status === 'ok' && e.valor !== undefined ? fmtNumero(e.valor, 2) : 'indisponível'
+  // Bugs do período que o cálculo não põe em nenhum mês (W5-12 D6): dizer quantos e por quê.
+  const partesForaTodas: [number, string, string][] = [
+    [
+      t?.bugsForaDaJanela ?? 0,
+      'apareceu depois dos 30 dias da entrega',
+      'apareceram depois dos 30 dias da entrega',
+    ],
+    [
+      t?.bugsEntregaNaoConcluida ?? 0,
+      'é de entrega ainda não concluída',
+      'são de entrega ainda não concluída',
+    ],
+    [
+      t?.bugsEntregaForaDoRecorte ?? 0,
+      'é de entrega de quadro que o painel não acompanha',
+      'são de entrega de quadro que o painel não acompanha',
+    ],
+    [t?.bugsSemEntrega ?? 0, 'não tem entrega vinculada', 'não têm entrega vinculada'],
+  ]
+  const foraDasBarras = partesForaTodas.reduce((s, [n]) => s + n, 0)
+  const partesFora = partesForaTodas
+    .filter(([n]) => n > 0)
+    .map(([n, um, varios]) => fmtInteiro(n) + ' ' + (n === 1 ? um : varios))
   const fechados = d ? [...d.meses].reverse().filter((m) => !m.emAndamento && !m.emApuracaoAte) : []
   const fechado = fechados.find((m) => m.taxaLimpa.status === 'ok')
   // O rótulo "último mês fechado" só vale quando o mês mostrado é de fato o último fechado;
@@ -57,6 +80,13 @@ export function CartaoO18({ filtros }: { filtros: FiltrosFluxo }) {
               textoCompleto={`Densidade entre os cards afetados: ${dens(t.densidadeAfetados)} bugs por card`}
             />
           </div>
+          {foraDasBarras > 0 && (
+            <p className="text-sm text-texto-2" data-testid="o18-bugs-fora">
+              {fmtInteiro(foraDasBarras)}{' '}
+              {plural(foraDasBarras, 'bug do período não entra', 'bugs do período não entram')} nas
+              barras: {partesFora.join(', ')}.
+            </p>
+          )}
           <Barras
             descricao="Entregas por mês, com e sem bug, e densidade de bugs"
             unidade="cards"

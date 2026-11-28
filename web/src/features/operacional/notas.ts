@@ -10,7 +10,7 @@ const NOTAS_OPERACIONAL_BASE: Record<
     oQueE:
       'Quantos itens estão em andamento ao mesmo tempo (em inglês, WIP), por coluna e no total, comparado ao limite combinado.',
     comoSeCalcula:
-      'Todo dia contamos os itens que já começaram e ainda não foram entregues. Itens parados esperando (em fila ou bloqueados) também contam. Comparamos esse total com o limite combinado para o quadro.',
+      'Todo dia contamos os itens que já começaram e ainda não foram entregues. Itens parados esperando (em fila ou bloqueados) também contam. Comparamos esse total com o limite do quadro: a soma dos limites das colunas cadastrados no BusinessMap. Para o time que não tem limite cadastrado usamos 2 itens por pessoa. Conta como pessoa do time quem lançou horas em cards do time nos últimos 28 dias (só a contagem de pessoas, nunca nomes). Time com menos de 2 pessoas nessa conta fica sem limite. Com vários times, basta um sem limite para o total ficar sem limite definido.',
     comoLer:
       'Veja por quantos dias a linha ficou acima do limite. Depois veja se os itens passaram a levar mais tempo para ser entregues (o tempo de ciclo: do começo do trabalho até a entrega). Muito trabalho começado ao mesmo tempo costuma atrasar todos.',
     meta: 'Dentro do limite em 90% dos dias.',
