@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useId, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { ParEspera, SerieLinhas } from '@/components/charts'
 import {
   AmostraInsuficiente,
@@ -11,7 +11,7 @@ import {
   type TextoNota,
 } from '@/components/ui'
 import type { FiltrosFluxo, FiltrosSustentacao, ResultadoEI } from '@metricas-dspd/contratos'
-import type { FiltroCartaoChave } from '@/components/ui/CartaoMetrica'
+import type { FiltroCartaoChave, LeituraParte } from '@/components/ui/CartaoMetrica'
 import { entradaDoCatalogo } from '@/content/catalogo-metricas'
 import { useMetrica, type MetricaQuery } from '@/data'
 import { useParametroLocal } from '@/features/filtros'
@@ -151,20 +151,26 @@ export function ComposicaoSust({ c }: { c: Composicao }) {
 function leituraFL1(
   nome: string,
   v: { cliente: number; time: number; indicePct: number; acimaDe50?: boolean },
-): ReactNode {
+): LeituraParte[] {
   const z = Math.round(v.indicePct)
   const cada100 = z === 0 ? 'menos de 1' : fmtInteiro(z)
   const foram = z > 1 ? 'foram' : 'foi'
   // D com os números já arredondados que aparecem na tela (uma casa).
   const r1 = (n: number) => Math.round(n * 10) / 10
   const d = r1(r1(v.cliente) - r1(v.time))
-  return (
-    <Fragment>
-      {`${nome}Uma demanda típica (P50)`}
-      <TermoDica id="p50" />
-      {` leva ${fmtDiasUteis(v.cliente, 1)} da criação até a entrega. Depois de o time assumi-la (entrar na coluna de compromisso, aquela em que o time se compromete a fazer a demanda), leva ${fmtDiasUteis(v.time, 1)}. A diferença, cerca de ${fmtDiasUteis(d, 1)}, é espera antes de o time assumir: de cada 100 dias úteis da demanda, cerca de ${cada100} ${foram} de espera.${v.acimaDe50 ? ' Acima de 50%, a conversa é sobre fila, não sobre produtividade da equipe.' : ''}`}
-    </Fragment>
-  )
+  return [
+    { texto: `${nome}Uma demanda típica (P50)` },
+    {
+      controle: (
+        <span className="ml-1">
+          <TermoDica id="p50" />
+        </span>
+      ),
+    },
+    {
+      texto: ` leva ${fmtDiasUteis(v.cliente, 1)} da criação até a entrega. Depois de o time assumi-la (entrar na coluna de compromisso, aquela em que o time se compromete a fazer a demanda), leva ${fmtDiasUteis(v.time, 1)}. A diferença, cerca de ${fmtDiasUteis(d, 1)}, é espera antes de o time assumir: de cada 100 dias úteis da demanda, cerca de ${cada100} ${foram} de espera.${v.acimaDe50 ? ' Acima de 50%, a conversa é sobre fila, não sobre produtividade da equipe.' : ''}`,
+    },
+  ]
 }
 
 const maiusculo = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
@@ -187,11 +193,13 @@ export function CartaoEI({ nivel, q, aplicaveis, periodo, className }: Props) {
     nivel === 'SUST' ? `${fmtNumero(v, 2)} h úteis` : `${fmtNumero(v, 1)} dias úteis`
   const nome = rotuloSeg ? `${rotuloSeg}: ` : ''
   let leitura: ReactNode
+  let partes: LeituraParte[] | undefined
   if (d && seg && est) {
+    if (est.status === 'ok' && nivel === 'FL1') partes = leituraFL1(nome, est.valor)
     leitura =
       est.status === 'ok'
         ? nivel === 'FL1'
-          ? leituraFL1(nome, est.valor)
+          ? undefined
           : `${nome}${nome ? 'o' : 'O'} cliente espera ${fmt(est.valor.cliente)} (mediana); o time tem o pedido por ${fmt(est.valor.time)}. ${nivel === 'SUST' ? `O índice de espera é de ${fmtPct(est.valor.indicePct, 0)} do tempo do solicitante.` : `${fmtPct(est.valor.indicePct, 0)} do tempo do solicitante acontece fora da nossa gestão.${est.valor.acimaDe50 ? ' Acima de 50% a discussão é de fila, não de produtividade da equipe.' : ''}`}${unico ? ' Todos os tipos de projeto estão juntos.' : ''}`
         : `${nome}${fmtInteiro(est.n)} de 20 ${unico ? 'projetos' : 'itens'} mínimos: nenhuma das duas visões é publicada.`
   }
@@ -365,6 +373,7 @@ export function CartaoEI({ nivel, q, aplicaveis, periodo, className }: Props) {
           }
         : {})}
       {...(leitura ? { leitura } : {})}
+      {...(partes ? { leituraPartes: partes } : {})}
       nota={NOTAS_EI[nivel] satisfies TextoNota}
       meta={m.meta}
       fonte={m.fonte}

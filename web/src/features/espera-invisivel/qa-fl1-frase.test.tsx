@@ -1,3 +1,4 @@
+import userEvent from '@testing-library/user-event'
 import { screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { CartaoEI } from './components/CartaoEI'
@@ -53,6 +54,27 @@ describe('QA 113 EI-FL1: frase-resumo (CA-2, CA-3, CA-4, CA-7)', () => {
     const dica = await within(frase).findByRole('button', { name: 'O que é Tempo típico?' })
     expect(frase).toContainElement(dica)
     expect(frase.textContent).toContain('Uma demanda típica (P50) leva')
+  })
+  it('descrição do gráfico lê só o texto da frase: a dica fica fora do aria-describedby (K-833)', async () => {
+    const q = dados(248.5, 247.1, 0.56) as unknown as { dados: Record<string, unknown> }
+    q.dados.criterios = { serie: [], janela: [] }
+    ;(q.dados.segmentos as { serie: unknown[] }[])[0]!.serie = [
+      { mes: '2026-01', cliente: 10, time: 9 },
+    ]
+    const { container } = renderizarCartao(
+      <CartaoEI nivel="FL1" q={q as never} periodo={{} as never} />,
+    )
+    const frase = await screen.findByTestId('leitura-EI-FL1')
+    await userEvent.click(await screen.findByRole('button', { name: /Ver evolução mensal/ }))
+    const dica = await screen.findByRole('button', { name: 'O que é Tempo típico?' })
+    expect(dica).not.toHaveAttribute('aria-hidden')
+    const ids = (
+      container.querySelector('figure[aria-describedby]')?.getAttribute('aria-describedby') ?? ''
+    ).split(' ')
+    const lida = ids.map((id) => document.getElementById(id)?.textContent ?? '').join('')
+    expect(ids.length).toBe(2)
+    expect(lida).toBe(frase.textContent)
+    ids.forEach((id) => expect(document.getElementById(id)).not.toContainElement(dica))
   })
   it('singular D=1.0', async () => {
     expect(await texto(10, 9, 10)).toContain('cerca de 1 dia útil,')
