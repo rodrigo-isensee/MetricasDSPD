@@ -142,10 +142,11 @@ describe('K-765: rótulo da coluna sem o id interno no O2 e no O21', () => {
 })
 
 // A2 e A3 do QA E6.479 (K-809): ids de tamanhos diferentes (999 e 1000) e coluna de nome único (sem sufixo, sem id).
+// K-827 (A1 do review do W4-1): a `ordem` de 999 e 1000 é inversa ao id, para separar a regra do id da regra da ordem.
 describe('K-809: ordem numérica do id e coluna de nome único', () => {
   const COLUNAS2 = [
-    col('1000', 'Em andamento', 3, 'trabalho', 'execucao'),
-    col('999', 'Em andamento', 2, 'trabalho', 'execucao'),
+    col('1000', 'Em andamento', 2, 'trabalho', 'execucao'),
+    col('999', 'Em andamento', 3, 'trabalho', 'execucao'),
     col('77', 'Teste', 4, 'trabalho', 'execucao'),
     col('5', 'Backlog', 1, 'backlog', 'fila'),
     col('900', 'Concluído', 5, 'entrega', 'fila'),
