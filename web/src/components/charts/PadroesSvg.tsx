@@ -1,6 +1,6 @@
-import { idPadrao, PADROES, type IndiceCor } from './tema'
+import { corSerie, idPadrao, PADROES, type CorGrafico } from './tema'
 
-const CORES: IndiceCor[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+const CORES: CorGrafico[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
 
 /**
  * Definições SVG de padrões (listras, pontos, hachura, cruzado) por cor de série. Existem para que
@@ -11,7 +11,7 @@ export function PadroesSvg({ uid = '' }: { uid?: string }) {
     <defs>
       {CORES.flatMap((c) =>
         PADROES.filter((p) => p !== 'liso').map((p) => {
-          const cor = `var(--serie-${c})`
+          const cor = corSerie(c)
           return (
             <pattern
               key={idPadrao(p, c, uid)}
