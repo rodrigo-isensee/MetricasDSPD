@@ -199,9 +199,10 @@ describe('determinismo da base', () => {
   // Regravada com os pacotes 0.5.0 (E4.42): origem_campo49 no mock, O14 por Origem da demanda (base de f7a52f35 para 1e620137; Acelerato e extensões iguais).
   // Regravada com os pacotes 0.6.0 (115 K-662): só o hash das extensões mudou (de fac7c94b para 24ebdd3a); base e Acelerato iguais.
   // Regravada com os pacotes 0.10.0 (118 E6.426): base de 1e620137 para 9d6dd8b5 e Acelerato de 797abc95 para a0d024d4; extensoes iguais.
+  // Regravada com os pacotes 0.18.0 (121 E1.154, decisão a do dono de 2026-11-28 05:50): base de 9d6dd8b5 para 829a31b4, igual à referência do back (docs/qa/evidencias/hash-base-fase-a.json em origin/develop); Acelerato e extensões iguais.
   it('os hashes da base, do Acelerato e das extensões seguem os de antes', () => {
     const base = mock.gerarBaseMock()
-    expect(mock.hashJson(base)).toBe('9d6dd8b5')
+    expect(mock.hashJson(base)).toBe('829a31b4')
     expect(mock.hashJson(base.ac)).toBe('a0d024d4')
     expect(mock.hashJson(mock.gerarExtensaoTambemMock(base))).toBe('24ebdd3a')
   })
@@ -209,6 +210,6 @@ describe('determinismo da base', () => {
   it('a duração do boot é informada e a base do núcleo não altera a gerada (hash estável)', async () => {
     const { bootMs } = await new NucleoMock().iniciar()
     expect(bootMs).toBeGreaterThanOrEqual(0)
-    expect(mock.hashJson(mock.gerarBaseMock())).toBe('9d6dd8b5')
+    expect(mock.hashJson(mock.gerarBaseMock())).toBe('829a31b4')
   })
 })
