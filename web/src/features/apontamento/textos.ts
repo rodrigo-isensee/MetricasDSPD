@@ -84,6 +84,23 @@ export const FLAGS: Record<FlagQualidade | 'completo', string> = {
   completo: 'Completo',
 }
 
+/**
+ * K-742 F1: o "completo" mede só os apontamentos de card com iniciativa. Os números vêm do servidor
+ * (`completos`, `porFlag`); aqui ficam só os rótulos. O "Como ler" de `qualidadeGeral` não muda (decisão do dono).
+ */
+export const COMPLETO = {
+  rotulo: 'Completo (com iniciativa)',
+  /** Unidade da base do cartão de qualidade (o singular está em `SINGULAR_DE_FRASE`). */
+  base: 'apontamentos com iniciativa',
+  /** Complemento do KPI e da linha da tabela: "k de n com iniciativa". */
+  comIniciativa: 'com iniciativa',
+  /** Linha à parte da qualidade geral: o que ficou fora da base do completo. */
+  semIniciativaRotulo: 'Sem iniciativa',
+  /** n = 0: nunca "0 de 0 completos". */
+  nenhum: 'Nenhum apontamento de card com iniciativa no recorte.',
+  kpiNenhum: 'nenhum apontamento de card com iniciativa no recorte',
+} as const
+
 export const FAIXAS: Record<FaixaDiario, string> = {
   zero: '0 h',
   'ate-4h': 'até 4 h',

@@ -2,7 +2,7 @@ import { AmostraInsuficiente, Icone, NumeroGrande } from '@/components/ui'
 import { fmtInteiro, fmtNumero } from '@/lib/formatar'
 import { useDadosAba } from '../dados'
 import { fmtApontamentos, fmtHoras } from '../formatar'
-import { ANOMALIA, CARTOES, INCOMPLETO } from '../textos'
+import { ANOMALIA, CARTOES, COMPLETO, INCOMPLETO } from '../textos'
 import type { RespostaApontamento } from '../types'
 import { NotaKpisIncompleto, temIncompleto } from './AvisoRegistroIncompleto'
 import { CartaoApontamento } from './CartaoApontamento'
@@ -31,19 +31,28 @@ function Kpis({ r }: { r: RespostaApontamento }) {
           textoCompleto={`Pessoas que apontaram no período: ${fmtInteiro(kpis.pessoasAtivas)}`}
           data-testid="kpi-pessoas"
         />
-        {completos.status === 'ok' ? (
+        {completos.n === 0 ? (
+          <NumeroGrande
+            valor="—"
+            rotulo="apontamentos completos"
+            textoCompleto={`Apontamentos completos: ${COMPLETO.kpiNenhum}`}
+            complemento={COMPLETO.kpiNenhum}
+            data-testid="kpi-completos"
+          />
+        ) : completos.status === 'ok' ? (
           <NumeroGrande
             valor={`${fmtNumero(completos.pct, 0)}%`}
             rotulo="apontamentos completos"
-            textoCompleto={`Apontamentos completos: ${fmtNumero(completos.pct, 0)}%, ${fmtInteiro(completos.k)} de ${fmtInteiro(completos.n)}`}
-            complemento={`${fmtInteiro(completos.k)} de ${fmtInteiro(completos.n)}`}
+            textoCompleto={`Apontamentos completos: ${fmtNumero(completos.pct, 0)}%, ${fmtInteiro(completos.k)} de ${fmtInteiro(completos.n)} ${COMPLETO.comIniciativa}`}
+            complemento={`${fmtInteiro(completos.k)} de ${fmtInteiro(completos.n)} ${COMPLETO.comIniciativa}`}
             data-testid="kpi-completos"
           />
         ) : (
           <NumeroGrande
             valor={`${fmtInteiro(completos.k)} de ${fmtInteiro(completos.n)}`}
             rotulo="apontamentos completos"
-            textoCompleto={`Apontamentos completos: ${fmtInteiro(completos.k)} de ${fmtInteiro(completos.n)}; percentual não publicado`}
+            textoCompleto={`Apontamentos completos: ${fmtInteiro(completos.k)} de ${fmtInteiro(completos.n)} ${COMPLETO.comIniciativa}; percentual não publicado`}
+            complemento={COMPLETO.comIniciativa}
             data-testid="kpi-completos"
           />
         )}
@@ -62,10 +71,10 @@ function Kpis({ r }: { r: RespostaApontamento }) {
         />
       </div>
       {temIncompleto(r.registroIncompleto) && <NotaKpisIncompleto />}
-      {completos.status === 'insuficiente' && (
+      {completos.status === 'insuficiente' && completos.n > 0 && (
         <AmostraInsuficiente
           n={completos.n}
-          unidade="apontamentos"
+          unidade={COMPLETO.base}
           codigo="AP-KPIS"
           oQue="O percentual de completos"
         />
@@ -89,6 +98,7 @@ export function CartaoKpis() {
       comoLerExtra={temIncompleto(resposta?.registroIncompleto) ? INCOMPLETO.comoLer : undefined}
       base={k ? { n: k.apontamentos, unidade: 'apontamentos' } : undefined}
       baseInsuficiente={k?.completos.status === 'insuficiente'}
+      criterios={(resposta?.criterios ?? []).filter((c) => c.id.startsWith('qualidade'))}
       semTabela
       recolhivel={false}
       className="lg:col-span-12"

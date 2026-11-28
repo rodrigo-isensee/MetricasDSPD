@@ -42,6 +42,7 @@ export const SINGULAR_DE_FRASE: Record<string, string> = {
   'dias úteis': 'dia útil',
   'bugs registrados': 'bug registrado',
   'cards entregues': 'card entregue',
+  'apontamentos com iniciativa': 'apontamento com iniciativa',
 }
 
 /**
