@@ -454,7 +454,8 @@ export function FiltroMulti(props: Props) {
               registrar={registrar}
             />
             <p className="mt-2 text-xs text-texto-2" data-testid={`${id}-regra-historico`}>
-              As marcações feitas aqui contam como um passo do botão Voltar.
+              Tudo o que você marcar aqui vale um único passo do botão Voltar: ele desfaz o conjunto
+              de uma vez.
             </p>
             <div className="mt-3 flex justify-between gap-2">
               <Botao
