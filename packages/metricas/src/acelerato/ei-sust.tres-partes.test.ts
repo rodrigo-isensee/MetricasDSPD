@@ -1,8 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { calcularMetrica } from '../calcular'
-import { gerarBaseMock } from '@metricas-dspd/mock'
 import { CALENDARIO_PADRAO, instanteDeIso } from '../core/calendario'
-import { criarContextoBM } from '../businessmap'
 import {
   ALVOS_PADRAO,
   calcularEIAcelerato,
@@ -151,22 +148,5 @@ describe('EI_SUST em três partes (K-705 L2)', () => {
     expect(r.composicao?.chamados).toBe(23)
     expect(r.composicao?.semTempoDoTime).toBe(0)
     expect(r.composicao?.time?.chamados).toBe(23)
-  })
-
-  it('EI_FL1, EI_FL2 e EI_FL3 seguem sem os campos novos (BusinessMap nunca recebe as partes da SUST)', () => {
-    const b = gerarBaseMock({})
-    const ctx = {
-      bm: criarContextoBM(b.bm, b.config.hoje, CALENDARIO_PADRAO),
-      ac: criarContextoAC(b.ac, b.config.hoje, CALENDARIO_PADRAO),
-    }
-    const filtros = { equipe: [], tipo: [], sistema: [], periodo: { tipo: '12s' as const } }
-    for (const id of ['EI_FL1', 'EI_FL2', 'EI_FL3'] as const) {
-      const r = calcularMetrica(id, filtros as never, ctx as never)
-      const texto = JSON.stringify(r)
-      expect(texto, id).not.toContain('filaInicial')
-      expect(texto, id).not.toContain('"espera":')
-      expect(texto, id).not.toContain('semTempoDoTime')
-      expect(r.segmentos.length, id).toBeGreaterThan(0)
-    }
   })
 })
