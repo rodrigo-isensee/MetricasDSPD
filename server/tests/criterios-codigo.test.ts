@@ -17,6 +17,12 @@ describe('juntarCriteriosDoCodigo (113 B2, A9)', () => {
     expect(q?.data).toBe('2026-11-28');
   });
 
+  it('119 L1: nenhum id capacidade- sai do Apontamento (as regras da aba Capacidade ficam fora)', () => {
+    const r = juntarCriteriosDoCodigo([]);
+    expect(r.filter((c) => c.id.startsWith('capacidade-'))).toEqual([]);
+    expect(new Set(r.map((c) => c.id)).size).toBe(r.length);
+  });
+
   it('não repete o id que já veio do banco: vale a linha do banco, uma só vez', () => {
     const doBanco = [{ id: doCodigo[0]!.id, data: '2026-01-01', descricao: 'versão do banco' }];
     const r = juntarCriteriosDoCodigo(doBanco);
