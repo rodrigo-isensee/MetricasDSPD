@@ -274,7 +274,7 @@ describe('idsDoC4 (fonte única do C4, ADR 0003)', () => {
       const lugar: Record<string, 'painel'> = {}
       for (const c of CATALOGO_CARTOES)
         if (c.painel === painel && c.grupo === 'complementar') lugar[c.id] = 'painel'
-      const marcacao = { ...MARCACAO_PADRAO, paineis: { [painel]: { lugar } } }
+      const marcacao = { ...MARCACAO_PADRAO, paineis: { [painel]: { lugar, desabilitar: [] } } }
       const pior = idsDoC4(painel, 'fechada', 'semanal', (id) => lugarEfetivo(painel, id, marcacao))
       for (const c of CATALOGO_CARTOES.filter(
         (x) => x.painel === painel && x.grupo === 'complementar',
@@ -288,7 +288,7 @@ describe('idsDoC4 (fonte única do C4, ADR 0003)', () => {
     const nucleo = CATALOGO_CARTOES.find((c) => c.painel === 'tatico' && c.grupo === 'nucleo')!
     const movido = {
       ...MARCACAO_PADRAO,
-      paineis: { tatico: { lugar: { [nucleo.id]: 'complementares' as const } } },
+      paineis: { tatico: { lugar: { [nucleo.id]: 'complementares' as const }, desabilitar: [] } },
     }
     const sem = idsDoC4('tatico', 'fechada', 'semanal', (id) => lugarEfetivo('tatico', id, movido))
     for (const m of nucleo.metricas) expect(sem).not.toContain(m)

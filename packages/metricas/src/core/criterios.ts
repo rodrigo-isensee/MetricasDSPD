@@ -650,6 +650,17 @@ export const VERSAO_CRITERIO_O21_ENTREGA_PARA_ENTREGA: VersaoCriterio = {
   afeta: ['O21'],
 }
 
+/**
+ * Pedido 115 (B3, K-657 D1, 2026-11-26): situação da fila do T4 em 3 estados pela soma exata das semanas completas; com chegada igual à saída a fila é "estável", e não mais "cresce".
+ */
+export const VERSAO_CRITERIO_T4_SITUACAO_DA_FILA: VersaoCriterio = {
+  id: 'criterio-2026-11-26-t4-situacao-da-fila',
+  data: '2026-11-26',
+  descricao:
+    'T4: com chegada igual à saída nas semanas completas a fila passa a "estável", e não mais "cresce"; cresce e diminui valem pela soma exata de itens',
+  afeta: ['T4'],
+}
+
 /** `afeta` do "fora do recorte" do BusinessMap, derivado do catálogo: toda métrica de fonte BusinessMap (sem lista manual; métrica nova entra sozinha). */
 const METRICAS_DO_FORA_DO_RECORTE_BM: MetricaId[] = METRICA_IDS.filter(
   (id) => fonteDaMetrica(id) === 'businessmap',
@@ -1010,6 +1021,7 @@ export const VERSOES_DA_BIBLIOTECA: readonly VersaoCriterio[] = [
   VERSAO_CRITERIO_O1_LIMITE_DE_TODOS_OS_TIMES,
   VERSAO_CRITERIO_T7_SEM_PROJETO_NAO_CONTA,
   VERSAO_CRITERIO_O21_ENTREGA_PARA_ENTREGA,
+  VERSAO_CRITERIO_T4_SITUACAO_DA_FILA,
   VERSAO_CRITERIO_O7_MESES_MOSTRADOS,
   VERSAO_CRITERIO_S11_CONVERSAO_SO_NO_ESCOPO,
   VERSAO_CRITERIO_S12_REINCIDENCIA,
