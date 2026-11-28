@@ -137,6 +137,11 @@ export interface BarrasProps {
   /** Unidade para eixo e tabela ("itens", "dias úteis", "%"). */
   unidade?: string
   formatar?: (v: number) => string
+  /**
+   * Formato decidido pela célula (série da categoria), não pelo valor: vale na tabela, na dica e no rótulo
+   * de acessibilidade da barra. O eixo e o rótulo da série única seguem `formatar`.
+   */
+  formatarCelula?: (v: number, chaveSerie: string, rotuloCategoria: string) => string
   referencias?: readonly ReferenciaBarra[]
   /**
    * Linhas verticais sobre categorias do eixo X (só em colunas). O rótulo fica escrito sobre a linha e a
@@ -329,6 +334,7 @@ export function Barras({
   somaTotal = false,
   unidade = 'itens',
   formatar = (v) => fmtInteiro(v),
+  formatarCelula,
   referencias = [],
   marcasNaCategoria = [],
   rotuloCauda,
@@ -471,7 +477,10 @@ export function Barras({
     ...Object.fromEntries(
       cfg.map((s) => [
         s.chave,
-        c.valores[s.chave] == null ? '—' : formatar(c.valores[s.chave] as number),
+        c.valores[s.chave] == null
+          ? '—'
+          : (formatarCelula?.(c.valores[s.chave] as number, s.chave, c.rotulo) ??
+            formatar(c.valores[s.chave] as number)),
       ]),
     ),
     ...(comTotal ? { __total: semValor(c) ? '—' : formatar(totalDe(c)) } : {}),
@@ -714,8 +723,10 @@ export function Barras({
           <Tooltip
             content={
               <TooltipTema
-                formatar={(v, k) =>
-                  k === linha?.chave ? (linha.formatar ?? formatar)(v) : formatar(v)
+                formatar={(v, k, rotulo) =>
+                  k === linha?.chave
+                    ? (linha.formatar ?? formatar)(v)
+                    : (formatarCelula?.(v, k, String(rotulo ?? '')) ?? formatar(v))
                 }
                 {...(comTotal
                   ? {
@@ -836,7 +847,7 @@ export function Barras({
                     {...(comTotal && noGrafico[i] && !semValor(noGrafico[i])
                       ? {
                           role: 'img',
-                          'aria-label': `${textoTotal(noGrafico[i])}. ${s.rotulo}: ${formatar(noGrafico[i].valores[s.chave] ?? 0)} ${unidade}`,
+                          'aria-label': `${textoTotal(noGrafico[i])}. ${s.rotulo}: ${formatarCelula?.(noGrafico[i].valores[s.chave] ?? 0, s.chave, noGrafico[i].rotulo) ?? formatar(noGrafico[i].valores[s.chave] ?? 0)} ${unidade}`,
                         }
                       : {})}
                   />
