@@ -12,6 +12,33 @@ const abertos: ServidorBm[] = [];
 afterEach(async () => { for (const s of abertos.splice(0)) await s.fechar(); });
 const card = (id: number): Cartao => ({ card_id: id });
 
+/** Divide por vírgula só no nível de fora dos parênteses (espaço e quebra de linha não importam). */
+function dividirNoNivelZero(lista: string): string[] {
+  const partes: string[] = [];
+  let nivel = 0;
+  let atual = '';
+  for (const ch of lista) {
+    if (ch === '(') nivel++;
+    if (ch === ')') nivel--;
+    if (ch === ',' && nivel === 0) { partes.push(atual.trim()); atual = ''; } else atual += ch;
+  }
+  partes.push(atual.trim());
+  return partes;
+}
+
+/**
+ * Lê o INSERT ... SELECT da cópia de versão pelo significado: casa cada coluna da lista do INSERT com a expressão do SELECT na mesma posição.
+ * Não depende de espaço, quebra de linha nem da posição das colunas; devolve undefined se não for essa forma de comando.
+ */
+function marcasDaCopia(texto: string): Record<string, string> | undefined {
+  const m = /INSERT\s+INTO\s+\S+\s*\(([^)]*)\)\s*SELECT\s+([\s\S]*?)\s+FROM\s/i.exec(texto);
+  if (!m) return undefined;
+  const colunas = dividirNoNivelZero(m[1]!).map((c) => c.toLowerCase());
+  const expressoes = dividirNoNivelZero(m[2]!).map((e) => e.toLowerCase());
+  if (colunas.length !== expressoes.length) return undefined;
+  return Object.fromEntries(colunas.map((c, i) => [c, expressoes[i]!]));
+}
+
 async function rodar(cards: Record<string, Cartao[]>, excluidos: { id_origem: string; quadro_id: string }[], quadros: number[], status: Record<string, number> = {}) {
   const servidor = await subirServidorBm({ cards, porPagina: 100, users: {}, status, corpos: {} });
   abertos.push(servidor);
@@ -23,8 +50,8 @@ async function rodar(cards: Record<string, Cartao[]>, excluidos: { id_origem: st
     if (t.startsWith('SELECT id_origem, quadro_id FROM (')) return excluidos;
     if (t.startsWith('INSERT INTO dspd_bm.stg_card')) {
       const ids = (c.valores[0] as string[]).filter((i) => excluidos.some((b) => b.id_origem === i));
-      // o gravador atual (marcarVersao) fixa as marcas no SQL: a volta é a cópia com as duas desligadas (false, false), não mais um parâmetro
-      if (/\bfalse, false, \$2/.test(t)) voltas.push(ids);
+      // o gravador atual (marcarVersao) fixa as marcas no SQL, não em parâmetro: a volta é a cópia com as duas marcas desligadas
+      if (marcasDaCopia(t)?.excluido_detectado === 'false' && marcasDaCopia(t)?.fora_do_recorte === 'false') voltas.push(ids);
       return { rows: [], rowCount: ids.length };
     }
     if (t.includes('SET status = $2, finalizado_em')) return { rows: [], rowCount: 1 };
