@@ -42,8 +42,19 @@ export function CartaoT7({ filtros }: { filtros: FiltrosFluxo }) {
     ? `${fmtInteiro(nProjetos)} ${plural(nProjetos, 'projeto tem', 'projetos têm')} ${plural(nFrentes, 'frente', 'frentes')} em andamento (${fmtInteiro(nFrentes)} ${plural(nFrentes, 'aberta', 'abertas')}).${ref?.status === 'ok' ? ` ${fmtInteiro(acima)} ${plural(acima, 'está', 'estão')} acima do P85 (limite que 85 de cada 100 entregues respeitaram).` : ''}`
     : undefined
   const rotulo = rotulosDeProjetos(projetos)
-  // A dispersão só conhece o título do projeto (a API não manda o id na idade da frente): categorias sem repetição.
-  const nomesProjetos = [...new Set(projetos.map((p) => p.projeto))]
+  // Uma coluna por projeto (não por título): dois projetos de mesmo título ficam em colunas distintas,
+  // desambiguadas pelo rótulo. A frente acha a coluna pelo projetoId; sem ele (campo opcional), pelo título.
+  const colunasProjetos = projetos.map(rotulo)
+  const colunaDe = (i: { projeto: string; projetoId?: string | undefined }) => {
+    const porId =
+      i.projetoId === undefined ? -1 : projetos.findIndex((p) => p.projetoId === i.projetoId)
+    return porId >= 0
+      ? porId
+      : Math.max(
+          0,
+          projetos.findIndex((p) => p.projeto === i.projeto),
+        )
+  }
   return (
     <CartaoMetrica
       {...propsCartao('T7', q, NOTAS_TATICO.T7)}
@@ -99,11 +110,11 @@ export function CartaoT7({ filtros }: { filtros: FiltrosFluxo }) {
             <Dispersao
               descricao="Idade das frentes abertas por projeto, em dias úteis"
               rotuloY="Idade (dias úteis)"
-              eixoX={{ tipo: 'categorias', categorias: nomesProjetos }}
+              eixoX={{ tipo: 'categorias', categorias: colunasProjetos }}
               pontos={idades.map((i) => ({
                 id: i.cardId,
                 rotulo: i.titulo,
-                x: Math.max(0, nomesProjetos.indexOf(i.projeto)),
+                x: colunaDe(i),
                 y: i.idadeDiasUteis,
                 forma:
                   i.situacao === 'acima-p95'
