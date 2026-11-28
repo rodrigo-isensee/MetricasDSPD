@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { Barras } from '@/components/charts'
-import { AmostraInsuficiente, CartaoMetrica, Dica } from '@/components/ui'
+import { AmostraInsuficiente, CartaoMetrica, contagemDaAmostra, Dica } from '@/components/ui'
 import { useMetrica } from '@/data'
 import { fmtInteiro, fmtPct } from '@/lib/formatar'
 import { NOTAS_TATICO } from '../notas'
@@ -21,7 +21,7 @@ export function CartaoT3({ filtros }: { filtros: FiltrosFluxo }) {
     ? undefined
     : ok
       ? `O cartão mostra como as entregas se dividiram entre as fatias, sem comparar com combinado.${algumaAbaixo ? ' Fatia com menos de 20 entregas mostra só a contagem; a soma dos percentuais mostrados fica abaixo de 100%.' : ''}`
-      : 'Percentuais indisponíveis: menos de 20 itens entregues no total.'
+      : `Percentuais indisponíveis: amostra pequena, ${contagemDaAmostra(d.base.n, d.base.unidade)}.`
   const unidade = contagem === 'itens' ? 'itens' : 'dias úteis de ciclo (início à entrega)'
   // O número na tela é o arredondado (fmtInteiro): o singular segue o valor exibido, não o bruto fracionário.
   const unidadeDe = (q: number) =>
