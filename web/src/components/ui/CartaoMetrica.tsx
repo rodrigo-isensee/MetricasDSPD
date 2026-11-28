@@ -77,7 +77,7 @@ export interface CartaoMetricaProps {
   baseVariante?: 'ok' | 'insuficiente' | 'censo'
   baseK?: number
   /** Frase de leitura gerada a partir dos dados (princípio 4). */
-  leitura?: string
+  leitura?: ReactNode
   nota: TextoNota
   /** Texto da meta ("Reduzir o P85 em 20% no semestre"). */
   meta?: ReactNode

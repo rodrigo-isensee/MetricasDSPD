@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
+import { Fragment, useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { ParEspera, SerieLinhas } from '@/components/charts'
 import {
   AmostraInsuficiente,
@@ -7,6 +7,7 @@ import {
   useModoTabela,
   NumeroGrande,
   SeletorLocal,
+  TermoDica,
   type TextoNota,
 } from '@/components/ui'
 import type { FiltrosFluxo, FiltrosSustentacao, ResultadoEI } from '@metricas-dspd/contratos'
@@ -150,14 +151,20 @@ export function ComposicaoSust({ c }: { c: Composicao }) {
 function leituraFL1(
   nome: string,
   v: { cliente: number; time: number; indicePct: number; acimaDe50?: boolean },
-): string {
+): ReactNode {
   const z = Math.round(v.indicePct)
   const cada100 = z === 0 ? 'menos de 1' : fmtInteiro(z)
   const foram = z > 1 ? 'foram' : 'foi'
   // D com os números já arredondados que aparecem na tela (uma casa).
   const r1 = (n: number) => Math.round(n * 10) / 10
   const d = r1(r1(v.cliente) - r1(v.time))
-  return `${nome}Uma demanda típica (P50) leva ${fmtDiasUteis(v.cliente, 1)} da criação até a entrega. Depois de o time assumi-la (entrar na coluna de compromisso, aquela em que o time se compromete a fazer a demanda), leva ${fmtDiasUteis(v.time, 1)}. A diferença, cerca de ${fmtDiasUteis(d, 1)}, é espera antes de o time assumir: de cada 100 dias úteis da demanda, cerca de ${cada100} ${foram} de espera.${v.acimaDe50 ? ' Acima de 50%, a conversa é sobre fila, não sobre produtividade da equipe.' : ''}`
+  return (
+    <Fragment>
+      {`${nome}Uma demanda típica (P50)`}
+      <TermoDica id="p50" />
+      {` leva ${fmtDiasUteis(v.cliente, 1)} da criação até a entrega. Depois de o time assumi-la (entrar na coluna de compromisso, aquela em que o time se compromete a fazer a demanda), leva ${fmtDiasUteis(v.time, 1)}. A diferença, cerca de ${fmtDiasUteis(d, 1)}, é espera antes de o time assumir: de cada 100 dias úteis da demanda, cerca de ${cada100} ${foram} de espera.${v.acimaDe50 ? ' Acima de 50%, a conversa é sobre fila, não sobre produtividade da equipe.' : ''}`}
+    </Fragment>
+  )
 }
 
 const maiusculo = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
@@ -179,7 +186,7 @@ export function CartaoEI({ nivel, q, aplicaveis, periodo, className }: Props) {
   const fmt = (v: number) =>
     nivel === 'SUST' ? `${fmtNumero(v, 2)} h úteis` : `${fmtNumero(v, 1)} dias úteis`
   const nome = rotuloSeg ? `${rotuloSeg}: ` : ''
-  let leitura: string | undefined
+  let leitura: ReactNode
   if (d && seg && est) {
     leitura =
       est.status === 'ok'
