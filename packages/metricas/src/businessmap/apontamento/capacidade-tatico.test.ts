@@ -54,6 +54,12 @@ describe('capacidade tática por pessoa e dia', () => {
     const d = umDia('2026-09-08', J)
     expect([d.extras, d.ausencia]).toEqual([0, 0])
   })
+  it('fronteiras J-1 e J+1: 1 s de ausência e 1 s de extra', () => {
+    const menos = umDia('2026-09-08', J - 1) // 31.679
+    expect([menos.extras, menos.ausencia, menos.disponivel]).toEqual([0, 1, J - 1])
+    const mais = umDia('2026-09-08', J + 1) // 31.681
+    expect([mais.extras, mais.ausencia, mais.disponivel]).toEqual([1, 0, J])
+  })
   it('feriado com 3 h: 3 h de extra, nominal 0, 0 de ausência', () => {
     const d = umDia('2026-09-07', 3 * H)
     expect([d.extras, d.ausencia, d.nominal]).toEqual([3 * H, 0, 0])
