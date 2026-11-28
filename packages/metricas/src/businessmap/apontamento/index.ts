@@ -31,6 +31,17 @@ export {
   jornadaDaCapacidadeNoDia,
   utilizacao,
 } from './capacidade'
+export {
+  calcularCapacidadeTatico,
+  type CapacidadePessoaDia,
+  type DiaCapacidade,
+  type EntradaCapacidadeTatico,
+  type ParametrosCapacidadeTatico,
+  type PessoaCapacidadeEntrada,
+  type ResultadoCapacidadeTatico,
+  type TotaisCapacidade,
+  type VigenciaRh,
+} from './capacidade-tatico'
 export { horas, ordenarPorPessoa, pctComPiso, somaSegundos } from './comum'
 export { calcularDiario, faixaDoDia } from './diario'
 export { calcularDistribuicao } from './distribuicao'
