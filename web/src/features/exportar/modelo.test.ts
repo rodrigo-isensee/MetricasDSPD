@@ -1,5 +1,9 @@
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
-import { MOTIVO_ALVOS_NAO_CARREGADOS, MOTIVO_ESCALA_NAO_PROJETADA } from '@metricas-dspd/contratos'
+import {
+  MOTIVO_ALVOS_NAO_CARREGADOS,
+  MOTIVO_ESCALA_NAO_PROJETADA,
+  TEXTO_HORAS_SEM_FONTE,
+} from '@metricas-dspd/contratos'
 import type {
   EstadoColeta,
   FiltrosFluxo,
@@ -83,6 +87,37 @@ describe('O12 com a responsabilidade do atraso sem dado real (099, CA-O12-8)', (
   })
   it('sem a parte nula não há a frase', () => {
     expect(bl(null).nota).not.toContain('sem dado real')
+  })
+})
+
+describe('O1 com time sem a fonte de horas (K-754, CA-6)', () => {
+  const dtoO1 = (semFonteHoras?: { times: string[] }) => ({
+    base: { n: 9, unidade: 'itens', janela: null },
+    criterios: { serie: [], janela: [] },
+    hoje: { total: 9, limite: 0, acimaDoLimite: 0, bloqueados: 1 },
+    porTipoColuna: [
+      { coluna: 'Fazendo', itens: 5, bloqueados: 1 },
+      { coluna: 'Revisão', itens: 4, bloqueados: 0 },
+    ],
+    ...(semFonteHoras ? { semFonteHoras } : {}),
+  })
+  const bl = (s?: { times: string[] }) =>
+    construirBloco({
+      id: 'O1',
+      dto: dtoO1(s),
+      filtros: FLUXO,
+      opcoes: undefined,
+      nota: notaDaMetrica('O1'),
+      contexto: CONTEXTO,
+    })
+  it('a nota do arquivo leva o texto das horas que não chegaram, e a tabela não escreve limite 0', () => {
+    const b = bl({ times: ['Alfa'] })
+    expect(b.nota).toContain(TEXTO_HORAS_SEM_FONTE)
+    expect(JSON.stringify(b.tabela)).not.toMatch(/limite/i)
+  })
+  it('sem time sem horas não há o texto', () => {
+    expect(bl().nota).not.toContain(TEXTO_HORAS_SEM_FONTE)
+    expect(bl({ times: [] }).nota).not.toContain(TEXTO_HORAS_SEM_FONTE)
   })
 })
 

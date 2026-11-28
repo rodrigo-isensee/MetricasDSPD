@@ -109,7 +109,9 @@ describe('tela Visão geral', () => {
     expect(within(faixa).getAllByRole('listitem').length).toBeLessThanOrEqual(6)
     for (const n of ['operacional', 'tatico', 'estrategico', 'sustentacao']) {
       const c = await screen.findByTestId(`nivel-${n}`)
-      expect(within(c).getAllByRole('listitem').length).toBeLessThanOrEqual(3)
+      // K-734: o Estratégico soma os informativos (sem corte) aos até 3 com meta.
+      const informativos = c.querySelectorAll('[data-testid^="informativo-"]').length
+      expect(within(c).getAllByRole('listitem').length).toBeLessThanOrEqual(3 + informativos)
       expect(within(c).getByRole('link', { name: /^Abrir / })).toBeInTheDocument()
       expect(within(c).getByText(/^Fonte: /)).toBeInTheDocument()
     }

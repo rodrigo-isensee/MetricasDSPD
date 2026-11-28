@@ -1,5 +1,5 @@
 import type { ResultadoVisaoGeral } from '@metricas-dspd/contratos'
-import { fmtInteiro, fmtPct } from '@/lib/formatar'
+import { fmtInteiro, fmtNumero, fmtPct } from '@/lib/formatar'
 
 export type Alerta = ResultadoVisaoGeral['alertas'][number]
 export type Indicador = ResultadoVisaoGeral['niveis'][number]['indicadores'][number]
@@ -75,6 +75,9 @@ export function termoIndicador(i: Indicador): string | undefined {
  * de "amostra pequena" e do n; sem valor, só o aviso e o n.
  */
 export function textoIndicador(i: Indicador): string {
+  // K-734: informativo sem número publicável (amostra pequena) diz só isso; nunca um 0 inventado.
+  if (i.informativo === true && (i.status === 'insuficiente' || i.valor === null))
+    return `${ROTULO_INFORMATIVO[i.codigo] ?? i.codigo}: Amostra insuficiente`
   if (i.status !== 'insuficiente') return fraseIndicador(i)
   const n = i.amostra?.n ?? i.base.n
   const aviso = `amostra pequena: ${fmtInteiro(n)} ${n === 1 ? 'item' : 'itens'}`
@@ -83,6 +86,14 @@ export function textoIndicador(i: Indicador): string {
       ? `Amostra pequena: ${fmtInteiro(i.amostra.n)} ${i.amostra.n === 1 ? 'item' : 'itens'}`
       : 'Amostra pequena'
   return `${fraseIndicador(i)} · ${aviso}`
+}
+
+/** K-734: nome por extenso dos indicadores só informativos do Estratégico (o código fica como complemento). */
+const ROTULO_INFORMATIVO: Record<string, string> = {
+  E4: 'Entregas de projeto',
+  E9: 'Projetos aguardando início',
+  E5: 'Frentes',
+  E1: 'Tempo de projeto',
 }
 
 function fraseIndicador(i: Indicador): string {
@@ -108,6 +119,14 @@ function fraseIndicador(i: Indicador): string {
       return `${kde(v, i.de)} prioridades abaixo de 90% (S2)`
     case 'S1':
       return `${kde(v, i.de)} prioridades com mediana acima do alvo (S1)`
+    case 'E4':
+      return `Entregas de projeto: ${fmtInteiro(v)} projetos concluídos (E4)`
+    case 'E9':
+      return `Projetos aguardando início: ${fmtInteiro(v)} (E9)`
+    case 'E5':
+      return `Frentes: mediana de ${fmtNumero(v, 1)} concluídas por semana (E5)`
+    case 'E1':
+      return `Tempo de projeto: mediana de ${fmtInteiro(v)} dias úteis (E1)`
     case 'S2_P1':
       return `P1: ${fmtPct(v, 0)} das restaurações no prazo (S2)`
     default:

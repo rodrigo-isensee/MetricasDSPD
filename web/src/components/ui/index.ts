@@ -1,6 +1,7 @@
 export * from './AlternarTabela'
 export * from './AmostraInsuficiente'
 export * from './AvisoCriterio'
+export * from './AvisoInformativo'
 export * from './BadgeBase'
 export * from './Botao'
 export * from './CabecalhoPainel'

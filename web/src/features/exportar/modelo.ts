@@ -1,6 +1,7 @@
 import { marcasCriterioLigadas } from '@/lib/marcasCriterio'
 import {
   APLICABILIDADE_FLUXO,
+  TEXTO_HORAS_SEM_FONTE,
   fonteDaMetrica,
   type FiltroFluxoChave,
   type FiltrosFluxo,
@@ -413,7 +414,9 @@ export function construirBloco(e: EntradaBloco): BlocoExportacao {
     janela: textoJanelaBloco(d),
     base: textoBase(d.base, e.id === 'E3' ? (e.dto as ResultadoE3).comFicha.k : undefined),
     amostraInsuficiente: textoInsuficiente(e.dto),
-    nota: [resumoDaNota(e.nota), notaDeParteSemDado(e.dto)].filter(Boolean).join(' '),
+    nota: [resumoDaNota(e.nota), notaDeParteSemDado(e.dto), notaDeHorasSemFonte(e.dto)]
+      .filter(Boolean)
+      .join(' '),
     criterios: textoCriterios([...d.criterios.serie, ...d.criterios.janela]),
     tabela: tabelaDoDto(e.dto),
   }
@@ -427,6 +430,15 @@ const notaDeParteSemDado = (dto: unknown): string =>
   typeof dto.motivoResponsabilidade === 'string'
     ? 'Responsabilidade do atraso: sem dado real (aguardando o campo no quadro do BusinessMap).'
     : ''
+
+/** O1 (K-754, CA-6): time sem a fonte de horas tem o texto do aviso na nota do arquivo; o limite dele nunca sai como 0. */
+const notaDeHorasSemFonte = (dto: unknown): string => {
+  if (typeof dto !== 'object' || dto === null || !('semFonteHoras' in dto)) return ''
+  const s = dto.semFonteHoras
+  const times =
+    typeof s === 'object' && s !== null && 'times' in s && Array.isArray(s.times) ? s.times : []
+  return times.length > 0 ? TEXTO_HORAS_SEM_FONTE : ''
+}
 
 /** Bloco de uma métrica sem fonte real: só o contexto e o motivo; nenhum número, percentil, base nem tabela (pedido 060, P4). */
 export function construirBlocoSemDadoReal(e: {
