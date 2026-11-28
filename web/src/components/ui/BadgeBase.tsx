@@ -39,6 +39,9 @@ export const SINGULAR_DE_FRASE: Record<string, string> = {
   'chegadas e entregas': 'chegada e entrega',
   'chamados encerrados': 'chamado encerrado',
   'itens entregues': 'item entregue',
+  'dias úteis': 'dia útil',
+  'bugs registrados': 'bug registrado',
+  'cards entregues': 'card entregue',
 }
 
 /**

@@ -4,12 +4,29 @@ import {
   CartaoMetrica,
   EstadoSemDadoReal,
   NumeroGrande,
+  SeloAmostraPequena,
   useMarcarSemDadoReal,
 } from '@/components/ui'
 import { useMetrica } from '@/data'
-import { fmtInteiro, fmtMes } from '@/lib/formatar'
+import { fmtInteiro, fmtMes, fmtPct, plural } from '@/lib/formatar'
 import { NOTAS_OPERACIONAL } from '../notas'
 import { propsCartao, textoTaxa } from '@/features/painel/propsCartao'
+
+type Taxa = { status: 'ok' | 'insuficiente'; k: number; n: number; pct?: number }
+
+/** Percentual da leitura sem parênteses aninhados: o "k de n" já está na frase. */
+const pctDaLeitura = (t: Taxa) =>
+  t.pct === undefined
+    ? ''
+    : t.status === 'ok'
+      ? ` (${fmtPct(t.pct, 1)})`
+      : ` (${fmtPct(t.pct, 1)}, amostra pequena)`
+
+/** Linha do mês: a ideia de "sem percentual" aparece uma vez só. */
+const textoMes = (t: Taxa) =>
+  t.pct !== undefined
+    ? `${textoTaxa(t)} ${plural(t.n, 'vencido', 'vencidos')}`
+    : `${t.k} de ${t.n} ${plural(t.n, 'acordo vencido', 'acordos vencidos')}${t.status === 'ok' ? '' : ' (amostra pequena, sem percentual)'}`
 
 /**
  * O12: acordos e vencidos por mês. Com o campo de responsabilidade do atraso no quadro, empilha por responsabilidade; sem ele (099, Q-099-4 = A)
@@ -40,7 +57,7 @@ export function CartaoO12({ filtros }: { filtros: FiltrosFluxo }) {
   const aguardando = 'Aguardando o campo de responsabilidade do atraso no quadro do BusinessMap.'
   const resto =
     d && t
-      ? `${fmtInteiro(t.vencidos)} de ${fmtInteiro(t.acordos)} acordos venceram${t.pctVencidos.status === 'ok' ? ` (${textoTaxa(t.pctVencidos)})` : ''}.`
+      ? `${fmtInteiro(t.vencidos)} de ${fmtInteiro(t.acordos)} ${plural(t.acordos, 'acordo venceu', 'acordos venceram')}${pctDaLeitura(t.pctVencidos)}.`
       : ''
   const leitura =
     d && t
@@ -76,6 +93,13 @@ export function CartaoO12({ filtros }: { filtros: FiltrosFluxo }) {
               BusinessMap.
             </p>
           )}
+          {d.totais.pctVencidos.status === 'insuficiente' &&
+            d.totais.pctVencidos.pct !== undefined && (
+              <SeloAmostraPequena
+                n={d.totais.pctVencidos.n}
+                unidade={d.totais.pctVencidos.n === 1 ? 'acordo' : 'acordos'}
+              />
+            )}
           <Barras
             descricao={
               semResponsabilidade
@@ -98,7 +122,7 @@ export function CartaoO12({ filtros }: { filtros: FiltrosFluxo }) {
                       terceiro: m.porResponsabilidade.Terceiro,
                       naoClassificado: m.porResponsabilidade.naoClassificado,
                     }),
-                pct: m.pctVencidos.status === 'ok' ? m.pctVencidos.pct : null,
+                pct: m.pctVencidos.pct ?? null,
               },
             }))}
             series={series}
@@ -112,10 +136,7 @@ export function CartaoO12({ filtros }: { filtros: FiltrosFluxo }) {
           <ul className="text-sm text-texto-2" aria-label="Vencidos por mês, k de n">
             {d.meses.map((m) => (
               <li key={m.mes} data-testid={`o12-mes-${m.mes}`}>
-                {fmtMes(m.mes)}: {textoTaxa(m.pctVencidos)}
-                {m.pctVencidos.status === 'ok'
-                  ? ' vencidos'
-                  : ' acordos vencidos (percentual só com 20 acordos ou mais)'}
+                {fmtMes(m.mes)}: {textoMes(m.pctVencidos)}
                 {m.emAndamento ? ' (em andamento)' : ''}
               </li>
             ))}

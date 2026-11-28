@@ -1,6 +1,6 @@
 import { TEXTO_HORAS_SEM_FONTE, type FiltrosFluxo } from '@metricas-dspd/contratos'
 import { Barras, SerieLinhas, type SerieBarra } from '@/components/charts'
-import { AvisoInformativo, CartaoMetrica, NumeroGrande } from '@/components/ui'
+import { AvisoInformativo, CartaoMetrica, NumeroGrande, SeloAmostraPequena } from '@/components/ui'
 import { useMetrica } from '@/data'
 import { fmtData, fmtDataCurta, fmtInteiro, fmtPct, plural } from '@/lib/formatar'
 import { LeiaJunto } from '@/features/complementares/LeiaJunto'
@@ -42,6 +42,8 @@ export function CartaoO1({ filtros }: { filtros: FiltrosFluxo }) {
   const colunaSemBloqueio =
     !semBloqueio && !!d && (d.porColuna ?? d.porTipoColuna).some((c) => c.bloqueados === null)
   const temLimite = !!h && h.limite > 0
+  // Regra 4a: com 1 a 19 dias o veredito vem no irmão, lido por si; a tela o mostra com o selo e o n.
+  const pequena = d?.statusMeta === 'sem-referencia' ? d.statusMetaAmostraPequena : undefined
   // K-751 (P-K621-1 = 1a): times com menos pessoas que o piso ficam sem limite calculado; o contrato traz só nomes de time e o piso.
   // K-754 (A2 = a): time com a fonte de horas vazia não tem número de pessoas conhecido; o aviso dele tem precedência sobre o do piso.
   const semHoras = d?.semFonteHoras?.times ?? []
@@ -62,13 +64,13 @@ export function CartaoO1({ filtros }: { filtros: FiltrosFluxo }) {
           : 'Sem limite definido para todas as equipes do recorte'
   const leitura =
     d && h
-      ? `Hoje há ${fmtInteiro(h.total)} ${plural(h.total, 'item', 'itens')} em progresso${temLimite ? ` para um limite de ${fmtInteiro(h.limite)} (${fmtInteiro(h.acimaDoLimite)} acima)` : ''}, ${h.bloqueados === null ? 'bloqueados: sem dado real' : `${fmtInteiro(h.bloqueados)} deles bloqueados`}.${temLimite ? ` Nos últimos ${fmtInteiro(d.diasDentroDoLimite.n)} dias úteis o WIP ficou dentro do limite em ${fmtInteiro(d.diasDentroDoLimite.k)}.` : ` ${SEM_LIMITE}.`}`
+      ? `Hoje há ${fmtInteiro(h.total)} ${plural(h.total, 'item', 'itens')} em progresso${temLimite ? ` para um limite de ${fmtInteiro(h.limite)} (${fmtInteiro(h.acimaDoLimite)} acima)` : ''}, ${h.bloqueados === null ? 'bloqueados: sem dado real' : `${fmtInteiro(h.bloqueados)} deles bloqueados`}.${temLimite ? ` ${d.diasDentroDoLimite.n === 1 ? 'No último dia útil' : `Nos últimos ${fmtInteiro(d.diasDentroDoLimite.n)} dias úteis`} o WIP ficou dentro do limite em ${fmtInteiro(d.diasDentroDoLimite.k)}.` : ` ${SEM_LIMITE}.`}`
       : undefined
   return (
     <CartaoMetrica
       {...propsCartao('O1', q, NOTAS_OPERACIONAL.O1)}
       {...(leitura ? { leitura } : {})}
-      {...(d ? { statusMeta: d.statusMeta } : {})}
+      {...(d ? { statusMeta: pequena?.valor ?? d.statusMeta } : {})}
       notasDoCartao={d?.notas}
       className="lg:col-span-6"
     >
@@ -103,12 +105,13 @@ export function CartaoO1({ filtros }: { filtros: FiltrosFluxo }) {
           )}
           {temLimite && (
             <p className="text-sm text-texto-2" data-testid="o1-dias-dentro">
-              {`Dias dentro do limite: ${fmtInteiro(d.diasDentroDoLimite.k)} de ${fmtInteiro(d.diasDentroDoLimite.n)} dias úteis`}
-              {d.diasDentroDoLimite.status === 'ok'
+              {`Dias dentro do limite: ${fmtInteiro(d.diasDentroDoLimite.k)} de ${fmtInteiro(d.diasDentroDoLimite.n)} ${plural(d.diasDentroDoLimite.n, 'dia útil', 'dias úteis')}`}
+              {d.diasDentroDoLimite.pct !== undefined
                 ? ` (${fmtPct(d.diasDentroDoLimite.pct, 0)})`
-                : ' (percentual só com 20 dias úteis ou mais)'}
+                : ' (sem percentual: poucos dias úteis)'}
             </p>
           )}
+          {temLimite && pequena && <SeloAmostraPequena n={pequena.n} unidade="dias úteis" />}
           {d.porColuna ? (
             <Barras
               descricao={

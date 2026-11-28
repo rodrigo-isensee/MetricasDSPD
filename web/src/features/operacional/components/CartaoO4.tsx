@@ -1,5 +1,10 @@
 import { useState } from 'react'
-import { AmostraInsuficiente, CartaoMetrica, contagemDaAmostra } from '@/components/ui'
+import {
+  AmostraInsuficiente,
+  CartaoMetrica,
+  SeloAmostraPequena,
+  contagemDaAmostra,
+} from '@/components/ui'
 import { Barras, marcasDosTipos } from '@/components/charts'
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { entradaDoCatalogo } from '@/content/catalogo-metricas'
@@ -26,13 +31,16 @@ export function CartaoO4({ filtros }: { filtros: FiltrosFluxo }) {
   const [porTipo, setPorTipo] = useState(true)
   const d = q.dados
   const faixa = d?.faixa
+  // Regra 4a: de 1 a 19 itens concluídos na janela o envelope "insuficiente" pode trazer o valor; a tela o mostra com o selo.
+  const valor = faixa?.valor
+  const pequena = faixa?.status === 'insuficiente' && valor !== undefined
   // A janela da faixa vem do resultado: o texto "últimas N semanas" nunca é escrito à mão (4.0.3).
   const janela = d
     ? ({ unidade: 'semanas', quantidade: semanasDoIntervalo(d.janelaFaixa) } as const)
     : undefined
   const leitura =
-    faixa?.status === 'ok' && janela && d
-      ? `Na janela de ${textoJanela(janela)} (${fmtIntervalo(d.janelaFaixa.inicio, d.janelaFaixa.fim)}), a vazão ficou entre ${fmtInteiro(faixa.valor.min)} e ${fmtInteiro(faixa.valor.max)} itens por semana; a mediana é ${fmtInteiro(faixa.valor.mediana)}.`
+    valor && janela && d
+      ? `Na janela de ${textoJanela(janela)} (${fmtIntervalo(d.janelaFaixa.inicio, d.janelaFaixa.fim)}), a vazão ficou entre ${fmtInteiro(valor.min)} e ${fmtInteiro(valor.max)} itens por semana; a mediana é ${fmtInteiro(valor.mediana)}.${pequena ? ` Amostra pequena: ${contagemDaAmostra(d.faixa.n, d.base.unidade)}.` : ''}`
       : faixa
         ? `Faixa e mediana indisponíveis: amostra pequena, ${contagemDaAmostra(faixa.n, d.base.unidade)}.`
         : undefined
@@ -98,20 +106,21 @@ export function CartaoO4({ filtros }: { filtros: FiltrosFluxo }) {
             somaTotal={porTipo}
             unidade="itens"
             semLegenda={!porTipo}
-            {...(faixa?.status === 'ok'
+            {...(valor
               ? {
                   faixa: {
-                    min: faixa.valor.min,
-                    max: faixa.valor.max,
+                    min: valor.min,
+                    max: valor.max,
                     rotulo: 'Faixa (mín a máx)',
                   },
                   referencias: [
-                    { valor: faixa.valor.mediana, rotulo: 'Mediana', traco: 'tracejado' as const },
+                    { valor: valor.mediana, rotulo: 'Mediana', traco: 'tracejado' as const },
                   ],
                 }
               : {})}
           />
-          {faixa?.status === 'insuficiente' && (
+          {pequena && <SeloAmostraPequena n={d.faixa.n} unidade={d.base.unidade} />}
+          {faixa?.status === 'insuficiente' && !valor && (
             <AmostraInsuficiente
               n={faixa.n}
               unidade={d.base.unidade}
