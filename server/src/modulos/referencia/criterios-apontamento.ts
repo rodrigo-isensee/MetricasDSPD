@@ -11,7 +11,7 @@ import type { Consultavel } from '../../plataforma/db/pool.js';
 export const METRICA_ACHADOS_APONTAMENTO = 'apontamento-achados';
 /** Marca a versão como mudança do dicionário/da classificação: `lerCriterios` a lista na família `dicionario-` (a marca dos gráficos). */
 export const METRICA_DICIONARIO_APONTAMENTO = 'apontamento-dicionario';
-/** K-668 (pedido 113): marca do cartão que agrupa por projeto (AP-PROJETO); `lerCriterios` a lista junto com os achados (a mesma versão leva as duas métricas). */
+/** K-668 (pedido 113): marca do cartão que agrupa por projeto (AP-PROJETO); `lerCriterios` a lista na família `projeto-` (a mesma versão leva as duas métricas, achados e projeto). */
 export const METRICA_PROJETO_APONTAMENTO = 'apontamento-projeto';
 export type CriterioApontamento = { referencia: string; descricao: string; motivo: string; metricas: readonly string[] };
 

@@ -64,20 +64,34 @@ describe('E2.21: limiares provisórios dos achados da aba Apontamento em ref_ver
     expect(METRICA_SETOR_PESSOA).toBe('apontamento-setor-pessoa'); // K-760: uma constante só, a da carga do L4b; o repositório a interpola no SQL
     expect(sql).toContain(`p.metrica_id = '${METRICA_SETOR_PESSOA}'`);
     expect(sql).toContain("p.metrica_id = 'apontamento-setor-pessoa') THEN 'setor'");
-    expect(sql).toContain("IN ('apontamento-achados', 'apontamento-setor-pessoa', 'apontamento-amostra-pequena')"); // também no WHERE: sem isto a versão não é listada
+    expect(sql).toContain("IN ('apontamento-achados', 'apontamento-setor-pessoa', 'apontamento-amostra-pequena', 'apontamento-projeto')"); // também no WHERE: sem isto a versão não é listada
   });
-  it('K-759: a precedência da família no SQL é setor > dicionário > calendário > amostra pequena > achados (sem banco; fixa os mutantes M1 e M2 da E18.444)', async () => {
+  it('K-759: a precedência da família no SQL é setor > dicionário > calendário > amostra pequena > projeto > achados (sem banco; fixa os mutantes M1 e M2 da E18.444)', async () => {
     const d = criarDublePg(() => []);
     await lerCriterios(d.pool, S);
     const caso = d.chamadas[0]!.texto.slice(d.chamadas[0]!.texto.indexOf('CASE'), d.chamadas[0]!.texto.indexOf('END AS familia'));
     const ordem = [...caso.matchAll(/THEN '([a-z-]+)'|ELSE '([a-z-]+)'/g)].map((m) => m[1] ?? m[2]);
-    expect(ordem).toEqual(['setor', 'dicionario', 'calendario', 'amostra-pequena', 'achados']);
+    expect(ordem).toEqual(['setor', 'dicionario', 'calendario', 'amostra-pequena', 'projeto', 'achados']);
     // cada ramo testa a sua própria fonte: um ramo trocado de lugar ou de condição muda o par (fonte, família)
     const ramos = caso.split('WHEN').slice(1);
     expect(ramos[0]).toContain('apontamento-setor-pessoa');
     expect(ramos[1]).toContain('ref_apontamento_subgrupo');
     expect(ramos[2]).toContain('ref_feriado');
     expect(ramos[3]).toContain('apontamento-amostra-pequena');
+    expect(ramos[4]).toContain('apontamento-projeto');
+  });
+  it('K-668 (B2b): a versão do 113 (achados + projeto) sai como projeto-<versao_id>; o ramo projeto vem antes do ELSE e a métrica entra no WHERE', async () => {
+    const d = criarDublePg(() => [
+      { versao_id: '12', vigente_desde: '2026-11-26', descricao: 'Projeto', familia: 'projeto' },
+      { versao_id: '3', vigente_desde: '2026-11-01', descricao: 'Limiares', familia: 'achados' },
+    ]);
+    expect((await lerCriterios(d.pool, S)).map((x) => x.id)).toEqual(['projeto-12', 'achados-3']);
+    const sql = d.chamadas[0]!.texto;
+    expect(METRICA_PROJETO_APONTAMENTO).toBe('apontamento-projeto');
+    expect(sql.indexOf("THEN 'projeto'")).toBeGreaterThan(-1);
+    expect(sql.indexOf("THEN 'projeto'")).toBeLessThan(sql.indexOf("ELSE 'achados'"));
+    expect(sql).toContain(`j.metrica_id = '${METRICA_PROJETO_APONTAMENTO}'`);
+    expect(sql.slice(sql.indexOf('WHERE v.dominio'))).toContain(`'${METRICA_PROJETO_APONTAMENTO}'`);
   });
   it('pedido 089 (B): o rótulo do subgrupo vem da linha mais recente do código, sem ler `vigente_ate` (fora do GRANT da aba)', async () => {
     const d = criarDublePg(() => [{ codigo: 'nao-classificado', rotulo: 'Sem comentário' }]);

@@ -2,7 +2,7 @@ import { ID_SEM_PROJETO } from '@metricas-dspd/contratos';
 import type { Esquemas } from '../../plataforma/db/esquemas.js';
 import type { Consultavel } from '../../plataforma/db/pool.js';
 import { METRICA_SETOR_PESSOA } from '../businessmap/index.js'; // K-760: a métrica da versão do setor da pessoa é a da carga do L4b, uma constante só
-import { CAMPO_SETOR_CENTRO_CUSTO, lerCalendarioVigente, METRICA_AMOSTRA_PEQUENA_APONTAMENTO, METRICA_DICIONARIO_APONTAMENTO, type CalendarioDaReferencia } from '../referencia/index.js';
+import { CAMPO_SETOR_CENTRO_CUSTO, lerCalendarioVigente, METRICA_AMOSTRA_PEQUENA_APONTAMENTO, METRICA_DICIONARIO_APONTAMENTO, METRICA_PROJETO_APONTAMENTO, type CalendarioDaReferencia } from '../referencia/index.js';
 
 // Pedido 059 (K-193), rota da aba Apontamento. Só leitura, com o papel `dspd_api_apontamento` (GRANT por coluna, `COLUNAS_API_APONTAMENTO`): nenhuma
 // consulta usa `SELECT *`, `logged_time_id`, `responsavel_id`, comentário ou tabela `stg_`/`evt_`. Nome de schema vem de `Esquemas` (nunca da
@@ -153,11 +153,11 @@ export async function lerUltimasColetas(db: Consultavel, S: Esquemas): Promise<{
 
 /**
  * Versões de critério (T2.6) do dicionário de subgrupo, do calendário de feriados e dos limiares dos achados (BusinessMap), em ordem de data. O `id` leva o
- * prefixo da família que a versão alterou (`dicionario-`, `calendario-`, `achados-`, `setor-` ou `amostra-pequena-`; `setor-` é a carga do setor da pessoa, K-600 CA-16), porque o front só desenha a marca nos gráficos pelo prefixo (pedido 089,
- * correção A): setor da pessoa (K-600) > dicionário (subgrupo, termo, regra por tipo ou a métrica `apontamento-dicionario` do critério de `sem-vinculo`; `referencia` não está no GRANT da aba) > calendário (feriado) > amostra pequena (T2.6 do L4b, ADR 0039: a métrica `apontamento-amostra-pequena` da linha `businessmap`) > achados (limiares).
+ * prefixo da família que a versão alterou (`dicionario-`, `calendario-`, `achados-`, `projeto-`, `setor-` ou `amostra-pequena-`; `setor-` é a carga do setor da pessoa, K-600 CA-16), porque o front só desenha a marca nos gráficos pelo prefixo (pedido 089,
+ * correção A): setor da pessoa (K-600) > dicionário (subgrupo, termo, regra por tipo ou a métrica `apontamento-dicionario` do critério de `sem-vinculo`; `referencia` não está no GRANT da aba) > calendário (feriado) > amostra pequena (T2.6 do L4b, ADR 0039: a métrica `apontamento-amostra-pequena` da linha `businessmap`) > projeto (K-668, a métrica `apontamento-projeto`) > achados (limiares).
  */
 export async function lerCriterios(db: Consultavel, S: Esquemas): Promise<{ id: string; data: string; descricao: string }[]> {
-  const r = await db.query<{ versao_id: string; vigente_desde: string; descricao: string; familia: 'setor' | 'dicionario' | 'calendario' | 'amostra-pequena' | 'achados' }>(
+  const r = await db.query<{ versao_id: string; vigente_desde: string; descricao: string; familia: 'setor' | 'dicionario' | 'calendario' | 'amostra-pequena' | 'projeto' | 'achados' }>(
     `SELECT v.versao_id, v.vigente_desde, v.descricao,
        CASE
          WHEN EXISTS (SELECT 1 FROM ${S.core}.ref_versao_criterio_metrica p WHERE p.versao_id = v.versao_id AND p.metrica_id = '${METRICA_SETOR_PESSOA}') THEN 'setor'
@@ -167,6 +167,7 @@ export async function lerCriterios(db: Consultavel, S: Esquemas): Promise<{ id: 
            OR EXISTS (SELECT 1 FROM ${S.bm}.ref_apontamento_regra_tipo g WHERE g.incluido_por_versao_id = v.versao_id) THEN 'dicionario'
          WHEN EXISTS (SELECT 1 FROM ${S.core}.ref_feriado h WHERE h.incluido_por_versao_id = v.versao_id) THEN 'calendario'
          WHEN EXISTS (SELECT 1 FROM ${S.core}.ref_versao_criterio_metrica a WHERE a.versao_id = v.versao_id AND a.metrica_id = '${METRICA_AMOSTRA_PEQUENA_APONTAMENTO}') THEN 'amostra-pequena'
+         WHEN EXISTS (SELECT 1 FROM ${S.core}.ref_versao_criterio_metrica j WHERE j.versao_id = v.versao_id AND j.metrica_id = '${METRICA_PROJETO_APONTAMENTO}') THEN 'projeto'
          ELSE 'achados'
        END AS familia
      FROM ${S.core}.ref_versao_criterio v
@@ -175,7 +176,7 @@ export async function lerCriterios(db: Consultavel, S: Esquemas): Promise<{ id: 
        OR EXISTS (SELECT 1 FROM ${S.bm}.ref_apontamento_termo t WHERE t.incluido_por_versao_id = v.versao_id)
        OR EXISTS (SELECT 1 FROM ${S.bm}.ref_apontamento_regra_tipo g WHERE g.incluido_por_versao_id = v.versao_id)
        OR EXISTS (SELECT 1 FROM ${S.core}.ref_feriado h WHERE h.incluido_por_versao_id = v.versao_id)
-       OR EXISTS (SELECT 1 FROM ${S.core}.ref_versao_criterio_metrica m WHERE m.versao_id = v.versao_id AND m.metrica_id IN ('apontamento-achados', '${METRICA_SETOR_PESSOA}', '${METRICA_AMOSTRA_PEQUENA_APONTAMENTO}')))
+       OR EXISTS (SELECT 1 FROM ${S.core}.ref_versao_criterio_metrica m WHERE m.versao_id = v.versao_id AND m.metrica_id IN ('apontamento-achados', '${METRICA_SETOR_PESSOA}', '${METRICA_AMOSTRA_PEQUENA_APONTAMENTO}', '${METRICA_PROJETO_APONTAMENTO}')))
      ORDER BY v.vigente_desde, v.versao_id`);
   return r.rows.map((l) => ({ id: `${l.familia}-${l.versao_id}`, data: l.vigente_desde, descricao: l.descricao }));
 }
