@@ -20,7 +20,7 @@ export interface ArgsColeta {
   motivo?: Motivo | MotivosPorChave;
   /** Projeta o staging logo depois da coleta, na mesma execução: é o que leva os responsáveis lidos em memória ao projetor (I-2). */
   projetar?: boolean;
-  /** K-234: reconhece mudança de endereço ou de quadros (a lista mudada recusa até o Lote 3). */
+  /** K-234: reconhece mudança de endereço ou de quadros; a lista mudada passa pela conferência de versão e o campo novo relê os cards antigos (L4), como em `DepsColeta.reconhecerMudanca`. */
   reconhecerMudanca?: boolean;
 }
 
@@ -119,6 +119,9 @@ export type ResultadoComando = ResultadoColeta & {
 export const AVISO_APONTAMENTO_SEM_SAL = 'apontamento-sem-sal';
 /** K-650: `--motivo-chave` com chave que não casa com mudança de significado desta carga (a coleta segue; só avisa, com as chaves de referência, nunca valor de pessoa). */
 export const AVISO_MOTIVO_CHAVE_SEM_PENDENCIA = 'motivo-chave-sem-pendencia';
+/** K-573 (A do review E1.494): a execução foi a releitura dos cards antigos por campo novo; pesada como uma carga inicial, só GET. Texto fixo, sem dado. */
+export const AVISO_RELEITURA = 'releitura';
+export const MENSAGEM_RELEITURA = 'esta execução foi a RELEITURA dos cards antigos (campo novo reconhecido): leu todos os quadros desde o menor inicio_carga, com o volume e o tempo de uma carga inicial, só GET; se cair no meio, a próxima retoma pelas páginas; programe fora do horário de uso';
 export const MENSAGEM_APONTAMENTO_SEM_SAL = 'etapa do Apontamento PULADA: PESSOA_ELIMINADA_SAL ausente (mínimo 32 bytes); o Apontamento fica sem dado até configurá-la';
 
 export async function executarColeta(d: DepsComando, args: ArgsColeta): Promise<ResultadoComando> {
@@ -157,6 +160,7 @@ export async function executarColeta(d: DepsComando, args: ArgsColeta): Promise<
       avisos.push(AVISO_APONTAMENTO_SEM_SAL);
       d.avisar?.(AVISO_APONTAMENTO_SEM_SAL, MENSAGEM_APONTAMENTO_SEM_SAL);
     }
+    if (coleta.releitura) d.avisar?.(AVISO_RELEITURA, MENSAGEM_RELEITURA);
     if (chavesSemPendencia.length > 0) {
       avisos.push(AVISO_MOTIVO_CHAVE_SEM_PENDENCIA);
       d.avisar?.(AVISO_MOTIVO_CHAVE_SEM_PENDENCIA, `--motivo-chave sem mudança pendente (nada a registrar para): ${[...new Set(chavesSemPendencia)].join(', ')}`);

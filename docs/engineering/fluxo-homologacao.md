@@ -60,6 +60,22 @@ Critério de promoção `homolog` → `main` (hoje conferido pelo `tech-lead` no
 2. A suíte verde nesse commit (hoje a local, anexada ao MR; depois, o portão do pipeline de `homolog`). A rodada noturna agendada é informativa por enquanto (decisão do usuário, 2026-10-12) e só volta com um Schedule do GitDev e a troca de `EXIGIR_NOTURNA` para `true` em `tools/homolog/src/aprovacao.ts`. Mudança só de docs também passa por homolog; não há rótulo de dispensa.
 3. Se a mudança toca coleta ou migração: pelo menos um ciclo de carga incremental completo em homolog, com a contagem de linhas conferida e histórico intacto (cards arquivados e excluídos presentes).
    - Roteiro de deploy (E10, Lote 3): se a release traz entrada nova em `CRITERIOS_ACELERATO` (mudança de SQL, colunas ou campos do Acelerato), o migrador roda `pnpm --filter @metricas-dspd/server run ac:criterios <AAAA-MM-DD>` com a data de vigência da entrada (na release do Lote 3, `2026-11-12`, decisão 26a do pedido 112) **antes** da primeira coleta com `--reconhecer-mudanca`; para as marcas do `ac:criterios` (D-7 e D-10), cada marca usa a data declarada na própria entrada (K-571, 29a) e a data do comando vale só para marca sem data própria (a saída o diz em `vigenteDesdeSemDataPropria`); confira antes, só lendo `ref_versao_criterio` (domínio `acelerato`), que faltam apenas as entradas novas da release; sem a versão gravada a coleta recusa com `reconhecimento-sem-versao`.
+   - Roteiro de deploy do BusinessMap (K-234, K-573): a primeira coleta depois da release que traz o controle de coleta é recusada (`parametros-mudaram`) até alguém rodar `pnpm --filter @metricas-dspd/server run bm:coleta incremental --reconhecer-mudanca` uma vez, ao lado do reconhecimento do Acelerato; um `bm:varredura` ou `bm:carga-toque` antes dele também recusa, e o mesmo reconhecimento libera os três. A opção é manual, nunca de rotina. Não rode `bm:ref-sync` com mudança de lista da coleta nem com campo novo enquanto o lote seguinte do K-234 não estiver na base (a coleta, o toque incremental e o Apontamento param juntos com `reconhecimento-sem-versao` ou `releitura-pendente`); suba os lotes na mesma promoção sempre que der.
+   - Releitura por campo novo (K-234 L4): campo novo no `bm:ref-sync` seguido de `--reconhecer-mudanca` relê todos os quadros desde o menor `inicio_carga`, com o volume e o tempo de uma carga inicial (só GET): rode fora do horário de uso. O comando avisa `releitura` em stderr. Para saber se a lacuna dos campos 48, 49 e 51 (entraram em 16/11) já foi fechada, rode no banco, só leitura (use o esquema real no lugar de `dspd_bm`; o corte é 17/11 00:00 de Brasília, porque a vigência só guarda a data):
+
+     ```sql
+     SELECT m.menor,
+            bool_or(c.finalizado_em >= timestamptz '2026-11-17 00:00:00-03'
+                    AND (c.parametros ->> 'inicio_carga')::date <= m.menor) AS lacuna_fechada
+       FROM dspd_bm.ctl_coleta c,
+            (SELECT min((parametros ->> 'inicio_carga')::date) AS menor
+               FROM dspd_bm.ctl_coleta
+              WHERE tarefa = 'coleta_incremental' AND status = 'sucesso' AND parametros ->> 'tipo' = 'carga_inicial') m
+      WHERE c.tarefa = 'coleta_incremental' AND c.status = 'sucesso' AND c.parametros ->> 'tipo' = 'carga_inicial'
+      GROUP BY m.menor;
+     ```
+
+     `lacuna_fechada` falso, ou nenhuma linha (não há carga inicial com sucesso), quer dizer lacuna aberta: rode `bm:coleta carga-inicial --inicio=<menor> --reconhecer-mudanca`. Carga inicial com `--inicio` posterior a `menor` não fecha a lacuna, e carga terminada em 16/11 conta como não fechada (uma releitura a mais é o lado seguro).
 4. Parecer do QA da candidata em `docs/qa/` e notas de versão no PR.
 5. **Aprovação do usuário**: ele revisa e mescla.
 

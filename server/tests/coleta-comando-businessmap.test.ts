@@ -1,7 +1,8 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { analisarArgumentos, etapaReferencia, executarColeta, type DepsComando } from '../src/modulos/businessmap/coleta-comando.js';
+import { analisarArgumentos, AVISO_RELEITURA, etapaReferencia, executarColeta, MENSAGEM_RELEITURA, type DepsComando } from '../src/modulos/businessmap/coleta-comando.js';
 import { ErroColetaBm } from '../src/modulos/businessmap/coleta.js';
 import { lerConferencia } from '../src/modulos/businessmap/conferencia.js';
+import { hashesDaColeta } from '../src/modulos/businessmap/controle-coleta.js';
 import { montarEsquemas } from '../src/plataforma/db/esquemas.js';
 import { criarClienteHttp } from '../src/plataforma/http.js';
 import { bancoFalso, subirServidorBm, type Cenario, type OpcoesBanco, type ServidorBm } from './businessmap-coleta-duble.js';
@@ -183,6 +184,25 @@ describe('executarColeta: trava, referência em transação do papel de referên
     const rc = await executarColeta({ ...certa.deps, avisar: (_cod, msg) => avisados.push(msg) }, { modo: 'carga-inicial', motivo: new Map([['ref_tipo_card 1', 'processo']]) });
     expect(rc.avisos).toEqual([]);
     expect(avisados).toHaveLength(1);
+  });
+
+  it('K-573 (A, review E1.494): a releitura por campo novo sai em aviso de texto fixo (sem entrar em avisos do JSON); sem campo novo, nenhum aviso', async () => {
+    const campo = { campo: 'campo_customizado', codigo: '101', rotulo: 'sistema' };
+    const velha = { ...hashesDaColeta('bm.exemplo.test', [35], []), dominio_sha256: 'z'.repeat(64) };
+    const banco: OpcoesBanco = {
+      refDominio: [campo], base: velha, historico: [{ ...campo, vigenteDe: '2026-11-05' }], versoes: ['2026-11-05'], marca: new Date('2026-11-01T12:00:00Z'), menorInicio: '2025-03-01',
+    };
+    const codigos: string[] = [];
+    const textos: string[] = [];
+    const m = await montar(cenario(), banco);
+    const r = await executarColeta({ ...m.deps, avisar: (cod, msg) => { codigos.push(cod); textos.push(msg); } }, { modo: 'incremental', reconhecerMudanca: true });
+    expect(r).toMatchObject({ estado: 'sucesso', releitura: true, avisos: [] });
+    expect(codigos).toEqual([AVISO_RELEITURA]);
+    expect(textos).toEqual([MENSAGEM_RELEITURA]);
+    expect(MENSAGEM_RELEITURA).toContain('RELEITURA');
+    const sem = await montar(cenario());
+    await executarColeta({ ...sem.deps, avisar: (cod) => codigos.push(cod) }, { modo: 'carga-inicial' });
+    expect(codigos).toEqual([AVISO_RELEITURA]);
   });
 
   it('A6 do review da F3: na retomada a referência recebe o início da carga retomada, não o de hoje', async () => {

@@ -139,7 +139,7 @@ const ParametrosCarga = z.object({
   inicio_carga: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   iniciada_em: z.string().datetime(),
   paginas: z.record(z.string(), z.object({ ultima: z.number().int().min(0), total: z.number().int().min(0) })),
-  /** K-234 L4 (A7): só a releitura retoma uma releitura, e só com o mesmo mapa de campos (`dominio_sha256`) e o mesmo `inicio_carga`. */
+  /** K-234 L4 (A7): a releitura só retoma uma releitura com o mesmo mapa de campos (`dominio_sha256`) e o mesmo `inicio_carga`. A carga comum, sem campo novo, pode retomar uma releitura que caiu (a retomada fora da releitura não exige `releitura !== true`); é o desenho. */
   releitura: z.boolean().optional(),
   dominio_sha256: z.string().optional(),
 });
