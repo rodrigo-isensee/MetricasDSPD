@@ -9,6 +9,8 @@ import { NotaForaDoFluxo } from './components/comuns'
 import { limiteEspera } from '@/test/espera'
 
 /** A Sustentação está em calibração no cenário padrão (sem Dentro/Fora); estes casos exigem as metas avaliadas. */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type Obj = Record<string, any>
 const SEM_CALIBRACAO = '/sustentacao?mock=sem-calibracao'
 
 async function cartao(codigo: string, url = '/sustentacao') {
@@ -213,7 +215,29 @@ describe('painel Sustentação', () => {
   })
 
   it('S1: sempre por prioridade; P1 com amostra insuficiente sem barra; exceções à parte; alvo com status em ícone e texto', async () => {
-    const { el } = await cartao('S1', SEM_CALIBRACAO)
+    // regra 4a: o valor de 1 a 19 vem do servidor; a fixture o apaga para o caso "sem valor" (o com valor está em k658-l8.test.tsx)
+    const fonte = Object.create(fonteDeTeste, {
+      obter: {
+        value: async (id: string, ...resto: unknown[]) => {
+          const r = await (
+            fonteDeTeste.obter as (...a: unknown[]) => Promise<Record<string, unknown>>
+          )(id, ...resto)
+          const c = structuredClone(r) as { prioridades?: Obj[] }
+          if (id === 'S1')
+            for (const l of c.prioridades ?? [])
+              for (const m of [l.primeiroAtendimento, l.restauracao]) {
+                if (m.estatistica.status === 'insuficiente') delete m.estatistica.valor
+                delete m.statusMetaAmostraPequena
+              }
+          return c
+        },
+      },
+    }) as typeof fonteDeTeste
+    renderizarApp(SEM_CALIBRACAO, fonte)
+    const el = await screen.findByTestId('metrica-S1', undefined, { timeout: limiteEspera(8000) })
+    await waitFor(() => expect(el).toHaveAttribute('data-estado', 'ok'), {
+      timeout: limiteEspera(8000),
+    })
     const mttr = within(el).getByTestId('s1-mttr')
     expect(within(mttr).getByTestId('s1-insuficiente-mttr-p1')).toHaveTextContent(
       'Amostra pequena: 4 chamados',
@@ -248,7 +272,29 @@ describe('painel Sustentação', () => {
   })
 
   it('S2: célula com menos de 20 chamados perde o percentual e mantém "k de n"', async () => {
-    const { el } = await cartao('S2', '/sustentacao?periodo=4s')
+    // regra 4a: com o valor do servidor o percentual aparece (k658-l8.test.tsx); a fixture o apaga aqui
+    const fonte = Object.create(fonteDeTeste, {
+      obter: {
+        value: async (id: string, ...resto: unknown[]) => {
+          const r = await (
+            fonteDeTeste.obter as (...a: unknown[]) => Promise<Record<string, unknown>>
+          )(id, ...resto)
+          const c = structuredClone(r) as { prioridades?: Obj[] }
+          if (id === 'S2')
+            for (const l of c.prioridades ?? [])
+              for (const m of [l.primeiroAtendimento, l.restauracao]) {
+                if (m.taxa.status === 'insuficiente') delete m.taxa.pct
+                delete m.statusMetaAmostraPequena
+              }
+          return c
+        },
+      },
+    }) as typeof fonteDeTeste
+    renderizarApp('/sustentacao?periodo=4s', fonte)
+    const el = await screen.findByTestId('metrica-S2', undefined, { timeout: limiteEspera(8000) })
+    await waitFor(() => expect(el).toHaveAttribute('data-estado', 'ok'), {
+      timeout: limiteEspera(8000),
+    })
     const t = within(el).getByTestId('tabela-S2-detalhe')
     const insuf = within(t).getAllByText(/Amostra pequena: \d+ chamados/)
     expect(insuf.length).toBeGreaterThan(0)
