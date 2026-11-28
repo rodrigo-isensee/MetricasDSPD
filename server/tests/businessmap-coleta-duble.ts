@@ -144,6 +144,8 @@ export interface OpcoesBanco {
   historico?: { campo: string; codigo: string; rotulo: string; vigenteDe: string; vigenteAte?: string }[];
   /** K-234 L3: datas de `vigente_desde` das versões `businessmap` com o prefixo `069:ref-bm-campos:` em `ref_versao_criterio`. */
   versoes?: string[];
+  /** K-234 L4: o menor `inicio_carga` entre as cargas iniciais com sucesso (`AAAA-MM-DD`); sem ele, nenhuma carga com sucesso. */
+  menorInicio?: string;
 }
 const diaAntes = (d: string): string => new Date(Date.parse(`${d}T00:00:00Z`) - 86_400_000).toISOString().slice(0, 10);
 
@@ -169,6 +171,7 @@ export function bancoFalso(op: OpcoesBanco = {}) {
     const v = c.valores;
     if (/FROM dspd_bm\.cfg_pessoa_eliminada\s+WHERE hash_usuario/.test(t)) return (v[0] as string[]).filter((h) => (op.suprimidos ?? []).includes(h)).map((hash) => ({ hash }));
     if (t.includes('pg_try_advisory_lock')) return [{ ok: op.travaOcupada !== true }];
+    if (t.includes("min(parametros ->> 'inicio_carga')")) return [{ inicio: t.includes("status = 'sucesso'") ? (op.menorInicio ?? null) : '1970-01-01' }];
     if (t.startsWith('SELECT coleta_id') && t.includes("AND status = 'em_andamento'")) return (op.interrompidas ?? []).map((coleta_id) => ({ coleta_id }));
     if (t.includes("parametros ->> 'tipo' = 'carga_inicial'")) return op.ultimaCarga === undefined ? [] : [{ versao_coletor: 'bm-f3/2', ...op.ultimaCarga }];
     if (t.includes('AS valor FROM dspd_bm.ctl_coleta') && op.linhasCtl !== undefined) {

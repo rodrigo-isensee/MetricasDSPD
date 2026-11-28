@@ -178,8 +178,8 @@ d('K-234 Lote 2b: varredura e toque como base do controle de mudança (PostgreSQ
     const Y = { ...X, dominio_sha256: dominioSha256([{ campo: 'c', codigo: '1', rotulo: 'y' }]) };
     await sucesso(E, 'coleta_incremental', X);
     await sucesso(E, 'varredura', { tipo: 'varredura', host_sha256: X.host_sha256, quadros_sha256: X.quadros_sha256 }); // mais nova, sem a chave da lista
-    expect(await conferirParametros(db, E, Y, false, [])).toEqual({ codigo: 'parametros-mudaram', chaves: ['dominio_sha256'] });
-    expect(await conferirParametros(db, E, X, false, [])).toBeNull();
+    expect(await conferirParametros(db, E, Y, false, [])).toEqual({ recusa: { codigo: 'parametros-mudaram', chaves: ['dominio_sha256'] }, releitura: false });
+    expect(await conferirParametros(db, E, X, false, [])).toEqual({ recusa: null, releitura: false });
   });
 
   it('A3 (decisão): o toque incremental de sucesso depois da coleta parcial não vira base do endereço; a carga do toque vira (SQL real)', async () => {
@@ -190,7 +190,7 @@ d('K-234 Lote 2b: varredura e toque como base do controle de mudança (PostgreSQ
       await sucesso(E, 'carga_toque', { tipo, host_sha256: sha('bm.b.test') });
       const r = await conferirParametros(db, E, { host_sha256: sha('bm.b.test'), quadros_sha256: '', dominio_sha256: '' }, false, []);
       // quadros e lista sem base de sucesso com a chave aqui: só o endereço é comparado
-      expect(r?.chaves.includes('host_sha256') ?? false).toBe(recusa);
+      expect(r.recusa?.chaves.includes('host_sha256') ?? false).toBe(recusa);
     }
   });
 });

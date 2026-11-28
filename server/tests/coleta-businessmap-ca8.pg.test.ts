@@ -1,6 +1,6 @@
 import type pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { conferirParametros, dominioSha256, hashesDaColeta, type HashesColeta } from '../src/modulos/businessmap/controle-coleta.js';
+import { conferirParametros, dominioSha256, hashesDaColeta, menorInicioCarga, type HashesColeta, type RecusaDeParametros } from '../src/modulos/businessmap/controle-coleta.js';
 import type { LinhaRefDominio } from '../src/modulos/businessmap/dominio-businessmap.js';
 import { montarEsquemas, prefixoDeTeste, type Esquemas } from '../src/plataforma/db/esquemas.js';
 import { migrar } from '../src/plataforma/db/migrar.js';
@@ -38,11 +38,11 @@ d('K-234 Lote 3: reconhecimento da lista e campo novo contra PostgreSQL', () => 
     db.query(`INSERT INTO ${E.core}.ref_versao_criterio (vigente_desde, dominio, descricao, motivo, referencia, registrado_em) VALUES ($3, $1, 'Teste CA-8 do BM', 'Teste do Lote 3', $2, now())`, [dominio, referencia, desde]);
   const contar = async (E: Esquemas): Promise<number> => Number((await db.query<{ n: string }>(`SELECT count(*) AS n FROM ${E.bm}.ref_dominio`)).rows[0]!.n);
   /** Confere com a opção e garante que nada é apagado de `ref_dominio`. */
-  const conferir = async (E: Esquemas, linhas: readonly LinhaRefDominio[] = []): ReturnType<typeof conferirParametros> => {
+  const conferir = async (E: Esquemas, linhas: readonly LinhaRefDominio[] = []): Promise<RecusaDeParametros | { releitura: true } | null> => {
     const antes = await contar(E);
     const r = await conferirParametros(db, E, atual(linhas), true, linhas);
     expect(await contar(E)).toBe(antes);
-    return r;
+    return r.recusa ?? (r.releitura ? { releitura: true } : null); // recusa e releitura nunca vêm juntas
   };
 
   beforeAll(() => { db = poolDe(); });
@@ -56,7 +56,7 @@ d('K-234 Lote 3: reconhecimento da lista e campo novo contra PostgreSQL', () => 
     await base(E, `${DIA}T12:00:00Z`);
     await vigencia(E, 'sistema', 'novo', 'novo', DEPOIS);
     await versao(E, 'businessmap', DEPOIS, `${PREFIXO_VERSAO}ok`);
-    expect(await conferirParametros(db, E, atual(), false, [])).toEqual({ codigo: 'parametros-mudaram', chaves: ['dominio_sha256'] });
+    expect((await conferirParametros(db, E, atual(), false, [])).recusa).toEqual({ codigo: 'parametros-mudaram', chaves: ['dominio_sha256'] });
     expect(await conferir(E)).toBeNull();
   }, 60_000);
 
@@ -119,15 +119,15 @@ d('K-234 Lote 3: reconhecimento da lista e campo novo contra PostgreSQL', () => 
     expect(await conferir(E)).toEqual({ codigo: 'lista-sobrescrita', chaves: ['dominio_sha256'] });
   }, 60_000);
 
-  describe('campo novo (A3, 31a): releitura-pendente', () => {
+  describe('campo novo (A3, 31a): pede a releitura (L4)', () => {
     const campo = (codigo: string, coluna: string): LinhaRefDominio => ({ campo: 'campo_customizado', codigo, rotulo: coluna });
 
-    it('campo gravado depois da base, com a versão datada: releitura-pendente, sem apagar nada', async () => {
+    it('campo gravado depois da base, com a versão datada: pede a releitura, sem apagar nada', async () => {
       const E = await novo();
       await base(E, `${DIA}T12:00:00Z`);
       await vigencia(E, 'campo_customizado', '101', 'sistema', DEPOIS);
       await versao(E, 'businessmap', DEPOIS, `${PREFIXO_VERSAO}campo`);
-      expect(await conferir(E, [campo('101', 'sistema')])).toEqual({ codigo: 'releitura-pendente', chaves: ['dominio_sha256'] });
+      expect(await conferir(E, [campo('101', 'sistema')])).toEqual({ releitura: true });
     }, 60_000);
 
     it('campo que já cobria o dia anterior (vigente_ate nulo ou fechado depois da base) não recusa', async () => {
@@ -155,7 +155,7 @@ d('K-234 Lote 3: reconhecimento da lista e campo novo contra PostgreSQL', () => 
       await vigencia(E, 'campo_customizado', '101', 'sistema', '2026-10-01', DEPOIS);
       await vigencia(E, 'campo_customizado', '101', 'causa_raiz', DEPOIS);
       await versao(E, 'businessmap', DEPOIS, `${PREFIXO_VERSAO}troca`);
-      expect(await conferir(E, [campo('101', 'causa_raiz')])).toEqual({ codigo: 'releitura-pendente', chaves: ['dominio_sha256'] });
+      expect(await conferir(E, [campo('101', 'causa_raiz')])).toEqual({ releitura: true });
     }, 60_000);
 
     it('campo novo fora do mapa vigente (coluna fora do enum) não recusa', async () => {
@@ -166,4 +166,18 @@ d('K-234 Lote 3: reconhecimento da lista e campo novo contra PostgreSQL', () => 
       expect(await conferir(E, [campo('101', 'coluna_fora_do_enum')])).toBeNull();
     }, 60_000);
   });
+
+  it('menorInicioCarga (L4, A6): o menor inicio_carga das cargas iniciais com sucesso, sem falha, incremental nem data ilegível; sem nenhuma, null', async () => {
+    const E = await novo();
+    expect(await menorInicioCarga(db, E)).toBeNull();
+    const linha = (status: string, parametros: object): Promise<unknown> =>
+      db.query(`INSERT INTO ${E.bm}.ctl_coleta (tarefa, iniciado_em, status, versao_coletor, parametros) VALUES ('coleta_incremental', now(), $1, 'teste-l4', $2::jsonb)`, [status, JSON.stringify(parametros)]);
+    await linha('falha', { tipo: 'carga_inicial', inicio_carga: '2024-01-01' });
+    await linha('sucesso', { tipo: 'incremental', inicio_carga: '2024-02-01' });
+    await linha('sucesso', { tipo: 'carga_inicial', inicio_carga: 'ontem' });
+    expect(await menorInicioCarga(db, E)).toBeNull();
+    await linha('sucesso', { tipo: 'carga_inicial', inicio_carga: '2025-11-02' });
+    await linha('sucesso', { tipo: 'carga_inicial', inicio_carga: '2025-03-01' });
+    expect(await menorInicioCarga(db, E)).toBe('2025-03-01');
+  }, 60_000);
 });

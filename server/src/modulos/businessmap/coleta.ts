@@ -5,7 +5,7 @@ import { emTransacao, type Consultavel, type PoolLike } from '../../plataforma/d
 import { ErroBusinessMap, falhaGravada, type ClienteHttp } from '../../plataforma/http.js';
 import { fecharColeta, type StatusFinal } from '../operacao/index.js';
 import { CAMPOS_CARD, cardTemEtiqueta, CAMPOS_CUSTOMIZADOS_FORA, COLUNAS_LISTA, extrairResponsaveis, FALHA_TEMPO_BLOQUEIO_FORMA, reduzirTemposBloqueio, revisionIdDaTransicao, transicoesDoCard, type DominiosCamposCustomizados, type MapaTagsDeClasse } from './allow-list.js';
-import { conferirParametros, hashesDaColeta } from './controle-coleta.js';
+import { conferirParametros, hashesDaColeta, menorInicioCarga } from './controle-coleta.js';
 import { CAMPO_CUSTOMIZADO, PREFIXO_VALOR_ID, dominiosDeLinhas, type LinhaRefDominio } from './dominio-businessmap.js';
 import { ErroReferencia } from './referencia.js';
 import { desembrulhar } from './spike-forma.js';
@@ -53,7 +53,7 @@ export async function linhasDaColeta(db: Consultavel, S: Esquemas): Promise<Linh
 export const dominiosDaColeta = async (db: Consultavel, S: Esquemas): Promise<DominiosCamposCustomizados> => dominiosDeLinhas(await linhasDaColeta(db, S));
 
 export class ErroColetaBm extends Error {
-  constructor(readonly codigo: 'uso' | 'sem-marca' | 'trava' | 'configuracao' | 'cards-falhou' | 'dicionario' | 'esquema-com-seed' | 'parametros-mudaram' | 'reconhecimento-sem-versao' | 'lista-sobrescrita' | 'releitura-pendente', mensagem: string) {
+  constructor(readonly codigo: 'uso' | 'sem-marca' | 'trava' | 'configuracao' | 'cards-falhou' | 'dicionario' | 'esquema-com-seed' | 'parametros-mudaram' | 'reconhecimento-sem-versao' | 'lista-sobrescrita', mensagem: string) {
     super(mensagem);
     this.name = 'ErroColetaBm';
   }
@@ -98,7 +98,7 @@ export interface DepsColeta {
   quadros: readonly number[];
   /** Só para o hash que vai a `ctl_coleta` (E1.2); nunca gravado em claro. */
   hostBase: string;
-  /** `--reconhecer-mudanca` (K-234): segue com endereço ou quadros diferentes da base; a lista mudada ainda recusa até o Lote 3. */
+  /** `--reconhecer-mudanca` (K-234): segue com endereço ou quadros diferentes da base; a lista mudada passa pela conferência de versão e o campo novo relê os cards antigos (L4). */
   reconhecerMudanca?: boolean;
   agora: () => Date;
   paginaTamanho?: number;
@@ -124,6 +124,8 @@ export interface ResultadoColeta {
   estado: StatusFinal;
   inicioCarga: string | null;
   retomada: boolean;
+  /** K-234 L4: a execução foi a releitura dos cards antigos (campo novo reconhecido); só GET, pelo caminho da carga inicial. */
+  releitura: boolean;
   streams: ResumoStream[];
   usuarios: ResultadoUsuarios | null;
   referencia: unknown;
@@ -137,6 +139,9 @@ const ParametrosCarga = z.object({
   inicio_carga: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   iniciada_em: z.string().datetime(),
   paginas: z.record(z.string(), z.object({ ultima: z.number().int().min(0), total: z.number().int().min(0) })),
+  /** K-234 L4 (A7): só a releitura retoma uma releitura, e só com o mesmo mapa de campos (`dominio_sha256`) e o mesmo `inicio_carga`. */
+  releitura: z.boolean().optional(),
+  dominio_sha256: z.string().optional(),
 });
 type Paginas = z.infer<typeof ParametrosCarga>['paginas'];
 
@@ -329,16 +334,30 @@ export async function coletarCards(d0: DepsColeta, modo: ModoColeta): Promise<Re
   let marcaDe: Date | null = null;
   let retomada = false;
   let filtro: (estado: EstadoCard) => Record<string, string>;
-  if (modo.tipo === 'carga_inicial') {
+  // K-234: hashes comparados com a base ANTES de abrir a linha, de qualquer GET e da etapa da referência; a recusa não grava o hash novo.
+  // L4 (A7): a comparação e o campo novo vêm antes da carga, porque a escolha entre retomar e começar da página 1 depende deles.
+  const linhas = await linhasDaColeta(d.pool, S);
+  const hashes = hashesDaColeta(d.hostBase, d.quadros, linhas);
+  const { recusa, releitura } = await conferirParametros(d.pool, S, hashes, d.reconhecerMudanca === true, linhas);
+  let efetivo: ModoColeta = modo;
+  if (releitura) {
+    // campo novo relê os cards antigos pelo caminho da carga inicial, desde o menor `inicio_carga` com sucesso (na carga, o menor entre ele e o pedido)
+    const menor = await menorInicioCarga(d.pool, S);
+    const pedido = modo.tipo === 'carga_inicial' ? (modo.inicio ?? inicioDaCarga(inicio)) : null;
+    efetivo = { tipo: 'carga_inicial', inicio: [pedido, menor].filter((x): x is string => x !== null).sort()[0] ?? inicioDaCarga(inicio) };
+  }
+  if (efetivo.tipo === 'carga_inicial') {
     const anterior = await ultimaCarga(d.pool, S);
     // ADR 0041 (L1): só a carga da MESMA versão do coletor é retomada; páginas lidas por versão sem `block_times` não valem para esta
-    retomada = anterior !== undefined && anterior.status !== 'sucesso' && anterior.versaoColetor === VERSAO_COLETOR && (modo.inicio === undefined || anterior.parametros.inicio_carga === modo.inicio);
+    retomada = anterior !== undefined && anterior.status !== 'sucesso' && anterior.versaoColetor === VERSAO_COLETOR && (releitura
+      ? anterior.parametros.releitura === true && anterior.parametros.dominio_sha256 === hashes.dominio_sha256 && anterior.parametros.inicio_carga === efetivo.inicio
+      : efetivo.inicio === undefined || anterior.parametros.inicio_carga === efetivo.inicio);
     if (anterior !== undefined && retomada) {
       inicioCarga = anterior.parametros.inicio_carga;
       paginas = anterior.parametros.paginas;
       iniciadaEm = new Date(anterior.parametros.iniciada_em);
     } else {
-      inicioCarga = modo.inicio ?? inicioDaCarga(inicio);
+      inicioCarga = efetivo.inicio ?? inicioDaCarga(inicio);
     }
     const desde = filtroDeData(inicioCarga);
     filtro = (estado): Record<string, string> =>
@@ -350,19 +369,15 @@ export async function coletarCards(d0: DepsColeta, modo: ModoColeta): Promise<Re
     filtro = () => ({ last_modified_from: desde });
   }
 
-  // K-234: hashes comparados com a base ANTES de abrir a linha, de qualquer GET e da etapa da referência; a recusa não grava o hash novo
-  const linhas = await linhasDaColeta(d.pool, S);
-  const hashes = hashesDaColeta(d.hostBase, d.quadros, linhas);
-  const recusa = await conferirParametros(d.pool, S, hashes, d.reconhecerMudanca === true, linhas);
   const parametros = {
-    tipo: modo.tipo, ...(recusa === null ? hashes : {}), paginas,
+    tipo: efetivo.tipo, ...(recusa === null ? hashes : {}), ...(releitura ? { releitura: true } : {}), paginas,
     ...(inicioCarga === null ? {} : { inicio_carga: inicioCarga, iniciada_em: iso(iniciadaEm) }),
   };
   const dominios = dominiosDeLinhas(linhas);
   const aberta = await d.pool.query<{ coleta_id: string }>(
     `INSERT INTO ${S.bm}.ctl_coleta (tarefa, iniciado_em, status, marca_dagua_de, sobreposicao_s, versao_coletor, parametros)
      VALUES ('coleta_incremental', $1, 'em_andamento', $2, $3, $4, $5::jsonb) RETURNING coleta_id`,
-    [inicio, marcaDe, modo.tipo === 'incremental' ? SOBREPOSICAO_S : 0, VERSAO_COLETOR, JSON.stringify(parametros)]);
+    [inicio, marcaDe, efetivo.tipo === 'incremental' ? SOBREPOSICAO_S : 0, VERSAO_COLETOR, JSON.stringify(parametros)]);
   const coletaId = Number(aberta.rows[0]!.coleta_id);
   if (recusa !== null) {
     const texto = `${recusa.codigo} (${recusa.chaves.join(', ')})`; // só nomes de chave
@@ -450,7 +465,7 @@ export async function coletarCards(d0: DepsColeta, modo: ModoColeta): Promise<Re
     });
     const falhas: Record<string, number> = {};
     for (const f of x.falhas) falhas[f] = (falhas[f] ?? 0) + 1;
-    return { coletaId, modo: modo.tipo, estado, inicioCarga, retomada, streams, usuarios, referencia, motivosPendentes: x.motivosPendentes, falhas };
+    return { coletaId, modo: efetivo.tipo, estado, inicioCarga, retomada, releitura, streams, usuarios, referencia, motivosPendentes: x.motivosPendentes, falhas };
   } catch (e) {
     // erro de banco ou de programação: fecha como falha (sem a mensagem, que pode trazer valor) e repassa
     await emTransacao(d.pool, (db) => fecharColeta(db, { fonte: 'businessmap', coletaId, status: 'falha', erroResumo: 'desconhecido: erro-interno', agora: d.agora() }, S)).catch(() => undefined);

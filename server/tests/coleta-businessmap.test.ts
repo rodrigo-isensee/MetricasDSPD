@@ -626,26 +626,68 @@ describe('K-234 L2: controle de mudança da coleta (hashes de endereço, quadros
     recusada(m, 'reconhecimento-sem-versao (dominio_sha256)', 'reconhecimento-sem-versao');
   });
 
-  describe('K-234 L3: campo novo (A3, 31a) recusa com releitura-pendente até o L4', () => {
+  describe('K-234 L4: campo novo (A3, 31a) relê os cards antigos, só com GET, pelo caminho da carga inicial', () => {
     const CAMPO = (codigo: string, coluna: string): { campo: string; codigo: string; rotulo: string; ordem: number } => L('campo_customizado', codigo, coluna);
     const vigentes = [CAMPO('101', 'sistema'), L('sistema', 'a')];
     const velha = { dominio_sha256: 'z'.repeat(64) };
-    const rodar = async (historico: NonNullable<OpcoesBanco['historico']>, o: { refDominio?: OpcoesBanco['refDominio']; versoes?: string[]; opcao?: boolean; modo?: ModoColeta } = {}): Promise<Montagem & { modo: ModoColeta }> => {
-      const m = await seca({ refDominio: o.refDominio ?? vigentes, base: base(velha), historico, versoes: o.versoes ?? ['2026-11-05'], marca: new Date('2026-11-01T12:00:00Z') }, { reconhecerMudanca: o.opcao ?? true });
+    const rodar = async (historico: NonNullable<OpcoesBanco['historico']>, o: { refDominio?: OpcoesBanco['refDominio']; versoes?: string[]; opcao?: boolean; modo?: ModoColeta; banco?: Partial<OpcoesBanco> } = {}): Promise<Montagem & { modo: ModoColeta }> => {
+      const m = await seca({ refDominio: o.refDominio ?? vigentes, base: base(velha), historico, versoes: o.versoes ?? ['2026-11-05'], marca: new Date('2026-11-01T12:00:00Z'), menorInicio: '2025-03-01', ...o.banco }, { reconhecerMudanca: o.opcao ?? true });
       return Object.assign(m, { modo: o.modo ?? carga });
     };
-    const pendente = async (m: Montagem & { modo: ModoColeta }): Promise<void> => {
-      await expect(coletarCards(m.deps, m.modo)).rejects.toMatchObject({ codigo: 'releitura-pendente' });
-      recusada(m, 'releitura-pendente (dominio_sha256)', 'releitura-pendente');
+    /** A releitura vira carga inicial desde `inicio`: `archived_from` e `discarded_from` com ele, `active` sem data, nada de `last_modified_from`; nada é recusado. */
+    const pendente = async (m: Montagem & { modo: ModoColeta }, inicio = '2025-03-01'): Promise<Awaited<ReturnType<typeof coletarCards>>> => {
+      const r = await coletarCards(m.deps, m.modo);
+      expect(r).toMatchObject({ estado: 'sucesso', releitura: true, modo: 'carga_inicial', inicioCarga: inicio });
+      const q = cards(m);
+      expect(q.find((x) => x.get('state') === 'archived')!.get('archived_from')).toBe(`${inicio}T00:00:00Z`);
+      expect(q.find((x) => x.get('state') === 'discarded')!.get('discarded_from')).toBe(`${inicio}T00:00:00Z`);
+      expect(q.some((x) => x.has('last_modified_from'))).toBe(false);
+      expect(m.banco.estado.aberta!.parametros).toMatchObject({ tipo: 'carga_inicial', releitura: true, inicio_carga: inicio });
+      expect(m.banco.estado.falhas).toEqual([]);
+      return r;
     };
     const passa = async (m: Montagem & { modo: ModoColeta }): Promise<void> => {
       expect(await coletarCards(m.deps, m.modo)).toMatchObject({ estado: 'sucesso' });
     };
     const novo = { campo: 'campo_customizado', codigo: '101', rotulo: 'sistema', vigenteDe: '2026-11-05' };
 
-    it('campo-novo: com a opção e a versão datada, campo vigente depois do último sucesso recusa sem GET, na carga inicial e no incremental', async () => {
+    it('campo-novo: com a opção e a versão datada, campo vigente depois do último sucesso relê desde o menor inicio_carga, na carga inicial e no incremental', async () => {
       await pendente(await rodar([novo]));
-      await pendente(await rodar([novo], { modo: { tipo: 'incremental' } }));
+      const inc = await rodar([novo], { modo: { tipo: 'incremental' } });
+      await pendente(inc);
+      expect(inc.banco.estado.aberta!.params[2]).toBe(0); // sobreposicao_s: é carga, não incremental
+      expect(inc.banco.estado.marca!.ate).toEqual(AGORA); // a marca anda como em toda carga inicial com sucesso
+    });
+
+    it('campo-novo-inicio: na carga inicial o inicio é o menor entre o pedido e o menor inicio_carga; sem carga com sucesso, vale o pedido ou o padrão', async () => {
+      await pendente(await rodar([novo], { modo: { tipo: 'carga_inicial', inicio: '2026-01-01' } })); // pedido posterior: puxa para o menor
+      await pendente(await rodar([novo], { modo: { tipo: 'carga_inicial', inicio: '2024-11-02' } }), '2024-11-02'); // pedido anterior vale
+      await pendente(await rodar([novo], { banco: { menorInicio: undefined } }), '2025-11-02'); // sem carga com sucesso: o padrão (hoje menos 12 meses)
+      await pendente(await rodar([novo], { banco: { menorInicio: undefined }, modo: { tipo: 'incremental' } }), '2025-11-02');
+    });
+
+    it('campo-novo-retomada (A7): só retoma a releitura que caiu com releitura:true, o mesmo dominio_sha256 e o mesmo inicio_carga; faltando um, começa da página 1', async () => {
+      const mesmo = hashesDaColeta('bm.exemplo.test', [35], vigentes).dominio_sha256;
+      const queda = (extra: Record<string, unknown>): Partial<OpcoesBanco> => ({
+        ultimaCarga: { status: 'falha', parametros: { tipo: 'carga_inicial', inicio_carga: '2025-03-01', iniciada_em: '2026-11-01T08:00:00Z', paginas: { '35|active': { ultima: 2, total: 3 } }, releitura: true, dominio_sha256: mesmo, ...extra } },
+      });
+      const paginas = (m: Montagem): (string | null)[] => cards(m).filter((x) => x.get('state') === 'active').map((x) => x.get('page'));
+      const ret = await rodar([novo], { banco: queda({}), modo: { tipo: 'carga_inicial', inicio: '2026-01-01' } }); // (b) --inicio posterior ao menor
+      expect(await coletarCards(ret.deps, ret.modo)).toMatchObject({ retomada: true, releitura: true, inicioCarga: '2025-03-01' });
+      expect(paginas(ret)).toEqual(['2']);
+      expect(ret.banco.estado.marca!.ate).toEqual(new Date('2026-11-01T08:00:00Z')); // a marca é a do início da primeira tentativa
+      for (const extra of [{ releitura: undefined }, { dominio_sha256: 'y'.repeat(64) }, { dominio_sha256: undefined }, { inicio_carga: '2025-04-01' }]) { // (a) carga lida antes do campo; (c) outro bm:ref-sync
+        const m = await rodar([novo], { banco: queda(extra) });
+        expect(await coletarCards(m.deps, m.modo)).toMatchObject({ retomada: false, releitura: true, inicioCarga: '2025-03-01' });
+        expect(paginas(m)).toEqual(['1']);
+        expect(m.banco.estado.aberta!.parametros).toMatchObject({ paginas: {}, iniciada_em: '2026-11-02T12:00:00Z' });
+      }
+    });
+
+    it('campo-novo-sem-releitura: sem campo novo a carga inicial segue a regra de sempre (retoma pela carga anterior, sem a marca releitura)', async () => {
+      const m = await seca({ refDominio: vigentes, ultimaCarga: { status: 'falha', parametros: { tipo: 'carga_inicial', inicio_carga: '2025-03-01', iniciada_em: '2026-11-01T08:00:00Z', paginas: { '35|active': { ultima: 2, total: 3 } } } } });
+      expect(await coletarCards(m.deps, { tipo: 'carga_inicial', inicio: '2025-03-01' })).toMatchObject({ retomada: true, releitura: false });
+      expect(m.banco.estado.aberta!.parametros).not.toHaveProperty('releitura');
     });
 
     it('campo-novo-mesmo-dia: campo gravado no dia do último sucesso conta como novo (a releitura a mais é o lado seguro)', async () => {
@@ -663,7 +705,7 @@ describe('K-234 L2: controle de mudança da coleta (hashes de endereço, quadros
 
     it('campo-novo-fuso: o dia do último sucesso é o de Brasília (01h UTC de 02/11 ainda é 01/11)', async () => {
       const m = await seca({ refDominio: vigentes, base: base(velha), historico: [{ ...novo, vigenteDe: '2026-11-01' }], versoes: ['2026-11-01'], finalizadoBase: new Date('2026-11-02T01:00:00Z') }, { reconhecerMudanca: true });
-      await expect(coletarCards(m.deps, carga)).rejects.toMatchObject({ codigo: 'releitura-pendente' });
+      expect(await coletarCards(m.deps, carga)).toMatchObject({ releitura: true, estado: 'sucesso' }); // 01h UTC de 02/11 ainda é 01/11: o campo de 01/11 conta
     });
 
     it('campo-trocou-coluna (31a): mesmo field_id que passa a alimentar outra coluna conta como campo novo para a coluna nova', async () => {
