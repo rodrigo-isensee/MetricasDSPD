@@ -158,6 +158,30 @@ export const VAZIO = {
   anuncio: 'Nenhum apontamento no período dos filtros. O mapa dia a dia tem janela própria.',
 } as const
 
+const JANELA_DO_MAPA = 'O mapa dia a dia abaixo usa a janela própria dele.'
+
+/**
+ * Corpo do vazio por modo, citando só os filtros de recorte aplicados (K-739 A5, CA-18). Sem nenhum deles, o texto genérico.
+ * A frase da equipe só entra quando a equipe está aplicada.
+ */
+export function textoDoVazio(
+  modo: 'projeto' | 'equipe',
+  aplicados: { projeto: boolean; setor: boolean; equipe: boolean },
+): string {
+  const { projeto, setor, equipe } = aplicados
+  let alvo: string | undefined
+  if (modo === 'projeto') {
+    if (projeto) alvo = 'ao projeto escolhido'
+  } else if (setor && equipe) alvo = 'ao setor e à equipe escolhidos'
+  else if (setor) alvo = 'ao setor escolhido'
+  else if (equipe) alvo = 'à equipe escolhida'
+  if (!alvo) return VAZIO.texto
+  const periodo = `Nenhum apontamento atende ${alvo} neste período.`
+  const vinculo =
+    modo === 'equipe' && equipe ? ' A equipe vale pelo card em que a hora foi lançada.' : ''
+  return `${periodo}${vinculo} ${JANELA_DO_MAPA}`
+}
+
 /** Vazio do próprio mapa diário (K-286): a janela dele é a escolhida no cartão, não o período dos filtros. */
 export const DIARIO_VAZIO = {
   semRecorte: 'Nenhum apontamento nesta janela. Troque as datas do mapa.',

@@ -249,7 +249,9 @@ describe('CA-2: vazio', () => {
     const { roteador } = renderizar(`${URL_ABA}?equipe=portal&tipo=3`, fonteCom(respostaVazia()))
     const vazio = await screen.findByTestId('estado-vazio-AP')
     expect(vazio).toHaveTextContent('Nenhum apontamento no período dos filtros')
-    expect(vazio).toHaveTextContent('Nenhum apontamento atende aos filtros atuais.')
+    expect(vazio).toHaveTextContent(
+      'Nenhum apontamento atende à equipe escolhida neste período. A equipe vale pelo card em que a hora foi lançada.',
+    )
     expect(within(vazio).getByRole('button', { name: 'Limpar filtros' })).toBeInTheDocument()
     expect(within(vazio).getByRole('button', { name: 'Remover filtro Equipe' })).toBeInTheDocument()
     await userEvent.click(within(vazio).getByRole('button', { name: 'Remover filtro Tipo' }))
