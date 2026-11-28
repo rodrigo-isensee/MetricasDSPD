@@ -617,7 +617,7 @@ describe('T7 fluxo de frentes', () => {
     const el = await cartao('T7')
     const am = await within(el).findByTestId('amostra-insuficiente-T7')
     expect(am).toHaveAttribute('data-variante', 'lenta')
-    expect(am).toHaveTextContent('Foram concluídos 7 frentes')
+    expect(am).toHaveTextContent('Foram concluídas 7 frentes')
     expect(within(el).queryByRole('alert')).not.toBeInTheDocument()
     expect(el).toHaveTextContent('frentes em andamento')
     const rows = within(

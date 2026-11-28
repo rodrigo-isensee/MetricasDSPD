@@ -54,6 +54,7 @@ export function AmostraInsuficiente({
   const { filtrosAtivos, removerFiltro } = useContextoPainel()
   const texto = contagemDaAmostra(n, unidade)
   const plural = unidade || 'itens'
+  const feminina = entidade === 'frentes'
   const lenta = variante === 'lenta'
   const sugestoes = filtrosUnicos(filtrosAtivos)
   return (
@@ -72,22 +73,25 @@ export function AmostraInsuficiente({
       {lenta ? (
         <>
           <p className="mt-1">
-            Foram concluídos {fmtInteiro(n)} {entidade} nas últimas {textoJanela(janela)}.
+            {n === 1
+              ? `Foi concluíd${feminina ? 'a' : 'o'} 1 ${feminina ? 'frente' : 'projeto'}`
+              : `Foram concluíd${feminina ? 'as' : 'os'} ${fmtInteiro(n)} ${entidade}`}{' '}
+            nas últimas {textoJanela(janela)}.
           </p>
           <p className="mt-1">
-            Isso é esperado: {EXPLICACAO[entidade]}, então em {textoJanela(janela)} é comum ter
-            poucos. Com tão poucos, os percentis ainda não foram calculados, para não mostrar uma
-            precisão que os dados não sustentam.
+            Isso é esperado: {EXPLICACAO[entidade]}, então em {textoJanela(janela)} é comum haver
+            poucas conclusões. Com tão poucas, os percentis ainda não foram calculados, para não
+            mostrar uma precisão que os dados não sustentam.
           </p>
           <p className="mt-1">
-            Cada {entidade === 'projetos' ? 'projeto' : 'frente'} concluído aparece como ponto e a
+            Cada {feminina ? 'frente concluída' : 'projeto concluído'} aparece como ponto e a
             contagem está acima.
           </p>
         </>
       ) : (
         <p className="mt-1">
           Aqui há {texto}. {maiuscula(oQue ?? 'esta estatística')}: ainda sem valor calculado; com
-          tão poucos {plural}, mudaria muito de uma semana para outra. Use com cuidado.
+          amostra tão pequena, mudaria muito de uma semana para outra. Use com cuidado.
         </p>
       )}
       {(!lenta || sugestoes.length > 0 || acoes) && (
@@ -102,7 +106,7 @@ export function AmostraInsuficiente({
               ))}
             </>
           ) : (
-            !lenta && <span>Esta classe tem poucos {plural} mesmo sem filtros.</span>
+            !lenta && <span>Mesmo sem filtros, a amostra desta classe é pequena.</span>
           )}
           {acoes}
         </div>

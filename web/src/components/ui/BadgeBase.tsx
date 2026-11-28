@@ -29,10 +29,23 @@ const SINGULAR: Record<string, string> = {
   frentes: 'frente',
 }
 
-/** Unidade da base no singular só para as conhecidas; fora da lista (frases) segue como veio. */
+/** Unidades em frase (D3): o singular vem da tabela fechada; quem criar frase nova a inclui aqui. */
+export const SINGULAR_DE_FRASE: Record<string, string> = {
+  'itens concluídos': 'item concluído',
+  'projetos iniciados e não concluídos': 'projeto iniciado e não concluído',
+  'bloqueios encerrados esperando fornecedor': 'bloqueio encerrado esperando fornecedor',
+  'bugs no estoque': 'bug no estoque',
+}
+
+/**
+ * Unidade da base no singular quando n = 1. Palavra conhecida: singular da lista. Frase: singular da
+ * tabela; fora da tabela não se adivinha, sai `(frase)` (D3, CA-14 a CA-17).
+ */
 export function unidadeDaAmostra(n: number, unidade?: string): string {
   if (!unidade) return ''
-  return n === 1 ? (SINGULAR[unidade] ?? unidade) : unidade
+  if (n !== 1) return unidade
+  if (!unidade.includes(' ')) return SINGULAR[unidade] ?? unidade
+  return SINGULAR_DE_FRASE[unidade] ?? `(${unidade})`
 }
 
 /** "12 cards", "1 card": o n com a unidade da base; sem unidade, "item(ns)" como antes (K-778). */
@@ -66,11 +79,11 @@ export function BadgeBase({ base, variante = 'ok', k, className, ...resto }: Pro
         </span>
       ) : variante === 'censo' && k !== undefined ? (
         <span>
-          Base: {fmtInteiro(k)} de {fmtInteiro(base.n)} {base.unidade}
+          Base: {fmtInteiro(k)} de {fmtInteiro(base.n)} {unidadeDaAmostra(base.n, base.unidade)}
         </span>
       ) : (
         <span>
-          Base: {fmtInteiro(base.n)} {base.unidade}
+          Base: {fmtInteiro(base.n)} {unidadeDaAmostra(base.n, base.unidade)}
         </span>
       )}
       {janela && <span>· {janela}</span>}

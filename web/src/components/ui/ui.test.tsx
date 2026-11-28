@@ -75,7 +75,9 @@ describe('BadgeBase e AmostraInsuficiente', () => {
 
   it('sem filtros ativos explica que a classe é pequena mesmo sem filtros', () => {
     render(<AmostraInsuficiente n={3} />)
-    expect(screen.getByText(/poucos itens mesmo sem filtros/)).toBeInTheDocument()
+    expect(
+      screen.getByText(/Mesmo sem filtros, a amostra desta classe é pequena/),
+    ).toBeInTheDocument()
   })
 })
 
@@ -360,7 +362,9 @@ describe('AmostraInsuficiente: o porquê do aviso', () => {
   it('CA-13: explica por que poucos itens não publicam percentil, sem citar mínimo', () => {
     render(<AmostraInsuficiente n={12} oQue="Percentis" />)
     expect(
-      screen.getByText(/Percentis: ainda sem valor calculado; com tão poucos itens, mudaria muito/),
+      screen.getByText(
+        /Percentis: ainda sem valor calculado; com amostra tão pequena, mudaria muito/,
+      ),
     ).toBeInTheDocument()
     expect(screen.queryByText(/20|mínimo/)).toBeNull()
     expect(screen.queryByText(/P50|P85|P95/)).toBeNull()
