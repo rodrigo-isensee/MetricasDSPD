@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { POR_PAGINA_COLETAS, type Dominio } from '@metricas-dspd/contratos'
-import { Botao, Icone, TabelaDados } from '@/components/ui'
+import { Botao, Icone, TabelaDados, celula } from '@/components/ui'
 import { useHistoricoColetas } from '@/data'
 import { fmtDataHora, fmtInteiro } from '@/lib/formatar'
 import { ROTULO_RESULTADO, fmtDuracao } from './rotulos'
@@ -33,23 +33,28 @@ export function HistoricoColetas({ dominio }: { dominio: Dominio }) {
         <>
           <TabelaDados
             codigo={`HISTORICO-${dominio}`}
-            legenda="Histórico de coletas: data e hora, resultado, itens lidos e duração"
+            legenda="Histórico de coletas: data e hora, resultado, itens lidos e duração. A ordenação vale só para a página mostrada (a paginação é do servidor)"
+            semSeletorLinhas
             vazio="Nenhuma coleta registrada."
             colunas={[
-              { chave: 'data', titulo: 'Data e hora' },
-              { chave: 'resultado', titulo: 'Resultado' },
-              { chave: 'lidos', titulo: 'Itens lidos', alinhar: 'direita' },
-              { chave: 'duracao', titulo: 'Duração', alinhar: 'direita' },
+              { chave: 'data', titulo: 'Data e hora', ordenar: 'data' },
+              { chave: 'resultado', titulo: 'Resultado', ordenar: 'texto' },
+              { chave: 'lidos', titulo: 'Itens lidos', alinhar: 'direita', ordenar: 'numero' },
+              { chave: 'duracao', titulo: 'Duração', alinhar: 'direita', ordenar: 'numero' },
             ]}
             linhas={q.data.itens.map((e) => ({
-              data: fmtDataHora(e.inicio),
-              resultado: (
+              data: celula(fmtDataHora(e.inicio), e.inicio),
+              resultado: celula(
                 <span className="inline-flex items-center gap-1">
                   <Icone nome={ICONE[e.resultado]} /> {ROTULO_RESULTADO[e.resultado]}
-                </span>
+                </span>,
+                ROTULO_RESULTADO[e.resultado],
               ),
-              lidos: e.contagens ? fmtInteiro(e.contagens.lidos) : '—',
-              duracao: fmtDuracao(e.duracaoMs),
+              lidos: celula(
+                e.contagens ? fmtInteiro(e.contagens.lidos) : '—',
+                e.contagens?.lidos ?? null,
+              ),
+              duracao: celula(fmtDuracao(e.duracaoMs), e.duracaoMs),
             }))}
           />
           <nav
