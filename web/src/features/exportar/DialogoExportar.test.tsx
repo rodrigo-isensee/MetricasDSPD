@@ -65,7 +65,7 @@ describe('Exportar de um painel', () => {
     expect(previa).toHaveTextContent(`BusinessMap (${itens.length})`)
     expect(previa).toHaveTextContent('O sistema não compara equipes nem avalia pessoas.')
     await user.click(within(dlg).getByRole('button', { name: 'Gerar arquivo' }))
-    expect(gerar).toHaveBeenCalledWith(itens)
+    expect(gerar).toHaveBeenCalledWith(itens, 'operacional')
     const baixar = await within(dlg).findByRole('link', { name: 'Baixar' })
     expect(baixar).toHaveAttribute('href', URL_FALSA)
     expect(baixar).toHaveAttribute('download', 'metricas-dspd_fluxo-operacional_2026-10-10.pdf')
@@ -95,7 +95,7 @@ describe('Exportar de um painel', () => {
   it('o rodapé com a ação primária fica fora do corpo que rola e "Marcar todas" respeita o limite', async () => {
     const itens = itensDoNivel('operacional', [])
     const { user } = montar('personalizada', itens)
-    const dlg = await abrir(user, 'Exportação personalizada')
+    const dlg = await abrir(user, 'Exportar vários painéis')
     const gerarBtn = within(dlg).getByRole('button', { name: 'Gerar arquivo' })
     expect(within(dlg).getByTestId('exportar-corpo')).not.toContainElement(gerarBtn)
     expect(within(dlg).getByTestId('exportar-rodape')).toContainElement(gerarBtn)
@@ -236,9 +236,9 @@ describe('Exportação personalizada', () => {
 
   it('começa vazia, lista nível a nível e separa BusinessMap de Acelerato na prévia', async () => {
     const { gerar, user } = montar('personalizada', todos)
-    const dlg = await abrir(user, 'Exportação personalizada')
+    const dlg = await abrir(user, 'Exportar vários painéis')
     expect(
-      within(dlg).getByRole('heading', { name: 'Exportação personalizada' }),
+      within(dlg).getByRole('heading', { name: 'Exportar vários painéis' }),
     ).toBeInTheDocument()
     for (const nivel of ['Operacional', 'Tático', 'Operacional · Sustentação'])
       expect(within(dlg).getByRole('group', { name: nivel })).toBeInTheDocument()
@@ -266,7 +266,7 @@ describe('Exportação personalizada', () => {
 
   it('no limite de 12, as demais caixas ficam desabilitadas com a explicação', async () => {
     const { user } = montar('personalizada', todos)
-    const dlg = await abrir(user, 'Exportação personalizada')
+    const dlg = await abrir(user, 'Exportar vários painéis')
     const caixas = within(dlg).getAllByRole('checkbox')
     for (const c of caixas.slice(0, LIMITE_METRICAS)) await user.click(c)
     expect(within(dlg).getByText(/Limite de 12 métricas por arquivo/)).toBeInTheDocument()
@@ -301,6 +301,6 @@ describe('Visão geral', () => {
       'BusinessMap, depois Acelerato',
     )
     await user.click(within(dlg).getByRole('button', { name: 'Gerar arquivo' }))
-    expect(gerar).toHaveBeenCalledWith([])
+    expect(gerar).toHaveBeenCalledWith([], 'visao-geral')
   })
 })

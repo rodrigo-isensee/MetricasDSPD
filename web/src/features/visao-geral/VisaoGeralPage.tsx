@@ -388,7 +388,6 @@ export default function VisaoGeralPage() {
       />
       <div className="flex flex-wrap items-center gap-2" data-testid="barra-exportar">
         <BotaoExportar base="visao-geral" />
-        <BotaoExportar base="personalizada" />
       </div>
       {pronta && <AvisosDeContextoFontes dominios={['businessmap', 'acelerato']} />}
       {d && (
