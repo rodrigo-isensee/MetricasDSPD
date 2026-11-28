@@ -13,7 +13,7 @@ import {
   MOTIVO_S11_CONVERSAO_SEM_DADO_REAL,
   O12_INICIO_RESPONSABILIDADE,
   O26_DATA_DADO_REAL,
-  O26_INICIO_HISTORICO_RESPONSAVEIS,
+  O26_INICIO_HISTORICO_PASSAGENS,
 } from '@metricas-dspd/contratos'
 
 /** Frase genérica: usada quando o motivo do servidor não está no mapa (nunca se repete texto técnico na tela). */
@@ -61,7 +61,7 @@ const FRASE_DO_MOTIVO: ReadonlyMap<string, string> = new Map([
   [
     MOTIVO_O26_HISTORICO_RESPONSAVEIS,
     // K-583: frase do front com a demanda como sujeito; o texto do contrato fala de pessoa e só as datas são usadas.
-    `A base guarda as passagens de mão de cada demanda desde ${dataEmDiaMesAno(O26_INICIO_HISTORICO_RESPONSAVEIS)}; a métrica precisa de 12 semanas de histórico e passa a ter dado real a partir de ${dataEmDiaMesAno(O26_DATA_DADO_REAL)}.`,
+    `A base guarda as passagens de mão de cada demanda desde ${dataEmDiaMesAno(O26_INICIO_HISTORICO_PASSAGENS)}; a métrica precisa de 12 semanas de histórico e passa a ter dado real a partir de ${dataEmDiaMesAno(O26_DATA_DADO_REAL)}.`,
   ],
   [MOTIVO_S11_CONVERSAO_SEM_DADO_REAL, MOTIVO_S11_CONVERSAO_SEM_DADO_REAL],
 ])
