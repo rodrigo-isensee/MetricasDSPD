@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import type pg from 'pg';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { coletarCards, linhasDaColeta, VERSAO_COLETOR, type DepsColeta, type ModoColeta } from '../src/modulos/businessmap/coleta.js';
@@ -11,7 +14,19 @@ import { poolDe, url } from './pg/ctx.js';
 const d = describe.skipIf(!url);
 
 /**
- * K-573 (pedido 112, desenho 073-e9 §7, L4, testes (a) a (c) e A8): a retomada da releitura por campo novo e a consulta da lacuna do roteiro de homologação,
+ * A8 (K-888): a consulta da lacuna é lida do roteiro (docs/engineering/fluxo-homologacao.md, primeiro bloco sql depois de "Releitura por campo novo"),
+ * não copiada aqui; o roteiro e o teste não divergem. `dspd_bm` vira o esquema do caso; `menor` sai como texto para não depender do fuso.
+ */
+const SQL_LACUNA = ((): string => {
+  const doc = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'docs', 'engineering', 'fluxo-homologacao.md'), 'utf8');
+  const depois = doc.slice(doc.indexOf('Releitura por campo novo (K-234 L4)'));
+  const m = /```sql\n([\s\S]*?)```/.exec(depois);
+  if (m === null) throw new Error('consulta da lacuna não encontrada em docs/engineering/fluxo-homologacao.md');
+  return m[1]!.trim().replace(/;$/, '');
+})();
+
+/**
+ * K-573 (pedido 112, desenho 073-e9 §7, L4, testes (a) a (e) e A8): a retomada da releitura por campo novo e a consulta da lacuna do roteiro de homologação,
  * contra o SQL real (`ultimaCarga`, `conferirParametros`, `menorInicioCarga`) e a coleta de verdade; o BusinessMap é o servidor falso, só GET. Cada caso usa
  * o próprio conjunto de schemas, removido ao final.
  */
@@ -109,17 +124,35 @@ d('K-573: releitura por campo novo (retomada) e consulta da lacuna contra Postgr
     expect(paginas(m)).toEqual(['1', '2', '3']);
   }, 60_000);
 
+  it('(d) a releitura caiu com inicio_carga diferente do efetivo (o pedido --inicio é anterior ao menor): não retoma, relê da página 1 desde o efetivo (mutante M6)', async () => {
+    const E = await comCampoNovo();
+    await queda(E, { inicio_carga: '2025-03-01', releitura: true, dominio_sha256: await hashAtual(E) }); // caiu com o inicio de antes
+    const m = await montar(E);
+    const r = await coletarCards(m.deps, { tipo: 'carga_inicial', inicio: '2025-01-01' }); // efetivo = 2025-01-01, diferente do da queda
+    expect(r).toMatchObject({ estado: 'sucesso', releitura: true, retomada: false, inicioCarga: '2025-01-01' });
+    expect(paginas(m)).toEqual(['1', '2', '3']);
+    const arquivados = m.servidor.pedidos.filter((p) => p.caminho === '/cards' && p.consulta.get('state') === 'archived');
+    expect(arquivados.every((p) => p.consulta.get('archived_from') === '2025-01-01T00:00:00Z')).toBe(true);
+  }, 60_000);
+
+  it('(e) carga caída com o dominio_sha256 atual e o mesmo inicio, mas sem a marca releitura: não retoma (mutante M5)', async () => {
+    // M5 é quase equivalente na prática (hash igual ao atual implica execução anterior já em releitura, porque a base só avança em sucesso), mas a guarda
+    // é explícita e o caso a prende: sem `releitura: true` a carga lida não vale para a releitura, ainda que o hash e o inicio coincidam.
+    const E = await comCampoNovo();
+    await queda(E, { inicio_carga: '2025-03-01', dominio_sha256: await hashAtual(E) });
+    const m = await montar(E);
+    const r = await coletarCards(m.deps, incremental);
+    expect(r).toMatchObject({ estado: 'sucesso', releitura: true, retomada: false, inicioCarga: '2025-03-01' });
+    expect(paginas(m)).toEqual(['1', '2', '3']);
+  }, 60_000);
+
   describe('A8: a consulta da lacuna do roteiro (docs/engineering/fluxo-homologacao.md), contra o SQL real', () => {
     const lacuna = async (E: Esquemas): Promise<{ menor: string; lacuna_fechada: boolean }[]> => (await db.query<{ menor: string; lacuna_fechada: boolean }>(
-      `SELECT m.menor::text AS menor,
-              bool_or(c.finalizado_em >= timestamptz '2026-11-17 00:00:00-03'
-                      AND (c.parametros ->> 'inicio_carga')::date <= m.menor) AS lacuna_fechada
-         FROM ${E.bm}.ctl_coleta c,
-              (SELECT min((parametros ->> 'inicio_carga')::date) AS menor
-                 FROM ${E.bm}.ctl_coleta
-                WHERE tarefa = 'coleta_incremental' AND status = 'sucesso' AND parametros ->> 'tipo' = 'carga_inicial') m
-        WHERE c.tarefa = 'coleta_incremental' AND c.status = 'sucesso' AND c.parametros ->> 'tipo' = 'carga_inicial'
-        GROUP BY m.menor`)).rows;
+      `SELECT menor::text AS menor, lacuna_fechada FROM (${SQL_LACUNA.replaceAll('dspd_bm.', `${E.bm}.`)}) roteiro`)).rows;
+    it('o roteiro traz a consulta com o esquema dspd_bm (a troca pelo esquema do caso vale)', () => {
+      expect(SQL_LACUNA).toContain('dspd_bm.ctl_coleta');
+      expect(SQL_LACUNA.replaceAll('dspd_bm.', 'x.')).not.toContain('dspd_bm');
+    });
     const carga = (E: Esquemas, terminouEm: string, inicio: string, status = 'sucesso'): Promise<unknown> =>
       sql(`INSERT INTO ${E.bm}.ctl_coleta (tarefa, iniciado_em, finalizado_em, status, versao_coletor, parametros) VALUES ('coleta_incremental', $1::timestamptz, $1::timestamptz, $3, 'teste-k573', $2::jsonb)`,
         [terminouEm, JSON.stringify({ tipo: 'carga_inicial', inicio_carga: inicio }), status]);
