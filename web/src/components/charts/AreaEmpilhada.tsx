@@ -21,7 +21,6 @@ import type { PontoSerie } from './SerieLinhas'
 import {
   EIXO,
   rotuloEixoY,
-  PADROES,
   corNaPosicao,
   corSerie,
   preenchimento,
@@ -77,7 +76,7 @@ export function AreaEmpilhada({
   const cfg = series.map((s, i) => ({
     ...s,
     cor: s.cor ?? corNaPosicao(i),
-    padrao: s.padrao ?? (PADROES[(i + 1) % PADROES.length] as Padrao),
+    padrao: s.padrao ?? 'liso',
   }))
   const { escondidas, alternar, mostrarTodas } = useEtapasVisiveis(
     etapasMarcaveis?.armazem ?? '',
