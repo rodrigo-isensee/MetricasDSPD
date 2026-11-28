@@ -654,6 +654,49 @@ describe('T7 fluxo de frentes', () => {
   })
 })
 
+describe('T7 frentes pelo projetoId (K-674)', () => {
+  const doisAlfa = (idades: unknown[]) => ({
+    ...t7(27),
+    porProjeto: [
+      { projetoId: 'p1', projeto: 'Alfa', abertas: 3 },
+      { projetoId: 'p2', projeto: 'Alfa', abertas: 2 },
+    ],
+    idades,
+  })
+  const frente = (cardId: string, projetoId?: string) => ({
+    cardId,
+    titulo: `Frente ${cardId}`,
+    projeto: 'Alfa',
+    ...(projetoId ? { projetoId } : {}),
+    idadeDiasUteis: 5,
+    situacao: 'dentro' as const,
+  })
+  const colunaDe = async (titulo: string) => {
+    const el = await cartao('T7')
+    const ver = within(el).queryByRole('button', { name: 'Ver como tabela' })
+    if (ver) await userEvent.click(ver)
+    const tabela = await within(el).findByRole('table', {
+      name: /Idade das frentes abertas por projeto/,
+    })
+    const linha = (await within(tabela).findAllByRole('row')).find((l) =>
+      l.textContent.includes(titulo),
+    )
+    return within(linha as HTMLElement).getAllByRole('cell')[0]?.textContent
+  }
+  it('dois projetos de mesmo título: a frente vai à coluna do seu projetoId', async () => {
+    renderizarApp(
+      '/tatico',
+      new FonteFixa({ T7: doisAlfa([frente('c1', 'p1'), frente('c2', 'p2')]) }),
+    )
+    await waitFor(async () => expect(await colunaDe('Frente c2')).toBe('Alfa (p2)'))
+    expect(await colunaDe('Frente c1')).toBe('Alfa (p1)')
+  })
+  it('frente sem projetoId mantém o comportamento antigo (pelo título)', async () => {
+    renderizarApp('/tatico', new FonteFixa({ T7: doisAlfa([frente('c3')]) }))
+    await waitFor(async () => expect(await colunaDe('Frente c3')).toBe('Alfa (p1)'))
+  })
+})
+
 const t9 = {
   ...COMUM,
   projetosComEscopoCrescido: 1,
