@@ -137,6 +137,20 @@ const MULT_TIPO: Record<TipoFixo, number> = {
   Habilitador: 1.6,
 }
 
+/**
+ * K-623b: escolhe, pelo número do card e sem sortear, uma etapa da fase entre as etapas dadas; sem fase ou sem etapa nessa fase, null.
+ * Pura e exportada para o teste cobrir o caso de fase sem etapa.
+ */
+export function etapaDaFase(
+  etapas: readonly EtapaDeteccao[],
+  fase: FaseDeteccao | undefined,
+  n: number,
+): EtapaDeteccao | null {
+  if (!fase) return null
+  const doFase = etapas.filter((e) => FASE_DA_ETAPA[e] === fase)
+  return doFase[n % doFase.length] ?? null
+}
+
 export function gerarBaseBusinessMap(
   cfg: ConfigMock,
   opcoes: { tambem?: boolean; omitir?: readonly PassoTambem[] } = {},
@@ -413,11 +427,8 @@ export function gerarBaseBusinessMap(
    * K-623b: etapa fictícia do bug, sempre da fase dele (o bug de Produção cai só em etapa de Produção, como o pai já entregue), escolhida pelo
    * número do card e sem sortear: sortear mudaria a sequência do gerador e, com ela, todo o mock.
    */
-  const etapaDoBug = (fase: FaseDeteccao | undefined, n: number): EtapaDeteccao | null => {
-    if (!fase) return null
-    const doFase = ETAPAS_DETECCAO.filter((e) => FASE_DA_ETAPA[e] === fase)
-    return doFase[n % doFase.length] ?? null
-  }
+  const etapaDoBug = (fase: FaseDeteccao | undefined, n: number): EtapaDeteccao | null =>
+    etapaDaFase(ETAPAS_DETECCAO, fase, n)
   function criarStory(o: OpcStory): DimCard {
     const { r } = o
     const rapido = o.tipo === 'Incidente' || o.tipo === 'Requisição'
