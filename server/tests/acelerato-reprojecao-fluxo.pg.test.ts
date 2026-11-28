@@ -59,7 +59,7 @@ d('reprojeção do fluxo (D2) dos chamados já projetados (pg)', () => {
     await coletarAcelerato({
       pool: coletor, config: CONFIG, tls: TLS, S: E, agora: () => new Date('2026-10-30T12:00:00Z'), log, cliente: { conectar: criarMysqlFalso(tabela).conectar }, dormir: () => Promise.resolve(),
     }, 'releitura');
-    await projetarAcelerato(coletor, E, () => new Date('2026-10-30T12:00:00Z'));
+    await projetarAcelerato(coletor, E, () => new Date('2026-10-30T12:00:00Z'), 'producao');
     // Estado de antes da D2: os chamados já projetados com fluxo nulo, menos o 404, que já tem um valor (de outra origem) que não pode mudar.
     await dono.query(`UPDATE ${E.ac}.dim_chamado SET fluxo = NULL WHERE chamado_id <> '404'`);
     await dono.query(`UPDATE ${E.ac}.dim_chamado SET fluxo = 'Fluxo Anterior' WHERE chamado_id = '404'`);

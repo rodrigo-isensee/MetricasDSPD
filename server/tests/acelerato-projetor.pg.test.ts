@@ -43,7 +43,7 @@ d('projetor do Acelerato (pg)', () => {
 
   it('projeta pelo papel do coletor: dim_chamado (DELETE e INSERT), versões só INSERT, fato_etapa_chamado e o controle da projeção (UPDATE)', async () => {
     await coletar();
-    const r = await projetarAcelerato(coletor, E, agora);
+    const r = await projetarAcelerato(coletor, E, agora, 'producao');
     expect(r).toMatchObject({ versoes: 3, chamados: 3 });
     expect(r.coletaId).not.toBeNull();
     expect(await n('dim_chamado')).toBe(3);
@@ -57,11 +57,11 @@ d('projetor do Acelerato (pg)', () => {
   });
 
   it('sem versão nova nada é gravado; com versão nova a vigente é apagada e refeita e a história permanece', async () => {
-    expect(await projetarAcelerato(coletor, E, agora)).toMatchObject({ coletaId: null, versoes: 0 });
+    expect(await projetarAcelerato(coletor, E, agora, 'producao')).toMatchObject({ coletaId: null, versoes: 0 });
     expect(await n('ctl_coleta', "tarefa = 'projecao'")).toBe(1);
     relogio = new Date('2026-10-30T13:00:00Z'); // a versão nova nasce em outro instante (chave: chamado, vigente_de)
     await coletar([linha({ ticket_key: 81, status: 'Aguardando atribuicao' }), tabela[1]!, tabela[2]!]);
-    const r = await projetarAcelerato(coletor, E, agora);
+    const r = await projetarAcelerato(coletor, E, agora, 'producao');
     expect(r).toMatchObject({ versoes: 1, chamados: 1 });
     expect(await n('dim_chamado')).toBe(3);
     expect(await n('dim_chamado_versao')).toBe(4);
@@ -88,7 +88,7 @@ d('projetor do Acelerato (pg)', () => {
     };
     relogio = new Date('2026-10-30T14:00:00Z');
     await coletar([...tabela, nova(84)]);
-    await projetarAcelerato(coletor, E, agora);
+    await projetarAcelerato(coletor, E, agora, 'producao');
     const em8 = await intervaloDe('84');
     expect(horasUteisEntre(em8.e, em8.s, CALENDARIO_PADRAO)).toBeCloseTo(16, 6);
 
@@ -97,7 +97,7 @@ d('projetor do Acelerato (pg)', () => {
        VALUES ('2026-10-30', 'acelerato', 'teste', 'teste', '099:D-7-528', now())`);
     relogio = new Date('2026-10-30T15:00:00Z');
     await coletar([...tabela, nova(84), nova(85)]);
-    await projetarAcelerato(coletor, E, agora);
+    await projetarAcelerato(coletor, E, agora, 'producao');
     const em848 = await intervaloDe('85');
     expect(horasUteisEntre(em848.e, em848.s, acelerato.CALENDARIO_SUSTENTACAO_PADRAO)).toBeCloseTo(16, 6);
     expect(em848.e).not.toBe(em8.e);

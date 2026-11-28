@@ -153,7 +153,7 @@ async function projetarLote(
  * Projeta o que ainda não foi projetado, numa transação. Sem novidade: nada é gravado e `coletaId` é `null`. O corte por `stg_sk` entre
  * lotes só evita reler o lote anterior; quem decide o que falta é o `NOT EXISTS`.
  */
-export async function projetarAcelerato(pool: PoolLike, S: Esquemas, agora: () => Date, ambiente: AmbienteColeta = 'producao'): Promise<ResultadoProjecao> {
+export async function projetarAcelerato(pool: PoolLike, S: Esquemas, agora: () => Date, ambiente: AmbienteColeta): Promise<ResultadoProjecao> {
   return emTransacao(pool, async (db) => {
     await exigirEsquemaSemSeed(db, S);
     if (!(await haPendentes(db, S))) return { coletaId: null, versoes: 0, chamados: 0, etapas: 0, semIntervalo: 0, contagens: {} };

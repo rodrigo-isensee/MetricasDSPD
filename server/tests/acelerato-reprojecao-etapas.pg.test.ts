@@ -74,7 +74,7 @@ d('reprojeção das etapas D-7 em 8 h 48 (pg)', () => {
     await coletarAcelerato({
       pool: coletor, config: CONFIG, tls: TLS, S: E, agora: () => new Date('2026-10-30T12:00:00Z'), log, cliente: { conectar: criarMysqlFalso(tabela).conectar }, dormir: () => Promise.resolve(),
     }, 'releitura');
-    await projetarAcelerato(coletor, E, () => new Date('2026-10-30T12:00:00Z'));
+    await projetarAcelerato(coletor, E, () => new Date('2026-10-30T12:00:00Z'), 'producao');
   });
   afterAll(async () => {
     await coletor.end();

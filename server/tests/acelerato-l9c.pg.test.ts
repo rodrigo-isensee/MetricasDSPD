@@ -84,7 +84,7 @@ d('L9-c (pg): previsao_retorno booleano e projeção da F3', () => {
     for (const [codigo, ordem] of [['10', 0], ['20', 1]] as const)
       await dono.query(`INSERT INTO ${E.ac}.ref_dominio (campo, codigo, vigente_de, rotulo, ordem) VALUES ('etapa_fluxo', $1, '2026-01-01', $2, $3)`, [codigo, `Etapa ${codigo}`, ordem]);
     await coletar([linha({ ticket_key: 91, campos_personalizados_etapa: '[]' })]);
-    await projetarAcelerato(coletor, E, () => relogio);
+    await projetarAcelerato(coletor, E, () => relogio, 'producao');
     const vazia = (await dono.query(`SELECT * FROM ${E.ac}.dim_chamado WHERE chamado_id = '91'`)).rows[0];
     expect(vazia).toMatchObject({ motivo_escalacao: null, previsao_retorno: false, justificativa_informada: false, prioridade_ajustada_manualmente: false });
 
@@ -97,7 +97,7 @@ d('L9-c (pg): previsao_retorno booleano e projeção da F3', () => {
       { nome: 'Prioridade ajustada manualmente?', tipo: 'lista', valor: 'SIM' },
       { nome: 'Se a prioridade foi ajustada, justifique:', tipo: 'texto', valor: 'TEXTO-LIVRE-L9C' }, { nome: 'Previsão de retorno:', tipo: 'data', valor: '2026-12-01' },
     ])]);
-    await projetarAcelerato(coletor, E, () => relogio);
+    await projetarAcelerato(coletor, E, () => relogio, 'producao');
     expect((await dono.query(`SELECT * FROM ${E.ac}.dim_chamado WHERE chamado_id = '91'`)).rows[0]).toMatchObject({
       motivo_escalacao: 'Alfa', motivo_encerramento: 'Beta', avaliacao_problema: 'Beta', motivo_pendencia_atual: 'Alfa',
       prioridade_ajustada_manualmente: true, justificativa_informada: true, previsao_retorno: true,
@@ -126,7 +126,7 @@ d('L9-c (pg): previsao_retorno booleano e projeção da F3', () => {
     relogio = new Date('2026-11-05T12:00:00Z');
     const mesmo = [{ nome: 'Motivo de Encerramento', tipo: 'lista', valor: 'Beta', kanbanStatusKey: 20 }, { nome: 'Motivo de Encerramento', tipo: 'lista', valor: 'Alfa', kanbanStatusKey: 10 }];
     await coletar([etapa(mesmo)], true); // a lista mudou: a coleta pede o reconhecimento da mudança de critério (CA-8)
-    await projetarAcelerato(coletor, E, () => relogio);
+    await projetarAcelerato(coletor, E, () => relogio, 'producao');
     expect((await dono.query(`SELECT motivo_encerramento FROM ${E.ac}.dim_chamado WHERE chamado_id = '91'`)).rows[0].motivo_encerramento).toBe('Alfa');
     const depois = await versoes();
     expect(depois).toHaveLength(antes.length + 1);
