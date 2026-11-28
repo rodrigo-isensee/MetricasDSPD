@@ -1,17 +1,31 @@
 import { useId } from 'react'
-import { corSerie, idPadrao, uidSvg, type CorGrafico, type Padrao } from './tema'
+import {
+  bordaDoPapel,
+  corDoPapel,
+  corSerie,
+  idPadrao,
+  uidSvg,
+  type CorGrafico,
+  type Padrao,
+  type PapelSerie,
+} from './tema'
 
 export interface ItemLegenda {
   rotulo: string
   cor: CorGrafico
   padrao?: Padrao
+  /** Estado: `neutra` (sem problema, com contorno) ou `alerta` (problema). O rótulo é o nome do estado, nunca só "Problema". */
+  papel?: PapelSerie
   /** Linhas: tracejado ajuda a distinguir (P50 sólido, P85 tracejado...). */
   traco?: 'solido' | 'tracejado' | 'pontilhado'
 }
 
-/** Amostra da faixa (cor + padrão ou traço): compartilhada pela legenda e pela legenda marcável. */
+/** Amostra da faixa (cor sólida ou traço; textura só `listras` e `cruzado`): compartilhada pela legenda e pela legenda marcável. */
 export function Amostra({ item: i }: { item: ItemLegenda }) {
   const uid = uidSvg(useId())
+  // Qualquer outro padrão (inclusive `pontos` e `hachura`, que saem na L5b) desenha amostra sólida.
+  const textura = i.padrao === 'listras' || i.padrao === 'cruzado' ? i.padrao : null
+  const cor = i.papel ? corDoPapel(i.papel) : corSerie(i.cor)
   return (
     <svg width={22} height={12} aria-hidden="true" focusable="false">
       {i.traco ? (
@@ -20,7 +34,7 @@ export function Amostra({ item: i }: { item: ItemLegenda }) {
           x2={21}
           y1={6}
           y2={6}
-          stroke={corSerie(i.cor)}
+          stroke={cor}
           strokeWidth={2.5}
           strokeDasharray={
             i.traco === 'tracejado' ? '6 3' : i.traco === 'pontilhado' ? '1.5 3' : undefined
@@ -28,23 +42,24 @@ export function Amostra({ item: i }: { item: ItemLegenda }) {
         />
       ) : (
         <>
-          <defs>
-            <pattern
-              id={`lg-${idPadrao(i.padrao ?? 'liso', i.cor, uid)}`}
-              patternUnits="userSpaceOnUse"
-              width={8}
-              height={8}
-            >
-              <rect width={8} height={8} fill="var(--superficie)" />
-              {(i.padrao === 'listras' || i.padrao === 'hachura') && (
-                <path d="M-1 9l10-10M-1 5l6-6M3 9l6-6" stroke={corSerie(i.cor)} strokeWidth={2} />
-              )}
-              {i.padrao === 'pontos' && <circle cx={4} cy={4} r={1.8} fill={corSerie(i.cor)} />}
-              {i.padrao === 'cruzado' && (
-                <path d="M0 0l8 8M8 0l-8 8" stroke={corSerie(i.cor)} strokeWidth={1.5} />
-              )}
-            </pattern>
-          </defs>
+          {textura && (
+            <defs>
+              <pattern
+                id={`lg-${idPadrao(textura, i.cor, uid)}`}
+                patternUnits="userSpaceOnUse"
+                width={8}
+                height={8}
+              >
+                <rect width={8} height={8} fill="var(--superficie)" />
+                {textura === 'listras' && (
+                  <path d="M-1 9l10-10M-1 5l6-6M3 9l6-6" stroke={cor} strokeWidth={2} />
+                )}
+                {textura === 'cruzado' && (
+                  <path d="M0 0l8 8M8 0l-8 8" stroke={cor} strokeWidth={1.5} />
+                )}
+              </pattern>
+            </defs>
+          )}
           <rect
             x={1}
             y={1}
@@ -52,13 +67,13 @@ export function Amostra({ item: i }: { item: ItemLegenda }) {
             height={10}
             rx={2}
             fill={
-              !i.padrao || i.padrao === 'liso'
-                ? corSerie(i.cor)
-                : i.padrao === 'contorno'
-                  ? 'none'
-                  : `url(#lg-${idPadrao(i.padrao, i.cor, uid)})`
+              i.padrao === 'contorno'
+                ? 'none'
+                : textura
+                  ? `url(#lg-${idPadrao(textura, i.cor, uid)})`
+                  : cor
             }
-            stroke={corSerie(i.cor)}
+            stroke={bordaDoPapel(i.papel) ?? cor}
             strokeWidth={1.5}
           />
         </>
@@ -67,7 +82,7 @@ export function Amostra({ item: i }: { item: ItemLegenda }) {
   )
 }
 
-/** Legenda em HTML (texto + amostra com o mesmo padrão do gráfico): cor nunca é o único canal. */
+/** Legenda em HTML (texto + amostra sólida, ou textura só em andamento e acima do limite): cor nunca é o único canal. */
 export function Legenda({ itens }: { itens: readonly ItemLegenda[] }) {
   return (
     <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-texto-2" aria-label="Legenda">

@@ -31,7 +31,8 @@ import {
 import { NO_GRAFICO, planejar } from './planejarBarras'
 import {
   EIXO,
-  PADROES,
+  bordaDoPapel,
+  corDoPapel,
   rotuloEixoY,
   corNaPosicao,
   corSerie,
@@ -39,6 +40,7 @@ import {
   uidSvg,
   type CorGrafico,
   type Padrao,
+  type PapelSerie,
 } from './tema'
 import { TooltipTema } from './TooltipTema'
 
@@ -47,7 +49,13 @@ export interface SerieBarra {
   rotulo: string
   cor?: CorGrafico
   padrao?: Padrao
+  /** Estado: `neutra` (sem problema: `--serie-neutra` com contorno de 1,5 px) ou `alerta` (problema: `--serie-alerta`). Ignora `cor`. */
+  papel?: PapelSerie
 }
+
+/** Cor do contorno de uma série: a do papel (neutra, alerta) ou a da paleta. */
+const corDaSerie = (s: { cor: CorGrafico; papel?: PapelSerie }, cor: CorGrafico = s.cor): string =>
+  s.papel ? corDoPapel(s.papel) : corSerie(cor)
 
 export interface CategoriaBarra {
   rotulo: string
@@ -382,16 +390,14 @@ export function Barras({
   // Série sem nenhum valor em nenhuma categoria não entra: nem na legenda, nem na tabela, nem no desenho.
   // Cor e padrão presos à posição da série na lista completa recebida (antes do filtro): quando uma série some,
   // as demais mantêm cor e padrão (K-366).
-  const semPadrao = series.filter((s) => !s.padrao).length
   const empilha = modo !== 'agrupado'
-  // Barras empilhadas: cor sólida distinta por categoria, sem hachura nem textura (pedido 113, E13.1).
+  // Toda série é sólida, empilhada ou não: nenhuma recebe textura automática (K-605 L5a, critério 98 pela legenda,
+  // rótulo, dica e tabela). Textura só vem de quem a pede: listras (em andamento) e cruzado (acima do limite).
   const cfg = series
     .map((s, i) => ({
       ...s,
       cor: s.cor ?? corNaPosicao(i),
-      padrao: empilha
-        ? 'liso'
-        : (s.padrao ?? (semPadrao >= 2 ? (PADROES[i % PADROES.length] as Padrao) : 'liso')),
+      padrao: empilha ? 'liso' : (s.padrao ?? 'liso'),
     }))
     .filter((s) => categorias.some((c) => c.valores[s.chave] != null))
   // Dica e tabela das empilhadas trazem o total da coluna primeiro: soma dos valores recebidos, sem métrica nova.
@@ -506,8 +512,10 @@ export function Barras({
     rotulo: s.rotulo,
     cor: s.cor,
     padrao: s.padrao,
+    ...(s.papel ? { papel: s.papel } : {}),
   }))
-  if (faixa) legenda.push({ rotulo: faixa.rotulo, cor: 7, padrao: 'pontos' })
+  // Faixa mín a máx: tinta clara neutra com borda, sem textura (a amostra sólida neutra a representa).
+  if (faixa) legenda.push({ rotulo: faixa.rotulo, cor: 7, papel: 'neutra' })
   for (const r of referencias)
     legenda.push({ rotulo: r.rotulo, cor: 7, traco: r.traco ?? 'tracejado' })
   const marcas = horizontal
@@ -728,11 +736,11 @@ export function Barras({
               {...(horizontal
                 ? { x1: faixa.min, x2: faixa.max }
                 : { y1: faixa.min, y2: faixa.max, yAxisId: 'esq' })}
-              fill="var(--serie-7)"
-              fillOpacity={0.14}
-              stroke="var(--serie-7)"
-              strokeOpacity={0.5}
-              strokeDasharray="2 3"
+              fill="var(--serie-neutra)"
+              fillOpacity={0.6}
+              stroke="var(--serie-neutra-borda)"
+              strokeWidth={1}
+              strokeDasharray="4 3"
               ifOverflow="extendDomain"
             />
           )}
@@ -780,9 +788,11 @@ export function Barras({
               name={s.rotulo}
               {...(horizontal ? {} : { yAxisId: 'esq' })}
               {...(empilha ? { stackId: 'pilha' } : {})}
-              fill={preenchimento(s.padrao, s.cor, uid)}
-              stroke={empilha ? 'var(--superficie)' : corSerie(s.cor)}
-              strokeWidth={empilha ? 2 : s.padrao === 'contorno' ? 2 : 1}
+              fill={preenchimento(s.padrao, s.cor, uid, s.papel)}
+              stroke={bordaDoPapel(s.papel) ?? (empilha ? 'var(--superficie)' : corDaSerie(s))}
+              strokeWidth={
+                s.papel === 'neutra' ? 1.5 : empilha ? 2 : s.padrao === 'contorno' ? 2 : 1
+              }
               isAnimationActive={false}
             >
               {dados.map((d, i) => {
@@ -795,10 +805,30 @@ export function Barras({
                     fill={
                       d.__andamento || d.__cauda
                         ? preenchimento('listras', cor, uid)
-                        : preenchimento(neutro ? 'liso' : s.padrao, cor, uid)
+                        : preenchimento(
+                            neutro ? 'liso' : s.padrao,
+                            cor,
+                            uid,
+                            neutro ? undefined : s.papel,
+                          )
                     }
-                    stroke={empilha ? 'var(--superficie)' : corSerie(cor)}
-                    strokeWidth={empilha ? 2 : s.padrao === 'contorno' ? 2 : 1}
+                    stroke={
+                      neutro
+                        ? empilha
+                          ? 'var(--superficie)'
+                          : corSerie(cor)
+                        : (bordaDoPapel(s.papel) ??
+                          (empilha ? 'var(--superficie)' : corDaSerie(s, cor)))
+                    }
+                    strokeWidth={
+                      s.papel === 'neutra' && !neutro
+                        ? 1.5
+                        : empilha
+                          ? 2
+                          : s.padrao === 'contorno'
+                            ? 2
+                            : 1
+                    }
                     {...(comTotal && noGrafico[i] && !semValor(noGrafico[i])
                       ? {
                           role: 'img',

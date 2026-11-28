@@ -34,6 +34,10 @@
   --serie-8: #8c564b;
   --serie-9: #00829a;
   --serie-10: #5f7f1f;
+  /* Estado em gráfico (K-605 L5a): neutra = sem problema (sempre com a borda); alerta = problema. Nunca para tipo. */
+  --serie-neutra: #cfd5e0;
+  --serie-neutra-borda: #6b7488;
+  --serie-alerta: #b42318;
   /* Régua de percentis (decisão 26a): uma cor fixa por nível em todo o sistema; sempre junto do nome e do traço. */
   --regua-p50: #00695c;
   --regua-p85: #9a4a00;
@@ -87,6 +91,9 @@
   --serie-8: #c98b5a;
   --serie-9: #5fd0e0;
   --serie-10: #a3d65c;
+  --serie-neutra: #3b4457;
+  --serie-neutra-borda: #8590a6;
+  --serie-alerta: #ff8a80;
   --regua-p50: #4fd1b5;
   --regua-p85: #ffb15c;
   --regua-p95: #ff8fab;

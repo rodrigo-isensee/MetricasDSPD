@@ -206,7 +206,7 @@ describe('Legenda', () => {
     )
     expect(screen.getAllByRole('listitem')).toHaveLength(8)
     expect(container.querySelectorAll('line')).toHaveLength(3)
-    expect(container.querySelectorAll('pattern')).toHaveLength(5)
+    expect(container.querySelectorAll('pattern')).toHaveLength(2)
   })
 })
 
