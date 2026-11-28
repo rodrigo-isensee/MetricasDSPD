@@ -107,7 +107,7 @@ describe('barra dos dois modos (K-600 L5b)', () => {
     expect(status).toHaveTextContent('Modo Por projeto. Filtros removidos: Equipe Portal.')
     await userEvent.click(within(status).getByRole('button', { name: 'Desfazer' }))
     expect(busca(r)).toBe('?modo=equipe&equipe=portal&tipo=7')
-    expect(screen.queryByTestId('status-troca-modo')).toBeNull()
+    expect(screen.getByTestId('status-troca-modo')).toBeEmptyDOMElement()
   })
 
   it('o aviso da troca some na próxima ação da pessoa e não existe sem filtro removido além do modo', async () => {
@@ -117,7 +117,7 @@ describe('barra dos dois modos (K-600 L5b)', () => {
       /^Modo Por setor e equipe\.\s*Desfazer$/,
     )
     await userEvent.click(screen.getByRole('checkbox', { name: 'Ocultar possíveis erros' }))
-    await waitFor(() => expect(screen.queryByTestId('status-troca-modo')).toBeNull())
+    await waitFor(() => expect(screen.getByTestId('status-troca-modo')).toBeEmptyDOMElement())
   })
 
   it('CA-8 e CA-9: "Limpar filtros" mantém o modo e o modo não é chip nem entra em "Filtros (n)"', async () => {
@@ -137,7 +137,7 @@ describe('barra dos dois modos (K-600 L5b)', () => {
     expect(screen.queryByTestId('filtros-invalidos')).toBeNull()
     await userEvent.click(within(faixa).getByRole('button', { name: /^Ver por projeto/ }))
     expect(busca(r)).toBe('?projeto=1042&modo=projeto')
-    expect(screen.queryByTestId('faixa-link-antigo')).toBeNull()
+    expect(screen.getByTestId('faixa-link-antigo')).toBeEmptyDOMElement()
     expect(await screen.findByTestId('status-troca-modo')).toHaveTextContent('Equipe Portal')
   })
 
@@ -145,14 +145,14 @@ describe('barra dos dois modos (K-600 L5b)', () => {
     const r = await aba('/x?projeto=1042&equipe=portal')
     await userEvent.click(screen.getByRole('button', { name: 'Entendi' }))
     expect(busca(r)).toBe('?equipe=portal&modo=equipe')
-    expect(screen.queryByTestId('faixa-link-antigo')).toBeNull()
-    expect(screen.queryByTestId('status-troca-modo')).toBeNull()
+    expect(screen.getByTestId('faixa-link-antigo')).toBeEmptyDOMElement()
+    expect(screen.getByTestId('status-troca-modo')).toBeEmptyDOMElement()
   })
 
   it('CA-12 e CA-13: link só com um modo não tem faixa; com modo e filtro do outro, o aviso nomeia o filtro', async () => {
     await aba('/x?projeto=1042')
     expect(screen.getByRole('radio', { name: 'Por projeto' })).toBeChecked()
-    expect(screen.queryByTestId('faixa-link-antigo')).toBeNull()
+    expect(screen.getByTestId('faixa-link-antigo')).toBeEmptyDOMElement()
     expect(screen.queryByTestId('filtros-invalidos')).toBeNull()
     cleanup()
     await aba('/x?modo=projeto&equipe=portal')
@@ -160,7 +160,7 @@ describe('barra dos dois modos (K-600 L5b)', () => {
     cleanup()
     // Modo explícito com projeto não é link antigo: sem faixa, só o aviso genérico com o rótulo.
     await aba('/x?modo=equipe&projeto=1042')
-    expect(screen.queryByTestId('faixa-link-antigo')).toBeNull()
+    expect(screen.getByTestId('faixa-link-antigo')).toBeEmptyDOMElement()
     expect(screen.getByTestId('filtros-invalidos')).toHaveTextContent('Projeto')
   })
 
