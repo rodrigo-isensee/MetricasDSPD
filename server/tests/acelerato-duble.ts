@@ -38,6 +38,19 @@ export const LISTAS_BANCO = [
   { campo: 'natureza_prefixo', codigo: 'SSSC - Requisicao', rotulo: 'requisicao' },
 ];
 
+/**
+ * K-235 (review A1): o dublê de `ref_dominio` respeita os campos pedidos, como o banco: lista literal `campo IN ('a', 'b')` no texto, ou o
+ * parâmetro `campo IN ($1, ...)`, `campo = ANY($1)`, `campo = $1`. Sem filtro por campo no texto, devolve tudo.
+ */
+export function filtrarPorCampos<T extends object>(linhas: readonly T[], texto: string, valores: readonly unknown[]): T[] {
+  const literal = texto.match(/campo IN \(((?:'[^']*'(?:,\s*)?)+)\)/);
+  if (literal) { const campos = new Set([...literal[1]!.matchAll(/'([^']*)'/g)].map((m) => m[1]!)); return linhas.filter((l) => campos.has((l as { campo?: string }).campo ?? '')); }
+  const lista = texto.includes('campo IN (') || texto.includes('campo = ANY(') || texto.includes('campo = $1');
+  if (!lista) return [...linhas];
+  const campos = new Set(valores.flatMap((x) => (Array.isArray(x) ? x : [x])).filter((x): x is string => typeof x === 'string'));
+  return linhas.filter((l) => campos.has((l as { campo?: string }).campo ?? ''));
+}
+
 const chaveData = (l: LinhaMysql): string => String(l.data_atualizacao);
 const numerosDe = (sql: string): number[] => [...sql.matchAll(/IN \(([?, ]+)\)/g)].map((m) => m[1]!.split('?').length - 1);
 
@@ -180,7 +193,7 @@ export function criarBancoMemoria(opcoes: { listas?: Linha[]; vigencias?: (campo
     if (t.includes('pg_advisory_unlock')) return [];
     // E10, Lote 2: vigências novas de um grupo de lista e se há versão `056:ref-dominio:` na data (padrão: uma vigência com versão, como o ac:ref-sync deixa).
     if (t.includes('.ref_versao_criterio')) return (opcoes.vigencias ?? (() => [{ tem_versao: true }]))(v[0] as string[], v[1] as string);
-    if (t.includes('.ref_dominio')) return opcoes.listas ?? LISTAS_BANCO;
+    if (t.includes('.ref_dominio')) return filtrarPorCampos(opcoes.listas ?? LISTAS_BANCO, t, v);
     if (t.startsWith('SELECT parametros')) {
       // K-593: espelha o filtro de `ultimoSucesso` da produção (só se o texto da consulta o trouxer): ignora o reconhecimento automático da homologação.
       const semAutomatico = t.includes('automatico-homologacao');

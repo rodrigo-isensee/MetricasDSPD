@@ -26,7 +26,7 @@ export type ListasLidas = { listas: ListasRecorte; linhas: LinhaDominio[] };
 export async function carregarListasLidas(db: Consultavel, S: Esquemas): Promise<ListasLidas> {
   const r = await db.query<LinhaDominio>(
     `SELECT campo, codigo, rotulo FROM ${S.ac}.ref_dominio
-      WHERE vigente_ate IS NULL AND campo IN ('tipo_recorte', 'organizacao_recorte', 'equipe', 'etapa', 'prioridade', 'categoria', 'descricao_workflow')
+      WHERE vigente_ate IS NULL AND campo IN ('tipo_recorte', 'organizacao_recorte', 'equipe', 'etapa', 'prioridade', 'categoria', 'descricao_workflow', 'natureza_prefixo')
       ORDER BY campo, ordem, codigo`);
   const vocabulario = (campo: string): Set<string> =>
     new Set(r.rows.filter((x) => x.campo === campo).flatMap((x) => [x.codigo, x.rotulo]));
