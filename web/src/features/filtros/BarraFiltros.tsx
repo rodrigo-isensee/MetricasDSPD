@@ -369,7 +369,11 @@ export function BarraFiltros({
           <Icone nome="info" className="size-4" />
           {listaE(uso.guardadosNaoAplicaveis)}{' '}
           {uso.guardadosNaoAplicaveis.length > 1 ? 'não se aplicam' : 'não se aplica'} ao nível
-          estratégico.{' '}
+          estratégico
+          {uso.guardadosNaoAplicaveis.length === 1 && uso.periodoGuardadoNaoAplicavel
+            ? ', que mostra 6 ou 12 meses'
+            : ''}
+          .{' '}
           {uso.guardadosNaoAplicaveis.length > 1
             ? 'Seus filtros foram guardados e voltam'
             : 'Seu filtro foi guardado e volta'}{' '}

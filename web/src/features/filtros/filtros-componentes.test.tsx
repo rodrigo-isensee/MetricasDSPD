@@ -4,10 +4,48 @@ import { describe, expect, it, vi } from 'vitest'
 import { Dica } from '@/components/ui'
 import { MockFonteMetricas } from '@/data/mock/MockFonteMetricas'
 import type { Dominio, OpcoesFiltro } from '@metricas-dspd/contratos'
-import { renderizarBarra } from '@/test/helpers'
+import { createMemoryRouter, RouterProvider, useLocation } from 'react-router'
+import { Provedores } from '@/app/App'
+import { NavegacaoGlobal } from '@/app/NavegacaoGlobal'
+import { fonteDeTeste, renderizarBarra } from '@/test/helpers'
+import { BarraFiltros } from './BarraFiltros'
+import { useMemoriaAtual } from './memoria'
+import type { PainelId } from './paineis'
+import { useFiltros } from './useFiltros'
 import { informarRenderizada } from './buscaPendente'
 import { FiltroMulti } from './FiltroMulti'
 import { FiltroPeriodo } from './FiltroPeriodo'
+
+/** A barra do painel da URL, a navegação global (links com a memória) e uma sonda com o período guardado. */
+function PainelComSonda() {
+  const { pathname } = useLocation()
+  const painel = pathname.slice(1) as PainelId
+  const uso = useFiltros(painel as 'operacional')
+  const memoria = useMemoriaAtual()
+  return (
+    <>
+      <NavegacaoGlobal />
+      <BarraFiltros uso={uso} estrategico={painel === 'estrategico'} />
+      <span data-testid="memoria-periodo">{memoria.periodo ?? ''}</span>
+    </>
+  )
+}
+
+function renderizarComMemoria(url: string) {
+  const roteador = createMemoryRouter([{ path: '*', element: <PainelComSonda /> }], {
+    initialEntries: [url],
+  })
+  render(
+    <Provedores fonte={fonteDeTeste}>
+      <RouterProvider router={roteador} />
+    </Provedores>,
+  )
+  return roteador
+}
+
+/** Espera por condição: a memória gravou o período (o efeito depende das opções carregadas). */
+const aguardarMemoria = (periodo: string) =>
+  waitFor(() => expect(screen.getByTestId('memoria-periodo')).toHaveTextContent(periodo))
 
 const opcoes = [
   { id: 'a', nome: 'Alfa' },
@@ -492,6 +530,72 @@ describe('BarraFiltros: folha em tela estreita e avisos', () => {
     await userEvent.click(screen.getByTestId('abrir-filtros'))
     const folha = await screen.findByRole('dialog', { name: 'Filtros' })
     expect(within(folha).getByText(/Por isso não há filtro por equipe/)).toBeInTheDocument()
+  })
+
+  it('K-761 A2: período guardado que o Estratégico não oferece entra no aviso (só período)', async () => {
+    const roteador = renderizarComMemoria('/operacional?periodo=4s')
+    await aguardarMemoria('4s')
+    await roteador.navigate('/estrategico')
+    expect(await screen.findByTestId('aviso-filtros-nao-aplicaveis')).toHaveTextContent(
+      'Período de 4 semanas não se aplica ao nível estratégico, que mostra 6 ou 12 meses. Seu filtro foi guardado e volta quando você abrir outro painel de fluxo.',
+    )
+  })
+
+  it('K-761 A2: equipe, tipo e período juntos entram no mesmo aviso', async () => {
+    const roteador = renderizarComMemoria('/operacional?equipe=fluig&tipo=melhoria&periodo=4s')
+    await aguardarMemoria('4s')
+    await roteador.navigate('/estrategico')
+    expect(await screen.findByTestId('aviso-filtros-nao-aplicaveis')).toHaveTextContent(
+      'Equipe, Tipo de demanda e Período de 4 semanas não se aplicam ao nível estratégico. Seus filtros foram guardados e voltam quando você abrir outro painel de fluxo.',
+    )
+  })
+
+  it('K-761 A2: período 6 meses fica fora do aviso', async () => {
+    const roteador = renderizarComMemoria('/operacional?periodo=6m')
+    await aguardarMemoria('6m')
+    await roteador.navigate('/estrategico')
+    await screen.findByTestId('abrir-filtros')
+    expect(screen.queryByTestId('aviso-filtros-nao-aplicaveis')).toBeNull()
+  })
+
+  it('K-761 A2 (CA-6): link do Estratégico com período que ele não oferece segue em silêncio e a memória não o guarda', async () => {
+    // Opções já carregadas (veio de outro painel, sem período): é o caso em que o efeito da memória
+    // enxerga o período da URL antes de a URL ser normalizada.
+    const roteador = renderizarComMemoria('/operacional')
+    await screen.findByRole('button', { name: 'Equipe: Todas' })
+    await roteador.navigate('/estrategico?periodo=4s')
+    await waitFor(() => expect(roteador.state.location.search).toBe(''))
+    await waitFor(() => expect(roteador.state.location.pathname).toBe('/estrategico'))
+    expect(screen.queryByTestId('aviso-filtros-nao-aplicaveis')).toBeNull()
+    expect(screen.getByTestId('memoria-periodo')).toBeEmptyDOMElement()
+    // Ir a um painel de fluxo não traz o período descartado de volta.
+    await userEvent.click(screen.getByRole('link', { name: 'Operacional' }))
+    await waitFor(() => expect(roteador.state.location.pathname).toBe('/operacional'))
+    expect(roteador.state.location.search).toBe('')
+    expect(screen.queryByTestId('aviso-filtros-nao-aplicaveis')).toBeNull()
+  })
+
+  it('K-761 A2 (CA-5): voltar a um painel de fluxo restaura o período guardado e remove o aviso', async () => {
+    const roteador = renderizarComMemoria('/operacional?periodo=4s')
+    await aguardarMemoria('4s')
+    await userEvent.click(screen.getByRole('link', { name: 'Estratégico' }))
+    await screen.findByTestId('aviso-filtros-nao-aplicaveis')
+    await userEvent.click(screen.getByRole('link', { name: 'Tático' }))
+    await waitFor(() => expect(roteador.state.location.pathname).toBe('/tatico'))
+    expect(roteador.state.location.search).toBe('?periodo=4s')
+    await screen.findByRole('button', { name: /Remover filtro Período/ })
+    expect(screen.queryByTestId('aviso-filtros-nao-aplicaveis')).toBeNull()
+  })
+
+  it('K-761 A2: período personalizado guardado entra no aviso como "Período personalizado"', async () => {
+    const roteador = renderizarComMemoria(
+      '/operacional?periodo=custom&de=2026-03-01&ate=2026-04-01',
+    )
+    await aguardarMemoria('custom')
+    await roteador.navigate('/estrategico')
+    expect(await screen.findByTestId('aviso-filtros-nao-aplicaveis')).toHaveTextContent(
+      'Período personalizado não se aplica ao nível estratégico, que mostra 6 ou 12 meses. Seu filtro foi guardado e volta quando você abrir outro painel de fluxo.',
+    )
   })
 
   it('um filtro guardado só: singular', async () => {

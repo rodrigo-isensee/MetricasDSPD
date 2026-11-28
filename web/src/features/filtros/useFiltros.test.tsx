@@ -144,6 +144,33 @@ describe('useFiltros: definir, limpar e normalização da URL', () => {
     ])
   })
 
+  it('K-761 A2: período guardado fora das opções do Estratégico vira guardadosNaoAplicaveis; link sem memória, não', async () => {
+    const wrapper = ({ children }: { children: ReactNode }) => (
+      <Provedores fonte={fonteDeTeste}>
+        <MemoryRouter initialEntries={['/operacional?periodo=4s']}>{children}</MemoryRouter>
+      </Provedores>
+    )
+    const r = renderHook(
+      () => {
+        const loc = useLocation()
+        const nav = useNavigate()
+        const uso = useFiltros(loc.pathname === '/estrategico' ? 'estrategico' : 'operacional')
+        return { uso, nav }
+      },
+      { wrapper },
+    )
+    await waitFor(() => expect(r.result.current.uso.opcoes).toBeDefined())
+    expect(r.result.current.uso.guardadosNaoAplicaveis).toEqual([])
+    act(() => void r.result.current.nav('/estrategico'))
+    await waitFor(() =>
+      expect(r.result.current.uso.guardadosNaoAplicaveis).toEqual(['Período de 4 semanas']),
+    )
+    expect(r.result.current.uso.periodoGuardadoNaoAplicavel).toBe('Período de 4 semanas')
+    const sem = montar('estrategico', '/estrategico?periodo=4s')
+    await waitFor(() => expect(sem.result.current.loc.search).toBe(''))
+    expect(sem.result.current.uso.guardadosNaoAplicaveis).toEqual([])
+  })
+
   it('Estratégico: personalizado também é descartado; 6m é mantido', async () => {
     const r = montar('estrategico', '/estrategico?periodo=custom&de=2026-03-01&ate=2026-04-01')
     await waitFor(() => expect(r.result.current.loc.search).toBe(''))
