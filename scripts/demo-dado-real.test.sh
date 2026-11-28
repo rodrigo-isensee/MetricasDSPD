@@ -45,6 +45,7 @@ env_completo; : >"$LOG"
 saida="$(DEMO_ENV_ARQUIVO="$TMP/env" bash "$SCRIPT" -- --reconhecer-mudanca 2>&1)"; rc=$?
 verifica "-- --reconhecer-mudanca (chamada do pnpm): aceito, rc 0" "$([ "$rc" -eq 0 ] && echo 0 || echo 1)"
 verifica "-- --reconhecer-mudanca: a flag foi reconhecida na saida" "$(grep -q 'com --reconhecer-mudanca' <<<"$saida" && echo 0 || echo 1)"
+verifica "-- --reconhecer-mudanca: a flag vai ao bm:coleta da etapa 5 (K-573, A4 do desenho do K-234)" "$(grep -q 'bm:coleta carga-inicial --reconhecer-mudanca$' "$LOG" && echo 0 || echo 1)"
 
 # 4. caminho feliz: ordem das etapas
 env_completo; : >"$LOG"
@@ -53,6 +54,7 @@ verifica "caminho feliz: rc 0" "$([ "$rc" -eq 0 ] && echo 0 || echo 1)"
 ordem="$(grep -o 'up -d --wait postgres\|bm:coleta carga-inicial\|bm:apontamento carga-inicial\|bm:projetar\|up -d --build --wait api web\|psql' "$LOG" | tr '\n' '|')"
 esperado='up -d --wait postgres|bm:coleta carga-inicial|bm:apontamento carga-inicial|bm:projetar|up -d --build --wait api web|psql|'
 verifica "caminho feliz: ordem banco, BM, apontamento, projecao, api/web, prova" "$([ "$ordem" = "$esperado" ] && echo 0 || echo 1)"
+verifica "caminho feliz: sem argumento, o bm:coleta da etapa 5 roda sem --reconhecer-mudanca (a opcao so por argumento explicito)" "$(grep -q 'bm:coleta carga-inicial$' "$LOG" && ! grep -q 'bm:coleta.*--reconhecer-mudanca' "$LOG" && echo 0 || echo 1)"
 verifica "caminho feliz: a prova nao traz nome, e-mail nem texto" "$(grep psql "$LOG" | grep -qi 'nome\|email\|titulo\|descricao' && echo 1 || echo 0)"
 verifica "caminho feliz: senha so pelo nome da variavel no argv do docker" "$(grep -q -e '-e PGPASSWORD ' "$LOG" && ! grep -q 'valor-secreto-falso' "$LOG" && echo 0 || echo 1)"
 

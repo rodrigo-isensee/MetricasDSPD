@@ -78,8 +78,8 @@ executar "ref-sync" "referencia" "Listas do Acelerato (ac:ref-sync)." \
 
 # --- 5. BusinessMap: carga inicial (so GET) ---
 etapa "5/10 carga inicial do BusinessMap"
-executar "carga-businessmap" "coleta" "Veja a categoria no erro acima; a carga e repetivel (marca d'agua e staging idempotente)." \
-  pnpm --filter @metricas-dspd/server run bm:coleta carga-inicial
+executar "carga-businessmap" "coleta" "Veja a categoria no erro acima; a carga e repetivel (marca d'agua e staging idempotente). Se for 'parametros-mudaram' (endereco, quadros ou lista da coleta mudaram desde a ultima carga) ou 'reconhecimento-sem-versao': rode de novo com --reconhecer-mudanca (K-234); campo novo no mapa faz uma releitura dos cards antigos, so GET, com o tempo de uma carga inicial." \
+  pnpm --filter @metricas-dspd/server run bm:coleta carga-inicial ${RECONHECER:+"$RECONHECER"}
 
 # --- 6. Acelerato: carga inicial (so leitura) ---
 etapa "6/10 carga inicial do Acelerato"
