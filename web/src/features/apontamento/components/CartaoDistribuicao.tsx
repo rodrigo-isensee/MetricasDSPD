@@ -1,6 +1,12 @@
 import { ID_SEM_PROJETO } from '@metricas-dspd/contratos'
 import { alturaCompleta, Barras, ordenarPorVolume } from '@/components/charts'
-import { AmostraInsuficiente, Botao, CelulaInsuficiente, TabelaDados } from '@/components/ui'
+import {
+  AmostraInsuficiente,
+  Botao,
+  celula,
+  CelulaInsuficiente,
+  TabelaDados,
+} from '@/components/ui'
 import { fmtInteiro, fmtNumero } from '@/lib/formatar'
 import { useDadosAba } from '../dados'
 import { fmtApontamentos, fmtHoras } from '../formatar'
@@ -164,26 +170,26 @@ function Corpo({ bloco, r }: { bloco: Bloco; r: RespostaApontamento }) {
             : `${cfg.titulo}: horas, apontamentos e parte das horas; a parte só aparece com 20 apontamentos ou mais`
         }
         colunas={[
-          { chave: 'r', titulo: cfg.coluna },
-          { chave: 'h', titulo: 'Horas', alinhar: 'direita' },
-          { chave: 'a', titulo: 'Apontamentos', alinhar: 'direita' },
+          { chave: 'r', titulo: cfg.coluna, ordenar: 'texto' },
+          { chave: 'h', titulo: 'Horas', alinhar: 'direita', ordenar: 'numero', barra: true },
+          { chave: 'a', titulo: 'Apontamentos', alinhar: 'direita', ordenar: 'numero' },
           {
             chave: 'p',
             titulo: bloco === 'projeto' ? 'Parte das horas de projeto' : 'Parte das horas',
             alinhar: 'direita',
+            ordenar: 'numero',
+            barra: true,
           },
           ...(comSelo.length > 0 ? [{ chave: 'o', titulo: INCOMPLETO.colunaObservacao }] : []),
         ]}
         linhas={linhas.map((l) => ({
           r: rotuloLinha(l),
-          h: fmtHoras(l.segundos),
-          a: fmtInteiro(l.apontamentos),
+          h: celula(fmtHoras(l.segundos), l.segundos),
+          a: celula(fmtInteiro(l.apontamentos), l.apontamentos),
           p:
-            l.participacao.status === 'ok' ? (
-              `${fmtNumero(l.participacao.pct, 0)}%`
-            ) : (
-              <CelulaInsuficiente />
-            ),
+            l.participacao.status === 'ok'
+              ? celula(`${fmtNumero(l.participacao.pct, 0)}%`, l.participacao.pct)
+              : celula(<CelulaInsuficiente />, null),
           o: incompletos.has(l.id) ? INCOMPLETO.selo : '',
         }))}
       />

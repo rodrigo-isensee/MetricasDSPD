@@ -45,7 +45,7 @@ async function pronto(url?: string, fonte?: FonteApontamento) {
 
 async function marcar(filtro: string, rotuloOpcao: string) {
   await userEvent.click(screen.getByRole('button', { name: new RegExp(`^${filtro}: `) }))
-  await userEvent.click(await screen.findByLabelText(rotuloOpcao))
+  await userEvent.click(await screen.findByRole('checkbox', { name: rotuloOpcao }))
   await userEvent.keyboard('{Escape}')
 }
 

@@ -152,7 +152,7 @@ describe('K-668 F1: textos do AP-PROJETO falam em horas de projeto', () => {
     expect(
       within(cartao)
         .getAllByRole('columnheader')
-        .map((c) => c.textContent),
+        .map((c) => c.getAttribute('aria-label') ?? c.textContent),
     ).toContain('Parte das horas de projeto')
   })
 

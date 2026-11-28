@@ -1,5 +1,5 @@
 import { Barras } from '@/components/charts'
-import { CelulaInsuficiente, TabelaDados } from '@/components/ui'
+import { celula, CelulaInsuficiente, TabelaDados } from '@/components/ui'
 import { fmtData, fmtInteiro, fmtMes, fmtNumero } from '@/lib/formatar'
 import { useDadosAba, useRotulos } from '../dados'
 import { fmtHoras, pctOuNulo } from '../formatar'
@@ -57,6 +57,7 @@ function CapacidadeMensal({ r }: { r: RespostaApontamento }) {
       </p>
       <TabelaDados
         codigo="AP-CAPACIDADE-MENSAL-detalhe"
+        ordemFixa
         legenda="Capacidade mensal do recorte: capacidade, apontado e utilização; a utilização só aparece com 20 apontamentos ou mais"
         colunas={[
           { chave: 'm', titulo: 'Mês' },
@@ -131,24 +132,25 @@ function CapacidadePessoa({ r }: { r: RespostaApontamento }) {
       )}
       <TabelaDados
         codigo="AP-CAPACIDADE-PESSOA-detalhe"
+        comPessoa
         legenda="Capacidade por pessoa: intervalo, dias úteis, capacidade, apontado e utilização; sem meta nem faixa de bom ou ruim"
         colunas={[
-          { chave: 'p', titulo: 'Pessoa' },
-          { chave: 'i', titulo: 'Intervalo' },
-          { chave: 'd', titulo: 'Dias úteis', alinhar: 'direita' },
-          { chave: 'c', titulo: 'Capacidade', alinhar: 'direita' },
-          { chave: 'r', titulo: 'Apontado', alinhar: 'direita' },
-          { chave: 'a', titulo: 'Apontamentos', alinhar: 'direita' },
-          { chave: 'u', titulo: 'Utilização', alinhar: 'direita' },
+          { chave: 'p', titulo: 'Pessoa', ordenar: 'texto' },
+          { chave: 'i', titulo: 'Intervalo', ordenar: 'data' },
+          { chave: 'd', titulo: 'Dias úteis', alinhar: 'direita', ordenar: 'numero' },
+          { chave: 'c', titulo: 'Capacidade', alinhar: 'direita', ordenar: 'numero' },
+          { chave: 'r', titulo: 'Apontado', alinhar: 'direita', ordenar: 'numero' },
+          { chave: 'a', titulo: 'Apontamentos', alinhar: 'direita', ordenar: 'numero' },
+          { chave: 'u', titulo: 'Utilização', alinhar: 'direita', ordenar: 'numero' },
         ]}
         linhas={linhas.map((l) => ({
           p: rotulos.de(l.pessoaRef),
-          i: `${fmtData(l.inicio)} a ${fmtData(l.fim)}`,
-          d: fmtInteiro(l.diasUteis),
-          c: fmtHoras(l.capacidadeSegundos, 0),
-          r: fmtHoras(l.realizadoSegundos),
-          a: fmtInteiro(l.apontamentos),
-          u: <Utilizacao u={l.utilizacao} />,
+          i: celula(`${fmtData(l.inicio)} a ${fmtData(l.fim)}`, l.inicio),
+          d: celula(fmtInteiro(l.diasUteis), l.diasUteis),
+          c: celula(fmtHoras(l.capacidadeSegundos, 0), l.capacidadeSegundos),
+          r: celula(fmtHoras(l.realizadoSegundos), l.realizadoSegundos),
+          a: celula(fmtInteiro(l.apontamentos), l.apontamentos),
+          u: celula(<Utilizacao u={l.utilizacao} />, pctOuNulo(l.utilizacao)),
         }))}
       />
       <NotaNaoIdentificada r={r} />
