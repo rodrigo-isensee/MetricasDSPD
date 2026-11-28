@@ -5,6 +5,7 @@ import {
   AmostraInsuficiente,
   CartaoMetrica,
   SeletorLocal,
+  SeloAmostraPequena,
   TabelaDados,
   contagemDaAmostra,
 } from '@/components/ui'
@@ -40,7 +41,21 @@ const RELOGIOS = [
   },
 ] as const
 type Chave = (typeof RELOGIOS)[number]['chave']
-const fmtOuTraco = (v?: number) => (v === undefined ? '-' : fmtTempo(v))
+type Par = { p50: number; p85: number }
+/** Mês do O9: o valor normal; sem ele, o irmão de amostra pequena (regra 4a), com o n escrito na célula. */
+function celulaMensal(
+  m: Record<Chave, Par | null> &
+    Partial<Record<`${Chave}AmostraPequena`, { n: number; valor: Par } | undefined>>,
+  chave: Chave,
+  nivel: 'p50' | 'p85',
+  unidade: string,
+): string {
+  const normal = m[chave]
+  if (normal) return fmtTempo(normal[nivel])
+  const pequena = m[`${chave}AmostraPequena`]
+  if (!pequena) return '-'
+  return `${fmtTempo(pequena.valor[nivel])} (amostra pequena: ${contagemDaAmostra(pequena.n, unidade)})`
+}
 const dias = fmtDiasTempo
 /** "tempo típico (P50)": o rótulo compartilhado em minúscula, para entrar no meio da frase (A1 e A2 da UX do W2-F8). */
 const nivelP50 = rotuloDoNivel('p50').replace(/^./, (l) => l.toLowerCase())
@@ -53,18 +68,20 @@ export function CartaoO9({ filtros }: { filtros: FiltrosFluxo }) {
   const [aba, setAba] = useParametroLocal('o9', VALORES, slug(maior ?? TIPOS_CARD[0]))
   const [qual, setQual] = useState<Chave>('ciclo')
   const c = d?.classes.find((x) => slug(x.tipo) === aba)
-  const r = c?.relogios.status === 'ok' ? c.relogios.valor : undefined
-  const h = c?.histogramas.status === 'ok' ? c.histogramas.valor : undefined
+  // Regra 4a: de 1 a 19 itens o servidor pode mandar o valor no envelope "insuficiente"; o front mostra com o selo.
+  const r = c?.relogios.valor
+  const h = c?.histogramas.valor
+  const pequena = c?.relogios.status === 'insuficiente' && r !== undefined
   const leitura =
     c && r
-      ? `No ${nivelP50} de ${c.tipo}, o pedido leva ${dias(r.cliente.p50)} do pedido à entrega; ${fmtTempo(r.equipe.p50)} desde que o item saiu da fila (backlog); ${fmtTempo(r.ciclo.p50)} desde que a equipe se comprometeu. Ou seja, ${fraseDistanciaO9(r.cliente.p50, r.ciclo.p50)}.`
+      ? `No ${nivelP50} de ${c.tipo}, o pedido leva ${dias(r.cliente.p50)} do pedido à entrega; ${fmtTempo(r.equipe.p50)} desde que o item saiu da fila (backlog); ${fmtTempo(r.ciclo.p50)} desde que a equipe se comprometeu. Ou seja, ${fraseDistanciaO9(r.cliente.p50, r.ciclo.p50)}.${pequena ? ` Amostra pequena: ${contagemDaAmostra(c.relogios.n, d?.base.unidade)}.` : ''}`
       : c
         ? `${c.tipo}: amostra pequena, ${contagemDaAmostra(c.n, d?.base.unidade)}. Use com cuidado; os relógios ainda não aparecem.`
         : undefined
   return (
     <CartaoMetrica
       {...propsCartao('O9', q, NOTAS_OPERACIONAL.O9)}
-      {...(d && c?.relogios.status === 'insuficiente'
+      {...(d && c?.relogios.status === 'insuficiente' && !r
         ? { baseVariante: 'insuficiente' as const }
         : {})}
       {...(leitura ? { leitura } : {})}
@@ -75,6 +92,7 @@ export function CartaoO9({ filtros }: { filtros: FiltrosFluxo }) {
               <span className="rounded-full border border-borda bg-superficie-2 px-2 py-0.5 text-sm">
                 Antes do compromisso, no {nivelP50}: {textoDistanciaO9(r.cliente.p50, r.ciclo.p50)}{' '}
                 {distanciaExibidaO9(r.cliente.p50, r.ciclo.p50) === 1 ? 'dia útil' : 'dias úteis'}
+                {pequena ? ' (amostra pequena)' : ''}
               </span>
             ),
           }
@@ -91,11 +109,14 @@ export function CartaoO9({ filtros }: { filtros: FiltrosFluxo }) {
             valor: slug(x.tipo),
             rotulo: x.tipo,
             contagem: x.n,
-            insuficiente: x.relogios.status === 'insuficiente',
+            insuficiente: x.relogios.status === 'insuficiente' && !x.relogios.valor,
           }))}
         >
           {c && (
             <div className="flex flex-col gap-4">
+              {pequena && c.relogios.status === 'insuficiente' && (
+                <SeloAmostraPequena n={c.relogios.n} unidade={d.base.unidade} />
+              )}
               {r ? (
                 <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                   <Barras
@@ -209,7 +230,7 @@ export function CartaoO9({ filtros }: { filtros: FiltrosFluxo }) {
                     RELOGIOS.flatMap((x) =>
                       (['p50', 'p85'] as const).map((n) => [
                         `${x.chave}${n}`,
-                        fmtOuTraco(m[x.chave]?.[n]),
+                        celulaMensal(m, x.chave, n, d.base.unidade),
                       ]),
                     ),
                   ),
