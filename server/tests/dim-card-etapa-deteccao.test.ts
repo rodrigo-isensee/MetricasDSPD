@@ -30,7 +30,7 @@ describe('0053: etapa_deteccao em dim_card e dim_card_versao', () => {
     expect(COLUNAS_PESSOA).not.toContain('dspd_bm.dim_card_versao.etapa_deteccao');
     expect(COLUNAS_API_VERSAO['dim_card_versao']).not.toContain('etapa_deteccao');
     for (const f of ['9000_grants.sql', 'consolidado.sql']) {
-      expect(lerSql(f)).toMatch(/GRANT SELECT \(card_id,[^)]*, etapa_deteccao\) ON dspd_bm\.dim_card TO dspd_api;/);
+      expect(lerSql(f)).toMatch(/GRANT SELECT \(card_id,[^)]*, etapa_deteccao\b[^)]*\) ON dspd_bm\.dim_card TO dspd_api;/);
       expect(lerSql(f)).not.toMatch(/GRANT SELECT \([^)]*etapa_deteccao[^)]*\) ON dspd_bm\.dim_card_versao/);
     }
     expect(lerSql('consolidado.sql')).toContain(`'${NOME}'`);

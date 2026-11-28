@@ -1,5 +1,5 @@
 import { ID_SEM_PROJETO, respostaApontamentoSchema } from '@metricas-dspd/contratos';
-import { VERSAO_CRITERIO_APONTAMENTO_CAPACIDADE, VERSAO_CRITERIO_APONTAMENTO_REGULARIDADE } from '@metricas-dspd/metricas/core';
+import { VERSAO_CRITERIO_APONTAMENTO_CAPACIDADE, VERSAO_CRITERIO_APONTAMENTO_COMPLETO_SO_TEXTO, VERSAO_CRITERIO_APONTAMENTO_REGULARIDADE } from '@metricas-dspd/metricas/core';
 import { describe, expect, it, vi } from 'vitest';
 import { buildApp } from '../src/app.js';
 import { montarEsquemas, S_PADRAO } from '../src/plataforma/db/esquemas.js';
@@ -128,8 +128,8 @@ describe('GET /api/apontamento: resposta', () => {
     expect(corpo.kpis.apontamentos).toBe(29);
     expect(corpo.kpis.pessoasAtivas).toBe(2);
     expect(corpo.frescor).toEqual({ selo: 'atual', ultimaColetaOk: '2026-11-02T06:10:00-03:00', ultimaTentativa: { resultado: 'ok', fim: '2026-11-02T06:10:00-03:00' } });
-    // prefixo da família: é por ele que o front desenha a marca (pedido 089, A); as versões do código (capacidade e regularidade) entram em ordem de data
-    expect(corpo.criterios.map((c) => c.id)).toEqual(['dicionario-5', `calendario-${VERSAO_CRITERIO_APONTAMENTO_CAPACIDADE.id}`, `regularidade-${VERSAO_CRITERIO_APONTAMENTO_REGULARIDADE.id}`]);
+    // prefixo da família: é por ele que o front desenha a marca (pedido 089, A); as versões do código (capacidade, regularidade e completo só texto) entram em ordem de data
+    expect(corpo.criterios.map((c) => c.id)).toEqual(['dicionario-5', `calendario-${VERSAO_CRITERIO_APONTAMENTO_CAPACIDADE.id}`, `regularidade-${VERSAO_CRITERIO_APONTAMENTO_REGULARIDADE.id}`, `qualidade-${VERSAO_CRITERIO_APONTAMENTO_COMPLETO_SO_TEXTO.id}`]);
     expect(corpo.criterios[0]).toEqual({ id: 'dicionario-5', data: '2026-11-01', descricao: 'Dicionário de subgrupo v1' });
     expect(corpo.opcoes.historico).toEqual({ inicio: '2026-01-05', fim: '2026-10-30' });
     expect(corpo.opcoes.subgrupos.map((s) => s.rotulo)).toEqual(['Desenvolvimento', 'Sem comentário']);
