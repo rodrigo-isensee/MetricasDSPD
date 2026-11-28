@@ -10,7 +10,13 @@ import type { FonteApontamento, RespostaApontamento } from './types'
 
 function comBase(n: number): RespostaApontamento {
   const r = respostaInsuficiente(RESPOSTA_FICTICIA)
-  return { ...r, distribuicao: { ...r.distribuicao, base: { n, unidade: 'apontamentos' } } }
+  // AP-PROJETO conta a soma dos apontamentos dos projetos (K-668 F1), não base.n: uma linha com n apontamentos
+  // dá n = 1 de verdade; AP-TIPO e AP-SUBGRUPO seguem base.n.
+  const porProjeto = r.distribuicao.porProjeto.slice(0, 1).map((l) => ({ ...l, apontamentos: n }))
+  return {
+    ...r,
+    distribuicao: { ...r.distribuicao, porProjeto, base: { n, unidade: 'apontamentos' } },
+  }
 }
 
 async function aviso(codigo: string, resposta: RespostaApontamento) {
@@ -36,7 +42,8 @@ describe('K-824: AP, aviso de amostra pequena da distribuição', () => {
   ])('com n = %i diz "%s", nunca itens', async (n, palavra) => {
     for (const codigo of ['AP-PROJETO', 'AP-TIPO', 'AP-SUBGRUPO']) {
       const el = await aviso(codigo, comBase(n))
-      expect(el).toHaveTextContent(`Amostra pequena: ${n} ${palavra}`)
+      // Sem "s" depois: "1 apontamento" não pode casar com "1 apontamentos" (K-862).
+      expect(el.textContent).toMatch(new RegExp(`Amostra pequena: ${n} ${palavra}(?!s)`))
       expect(el.textContent).not.toMatch(/itens?\b/)
       cleanup()
     }
