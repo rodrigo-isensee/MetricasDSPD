@@ -30,10 +30,10 @@ export interface ItemAtencao {
 function SeloItem({ id }: { id: string }) {
   return (
     <span
-      className="rounded border border-atencao bg-atencao-fundo px-1.5 text-xs font-medium text-atencao"
+      className="inline-flex items-center gap-1 rounded border border-atencao bg-atencao-fundo px-1.5 text-xs font-medium text-atencao"
       data-testid={`atencao-amostra-pequena-${id}`}
     >
-      Amostra pequena. Use com cuidado.
+      <Icone nome="alerta" className="size-3.5" /> Amostra pequena. Use com cuidado.
     </span>
   )
 }

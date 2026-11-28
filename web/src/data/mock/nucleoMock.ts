@@ -239,6 +239,12 @@ export class NucleoMock {
               nome: t,
             })),
             sistemas: base.bm.config.sistemas.map((s) => ({ id: lib.slug(s), nome: s })),
+            // Como a API (contrato 0.3.0): sem `setores` o `?setor=` da URL seria descartado como valor inexistente.
+            // Dois setores: com um só, escolher o setor equivale a "todos" e o parâmetro é colapsado.
+            setores: [
+              { id: 'marketing-e-vendas', nome: 'Marketing e Vendas' },
+              { id: 'plataformas', nome: 'Plataformas' },
+            ],
             historico,
           }
         : {

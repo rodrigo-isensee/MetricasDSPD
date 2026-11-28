@@ -31,14 +31,14 @@ const contraste = (a: string, b: string): number => {
   return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05)
 }
 
-/** WCAG AA para texto normal: 4,5:1. `text-atencao` aparece sobre a superfície, o fundo e a superfície 2. */
+/** WCAG AA para texto normal: 4,5:1. `text-atencao` aparece sobre a superfície, o fundo, a superfície 2 e o `atencao-fundo` (selo da faixa e dos cartões). */
 describe('contraste do texto de atenção (cobertura-S12 e afins)', () => {
   it.each([
     ['claro', SELETORES.claro],
     ['escuro', SELETORES.escuro],
   ])('tema %s: --atencao sobre as superfícies passa de 4,5:1', (_tema, abre) => {
     const b = bloco(abre)
-    for (const sobre of ['superficie', 'fundo', 'superficie-2']) {
+    for (const sobre of ['superficie', 'fundo', 'superficie-2', 'atencao-fundo']) {
       expect(contraste(token(b, 'atencao'), token(b, sobre))).toBeGreaterThanOrEqual(4.5)
     }
   })
