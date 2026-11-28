@@ -161,3 +161,10 @@ describe('calcularO7: campo metaMensal no resultado', () => {
     expect(() => SCHEMAS_RESULTADO.O7.parse(r)).not.toThrow()
   })
 })
+
+describe('metaMensalDe: exportada pelo índice do businessmap (K-892 A1)', () => {
+  it('o front importa a mesma função que o O7 usa', async () => {
+    const indice = await import('./index')
+    expect(indice.metaMensalDe).toBe(metaMensalDe)
+  })
+})

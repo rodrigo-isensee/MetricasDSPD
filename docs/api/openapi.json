@@ -43199,6 +43199,9 @@
                               "emAndamento": {
                                 "type": "boolean"
                               },
+                              "abertos": {
+                                "type": "number"
+                              },
                               "encerrados": {
                                 "type": "number"
                               },
@@ -43280,6 +43283,7 @@
                             "required": [
                               "mes",
                               "emAndamento",
+                              "abertos",
                               "encerrados",
                               "informados",
                               "reabertos",

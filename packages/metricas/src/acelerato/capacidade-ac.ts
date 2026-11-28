@@ -6,7 +6,7 @@ import { calcularS8 } from './s8'
 
 /**
  * Bloco Acelerato da aba Capacidade (pedido 119, L7, K-903). Sem cálculo próprio: só recorta o que a S1 e a S8 já publicam para o mesmo filtro.
- * - incidentes do mês: incidentes abertos no último mês do período (linha da S8, `encerrados` é o campo da S8 para "abertos no mês");
+ * - incidentes do mês: incidentes abertos no último mês do período (linha da S8, `abertos` é o campo da S8 para os incidentes abertos no mês);
  * - MTTR: restauração da S1 por prioridade, nunca agregado (Q-F = a);
  * - reincidência: S8 com a cobertura "n de N".
  * Lê só o que o staging com a lista fechada já tem (nenhum campo de pessoa) e não importa nada do outro sistema (fronteira BM x AC).
@@ -47,7 +47,7 @@ export function calcularCapacidadeAC(
     incidentesDoMes:
       ultimo === undefined
         ? null
-        : { mes: ultimo.mes, emAndamento: ultimo.emAndamento, n: ultimo.encerrados },
+        : { mes: ultimo.mes, emAndamento: ultimo.emAndamento, n: ultimo.abertos },
     mttr: {
       base: s1.base,
       criterios: s1.criterios,
