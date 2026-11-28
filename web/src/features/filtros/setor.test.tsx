@@ -38,8 +38,22 @@ const OPCOES_SETOR = SETORES.map((nome) => ({ id: slug(nome), nome }))
 /** Sobrenome que o nome do quadro no BusinessMap traria: o dado da API não o traz, e a tela não pode exibi-lo (CA-41). */
 const SOBRENOME = 'Zanellatto'
 
+/** Resposta de servidor antigo (Acelerato): sem `setores` e sem `setorId` nas equipes. */
+function semSetoresAntigo(r: OpcoesFiltro): OpcoesFiltro {
+  const antiga = {
+    ...r,
+    equipes: r.equipes.map((e) => {
+      const { setorId: _s, ...resto } = e as typeof e & { setorId?: string }
+      return resto
+    }),
+  } as unknown as { setores?: unknown }
+  delete antiga.setores
+  return antiga as OpcoesFiltro
+}
+
 class FonteSetor extends MockFonteMetricas {
   modo: 'ok' | 'vazio' | 'erro' | 'trava' = 'ok'
+  acSemSetores = false
   constructor() {
     super({ latenciaMs: 0 })
   }
@@ -49,6 +63,7 @@ class FonteSetor extends MockFonteMetricas {
     if (this.modo === 'trava') return new Promise(() => undefined)
     if (this.modo === 'erro') throw new Error('falha')
     const r = await super.opcoesFiltro(dominio)
+    if (r.dominio === 'acelerato' && this.acSemSetores) return semSetoresAntigo(r) as typeof r
     if (r.dominio !== 'businessmap') return r
     // `responsavel` é um campo que o contrato não tem: se a tela o lesse, o sobrenome apareceria.
     const setores =
@@ -233,7 +248,9 @@ describe('filtro Setor na BarraFiltros (097 L11)', () => {
   })
 
   it('CA-43 (116 F1): Sustentação com resposta sem `setores` (servidor antigo): sem filtro Setor, e `setor` na URL é ignorado', async () => {
-    const r = renderizarBarra('/sustentacao?setor=plataformas', new FonteSetor())
+    const fonte = new FonteSetor()
+    fonte.acSemSetores = true
+    const r = renderizarBarra('/sustentacao?setor=plataformas', fonte)
     expect(
       await screen.findByRole('button', { name: /^Equipe de sustentação:/ }),
     ).toBeInTheDocument()
@@ -479,7 +496,8 @@ describe('Setor e Equipe na Sustentação (116 F1)', () => {
       dominio: D,
     ): Promise<Extract<OpcoesFiltro, { dominio: D }>> {
       const r = await super.opcoesFiltro(dominio)
-      if (r.dominio !== 'acelerato' || this.antigo) return r
+      if (r.dominio !== 'acelerato') return r
+      if (this.antigo) return semSetoresAntigo(r) as typeof r
       const setorDe: Record<string, string> = { 'sssc-totvs': 'ac-a', 'sssc-senior': 'ac-b' }
       const equipes = r.equipes.map((e) => (setorDe[e.id] ? { ...e, setorId: setorDe[e.id] } : e))
       return { ...r, equipes, setores: SET_AC }

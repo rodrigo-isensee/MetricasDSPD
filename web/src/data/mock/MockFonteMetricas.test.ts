@@ -70,6 +70,16 @@ describe('MockFonteMetricas', () => {
     expect(bm.equipes.length).toBeGreaterThanOrEqual(6)
     expect(ac.equipes.map((e) => e.nome)).toEqual(['SSSC TOTVS', 'SSSC SENIOR', 'SSSC FLUIG'])
     expect(ac.prioridades.map((p) => p.nome)).toEqual(['P1', 'P2', 'P3', 'P4', 'P5'])
+    // K-887: setores só do Acelerato (slug, ordem alfabética) e setorId em cada equipe que tem setor.
+    expect(ac.setores).toEqual([
+      { id: 'plataformas', nome: 'Plataformas' },
+      { id: 'sistemas-corporativos', nome: 'Sistemas Corporativos' },
+    ])
+    expect(ac.equipes.map((e) => 'setorId' in e && e.setorId)).toEqual([
+      'sistemas-corporativos',
+      'plataformas',
+      'plataformas',
+    ])
     expect(await fonte.dataReferencia()).toBe('2026-10-09')
     expect((await fonte.criterios()).length).toBeGreaterThanOrEqual(2)
   })

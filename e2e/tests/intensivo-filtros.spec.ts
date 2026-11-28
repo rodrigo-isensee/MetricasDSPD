@@ -193,7 +193,7 @@ const PAINEIS: {
         valores: [{}, { periodo: '4s' }, { periodo: '12s' }, { periodo: '12m' }, CUSTOM],
       },
     ],
-    filtros: ['equipe', 'prioridade', 'periodo'],
+    filtros: ['setor', 'equipe', 'prioridade', 'periodo'],
     periodoPadrao: '6m',
     prefixo: 'sust_',
   },
@@ -728,7 +728,7 @@ test('IF-D4 Estratégico: equipe e tipo guardados aparecem como "não se aplica"
   await expect(page).toHaveURL(/\/estrategico/)
   await retrato(page)
   await expect(page.getByTestId('aviso-filtros-nao-aplicaveis')).toContainText(
-    'Equipe e Tipo de demanda não se aplicam ao nível estratégico',
+    'Equipe, Tipo de demanda e Período de 4 semanas não se aplicam ao nível estratégico',
   )
   expect(new URL(page.url()).searchParams.has('equipe')).toBe(false)
   expect(new URL(page.url()).searchParams.has('periodo')).toBe(false) // 4s não existe no Estratégico

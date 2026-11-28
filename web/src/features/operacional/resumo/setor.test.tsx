@@ -25,6 +25,7 @@ type Chamada = { id: MetricaId; filtros: Record<string, unknown> }
 
 class FonteSetor extends MockFonteMetricas {
   chamadas: Chamada[] = []
+  acSemSetores = false
   modo: 'ok' | 'erro' | 'erro-uma-vez' | 'vazio' | 'trava' = 'ok'
   constructor() {
     super({ latenciaMs: 0 })
@@ -46,6 +47,20 @@ class FonteSetor extends MockFonteMetricas {
       throw new Error('falha')
     }
     const r = await super.opcoesFiltro(dominio)
+    if (r.dominio === 'acelerato' && this.acSemSetores) {
+      // Servidor antigo: o Acelerato não devolve `setores` nem `setorId` nas equipes.
+      const semSetores = {
+        ...r,
+        equipes: r.equipes.map((e) => {
+          const { setorId: _s, ...resto } = e as typeof e & { setorId?: string }
+          return resto
+        }),
+      } as {
+        setores?: unknown
+      }
+      delete semSetores.setores
+      return semSetores as Extract<OpcoesFiltro, { dominio: D }>
+    }
     if (r.dominio !== 'businessmap') return r
     const setores =
       this.modo === 'vazio' ? [] : SETORES.map((o) => ({ ...o, responsavel: SOBRENOME }))
@@ -89,7 +104,29 @@ describe('Resumo: filtro Setor no bloco Fluxo (097 L11)', () => {
     await within(sust).findByTestId('filtro-bloco-sustentacao')
     expect(within(fluxo).queryByTestId('filtro-setor-bloco-sustentacao')).toBeNull()
     expect(within(sust).queryByTestId('filtro-setor-bloco-fluxo')).toBeNull()
-    // Só o do Acelerato, que aqui não tem setores na base: "sem opções", nunca os setores do BusinessMap.
+    // Só o do Acelerato (o mock padrão já traz os setores das equipes, K-887): nunca os setores do BusinessMap.
+    await userEvent.click(
+      await within(sust).findByRole(
+        'button',
+        { name: 'Setor: Todos' },
+        { timeout: limiteEspera(8000) },
+      ),
+    )
+    const d = await screen.findByRole('dialog', { name: 'Setor' })
+    expect(
+      within(d)
+        .getAllByRole('checkbox')
+        .map((c) => c.getAttribute('aria-label') ?? c.closest('label')?.textContent),
+    ).toEqual(['Plataformas', 'Sistemas Corporativos'])
+    expect(within(d).queryByRole('checkbox', { name: 'Ciência de Dados' })).toBeNull()
+    expect(within(d).queryByRole('checkbox', { name: 'Marketing e Vendas' })).toBeNull()
+  })
+
+  it('CA-43 com servidor antigo (Acelerato sem `setores`): o bloco Sustentação mostra "Setor: sem opções", nunca os setores do BusinessMap', async () => {
+    const fonte = new FonteSetor()
+    fonte.acSemSetores = true
+    renderizarApp('/operacional', fonte)
+    const sust = await bloco('resumo-sustentacao')
     expect(await within(sust).findByTestId('setor-sustentacao-vazio')).toHaveTextContent(
       'Setor: sem opções',
     )
