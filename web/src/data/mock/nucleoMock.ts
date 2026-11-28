@@ -32,6 +32,14 @@ type Carregado = {
 }
 
 /** Métricas complementares: as únicas que precisam das extensões mockadas. */
+/** Equipes da Sustentação no mock (as do gerador) e o setor de cada uma (K-887): dados fictícios, só do Acelerato. */
+const EQUIPES_AC_MOCK = ['SSSC TOTVS', 'SSSC SENIOR', 'SSSC FLUIG'] as const
+const SETORES_EQUIPE_AC_MOCK: readonly { equipe: string; setor: string }[] = [
+  { equipe: 'SSSC TOTVS', setor: 'Sistemas Corporativos' },
+  { equipe: 'SSSC SENIOR', setor: 'Plataformas' },
+  { equipe: 'SSSC FLUIG', setor: 'Plataformas' },
+]
+
 const COMPLEMENTARES: ReadonlySet<MetricaId> = new Set<MetricaId>([
   'O5',
   'O6',
@@ -136,6 +144,11 @@ export class NucleoMock {
       const cal = lib.CALENDARIO_PADRAO
       const base = {
         ...gerada,
+        // 116 / K-887: mapa equipe -> setor do Acelerato (só do mock, fora do hash da base); sem `setor` no filtro nada muda.
+        ac: {
+          ...gerada.ac,
+          config: { ...gerada.ac.config, setores_equipe: SETORES_EQUIPE_AC_MOCK },
+        },
         bm: {
           ...gerada.bm,
           cards: gerada.bm.cards.map((c) =>
@@ -249,12 +262,20 @@ export class NucleoMock {
           }
         : {
             dominio: 'acelerato',
-            // Slug do nome, como a API (dim_chamado.equipe); o mock não tem equipe por chamado.
-            equipes: ['SSSC TOTVS', 'SSSC SENIOR', 'SSSC FLUIG'].map((nome) => ({
-              id: lib.slug(nome),
-              nome,
-            })),
+            // Slug do nome, como a API (dim_chamado.equipe); `setorId` só nas equipes com setor (116, B2).
+            equipes: EQUIPES_AC_MOCK.map((nome) => {
+              const setor = SETORES_EQUIPE_AC_MOCK.find((x) => x.equipe === nome)?.setor
+              return {
+                id: lib.slug(nome),
+                nome,
+                ...(setor !== undefined && { setorId: lib.slug(setor) }),
+              }
+            }),
             prioridades: PRIORIDADES.map((p) => ({ id: p.toLowerCase(), nome: p })),
+            // Só setores com ao menos uma equipe presente, em ordem alfabética (id = slug do nome).
+            setores: [...new Set(SETORES_EQUIPE_AC_MOCK.map((x) => x.setor))]
+              .sort((x, y) => x.localeCompare(y, 'pt-BR'))
+              .map((nome) => ({ id: lib.slug(nome), nome })),
             historico: {
               inicio: lib.dataIso(
                 lib.minimo(base.ac.chamados.map((c) => c.aberto_em)),
