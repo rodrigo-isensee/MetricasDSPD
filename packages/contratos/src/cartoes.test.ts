@@ -14,7 +14,7 @@ import {
   preferenciasMetricasSchema,
 } from './cartoes'
 import { METRICA_IDS } from './comum'
-import { MARCACAO_PADRAO, lugarEfetivo } from './exibicao'
+import { MARCACAO_PADRAO, habilitadaEfetiva, lugarEfetivo } from './exibicao'
 
 describe('catálogo de cartões', () => {
   it('tem ids únicos por painel, em minúsculas, e métricas válidas', () => {
@@ -292,6 +292,46 @@ describe('idsDoC4 (fonte única do C4, ADR 0003)', () => {
     }
     const sem = idsDoC4('tatico', 'fechada', 'semanal', (id) => lugarEfetivo('tatico', id, movido))
     for (const m of nucleo.metricas) expect(sem).not.toContain(m)
+  })
+  it('habilitada: marcação padrão igual byte a byte; desabilitada fica fora da fechada e da aberta (122 B2)', () => {
+    for (const painel of PAINEIS_COM_CARTOES)
+      for (const cadencia of ['diaria', 'semanal'] as const)
+        for (const condicao of ['fechada', 'aberta'] as const) {
+          const lug = (id: string) => lugarEfetivo(painel, id, MARCACAO_PADRAO)
+          const hab = (id: string) => habilitadaEfetiva(painel, id, MARCACAO_PADRAO)
+          expect(JSON.stringify(idsDoC4(painel, condicao, cadencia, lug, hab))).toBe(
+            JSON.stringify(idsDoC4(painel, condicao, cadencia)),
+          )
+        }
+    for (const painel of PAINEIS_COM_CARTOES) {
+      const lugar: Record<string, 'painel'> = {}
+      const complementares = CATALOGO_CARTOES.filter(
+        (c) => c.painel === painel && c.grupo === 'complementar',
+      )
+      for (const c of complementares) lugar[c.id] = 'painel'
+      const nucleo = CATALOGO_CARTOES.find((c) => c.painel === painel && c.grupo === 'nucleo')
+      const fora = [...complementares.slice(0, 1), ...(nucleo ? [nucleo] : [])]
+      const marcacao = {
+        ...MARCACAO_PADRAO,
+        paineis: { [painel]: { lugar, desabilitar: fora.map((c) => c.id) } },
+      }
+      const lug = (id: string) => lugarEfetivo(painel, id, marcacao)
+      const hab = (id: string) => habilitadaEfetiva(painel, id, marcacao)
+      const cheia = idsDoC4(painel, 'fechada', 'semanal', lug)
+      for (const condicao of ['fechada', 'aberta'] as const) {
+        const ids = idsDoC4(painel, condicao, 'semanal', lug, hab)
+        for (const c of fora)
+          for (const m of c.metricas) {
+            const outroCartao = CATALOGO_CARTOES.some(
+              (x) => x.painel === painel && !fora.includes(x) && x.metricas.includes(m),
+            )
+            if (!outroCartao) expect(ids, `${painel} ${condicao} ${m}`).not.toContain(m)
+          }
+      }
+      expect(idsDoC4(painel, 'fechada', 'semanal', lug, hab).length).toBeLessThanOrEqual(
+        cheia.length,
+      )
+    }
   })
   it('painel sem 011 (sustentação) devolve só o catálogo', () => {
     const a = idsDoC4('sustentacao', 'aberta')

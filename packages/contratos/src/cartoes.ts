@@ -397,15 +397,21 @@ const PREFIXO_PAINEL: Partial<Record<PainelComCartoes, string>> = {
  * (a mesma composição da aberta). Cartão do núcleo movido para `complementares` sai da fechada. A percepção fica
  * fora. Aberta: a fechada mais todas as complementares do painel (catálogo mais os ids do 011 ainda sem cartão
  * no catálogo, `SCHEMAS_TAMBEM`, pelo prefixo do painel). `VISAO_GERAL` nunca entra (painel próprio).
- * `lugar` é injetado (ex.: `(id) => lugarEfetivo(painel, id, marcacao)`) para não criar ciclo com `exibicao.ts`.
+ * `lugar` e `habilitada` são injetados (ex.: `(id) => lugarEfetivo(painel, id, marcacao)` e
+ * `(id) => habilitadaEfetiva(painel, id, marcacao)`) para não criar ciclo com `exibicao.ts`. Cartão
+ * desabilitado fica fora da fechada e da aberta (a C4 é só a carga do painel; a exportação, o Resumo e o Pede
+ * atenção seguem por outro caminho, pedido 122 P2); sem `habilitada`, todos habilitados (igual a hoje).
  */
 export function idsDoC4(
   painel: PainelComCartoes,
   condicao: CondicaoC4,
   cadencia: CadenciaC4 = 'semanal',
   lugar?: (id: CartaoId) => 'painel' | 'complementares',
+  habilitada?: (id: CartaoId) => boolean,
 ): MetricaId[] {
-  const doPainel = CATALOGO_CARTOES.filter((c) => c.painel === painel)
+  const doPainel = CATALOGO_CARTOES.filter(
+    (c) => c.painel === painel && (habilitada ? habilitada(c.id) : true),
+  )
   const noPainel = (c: CartaoCatalogo): boolean =>
     (lugar ? lugar(c.id) : c.grupo === 'complementar' ? 'complementares' : 'painel') === 'painel'
   const naCadencia = (c: CartaoCatalogo): boolean =>
@@ -422,5 +428,12 @@ export function idsDoC4(
     if (prefixo)
       ids.push(...(Object.keys(SCHEMAS_TAMBEM).filter((k) => k.startsWith(prefixo)) as MetricaId[]))
   }
-  return [...new Set(ids)]
+  const desabilitadas = new Set(
+    habilitada
+      ? CATALOGO_CARTOES.filter((c) => c.painel === painel && !habilitada(c.id)).flatMap((c) => [
+          ...c.metricas,
+        ])
+      : [],
+  )
+  return [...new Set(ids)].filter((m) => !desabilitadas.has(m))
 }
