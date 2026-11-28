@@ -13,7 +13,7 @@ const SEM_SETOR: ReadonlySet<MetricaId> = new Set<MetricaId>(['T14'])
 
 /**
  * Filtros que atuam na métrica (tabela 2.2); métrica sem aplicabilidade de fluxo declarada: nenhum. O Setor atua
- * onde a Equipe atua (recorte por cards); nos cartões de projeto (FL3), que não têm equipe, ele não atua (P-097-10).
+ * onde a Equipe atua (recorte por cards); nos cartões de frente e projeto (T7, T9, EI_FL2 e FL3), que não têm equipe, ele não atua (P-097-10).
  */
 export const aplicaveisDe = (id: MetricaId): readonly FiltroCartaoChave[] => {
   const base = APLICABILIDADE_FLUXO[id] ?? []

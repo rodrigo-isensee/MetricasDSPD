@@ -293,15 +293,16 @@ describe('097 L10b: filtro Setor (quadro atual do card)', () => {
     )
   })
 
-  it('T9: o projeto fica fora do recorte e só as frentes dele são recortadas pelo setor', () => {
+  // Decisão do dono P-K671-1 = 1a (pedido 118, K-671 e K-738): frente e projeto não têm time,
+  // então o setor é aceito e ignorado no T9 (resposta igual à de sem filtro). Substitui o T9 do
+  // pedido 097, que recortava as frentes pelo setor.
+  it('T9: o setor não atua (P-K671-1), a resposta é a de sem filtro', () => {
     const t9 = (filtros: FiltrosFluxo) =>
       JSON.parse(calc('T9', filtros)) as { projetos: { totalFrentes: number }[] }
     const todos = t9(f())
-    const doSetor = t9(f({ setor: ['plataformas'] }))
-    expect(doSetor.projetos.length).toBeGreaterThan(0)
-    expect(doSetor.projetos.length).toBeLessThanOrEqual(todos.projetos.length)
-    const soma = (r: typeof todos) => r.projetos.reduce((s, p) => s + p.totalFrentes, 0)
-    expect(soma(doSetor)).toBeLessThan(soma(todos))
+    expect(todos.projetos.length).toBeGreaterThan(0)
+    expect(plano(t9(f({ setor: ['plataformas'] })))).toBe(plano(todos))
+    expect(plano(t9(f({ setor: ['sistemas-corporativos'] })))).toBe(plano(todos))
   })
 
   it('TENDENCIA_FLUXO pelo despacho: o setor chega ao cálculo', () => {

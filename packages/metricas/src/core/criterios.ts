@@ -555,6 +555,18 @@ export const VERSAO_CRITERIO_E5_PORTFOLIO: VersaoCriterio = {
 }
 
 /**
+ * Pedido 118 (K-671 e K-738, decisão do dono P-K671-1 = 1a, 26/11 16:43): nos cartões de frente e projeto do Tático (T7, T9 e EI-FL2) os filtros de equipe e de setor
+ * deixam de atuar, porque frente e projeto não têm time; o cartão avisa "Não afetado por". Data = 2026-11-27, depois do marco zero de 19/11.
+ */
+export const VERSAO_CRITERIO_FRENTE_SEM_EQUIPE: VersaoCriterio = {
+  id: 'criterio-2026-11-27-frente-sem-equipe',
+  data: '2026-11-27',
+  descricao:
+    'T7, T9 e EI-FL2 deixaram de aplicar os filtros de equipe e de setor, porque frente e projeto não têm time (antes, com um desses filtros o cartão zerava); o cálculo, os percentis e a regra dos 20 itens não mudaram',
+  afeta: ['T7', 'T9', 'EI_FL2'],
+}
+
+/**
  * Pedido 110 (plano 110-plano-taticas-estrategicas, L6, decisões do dono Q-10 refeita de 2026-11-20 10:22 e Q-16 = A de 12:45): a data comprometida do E6 é o prazo do
  * card na versão vigente no instante em que o projeto entrou na coluna Comprometido; o deslize é a conclusão menos esse prazo. Sem fallback para a primeira coluna de trabalho.
  */
@@ -925,6 +937,7 @@ export const VERSOES_DA_BIBLIOTECA: readonly VersaoCriterio[] = [
   VERSAO_CRITERIO_S11_CONVERSAO_SO_NO_ESCOPO,
   VERSAO_CRITERIO_S12_REINCIDENCIA,
   VERSAO_CRITERIO_E5_PORTFOLIO,
+  VERSAO_CRITERIO_FRENTE_SEM_EQUIPE,
   VERSAO_CRITERIO_O4_BUG_INTERNO,
   VERSAO_CRITERIO_VAZAO_COM_BUG_INTERNO,
   VERSAO_CRITERIO_SISTEMA_INATIVO_JUNTO,

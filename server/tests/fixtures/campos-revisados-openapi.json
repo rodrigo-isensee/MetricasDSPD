@@ -3664,6 +3664,7 @@
     ],
     "/api/v1/metricas/VISAO_GERAL": [
       "acimaDe50",
+      "adicionadasAposInicio",
       "alertas",
       "amostra",
       "amostraPequena",

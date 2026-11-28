@@ -4,6 +4,7 @@ import {
   VERSAO_CRITERIO_E1_E9_SEGMENTO_UNICO,
   VERSAO_CRITERIO_E4_NATUREZA_PELAS_FATIAS_T3,
   VERSAO_CRITERIO_E5_DADO_REAL,
+  VERSAO_CRITERIO_FRENTE_SEM_EQUIPE,
   VERSAO_CRITERIO_E6_COMPROMISSO_COLUNA_COMPROMETIDO,
   VERSAO_CRITERIO_E6_PRAZO_QUE_SOME_E_VOLTA,
   VERSAO_CRITERIO_E6_REPLANEJAMENTO_ULTIMA_DATA,
@@ -130,6 +131,14 @@ describe('versões de critério dos lotes L1 e L2 (pedido 110)', () => {
     const v = VERSAO_CRITERIO_E5_PORTFOLIO
     expect([...v.afeta]).toEqual(['E5'])
     expect(v.id).toBe('criterio-2026-11-27-e5-portfolio')
+    expect(v.data > MARCO_ZERO).toBe(true)
+    expect(VERSOES_DA_BIBLIOTECA).toContain(v)
+  })
+
+  it('K-671: T7, T9 e EI_FL2 sem equipe e setor registra a mudança de 2026-11-27 (P-K671-1), afetando só eles', () => {
+    const v = VERSAO_CRITERIO_FRENTE_SEM_EQUIPE
+    expect([...v.afeta]).toEqual(['T7', 'T9', 'EI_FL2'])
+    expect(v.id).toBe('criterio-2026-11-27-frente-sem-equipe')
     expect(v.data > MARCO_ZERO).toBe(true)
     expect(VERSOES_DA_BIBLIOTECA).toContain(v)
   })
