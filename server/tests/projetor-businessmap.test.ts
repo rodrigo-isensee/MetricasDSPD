@@ -556,13 +556,27 @@ describe('projetarFasesDeteccao: etapa do bug (113, K-623b L2b)', () => {
     expect(Object.keys(a.notas).every((k) => /^[a-z_]+$/.test(k) && k.length + 5 <= 40)).toBe(true);
   });
 
-  it('sem a tabela de etapas (vazia ou ausente): a fase é gravada como sempre, a etapa fica nula e nenhuma nota de etapa é contada', async () => {
+  it('sem a tabela de etapas (vazia ou ausente): a fase é gravada como sempre, a etapa de quem não tinha segue nula e nenhuma nota de etapa é contada', async () => {
     for (const etapasDeteccao of [new Map<string, EtapaDeteccao>(), undefined]) {
       const d = montarFase([BUG('1', '9'), BUG('2', '8')], [PAI_EM_3, PAI_ENTREGUE], []);
       const a = acc();
       await projetarFasesDeteccao(d.pool, S, { ...ref([]), etapasDeteccao }, 88, AGORA, a);
       expect(a.notas).toEqual({});
       expect(d.chamadas.filter((x) => x.texto.startsWith('UPDATE')).map((x) => x.valores)).toEqual([['1', 'Desenvolvimento', 88, null], ['2', 'Produção', 88, null]]);
+    }
+  });
+
+  // K-799 A1 (decisão expressa do dono, 28/11): tabela de etapas vazia ou ausente não escreve nada na etapa (igual à fase); a etapa já gravada fica.
+  it('sem a tabela de etapas: bug que já tem etapa e fase iguais não é regravado, e a etapa gravada não é anulada quando só a fase muda', async () => {
+    for (const etapasDeteccao of [new Map<string, EtapaDeteccao>(), undefined]) {
+      const a = montarFase([BUG('1', '9', 'Desenvolvimento pronto', 'Desenvolvimento')], [PAI_EM_3], []);
+      const contaA = acc();
+      await projetarFasesDeteccao(a.pool, S, { ...ref([]), etapasDeteccao }, 88, AGORA, contaA);
+      expect(a.chamadas.filter((x) => /^(UPDATE|INSERT|DELETE)/.test(x.texto))).toEqual([]);
+      expect(contaA.deteccoesGravadas).toBe(0);
+      const b = montarFase([BUG('1', '9', 'Desenvolvimento pronto', 'Produção')], [PAI_EM_3], []);
+      await projetarFasesDeteccao(b.pool, S, { ...ref([]), etapasDeteccao }, 88, AGORA, acc());
+      expect(b.chamadas.filter((x) => x.texto.startsWith('UPDATE')).map((x) => x.valores)).toEqual([['1', 'Desenvolvimento', 88, 'Desenvolvimento pronto']]);
     }
   });
 
