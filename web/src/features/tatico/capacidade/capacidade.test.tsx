@@ -1,0 +1,98 @@
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { createMemoryRouter, RouterProvider } from 'react-router'
+import { describe, expect, it, vi } from 'vitest'
+import { fonteDeTeste, renderizarApp } from '@/test/helpers'
+import { Provedores } from '@/app/App'
+import CapacidadePage, { type EstadoCapacidade } from './CapacidadePage'
+
+function montar(estado: EstadoCapacidade, onTentarDeNovo?: () => void) {
+  const roteador = createMemoryRouter(
+    [
+      {
+        path: '*',
+        element: <CapacidadePage estado={estado} {...(onTentarDeNovo ? { onTentarDeNovo } : {})} />,
+      },
+    ],
+    { initialEntries: ['/tatico/capacidade'] },
+  )
+  return render(
+    <Provedores fonte={fonteDeTeste}>
+      <RouterProvider router={roteador} />
+    </Provedores>,
+  )
+}
+
+describe('119 F1: rota /tatico/capacidade', () => {
+  it('abre dentro do shell e traz o aviso de que ausência é dia útil sem apontamento, não controle de ponto', async () => {
+    renderizarApp('/tatico/capacidade')
+    expect(await screen.findByRole('heading', { level: 1, name: 'Tático' })).toBeInTheDocument()
+    const como = await screen.findByTestId('como-ler')
+    expect(como).toHaveTextContent('dia útil sem apontamento')
+    expect(como).toHaveTextContent('Não é controle de ponto')
+    expect(screen.getByRole('heading', { level: 2, name: 'Como ler esta aba' })).toBeInTheDocument()
+  })
+
+  it('a finalidade não promete nem nega pessoa, esforço ou custo, e o aviso não fala de recorte por equipe', async () => {
+    montar('vazio')
+    const f = await screen.findByTestId('finalidade-capacidade')
+    expect(f).not.toHaveTextContent(/nenhuma pessoa|esforço|custo/i)
+    expect(f).toHaveTextContent(
+      'Não há ranking, meta por pessoa, comparação entre equipes nem avaliação individual',
+    )
+    const como = screen.getByTestId('como-ler')
+    expect(como).toHaveTextContent('Nenhuma visão compara equipes entre si.')
+    expect(como).not.toHaveTextContent(/uma equipe por vez/)
+  })
+
+  it('anuncia a visão ao leitor de tela com um h2 Capacidade', async () => {
+    montar('vazio')
+    expect(await screen.findByRole('heading', { level: 2, name: 'Capacidade' })).toBeInTheDocument()
+  })
+
+  it('o seletor marca Capacidade e leva ao Painel', async () => {
+    const u = userEvent.setup()
+    renderizarApp('/tatico/capacidade')
+    expect(await screen.findByRole('radiogroup', { name: 'Visão' })).toBeInTheDocument()
+    expect(screen.getByRole('radio', { name: 'Capacidade' })).toBeChecked()
+    await u.click(screen.getByRole('radio', { name: 'Painel' }))
+    expect(await screen.findByTestId('metrica-T2')).toBeInTheDocument()
+    expect(screen.getByRole('radio', { name: 'Painel' })).toBeChecked()
+    expect(screen.queryByTestId('aba-capacidade')).not.toBeInTheDocument()
+  })
+
+  it('o Tático abre em Painel e o seletor leva à Capacidade', async () => {
+    const u = userEvent.setup()
+    renderizarApp('/tatico')
+    expect(await screen.findByRole('radio', { name: 'Painel' })).toBeChecked()
+    expect(screen.queryByTestId('aba-capacidade')).not.toBeInTheDocument()
+    await u.click(screen.getByRole('radio', { name: 'Capacidade' }))
+    expect(await screen.findByTestId('aba-capacidade')).toBeInTheDocument()
+    expect(screen.getByRole('radio', { name: 'Capacidade' })).toBeChecked()
+  })
+
+  it('sem dado ainda: estado vazio com orientação, sem botão de exportar', async () => {
+    renderizarApp('/tatico/capacidade')
+    expect(await screen.findByTestId('estado-vazio-CAP')).toHaveTextContent(
+      'Ainda não há dado de capacidade',
+    )
+    expect(screen.queryByRole('button', { name: /exportar/i })).not.toBeInTheDocument()
+  })
+
+  it('carregando: esqueleto, com o anúncio para leitor de tela', async () => {
+    montar('carregando')
+    expect(await screen.findByTestId('estado-carregando-CAP')).toBeInTheDocument()
+    expect(screen.getByTestId('anuncio-capacidade')).toHaveTextContent('Carregando a capacidade.')
+  })
+
+  it('erro: mensagem e "Tentar de novo" chama a nova tentativa', async () => {
+    const u = userEvent.setup()
+    const tentar = vi.fn()
+    montar('erro', tentar)
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Não foi possível carregar a capacidade',
+    )
+    await u.click(screen.getByRole('button', { name: 'Tentar de novo' }))
+    expect(tentar).toHaveBeenCalledTimes(1)
+  })
+})
