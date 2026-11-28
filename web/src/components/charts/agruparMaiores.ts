@@ -53,12 +53,3 @@ export function cortarMaiores<T>(ordenados: readonly T[]): MaioresEDemais<T> {
   if (ordenados.length <= LIMITE_TODAS) return { visiveis: [...ordenados], demais: [] }
   return { visiveis: ordenados.slice(0, LIMITE_MAIORES), demais: ordenados.slice(LIMITE_MAIORES) }
 }
-
-/** Ordena por volume e corta (a forma curta para quem só precisa dos dois grupos). */
-export function maioresEDemais<T>(
-  itens: readonly T[],
-  volume: (t: T) => number,
-  nome: (t: T) => string,
-): MaioresEDemais<T> {
-  return cortarMaiores(ordenarPorVolume(itens, volume, nome))
-}
