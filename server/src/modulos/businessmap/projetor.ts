@@ -387,7 +387,7 @@ type LinhaBug = { card_id: string; tipo: string | null; card_pai: string | null;
  * 105 (E7.5): fase de detecção dos bugs, DEPOIS de todos os lotes (o pai pode estar em outro lote). Para cada bug (e cada card que já tem fase), a coluna do pai na criação do
  * bug pela tabela `fase_deteccao_coluna` (regra em `faseDeDeteccao`). Só escreve o que mudou: `dim_card.fase_deteccao` por UPDATE e uma versão nova em `dim_card_versao`
  * (cópia da vigente com a fase nova); nunca apaga nem altera versão existente, então o histórico fica. Sem tabela carregada nada é escrito. Notas só com contagem.
- * 113 (K-623b L2b): a etapa (`etapaDeDeteccao`, mesma coluna do pai) é gravada junto da fase, pela mesma regra de só escrever o que mudou; sem tabela de etapas, a etapa fica nula.
+ * 113 (K-623b L2b): a etapa (`etapaDeDeteccao`, mesma coluna do pai) é gravada junto da fase, pela mesma regra de só escrever o que mudou; sem tabela de etapas, a etapa não é escrita (K-799 A1: a já gravada fica).
  */
 export async function projetarFasesDeteccao(db: Consultavel, S: Esquemas, ref: Referencia, coletaId: number, inicio: Date, acc: ResultadoProjecao): Promise<void> {
   const mapa = ref.fasesDeteccao ?? new Map();
@@ -418,8 +418,8 @@ export async function projetarFasesDeteccao(db: Consultavel, S: Esquemas, ref: R
     const paiDoBug = b.card_pai === null ? undefined : pais.get(b.card_pai);
     const r = ehBug ? faseDeDeteccao({ criadoEm, cardPai: b.card_pai }, paiDoBug, mapa, papelDe) : { fase: null, nota: null };
     if (r.nota !== null) acc.notas[r.nota] = (acc.notas[r.nota] ?? 0) + 1;
-    // sem a tabela de etapas carregada nenhum bug tem etapa e nenhuma nota é contada (a fase não depende dela)
-    const e = etapas.size === 0 ? { etapa: null, nota: null } : etapaDeDeteccao({ criadoEm, cardPai: b.card_pai }, paiDoBug, r.fase, etapas);
+    // K-799 A1 (decisão do dono, 28/11): sem a tabela de etapas nada é escrito na etapa (como na fase sem a sua): a etapa já gravada fica e nenhuma nota é contada; a fase não depende dela
+    const e = etapas.size === 0 ? { etapa: b.etapa_deteccao, nota: null } : etapaDeDeteccao({ criadoEm, cardPai: b.card_pai }, paiDoBug, r.fase, etapas);
     if (e.nota !== null) acc.notas[e.nota] = (acc.notas[e.nota] ?? 0) + 1;
     if (r.fase !== b.fase_deteccao || e.etapa !== b.etapa_deteccao) mudancas.push({ card_id: b.card_id, fase: r.fase, etapa: e.etapa });
   }
