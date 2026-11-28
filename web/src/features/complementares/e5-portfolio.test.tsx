@@ -131,7 +131,24 @@ describe('K-741: E5 com a previsão do portfólio', () => {
 
 describe('K-741: E5 com o back antigo (sem portfolio)', () => {
   it('só com projetos: o cartão continua como antes, com a tabela por projeto', async () => {
-    const c = await abrir(new FonteAjustada({}))
+    // A biblioteca 0.12.0 já devolve só `portfolio` (projetos vazio): a forma antiga é montada aqui, de propósito.
+    const c = await abrir(
+      new FonteAjustada({
+        E5: (r: never) => {
+          const d = r as Qualquer
+          delete d.portfolio
+          d.projetos = [
+            {
+              projetoId: 'P-1',
+              projeto: 'Projeto antigo',
+              frentesRestantes: 4,
+              frentesAdicionadasAposInicio: 1,
+              previsao: previsaoOk,
+            },
+          ]
+        },
+      }),
+    )
     const cab = within(c)
       .getAllByRole('columnheader')
       .map((x) => x.textContent)
@@ -145,6 +162,8 @@ describe('K-741: E5 com projetos vazio e sem portfolio (back novo, front no cont
     const c = await abrir(
       new FonteAjustada({
         E5: (r: never) => {
+          // A biblioteca 0.12.0 sempre traz `portfolio`; o contrato antigo o descartava: tira-o de propósito.
+          delete (r as Qualquer).portfolio
           ;(r as Qualquer).projetos = []
         },
       }),
