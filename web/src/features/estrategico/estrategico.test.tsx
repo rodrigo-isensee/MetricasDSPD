@@ -76,6 +76,18 @@ describe('E1 lead time de projetos', () => {
     expect(within(el).getByTestId('e1-variacao')).toHaveTextContent('−25%')
     expect(within(el).queryByTestId('amostra-insuficiente-E1')).not.toBeInTheDocument()
   })
+  it('K-735: o Como ler explica por que a fração difere do cartão "fora da nossa gestão"', async () => {
+    renderizarApp('/estrategico', new FonteFixa({ E1: e1(true) }))
+    const el = await cartao('E1')
+    const secao = (await within(el).findByRole('heading', { name: 'Como ler', hidden: true }))
+      .parentElement as HTMLElement
+    expect(secao).toHaveTextContent('Quanto do tempo do solicitante fica fora da nossa gestão?')
+    expect(secao).toHaveTextContent('mediana das frações')
+    expect(secao).toHaveTextContent('razão entre as duas medianas')
+    expect(secao).toHaveTextContent('os dois estão corretos')
+    // Sem número novo: o texto não crava percentual.
+    expect(secao.textContent).not.toMatch(/\d+\s?%/)
+  })
 })
 
 const tri = (t: string, n: number, pct: number | null, fora = 14) => ({
