@@ -2,6 +2,9 @@
 # Teste do scripts/trava-versao-contratos.sh (K-551) num repositório descartável, sem rede: uma homolog com a 0.5.0 publicada
 # e uma develop que muda packages/contratos/src depois dela. Casos: mudou sem subir (falha, rc 1); mudou e subiu (passa); desceu a version (falha, rc 1);
 # só teste mudou (passa); homolog com push posterior na mesma versão (a conta é contra a primeira publicação); ref ausente (rc 2).
+# K-560: src mudado no próprio commit da 0.5.0 (a conta para no mais antigo com a version, não vai à história toda); [commit]
+# diferente de HEAD; subida só de patch (passa); alvo ausente e version ausente ou JSON inválido (rc 2); a mesma version em
+# commits não contíguos da homolog (a conta para na primeira troca de version, não pula para a ocorrência mais antiga).
 # SCRIPT_SOB_TESTE troca o script (usado na prova do mutante).
 set -uo pipefail
 unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_COMMON_DIR GIT_PREFIX GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OBJECT_DIRECTORIES
@@ -25,7 +28,8 @@ git config commit.gpgsign false
 versao 0.4.0; echo 'export const a = 1;' > packages/contratos/src/index.ts
 git add -A && git commit -q -m '0.4.0'
 git branch homolog
-versao 0.5.0; git add -A && git commit -q -m '0.5.0'
+versao 0.5.0; echo 'export const z = 0;' >> packages/contratos/src/index.ts # src muda junto da 0.5.0 (review A2 do K-551)
+git add -A && git commit -q -m '0.5.0'
 git switch -q homolog && git merge -q --no-ff --no-edit develop && git switch -q develop # publica a 0.5.0
 PUB1="$(git rev-parse homolog)"
 
@@ -36,6 +40,18 @@ git add -A && git commit -q -m 'contrato muda sem subir'
 trava; rc=$?
 [ "$rc" -eq 1 ] && grep -q 'packages/contratos/src/index.ts' "$TMP/out"
 verifica "mudou sem subir falha (rc 1) e nomeia o arquivo" $?
+
+# [commit] diferente de HEAD (QA A4 do K-551): HEAD falha, mas o commit publicado passado como argumento passa.
+trava "$PUB1"; verifica "[commit] diferente de HEAD é o que a trava confere" $?
+trava nao-existe; rc=$?
+[ "$rc" -eq 2 ] && grep -q 'commit nao-existe ausente' "$TMP/out"
+verifica "commit alvo ausente sai com 2 e diz qual" $?
+
+# subida só de patch (QA A2 do K-551): 0.5.0 para 0.5.1 com src mudado passa.
+git switch -q -c patch
+versao 0.5.1; git add -A && git commit -q -m 'sobe 0.5.1'
+trava; verifica "subida só de patch passa" $?
+git switch -q develop
 
 # push posterior na homolog com a mesma versão (e package.json tocado sem subir): o registro guarda a primeira publicação,
 # a conta não zera.
@@ -63,6 +79,28 @@ trava; verifica "só *.test.ts mudou passa" $?
 TRAVA_VERSAO_REF=nao-existe bash scripts/trava-versao-contratos.sh >"$TMP/out" 2>&1; rc=$?
 [ "$rc" -eq 2 ]; verifica "ref ausente sai com 2, sem passar em silêncio" $?
 grep -q 'ref nao-existe ausente' "$TMP/out"; verifica "ref ausente diz qual ref falta" $?
+
+# version ilegível no alvo, com src igual ao publicado (review A3 e QA A3 do K-551): rc 2, nunca "ok".
+git switch -q -c sem-versao "$PUB1"
+printf '{\n  "name": "@metricas-dspd/contratos"\n}\n' > packages/contratos/package.json
+git add -A && git commit -q -m 'sem version'
+trava; rc=$?
+[ "$rc" -eq 2 ] && grep -q 'version ilegível' "$TMP/out"
+verifica "package.json sem version no alvo sai com 2" $?
+echo '{ "version": ' > packages/contratos/package.json
+git add -A && git commit -q -m 'json inválido'
+trava; rc=$?
+[ "$rc" -eq 2 ]; verifica "package.json inválido no alvo sai com 2" $?
+
+# a mesma version em commits não contíguos da homolog (QA A4 do K-551): 0.5.0 com src s1, volta a 0.4.0, de novo 0.5.0 com
+# src s2. A publicação vigente é a da ponta; a conta não pula para a 0.5.0 mais antiga.
+git switch -q --orphan nc-homolog && git rm -rqf . >/dev/null 2>&1
+mkdir -p scripts packages/contratos/src && cp "$SCRIPT" scripts/trava-versao-contratos.sh
+versao 0.5.0; echo 'export const s = 1;' > packages/contratos/src/index.ts; git add -A && git commit -q -m '0.5.0 s1'
+versao 0.4.0; git add -A && git commit -q -m 'volta 0.4.0'
+versao 0.5.0; echo 'export const s = 2;' > packages/contratos/src/index.ts; git add -A && git commit -q -m '0.5.0 s2'
+TRAVA_VERSAO_REF=nc-homolog bash scripts/trava-versao-contratos.sh >"$TMP/out" 2>&1
+verifica "mesma version em commits não contíguos conta da ocorrência mais nova" $?
 
 [ "$falhas" -eq 0 ] && echo "trava-versao-contratos.test: tudo ok" || echo "trava-versao-contratos.test: $falhas falha(s)"
 [ "$falhas" -eq 0 ]
