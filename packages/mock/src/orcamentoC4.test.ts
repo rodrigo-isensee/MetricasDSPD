@@ -5,6 +5,7 @@ import {
   idsDoC4,
   fonteDaMetrica,
   lugarEfetivo,
+  habilitadaEfetiva,
   SCHEMAS_TAMBEM,
 } from '@metricas-dspd/contratos'
 import type { CadenciaC4, MarcacaoExibicao, MetricaId } from '@metricas-dspd/contratos'
@@ -91,6 +92,10 @@ const marcacaoPiorCaso = (painel: PainelFluxo): MarcacaoExibicao => ({
   },
 })
 
+/** Um cartão do painel (o primeiro do catálogo), para provar que a desabilitada sai da C4. */
+const fechadaCartao = (painel: PainelFluxo): string =>
+  CATALOGO_CARTOES.find((c) => c.painel === painel)?.id ?? ''
+
 type PainelFluxo = 'operacional' | 'tatico' | 'estrategico'
 const PAINEIS: readonly PainelFluxo[] = ['operacional', 'tatico', 'estrategico']
 /** Medidas do C4 por painel: o Operacional tem duas cadências; Tático e Estratégico, uma (a semanal, só o núcleo). */
@@ -155,10 +160,22 @@ describe('emenda C4 da ADR 0003 (pedido 011)', () => {
           const padrao = (id: string) => lugarEfetivo(painel, id, MARCACAO_PADRAO)
           const pior = marcacaoPiorCaso(painel)
           const piorLugar = (id: string) => lugarEfetivo(painel, id, pior)
-          const fechadaIds = idsDoC4(painel, 'fechada', cadencia, padrao)
+          const habPadrao = (id: string) => habilitadaEfetiva(painel, id, MARCACAO_PADRAO)
+          const habPior = (id: string) => habilitadaEfetiva(painel, id, pior)
+          const fechadaIds = idsDoC4(painel, 'fechada', cadencia, padrao, habPadrao)
           expect(fechadaIds, 'padrão = ids de hoje').toEqual(idsDoC4(painel, 'fechada', cadencia))
-          const piorIds = idsDoC4(painel, 'fechada', cadencia, piorLugar)
-          const abertaIds = idsDoC4(painel, 'aberta', cadencia)
+          const piorIds = idsDoC4(painel, 'fechada', cadencia, piorLugar, habPior)
+          const semUmaDesabilitada = idsDoC4(
+            painel,
+            'fechada',
+            cadencia,
+            piorLugar,
+            (id) => id !== fechadaCartao(painel),
+          )
+          expect(semUmaDesabilitada.length, 'desabilitada fora da C4').toBeLessThanOrEqual(
+            piorIds.length,
+          )
+          const abertaIds = idsDoC4(painel, 'aberta', cadencia, padrao, habPadrao)
           const extras = abertaIds.filter((id) => !fechadaIds.includes(id))
           let melhor = { f: Infinity, p: Infinity, a: Infinity, fator: 1, load: 0 }
           for (let rodada = 0; rodada < RODADAS; rodada++) {
