@@ -374,6 +374,24 @@ describe('T3 alocação', () => {
     expect(aviso).toHaveTextContent('Aqui há 4 cards')
     expect(aviso.textContent).not.toMatch(/itens/)
   })
+  it('E1.181: a leitura diz "amostra pequena, N <unidade da base>", sem citar o 20, inclusive com N = 1', async () => {
+    const base = t3('insuficiente')
+    const naturezas = base.naturezas.map((n) => nat(n.natureza, null, 1))
+    for (const [n, texto] of [
+      [1, 'Percentuais indisponíveis: amostra pequena, 1 card.'],
+      [4, 'Percentuais indisponíveis: amostra pequena, 4 cards.'],
+    ] as const) {
+      const fonte = new FonteFixa({
+        T3: { ...base, naturezas, base: { n, unidade: 'cards', janela: COMUM.base.janela } },
+      })
+      const { unmount } = renderizarApp('/tatico', fonte)
+      const el = await cartao('T3')
+      const leitura = within(el).getByTestId('leitura-T3')
+      expect(leitura).toHaveTextContent(texto)
+      expect(leitura.textContent).not.toMatch(/20/)
+      unmount()
+    }
+  })
   it('percentuais somem com menos de 20 itens no total (T-N20)', async () => {
     const base = t3('insuficiente')
     const naturezas = base.naturezas.map((n) => nat(n.natureza, null, 3))
