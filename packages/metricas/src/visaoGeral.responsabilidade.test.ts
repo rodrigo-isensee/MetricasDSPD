@@ -42,6 +42,8 @@ describe('099: Visão geral com a responsabilidade do atraso disponível', () =>
     expect(r.alertas.find((x) => x.codigo === 'O12_VENCIDOS_INTERNOS')).toMatchObject({
       metrica: 'O12',
       valor: 1,
+      // 118 E6.668 (A1 do QA e do review): a unidade do alerta é a base.unidade do O12.
+      unidade: 'acordos',
     })
   })
 })

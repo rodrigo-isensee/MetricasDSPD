@@ -91,7 +91,7 @@ describe('K-734 Estratégico da Visão geral com os quatro de dado real', () => 
       .find((n) => n.nivel === 'estrategico')
       ?.indicadores.find((i) => i.codigo === 'E1')
     expect(e1?.valor).toBeNull()
-    expect(e1?.amostra).toEqual({ n: 3, minimo: 20 })
+    expect(e1?.amostra).toEqual({ n: 3, minimo: 20, unidade: 'projetos concluídos' })
   })
 
   it('abaixo de 20 frentes concluídas o E5 não publica o número (valor nulo e amostra); com 25 publica a mediana', () => {
@@ -118,7 +118,11 @@ describe('K-734 Estratégico da Visão geral com os quatro de dado real', () => 
         ?.indicadores.find((i) => i.codigo === 'E5')
     const poucas = e5De(3)
     expect(poucas?.valor).toBeNull()
-    expect(poucas?.amostra).toEqual({ n: poucas?.base.n, minimo: 20 })
+    expect(poucas?.amostra).toEqual({
+      n: poucas?.base.n,
+      minimo: 20,
+      unidade: 'frentes concluídas',
+    })
     expect(poucas?.base.n).toBeLessThan(20)
     const muitas = e5De(25)
     expect(muitas?.valor).not.toBeNull()

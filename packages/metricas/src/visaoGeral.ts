@@ -121,6 +121,7 @@ export function calcularVisaoGeral(
       codigo: 'O2_ACIMA_P95',
       valor: o2.acimaP95,
       de: o2.itens.length,
+      unidade: o2.base.unidade,
     })
   if (o1.statusMeta === 'fora')
     add({
@@ -130,6 +131,7 @@ export function calcularVisaoGeral(
       codigo: 'O1_WIP_ACIMA_LIMITE',
       valor: o1.diasDentroDoLimite.k,
       de: o1.diasDentroDoLimite.n,
+      unidade: o1.base.unidade,
     })
   if (o10.acimaDe180.time > 0)
     add({
@@ -139,6 +141,7 @@ export function calcularVisaoGeral(
       codigo: 'O10_BACKLOG_180',
       valor: o10.acimaDe180.time,
       de: o10.time.n,
+      unidade: o10.base.unidade,
     })
   if (o12.vencidosCausaInterna !== null && o12.vencidosCausaInterna > 0)
     add({
@@ -148,6 +151,7 @@ export function calcularVisaoGeral(
       codigo: 'O12_VENCIDOS_INTERNOS',
       valor: o12.vencidosCausaInterna,
       de: null,
+      unidade: o12.base.unidade,
     })
   // Sem limite de WIP no recorte (H-12) a taxa não é publicada (n = 0): valor nulo e sem meta.
   const diasNoLimite = o1.diasDentroDoLimite
@@ -270,6 +274,7 @@ export function calcularVisaoGeral(
       codigo: 'E3_SEM_RESULTADO',
       valor: e3.semFicha,
       de: e3.comFicha.n,
+      unidade: e3.base.unidade,
     })
   if (e2 !== null && e2.statusMeta === 'fora' && e2.evolucaoVinculada.status === 'ok')
     add({
@@ -280,6 +285,7 @@ export function calcularVisaoGeral(
       valor: e2.evolucaoVinculada.pct,
       de: null,
     })
+  const baseE2 = { n: e2?.evolucaoVinculada.n ?? 0, unidade: 'itens de evolução' }
   const comMeta: Indicador[] =
     e2 === null || e3 === null
       ? []
@@ -298,11 +304,15 @@ export function calcularVisaoGeral(
             codigo: 'E2',
             valor: e2.evolucaoVinculada.status === 'ok' ? e2.evolucaoVinculada.pct : null,
             de: e2.evolucaoVinculada.n,
-            base: { n: e2.evolucaoVinculada.n, unidade: 'itens de evolução' },
+            base: baseE2,
             status: e2.statusMeta === 'sem-referencia' ? 'insuficiente' : e2.statusMeta,
             amostra:
               e2.evolucaoVinculada.status === 'insuficiente'
-                ? { n: e2.evolucaoVinculada.n, minimo: MINIMO_AMOSTRA }
+                ? {
+                    n: e2.evolucaoVinculada.n,
+                    minimo: MINIMO_AMOSTRA,
+                    unidade: baseE2.unidade,
+                  }
                 : null,
             ...irmao(e2.statusMetaAmostraPequena),
           },
@@ -340,15 +350,18 @@ export function calcularVisaoGeral(
   }
   if (real('E5')) {
     const e5 = calcularE5(bm, f12m)
+    const baseE5 = { n: e5.vazaoSemanal.n, unidade: 'frentes concluídas' }
     informativos.push({
       metrica: 'E5',
       codigo: 'E5',
       valor: e5.vazaoSemanal.mediana,
       de: null,
-      base: { n: e5.vazaoSemanal.n, unidade: 'frentes concluídas' },
+      base: baseE5,
       ...informativo,
       amostra:
-        e5.vazaoSemanal.mediana === null ? { n: e5.vazaoSemanal.n, minimo: MINIMO_AMOSTRA } : null,
+        e5.vazaoSemanal.mediana === null
+          ? { n: baseE5.n, minimo: MINIMO_AMOSTRA, unidade: baseE5.unidade }
+          : null,
       periodo: { inicio: e5.janelaPercentis.inicio, fim: e5.janelaPercentis.fim },
     })
   }
@@ -357,14 +370,18 @@ export function calcularVisaoGeral(
     const seg = e1.segmentos[0]
     if (seg !== undefined) {
       const est = seg.estatistica
+      const baseE1 = { n: seg.n, unidade: 'projetos concluídos' }
       informativos.push({
         metrica: 'E1',
         codigo: 'E1',
         valor: est.status === 'ok' ? est.valor.total.p50 : null,
         de: null,
-        base: { n: seg.n, unidade: 'projetos concluídos' },
+        base: baseE1,
         ...informativo,
-        amostra: est.status === 'ok' ? null : { n: est.n, minimo: MINIMO_AMOSTRA },
+        amostra:
+          est.status === 'ok'
+            ? null
+            : { n: est.n, minimo: MINIMO_AMOSTRA, unidade: baseE1.unidade },
         periodo: { inicio: e1.janelaPercentis.inicio, fim: e1.janelaPercentis.fim },
       })
     }
@@ -409,6 +426,7 @@ export function calcularVisaoGeral(
   // Sem filtro de prioridade, as cinco prioridades sempre estão presentes.
   const p1 = s2.prioridades.find((p) => p.prioridade === 'P1') as (typeof s2.prioridades)[number]
   const p1Taxa = p1.restauracao.taxa
+  const baseS2P1 = { n: p1Taxa.n, unidade: 'chamados P1' }
   const sustentacao: Indicador[] = [
     {
       metrica: 'S2',
@@ -437,10 +455,13 @@ export function calcularVisaoGeral(
       codigo: 'S2_P1',
       valor: p1Taxa.status === 'ok' ? p1Taxa.pct : null,
       de: p1Taxa.n,
-      base: { n: p1Taxa.n, unidade: 'chamados P1' },
+      base: baseS2P1,
       status:
         p1.restauracao.statusMeta === 'sem-referencia' ? 'insuficiente' : p1.restauracao.statusMeta,
-      amostra: p1Taxa.status === 'insuficiente' ? { n: p1Taxa.n, minimo: MINIMO_AMOSTRA } : null,
+      amostra:
+        p1Taxa.status === 'insuficiente'
+          ? { n: p1Taxa.n, minimo: MINIMO_AMOSTRA, unidade: baseS2P1.unidade }
+          : null,
       ...irmao(p1.restauracao.statusMetaAmostraPequena),
     },
   ]

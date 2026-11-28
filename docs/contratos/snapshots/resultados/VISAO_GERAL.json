@@ -108,6 +108,9 @@
               "null"
             ]
           },
+          "unidade": {
+            "type": "string"
+          },
           "amostraPequena": {
             "type": "boolean",
             "const": true
@@ -284,6 +287,9 @@
                         },
                         "minimo": {
                           "type": "number"
+                        },
+                        "unidade": {
+                          "type": "string"
                         }
                       },
                       "required": [
