@@ -13,6 +13,8 @@ export {
   type MetricaQuery,
   type EstadoMetrica,
 } from './useMetrica'
+export { useListaCards, PAGINA_LISTA_CARDS, type ListaCardsQuery } from './useListaCards'
+export type { ListasCards, OpcoesListaCards } from './FonteMetricas'
 export { lerModoMock, type ModoMock } from './simulacao'
 export { HttpFonteMetricas, PAGINA_O2 } from './http/HttpFonteMetricas'
 export { ErroApi } from './http/ErroApi'

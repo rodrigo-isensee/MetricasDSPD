@@ -3,13 +3,14 @@ import {
   type ContratoMetricas,
   type Dominio,
   type EstadoColeta,
+  type FiltrosFluxo,
   type MetricaId,
   type OpcoesFiltro,
   type PaginaColetas,
   type ResultadoDe,
   type VersaoCriterio,
 } from '@metricas-dspd/contratos'
-import type { FonteMetricas, OpcoesObter } from '../FonteMetricas'
+import type { FonteMetricas, ListasCards, OpcoesListaCards, OpcoesObter } from '../FonteMetricas'
 import { ErroApi } from './ErroApi'
 import { SemDadoRealErro } from './SemDadoRealErro'
 import { filtrosParaQuery } from './filtrosParaQuery'
@@ -107,6 +108,25 @@ export class HttpFonteMetricas implements FonteMetricas {
       `/metricas/${id}${q ? `?${q}` : ''}`,
       semDadoRealLeitura.or(schema),
       opcoes?.signal,
+    )
+    if ('estado' in r) throw new SemDadoRealErro(r.metrica, r.motivo)
+    return r
+  }
+
+  async listaCards<L extends keyof ListasCards>(
+    id: L,
+    filtros: FiltrosFluxo,
+    { page, pageSize, signal }: OpcoesListaCards,
+  ): Promise<ListasCards[L]> {
+    const { SCHEMAS_LISTA_CARDS_LEITURA, semDadoRealLeitura } =
+      await import('@metricas-dspd/contratos/validacao')
+    const q = filtrosParaQuery(filtros, { page: String(page), pageSize: String(pageSize) })
+    const r = await this.buscar(
+      `/metricas/${id}/cards?${q}`,
+      semDadoRealLeitura.or(
+        SCHEMAS_LISTA_CARDS_LEITURA[id] as unknown as z.ZodType<ListasCards[L]>,
+      ),
+      signal,
     )
     if ('estado' in r) throw new SemDadoRealErro(r.metrica, r.motivo)
     return r

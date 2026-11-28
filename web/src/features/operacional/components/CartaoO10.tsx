@@ -14,6 +14,7 @@ import { fmtData, fmtInteiro, fmtMes, plural } from '@/lib/formatar'
 import { NOTAS_OPERACIONAL } from '../notas'
 import { mesEmAndamento } from '../tempo'
 import { propsCartao, slug } from '@/features/painel/propsCartao'
+import { VerOsCards } from './VerOsCards'
 import { LeiaJunto } from '@/features/complementares/LeiaJunto'
 
 const VALORES = TIPOS_CARD.map(slug)
@@ -91,6 +92,8 @@ export function CartaoO10({ filtros }: { filtros: FiltrosFluxo }) {
               />
             )}
           </div>
+          {/* Só a visão do time ganha o botão (decisão do dono); N = itens da visão do time. */}
+          <VerOsCards metrica="O10" filtros={filtros} total={d.time.n} amostraPequena={pequena} />
           {faixas ? (
             <SeletorLocal
               codigo="O10"

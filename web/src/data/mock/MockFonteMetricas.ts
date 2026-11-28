@@ -1,13 +1,14 @@
 import type {
   Dominio,
   EstadoColeta,
+  FiltrosFluxo,
   MetricaId,
   PaginaColetas,
   VersaoCriterio,
 } from '@metricas-dspd/contratos'
 import type { OpcoesFiltro } from '@metricas-dspd/contratos'
 import type { ContratoMetricas, ResultadoDe } from '@metricas-dspd/contratos'
-import type { FonteMetricas } from '../FonteMetricas'
+import type { FonteMetricas, ListasCards, OpcoesListaCards } from '../FonteMetricas'
 import type { ArgsPorMetodo, Metodo, Pedido, Resposta } from './protocolo'
 import type { EstadoWorker } from './nucleoMock'
 import { SENTINELA_MOCK } from './sentinela'
@@ -159,6 +160,55 @@ export class MockFonteMetricas implements FonteMetricas {
     const ms = this.opcoes.latenciaMs ?? ((await this.chamar('latencia')) as number)
     await esperar(ms)
     return (await this.chamar('obter', id, filtros)) as ResultadoDe<K>
+  }
+
+  /**
+   * Lista fictícia (K-620): o total é o do cartão com os mesmos filtros e os itens são sintéticos, na ordem do servidor
+   * (O12 por atraso decrescente, O10 por idade decrescente), sem título nem identificador de card real.
+   */
+  async listaCards<L extends keyof ListasCards>(
+    id: L,
+    filtros: FiltrosFluxo,
+    { page, pageSize }: OpcoesListaCards,
+  ): Promise<ListasCards[L]> {
+    const total =
+      id === 'O10'
+        ? (await this.obter('O10', filtros)).time.n
+        : (await this.obter('O12', filtros)).totais.vencidos
+    const dataReferencia = await this.dataReferencia()
+    const de = (page - 1) * pageSize
+    const n = Math.max(0, Math.min(pageSize, total - de))
+    const itensMeta = { page, pageSize, total }
+    const base = (i: number) => ({
+      cardId: String(9000 + i),
+      titulo: `Card fictício ${i + 1}`,
+      tipo: i % 2 === 0 ? 'Melhoria' : 'Incidente interno',
+      link: `https://businessmap.exemplo.invalid/card/${9000 + i}`,
+    })
+    const indices = Array.from({ length: n }, (_, k) => de + k)
+    if (id === 'O10') {
+      const itens = indices.map((i) => {
+        const corridos = Math.max(1, 400 - i * 2)
+        const faixa = corridos > 180 ? '181+' : corridos > 90 ? '91-180' : '0-90'
+        return {
+          ...base(i),
+          idadeDiasCorridos: corridos,
+          idadeDiasUteis: Math.round(corridos * 0.7),
+          faixa,
+        }
+      })
+      return { metrica: 'O10', dataReferencia, itens, itensMeta } as ListasCards[L]
+    }
+    const itens = indices.map((i) => ({
+      ...base(i),
+      mesAcordo: '2026-09',
+      dataAcordada: '2026-09-15',
+      situacao: (['aberto-vencido', 'entregue-com-atraso', 'descartado-apos-prazo'] as const)[
+        i % 3
+      ] as 'aberto-vencido' | 'entregue-com-atraso' | 'descartado-apos-prazo',
+      diasAtrasoUteis: Math.max(1, 60 - i),
+    }))
+    return { metrica: 'O12', dataReferencia, itens, itensMeta } as ListasCards[L]
   }
 
   async opcoesFiltro<D extends Dominio>(
