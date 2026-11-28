@@ -17,7 +17,7 @@ describe('conferirParametros: linha-base da lista sem finalizado_em', () => {
         return { rows: [{ tem_versao: true }] };
       },
     } as unknown as Consultavel;
-    expect(await conferirParametros(db, S, ATUAL, true, [])).toBeNull();
+    expect(await conferirParametros(db, S, ATUAL, true, [])).toEqual({ recusa: null, releitura: false });
     const versao = consultas.find((c) => c.sql.includes('ref_versao_criterio'));
     expect(versao?.params[1]).toBe('1970-01-01');
   });

@@ -55,7 +55,9 @@ async function compararComBase(db: Consultavel, S: Esquemas, atual: Partial<Hash
   return { mudadas, finalizadoEm };
 }
 
-export type RecusaDeParametros = { codigo: 'parametros-mudaram' | 'reconhecimento-sem-versao' | 'lista-sobrescrita' | 'releitura-pendente'; chaves: ChaveComparada[] };
+export type RecusaDeParametros = { codigo: 'parametros-mudaram' | 'reconhecimento-sem-versao' | 'lista-sobrescrita'; chaves: ChaveComparada[] };
+/** `releitura`: com a opção e campo novo no mapa, a execução vira a releitura dos cards antigos (§3.4); nunca junto com uma recusa. */
+export interface ConferenciaParametros { recusa: RecusaDeParametros | null; releitura: boolean }
 
 const PREFIXO_VERSAO_BM = '069:ref-bm-campos:';
 /** Campos de `ref_dominio` que `dominio_sha256` cobre (os mesmos de `linhasDaColeta`); só constantes do código. */
@@ -93,22 +95,31 @@ async function haCampoNovo(db: Consultavel, S: Esquemas, dia: string, linhas: re
 
 /**
  * Sem a opção, qualquer chave mudada recusa. Com a opção, endereço e quadros passam (decisão de operação); a lista mudada passa pela conferência de
- * versão (`lista-sobrescrita`, `reconhecimento-sem-versao`) e, se entrou campo novo, recusa com `releitura-pendente` até o Lote 4 trazer a releitura
- * (o L3 nasce fechado, como o L2). `linhas`: as vigentes que a coleta lê, para o gatilho de campo novo.
+ * versão (`lista-sobrescrita`, `reconhecimento-sem-versao`) e, se entrou campo novo, pede a releitura (L4, §3.4: `releitura: true`, sem recusa).
+ * `linhas`: as vigentes que a coleta lê, para o gatilho de campo novo.
  */
 export async function conferirParametros(
   db: Consultavel, S: Esquemas, atual: HashesColeta, reconhecer: boolean, linhas: readonly LinhaRefDominio[],
-): Promise<RecusaDeParametros | null> {
+): Promise<ConferenciaParametros> {
   const { mudadas: chaves, finalizadoEm } = await compararComBase(db, S, atual);
-  if (chaves.length === 0) return null;
-  if (!reconhecer) return { codigo: 'parametros-mudaram', chaves };
-  if (!chaves.includes('dominio_sha256')) return null;
+  if (chaves.length === 0) return { recusa: null, releitura: false };
+  if (!reconhecer) return { recusa: { codigo: 'parametros-mudaram', chaves }, releitura: false };
+  if (!chaves.includes('dominio_sha256')) return { recusa: null, releitura: false };
   // a chave mudou, logo tem linha-base: o dia civil (Brasília) do último sucesso que a deu (sem `finalizado_em`, `1970-01-01`: o mais rígido)
   const fim = finalizadoEm.dominio_sha256;
   const dia = fim === null || fim === undefined ? '1970-01-01' : hojeEmBrasilia(fim);
   const versao = await recusaDeVersaoDaLista(db, S, dia);
-  if (versao !== null) return { codigo: versao, chaves: ['dominio_sha256'] };
-  return (await haCampoNovo(db, S, dia, linhas)) ? { codigo: 'releitura-pendente', chaves: ['dominio_sha256'] } : null;
+  if (versao !== null) return { recusa: { codigo: versao, chaves: ['dominio_sha256'] }, releitura: false };
+  return { recusa: null, releitura: await haCampoNovo(db, S, dia, linhas) };
+}
+
+/** K-234 L4 (§3.4, A6): o menor `inicio_carga` entre as cargas iniciais com sucesso; `null` sem nenhuma. Só data, dos `parametros` que a própria coleta gravou. */
+export async function menorInicioCarga(db: Consultavel, S: Esquemas): Promise<string | null> {
+  const r = await db.query<{ inicio: string | null }>(
+    `SELECT min(parametros ->> 'inicio_carga') AS inicio FROM ${S.bm}.ctl_coleta
+     WHERE tarefa = 'coleta_incremental' AND status = 'sucesso' AND parametros ->> 'tipo' = 'carga_inicial'
+       AND parametros ->> 'inicio_carga' ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'`);
+  return r.rows[0]?.inicio ?? null;
 }
 
 /**
