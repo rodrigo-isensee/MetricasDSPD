@@ -49,6 +49,16 @@ export { diasAtipicos, ehAtipico, filtrar, flagsEfetivas } from './filtros'
 export { calcularMatriz } from './matriz'
 export { calcularQualidade } from './qualidade'
 export {
+  calcularRetrabalho,
+  CATEGORIAS_CORRECAO,
+  type EntradaRetrabalho,
+  type LinhaRetrabalho,
+  type ResultadoRetrabalho,
+  type RetrabalhoEquipe,
+  type RetrabalhoMes,
+  type RetrabalhoRecorte,
+} from './retrabalho'
+export {
   CLASSES_REGULARIDADE,
   classeDoDia,
   periodoAtivoDe,
