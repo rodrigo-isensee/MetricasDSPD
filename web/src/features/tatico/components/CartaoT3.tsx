@@ -82,7 +82,12 @@ export function CartaoT3({ filtros }: { filtros: FiltrosFluxo }) {
               series={[{ chave: 'realizado', rotulo: 'Entregas', cor: 1, padrao: 'liso' } as const]}
             />
           ) : (
-            <AmostraInsuficiente n={d.base.n} codigo="T3" oQue="Percentuais de alocação" />
+            <AmostraInsuficiente
+              n={d.base.n}
+              unidade={d.base.unidade}
+              codigo="T3"
+              oQue="Percentuais de alocação"
+            />
           )}
           <ul className="flex flex-col gap-1 text-sm" aria-label="Divisão por fatia">
             {d.naturezas.map((n) => {

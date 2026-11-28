@@ -131,7 +131,12 @@ export function CartaoT4({ filtros }: { filtros: FiltrosFluxo }) {
                 ]}
               />
             ) : sel ? (
-              <AmostraInsuficiente n={sel.estatistica.n} codigo="T4" oQue="Razão e faixas" />
+              <AmostraInsuficiente
+                n={sel.estatistica.n}
+                unidade={d.base.unidade}
+                codigo="T4"
+                oQue="Razão e faixas"
+              />
             ) : null}
           </SeletorLocal>
           <p className="text-sm">

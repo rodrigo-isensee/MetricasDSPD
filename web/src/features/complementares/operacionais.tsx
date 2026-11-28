@@ -428,6 +428,7 @@ export function CartaoO21({ filtros }: P) {
                     </AvisoInfo>
                     <AmostraInsuficiente
                       n={Math.min(comp.com.n, comp.sem.n)}
+                      unidade={r.base.unidade}
                       codigo="O21"
                       oQue={`Comparação com × sem retorno em ${comp.tipo}`}
                     />
@@ -594,6 +595,7 @@ export function CartaoO22({ filtros }: P) {
                   ) : (
                     <AmostraInsuficiente
                       n={dist.n}
+                      unidade={r.base.unidade}
                       codigo="O22"
                       oQue="Percentis e histograma do primeiro toque"
                     />
@@ -699,6 +701,7 @@ export function CartaoO24({ filtros }: P) {
                 ) : (
                   <AmostraInsuficiente
                     n={c.estatistica.n}
+                    unidade={r.base.unidade}
                     codigo="O24"
                     oQue={`Espera dos ultrapassados em ${c.tipo}`}
                   />

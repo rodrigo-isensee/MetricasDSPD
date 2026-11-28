@@ -212,6 +212,7 @@ export function CartaoE6({ filtros }: P) {
             ) : (
               <AmostraInsuficiente
                 n={r.naData.n}
+                unidade={r.base.unidade}
                 codigo="E6"
                 oQue="O percentual e os percentis do deslize"
                 variante="lenta"
@@ -345,7 +346,12 @@ export function CartaoE7({ filtros }: P) {
         return (
           <div className="flex flex-col gap-3">
             {r.total < 20 && (
-              <AmostraInsuficiente n={r.total} codigo="E7" oQue="A participação percentual" />
+              <AmostraInsuficiente
+                n={r.total}
+                unidade={r.base.unidade}
+                codigo="E7"
+                oQue="A participação percentual"
+              />
             )}
             {r.sistemas.length > 0 && (
               <Barras

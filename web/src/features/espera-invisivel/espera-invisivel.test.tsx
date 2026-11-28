@@ -144,7 +144,7 @@ describe('Espera invisível por nível, segmentada', () => {
     expect(aba).toHaveTextContent('amostra pequena')
     await userEvent.click(aba)
     const ins = within(el).getByTestId('amostra-insuficiente-EI-FL1')
-    expect(ins).toHaveTextContent(/Amostra pequena: 7 itens/)
+    expect(ins).toHaveTextContent(/Amostra pequena: 7 demandas/)
     expect(within(el).queryByTestId('ei-cliente-fl1-divida-tecnica')).toBeNull()
     expect(within(el).queryByTestId('ei-time-fl1-divida-tecnica')).toBeNull()
     expect(within(el).queryByTestId('par-indice')).toBeNull()

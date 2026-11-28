@@ -1,10 +1,16 @@
 import { useState } from 'react'
 import { TIPOS_CARD, type FiltrosFluxo } from '@metricas-dspd/contratos'
 import { Barras, Histograma } from '@/components/charts'
-import { AmostraInsuficiente, CartaoMetrica, SeletorLocal, TabelaDados } from '@/components/ui'
+import {
+  AmostraInsuficiente,
+  CartaoMetrica,
+  SeletorLocal,
+  TabelaDados,
+  contagemDaAmostra,
+} from '@/components/ui'
 import { useMetrica } from '@/data'
 import { useParametroLocal } from '@/features/filtros'
-import { fmtInteiro, fmtMes, fmtNumero } from '@/lib/formatar'
+import { fmtMes, fmtNumero } from '@/lib/formatar'
 import { LeiaJunto } from '@/features/complementares/LeiaJunto'
 import { fraseDeCada100, rotuloDoNivel } from '@/content/termos-base'
 import { NOTAS_OPERACIONAL } from '../notas'
@@ -44,7 +50,7 @@ export function CartaoO9({ filtros }: { filtros: FiltrosFluxo }) {
     c && r
       ? `No ${nivelP50} de ${c.tipo}, o pedido leva ${dias(r.cliente.p50)} do pedido à entrega; ${fmtNumero(r.equipe.p50, 0)} desde que o item saiu da fila (backlog); ${fmtNumero(r.ciclo.p50, 0)} desde que a equipe se comprometeu. Ou seja, ${fmtNumero(r.distanciaClienteCicloP50, 0)} dos ${fmtNumero(r.cliente.p50, 0)} dias passam antes do compromisso.`
       : c
-        ? `${c.tipo}: amostra pequena, ${fmtInteiro(c.n)} ${c.n === 1 ? 'item' : 'itens'}. Use com cuidado; os relógios ainda não aparecem.`
+        ? `${c.tipo}: amostra pequena, ${contagemDaAmostra(c.n, d?.base.unidade)}. Use com cuidado; os relógios ainda não aparecem.`
         : undefined
   return (
     <CartaoMetrica
@@ -134,6 +140,7 @@ export function CartaoO9({ filtros }: { filtros: FiltrosFluxo }) {
                 c.relogios.status === 'insuficiente' && (
                   <AmostraInsuficiente
                     n={c.relogios.n}
+                    unidade={d.base.unidade}
                     codigo="O9"
                     oQue="Percentis e histogramas"
                   />

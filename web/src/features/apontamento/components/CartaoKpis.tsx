@@ -63,7 +63,12 @@ function Kpis({ r }: { r: RespostaApontamento }) {
       </div>
       {temIncompleto(r.registroIncompleto) && <NotaKpisIncompleto />}
       {completos.status === 'insuficiente' && (
-        <AmostraInsuficiente n={completos.n} codigo="AP-KPIS" oQue="O percentual de completos" />
+        <AmostraInsuficiente
+          n={completos.n}
+          unidade="apontamentos"
+          codigo="AP-KPIS"
+          oQue="O percentual de completos"
+        />
       )}
     </div>
   )

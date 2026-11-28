@@ -2,6 +2,7 @@ import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { Barras, MapaCalor } from '@/components/charts'
 import {
   CartaoMetrica,
+  contagemDaAmostra,
   maioriaSemPrioridade,
   SemPrioridade,
   SeloAmostraPequena,
@@ -106,8 +107,8 @@ export function CartaoT2({ filtros }: { filtros: FiltrosFluxo }) {
                     <span>
                       {c.n >= 1 ? (
                         <>
-                          SLE não definido para esta prioridade ({fmtInteiro(c.n)}{' '}
-                          {c.n === 1 ? 'item' : 'itens'}).
+                          SLE não definido para esta prioridade (
+                          {contagemDaAmostra(c.n, d.base.unidade)}).
                         </>
                       ) : (
                         'Sem entregas nesta prioridade no período.'

@@ -97,7 +97,12 @@ export function CartaoT6({ filtros }: P) {
           >
             <div className="mt-3 flex flex-col gap-3">
               {!previsoesDe(atual).some(temValor) ? (
-                <AmostraInsuficiente n={atual.n} codigo="T6" oQue="A previsão" />
+                <AmostraInsuficiente
+                  n={atual.n}
+                  unidade={r.base.unidade}
+                  codigo="T6"
+                  oQue="A previsão"
+                />
               ) : (
                 <>
                   {previsoesDe(atual).some(ePequena) && <SeloAmostraPequena n={atual.n} />}
@@ -329,6 +334,7 @@ export function CartaoT15({ filtros }: P) {
           ) : (
             <AmostraInsuficiente
               n={r.sprintsNoRecorte}
+              unidade={r.base.unidade}
               codigo="T15"
               oQue="P50, P85 e média do tamanho das sprints"
             />
@@ -431,10 +437,12 @@ const portfolioDe = (d: unknown): PortfolioE5 | undefined =>
 function CorpoPortfolioE5({
   portfolio,
   n,
+  unidade,
   janela,
 }: {
   portfolio: PortfolioE5
   n: number
+  unidade: string
   janela: { unidade: 'semanas' | 'meses'; quantidade: number }
 }) {
   const prev = portfolio.previsao
@@ -446,6 +454,7 @@ function CorpoPortfolioE5({
       {prev && !comValor && (
         <AmostraInsuficiente
           n={n}
+          unidade={unidade}
           codigo="E5"
           oQue="A previsão de término"
           variante="lenta"
@@ -528,7 +537,12 @@ export function CartaoE5({ filtros }: P) {
     >
       {(r) =>
         portfolio ? (
-          <CorpoPortfolioE5 portfolio={portfolio} n={r.vazaoSemanal.n} janela={r.janelaPercentis} />
+          <CorpoPortfolioE5
+            portfolio={portfolio}
+            n={r.vazaoSemanal.n}
+            unidade={r.base.unidade}
+            janela={r.janelaPercentis}
+          />
         ) : aindaSemPortfolio ? (
           <p className="text-sm" data-testid="previsao-portfolio-indisponivel-E5">
             A previsão do conjunto de projetos em andamento ainda não está disponível neste painel.
@@ -543,6 +557,7 @@ export function CartaoE5({ filtros }: P) {
             {!algumaOk && (
               <AmostraInsuficiente
                 n={r.vazaoSemanal.n}
+                unidade={r.base.unidade}
                 codigo="E5"
                 oQue="A previsão de término"
                 variante="lenta"

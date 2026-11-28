@@ -267,6 +267,7 @@ export function CartaoEI({ nivel, q, aplicaveis, periodo, className }: Props) {
         ) : (
           <AmostraInsuficiente
             n={est.n}
+            unidade={d.base.unidade}
             codigo={`EI-${nivel}`}
             oQue="As duas visões"
             variante={cfg.lenta ? 'lenta' : 'padrao'}

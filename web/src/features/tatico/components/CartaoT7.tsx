@@ -165,6 +165,7 @@ export function CartaoT7({ filtros }: { filtros: FiltrosFluxo }) {
               variante="lenta"
               entidade="frentes"
               n={ref.n}
+              unidade={d.base.unidade}
               codigo="T7"
               janela={d.janelaPercentis}
             />

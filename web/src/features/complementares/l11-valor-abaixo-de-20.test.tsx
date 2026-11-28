@@ -78,7 +78,7 @@ describe('L11: O5, O6 e O8 com 1 a 19 itens', () => {
     const c = await abrir('O5', <CartaoO5 filtros={FILTROS_FLUXO} />, fonte)
     const lista = await within(c).findByTestId('lista-insuficientes')
     expect(lista).toHaveTextContent(/mediana por item \d+%, razão agregada \d+%/)
-    expect(lista).toHaveTextContent('amostra pequena (7 itens)')
+    expect(lista).toHaveTextContent('amostra pequena (7 itens concluídos)')
     expect(within(c).queryByTestId('amostra-insuficiente-O5')).not.toBeInTheDocument()
   })
 
@@ -95,7 +95,7 @@ describe('L11: O5, O6 e O8 com 1 a 19 itens', () => {
     const c = await abrir('O6', <CartaoO6 filtros={FILTROS_FLUXO} />, fonte)
     const lista = await within(c).findByTestId('lista-insuficientes')
     expect(lista).toHaveTextContent(/prazo seguro [\d,]+ vezes o tempo típico/)
-    expect(lista).toHaveTextContent('amostra pequena (9 itens)')
+    expect(lista).toHaveTextContent('amostra pequena (9 itens concluídos)')
     expect(within(c).queryByTestId('amostra-insuficiente-O6')).not.toBeInTheDocument()
   })
 
@@ -130,7 +130,7 @@ describe('L11: O5, O6 e O8 com 1 a 19 itens', () => {
     const bloco = (await within(c).findAllByTestId(/^faixas-O8-/))[0] as HTMLElement
     const itens = within(bloco).getAllByRole('listitem')
     expect(itens.find((i) => i.textContent.startsWith('P:'))).toHaveTextContent(
-      /tempo típico .* \(amostra pequena: 3 itens\)/,
+      /tempo típico .* \(amostra pequena: 3 itens concluídos\)/,
     )
     expect(itens.find((i) => i.textContent.startsWith('M:'))).not.toHaveTextContent(/pequena/)
   })
@@ -304,7 +304,7 @@ describe('L11: T1, T6, T8 e T15 com 1 a 19 itens', () => {
       'Amostra pequena: 6 itens',
     )
     expect(c).not.toHaveTextContent('sem barra')
-    expect(c.textContent).toMatch(/amostra pequena: 6 itens/)
+    expect(c.textContent).toMatch(/amostra pequena: 6 demandas entregues/)
   })
 
   it('T15: P50, P85 e média aparecem com o selo e o n das sprints', async () => {

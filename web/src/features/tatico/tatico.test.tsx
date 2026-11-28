@@ -361,6 +361,19 @@ describe('T3 alocação', () => {
     const el = await cartao('T3')
     expect((await within(el).findAllByText(/^3 itens$/)).length).toBe(4)
   })
+  it('K-779: o aviso de amostra pequena diz a unidade da base do cartão (cards), não itens', async () => {
+    const base = t3('insuficiente')
+    const naturezas = base.naturezas.map((n) => nat(n.natureza, null, 3))
+    const fonte = new FonteFixa({
+      T3: { ...base, naturezas, base: { n: 4, unidade: 'cards', janela: COMUM.base.janela } },
+    })
+    renderizarApp('/tatico', fonte)
+    const el = await cartao('T3')
+    const aviso = await within(el).findByTestId('amostra-insuficiente-T3')
+    expect(aviso).toHaveTextContent('Amostra pequena: 4 cards')
+    expect(aviso).toHaveTextContent('Aqui há 4 cards')
+    expect(aviso.textContent).not.toMatch(/itens/)
+  })
   it('percentuais somem com menos de 20 itens no total (T-N20)', async () => {
     const base = t3('insuficiente')
     const naturezas = base.naturezas.map((n) => nat(n.natureza, null, 3))

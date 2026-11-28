@@ -2,6 +2,7 @@ import { NIVEIS_PRIORIDADE_BM, type FiltrosFluxo } from '@metricas-dspd/contrato
 import { Barras } from '@/components/charts'
 import {
   CartaoMetrica,
+  contagemDaAmostra,
   maioriaSemPrioridade,
   SemPrioridade,
   SeletorLocal,
@@ -11,7 +12,7 @@ import {
 } from '@/components/ui'
 import { useMetrica } from '@/data'
 import { useParametroLocal } from '@/features/filtros/useParametroLocal'
-import { fmtDiasUteis, fmtInteiro, fmtNumero, fmtPct, textoJanela } from '@/lib/formatar'
+import { fmtDiasUteis, fmtNumero, fmtPct, textoJanela } from '@/lib/formatar'
 import { NOTAS_TATICO } from '../notas'
 import { propsCartao, slug } from '@/features/painel/propsCartao'
 import { LeiaJunto } from '@/features/complementares/LeiaJunto'
@@ -51,7 +52,7 @@ export function CartaoT1({ filtros }: { filtros: FiltrosFluxo }) {
   const atual = sel ?? publicadas[0]
   const janela = d?.janelaPercentis
   const leitura = sel
-    ? `Para a prioridade ${sel.c.classe}, a mediana do lead time é ${fmtDiasUteis(sel.e.valor.total.p50)}; ${fmtDiasUteis(sel.e.valor.blocos.fila)} de fila (mediana), ${fmtPct(sel.e.valor.fracaoFilaPct)} do tempo antes de a equipe assumir o pedido${sel.pequena ? ` (amostra pequena: ${fmtInteiro(sel.c.n)} ${sel.c.n === 1 ? 'item' : 'itens'})` : ''}.`
+    ? `Para a prioridade ${sel.c.classe}, a mediana do lead time é ${fmtDiasUteis(sel.e.valor.total.p50)}; ${fmtDiasUteis(sel.e.valor.blocos.fila)} de fila (mediana), ${fmtPct(sel.e.valor.fracaoFilaPct)} do tempo antes de a equipe assumir o pedido${sel.pequena ? ` (amostra pequena: ${contagemDaAmostra(sel.c.n, d?.base.unidade)})` : ''}.`
     : publicadas.length === 0 && d
       ? maioriaSemPrioridade(d.semPrioridade)
         ? 'A maior parte dos cartões deste recorte está sem prioridade; nenhuma prioridade tem valor calculado para o lead time.'
@@ -75,7 +76,7 @@ export function CartaoT1({ filtros }: { filtros: FiltrosFluxo }) {
               unidade="dias úteis"
               formatar={(v) => fmtNumero(v, 1)}
               categorias={publicadas.map(({ c, e, pequena }) => ({
-                rotulo: `${c.classe} (P85 do total: ${fmtDiasUteis(e.valor.total.p85, 0)}${pequena ? `; amostra pequena: ${fmtInteiro(c.n)} ${c.n === 1 ? 'item' : 'itens'}` : ''})`,
+                rotulo: `${c.classe} (P85 do total: ${fmtDiasUteis(e.valor.total.p85, 0)}${pequena ? `; amostra pequena: ${contagemDaAmostra(c.n, d.base.unidade)}` : ''})`,
                 valores: {
                   fila: e.valor.blocos.fila,
                   espera: e.valor.blocos.espera,
@@ -96,8 +97,8 @@ export function CartaoT1({ filtros }: { filtros: FiltrosFluxo }) {
             <ul className="text-sm">
               {insuficientes.map((c) => (
                 <li key={c.classe} data-testid={`amostra-insuficiente-T1-${slug(c.classe)}`}>
-                  <strong>{c.classe}:</strong> Amostra pequena: {fmtInteiro(c.n)}{' '}
-                  {c.n === 1 ? 'item' : 'itens'}, sem valor calculado.
+                  <strong>{c.classe}:</strong> Amostra pequena:{' '}
+                  {contagemDaAmostra(c.n, d.base.unidade)}, sem valor calculado.
                 </li>
               ))}
             </ul>

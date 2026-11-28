@@ -272,6 +272,16 @@ describe('CA-3 e o3: amostra insuficiente', () => {
     expect(within(util).getAllByText(/amostra pequena/).length).toBeGreaterThan(0)
   })
 
+  it('K-779: o aviso de amostra pequena diz apontamentos, não itens (KPIs e qualidade)', async () => {
+    await cartao('AP-KPIS', URL_ABA, fonteCom(respostaInsuficiente()))
+    const kpis = screen.getByTestId('amostra-insuficiente-AP-KPIS')
+    expect(kpis).toHaveTextContent(/Amostra pequena: \d+ apontamentos/)
+    expect(kpis.textContent).not.toMatch(/itens/)
+    const qual = await screen.findByTestId('amostra-insuficiente-AP-QUALIDADE')
+    expect(qual).toHaveTextContent(/Amostra pequena: \d+ apontamentos/)
+    expect(qual.textContent).not.toMatch(/itens/)
+  })
+
   it('por pessoa, quem tem menos de 20 apontamentos mostra só soma e contagem; quem tem 20 ou mais mostra o percentual', async () => {
     await cartao('AP-QUALIDADE-PESSOA')
     const tabela = screen.getByTestId('tabela-AP-QUALIDADE-PESSOA-detalhe')

@@ -419,7 +419,7 @@ describe('O21 Fluxo reverso', () => {
       '7 de 12 entregas voltaram ao menos uma vez (percentual não publicado, menos de 20)',
     )
     expect(within(el).getByTestId('o21-par-insuficiente')).toHaveTextContent(
-      'Amostra pequena: 7 itens',
+      'Amostra pequena: 7 entregas',
     )
     expect(within(el).queryByTestId('tabela-O21')).toBeNull()
     expect(within(el).getByTestId('o21-grupo-abaixo')).toHaveTextContent(
@@ -502,7 +502,7 @@ describe('O22 Primeiro toque', () => {
       }),
     )
     expect(within(el).queryByTestId('o22-faixa')).toBeNull()
-    expect(el).toHaveTextContent('Amostra pequena: 8 itens')
+    expect(el).toHaveTextContent('Amostra pequena: 8 pedidos')
     expect(within(el).getByTestId('o22-sem-toque')).toHaveTextContent(
       '1 pedido aberto sem nenhuma reação',
     )
@@ -621,7 +621,7 @@ describe('O24 Ordem de chegada', () => {
     expect(within(el).getByTestId('o24-destaque')).toHaveTextContent(
       '3 de 12 inícios passaram na frente de um pedido mais antigo (percentual não publicado, menos de 20)',
     )
-    expect(el).toHaveTextContent('Amostra pequena: 3 itens')
+    expect(el).toHaveTextContent('Amostra pequena: 3 inícios')
   })
 })
 

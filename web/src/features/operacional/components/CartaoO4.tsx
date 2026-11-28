@@ -112,7 +112,13 @@ export function CartaoO4({ filtros }: { filtros: FiltrosFluxo }) {
               : {})}
           />
           {faixa?.status === 'insuficiente' && (
-            <AmostraInsuficiente n={faixa.n} codigo="O4" oQue="Faixa e mediana" className="mt-3" />
+            <AmostraInsuficiente
+              n={faixa.n}
+              unidade={d.base.unidade}
+              codigo="O4"
+              oQue="Faixa e mediana"
+              className="mt-3"
+            />
           )}
           <LeiaJunto id="o4" />
         </>
