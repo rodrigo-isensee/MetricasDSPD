@@ -163,3 +163,114 @@ describe('K-652 L4f: Distribuição sem pessoa (CA-9 não se aplica)', () => {
     expect(within(t.parentElement as HTMLElement).queryByText(AVISO)).toBeNull()
   })
 })
+
+describe('K-854 (L4f A2): o aviso da ordem por valor fica acima da tabela, junto da legenda', () => {
+  it.each(PESSOAS)(
+    '$codigo: o aviso vem antes da tabela no documento',
+    async ({ codigo, apontado }) => {
+      const u = userEvent.setup()
+      const t = await tabela(codigo)
+      await u.click(within(t).getByRole('button', { name: `Ordenar por ${apontado}` }))
+      const aviso = within(t.parentElement as HTMLElement).getByText(AVISO)
+      expect(aviso.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+      expect(within(t).queryByText(AVISO)).toBeNull()
+    },
+  )
+})
+
+describe('K-855 (L4f A1 e A2): todas as colunas das tabelas com pessoa ordenam', () => {
+  const primeiroNumero = (t: string) =>
+    Number((/\d+(?:,\d+)?/.exec(t)?.[0] ?? 'NaN').replace(',', '.'))
+  const COLUNAS_CAPACIDADE = [
+    'Pessoa',
+    'Intervalo',
+    'Dias úteis',
+    'Capacidade',
+    'Apontado',
+    'Apontamentos',
+    'Utilização',
+  ]
+  const porNome = (a: string, b: string) => a.localeCompare(b, 'pt-BR', { numeric: true })
+
+  it('Capacidade por pessoa: cada coluna tem o botão e a ordem confere', async () => {
+    const u = userEvent.setup()
+    const t = await tabela('AP-CAPACIDADE-PESSOA-detalhe')
+    const botoes = within(t).getAllByRole('button', { name: /^Ordenar por/ })
+    expect(botoes.map((b) => b.getAttribute('aria-label'))).toEqual(
+      COLUNAS_CAPACIDADE.map((c) => `Ordenar por ${c}`),
+    )
+    for (const [j, titulo] of COLUNAS_CAPACIDADE.entries()) {
+      const botao = within(t).getByRole('button', { name: `Ordenar por ${titulo}` })
+      await u.click(botao)
+      const th = t.querySelectorAll('thead th')[j] as HTMLElement
+      expect(th.getAttribute('aria-sort')).toBe('ascending')
+      const celulas = coluna(t, j)
+      if (titulo === 'Pessoa') {
+        expect(celulas).toEqual([...celulas].sort(porNome))
+      } else if (titulo !== 'Intervalo') {
+        const v = celulas.map(primeiroNumero).filter((n) => !Number.isNaN(n))
+        expect(v.length).toBeGreaterThan(1)
+        expect(v).toEqual([...v].sort((a, b) => a - b))
+      }
+      await u.click(botao)
+      expect(th.getAttribute('aria-sort')).toBe('descending')
+      await u.click(botao)
+      expect(th.getAttribute('aria-sort')).toBe('none')
+    }
+  })
+
+  it('Qualidade por pessoa: todos os cabeçalhos são ordenáveis e ordenam', async () => {
+    const u = userEvent.setup()
+    const t = await tabela('AP-QUALIDADE-PESSOA-detalhe')
+    const ths = [...t.querySelectorAll('thead th')]
+    expect(ths.length).toBeGreaterThan(3)
+    for (const [j, th] of ths.entries()) {
+      const botao = within(th as HTMLElement).getByRole('button', { name: /^Ordenar por/ })
+      await u.click(botao)
+      expect(th.getAttribute('aria-sort')).toBe('ascending')
+      const celulas = coluna(t, j)
+      if (j === 0) {
+        expect(celulas).toEqual([...celulas].sort(porNome))
+      } else {
+        const v = celulas.map(primeiroNumero).filter((n) => !Number.isNaN(n))
+        expect(v).toEqual([...v].sort((a, b) => a - b))
+      }
+      await u.click(botao)
+      await u.click(botao)
+    }
+  })
+
+  it('Distribuição (sem pessoa): a célula de Horas tem barra', async () => {
+    const t = await tabela('AP-TIPO-detalhe')
+    const ths = [...t.querySelectorAll('thead th')]
+    for (const titulo of ['Horas']) {
+      const j = ths.findIndex((th) => th.getAttribute('aria-label') === titulo)
+      expect(j).toBeGreaterThan(0)
+      const comBarra = [...t.querySelectorAll('tbody tr')].filter((tr) =>
+        tr.querySelectorAll('td')[j - 1]?.querySelector('[data-testid="barra-celula"]'),
+      )
+      expect(comBarra.length).toBeGreaterThan(0)
+    }
+  })
+
+  it('Diário: Faixa ordena pela ordem das faixas de horas, com o aviso', async () => {
+    const u = userEvent.setup()
+    montar()
+    const cartao = await screen.findByTestId('metrica-AP-DIARIO')
+    await waitFor(() => expect(cartao.querySelector('td[data-lin]')).not.toBeNull())
+    await u.click(within(cartao).getByRole('button', { name: /ver como tabela/i }))
+    const t = within(cartao).getByRole('table')
+    const raiz = (t.closest('[data-testid="tabela-AP-DIARIO"]') ?? t).parentElement as HTMLElement
+    const ORDEM = ['até 4 h', '4 a 8 h', 'mais de 8 h']
+    await u.click(within(t).getByRole('button', { name: 'Ordenar por Faixa' }))
+    const crescente = coluna(t, 3)
+    expect(new Set(crescente).size).toBeGreaterThan(1)
+    const pos = crescente.map((f) => ORDEM.indexOf(f))
+    expect(pos).not.toContain(-1)
+    expect(pos).toEqual([...pos].sort((a, b) => a - b))
+    expect(within(raiz).getByText(AVISO)).toBeInTheDocument()
+    await u.click(within(t).getByRole('button', { name: 'Ordenar por Faixa' }))
+    const posDesc = coluna(t, 3).map((f) => ORDEM.indexOf(f))
+    expect(posDesc).toEqual([...posDesc].sort((a, b) => b - a))
+  })
+})

@@ -194,8 +194,11 @@ export function TabelaDados({
   ]
     .filter(Boolean)
     .join(' ')
+  const avisoDeOrdem = comPessoa && colunaOrdem?.ordenar === 'numero'
   return (
     <ContextoNota.Provider value={registro}>
+      {/* K-854: o aviso fica acima da tabela, junto da legenda; em tabela longa não some abaixo da rolagem. */}
+      {ordem && avisoDeOrdem && <p className="mb-1 text-sm text-texto-2">{AVISO_ORDEM_PESSOA}</p>}
       <RegiaoRolavel
         rotulo={`Tabela de ${legenda}`}
         testid={codigo ? `tabela-${codigo}` : undefined}
@@ -299,7 +302,6 @@ export function TabelaDados({
           <button type="button" onClick={voltarAoPadrao} className="alvo rounded-md underline">
             Voltar à ordem padrão
           </button>
-          {comPessoa && colunaOrdem?.ordenar === 'numero' && <p>{AVISO_ORDEM_PESSOA}</p>}
         </div>
       )}
       {temNota && <NotaAmostraTabela id={idNota} />}

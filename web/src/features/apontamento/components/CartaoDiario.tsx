@@ -249,6 +249,14 @@ function Mapa({
   )
 }
 
+/** Ordem ordinal das faixas de horas (de menos a mais horas); o texto ordenaria "4 a 8 h" antes de "até 4 h". */
+const ORDEM_FAIXA: Record<FaixaDiario, number> = {
+  zero: 0,
+  'ate-4h': 1,
+  '4h-a-8h': 2,
+  'mais-de-8h': 3,
+}
+
 /** K-651: a tabela do dia a dia mostra 10 linhas e rola o resto por dentro. */
 const LINHAS_VISIVEIS_DIARIO = 10
 
@@ -273,7 +281,8 @@ function TabelaDoMapa({
         { chave: 'p', titulo: 'Pessoa', ordenar: 'texto' },
         { chave: 'd', titulo: 'Dia', ordenar: 'data' },
         { chave: 'h', titulo: 'Horas', alinhar: 'direita', ordenar: 'numero' },
-        { chave: 'f', titulo: 'Faixa', ordenar: 'texto' },
+        // K-855: a Faixa ordena pela ordem das faixas de horas (não pelo texto) e, por agrupar pessoas por horas, leva o aviso da decisão 1b.
+        { chave: 'f', titulo: 'Faixa', ordenar: 'numero' },
         { chave: 'o', titulo: 'Observação' },
       ]}
       linhas={linhas.flatMap((l) =>
@@ -283,7 +292,7 @@ function TabelaDoMapa({
             p: rotulos.de(l.pessoaRef),
             d: celula(fmtData(c.data), c.data),
             h: celula(fmtHoras(c.segundos), c.segundos),
-            f: FAIXAS[c.faixa],
+            f: celula(FAIXAS[c.faixa], ORDEM_FAIXA[c.faixa]),
             o: c.atipico ? ANOMALIA.marca : '',
           })),
       )}
