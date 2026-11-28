@@ -373,8 +373,9 @@ export async function varrerPresenca(d: DepsVarredura): Promise<ResultadoVarredu
         if (deQuadroRetirado.length > 0) marcadosRetirado = await marcarVersao(db, S, deQuadroRetirado.map((c) => ({ id: c.id_origem })), 'fora_do_recorte', coletaId, t);
       });
     }
+    // K-647: `lidos` fecha com inseridos + já existentes + falhas; o movido (6a) e o achado na lista não são exclusão (o movido conta em `varredura_fora_do_recorte`)
     const semResposta = guardaDeMassa || conferenciaFalhou;
-    await registrarContagem(d.pool, S, coletaId, 'varredura_excluido_detectado', { lidos: candidatos.length, inseridos: marcados, jaExistentes: semResposta ? 0 : paraExcluir.length - marcados, falhas: semResposta ? candidatos.length : 0 });
+    await registrarContagem(d.pool, S, coletaId, 'varredura_excluido_detectado', { lidos: semResposta ? candidatos.length : paraExcluir.length, inseridos: marcados, jaExistentes: semResposta ? 0 : paraExcluir.length - marcados, falhas: semResposta ? candidatos.length : 0 });
     await registrarContagem(d.pool, S, coletaId, 'varredura_fora_do_recorte', { lidos: paraFora.length, inseridos: marcadosFora, jaExistentes: paraFora.length - marcadosFora, falhas: 0 });
     await registrarContagem(d.pool, S, coletaId, 'varredura_quadro_retirado', { lidos: deQuadroRetirado.length, inseridos: marcadosRetirado, jaExistentes: deQuadroRetirado.length - marcadosRetirado, falhas: 0 });
     // A1 do parecer de segurança: o tamanho do efeito do 29a por quadro de origem, para o dono ver qual quadro saiu
