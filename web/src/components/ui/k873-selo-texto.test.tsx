@@ -20,4 +20,17 @@ describe('K-873: SeloAmostraPequena com texto próprio', () => {
       'Amostra pequena: 7 bugs. Escape. Use com cuidado.',
     )
   })
+  it('K-884: sem n e sem texto o tsc barra (união discriminada), em vez de mostrar 0 itens', () => {
+    // @ts-expect-error selo sem n e sem texto não é aceito
+    const el = <SeloAmostraPequena unidade="bugs" />
+    expect(el.props.unidade).toBe('bugs')
+  })
+  it('K-884: com n, sem texto, mostra a contagem; com texto e sem n, mostra o texto', () => {
+    const { rerender } = render(<SeloAmostraPequena n={0} />)
+    expect(screen.getByTestId('selo-amostra-pequena').textContent).toContain('0 itens')
+    rerender(<SeloAmostraPequena texto="Série mensal." />)
+    expect(screen.getByTestId('selo-amostra-pequena').textContent).toBe(
+      'Série mensal. Use com cuidado.',
+    )
+  })
 })
