@@ -142,7 +142,7 @@ describe('Resumo em linguagem simples (E2.354)', () => {
 
   it('CA-4: a base diz "Calculado com" e a janela vem do parâmetro único', () => {
     expect(numeroS1(sust([prio(false, true)])).base).toBe(
-      'Calculado com 151 chamados já resolvidos nas últimas 12 semanas. Só entram prioridades com 20 chamados ou mais.',
+      'Calculado com 151 chamados já resolvidos nas últimas 12 semanas. Neste número entram as prioridades com 20 chamados ou mais; no painel de Sustentação as de menos chamados aparecem com o aviso de amostra pequena.',
     )
   })
 
@@ -150,7 +150,7 @@ describe('Resumo em linguagem simples (E2.354)', () => {
     const n = numeroS1(sust([prio(false, false)]))
     expect(n.valor).toBeNull()
     expect(n.leitura).toBeUndefined()
-    expect(n.insuficiente).toMatch(/mínimo de 20 nas últimas 12 semanas/)
+    expect(n.insuficiente).toMatch(/chegou a 20 chamados nas últimas 12 semanas/)
   })
 
   it('decisão do dono: as prioridades urgentes aparecem com o nome do processo de incidente', () => {

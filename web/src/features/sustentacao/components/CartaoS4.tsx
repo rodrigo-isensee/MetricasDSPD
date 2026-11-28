@@ -1,9 +1,9 @@
 import { Barras } from '@/components/charts'
-import { CartaoMetrica, SeletorLocal, TabelaDados } from '@/components/ui'
+import { CartaoMetrica, SeletorLocal, SeloAmostraPequena, TabelaDados } from '@/components/ui'
 import { PRIORIDADES, type FiltrosSustentacao } from '@metricas-dspd/contratos'
 import { entradaDoCatalogo } from '@/content/catalogo-metricas'
 import { useMetrica } from '@/data'
-import { fmtInteiro, fmtPct } from '@/lib/formatar'
+import { fmtInteiro, fmtPct, plural } from '@/lib/formatar'
 import { useParametroLocal } from '@/features/filtros'
 import { fmtHU, minusculo } from '../formatar'
 import { NOTAS_SUSTENTACAO } from '../notas'
@@ -19,10 +19,16 @@ export function CartaoS4({ filtros }: { filtros: FiltrosSustentacao }) {
   const ativa =
     d && (d.prioridades.find((p) => minusculo(p.prioridade) === aba) ?? d.prioridades[0])
   const maior = ativa?.niveis.find((x) => x.pct !== null && x.nivel === 'N1')
+  // Regra 4a: com 1 a 19 chamados na prioridade o percentual do N1 vem do irmão, com o aviso e o n dele.
+  const pequena = ativa?.niveis.find((x) => x.nivel === 'N1')?.pctAmostraPequena
   const leitura = ativa
     ? maior?.pct != null
       ? `${ativa.prioridade}: o N1 resolveu ${fmtPct(maior.pct, 0)} dos ${fmtInteiro(ativa.n)} chamados fechados.`
-      : `${ativa.prioridade}: ${fmtInteiro(ativa.n)} chamados fechados; percentuais e tempos só aparecem com 20 ou mais.`
+      : pequena
+        ? `${ativa.prioridade}: o N1 resolveu ${fmtPct(pequena.valor, 0)} ${pequena.n === 1 ? 'do único chamado fechado' : `dos ${fmtInteiro(pequena.n)} chamados fechados`} (amostra pequena).`
+        : ativa.n === 0
+          ? `${ativa.prioridade}: nenhum chamado fechado no período.`
+          : `${ativa.prioridade}: ${fmtInteiro(ativa.n)} ${plural(ativa.n, 'chamado fechado', 'chamados fechados')}; o servidor não devolveu o percentual do N1.`
     : undefined
   return (
     <CartaoMetrica
@@ -70,7 +76,7 @@ export function CartaoS4({ filtros }: { filtros: FiltrosSustentacao }) {
             />
             <TabelaDados
               codigo="S4-detalhe"
-              legenda={`Chamados ${ativa.prioridade} por nível de resolução: volume, percentual da prioridade e tempo na etapa de atendimento`}
+              legenda={`Chamados ${ativa.prioridade} por nível de resolução: volume, percentual da prioridade e tempo na etapa de atendimento (o tempo usa as últimas 12 semanas, por isso o seu número de chamados pode diferir do da linha)`}
               colunas={[
                 { chave: 'nivel', titulo: 'Nível' },
                 { chave: 'n', titulo: 'Chamados', alinhar: 'direita' },
@@ -83,7 +89,21 @@ export function CartaoS4({ filtros }: { filtros: FiltrosSustentacao }) {
                 return {
                   nivel: x.nivel,
                   n: fmtInteiro(x.n),
-                  pct: x.pct === null ? '—' : fmtPct(x.pct, 0),
+                  pct:
+                    x.pct !== null ? (
+                      fmtPct(x.pct, 0)
+                    ) : x.pctAmostraPequena ? (
+                      <div className="flex flex-col items-end gap-1">
+                        {fmtPct(x.pctAmostraPequena.valor, 0)}
+                        <SeloAmostraPequena
+                          n={x.pctAmostraPequena.n}
+                          unidade="chamado"
+                          efeito="Percentual sobre a prioridade inteira."
+                        />
+                      </div>
+                    ) : (
+                      '—'
+                    ),
                   p50:
                     t === null ? (
                       'não se aplica'
@@ -98,8 +118,13 @@ export function CartaoS4({ filtros }: { filtros: FiltrosSustentacao }) {
             />
             {ativa.n < 20 && (
               <p className="text-sm" data-testid="s4-insuficiente">
-                <TextoInsuficiente n={ativa.n} /> · percentuais e tempos não são publicados; as
-                contagens permanecem.
+                <TextoInsuficiente n={ativa.n} /> ·{' '}
+                {ativa.n === 0
+                  ? 'sem chamados fechados nesta prioridade'
+                  : ativa.niveis.some((x) => x.pctAmostraPequena)
+                    ? 'os percentuais vêm com o aviso de amostra pequena'
+                    : 'o servidor não devolveu os percentuais'}
+                ; as contagens permanecem.
               </p>
             )}
           </div>

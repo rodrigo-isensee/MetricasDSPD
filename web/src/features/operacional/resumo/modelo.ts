@@ -264,7 +264,7 @@ export function numeroVencidosInternos(o12: ResultadoDe<'O12'>): NumeroModelo {
   }
 }
 
-const NENHUMA = `Nenhuma prioridade tem chamados suficientes (mínimo de ${MINIMO_AMOSTRA} nas últimas ${J}) para uma conta confiável. Por isso não mostramos este número.`
+const NENHUMA = `Nenhuma prioridade chegou a ${MINIMO_AMOSTRA} chamados nas últimas ${J}, o que este número do resumo pede. Os tempos de poucos chamados aparecem no painel de Sustentação, com o aviso de amostra pequena.`
 
 /** S2 pela 11a: entram todas as prioridades com chamado resolvido; as de menos de 20 levam o aviso de amostra pequena. */
 const NENHUMA_S2 = `Nenhuma prioridade teve chamado resolvido nas últimas ${J}, então não há número para mostrar.`
@@ -286,7 +286,7 @@ const baseChamadosS2 = (n: number, foraSemAtribuicao?: number, semPrimeiroAtendi
   `${calculado(`${fmtInteiro(n)} ${plural(n, 'chamado já resolvido', 'chamados já resolvidos')}`)} nas últimas ${J}. Entram todas as prioridades; as de menos de ${MINIMO_AMOSTRA} chamados aparecem com o aviso de amostra pequena.${explicacaoBaseS2(foraSemAtribuicao, semPrimeiroAtendimento)}`
 
 const baseChamados = (n: number) =>
-  `${calculado(`${fmtInteiro(n)} ${plural(n, 'chamado já resolvido', 'chamados já resolvidos')}`)} nas últimas ${J}. Só entram prioridades com ${MINIMO_AMOSTRA} chamados ou mais.`
+  `${calculado(`${fmtInteiro(n)} ${plural(n, 'chamado já resolvido', 'chamados já resolvidos')}`)} nas últimas ${J}. Neste número entram as prioridades com ${MINIMO_AMOSTRA} chamados ou mais; no painel de Sustentação as de menos chamados aparecem com o aviso de amostra pequena.`
 
 const listaPequenasS2 = (pequenas: { prioridade: string; n: number }[]): string =>
   pequenas

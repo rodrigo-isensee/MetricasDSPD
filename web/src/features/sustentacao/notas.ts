@@ -27,7 +27,7 @@ export const NOTAS_SUSTENTACAO: Record<string, TextoNota> = {
     oQueE:
       'Quantos chamados chegam por mês e de que prioridade, para ver se a mistura de chamados graves e leves está mudando.',
     comoSeCalcula:
-      'Conta os chamados abertos em cada mês, pela prioridade da matriz Impacto × Urgência (P1 crítico a P5 planejado; aqui "P" é prioridade, não percentil). Pode ser visto em quantidade ou em proporção. Em mês com menos de 20 chamados, a proporção de P1 e P2 não é mostrada. O mês em andamento aparece listrado, porque ainda está incompleto.',
+      'Conta os chamados abertos em cada mês, pela prioridade da matriz Impacto × Urgência (P1 crítico a P5 planejado; aqui "P" é prioridade, não percentil). Pode ser visto em quantidade ou em proporção. Em mês com menos de 20 chamados, as proporções aparecem com o aviso de amostra pequena e quantos chamados entraram. O mês em andamento aparece listrado, porque ainda está incompleto.',
     comoLer:
       'P1 a P5 são prioridades de chamado, não percentis. Se a aderência ao prazo (S2) piorou num mês, pode ser que o atendimento tenha piorado ou que simplesmente tenham chegado mais chamados graves; este gráfico mostra qual dos dois foi. Quando se usa prioridade alta só para furar a fila, a mistura muda sem o ambiente ter piorado; confira com o cartão de reclassificação (S7).',
     meta: 'Proporção de P1 e P2 estável, sem semáforo.',
@@ -38,7 +38,7 @@ export const NOTAS_SUSTENTACAO: Record<string, TextoNota> = {
     oQueE:
       'Em qual nível de atendimento cada chamado foi resolvido: o primeiro nível (N1), os intermediários ou o especialista (N3), ou pelo fornecedor, e quanto tempo o chamado passou em cada etapa. Uma prioridade por vez.',
     comoSeCalcula:
-      'Entram os chamados fechados. O nível é o da etapa de atendimento em que o chamado terminou (fonte da verdade), não o da equipe a que foi atribuído. Percentual = chamados resolvidos naquele nível ÷ chamados fechados da prioridade. O tempo por etapa é o tempo típico (P50, a mediana: 50 de cada 100 chamados passaram até esse tempo naquela etapa). Prioridade, ou prioridade × nível, com menos de 20 chamados não mostra percentual nem tempo.',
+      'Entram os chamados fechados. O nível é o da etapa de atendimento em que o chamado terminou (fonte da verdade), não o da equipe a que foi atribuído. Percentual = chamados resolvidos naquele nível ÷ chamados fechados da prioridade. O tempo por etapa é o tempo típico (P50, a mediana: 50 de cada 100 chamados passaram até esse tempo naquela etapa). Prioridade com menos de 20 chamados fechados mostra o percentual com o aviso de amostra pequena e quantos chamados entraram. O tempo na etapa vem das últimas 12 semanas, e não do período escolhido, por isso o número de chamados do tempo pode ser diferente do da linha; com menos de 20 chamados na célula (prioridade × nível) a célula traz só o aviso de amostra pequena.',
     comoLer:
       'P1 a P5 são prioridades de chamado, não percentis. Os percentis aparecem escritos como tempo típico (P50) e prazo seguro (P85). Mostra se a base de conhecimento do primeiro nível (N1) dá conta dos chamados e quanto sobra para o especialista (N3), que é o recurso mais escasso. Resolver mais no N1 é bom desde que o chamado não fique preso lá; por isso olhe junto com o tempo de restauração (S1) e a reabertura (S8). Não compara níveis nem pessoas.',
     meta: 'Nenhuma isolada.',
