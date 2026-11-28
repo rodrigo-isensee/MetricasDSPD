@@ -1,15 +1,15 @@
 import { NumeroGrande, contagemDaAmostra } from '@/components/ui'
 import type { FiltrosSustentacao } from '@metricas-dspd/contratos'
 import { entradaDoCatalogo } from '@/content/catalogo-metricas'
-import { useMetrica } from '@/data'
 import { fmtInteiro, fmtPct } from '@/lib/formatar'
 import { NOTAS_SUSTENTACAO } from '../notas'
 import { CartaoMotivos } from './CartaoMotivos'
 import { NotaForaDoFluxo, TextoInsuficiente } from './comuns'
+import { useMetricaDoCartao } from '@/features/painel/useMetricaDoCartao'
 
 export function CartaoS6({ filtros }: { filtros: FiltrosSustentacao }) {
   const m = entradaDoCatalogo('S6')
-  const q = useMetrica('S6', filtros)
+  const q = useMetricaDoCartao('S6', filtros)
   const d = q.dados
   const t = d?.taxaContorno
   const leitura = d

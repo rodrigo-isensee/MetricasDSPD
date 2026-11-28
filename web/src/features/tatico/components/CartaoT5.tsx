@@ -7,18 +7,18 @@ import {
   celula,
   contagemDaAmostra,
 } from '@/components/ui'
-import { useMetrica } from '@/data'
 import { useParametroLocal } from '@/features/filtros/useParametroLocal'
 import { fmtInteiro, fmtPct } from '@/lib/formatar'
 import { NOTAS_TATICO } from '../notas'
 import { propsCartao } from '@/features/painel/propsCartao'
 import { LeiaJunto } from '@/features/complementares/LeiaJunto'
+import { useMetricaDoCartao } from '@/features/painel/useMetricaDoCartao'
 
 const ABAS = ['sistema', 'area'] as const
 const SERIES = ['Demanda de valor', ...ORIGENS_DEMANDA]
 
 export function CartaoT5({ filtros }: { filtros: FiltrosFluxo }) {
-  const q = useMetrica('T5', filtros)
+  const q = useMetricaDoCartao('T5', filtros)
   const d = q.dados
   const [aba, setAba] = useParametroLocal('t5', ABAS, 'sistema')
   const grupos = d ? (aba === 'sistema' ? d.porSistema : d.porArea) : []

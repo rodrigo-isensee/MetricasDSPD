@@ -10,12 +10,12 @@ import {
   TabelaDados,
   celula,
 } from '@/components/ui'
-import { useMetrica } from '@/data'
 import { fmtDataCurta, fmtInteiro, fmtNumero } from '@/lib/formatar'
 import { useParametroLocal } from '@/features/filtros/useParametroLocal'
 import { NOTAS_TATICO } from '../notas'
 import { propsCartao, slug } from '@/features/painel/propsCartao'
 import { LeiaJunto } from '@/features/complementares/LeiaJunto'
+import { useMetricaDoCartao } from '@/features/painel/useMetricaDoCartao'
 
 const VALORES = NIVEIS_PRIORIDADE_BM.map(slug)
 
@@ -42,7 +42,7 @@ function celulaZerar(situacao: SituacaoFila, semanas: number | null): string {
 }
 
 export function CartaoT4({ filtros }: { filtros: FiltrosFluxo }) {
-  const q = useMetrica('T4', filtros)
+  const q = useMetricaDoCartao('T4', filtros)
   const d = q.dados
   const [aba, setAba] = useParametroLocal('t4', VALORES, 'media')
   const classes = d?.classes ?? []

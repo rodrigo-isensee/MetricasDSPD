@@ -1,12 +1,12 @@
 import type { ResultadoPV1 } from '@metricas-dspd/contratos'
 import { CartaoMetrica, Icone } from '@/components/ui'
 import { entradaDoCatalogo } from '@/content/catalogo-metricas'
-import { useMetrica } from '@/data'
 import { fmtInteiro, fmtPct } from '@/lib/formatar'
 import { BaseInsuficiente, Distribuicao, LegendaFaixas } from './Distribuicao'
 import { Tendencia } from './Tendencia'
 import { fmtTri } from './formatar'
 import { NOTA_PV1 } from './notas'
+import { useMetricaDoCartao } from '@/features/painel/useMetricaDoCartao'
 
 type Ok = Extract<ResultadoPV1, { status: 'ok' }>
 
@@ -179,7 +179,7 @@ function Corpo({ d }: { d: Ok }) {
  * do anonimato é da biblioteca); o comentário livre nunca chega até aqui.
  */
 export function CartaoPV1() {
-  const q = useMetrica('PV1', SEM_FILTROS)
+  const q = useMetricaDoCartao('PV1', SEM_FILTROS)
   const m = entradaDoCatalogo('PV1')
   const d = q.dados
   const ok = d?.status === 'ok' ? d : null

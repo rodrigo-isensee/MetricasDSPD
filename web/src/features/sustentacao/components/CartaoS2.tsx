@@ -2,11 +2,11 @@ import { Barras } from '@/components/charts'
 import { CartaoMetrica, SeloAmostraPequena, StatusMeta, TabelaDados } from '@/components/ui'
 import type { FiltrosSustentacao, ResultadoS2 } from '@metricas-dspd/contratos'
 import { entradaDoCatalogo } from '@/content/catalogo-metricas'
-import { useMetrica } from '@/data'
 import { fmtInteiro, fmtPct } from '@/lib/formatar'
 import { NOTAS_SUSTENTACAO } from '../notas'
 import { TextoInsuficiente } from './comuns'
 import { LeiaJunto } from '@/features/complementares/LeiaJunto'
+import { useMetricaDoCartao } from '@/features/painel/useMetricaDoCartao'
 
 type Celula = ResultadoS2['prioridades'][number]['restauracao']
 
@@ -36,7 +36,7 @@ function Resultado({ c }: { c: Celula }) {
 
 export function CartaoS2({ filtros }: { filtros: FiltrosSustentacao }) {
   const m = entradaDoCatalogo('S2')
-  const q = useMetrica('S2', filtros)
+  const q = useMetricaDoCartao('S2', filtros)
   const d = q.dados
   const ok = (c: Celula) => c.taxa.status === 'ok'
   const pequena = (c: Celula) => c.taxa.status === 'insuficiente' && c.taxa.pct !== undefined

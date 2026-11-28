@@ -9,12 +9,12 @@ import {
 } from '@/components/ui'
 import type { FiltrosSustentacao, ResultadoS1 } from '@metricas-dspd/contratos'
 import { entradaDoCatalogo } from '@/content/catalogo-metricas'
-import { useMetrica } from '@/data'
 import { fmtInteiro, fmtNumero, fmtPct, plural } from '@/lib/formatar'
 import { fmtPrazoNaUnidade } from '../formatar'
 import { NOTAS_SUSTENTACAO } from '../notas'
 import { TextoInsuficiente } from './comuns'
 import { LeiaJunto } from '@/features/complementares/LeiaJunto'
+import { useMetricaDoCartao } from '@/features/painel/useMetricaDoCartao'
 
 type Linha = ResultadoS1['prioridades'][number]
 type Classe = Linha['restauracao']
@@ -180,7 +180,7 @@ function notaForaDaMatriz(f: ForaDaMatriz, vazio = false) {
 
 export function CartaoS1({ filtros }: { filtros: FiltrosSustentacao }) {
   const m = entradaDoCatalogo('S1')
-  const q = useMetrica('S1', filtros)
+  const q = useMetricaDoCartao('S1', filtros)
   const d = q.dados
   const primeira = d?.prioridades.find((l) => l.restauracao.estatistica.status === 'ok')
   const e = primeira?.restauracao.estatistica

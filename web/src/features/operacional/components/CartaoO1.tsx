@@ -1,11 +1,11 @@
 import { TEXTO_HORAS_SEM_FONTE, type FiltrosFluxo } from '@metricas-dspd/contratos'
 import { Barras, SerieLinhas, type SerieBarra } from '@/components/charts'
 import { AvisoInformativo, CartaoMetrica, NumeroGrande, SeloAmostraPequena } from '@/components/ui'
-import { useMetrica } from '@/data'
 import { fmtDataCurta, fmtInteiro, fmtPct, plural } from '@/lib/formatar'
 import { LeiaJunto } from '@/features/complementares/LeiaJunto'
 import { NOTAS_OPERACIONAL } from '../notas'
 import { propsCartao } from '@/features/painel/propsCartao'
+import { useMetricaDoCartao } from '@/features/painel/useMetricaDoCartao'
 
 type Barra = { livres: number; bloqueados?: number }
 /** Sem bloqueio coletado (null) a barra mostra só o total em andamento: null nunca vira 0. */
@@ -36,7 +36,7 @@ const listaComE = (itens: readonly string[]): string =>
 
 /** O1: WIP e limite. A quebra por coluna só existe com uma equipe (porColuna != null); mostra o tempo acima do limite só quando há limite. */
 export function CartaoO1({ filtros }: { filtros: FiltrosFluxo }) {
-  const q = useMetrica('O1', filtros)
+  const q = useMetricaDoCartao('O1', filtros)
   const d = q.dados
   const h = d?.hoje
   // O contrato ainda aceita bloqueados null (nunca 0); a API real já o calcula (pedido 075, 6b).

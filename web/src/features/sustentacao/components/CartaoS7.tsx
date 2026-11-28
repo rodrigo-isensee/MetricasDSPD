@@ -2,11 +2,11 @@ import { Barras } from '@/components/charts'
 import { CartaoMetrica, NumeroGrande, StatusMeta, TabelaDados } from '@/components/ui'
 import type { FiltrosSustentacao, ResultadoS7 } from '@metricas-dspd/contratos'
 import { entradaDoCatalogo } from '@/content/catalogo-metricas'
-import { useMetrica } from '@/data'
 import { fmtInteiro, fmtMes, fmtPct, plural } from '@/lib/formatar'
 import { NOTAS_SUSTENTACAO } from '../notas'
 import { NotaForaDoFluxo, TextoInsuficiente } from './comuns'
 import { LeiaJunto } from '@/features/complementares/LeiaJunto'
+import { useMetricaDoCartao } from '@/features/painel/useMetricaDoCartao'
 
 type Bloco = ResultadoS7['reclassificacaoDeTipo']
 
@@ -66,7 +66,7 @@ function BlocoMensal({
 
 export function CartaoS7({ filtros }: { filtros: FiltrosSustentacao }) {
   const m = entradaDoCatalogo('S7')
-  const q = useMetrica('S7', filtros)
+  const q = useMetricaDoCartao('S7', filtros)
   const d = q.dados
   const j = d?.ajusteDePrioridade.justificados
   const oA = d?.ajusteDePrioridade.totais.ocorrencias ?? 0

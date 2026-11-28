@@ -3,14 +3,14 @@ import { Barras, Dispersao } from '@/components/charts'
 import { AmostraInsuficiente, CartaoMetrica, NumeroGrande } from '@/components/ui'
 import { LegendaPercentis } from '@/components/ui/LegendaPercentis'
 import { leituraPercentil } from '@/content/termos-base'
-import { useMetrica } from '@/data'
 import { propsCartao } from '@/features/painel/propsCartao'
 import { fmtDiasUteis, fmtInteiro, fmtPct, fmtTrimestre, textoJanela } from '@/lib/formatar'
 import { NOTAS_ESTRATEGICO } from '../notas'
 import { LeiaJunto } from '@/features/complementares/LeiaJunto'
+import { useMetricaDoCartao } from '@/features/painel/useMetricaDoCartao'
 
 export function CartaoE1({ filtros }: { filtros: FiltrosFluxo }) {
-  const q = useMetrica('E1', filtros)
+  const q = useMetricaDoCartao('E1', filtros)
   const d = q.dados
   // Q-5: segmento único com todos os projetos; sem seletor de tipo. Link antigo com ?e1= é ignorado.
   const seg = d?.segmentos[0]

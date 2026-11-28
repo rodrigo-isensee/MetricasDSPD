@@ -2,11 +2,11 @@ import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { Barras, SerieLinhas } from '@/components/charts'
 import { CartaoMetrica, NumeroGrande, SeloAmostraPequena } from '@/components/ui'
 import { contagemDaAmostra } from '@/components/ui/BadgeBase'
-import { useMetrica } from '@/data'
 import { fmtInteiro, fmtMes, plural } from '@/lib/formatar'
 import { NOTAS_OPERACIONAL } from '../notas'
 import { propsCartao, textoTaxa } from '@/features/painel/propsCartao'
 import { LeiaJunto } from '@/features/complementares/LeiaJunto'
+import { useMetricaDoCartao } from '@/features/painel/useMetricaDoCartao'
 
 const GRUPOS = [
   { chave: 'contido', rotulo: 'Contido pela equipe', cor: 1, padrao: 'liso' },
@@ -14,7 +14,7 @@ const GRUPOS = [
   { chave: 'producao', rotulo: 'Escapou para produção', cor: 3, padrao: 'liso' },
 ] as const
 
-type DadosO15 = NonNullable<ReturnType<typeof useMetrica<'O15'>>['dados']>
+type DadosO15 = NonNullable<ReturnType<typeof useMetricaDoCartao<'O15'>>['dados']>
 
 /** Regra 4a: de 1 a 19 bugs a contagem vem no irmão, lido por si; sem ele, a fase fica sem número. */
 const valorDaFase = (f: DadosO15['fases'][number]) =>
@@ -86,7 +86,7 @@ function textoDoMes(m: MesO15, unidade: string): string {
 
 /** O15: onde os bugs são encontrados, fases na ordem do processo. Sem meta nem status sobre o volume (E2). */
 export function CartaoO15({ filtros }: { filtros: FiltrosFluxo }) {
-  const q = useMetrica('O15', filtros)
+  const q = useMetricaDoCartao('O15', filtros)
   const d = q.dados
   const leitura = d ? montarLeitura(d) : undefined
   const semContagem = d ? d.fases.filter((f) => valorDaFase(f) === null).map((f) => f.fase) : []

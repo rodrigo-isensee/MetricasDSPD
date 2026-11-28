@@ -2,11 +2,11 @@ import { Barras } from '@/components/charts'
 import { CartaoMetrica, SeloAmostraPequena, TabelaDados } from '@/components/ui'
 import { PRIORIDADES, type FiltrosSustentacao, type ResultadoS3 } from '@metricas-dspd/contratos'
 import { entradaDoCatalogo } from '@/content/catalogo-metricas'
-import { useMetrica } from '@/data'
 import { fmtInteiro, fmtMes, fmtPct, plural } from '@/lib/formatar'
 import { useParametroLocal } from '@/features/filtros'
 import { NOTAS_SUSTENTACAO } from '../notas'
 import { LeiaJunto } from '@/features/complementares/LeiaJunto'
+import { useMetricaDoCartao } from '@/features/painel/useMetricaDoCartao'
 
 const MODOS = ['absoluto', 'proporcao'] as const
 const SEM_PRIORIDADE = 'Sem prioridade (P1 a P5)'
@@ -27,7 +27,7 @@ const soma = (x: { porPrioridade: readonly { n: number }[] }) =>
 
 export function CartaoS3({ filtros }: { filtros: FiltrosSustentacao }) {
   const m = entradaDoCatalogo('S3')
-  const q = useMetrica('S3', filtros)
+  const q = useMetricaDoCartao('S3', filtros)
   const [modo, setModo] = useParametroLocal('s3', MODOS, 'absoluto')
   const d = q.dados
   const prop = modo === 'proporcao'

@@ -8,7 +8,6 @@ import {
 import { Barras, marcasDosTipos } from '@/components/charts'
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { entradaDoCatalogo } from '@/content/catalogo-metricas'
-import { useMetrica } from '@/data'
 import {
   fmtDataCurta,
   fmtInteiro,
@@ -20,6 +19,7 @@ import { aplicaveisDe } from '@/features/painel/propsCartao'
 import { NOTAS_OPERACIONAL } from '../notas'
 import { OUTROS_TIPOS, agruparTipos, notaOutrosTipos } from '../tiposOutros'
 import { LeiaJunto } from '@/features/complementares/LeiaJunto'
+import { useMetricaDoCartao } from '@/features/painel/useMetricaDoCartao'
 
 /**
  * CARTÃO DE REFERÊNCIA da fase A: mostra o padrão para os painéis da fase B.
@@ -28,7 +28,7 @@ import { LeiaJunto } from '@/features/complementares/LeiaJunto'
  */
 export function CartaoO4({ filtros }: { filtros: FiltrosFluxo }) {
   const m = entradaDoCatalogo('O4')
-  const q = useMetrica('O4', filtros)
+  const q = useMetricaDoCartao('O4', filtros)
   const [porTipo, setPorTipo] = useState(true)
   const d = q.dados
   const faixa = d?.faixa

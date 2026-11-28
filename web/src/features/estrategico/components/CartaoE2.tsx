@@ -1,14 +1,14 @@
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { Barras } from '@/components/charts'
 import { CartaoMetrica, NumeroGrande, contagemDaAmostra } from '@/components/ui'
-import { useMetrica } from '@/data'
 import { LeiaJunto } from '@/features/complementares/LeiaJunto'
 import { propsCartao } from '@/features/painel/propsCartao'
 import { fmtInteiro, fmtPct, fmtTrimestre } from '@/lib/formatar'
 import { NOTAS_ESTRATEGICO } from '../notas'
+import { useMetricaDoCartao } from '@/features/painel/useMetricaDoCartao'
 
 export function CartaoE2({ filtros }: { filtros: FiltrosFluxo }) {
-  const q = useMetrica('E2', filtros)
+  const q = useMetricaDoCartao('E2', filtros)
   const d = q.dados
   const tri = d?.trimestres ?? []
   const publicados = tri.filter(

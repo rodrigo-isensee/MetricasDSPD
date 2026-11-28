@@ -2,18 +2,18 @@ import { Barras } from '@/components/charts'
 import { CartaoMetrica, SeletorLocal, SeloAmostraPequena, TabelaDados } from '@/components/ui'
 import { PRIORIDADES, type FiltrosSustentacao } from '@metricas-dspd/contratos'
 import { entradaDoCatalogo } from '@/content/catalogo-metricas'
-import { useMetrica } from '@/data'
 import { fmtInteiro, fmtPct, plural } from '@/lib/formatar'
 import { useParametroLocal } from '@/features/filtros'
 import { fmtHU, minusculo } from '../formatar'
 import { NOTAS_SUSTENTACAO } from '../notas'
 import { TextoInsuficiente } from './comuns'
+import { useMetricaDoCartao } from '@/features/painel/useMetricaDoCartao'
 
 const VALORES = PRIORIDADES.map(minusculo)
 
 export function CartaoS4({ filtros }: { filtros: FiltrosSustentacao }) {
   const m = entradaDoCatalogo('S4')
-  const q = useMetrica('S4', filtros)
+  const q = useMetricaDoCartao('S4', filtros)
   const [aba, setAba] = useParametroLocal('s4', VALORES, 'p1')
   const d = q.dados
   const ativa =

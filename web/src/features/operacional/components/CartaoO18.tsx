@@ -1,16 +1,16 @@
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { Barras } from '@/components/charts'
 import { CartaoMetrica, NumeroGrande, SeloAmostraPequena, useCartaoVisivel } from '@/components/ui'
-import { useMetrica } from '@/data'
 import { contagemDaAmostra } from '@/components/ui/BadgeBase'
 import { fmtDataCurta, fmtInteiro, fmtMes, fmtNumero, plural } from '@/lib/formatar'
 import { NOTAS_OPERACIONAL } from '../notas'
 import { propsCartao, textoTaxa } from '@/features/painel/propsCartao'
+import { useMetricaDoCartao } from '@/features/painel/useMetricaDoCartao'
 
 /** O18: entregas com e sem bug. Meses ainda dentro dos 30 dias de vínculo aparecem "em apuração", listrados. */
 export function CartaoO18({ filtros }: { filtros: FiltrosFluxo }) {
   const o4Visivel = useCartaoVisivel('o4')
-  const q = useMetrica('O18', filtros)
+  const q = useMetricaDoCartao('O18', filtros)
   const d = q.dados
   const t = d?.totais
   // Regra 4a: de 1 a 19 cards o envelope "insuficiente" traz o valor; a tela o mostra com o selo e o n.
