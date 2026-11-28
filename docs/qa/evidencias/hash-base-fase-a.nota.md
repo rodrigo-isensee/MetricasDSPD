@@ -135,3 +135,23 @@ Motivo: as duas regravações de 2026-11-19 acima (K-298 na develop e O14 pela O
 | hashAcelerato   | 797abc95 | 797abc95 (intacto) |
 
 Motivo: o campo `saiu_backlog_em` entrou na base do mock (relógios novos, lotes L1 a L4); escala 0,2 de 32f764f6 para fb340c5d. Regravada por `node scripts/hash-base-mock.mjs --salvar ../docs/qa/evidencias/hash-base-fase-a.json` (em e2e); `--comparar` confirmou. Mudança mecânica, sem regra nova.
+
+## Regravação de 2026-11-28 (pedido 120, opção a da base congelada, E1.194)
+
+Data em que o dono autorizou a regravação: 2026-11-28 (05:50).
+
+|                 | antes (referência de 2026-11-24) | agora    |
+| --------------- | -------------------------------- | -------- |
+| hashBase        | e48e6b79                         | 829a31b4 |
+| hashBusinessMap | 8ac4422e                         | 36c078d4 |
+| hashAcelerato   | 797abc95                         | a0d024d4 |
+| cards           | 5029                             | 5029     |
+| chamados        | 6062                             | 6062     |
+
+Motivo: a base mock mudou por três alterações da develop depois da regravação de 2026-11-24, todas por decisão do dono. A referência não acompanhou, e o gate da base congelada acusa a diferença.
+
+1. K-592 L5 (commit ca47f9289): `CRITERIOS_MOCK`, decisões do dono de 23/11 às 14:36 e às 16:53.
+2. `saiu_backlog_em`, decisão 32a do dono de 24/11 às 20:34: o campo estava gravado errado no commit 15ab40f1b e foi corrigido.
+3. K-623b L1 (commit 9d9e19c24, reescrito em 6c8f36fc9), decisões do dono de 26/11 às 22:01 e de 27/11 das 09:27 às 09:29.
+
+Os três hashes acima são o resultado somado das três mudanças; os valores intermediários de cada uma não foram medidos, então esta nota não atribui a cada mudança a sua parcela. Regravada por `node ../tools/fronteiras/hash-base-mock.mjs --salvar ../docs/qa/evidencias/hash-base-fase-a.json` (em e2e) sobre a develop 915d07e52; `--comparar` confirmou ("OK: base mock idêntica à linha de base."). Nada foi enviado.
