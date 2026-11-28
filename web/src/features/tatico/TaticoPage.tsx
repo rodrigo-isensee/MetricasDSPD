@@ -4,6 +4,7 @@ import { useMetrica } from '@/data'
 import { PainelFluxo } from '@/features/painel/PainelPagina'
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { CartaoEIFL2 } from '@/features/espera-invisivel/components/CartaoEI'
+import { SeletorVisaoTatico } from './SeletorVisaoTatico'
 import { CartaoT1 } from './components/CartaoT1'
 import { CartaoT2 } from './components/CartaoT2'
 import { CartaoT3 } from './components/CartaoT3'
@@ -62,6 +63,7 @@ export default function TaticoPage() {
       titulo="Tático"
       pergunta="O projeto está avançando de verdade, e no ritmo previsto?"
       publico="Para coordenadores · quinzenal e mensal."
+      extra={<SeletorVisaoTatico visao="painel" />}
     >
       {(filtros) => (
         <>
