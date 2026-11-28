@@ -82,6 +82,8 @@ export function calcularT7(ctx: ContextoBM, f: FiltrosFluxo): ResultadoT7 {
           cardId: m.card.card_id,
           titulo: m.card.titulo,
           projeto: nomeProjeto(m.projetoId),
+          // K-674: o id do projeto da frente (mesmo valor de `porProjeto.projetoId`, '-' = Sem projeto): o front agrupa por ele, não pelo título.
+          projetoId: m.projetoId ?? SEM_PROJETO,
           idadeDiasUteis: r2(idade),
           situacao,
         }

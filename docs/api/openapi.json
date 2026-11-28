@@ -25581,6 +25581,9 @@
                               "projeto": {
                                 "type": "string"
                               },
+                              "projetoId": {
+                                "type": "string"
+                              },
                               "idadeDiasUteis": {
                                 "type": "number"
                               },

@@ -620,6 +620,8 @@ export const resultadoT7 = z.object({
       cardId: z.string(),
       titulo: z.string(),
       projeto: z.string(),
+      /** K-674: id do projeto da frente, igual a `porProjeto[].projetoId` ('-' = Sem projeto). Opcional só para a mudança ser compatível (a API sempre o envia). */
+      projetoId: z.string().optional(),
       idadeDiasUteis: z.number(),
       situacao: situacaoItem,
     }),
