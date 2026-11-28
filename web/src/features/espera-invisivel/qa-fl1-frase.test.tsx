@@ -37,6 +37,23 @@ describe('QA 113 EI-FL1: frase-resumo (CA-2, CA-3, CA-4, CA-7)', () => {
       'Uma demanda típica (P50) leva 248,5 dias úteis da criação até a entrega. Depois de o time assumi-la (entrar na coluna de compromisso, aquela em que o time se compromete a fazer a demanda), leva 247,1 dias úteis. A diferença, cerca de 1,4 dias úteis, é espera antes de o time assumir: de cada 100 dias úteis da demanda, cerca de 1 foi de espera.',
     )
   })
+  it('D sai dos valores arredondados: 248,54 e 247,06 dão 1,4 (e não 1,5)', async () => {
+    const s = await texto(248.54, 247.06, 0.56)
+    expect(s).toContain('leva 248,5 dias úteis')
+    expect(s).toContain('leva 247,1 dias úteis')
+    expect(s).toContain('cerca de 1,4 dias úteis,')
+  })
+  it('D=1,4 fica no plural: a regra do singular vale só para D arredondado igual a 1', async () => {
+    expect(await texto(248.5, 247.1, 0.56)).not.toContain('1,4 dia útil')
+  })
+  it('dica de termo ao lado do (P50) da frase, sem mudar o texto lido', async () => {
+    const { within } = await import('@testing-library/react')
+    await texto(248.5, 247.1, 0.56)
+    const frase = await screen.findByTestId('leitura-EI-FL1')
+    const dica = await within(frase).findByRole('button', { name: 'O que é Tempo típico?' })
+    expect(frase).toContainElement(dica)
+    expect(frase.textContent).toContain('Uma demanda típica (P50) leva')
+  })
   it('singular D=1.0', async () => {
     expect(await texto(10, 9, 10)).toContain('cerca de 1 dia útil,')
   })
