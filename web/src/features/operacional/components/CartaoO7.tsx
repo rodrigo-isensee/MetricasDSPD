@@ -20,7 +20,6 @@ export function CartaoO7({ filtros }: { filtros: FiltrosFluxo }) {
     p.tipo === '4s' || p.tipo === '12s' || (p.tipo === 'custom' && diffDias(p.de, p.ate) < 180)
   // A ordem (saldo acumulado decrescente, F4) vem da biblioteca.
   const ordenado = d?.porTipo ?? []
-  const acima = ordenado.filter((t) => t.entradaAcimaDaSaidaNosMeses === true)
   // Mais de 6 tipos: os 5 maiores (entrada mais saída) e "Outros tipos"; a tabela traz todos.
   const { destino, reunidos } = agruparTipos(
     new Map(ordenado.map((t) => [t.tipo, t.entrou + t.saiu])),
@@ -68,8 +67,18 @@ export function CartaoO7({ filtros }: { filtros: FiltrosFluxo }) {
   })
   const fechados = statusMeses.filter((s) => !s.andamento)
   const cumpridos = fechados.filter((s) => s.falham.length === 0).length
+  // K-871 (A1): a frase dos tipos nasce dos mesmos meses fechados da contagem; nunca contradiz "Meta cumprida em X de Y".
+  const tiposAcima = [...new Set(fechados.flatMap((s) => s.falham))]
+  const fraseTipos = !fechados.length
+    ? ''
+    : tiposAcima.length
+      ? `Em algum mês fechado a entrada ficou acima da saída em: ${tiposAcima.join(', ')}.`
+      : 'Em nenhum mês fechado algum tipo teve entrada acima da saída.'
+  const fraseMeta = fechados.length
+    ? `Meta cumprida em ${fmtInteiro(cumpridos)} de ${fmtInteiro(fechados.length)} meses fechados.`
+    : 'Ainda não há mês fechado para avaliar a meta.'
   const leitura = d
-    ? `A meta é por mês: em cada mês, a saída deve ser maior ou igual à entrada em cada tipo. ${fechados.length ? `Meta cumprida em ${fmtInteiro(cumpridos)} de ${fmtInteiro(fechados.length)} meses fechados.` : 'Ainda não há mês fechado para avaliar a meta.'} Entraram ${fmtInteiro(d.totais.entrou)} e saíram ${fmtInteiro(d.totais.saiu)} cards em ${fmtInteiro(d.mesesExibidos)} meses.${acima.length ? ` Entrada acima da saída nos meses mostrados: ${acima.map((t) => t.tipo).join(', ')}.` : ' Nenhum tipo tem entrada acima da saída nos meses mostrados.'}`
+    ? `A meta é por mês: em cada mês, a saída deve ser maior ou igual à entrada em cada tipo. ${fraseMeta} Entraram ${fmtInteiro(d.totais.entrou)} e saíram ${fmtInteiro(d.totais.saiu)} cards em ${fmtInteiro(d.mesesExibidos)} meses.${fraseTipos ? ` ${fraseTipos}` : ''}`
     : undefined
   return (
     <CartaoMetrica
@@ -145,6 +154,10 @@ export function CartaoO7({ filtros }: { filtros: FiltrosFluxo }) {
               ),
             }))}
           />
+          <p className="text-sm" data-testid="o7-leitura-meta">
+            {fraseMeta}
+            {fraseTipos ? ` ${fraseTipos}` : ''}
+          </p>
           <TabelaDados
             codigo="O7-meta-mes"
             legenda="Meta do O7 em cada mês mostrado (saída maior ou igual à entrada em cada tipo)"
@@ -160,7 +173,11 @@ export function CartaoO7({ filtros }: { filtros: FiltrosFluxo }) {
                 : s.falham.length === 0
                   ? 'Meta cumprida'
                   : 'Meta não cumprida',
-              tipos: s.falham.length ? s.falham.join(', ') : 'Nenhum',
+              tipos: s.andamento
+                ? 'Não avaliado'
+                : s.falham.length
+                  ? s.falham.join(', ')
+                  : 'Nenhum',
             }))}
           />
         </div>

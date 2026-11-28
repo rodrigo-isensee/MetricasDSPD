@@ -56,13 +56,10 @@ describe('O7 sem trimestre (K-750)', () => {
       const el = await leituraDoO7(acima)
       const texto = el.textContent
       expect(texto).not.toMatch(/trimest|3 últimos meses/i)
-      // A1 do QA: a asserção vai no nó da frase, não no contêiner.
-      const frase = within(el).getByText(
-        acima
-          ? /Entrada acima da saída nos meses mostrados: Melhoria\./
-          : /Nenhum tipo tem entrada acima da saída nos meses mostrados\./,
+      // K-871 A1: a frase vem dos meses (set/2026: entrada 5, saída 1), nunca do selo do servidor (flag oposta).
+      expect(within(el).getByTestId('o7-leitura-meta')).toHaveTextContent(
+        'Em algum mês fechado a entrada ficou acima da saída em: Melhoria.',
       )
-      expect(frase).toBeInTheDocument()
       // K-798: o selo diz o recorte.
       if (acima) {
         expect(
