@@ -431,6 +431,10 @@
                               "nome": {
                                 "type": "string",
                                 "minLength": 1
+                              },
+                              "setorId": {
+                                "type": "string",
+                                "minLength": 1
                               }
                             },
                             "required": [
@@ -441,6 +445,27 @@
                           }
                         },
                         "prioridades": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "nome": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "nome"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "setores": {
                           "type": "array",
                           "items": {
                             "type": "object",
