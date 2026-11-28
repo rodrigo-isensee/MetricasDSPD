@@ -55,8 +55,13 @@ export function calcularT1(ctx: ContextoBM, f: FiltrosFluxo): ResultadoT1 {
   const semPrioridade = semPrioridadeDe(cards)
     .map((m) => blocosDe(ctx, m))
     .filter((b) => b !== null).length
+  // Entregas na janela sem data de compromisso: ficam fora do T1 e são contadas aqui (K-694; critério inalterado).
+  const semCompromisso = cards.filter((m) => m.compromisso === null).length
   return {
-    base: baseAmostral(total, 'demandas entregues', janela),
+    base: baseAmostral(total, 'demandas entregues', janela, {
+      n: semCompromisso,
+      unidade: 'entregues sem compromisso, fora',
+    }),
     criterios: criterios('T1', periodo, janela, ctx),
     janelaPercentis: janela,
     semPrioridade: { n: semPrioridade, total: total + semPrioridade },

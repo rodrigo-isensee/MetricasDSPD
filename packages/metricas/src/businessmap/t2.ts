@@ -23,9 +23,12 @@ const ETAPAS = ['Fila', 'Espera', 'Execução', 'Homologação'] as const
 export function calcularT2(ctx: ContextoBM, f: FiltrosFluxo): ResultadoT2 {
   const periodo = periodoDe(ctx, f)
   const janela = janelaPercentis(ctx, f, 'story')
-  const cards = selecionar(ctx, f, 'story')
+  const entregues = selecionar(ctx, f, 'story')
     .filter(ehDemanda)
-    .filter((m) => m.cicloHU !== null && dentro(ctx, m.entrega, janela))
+    .filter((m) => dentro(ctx, m.entrega, janela))
+  const cards = entregues.filter((m) => m.cicloHU !== null)
+  // Entregas na janela sem ciclo medido: ficam fora do T2 e são contadas aqui (K-694; critério inalterado).
+  const semCiclo = entregues.length - cards.length
   let total = 0
   const classes = NIVEIS_PRIORIDADE_BM.map((classe) => {
     const xs = cards.filter((m) => m.card.prioridade === classe)
@@ -80,7 +83,10 @@ export function calcularT2(ctx: ContextoBM, f: FiltrosFluxo): ResultadoT2 {
     }
   })
   return {
-    base: baseAmostral(total, 'demandas entregues', janela),
+    base: baseAmostral(total, 'demandas entregues', janela, {
+      n: semCiclo,
+      unidade: 'entregues sem ciclo medido, fora',
+    }),
     criterios: criterios('T2', periodo, janela, ctx),
     janelaPercentis: janela,
     semPrioridade: {
