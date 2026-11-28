@@ -111,7 +111,11 @@ export function calcularT4(ctx: ContextoBM, f: FiltrosFluxo): ResultadoT4 {
     }
   })
   return {
-    base: baseAmostral(total, 'chegadas e entregas', periodo),
+    // A base conta eventos (chegadas + entregas); o complemento conta cartões distintos com prioridade (K-694).
+    base: baseAmostral(total, 'chegadas e entregas', periodo, {
+      n: cartoesDe(cards.filter((m) => m.card.prioridade !== null)),
+      unidade: 'cartões com prioridade',
+    }),
     criterios: criterios('T4', periodo, periodo, ctx),
     semPrioridade: { n: cartoesDe(semPrioridadeDe(cards)), total: cartoesDe(cards) },
     classes,
