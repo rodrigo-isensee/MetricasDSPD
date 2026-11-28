@@ -5,7 +5,7 @@ import { opcoesLog } from '../../plataforma/log.js';
 import { esquemasDoAmbiente, type Esquemas } from '../../plataforma/db/esquemas.js';
 import type { Consultavel } from '../../plataforma/db/pool.js';
 import { CAMPO_SETOR_QUADRO, CODIGO_QUADRO, rotuloDeSetorSeguro, setorFechado } from './setor.js';
-import { textoSeguro } from './dominio-acelerato.js';
+import { SETORES_SUSTENTACAO, textoSeguro } from './dominio-acelerato.js';
 import { CORTE_CARDS, CORTE_CHAMADOS } from './cortes.js';
 
 /** Logger estruturado do módulo (mesmas opções e redação do server); só avisos. */
@@ -91,6 +91,22 @@ export async function lerRecorteAC(db: Consultavel, S: Esquemas = esquemasDoAmbi
   const lista = (campo: string): string[] => r.rows.filter((x) => x.campo === campo && ROTULO_RECORTE.safeParse(x.rotulo).success).map((x) => x.rotulo);
   const recorte: RecorteSustentacao = { organizacoes: lista('organizacao_recorte'), tipos: lista('tipo_recorte'), equipes: lista('equipe') };
   return recorte.organizacoes.length > 0 && recorte.tipos.length > 0 && recorte.equipes.length > 0 ? recorte : null;
+}
+
+/**
+ * Setor de cada equipe do Acelerato (pedido 116, B2): junta `setor_equipe` (codigo = chave da equipe, rotulo = setor) ao `equipe` de mesmo codigo, só vigentes.
+ * Lista fechada (P-116-1): par com setor fora de `SETORES_SUSTENTACAO` ou com sobrenome/arroba é descartado e avisado só pelo código. Sem pessoa; a chave só sai daqui para o aviso.
+ */
+export async function lerSetoresAC(db: Consultavel, S: Esquemas = esquemasDoAmbiente(), registrar: (mensagem: string) => void = (m) => { logReferencia.warn(m); }): Promise<{ equipe: string; setor: string }[]> {
+  const r = await db.query<{ codigo: string; equipe: string; setor: string }>(
+    `SELECT s.codigo, e.rotulo AS equipe, s.rotulo AS setor FROM ${S.ac}.ref_dominio s
+     JOIN ${S.ac}.ref_dominio e ON e.campo = 'equipe' AND e.codigo = s.codigo AND e.vigente_ate IS NULL
+     WHERE s.campo = 'setor_equipe' AND s.vigente_ate IS NULL ORDER BY s.codigo`);
+  const pares = r.rows.filter((x) => typeof x.setor === 'string' && typeof x.equipe === 'string');
+  const dentro = (x: { setor: string }): boolean => SETORES_SUSTENTACAO.includes(x.setor.trim()) && rotuloDeSetorSeguro(x.setor);
+  const fora = pares.filter((x) => !dentro(x));
+  if (fora.length > 0) registrar(`setor_equipe fora da lista fechada descartado: equipes ${fora.map((x) => x.codigo).join(', ')}`);
+  return pares.filter(dentro).map((x) => ({ equipe: x.equipe, setor: x.setor.trim() }));
 }
 
 /** Categorias de tipo presentes nas stories (L6 do 097, E4): o filtro de tipo só vale para story. Mesmo corte de `lerCards`. Nenhuma pessoa, nenhuma contagem. */

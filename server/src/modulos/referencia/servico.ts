@@ -6,7 +6,7 @@ import { ID_PRODUTO_AGREGADO, ROTULO_PRODUTO_AGREGADO } from '../../plataforma/p
 import type { Esquemas } from '../../plataforma/db/esquemas.js';
 import type { Consultavel } from '../../plataforma/db/pool.js';
 import { marcaDagua, ultimaColetaOk } from '../operacao/index.js';
-import { lerEquipesAC, lerEquipesBM, lerPrioridadesAC, lerTiposBM, lerTimesOpcoes, lerInicioAC, lerInicioBM, lerSistemasBM, lerSetoresBM, lerRecorteAC, lerVersaoCriterioVigente } from './repositorio.js';
+import { lerEquipesAC, lerEquipesBM, lerPrioridadesAC, lerTiposBM, lerTimesOpcoes, lerInicioAC, lerInicioBM, lerSistemasBM, lerSetoresBM, lerSetoresAC, lerRecorteAC, lerVersaoCriterioVigente } from './repositorio.js';
 import type { TimeOpcao } from './repositorio.js';
 import type { OpcoesFiltroDto, ReferenciaDto } from './schemas.js';
 
@@ -44,10 +44,13 @@ export async function opcoesFiltro(db: Consultavel, dominio: Dominio, agora: Dat
   const inicio = await lerInicioAC(db, S);
   const prioridadesPresentes = new Set(await lerPrioridadesAC(db, S));
   const recorte = await lerRecorteAC(db, S);
+  const equipes = equipesPorSlug(await lerEquipesAC(db, S), await lerSetoresAC(db, S));
+  const setores = setoresPorSlug(equipes.flatMap((e) => (e.setor === undefined ? [] : [{ nome: e.setor }])));
   return {
     dominio,
-    // L7a do 097 (E4): equipes do dado real (corte de lerChamados); id = slug do nome, sem repetir id.
-    equipes: equipesPorSlug(await lerEquipesAC(db, S)),
+    // L7a do 097 (E4): equipes do dado real (corte de lerChamados); id = slug do nome, sem repetir id. 116 (B2): `setorId` na equipe mapeada e `setores` só com equipe presente.
+    equipes: equipes.map((e) => ({ id: e.id, nome: e.nome, ...(e.setorId === undefined ? {} : { setorId: e.setorId }) })),
+    ...(setores.length === 0 ? {} : { setores }),
     prioridades: PRIORIDADES.filter((p) => prioridadesPresentes.has(p)).map((p) => ({ id: p.toLowerCase(), nome: p })),
     // K-215: listas vigentes do recorte (ref_dominio); omitido se alguma estiver vazia.
     ...(recorte === null ? {} : { recorte }),
@@ -75,9 +78,13 @@ function setoresPorSlug(linhas: { nome: string }[]): { id: string; nome: string 
 }
 
 /** K-288: `nomes` vem em ordem de bytes; em slug repetido vale o primeiro, sem id repetido. */
-function equipesPorSlug(nomes: string[]): { id: string; nome: string }[] {
-  const porId = new Map<string, { id: string; nome: string }>();
-  for (const nome of nomes) if (!porId.has(slug(nome))) porId.set(slug(nome), { id: slug(nome), nome });
+function equipesPorSlug(nomes: string[], setores: { equipe: string; setor: string }[] = []): { id: string; nome: string; setorId?: string; setor?: string }[] {
+  const setorDa = new Map(setores.map((x) => [slug(x.equipe), x.setor]));
+  const porId = new Map<string, { id: string; nome: string; setorId?: string; setor?: string }>();
+  for (const nome of nomes) {
+    const setor = setorDa.get(slug(nome));
+    if (!porId.has(slug(nome))) porId.set(slug(nome), { id: slug(nome), nome, ...(setor === undefined || slug(setor) === '' ? {} : { setorId: slug(setor), setor }) });
+  }
   return [...porId.values()];
 }
 

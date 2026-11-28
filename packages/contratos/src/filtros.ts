@@ -96,8 +96,11 @@ export interface RecorteSustentacao {
 
 export interface OpcoesFiltroSustentacao {
   dominio: 'acelerato'
-  equipes: OpcaoFiltro[]
+  /** `setorId` (116, B2) = id da opção de `setores`; ausente quando a equipe não tem setor. */
+  equipes: (OpcaoFiltro & { setorId?: string | undefined })[]
   prioridades: OpcaoFiltro[]
+  /** 116 (B2): setores das equipes presentes, ordem alfabética; ausente sem nenhum mapa. */
+  setores?: OpcaoFiltro[] | undefined
   /** K-215: ausente quando alguma das três listas está vazia (a tela mantém o texto de hoje). Nunca traz chave numérica. */
   recorte?: RecorteSustentacao | undefined
   historico: { inicio: string; fim: string }

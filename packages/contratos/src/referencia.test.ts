@@ -40,15 +40,6 @@ describe('schemas de referência', () => {
     expect(
       opcoesFiltroSchema.safeParse({ ...base, setores: [{ id: '', nome: 'X' }] }).success,
     ).toBe(false)
-    expect(
-      opcoesFiltroSchema.safeParse({
-        dominio: 'acelerato',
-        equipes: [],
-        prioridades: [],
-        setores: [o],
-        historico,
-      }).success,
-    ).toBe(false)
   })
   it('K-215: recorte opcional na sustentação (com e sem), estrito e sem lista vazia; o fluxo não aceita recorte', () => {
     const base = { dominio: 'acelerato', equipes: [], prioridades: [], historico }
@@ -90,5 +81,22 @@ describe('schemas de referência', () => {
     expect(referenciaSchema.safeParse(ok).success).toBe(true)
     expect(referenciaSchema.safeParse({ ...ok, extra: 1 }).success).toBe(false)
     expect(referenciaSchema.safeParse({ ...ok, dataReferencia: '01/06/2025' }).success).toBe(false)
+  })
+  it('opcoes da sustentação aceitam setores e setorId e seguem válidas sem eles (116, B2)', () => {
+    const o = { id: 'a', nome: 'A' }
+    const base = { dominio: 'acelerato', equipes: [o], prioridades: [], historico }
+    expect(opcoesFiltroSchema.safeParse(base).success).toBe(true)
+    const nova = {
+      ...base,
+      equipes: [{ ...o, setorId: 'plataformas' }],
+      setores: [{ id: 'plataformas', nome: 'Plataformas' }],
+    }
+    expect(opcoesFiltroSchema.safeParse(nova).success).toBe(true)
+    expect(opcoesFiltroSchema.safeParse({ ...base, setores: [{ ...o, quadro: 23 }] }).success).toBe(
+      false,
+    )
+    expect(
+      opcoesFiltroSchema.safeParse({ ...base, equipes: [{ ...o, setorId: '' }] }).success,
+    ).toBe(false)
   })
 })

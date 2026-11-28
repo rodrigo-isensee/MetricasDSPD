@@ -79,7 +79,7 @@ describe('opcoes.setores (097 L10a)', () => {
     expect(consultas.some((c) => c.includes('campo = $1'))).toBe(true);
   });
 
-  it('a sustentação não ganha setores', async () => {
+  it('sem mapa do Acelerato, a Sustentação não ganha setores', async () => {
     const o = await opcoesFiltro(db([{ codigo: '23', rotulo: 'Plataformas' }]), 'acelerato', AGORA);
     expect(o).not.toHaveProperty('setores');
   });
