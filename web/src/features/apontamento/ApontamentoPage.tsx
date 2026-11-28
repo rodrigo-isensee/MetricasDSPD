@@ -32,7 +32,7 @@ import { CartaoDiario } from './components/CartaoDiario'
 import { CartaoDistribuicao } from './components/CartaoDistribuicao'
 import { CartaoKpis } from './components/CartaoKpis'
 import { CartaoMatriz } from './components/CartaoMatriz'
-import { CartaoCapacidadeMensal, CartaoCapacidadePessoa } from './components/CartoesCapacidade'
+import { CapacidadeDaSecao } from './components/CartoesCapacidade'
 import { CartaoQualidadeGeral, CartaoQualidadePessoa } from './components/CartoesQualidade'
 import { ProvedorDadosAba, type DadosAba } from './dados'
 import { fonteHttpApontamento } from './api'
@@ -113,6 +113,7 @@ export default function ApontamentoPage({
       diarioAte: uso.consulta.diarioAte,
       definirDiario: uso.definirDiario,
       equipes: ativos.filter((a) => a.chave === 'equipe').map((a) => a.valor),
+      porEquipe: (uso.consulta.equipe?.length ?? 0) > 0,
       removerEquipe: () => uso.remover('equipe'),
       setores: ativos.filter((a) => a.chave === 'setor').map((a) => a.valor),
       removerSetor: () => uso.remover('setor'),
@@ -205,8 +206,7 @@ export default function ApontamentoPage({
                     <CartaoQualidadePessoa />
                   </Secao>
                   <Secao id="secao-capacidade" titulo={SECOES.capacidade}>
-                    <CartaoCapacidadeMensal />
-                    <CartaoCapacidadePessoa />
+                    <CapacidadeDaSecao />
                   </Secao>
                   <Secao id="secao-achados" titulo={SECOES.achados}>
                     <CartaoAchados />

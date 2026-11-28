@@ -7,6 +7,7 @@ import { ordenarPorTotal } from '../ordem'
 import {
   CARTOES,
   FAMILIA_CRITERIO_SETOR,
+  NOTA_CAPACIDADE_POR_EQUIPE,
   NOTA_MESES_SO_TIME,
   NOTA_OUTRA_AREA_FORA_CAPACIDADE,
 } from '../textos'
@@ -169,5 +170,31 @@ export function CartaoCapacidadePessoa() {
     >
       {(r) => <CapacidadePessoa r={r} />}
     </CartaoApontamento>
+  )
+}
+
+/**
+ * Seção Capacidade (K-743): com equipe escolhida a resposta traz mensal e porPessoa vazios por desenho; a equipe da consulta
+ * distingue isso de "sem dados" e a seção diz que a capacidade não se aplica, em vez de cartões vazios ou zerados.
+ */
+export function CapacidadeDaSecao() {
+  const { resposta, porEquipe } = useDadosAba()
+  const porDesenho =
+    porEquipe &&
+    resposta !== undefined &&
+    resposta.capacidade.mensal.length === 0 &&
+    resposta.capacidade.porPessoa.length === 0
+  if (porDesenho) {
+    return (
+      <p className="text-sm text-texto-2 lg:col-span-12" data-testid="nota-capacidade-por-equipe">
+        {NOTA_CAPACIDADE_POR_EQUIPE}
+      </p>
+    )
+  }
+  return (
+    <>
+      <CartaoCapacidadeMensal />
+      <CartaoCapacidadePessoa />
+    </>
   )
 }
