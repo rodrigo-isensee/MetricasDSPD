@@ -1,6 +1,6 @@
 import clsx from 'clsx'
 import { marcasCriterioLigadas } from '@/lib/marcasCriterio'
-import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react'
+import { Fragment, useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import {
   JANELA_PERCENTIS_PADRAO,
   NOTAS_FIXAS_DO_CARTAO,
@@ -61,6 +61,9 @@ import { SeloJanela } from './SeloJanela'
 import { StatusMeta } from './StatusMeta'
 import type { StatusMeta as Status } from '@metricas-dspd/contratos'
 
+/** Trecho da leitura: texto (descreve o gráfico) ou controle (fora da descrição). */
+export type LeituraParte = { texto: string } | { controle: ReactNode }
+
 export type EstadoCartao = 'carregando' | 'erro' | 'vazio' | 'ok' | 'sem-dado-real'
 
 export interface CartaoMetricaProps {
@@ -78,6 +81,8 @@ export interface CartaoMetricaProps {
   baseK?: number
   /** Frase de leitura gerada a partir dos dados (princípio 4). */
   leitura?: ReactNode
+  /** Leitura com controle no meio (ex.: dica de termo): só os trechos de texto descrevem o gráfico; o controle fica fora do aria-describedby. Tem prioridade sobre `leitura`. */
+  leituraPartes?: readonly LeituraParte[]
   nota: TextoNota
   /** Texto da meta ("Reduzir o P85 em 20% no semestre"). */
   meta?: ReactNode
@@ -174,7 +179,12 @@ function CartaoMetricaVisivel(p: CartaoMetricaProps) {
   }, [])
   const largo = !!p.largo || tabelasLongas > 0
   const idTitulo = useId()
-  const idLeitura = useId()
+  const idBase = useId()
+  const partesLeitura = p.leituraPartes
+  const idsPartes = (partesLeitura ?? []).flatMap((parte, i) =>
+    'texto' in parte ? [`${idBase}-l${i}`] : [],
+  )
+  const idLeitura = partesLeitura ? idsPartes.join(' ') : idBase
   const idNota = useId()
   const idCorpo = useId()
   const recolher = useRecolhido(p.codigo, p.recolhivel !== false)
@@ -468,13 +478,23 @@ function CartaoMetricaVisivel(p: CartaoMetricaProps) {
                           className="absolute inset-x-0 top-0 h-0.5 animate-pulse rounded-full bg-acento motion-reduce:animate-none"
                         />
                       )}
-                      {p.leitura && (
+                      {(partesLeitura ?? p.leitura) && (
                         <p
-                          id={idLeitura}
+                          {...(partesLeitura ? {} : { id: idLeitura })}
                           className="mt-2 text-sm font-medium [overflow-wrap:anywhere]"
                           data-testid={`leitura-${p.codigo}`}
                         >
-                          {p.leitura}
+                          {partesLeitura
+                            ? partesLeitura.map((parte, i) =>
+                                'texto' in parte ? (
+                                  <span key={i} id={`${idBase}-l${i}`}>
+                                    {parte.texto}
+                                  </span>
+                                ) : (
+                                  <Fragment key={i}>{parte.controle}</Fragment>
+                                ),
+                              )
+                            : p.leitura}
                         </p>
                       )}
                       {p.criterios && marcasCriterioLigadas() && (
