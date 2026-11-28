@@ -2802,6 +2802,7 @@
       "unidade"
     ],
     "/api/v1/metricas/S8": [
+      "abertos",
       "ate",
       "base",
       "campoDisponivel",

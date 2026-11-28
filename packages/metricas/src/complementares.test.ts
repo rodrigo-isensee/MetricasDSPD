@@ -394,21 +394,21 @@ describe('Sustentação: S8 e S9', () => {
     })
     const somaMeses = r.meses.reduce((t, m) => t + m.reabertos, 0)
     expect(r.campoDisponivel).toBe(true)
-    expect(r.cobertura.total).toBe(r.meses.reduce((t, m) => t + m.encerrados, 0))
+    expect(r.cobertura.total).toBe(r.meses.reduce((t, m) => t + m.abertos, 0))
     expect(r.cobertura.n).toBeLessThan(r.cobertura.total)
     expect(r.cobertura.n).toBeGreaterThan(0)
     expect(somaMeses).toBeGreaterThan(0)
-    expect(r.meses.every((m) => m.reabertos <= m.encerrados)).toBe(true)
+    expect(r.meses.every((m) => m.reabertos <= m.abertos)).toBe(true)
     const cheia = acelerato.calcularS8(ctxMock.ac, FS, { ...ext.ac, reabertoDe: {} })
     expect(cheia.cobertura.n).toBe(cheia.cobertura.total)
     // Denominador = incidentes com o campo informado (ausente não é "não reincidente").
     expect(r.total.n).toBe(r.cobertura.n)
     expect(r.total.k).toBe(somaMeses)
     for (const m of r.meses) {
-      expect(m.informados).toBeLessThanOrEqual(m.encerrados)
+      expect(m.informados).toBeLessThanOrEqual(m.abertos)
       expect(m.taxa.n).toBe(m.informados)
     }
-    expect(r.meses.some((m) => m.informados < m.encerrados)).toBe(true)
+    expect(r.meses.some((m) => m.informados < m.abertos)).toBe(true)
   })
 
   describe('S8: só incidentes com resposta (pedido 105, E7.237, decisão A do dono)', () => {

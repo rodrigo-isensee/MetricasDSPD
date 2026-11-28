@@ -40,6 +40,8 @@ export function calcularS8(ctx: ContextoAC, f: FiltrosSustentacao, ext?: Extensa
     return {
       mes: b.chave,
       emAndamento: b.emAndamento,
+      abertos: doMes.length,
+      // Obsoleto, mesmo valor de `abertos`; sai no /api/v2 (ADR 0007).
       encerrados: doMes.length,
       informados: ext === undefined ? 0 : inf.length,
       reabertos: ext === undefined ? 0 : r,

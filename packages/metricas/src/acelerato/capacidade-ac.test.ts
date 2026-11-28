@@ -103,6 +103,15 @@ describe('bloco Acelerato da aba Capacidade (L7, K-903)', () => {
     expect(r.reincidencia.semResposta).toBe(s8.semResposta)
   })
 
+  it('S8 (K-940): meses[].abertos conta os incidentes abertos no mes e encerrados (obsoleto) tem o mesmo valor', () => {
+    const meses = calcularS8(ctx, F, EXT).meses
+    const doMes = (m: string) => meses.find((x) => x.mes === m)
+    expect(doMes('2026-09')?.abertos).toBe(20)
+    expect(doMes('2026-10')?.abertos).toBe(10)
+    expect(meses.reduce((t, m) => t + m.abertos, 0)).toBe(30)
+    for (const m of meses) expect(m.encerrados).toBe(m.abertos)
+  })
+
   it('MTTR fica por prioridade, sem agregado', () => {
     const r = calcularCapacidadeAC(ctx, F, EXT)
     expect(r.mttr.prioridades.length).toBeGreaterThan(1)

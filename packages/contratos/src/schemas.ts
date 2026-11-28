@@ -1566,6 +1566,9 @@ export const resultadoS8 = z.object({
     z.object({
       mes,
       emAndamento: z.boolean(),
+      /** Incidentes abertos no mês (K-940). Campo novo, aditivo em `/api/v1` (ADR 0007). */
+      abertos: z.number(),
+      /** OBSOLETO (sem a marca de descontinuado da linguagem, que quebra o lint do web até o front migrar): mesmo valor de `abertos`, mantido porque o front em 0.23.0 valida a resposta com o schema que exige este nome. Sai no `/api/v2` (remoção futura registrada no quadro). */
       encerrados: z.number(),
       /** Incidentes do mês com o campo `reincidente` informado: é o denominador da taxa do mês. */
       informados: z.number(),
