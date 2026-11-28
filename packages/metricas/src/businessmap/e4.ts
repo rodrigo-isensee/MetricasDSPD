@@ -5,7 +5,7 @@ import { NATUREZA_DA_FATIA_T3 } from '../core/natureza-projeto'
 import { trimestresEntre } from '../core/series'
 import { baseAmostral, criterios, dentro, ehDemanda, periodoDe, r2, selecionar } from './comum'
 import type { ContextoBM, MarcosCard } from './indice'
-import { concluidosDeProjeto } from './e1'
+import { projetosEntreguesComInicio } from './e1'
 import { fatiaT3De } from './t3'
 
 /**
@@ -28,7 +28,7 @@ export function calcularE4(ctx: ContextoBM, f: FiltrosFluxo): ResultadoE4 {
   const periodo = periodoDe(ctx, f)
   const projetos = selecionar(ctx, f, 'projeto', { semEquipe: true, semSetor: true, semTipo: true })
   // K-740 (P-118-C = 1a): um só projeto concluído no Estratégico, o do E1 (entregue e com início); o E4 usa a mesma lista.
-  const concluidosDoE1 = concluidosDeProjeto(ctx, f).map((i) => i.m)
+  const concluidosDoE1 = projetosEntreguesComInicio(ctx, f)
   const trimestres = trimestresEntre(diaDeIso(periodo.inicio), diaDeIso(periodo.fim), ctx.hojeDia)
   // As filhas não passam pelos filtros do painel (sistema): o projeto é classificado por todas as suas entregas concluídas.
   const filhasPorProjeto = new Map<string, MarcosCard[]>()

@@ -25,6 +25,21 @@ export const PREFIXO_COMPONENTE = '#/components/schemas/'
 /** Única rota em que pessoa (chave opaca e nome real) pode aparecer no contrato (ADR 0020 R4-1 e R4-5). */
 export const ROTA_DA_ABA_APONTAMENTO = '/api/apontamento'
 
+/** Rota irmã da regularidade do apontamento (K-790 B3), do mesmo perímetro `dspd_api_apontamento`. */
+export const ROTA_DA_REGULARIDADE = '/api/apontamento/regularidade'
+
+/**
+ * Rotas do perímetro `dspd_api_apontamento` em que pessoa pode aparecer no contrato: conjunto fechado, comparado por
+ * igualdade exata (sem prefixo, sem regex, sem normalizar caixa). Vive no código do teste, nunca na fixture: quem edita a
+ * fixture não cria rota com pessoa. Base: exceção 37c do dono, ADR 0020 R10-3 e aceite 7074394d6/b927833bd. A guarda olha a
+ * forma do contrato; que o nome real só saia com APONTAMENTO_NOMES=1 é trava dos testes de execução
+ * (apontamento-regularidade.test.ts e apontamento-rota.test.ts), que não podem ser removidos.
+ */
+export const ROTAS_COM_PESSOA: ReadonlySet<string> = new Set([
+  ROTA_DA_ABA_APONTAMENTO,
+  ROTA_DA_REGULARIDADE,
+])
+
 export interface ListaRevisada {
   /** Campos inocentes revisados, por rota. */
   revisados: Readonly<Record<string, readonly string[]>>
@@ -33,9 +48,9 @@ export interface ListaRevisada {
    * sistema; chave de classificação), por rota. Também precisa estar em `revisados`.
    */
   termoNaoPessoa: Readonly<Record<string, readonly string[]>>
-  /** Chave opaca de pessoa; só vale na rota da aba. */
+  /** Chave opaca de pessoa; só vale nas rotas de `ROTAS_COM_PESSOA`. */
   pessoaOpaca: Readonly<Record<string, readonly string[]>>
-  /** Campo que leva nome real de pessoa por desenho; só vale na rota da aba. */
+  /** Campo que leva nome real de pessoa por desenho; só vale nas rotas de `ROTAS_COM_PESSOA`. */
   pessoaNominal: Readonly<Record<string, readonly string[]>>
 }
 
@@ -112,11 +127,11 @@ export function violacoesDaGuarda(
   const naoRevisados: string[] = []
   const pessoaNaoAutorizada: string[] = []
   for (const [rota, campos] of porRota) {
-    const naAba = rota === ROTA_DA_ABA_APONTAMENTO
+    const noPerimetro = ROTAS_COM_PESSOA.has(rota)
     const revisados = daRota(lista.revisados, rota)
-    const opacos = naAba ? daRota(lista.pessoaOpaca, rota) : new Set<string>()
+    const opacos = noPerimetro ? daRota(lista.pessoaOpaca, rota) : new Set<string>()
     const naoPessoa = daRota(lista.termoNaoPessoa, rota)
-    const nominais = naAba ? daRota(lista.pessoaNominal, rota) : new Set<string>()
+    const nominais = noPerimetro ? daRota(lista.pessoaNominal, rota) : new Set<string>()
     for (const campo of campos) {
       const chave = `${rota}::${campo}`
       if (!revisados.has(campo) && !opacos.has(campo) && !nominais.has(campo)) {

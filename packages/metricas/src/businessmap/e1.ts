@@ -26,17 +26,22 @@ import type { ContextoBM } from './indice'
 /** Segmento único (Q-5, plano 110 L3): todos os projetos juntos; Iniciativa × Melhoria não se separa mais. */
 export const SEGMENTO_TODOS_PROJETOS = { chave: 'todos', rotulo: 'Todos os projetos' } as const
 
+/** Projeto entregue e com início, sem as horas: seleção única do E1 e do E4 (o E4 não depende de feriado nem de turno). */
+export function projetosEntreguesComInicio(ctx: ContextoBM, f: FiltrosFluxo) {
+  return selecionar(ctx, f, 'projeto', { semEquipe: true, semSetor: true, semTipo: true }).filter(
+    (m) => m.entrega !== null && m.inicio !== null,
+  )
+}
+
 /** Projeto concluído com os tempos em dias úteis (criação → início = "antes do início"). Fonte única do E1 e da referência do E9. */
 export function concluidosDeProjeto(ctx: ContextoBM, f: FiltrosFluxo) {
-  return selecionar(ctx, f, 'projeto', { semEquipe: true, semSetor: true, semTipo: true })
-    .filter((m) => m.entrega !== null && m.inicio !== null)
-    .map((m) => {
-      const entrega = m.entrega as number
-      const inicio = m.inicio as number
-      const total = du(ctx, horasUteisEntre(m.entrada, entrega, ctx.cal))
-      const antes = du(ctx, horasUteisEntre(m.entrada, inicio, ctx.cal))
-      return { m, entrega, total, antes, exec: Math.max(0, total - antes) }
-    })
+  return projetosEntreguesComInicio(ctx, f).map((m) => {
+    const entrega = m.entrega as number
+    const inicio = m.inicio as number
+    const total = du(ctx, horasUteisEntre(m.entrada, entrega, ctx.cal))
+    const antes = du(ctx, horasUteisEntre(m.entrada, inicio, ctx.cal))
+    return { m, entrega, total, antes, exec: Math.max(0, total - antes) }
+  })
 }
 
 /**

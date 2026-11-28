@@ -18,7 +18,7 @@ describe('0049: dim_card.saiu_backlog_em', () => {
   it('não é coluna de pessoa e entra no GRANT por coluna da API (deploy/sql)', () => {
     expect(COLUNAS_PESSOA).not.toContain('dspd_bm.dim_card.saiu_backlog_em');
     for (const f of ['9000_grants.sql', 'consolidado.sql']) {
-      expect(lerSql(f)).toMatch(/GRANT SELECT \(card_id,[^)]*, saiu_backlog_em\) ON dspd_bm\.dim_card TO dspd_api;/);
+      expect(lerSql(f)).toMatch(/GRANT SELECT \(card_id,[^)]*, saiu_backlog_em\b[^)]*\) ON dspd_bm\.dim_card TO dspd_api;/);
     }
     expect(lerSql('consolidado.sql')).toContain(`'${NOME}'`);
     expect(lerSql(`${NOME}.sql`)).toContain('ADD COLUMN saiu_backlog_em timestamptz(3) NULL');

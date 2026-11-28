@@ -6,6 +6,8 @@ import {
   nomesDoOpenapi,
   termosDePessoaNoTexto,
   ROTA_DA_ABA_APONTAMENTO,
+  ROTA_DA_REGULARIDADE,
+  ROTAS_COM_PESSOA,
   TERMOS_DE_PESSOA,
   violacoesDaGuarda,
   type ListaRevisada,
@@ -18,6 +20,7 @@ const LISTA = lerJson('./fixtures/campos-revisados-openapi.json') as ListaRevisa
 const OPENAPI = lerJson('../../docs/api/openapi.json') as { paths: unknown; components?: unknown }
 
 const ABA = ROTA_DA_ABA_APONTAMENTO
+const REG = ROTA_DA_REGULARIDADE
 const ROTA_NOVA = '/api/v1/metricas/NOVA'
 
 /** Documento de rotas (`paths`) com uma rota que devolve os campos dados. */
@@ -141,8 +144,9 @@ describe('K-775: guarda de campo de pessoa do contrato OpenAPI (por rota)', () =
   })
 
   it('A2: o nome real de pessoa (rotulo) está numa lista nominal presa à rota da aba', () => {
-    expect(LISTA.pessoaNominal).toEqual({ [ABA]: ['rotulo'] })
+    expect(LISTA.pessoaNominal).toEqual({ [ABA]: ['rotulo'], [REG]: ['rotulo'] })
     expect(LISTA.revisados[ABA] ?? []).not.toContain('rotulo')
+    expect(LISTA.revisados[REG] ?? []).not.toContain('rotulo')
   })
 
   it('a lista é ordenada, sem repetição; chave opaca só na aba e só com termo de pessoa', () => {
@@ -158,8 +162,8 @@ describe('K-775: guarda de campo de pessoa do contrato OpenAPI (por rota)', () =
         expect([...campos]).toEqual([...new Set(campos)].sort())
       }
     }
-    expect(Object.keys(LISTA.pessoaOpaca)).toEqual([ABA])
-    expect(Object.keys(LISTA.pessoaNominal)).toEqual([ABA])
+    expect(Object.keys(LISTA.pessoaOpaca)).toEqual([ABA, REG])
+    expect(Object.keys(LISTA.pessoaNominal)).toEqual([ABA, REG])
     for (const [rota, campos] of Object.entries(LISTA.revisados)) {
       const aceitos = new Set(LISTA.termoNaoPessoa[rota] ?? [])
       expect(
@@ -176,7 +180,109 @@ describe('K-775: guarda de campo de pessoa do contrato OpenAPI (por rota)', () =
         expect(LISTA.revisados[rota] ?? [], `${rota}::${n} precisa estar em revisados`).toContain(n)
       }
     }
-    expect((LISTA.pessoaOpaca[ABA] ?? []).filter((n) => !TERMOS_DE_PESSOA.test(n))).toEqual([])
+    for (const rota of [ABA, REG]) {
+      expect((LISTA.pessoaOpaca[rota] ?? []).filter((n) => !TERMOS_DE_PESSOA.test(n))).toEqual([])
+    }
+  })
+})
+
+describe('K-775 E1.281: a regularidade entra no conjunto fechado de rotas com pessoa (parecer 121-guarda-pessoa-regularidade)', () => {
+  const COM_PESSOA = ['pessoaRef', 'rotulo']
+
+  it('o conjunto tem exatamente as duas rotas literais, definido no código e não na fixture', () => {
+    expect(REG).toBe('/api/apontamento/regularidade')
+    expect([...ROTAS_COM_PESSOA].sort()).toEqual([ABA, REG])
+    expect(Object.keys(LISTA)).not.toContain('rotasComPessoa')
+  })
+
+  it('na regularidade, pessoaRef, pessoas e rotulo passam; nomesReais precisa estar revisado', () => {
+    const r = violacoesDaGuarda(
+      nomesDoOpenapi(docComCampos(REG, 'pessoaRef', 'pessoas', 'rotulo', 'nomesReais')),
+      LISTA,
+    )
+    expect(r).toEqual({ naoRevisados: [], pessoaNaoAutorizada: [] })
+  })
+
+  it.each([
+    [`${REG}/x`, 'prefixo'],
+    [`${ABA}/outra`, 'irmã não listada'],
+    [`${ABA}/`, 'barra final'],
+    ['/api/Apontamento/regularidade', 'variação de caixa'],
+    [`${REG}/`, 'barra final da regularidade'],
+    [REG.toUpperCase(), 'caixa alta'],
+  ])('rota %s (%s) não é do conjunto: pessoaRef e rotulo falham', (rota) => {
+    expect(ROTAS_COM_PESSOA.has(rota)).toBe(false)
+    const lista: ListaRevisada = {
+      revisados: {},
+      pessoaOpaca: { [rota]: ['pessoaRef'] },
+      pessoaNominal: { [rota]: ['rotulo'] },
+      termoNaoPessoa: {},
+    }
+    const r = violacoesDaGuarda(nomesDoOpenapi(docComCampos(rota, ...COM_PESSOA)), lista)
+    expect(r.pessoaNaoAutorizada).toEqual([`${rota}::pessoaRef`])
+    expect(r.naoRevisados).toEqual([`${rota}::pessoaRef`, `${rota}::rotulo`])
+    // e com a lista real da fixture, sem entrada para essa rota, também falha
+    const real = violacoesDaGuarda(nomesDoOpenapi(docComCampos(rota, ...COM_PESSOA)), LISTA)
+    expect(real.pessoaNaoAutorizada).toEqual([`${rota}::pessoaRef`])
+    expect(real.naoRevisados).toEqual([`${rota}::pessoaRef`, `${rota}::rotulo`])
+  })
+
+  it.each(['nome', 'email', 'usuarioKey', 'responsavel'])(
+    'na regularidade, %s falha mesmo com a rota no conjunto',
+    (campo) => {
+      const r = violacoesDaGuarda(nomesDoOpenapi(docComCampos(REG, campo)), LISTA)
+      expect(r.pessoaNaoAutorizada).toEqual([`${REG}::${campo}`])
+      expect(r.naoRevisados).toEqual([`${REG}::${campo}`])
+    },
+  )
+
+  it.each(['porPessoa', 'segundos'])(
+    'na regularidade, o campo da aba %s cai em naoRevisados (a lista continua por rota)',
+    (campo) => {
+      const r = violacoesDaGuarda(nomesDoOpenapi(docComCampos(REG, campo)), LISTA)
+      expect(r.naoRevisados).toEqual([`${REG}::${campo}`])
+    },
+  )
+
+  it('a regularidade não herda a lista da aba: pessoasAtivas e pessoa só valem na aba', () => {
+    const r = violacoesDaGuarda(nomesDoOpenapi(docComCampos(REG, 'pessoa', 'pessoasAtivas')), LISTA)
+    expect(r.naoRevisados).toEqual([`${REG}::pessoa`, `${REG}::pessoasAtivas`])
+  })
+
+  it('a lista revisada da regularidade tem exatamente os 29 campos do parecer', () => {
+    expect(LISTA.revisados[REG]).toEqual([
+      'abaixo',
+      'acima',
+      'amostraPequena',
+      'ate',
+      'code',
+      'completo',
+      'criterios',
+      'data',
+      'de',
+      'descricao',
+      'details',
+      'diasForaDaConta',
+      'diasForaDosUteisComApontamento',
+      'diasUteisNaConta',
+      'dominio',
+      'error',
+      'estado',
+      'frescor',
+      'id',
+      'janela',
+      'mes',
+      'meses',
+      'message',
+      'nomesReais',
+      'pctCompleto',
+      'selo',
+      'sem',
+      'ultimaColetaOk',
+      'versaoContrato',
+    ])
+    expect(LISTA.pessoaOpaca[REG]).toEqual(['pessoaRef', 'pessoas'])
+    expect(LISTA.termoNaoPessoa[REG]).toEqual(['nomesReais'])
   })
 })
 

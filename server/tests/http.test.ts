@@ -174,7 +174,7 @@ describe('cliente HTTP do BusinessMap: só GET, lista fechada e host fixo', () =
     expect(f.pedidos[3]!.url).toContain('expand=custom_fields%2Clinked_cards%2Ctransitions%2Cco_owner_ids');
     const ruins: [string, Record<string, string>][] = [
       ['/cards', { expand: 'subtasks' }], ['/cards', { expand: 'watcher_ids' }], ['/cards', { expand: 'co_owner_ids,watcher_ids' }],
-      ['/cards', { expand: 'transitions,transitions,transitions,transitions,transitions,transitions' }], ['/cards/5', { expand: 'co_owner_ids' }],
+      ['/cards', { expand: 'transitions,transitions,transitions,transitions,transitions,transitions,transitions' }], ['/cards/5', { expand: 'co_owner_ids' }],
       ['/cards', { state: 'deleted' }], ['/cards', { state: 'active;drop' }],
       ['/cards/5', { expand: 'custom_fields' }], ['/cards/5', { state: 'active' }], ['/boards', { expand: 'custom_fields' }],
       ['/customFields', { state: 'active' }], ['/users', { expand: 'custom_fields' }],
