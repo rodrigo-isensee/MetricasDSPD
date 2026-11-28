@@ -39,8 +39,17 @@ export function CartaoO7({ filtros }: { filtros: FiltrosFluxo }) {
     const { cor, padrao } = marcas.find((m) => m.tipo === t.tipo) ?? marcaDoTipo(t.tipo)
     return { chave: t.tipo, rotulo: t.tipo, cor, padrao }
   })
+  // K-797: a meta é mensal. Em cada mês fechado, cumprida = saída >= entrada em todos os tipos; nada é somado sobre o período.
+  const statusMeses = meses.map((mes) => {
+    const dosTipos = ordenado.map((t) => ({ tipo: t.tipo, m: t.meses.find((x) => x.mes === mes) }))
+    const andamento = dosTipos.some((x) => x.m?.emAndamento)
+    const falham = dosTipos.filter((x) => x.m && x.m.entrada > x.m.saida).map((x) => x.tipo)
+    return { mes, andamento, falham }
+  })
+  const fechados = statusMeses.filter((s) => !s.andamento)
+  const cumpridos = fechados.filter((s) => s.falham.length === 0).length
   const leitura = d
-    ? `Entraram ${fmtInteiro(d.totais.entrou)} e saíram ${fmtInteiro(d.totais.saiu)} cards em ${fmtInteiro(d.mesesExibidos)} meses.${acima.length ? ` Entrada acima da saída nos meses mostrados: ${acima.map((t) => t.tipo).join(', ')}.` : ' Nenhum tipo tem entrada acima da saída nos meses mostrados.'}`
+    ? `A meta é por mês: em cada mês, a saída deve ser maior ou igual à entrada em cada tipo. ${fechados.length ? `Meta cumprida em ${fmtInteiro(cumpridos)} de ${fmtInteiro(fechados.length)} meses fechados.` : 'Ainda não há mês fechado para avaliar a meta.'} Entraram ${fmtInteiro(d.totais.entrou)} e saíram ${fmtInteiro(d.totais.saiu)} cards em ${fmtInteiro(d.mesesExibidos)} meses.${acima.length ? ` Entrada acima da saída nos meses mostrados: ${acima.map((t) => t.tipo).join(', ')}.` : ' Nenhum tipo tem entrada acima da saída nos meses mostrados.'}`
     : undefined
   return (
     <CartaoMetrica
@@ -100,6 +109,24 @@ export function CartaoO7({ filtros }: { filtros: FiltrosFluxo }) {
                   )}
                 </span>
               ),
+            }))}
+          />
+          <TabelaDados
+            codigo="O7-meta-mes"
+            legenda="Meta do O7 em cada mês mostrado (saída maior ou igual à entrada em cada tipo)"
+            colunas={[
+              { chave: 'mes', titulo: 'Mês' },
+              { chave: 'meta', titulo: 'Meta do mês' },
+              { chave: 'tipos', titulo: 'Tipos com entrada acima da saída' },
+            ]}
+            linhas={statusMeses.map((s) => ({
+              mes: fmtMes(s.mes),
+              meta: s.andamento
+                ? 'Mês em andamento, ainda não avaliado'
+                : s.falham.length === 0
+                  ? 'Meta cumprida'
+                  : 'Meta não cumprida',
+              tipos: s.falham.length ? s.falham.join(', ') : 'Nenhum',
             }))}
           />
           <p className="text-sm">
