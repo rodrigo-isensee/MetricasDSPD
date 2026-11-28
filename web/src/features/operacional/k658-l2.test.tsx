@@ -198,6 +198,7 @@ describe('K-658 L2, O15: contagens por fase e taxas', () => {
     contencao: unknown
     escape: unknown
     base: { unidade: string; n: number }
+    serieMensal: { mes: string; emAndamento: boolean; contencao: unknown; escape: unknown }[]
   }
   let comIrmao = ''
   const o15 =
@@ -219,11 +220,16 @@ describe('K-658 L2, O15: contagens por fase e taxas', () => {
           : { status: 'insuficiente', k, n, minimo: 20, ...(irmao ? { pct: 30 } : {}) }
       r.contencao = taxa(1)
       r.escape = taxa(1)
+      // K-861: a série mensal tem um mês pequeno, e o selo único da série o lista com o n dele.
+      r.serieMensal = [{ mes: '2026-08', emAndamento: false, contencao: taxa(1), escape: taxa(1) }]
     }
+  const daSerie = (s: HTMLElement) => /na série mensal/.test(s.textContent)
+  const dosCampos = (el: HTMLElement) => selos(el).filter((s) => !daSerie(s))
   it('(a) n = 7 com irmãos: contagem da fase e as duas taxas, cada uma com selo e o n', async () => {
     const el = await montar('O15', <CartaoO15 filtros={FILTROS_FLUXO} />, o15(7, true))
-    expect(selos(el)).toHaveLength(3)
-    selos(el).forEach((s) => expect(s).toHaveTextContent('Amostra pequena: 7 bugs'))
+    expect(selos(el)).toHaveLength(4)
+    expect(selos(el).filter(daSerie)).toHaveLength(1)
+    dosCampos(el).forEach((s) => expect(s).toHaveTextContent('Amostra pequena: 7 bugs'))
     expect(within(el).getByTestId('o15-contencao')).toHaveTextContent('30%')
     expect(within(el).getByTestId('leitura-O15').textContent).not.toMatch(
       /Percentuais indisponíveis/,
@@ -267,8 +273,11 @@ describe('K-658 L2, O15: contagens por fase e taxas', () => {
   })
   it('(d) n = 1: selos no singular', async () => {
     const el = await montar('O15', <CartaoO15 filtros={FILTROS_FLUXO} />, o15(1, true))
-    selos(el).forEach((s) => expect(s).toHaveTextContent('Amostra pequena: 1 bug registrado.'))
-    expect(selos(el)).toHaveLength(3)
+    dosCampos(el).forEach((s) => expect(s).toHaveTextContent('Amostra pequena: 1 bug registrado.'))
+    expect(selos(el)).toHaveLength(4)
+    expect(selos(el).filter(daSerie)[0]).toHaveTextContent(
+      'Amostra pequena na série mensal: ago/2026 (1 bug registrado). Use com cuidado.',
+    )
   })
   it('contenção com pct e escape sem: cada irmão é lido por si', async () => {
     const el = await montar('O15', <CartaoO15 filtros={FILTROS_FLUXO} />, (r: R) => {
@@ -277,7 +286,7 @@ describe('K-658 L2, O15: contagens por fase e taxas', () => {
     })
     expect(within(el).getByTestId('o15-contencao')).toHaveTextContent('30%')
     expect(within(el).getByTestId('o15-escape')).not.toHaveTextContent('%')
-    expect(selos(el)).toHaveLength(2)
+    expect(selos(el)).toHaveLength(3)
     // A leitura trata cada taxa por si: o percentual publicado fica, o outro diz que está indisponível.
     const leitura = within(el).getByTestId('leitura-O15')
     expect(leitura).toHaveTextContent('dos bugs foram contidos antes da homologação')

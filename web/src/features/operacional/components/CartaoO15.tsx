@@ -1,6 +1,7 @@
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { Barras, SerieLinhas } from '@/components/charts'
-import { CartaoMetrica, NumeroGrande, SeloAmostraPequena } from '@/components/ui'
+import { CartaoMetrica, Icone, NumeroGrande, SeloAmostraPequena } from '@/components/ui'
+import { contagemDaAmostra } from '@/components/ui/BadgeBase'
 import { useMetrica } from '@/data'
 import { fmtInteiro, fmtMes, plural } from '@/lib/formatar'
 import { NOTAS_OPERACIONAL } from '../notas'
@@ -58,6 +59,28 @@ function montarLeitura(d: DadosO15): string {
 /** Sem percentual: n = 0 diz "nenhum bug"; de 1 a 19, "poucos bugs" (sem repetir o mínimo, 11a). */
 const semPct = (d: DadosO15) => (d.base.n === 0 ? 'nenhum bug' : 'poucos bugs')
 
+type MesO15 = DadosO15['serieMensal'][number]
+
+/** Irmãos do mês que entram no gráfico com percentual e têm amostra pequena (os de total ok seguem a regra dos 20 itens). */
+function irmaosPequenosDoMes(m: MesO15) {
+  return [
+    { rotulo: 'contenção', t: m.contencao },
+    { rotulo: 'escape', t: m.escape },
+  ].filter(({ t }) => t.pct !== undefined && t.status !== 'ok')
+}
+
+/** "mar/2026 (2 bugs)"; com os dois irmãos pequenos e de n diferentes, cada um com o seu: "(contenção 2 bugs, escape 3 bugs)". */
+function textoDoMes(m: MesO15, unidade: string): string {
+  const irmaos = irmaosPequenosDoMes(m)
+  const conta = (n: number) => contagemDaAmostra(n, unidade)
+  const ns = new Set(irmaos.map(({ t }) => t.n))
+  const dentro =
+    ns.size <= 1
+      ? conta(irmaos[0]?.t.n ?? 0)
+      : irmaos.map(({ rotulo, t }) => `${rotulo} ${conta(t.n)}`).join(', ')
+  return `${fmtMes(m.mes)} (${dentro})`
+}
+
 /** O15: onde os bugs são encontrados, fases na ordem do processo. Sem meta nem status sobre o volume (E2). */
 export function CartaoO15({ filtros }: { filtros: FiltrosFluxo }) {
   const q = useMetrica('O15', filtros)
@@ -66,6 +89,21 @@ export function CartaoO15({ filtros }: { filtros: FiltrosFluxo }) {
   const semContagem = d ? d.fases.filter((f) => valorDaFase(f) === null).map((f) => f.fase) : []
   const fasesPequenas = d
     ? d.fases.filter((f) => f.contagem === null && f.contagemAmostraPequena)
+    : []
+  // Regra 4a: com 1 a 19 bugs a série mensal usa o percentual do irmão, com o selo; sem nenhum percentual, não há o que desenhar.
+  // Com os dois totais ok, mês de 1 a 19 não vira percentual firme: segue a regra dos 20 itens (null).
+  const totaisOk = !!d && d.contencao.status === 'ok' && d.escape.status === 'ok'
+  const mesPct = (t: DadosO15['contencao']) =>
+    t.pct !== undefined && (!totaisOk || t.status === 'ok') ? t.pct : null
+  const totalTemPct = !!d && (d.contencao.pct !== undefined || d.escape.pct !== undefined)
+  const serieTemPct =
+    totalTemPct &&
+    d.serieMensal.some((m) => mesPct(m.contencao) !== null || mesPct(m.escape) !== null)
+  const serieAmostraPequena =
+    serieTemPct && (d.contencao.status !== 'ok' || d.escape.status !== 'ok')
+  // Um selo só para a série: cada mês pequeno com o seu n (nunca o n do total como se fosse do mês).
+  const mesesPequenos = serieAmostraPequena
+    ? d.serieMensal.filter((m) => irmaosPequenosDoMes(m).length > 0)
     : []
   const todasNulas = !!d && d.fases.length > 0 && semContagem.length === d.fases.length
   return (
@@ -164,7 +202,7 @@ export function CartaoO15({ filtros }: { filtros: FiltrosFluxo }) {
                 : `Fases sem contagem publicada: ${juntarNomes(semContagem)}.`}
             </p>
           )}
-          {d.contencao.status === 'ok' && (
+          {(d.contencao.status === 'ok' || serieTemPct) && (
             <SerieLinhas
               descricao="Contenção e escape por mês"
               unidade="%"
@@ -174,8 +212,8 @@ export function CartaoO15({ filtros }: { filtros: FiltrosFluxo }) {
                 x: m.mes,
                 emAndamento: m.emAndamento,
                 valores: {
-                  contencao: m.contencao.status === 'ok' ? m.contencao.pct : null,
-                  escape: m.escape.status === 'ok' ? m.escape.pct : null,
+                  contencao: mesPct(m.contencao),
+                  escape: mesPct(m.escape),
                 },
               }))}
               series={[
@@ -185,6 +223,19 @@ export function CartaoO15({ filtros }: { filtros: FiltrosFluxo }) {
               marcacoes={d.criterios.serie}
               altura={200}
             />
+          )}
+          {mesesPequenos.length > 0 && (
+            <p
+              className="inline-flex items-center gap-1.5 rounded-md border border-atencao bg-atencao-fundo px-2 py-0.5 text-xs font-medium text-atencao"
+              data-testid="selo-amostra-pequena"
+            >
+              <Icone nome="alerta" className="size-3.5" />
+              <span>
+                Amostra pequena na série mensal:{' '}
+                {mesesPequenos.map((m) => textoDoMes(m, d.base.unidade)).join(', ')}. Use com
+                cuidado.
+              </span>
+            </p>
           )}
           <LeiaJunto id="o15" />
         </div>
