@@ -7,6 +7,7 @@ import { CARTOES, NIVEIS, ROTULO_NIVEL } from '../textos'
 import type { RespostaApontamento } from '../types'
 
 import { CartaoApontamento } from './CartaoApontamento'
+import { AvisoOrdemEscolhida } from './AvisoOrdemEscolhida'
 import { NotaNaoIdentificada } from './NotaNaoIdentificada'
 import { NotaNomesOcultos } from './NotaNomesOcultos'
 import { NotaOutraArea } from './NotaOutraArea'
@@ -19,10 +20,12 @@ function Matriz({ r }: { r: RespostaApontamento }) {
   const linhas = ordenarPorTotal(matriz.linhas, ordem, (l) => l.segundos)
   return (
     <div className="flex flex-col gap-2">
+      <AvisoOrdemEscolhida />
       <TabelaDados
         codigo="AP-MATRIZ-detalhe"
         ordemFixa
         comPessoa
+        avisoOrdemFora={ordem === 'total'}
         legenda={`Pessoa por ${nivel.toLowerCase()}: horas e parte da linha; a parte só aparece com 20 apontamentos ou mais`}
         colunas={[
           { chave: 'p', titulo: 'Pessoa' },

@@ -32,7 +32,7 @@ export { LINHAS_TABELA_LONGA }
 
 const VAZIO_TITULO = 'Sem dados neste recorte.'
 const VAZIO_ORIENTACAO = 'Amplie o período ou retire um filtro.'
-const AVISO_ORDEM_PESSOA = 'Ordem escolhida por você; ela não mede desempenho.'
+export const AVISO_ORDEM_PESSOA = 'Ordem escolhida por você; ela não mede desempenho.'
 
 /** Valor da barra: só número finito e não negativo; o resto não tem barra. */
 const numeroDaBarra = (v: ReturnType<typeof valorDaCelula>) =>
@@ -63,6 +63,8 @@ export interface TabelaDadosProps {
   semSeletorLinhas?: boolean
   /** Tabela com coluna de pessoa (decisão 1b): mostra o aviso da ordem por valor (CA-16); nunca barra, posição nem destaque. */
   comPessoa?: boolean
+  /** O cartão já mostra o aviso da ordem (filtro Ordem por total): a tabela não repete a frase ao ordenar por coluna. */
+  avisoOrdemFora?: boolean
   /** Linhas de amostra insuficiente (menos de 20 itens), pelo índice original: vão ao fim em qualquer ordem (CA-8). */
   amostraInsuficiente?: (indiceOriginal: number) => boolean
   /** Unidade no plural do texto "Mostrando 5 de 24 <unidade>"; padrão "itens". */
@@ -88,6 +90,7 @@ export function TabelaDados({
   ordemFixa,
   semSeletorLinhas,
   comPessoa,
+  avisoOrdemFora,
   amostraInsuficiente,
   unidade,
   regiao,
@@ -194,7 +197,7 @@ export function TabelaDados({
   ]
     .filter(Boolean)
     .join(' ')
-  const avisoDeOrdem = comPessoa && colunaOrdem?.ordenar === 'numero'
+  const avisoDeOrdem = comPessoa && !avisoOrdemFora && colunaOrdem?.ordenar === 'numero'
   return (
     <ContextoNota.Provider value={registro}>
       {/* K-854: o aviso fica acima da tabela, junto da legenda; em tabela longa não some abaixo da rolagem. */}

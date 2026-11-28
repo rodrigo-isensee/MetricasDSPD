@@ -21,6 +21,7 @@ import {
   type RespostaApontamento,
 } from '../types'
 import { CartaoApontamento } from './CartaoApontamento'
+import { AvisoOrdemEscolhida } from './AvisoOrdemEscolhida'
 import { NotaNaoIdentificada } from './NotaNaoIdentificada'
 import { NotaNomesOcultos } from './NotaNomesOcultos'
 
@@ -270,12 +271,13 @@ function TabelaDoMapa({
   r: RespostaApontamento
 }) {
   const rotulos = useRotulos(r)
-  const { equipes, setores } = useDadosAba()
+  const { equipes, setores, ordem } = useDadosAba()
   return (
     <TabelaDados
       codigo="AP-DIARIO"
       linhasVisiveis={LINHAS_VISIVEIS_DIARIO}
       comPessoa
+      avisoOrdemFora={ordem === 'total'}
       legenda={`Horas apontadas por pessoa e dia${doRecorte(setores, equipes)}, de ${fmtData(diario.de)} a ${fmtData(diario.ate)}`}
       colunas={[
         { chave: 'p', titulo: 'Pessoa', ordenar: 'texto' },
@@ -317,6 +319,7 @@ function Diario({ r }: { r: RespostaApontamento }) {
         Período do mapa: {fmtData(diario.de)} a {fmtData(diario.ate)}
       </p>
       {linhas.length > 0 && <NotaNomesOcultos r={r} />}
+      {linhas.length > 0 && <AvisoOrdemEscolhida />}
       {linhas.length === 0 ? (
         <div className="flex flex-col items-start gap-2 text-sm" data-testid="diario-sem-pessoas">
           <p>
