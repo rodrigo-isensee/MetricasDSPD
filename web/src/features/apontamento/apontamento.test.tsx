@@ -755,7 +755,7 @@ describe('qualidade e distribuição', () => {
       'os percentuais somam mais de 100%',
     )
     expect(within(el).getByTestId('leitura-AP-QUALIDADE')).toHaveTextContent(
-      /\d+% dos apontamentos estão completos/,
+      /\d+% dos apontamentos de card com iniciativa estão completos/,
     )
   })
 

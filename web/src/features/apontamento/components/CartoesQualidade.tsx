@@ -10,7 +10,7 @@ import { fmtInteiro, fmtNumero } from '@/lib/formatar'
 import { useDadosAba, useRotulos, useTotaisPorPessoa } from '../dados'
 import { fmtApontamentos } from '../formatar'
 import { ordenarPorTotal } from '../ordem'
-import { CARTOES, EXECUCAO_TECNICA, FLAGS } from '../textos'
+import { CARTOES, COMPLETO, EXECUCAO_TECNICA, FLAGS } from '../textos'
 import type { PctComPiso, QualidadePorFlag, RespostaApontamento } from '../types'
 import { CartaoApontamento } from './CartaoApontamento'
 import { AvisoOrdemEscolhida } from './AvisoOrdemEscolhida'
@@ -61,19 +61,46 @@ function NotaExecucaoTecnica({ r }: { r: RespostaApontamento }) {
   )
 }
 
+/** Completo: "k de n com iniciativa (pct)"; sem nenhum apontamento com iniciativa, o texto próprio (nunca "0 de 0"). */
+function CompletoComIniciativa({ completos }: { completos: PctComPiso & { k: number } }) {
+  if (completos.n === 0) return <span>{COMPLETO.nenhum}</span>
+  const base = `${fmtInteiro(completos.k)} de ${fmtInteiro(completos.n)} ${COMPLETO.comIniciativa}`
+  return completos.status === 'ok' ? (
+    <span>
+      {base} ({fmtNumero(completos.pct, 0)}%)
+    </span>
+  ) : (
+    <span>
+      {base} <CelulaInsuficiente />
+    </span>
+  )
+}
+
+/** Fora das barras e da tabela de problemas: linha à parte, lida de `porFlag`, sobre todos os apontamentos do recorte. */
+function LinhaSemIniciativa({ f }: { f: QualidadePorFlag }) {
+  return (
+    <p data-testid="linha-sem-iniciativa" className="text-sm">
+      {COMPLETO.semIniciativaRotulo}: {fmtInteiro(f.apontamentos)} de {fmtApontamentos(f.pct.n)}{' '}
+      {f.pct.status === 'ok' ? `(${fmtNumero(f.pct.pct, 0)}%)` : <CelulaInsuficiente />}
+    </p>
+  )
+}
+
 function QualidadeGeral({ r }: { r: RespostaApontamento }) {
   const { qualidade } = r
-  const { completos, porFlag } = qualidade.geral
+  const { completos } = qualidade.geral
+  const semIniciativa = qualidade.geral.porFlag.find((f) => f.flag === 'sem-iniciativa')
+  const porFlag = qualidade.geral.porFlag.filter((f) => f.flag !== 'sem-iniciativa')
   const categorias = [
-    { rotulo: FLAGS.completo, valores: { n: completos.k } },
+    { rotulo: COMPLETO.rotulo, valores: { n: completos.k } },
     ...porFlag.map((f) => ({ rotulo: FLAGS[f.flag], valores: { n: f.apontamentos } })),
   ]
   return (
     <div className="flex flex-col gap-3">
-      {completos.status === 'insuficiente' && (
+      {completos.status === 'insuficiente' && completos.n > 0 && (
         <AmostraInsuficiente
           n={completos.n}
-          unidade="apontamentos"
+          unidade={COMPLETO.base}
           codigo="AP-QUALIDADE"
           oQue="Os percentuais de qualidade"
         />
@@ -95,25 +122,14 @@ function QualidadeGeral({ r }: { r: RespostaApontamento }) {
           { chave: 'a', titulo: 'Apontamentos (parte)', alinhar: 'direita' },
         ]}
         linhas={[
-          {
-            f: FLAGS.completo,
-            a:
-              completos.status === 'ok' ? (
-                <span>
-                  {fmtInteiro(completos.k)} ({fmtNumero(completos.pct, 0)}%)
-                </span>
-              ) : (
-                <span>
-                  {fmtInteiro(completos.k)} <CelulaInsuficiente />
-                </span>
-              ),
-          },
+          { f: COMPLETO.rotulo, a: <CompletoComIniciativa completos={completos} /> },
           ...porFlag.map((f) => ({
             f: FLAGS[f.flag],
             a: <ContagemEPct ap={f.apontamentos} pct={f.pct} />,
           })),
         ]}
       />
+      {semIniciativa && <LinhaSemIniciativa f={semIniciativa} />}
       <NotaExecucaoTecnica r={r} />
     </div>
   )
@@ -123,9 +139,11 @@ export function CartaoQualidadeGeral() {
   const { resposta } = useDadosAba()
   const g = resposta?.qualidade.geral
   const leitura = g
-    ? g.completos.status === 'ok'
-      ? `${fmtNumero(g.completos.pct, 0)}% dos apontamentos estão completos (${fmtInteiro(g.completos.k)} de ${fmtInteiro(g.completos.n)}).`
-      : `${fmtInteiro(g.completos.k)} de ${fmtApontamentos(g.completos.n)} estão completos; o percentual aparece com 20 apontamentos ou mais.`
+    ? g.completos.n === 0
+      ? COMPLETO.nenhum
+      : g.completos.status === 'ok'
+        ? `${fmtNumero(g.completos.pct, 0)}% dos apontamentos de card com iniciativa estão completos (${fmtInteiro(g.completos.k)} de ${fmtInteiro(g.completos.n)}).`
+        : `Dos apontamentos de card com iniciativa, ${fmtInteiro(g.completos.k)} de ${fmtApontamentos(g.completos.n)} estão completos; o percentual aparece com 20 apontamentos ou mais.`
     : undefined
   return (
     <CartaoApontamento
@@ -133,9 +151,11 @@ export function CartaoQualidadeGeral() {
       titulo="Qualidade geral"
       texto={CARTOES.qualidadeGeral}
       leitura={leitura}
-      base={g ? { n: g.completos.n, unidade: 'apontamentos' } : undefined}
+      base={g ? { n: g.completos.n, unidade: COMPLETO.base } : undefined}
       baseInsuficiente={g?.completos.status === 'insuficiente'}
-      criterios={(resposta?.criterios ?? []).filter((c) => c.id.startsWith('dicionario'))}
+      criterios={(resposta?.criterios ?? []).filter(
+        (c) => c.id.startsWith('dicionario') || c.id.startsWith('qualidade'),
+      )}
       familiaCriterio="dicionario"
       className="lg:col-span-6"
     >
@@ -166,7 +186,7 @@ function QualidadePessoa({ r }: { r: RespostaApontamento }) {
         colunas={[
           { chave: 'p', titulo: 'Pessoa', ordenar: 'texto' },
           { chave: 'a', titulo: 'Apontamentos', alinhar: 'direita', ordenar: 'numero' },
-          { chave: 'c', titulo: FLAGS.completo, alinhar: 'direita', ordenar: 'numero' },
+          { chave: 'c', titulo: COMPLETO.rotulo, alinhar: 'direita', ordenar: 'numero' },
           ...flags.map((f) => ({
             chave: f,
             titulo: FLAGS[f],
@@ -200,12 +220,14 @@ function QualidadePessoa({ r }: { r: RespostaApontamento }) {
 }
 
 export function CartaoQualidadePessoa() {
+  const { resposta } = useDadosAba()
   return (
     <CartaoApontamento
       codigo="AP-QUALIDADE-PESSOA"
       titulo="Qualidade por pessoa"
       texto={CARTOES.qualidadePessoa}
       semTabela
+      criterios={(resposta?.criterios ?? []).filter((c) => c.id.startsWith('qualidade'))}
       familiaCriterio="dicionario"
       className="lg:col-span-12"
     >
