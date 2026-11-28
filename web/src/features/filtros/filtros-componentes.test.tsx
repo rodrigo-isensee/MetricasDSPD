@@ -404,6 +404,19 @@ describe('BarraFiltros: folha em tela estreita e avisos', () => {
     expect(screen.getByTestId('abrir-filtros')).toHaveTextContent('Filtros (0)')
   })
 
+  it('K-761 UX A4: o Voltar desfaz de uma vez tudo o que foi marcado na folha (a frase dita é verdadeira)', async () => {
+    const r = renderizarBarra('/operacional')
+    await userEvent.click(await screen.findByTestId('abrir-filtros'))
+    const folha = await screen.findByRole('dialog', { name: 'Filtros' })
+    await userEvent.click(within(folha).getByTestId('equipe-opcao-fluig'))
+    await userEvent.click(within(folha).getByTestId('equipe-opcao-senior'))
+    await userEvent.click(within(folha).getByTestId('tipo-opcao-melhoria'))
+    await waitFor(() => expect(r.roteador.state.location.search).toContain('tipo=melhoria'))
+    expect(r.roteador.state.location.search).toContain('equipe=fluig,senior')
+    await r.roteador.navigate(-1)
+    expect(r.roteador.state.location.search).toBe('')
+  })
+
   it('CA-16/CA-14: na folha, Esc com texto só limpa o texto; sem texto fecha e devolve o foco', async () => {
     renderizarBarra('/operacional')
     const abrir = await screen.findByTestId('abrir-filtros')
@@ -1153,13 +1166,13 @@ describe('K-689: diálogos de filtro (N11)', () => {
     expect(onChange).not.toHaveBeenCalled()
   })
 
-  it('o diálogo de seleção múltipla diz que as marcações contam como um passo do Voltar', async () => {
+  it('o diálogo de seleção múltipla diz que o conjunto marcado vale um único passo do Voltar', async () => {
     render(
       <FiltroMulti id="x" rotulo="Equipe" opcoes={opcoes} selecionados={[]} onChange={vi.fn()} />,
     )
     await userEvent.click(screen.getByRole('button', { name: 'Equipe: Todas' }))
     expect(await screen.findByTestId('x-regra-historico')).toHaveTextContent(
-      'As marcações feitas aqui contam como um passo do botão Voltar.',
+      'Tudo o que você marcar aqui vale um único passo do botão Voltar: ele desfaz o conjunto de uma vez.',
     )
   })
 })
