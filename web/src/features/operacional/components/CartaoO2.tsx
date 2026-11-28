@@ -165,6 +165,7 @@ export function CartaoO2({ filtros }: { filtros: FiltrosFluxo }) {
               {ref?.status === 'insuficiente' && (
                 <AmostraInsuficiente
                   n={ref.n}
+                  unidade={d.base.unidade}
                   codigo="O2"
                   oQue="Linhas de percentil"
                   className="mt-3"

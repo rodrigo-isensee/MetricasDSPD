@@ -202,7 +202,7 @@ test.describe('K-023 Operacional semanal', () => {
     for (const p of ['P50', 'P85', 'P95']) await expect(o3.raiz).toContainText(p)
     await o3.raiz.getByRole('tab', { name: /Dívida técnica/ }).click()
     await expect(o3.raiz.getByRole('meter')).toHaveCount(0)
-    await expect(o3.raiz).toContainText(/Amostra pequena: \d+ itens?/)
+    await expect(o3.raiz).toContainText(/Amostra pequena: \d+ \S+/)
   })
 
   test('OP-13 O4: semana em andamento rotulada e faixa/mediana só com >= 20', async ({

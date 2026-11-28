@@ -66,6 +66,7 @@ function QualidadeGeral({ r }: { r: RespostaApontamento }) {
       {completos.status === 'insuficiente' && (
         <AmostraInsuficiente
           n={completos.n}
+          unidade="apontamentos"
           codigo="AP-QUALIDADE"
           oQue="Os percentuais de qualidade"
         />

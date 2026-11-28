@@ -187,7 +187,14 @@ function Corpo({ bloco, r }: { bloco: Bloco; r: RespostaApontamento }) {
           ))}
         </ul>
       )}
-      {n < 20 && <AmostraInsuficiente n={n} codigo={cfg.codigo} oQue="Os percentuais" />}
+      {n < 20 && (
+        <AmostraInsuficiente
+          n={n}
+          unidade="apontamentos"
+          codigo={cfg.codigo}
+          oQue="Os percentuais"
+        />
+      )}
       <TabelaDados
         codigo={`${cfg.codigo}-detalhe`}
         semSeletorLinhas={bloco === 'projeto'}

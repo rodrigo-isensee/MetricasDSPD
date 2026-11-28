@@ -160,6 +160,7 @@ export function CartaoS8({ filtros }: P) {
           ) : (
             <AmostraInsuficiente
               n={r.total.n}
+              unidade="chamados"
               codigo="S8"
               oQue="A taxa de reincidência"
               acoes={
@@ -273,7 +274,12 @@ export function CartaoS10({ filtros }: P) {
                     )}
                   </>
                 ) : (
-                  <AmostraInsuficiente n={atual.n} codigo="S10" oQue="Percentis e histograma" />
+                  <AmostraInsuficiente
+                    n={atual.n}
+                    unidade="chamados"
+                    codigo="S10"
+                    oQue="Percentis e histograma"
+                  />
                 )}
                 <p className="text-sm">
                   Aceitos em até 15 minutos: {textoTaxa(atual.aceitosEm15min)}.

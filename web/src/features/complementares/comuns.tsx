@@ -1,12 +1,14 @@
 import type { ReactNode } from 'react'
-import { Icone, usePreferenciasPainel } from '@/components/ui'
-import { fmtInteiro } from '@/lib/formatar'
+import { contagemDaAmostra, Icone, usePreferenciasPainel } from '@/components/ui'
 
 /** Itens de uma lista que ficaram sem valor calculado pelo servidor: mostra o aviso de amostra pequena e o `n`; com `valor`, mostra o valor junto do aviso. */
 export function ListaInsuficientes({
   itens,
+  unidade,
 }: {
   itens: readonly { rotulo: string; n: number; valor?: string }[]
+  /** Unidade da base do cartão (`base.unidade`); sem ela, "item(ns)". */
+  unidade?: string
 }) {
   if (itens.length === 0) return null
   return (
@@ -14,8 +16,8 @@ export function ListaInsuficientes({
       {itens.map((i) => (
         <li key={i.rotulo} className="inline-flex items-center gap-1 text-atencao">
           <Icone nome="alerta" className="size-3.5" />
-          {i.rotulo}: {i.valor !== undefined && `${i.valor}, `}amostra pequena ({fmtInteiro(i.n)}{' '}
-          {i.n === 1 ? 'item' : 'itens'})
+          {i.rotulo}: {i.valor !== undefined && `${i.valor}, `}amostra pequena (
+          {contagemDaAmostra(i.n, unidade)})
         </li>
       ))}
     </ul>

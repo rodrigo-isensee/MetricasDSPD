@@ -153,7 +153,12 @@ export function CartaoO3({ filtros }: { filtros: FiltrosFluxo }) {
                       </>
                     ) : (
                       est?.status === 'insuficiente' && (
-                        <AmostraInsuficiente n={est.n} codigo="O3" oQue="Percentis" />
+                        <AmostraInsuficiente
+                          n={est.n}
+                          unidade={d.base.unidade}
+                          codigo="O3"
+                          oQue="Percentis"
+                        />
                       )
                     )}
                   </div>

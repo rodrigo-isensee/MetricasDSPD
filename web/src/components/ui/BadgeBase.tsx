@@ -35,6 +35,12 @@ export function unidadeDaAmostra(n: number, unidade?: string): string {
   return n === 1 ? (SINGULAR[unidade] ?? unidade) : unidade
 }
 
+/** "12 cards", "1 card": o n com a unidade da base; sem unidade, "item(ns)" como antes (K-778). */
+export function contagemDaAmostra(n: number, unidade?: string): string {
+  const palavra = unidade ? unidadeDaAmostra(n, unidade) : n === 1 ? 'item' : 'itens'
+  return `${fmtInteiro(n)} ${palavra}`
+}
+
 /** "Base: 87 itens concluídos · 18/07 a 09/10/2026". Nenhum número sem base (critério 74). */
 export function BadgeBase({ base, variante = 'ok', k, className, ...resto }: Props) {
   const janela = janelaTexto(base.janela)

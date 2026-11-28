@@ -223,7 +223,7 @@ describe('S6 e S7', () => {
       }),
     })
     const el = await pronto('S7')
-    expect(within(el).getAllByText(/Amostra pequena: 5 itens/).length).toBeGreaterThan(0)
+    expect(within(el).getAllByText(/Amostra pequena: 5 chamados/).length).toBeGreaterThan(0)
   })
 })
 
@@ -283,11 +283,11 @@ describe('Painel Sustentação: faixa "Pede atenção"', () => {
 })
 
 describe('TextoInsuficiente: singular e plural', () => {
-  it('diz "1 item" com n = 1 e "12 itens" com n = 12', () => {
+  it('diz "1 chamado" com n = 1 e "12 chamados" com n = 12', () => {
     const { rerender } = render(<TextoInsuficiente n={1} />)
-    expect(screen.getByText('Amostra pequena: 1 item')).toBeInTheDocument()
+    expect(screen.getByText('Amostra pequena: 1 chamado')).toBeInTheDocument()
     rerender(<TextoInsuficiente n={12} />)
-    expect(screen.getByText('Amostra pequena: 12 itens')).toBeInTheDocument()
+    expect(screen.getByText('Amostra pequena: 12 chamados')).toBeInTheDocument()
   })
 })
 

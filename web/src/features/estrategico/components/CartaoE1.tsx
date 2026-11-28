@@ -126,6 +126,7 @@ export function CartaoE1({ filtros }: { filtros: FiltrosFluxo }) {
                   variante="lenta"
                   entidade="projetos"
                   n={e.n}
+                  unidade={d.base.unidade}
                   codigo="E1"
                   janela={d.janelaPercentis}
                 />

@@ -2,6 +2,7 @@ import { MINIMO_AMOSTRA, TAMANHOS_REGUA, type FiltrosFluxo } from '@metricas-dsp
 import { Barras, corTamanho, marcasDosTipos, type DegrauTamanho } from '@/components/charts'
 import {
   AmostraInsuficiente,
+  contagemDaAmostra,
   EstadoSemDadoReal,
   maioriaSemPrioridade,
   SemPrioridade,
@@ -53,7 +54,7 @@ export function CartaoO5({ filtros }: P) {
           ? primeiro
             ? `Em ${primeiro.tipo}, o item típico passa ${fmtPct(primeiro.medianaPct, 0)} do tempo sendo trabalhado; o resto é fila e bloqueio.`
             : pequenas[0]
-              ? `Em ${pequenas[0].rotulo}, o item típico passa ${fmtPct(pequenas[0].valor.medianaPct, 0)} do tempo sendo trabalhado (amostra pequena: ${fmtInteiro(pequenas[0].n)} ${pequenas[0].n === 1 ? 'item' : 'itens'}).`
+              ? `Em ${pequenas[0].rotulo}, o item típico passa ${fmtPct(pequenas[0].valor.medianaPct, 0)} do tempo sendo trabalhado (amostra pequena: ${contagemDaAmostra(pequenas[0].n, d.base.unidade)}).`
               : 'Eficiência ainda sem valor calculado: poucos itens em todos os tipos.'
           : undefined
       }
@@ -96,9 +97,15 @@ export function CartaoO5({ filtros }: P) {
             />
           )}
           {ok.length === 0 && pequenas.length === 0 && (
-            <AmostraInsuficiente n={maiorN(faltam)} codigo="O5" oQue="Eficiência de fluxo" />
+            <AmostraInsuficiente
+              n={maiorN(faltam)}
+              unidade={r.base.unidade}
+              codigo="O5"
+              oQue="Eficiência de fluxo"
+            />
           )}
           <ListaInsuficientes
+            unidade={r.base.unidade}
             itens={faltam.map((t) => {
               const v = t.estatistica.valor
               return {
@@ -149,7 +156,7 @@ export function CartaoO6({ filtros }: P) {
           ? primeiro
             ? `Em ${primeiro.classe}, o prazo seguro é ${fmtNumero(primeiro.razao, 1)} vezes o tempo típico (${fmtDiasUteis(primeiro.p85)} contra ${fmtDiasUteis(primeiro.p50)}).`
             : pequenas[0]
-              ? `Em ${pequenas[0].classe}, o prazo seguro é ${fmtNumero(pequenas[0].razao, 1)} vezes o tempo típico (${fmtDiasUteis(pequenas[0].p85)} contra ${fmtDiasUteis(pequenas[0].p50)}); amostra pequena: ${fmtInteiro(pequenas[0].n)} ${pequenas[0].n === 1 ? 'item' : 'itens'}.`
+              ? `Em ${pequenas[0].classe}, o prazo seguro é ${fmtNumero(pequenas[0].razao, 1)} vezes o tempo típico (${fmtDiasUteis(pequenas[0].p85)} contra ${fmtDiasUteis(pequenas[0].p50)}); amostra pequena: ${contagemDaAmostra(pequenas[0].n, d.base.unidade)}.`
               : maioriaSemPrioridade(d.semPrioridade)
                 ? 'A maior parte dos cartões deste recorte está sem prioridade; nenhuma prioridade tem valor calculado para a razão.'
                 : 'Nenhuma prioridade tem valor calculado para a razão: poucos itens.'
@@ -174,11 +181,13 @@ export function CartaoO6({ filtros }: P) {
           {ok.length === 0 && pequenas.length === 0 && (
             <AmostraInsuficiente
               n={maiorN(faltam)}
+              unidade={r.base.unidade}
               codigo="O6"
               oQue="A razão entre o prazo seguro (P85) e o tempo típico (P50)"
             />
           )}
           <ListaInsuficientes
+            unidade={r.base.unidade}
             itens={faltam.map((c) => {
               const v = c.estatistica.valor
               return {
@@ -204,8 +213,10 @@ const FAIXAS_O8 = [...TAMANHOS_REGUA, 'Sem tamanho'] as const
 function FaixasPorTamanho({
   tipo,
   faixas,
+  unidade,
 }: {
   tipo: string
+  unidade: string
   faixas: readonly { tamanho: string; n: number; mediana: number | null }[]
 }) {
   const por = new Map(faixas.map((f) => [f.tamanho, f]))
@@ -219,10 +230,10 @@ function FaixasPorTamanho({
             x == null || x.n === 0
               ? 'sem entregas neste tamanho'
               : x.mediana == null
-                ? `amostra pequena (${fmtInteiro(x.n)} ${x.n === 1 ? 'item' : 'itens'}), sem tempo típico calculado`
+                ? `amostra pequena (${contagemDaAmostra(x.n, unidade)}), sem tempo típico calculado`
                 : x.n < MINIMO_AMOSTRA
-                  ? `tempo típico ${fmtDiasUteis(x.mediana)} (amostra pequena: ${fmtInteiro(x.n)} ${x.n === 1 ? 'item' : 'itens'})`
-                  : `tempo típico ${fmtDiasUteis(x.mediana)} (${fmtInteiro(x.n)} itens)`
+                  ? `tempo típico ${fmtDiasUteis(x.mediana)} (amostra pequena: ${contagemDaAmostra(x.n, unidade)})`
+                  : `tempo típico ${fmtDiasUteis(x.mediana)} (${contagemDaAmostra(x.n, unidade)})`
           return (
             <li key={f}>
               {f}: {texto}
@@ -269,12 +280,12 @@ export function CartaoO8({ filtros }: P) {
       leitura={
         d
           ? primeiro
-            ? `Em ${primeiro.tipo}, o tempo típico em execução é ${fmtDiasUteis(primeiro.v.mediana)} e o prazo seguro (P85) é ${fmtDiasUteis(primeiro.v.p85)}${primeiro.pequena ? ` (amostra pequena: ${fmtInteiro(primeiro.n)} ${primeiro.n === 1 ? 'item' : 'itens'})` : ''}.`
+            ? `Em ${primeiro.tipo}, o tempo típico em execução é ${fmtDiasUteis(primeiro.v.mediana)} e o prazo seguro (P85) é ${fmtDiasUteis(primeiro.v.p85)}${primeiro.pequena ? ` (amostra pequena: ${contagemDaAmostra(primeiro.n, d.base.unidade)})` : ''}.`
             : 'As estatísticas de tamanho ainda não têm valor calculado: poucos itens em todos os tipos.'
           : undefined
       }
     >
-      {() => (
+      {(r) => (
         <div className="flex flex-col gap-3">
           {ok.length > 0 && (
             <TabelaDados
@@ -305,12 +316,16 @@ export function CartaoO8({ filtros }: P) {
           {ok.length === 0 && (
             <AmostraInsuficiente
               n={maiorN(faltam)}
+              unidade={r.base.unidade}
               codigo="O8"
               oQue="Mediana, P85 e média do tamanho"
             />
           )}
           {ok.length > 0 && (
-            <ListaInsuficientes itens={faltam.map((t) => ({ rotulo: t.tipo, n: t.n }))} />
+            <ListaInsuficientes
+              unidade={r.base.unidade}
+              itens={faltam.map((t) => ({ rotulo: t.tipo, n: t.n }))}
+            />
           )}
           {d?.motivoPorTamanho != null && (
             <>
@@ -355,7 +370,12 @@ export function CartaoO8({ filtros }: P) {
                 régua, ou sem tamanho registrado, ficam em Sem tamanho.
               </p>
               {comTamanho.map((t) => (
-                <FaixasPorTamanho key={t.tipo} tipo={t.tipo} faixas={t.faixas} />
+                <FaixasPorTamanho
+                  key={t.tipo}
+                  tipo={t.tipo}
+                  faixas={t.faixas}
+                  unidade={r.base.unidade}
+                />
               ))}
             </>
           )}

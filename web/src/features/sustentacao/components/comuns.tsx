@@ -1,12 +1,12 @@
-import { Icone } from '@/components/ui'
+import { contagemDaAmostra, Icone } from '@/components/ui'
 import { fmtInteiro } from '@/lib/formatar'
 
-/** "Amostra pequena: 12 itens": ícone + texto com o número de itens, sem o valor que o servidor não mandou (ADR 0039). */
+/** "Amostra pequena: 12 chamados": ícone + texto com o número de chamados, sem o valor que o servidor não mandou (ADR 0039). */
 export function TextoInsuficiente({ n, testid }: { n: number; testid?: string }) {
   return (
     <span className="inline-flex items-center gap-1 text-atencao" data-testid={testid}>
       <Icone nome="alerta" className="size-3.5" />
-      Amostra pequena: {fmtInteiro(n)} {n === 1 ? 'item' : 'itens'}
+      Amostra pequena: {contagemDaAmostra(n, 'chamados')}
     </span>
   )
 }

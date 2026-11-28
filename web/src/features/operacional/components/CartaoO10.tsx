@@ -61,6 +61,7 @@ export function CartaoO10({ filtros }: { filtros: FiltrosFluxo }) {
             ) : (
               <AmostraInsuficiente
                 n={d.time.histograma.n}
+                unidade={d.base.unidade}
                 codigo="O10-time"
                 oQue="Histograma"
                 className="mt-2"
@@ -93,6 +94,7 @@ export function CartaoO10({ filtros }: { filtros: FiltrosFluxo }) {
           ) : (
             <AmostraInsuficiente
               n={d.time.histograma.n}
+              unidade={d.base.unidade}
               codigo="O10-evolucao"
               oQue="Evolução da idade do backlog"
             />

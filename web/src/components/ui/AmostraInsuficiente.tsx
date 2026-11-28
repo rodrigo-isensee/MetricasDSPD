@@ -1,7 +1,7 @@
 import clsx from 'clsx'
 import { JANELA_PERCENTIS_PADRAO } from '@metricas-dspd/contratos'
 import { fmtInteiro, textoJanela } from '@/lib/formatar'
-import { unidadeDaAmostra } from './BadgeBase'
+import { contagemDaAmostra } from './BadgeBase'
 import { Botao } from './Botao'
 import { filtrosUnicos, useContextoPainel } from './ContextoPainel'
 import { Icone } from './Icone'
@@ -52,7 +52,7 @@ export function AmostraInsuficiente({
   className,
 }: Props) {
   const { filtrosAtivos, removerFiltro } = useContextoPainel()
-  const texto = `${fmtInteiro(n)} ${unidade ? unidadeDaAmostra(n, unidade) : n === 1 ? 'item' : 'itens'}`
+  const texto = contagemDaAmostra(n, unidade)
   const plural = unidade || 'itens'
   const lenta = variante === 'lenta'
   const sugestoes = filtrosUnicos(filtrosAtivos)
@@ -133,9 +133,7 @@ export function CelulaInsuficiente({
         {valor}{' '}
         <span className="text-xs text-atencao">
           amostra pequena
-          {n === undefined
-            ? ''
-            : `: ${fmtInteiro(n)} ${unidade ? unidadeDaAmostra(n, unidade) : n === 1 ? 'item' : 'itens'}`}
+          {n === undefined ? '' : `: ${contagemDaAmostra(n, unidade)}`}
         </span>
       </span>
     )

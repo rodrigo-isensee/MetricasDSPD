@@ -55,7 +55,7 @@ test('ST-05b amostra insuficiente (1 a 19 itens) mostra o estado próprio, com f
   await painel.ir('/operacional?tipo=divida-tecnica&equipe=plataforma-5g&cadencia=semanal')
   const o4 = painel.cartao('O4')
   await o4.esperarPronto()
-  await expect(o4.raiz).toContainText(/Amostra pequena: \d+ itens?/)
+  await expect(o4.raiz).toContainText(/Amostra pequena: \d+ \S+/)
   await expect(o4.raiz).toContainText('Faixa e mediana indisponíveis')
   await expect(o4.raiz).not.toContainText('Nenhum item encontrado')
 })

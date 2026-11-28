@@ -52,11 +52,13 @@ describe('T1 e T2: nenhuma prioridade com amostra suficiente', () => {
 describe('T2: fronteira de 20 itens', () => {
   const comN = (n: number) =>
     new FonteAjustada({
-      T2: (r: { classes: { n: number; dentroDoSle: unknown }[] }) =>
+      T2: (r: { base: { unidade: string }; classes: { n: number; dentroDoSle: unknown }[] }) => {
+        r.base.unidade = 'cards'
         r.classes.forEach((c) => {
           c.n = n
           c.dentroDoSle = null
-        }),
+        })
+      },
     })
 
   it('n = 20 sem SLE publicado: já não é amostra insuficiente', async () => {
@@ -64,17 +66,17 @@ describe('T2: fronteira de 20 itens', () => {
     const el = await pronto('T2')
     const itens = within(el).getAllByTestId(/^t2-/)
     for (const li of itens) {
-      expect(li).toHaveTextContent('SLE não definido para esta prioridade (20 itens).')
+      expect(li).toHaveTextContent('SLE não definido para esta prioridade (20 cards).')
       expect(li).not.toHaveTextContent('Amostra insuficiente')
     }
   })
 
-  it('n = 1 sem SLE configurado: usa o singular "item"', async () => {
+  it('n = 1 sem SLE configurado: usa o singular "card" da unidade da base', async () => {
     renderizarCartao(<CartaoT2 filtros={FILTROS_FLUXO} />, { fonte: comN(1) })
     const el = await pronto('T2')
     const itens = within(el).getAllByTestId(/^t2-/)
     for (const li of itens) {
-      expect(li).toHaveTextContent('SLE não definido para esta prioridade (1 item).')
+      expect(li).toHaveTextContent('SLE não definido para esta prioridade (1 card).')
     }
   })
 
@@ -83,7 +85,7 @@ describe('T2: fronteira de 20 itens', () => {
     const el = await pronto('T2')
     const itens = within(el).getAllByTestId(/^t2-/)
     for (const li of itens) {
-      expect(li).toHaveTextContent('SLE não definido para esta prioridade (19 itens).')
+      expect(li).toHaveTextContent('SLE não definido para esta prioridade (19 cards).')
       expect(li).not.toHaveTextContent('Sem entregas suficientes')
     }
   })
