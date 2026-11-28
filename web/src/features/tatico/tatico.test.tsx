@@ -695,6 +695,35 @@ describe('T7 frentes pelo projetoId (K-674)', () => {
     renderizarApp('/tatico', new FonteFixa({ T7: doisAlfa([frente('c3')]) }))
     await waitFor(async () => expect(await colunaDe('Frente c3')).toBe('Alfa (p1)'))
   })
+  it('frente com projetoId desconhecido e título que não é o do primeiro projeto: não cai na coluna 0', async () => {
+    const f = { ...frente('c4', 'p9'), projeto: 'Beta' }
+    renderizarApp('/tatico', new FonteFixa({ T7: doisAlfa([f]) }))
+    await waitFor(async () => expect(await colunaDe('Frente c4')).toBe('Projeto não identificado'))
+  })
+  it('frente sem id e sem título conhecido vai a "Projeto não identificado"', async () => {
+    const f = { ...frente('c5'), projeto: 'Beta' }
+    renderizarApp('/tatico', new FonteFixa({ T7: doisAlfa([f, frente('c6', 'p2')]) }))
+    await waitFor(async () => expect(await colunaDe('Frente c5')).toBe('Projeto não identificado'))
+    expect(await colunaDe('Frente c6')).toBe('Alfa (p2)')
+  })
+  it('a tabela de frentes usa o mesmo rótulo do gráfico', async () => {
+    renderizarApp(
+      '/tatico',
+      new FonteFixa({
+        T7: doisAlfa([frente('c7', 'p2'), { ...frente('c8', 'p9'), projeto: 'Beta' }]),
+      }),
+    )
+    const el = await cartao('T7')
+    const tabela = await within(el).findByRole('table', { name: /Frentes abertas/ })
+    const cel = async (t: string) =>
+      within(
+        (await within(tabela).findAllByRole('row')).find((l) =>
+          l.textContent.includes(t),
+        ) as HTMLElement,
+      ).getAllByRole('cell')[0]?.textContent
+    expect(await cel('Frente c7')).toBe('Alfa (p2)')
+    expect(await cel('Frente c8')).toBe('Projeto não identificado')
+  })
 })
 
 const t9 = {
