@@ -43,9 +43,9 @@ const leituraDoO7 = async (acima: boolean) => {
 describe('O7 sem trimestre (K-750)', () => {
   it('catálogo e notas: meta nos meses mostrados, sem a palavra trimestre', () => {
     const o7 = CATALOGO.find((m) => m.id === 'O7')
-    expect(o7?.meta).toBe('Saída ≥ entrada em cada tipo, somando os meses mostrados')
+    expect(o7?.meta).toBe('Saída ≥ entrada em cada tipo, em cada mês')
     expect(NOTAS_OPERACIONAL.O7.meta).toBe(
-      'Saída maior ou igual à entrada por tipo, somando os meses mostrados.',
+      'Saída maior ou igual à entrada por tipo, em cada mês (a meta é mensal; a tela marca mês a mês).',
     )
     expect(JSON.stringify([o7, NOTAS_OPERACIONAL.O7])).not.toMatch(/trimest/i)
   })

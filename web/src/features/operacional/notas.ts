@@ -63,7 +63,7 @@ const NOTAS_OPERACIONAL_BASE: Record<
       'Por mês e por tipo de demanda, contamos quantos pedidos chegaram (entrada: o dia em que o card foi criado) e quantos foram entregues (saída). O saldo é a entrada menos a saída: saldo positivo quer dizer que ficaram itens a mais esperando.',
     comoLer:
       'Se o saldo fica positivo mês após mês, a fila cresce naquele tipo. Olhe vários meses seguidos: um mês isolado pode refletir férias ou feriados.',
-    meta: 'Saída maior ou igual à entrada por tipo, somando os meses mostrados.',
+    meta: 'Saída maior ou igual à entrada por tipo, em cada mês (a meta é mensal; a tela marca mês a mês).',
     cuidados:
       'Mês é um recorte grosseiro (feriados, férias, sazonalidade); dois meses não são tendência.',
   },
