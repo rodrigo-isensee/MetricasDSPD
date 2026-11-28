@@ -178,7 +178,9 @@ describe('T4: demanda x capacidade', () => {
       fonte: comClasse((c) => (c.estatistica = { ...INSUF, n: 9 })),
     })
     const el = await pronto('T4')
-    expect(within(el).getByTestId('leitura-T4')).toHaveTextContent('9 de 20 itens mínimos')
+    expect(within(el).getByTestId('leitura-T4')).toHaveTextContent(
+      'amostra pequena, 9 chegadas e entregas',
+    )
     expect(within(el).getByTestId('amostra-insuficiente-T4')).toBeInTheDocument()
   })
 
@@ -227,7 +229,7 @@ describe('T5: parcela de falha', () => {
     })
     const el = await pronto('T5')
     expect(within(el).getByTestId('leitura-T5')).toHaveTextContent(
-      'Nenhum grupo tem 20 itens ou mais para publicar a parcela de falha.',
+      'Nenhum grupo tem amostra suficiente para publicar a parcela de falha.',
     )
   })
 })

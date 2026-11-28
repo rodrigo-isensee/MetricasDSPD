@@ -210,7 +210,7 @@ describe('S6 e S7', () => {
     })
     const el = await pronto('S6')
     expect(within(el).getByTestId('leitura-S6')).toHaveTextContent(
-      /Taxa de contorno indisponível: 5 de 20 itens mínimos \(3 de 5 por contorno\)/,
+      /Taxa de contorno indisponível: amostra pequena, 5 chamados encerrados \(3 por contorno\)/,
     )
     expect(within(el).getByTestId('s6-taxa-contorno')).toHaveTextContent('—')
   })
@@ -401,7 +401,7 @@ describe('Textos da Sustentação (115 K-660): ramos e singulares', () => {
     })
     const el = await pronto('S5')
     expect(within(el).getByTestId('s5-sem-percentual')).toHaveTextContent(
-      /^Percentuais não publicados \(mínimo de 20 itens\); as contagens permanecem\.$/,
+      /^Percentuais não publicados: amostra pequena; as contagens permanecem\.$/,
     )
   })
 })

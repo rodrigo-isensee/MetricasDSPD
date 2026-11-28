@@ -473,7 +473,7 @@ describe('T4 demanda x capacidade', () => {
     expect(within(tab).getByRole('row', { name: /Alta/ })).toHaveTextContent('Indefinida')
     expect(within(tab).getByRole('row', { name: /Crítica/ })).toHaveTextContent('Chegadas: 9')
     expect(within(tab).getByRole('row', { name: /Crítica/ })).toHaveTextContent(
-      '16 de 20 itens mínimos',
+      'amostra pequena, 16 itens',
     )
     expect(within(tab).queryByRole('row', { name: /Total|Todas/ })).not.toBeInTheDocument()
     expect(within(el).getByTestId('leitura-T4')).toHaveTextContent(
@@ -517,6 +517,7 @@ const grupo = (id: string, nome: string, n: number, st: 'ok' | 'insuf', pct = 40
 })
 const t5 = {
   ...COMUM,
+  base: { n: 64, unidade: 'chamados', janela: J },
   porSistema: [
     grupo('a', 'Alfa', 30, 'ok', 80),
     grupo('b', 'Beta', 90, 'ok', 10),
@@ -543,7 +544,7 @@ describe('T5 demanda de falha', () => {
     expect(within(el).getByText(/−15%|-15%/, { selector: 'li' })).toBeInTheDocument()
     expect(within(el).getByText(/Comparação indisponível/)).toBeInTheDocument()
     expect(within(el).getByTestId('t5-sem-amostra')).toHaveTextContent(
-      'Fluig: 11 de 20 itens mínimos',
+      'Fluig: amostra pequena, 11 chamados',
     )
     expect(el).toHaveTextContent('Ordem por volume de demanda. Não é um ranking.')
     await userEvent.click(within(el).getByRole('tab', { name: 'Por área' }))

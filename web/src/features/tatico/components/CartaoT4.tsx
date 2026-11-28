@@ -3,6 +3,7 @@ import { SerieLinhas } from '@/components/charts'
 import {
   AmostraInsuficiente,
   CartaoMetrica,
+  contagemDaAmostra,
   SemPrioridade,
   SeletorLocal,
   StatusMeta,
@@ -33,7 +34,7 @@ export function CartaoT4({ filtros }: { filtros: FiltrosFluxo }) {
     sel && e?.status === 'ok'
       ? `${sel.classe}: ${verboChegar(e.valor.chegada.mediana)} ${fmtNumero(e.valor.chegada.mediana)} ${fmtNumero(e.valor.chegada.mediana) === '1' ? 'item' : 'itens'} por semana e ${verboSair(e.valor.vazao.mediana)} ${fmtNumero(e.valor.vazao.mediana)} (medianas). ${e.valor.filaCresce ? 'A fila cresce: chegam mais itens do que saem.' : `Semanas para zerar a fila: ${fmtNumero(e.valor.semanasParaZerar ?? 0)}.`}`
       : sel && e
-        ? `${sel.classe}: razão, faixas e semanas para zerar indisponíveis (${fmtInteiro(e.n)} de 20 itens mínimos).`
+        ? `${sel.classe}: razão, faixas e semanas para zerar indisponíveis: amostra pequena, ${contagemDaAmostra(e.n, d?.base.unidade)}.`
         : undefined
   const faixa = (f: { min: number; max: number; mediana: number }) =>
     `${fmtNumero(f.min)} a ${fmtNumero(f.max)} (mediana ${fmtNumero(f.mediana)})`
@@ -72,7 +73,7 @@ export function CartaoT4({ filtros }: { filtros: FiltrosFluxo }) {
                   vazao: `Saídas: ${fmtInteiro(c.totais.saidas)}`,
                   razao: celula('—', null),
                   backlog: celula('—', null),
-                  zerar: `${fmtInteiro(v.n)} de 20 itens mínimos`,
+                  zerar: `amostra pequena, ${contagemDaAmostra(v.n, d.base.unidade)}`,
                   status: '—',
                 }
               return {

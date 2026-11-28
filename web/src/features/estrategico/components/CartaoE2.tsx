@@ -1,6 +1,6 @@
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { Barras } from '@/components/charts'
-import { CartaoMetrica, NumeroGrande } from '@/components/ui'
+import { CartaoMetrica, NumeroGrande, contagemDaAmostra } from '@/components/ui'
 import { useMetrica } from '@/data'
 import { LeiaJunto } from '@/features/complementares/LeiaJunto'
 import { propsCartao } from '@/features/painel/propsCartao'
@@ -26,7 +26,7 @@ export function CartaoE2({ filtros }: { filtros: FiltrosFluxo }) {
   const leitura = ev
     ? ev.status === 'ok'
       ? `${fmtPct(ev.pct)} da capacidade de evolução está ligada a um objetivo${fora?.pct != null ? `; ${fmtPct(fora.pct)} está fora de qualquer objetivo` : ''}.`
-      : `Percentuais indisponíveis: ${fmtInteiro(ev.n)} de 20 itens mínimos.`
+      : `Percentuais indisponíveis: amostra pequena, ${contagemDaAmostra(ev.n, d.base.unidade)}.`
     : undefined
   return (
     <CartaoMetrica
@@ -79,8 +79,8 @@ export function CartaoE2({ filtros }: { filtros: FiltrosFluxo }) {
             <ul className="text-sm" data-testid="e2-sem-percentual">
               {ocultos.map((t) => (
                 <li key={t.trimestre}>
-                  {fmtTrimestre(t.trimestre)}: {fmtInteiro(t.n)} itens entregues; percentuais
-                  indisponíveis ({fmtInteiro(t.n)} de 20 itens mínimos).
+                  {fmtTrimestre(t.trimestre)}: percentuais indisponíveis: amostra pequena,{' '}
+                  {contagemDaAmostra(t.n, d.base.unidade)}.
                 </li>
               ))}
             </ul>
