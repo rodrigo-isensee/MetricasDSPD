@@ -1,6 +1,7 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
+import { limiteEspera } from '@/test/espera'
 import { renderizarBarra } from '@/test/helpers'
 import { ChipsFiltros } from './ChipsFiltros'
 import { FiltroPeriodo } from './FiltroPeriodo'
@@ -49,41 +50,64 @@ describe('K-680: filtros acessíveis', () => {
 
   it('remover o primeiro chip leva o foco ao chip seguinte', async () => {
     renderizarBarra('/operacional?cadencia=diaria&tipo=habilitador&equipe=Fluig')
-    const chips = await screen.findAllByRole('button', { name: /^Remover filtro/ })
+    const chips = await screen.findAllByRole(
+      'button',
+      { name: /^Remover filtro/ },
+      { timeout: limiteEspera(8000) },
+    )
     expect(chips.length).toBeGreaterThanOrEqual(2)
     const segundo = chips[1]?.getAttribute('aria-label')
     chips[0]?.focus()
     await userEvent.keyboard('{Enter}')
-    expect(screen.getByRole('button', { name: segundo ?? '' })).toHaveFocus()
+    // A URL muda de forma assíncrona (navigate) e o foco vai no efeito seguinte: espera, sem afrouxar o alvo.
+    await waitFor(() => expect(screen.getByRole('button', { name: segundo ?? '' })).toHaveFocus(), {
+      timeout: limiteEspera(8000),
+    })
   })
 
   it('remover o último chip leva o foco ao anterior', async () => {
     renderizarBarra('/operacional?cadencia=diaria&tipo=habilitador&equipe=Fluig')
-    const chips = await screen.findAllByRole('button', { name: /^Remover filtro/ })
+    const chips = await screen.findAllByRole(
+      'button',
+      { name: /^Remover filtro/ },
+      { timeout: limiteEspera(8000) },
+    )
     expect(chips.length).toBeGreaterThanOrEqual(2)
     const ultimo = chips[chips.length - 1]
     const anterior = chips[chips.length - 2]?.closest('li')?.getAttribute('data-chip')
     ultimo?.focus()
     await userEvent.keyboard('{Enter}')
-    expect(document.activeElement?.closest('li')?.getAttribute('data-chip')).toBe(anterior)
+    await waitFor(
+      () => expect(document.activeElement?.closest('li')?.getAttribute('data-chip')).toBe(anterior),
+      { timeout: limiteEspera(8000) },
+    )
     expect(screen.getByText(/^Filtro removido:/)).toBeInTheDocument()
   })
 
   it('remover um chip do meio leva o foco ao seguinte', async () => {
     renderizarBarra('/operacional?cadencia=diaria&tipo=habilitador&equipe=Fluig&periodo=6m')
-    const chips = await screen.findAllByRole('button', { name: /^Remover filtro/ })
+    const chips = await screen.findAllByRole(
+      'button',
+      { name: /^Remover filtro/ },
+      { timeout: limiteEspera(8000) },
+    )
     expect(chips.length).toBeGreaterThanOrEqual(3)
     const seguinte = chips[2]?.closest('li')?.getAttribute('data-chip')
     chips[1]?.focus()
     await userEvent.keyboard('{Enter}')
-    expect(document.activeElement?.closest('li')?.getAttribute('data-chip')).toBe(seguinte)
+    await waitFor(
+      () => expect(document.activeElement?.closest('li')?.getAttribute('data-chip')).toBe(seguinte),
+      { timeout: limiteEspera(8000) },
+    )
   })
 
   it('no mobile, sem chip restante, o foco vai ao botão Filtros', async () => {
     renderizarBarra('/operacional?cadencia=diaria&tipo=habilitador')
-    const chip = await screen.findByRole('button', {
-      name: 'Remover filtro Tipo de demanda: Habilitador',
-    })
+    const chip = await screen.findByRole(
+      'button',
+      { name: 'Remover filtro Tipo de demanda: Habilitador' },
+      { timeout: limiteEspera(8000) },
+    )
     // jsdom não aplica o CSS: os controles do desktop (ocultos no mobile) viram não focáveis.
     for (const b of screen
       .getByTestId('barra-filtros')
@@ -97,9 +121,11 @@ describe('K-680: filtros acessíveis', () => {
 
   it('remover o único chip leva o foco a um controle de filtro, não ao corpo da página', async () => {
     renderizarBarra('/operacional?cadencia=diaria&tipo=habilitador')
-    const chip = await screen.findByRole('button', {
-      name: 'Remover filtro Tipo de demanda: Habilitador',
-    })
+    const chip = await screen.findByRole(
+      'button',
+      { name: 'Remover filtro Tipo de demanda: Habilitador' },
+      { timeout: limiteEspera(8000) },
+    )
     chip.focus()
     await userEvent.keyboard('{Enter}')
     expect(document.body).not.toHaveFocus()
@@ -153,6 +179,18 @@ describe('K-680: filtros acessíveis', () => {
       rerender(<ChipsFiltros chips={[B]} onRemover={vi.fn()} recuarFoco={recuarFoco} />)
       expect(screen.getByRole('button', { name: /Melhoria/ })).toHaveFocus()
       expect(recuarFoco).not.toHaveBeenCalled()
+    })
+
+    it('122 K-680: chips recalculados antes da remoção chegar (opções que carregam) não perdem o pedido de foco', async () => {
+      const C = chip('Correção', 'c')
+      const { rerender } = render(<ChipsFiltros chips={[A, B, C]} onRemover={vi.fn()} />)
+      screen.getByRole('button', { name: 'Remover filtro Tipo de demanda: Melhoria' }).focus()
+      await userEvent.keyboard('{Enter}')
+      // Novo array com os mesmos chips (rótulos das opções chegaram): o chip clicado ainda existe.
+      rerender(<ChipsFiltros chips={[A, B, C].map((c) => ({ ...c }))} onRemover={vi.fn()} />)
+      // Só agora a remoção chega: o foco vai ao seguinte.
+      rerender(<ChipsFiltros chips={[A, C]} onRemover={vi.fn()} />)
+      expect(screen.getByRole('button', { name: /Correção/ })).toHaveFocus()
     })
 
     it('foco que já está em outro controle não é tirado de lá', async () => {

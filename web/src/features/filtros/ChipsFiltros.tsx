@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { Icone } from '@/components/ui/Icone'
 import type { ChipFiltro } from './useFiltros'
 
+const chaveDe = (c: ChipFiltro) => `${c.chave}:${c.valorId ?? ''}`
+
 /** Chips dos filtros ativos (só os fora do padrão). Cada um tem botão de remover acessível. */
 export function ChipsFiltros({
   chips,
@@ -17,19 +19,24 @@ export function ChipsFiltros({
   recuarFoco?: () => void
 }) {
   const lista = useRef<HTMLUListElement>(null)
-  /** Chave do chip que deve receber o foco depois da remoção (null = cair no filtro). */
-  const alvo = useRef<{ chave: string | null } | null>(null)
+  /**
+   * Pedido de foco da remoção em curso: `removida` é o chip clicado; `chave` é o que recebe o foco depois
+   * (null = cair no filtro).
+   */
+  const alvo = useRef<{ removida: string; chave: string | null } | null>(null)
   const [aviso, setAviso] = useState('')
   // O recuo vem de quem hospeda e muda a cada render dele: a ref evita rodar o efeito de foco por causa disso.
   const recuo = useRef(recuarFoco)
   useEffect(() => {
     recuo.current = recuarFoco
   }, [recuarFoco])
-  const chaveDe = (c: ChipFiltro) => `${c.chave}:${c.valorId ?? ''}`
 
   useEffect(() => {
     const pedido = alvo.current
     if (!pedido) return
+    // A remoção sobe pela URL, de forma assíncrona. Chips recalculados antes dela (as opções dos filtros
+    // chegam e trocam os rótulos) ainda trazem o chip clicado: o pedido espera, não é gasto à toa (122, K-680).
+    if (chips.some((c) => chaveDe(c) === pedido.removida)) return
     alvo.current = null
     const raiz = lista.current
     const atual = document.activeElement
@@ -49,7 +56,7 @@ export function ChipsFiltros({
     const i = chips.findIndex((x) => chaveDe(x) === chaveDe(c))
     const vizinho = chips[i + 1] ?? chips[i - 1]
     setAviso(`Filtro removido: ${c.rotulo}: ${c.valor}`)
-    alvo.current = { chave: vizinho ? chaveDe(vizinho) : null }
+    alvo.current = { removida: chaveDe(c), chave: vizinho ? chaveDe(vizinho) : null }
     onRemover(c.chave, c.valorId ?? undefined)
   }
 
