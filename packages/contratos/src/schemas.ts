@@ -249,6 +249,30 @@ export const resultadoO7 = z.object({
   ...comum,
   mesesExibidos: z.number(),
   totais: z.object({ entrou: z.number(), saiu: z.number() }),
+  /**
+   * K-872 L1: a meta do O7 é mensal (K-797). Mês fechado é cumprido quando saída >= entrada em todos os tipos
+   * mostrados; nada é somado sobre o período. Opcional e aditivo: o front em versão anterior ignora.
+   */
+  metaMensal: z
+    .object({
+      /** Meses fechados (nenhum tipo em andamento). */
+      mesesFechados: z.number(),
+      /** Meses fechados em que nenhum tipo teve entrada acima da saída. */
+      mesesCumpridos: z.number(),
+      /** Tipos com entrada acima da saída em algum mês fechado, na ordem de `porTipo`. */
+      tiposEmFaltaNosFechados: z.array(tipo),
+      meses: z.array(
+        z.object({
+          mes,
+          emAndamento: z.boolean(),
+          /** Nulo no mês em andamento (não avaliado). */
+          cumprida: z.boolean().nullable(),
+          /** Tipos com entrada acima da saída no mês; no mês em andamento é só informativo. */
+          tiposEmFalta: z.array(tipo),
+        }),
+      ),
+    })
+    .optional(),
   porTipo: z.array(
     z.object({
       tipo,

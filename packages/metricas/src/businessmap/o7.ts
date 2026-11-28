@@ -10,6 +10,38 @@ import { ordenarNeutro } from '../core/ordenar'
 const TOLERANCIA_ESTAVEL = 0.1
 const MESES_MINIMOS = 6
 
+type LinhaTipoO7 = ResultadoO7['porTipo'][number]
+
+/**
+ * K-872 L1 (regra do K-797): a meta do O7 é mensal. Mês fechado = nenhum tipo em andamento nesse mês; cumprido quando
+ * saída >= entrada em todos os tipos (empate cumpre); mês em andamento não é avaliado (`cumprida` nulo). Os meses são a
+ * união dos meses dos tipos mostrados, em ordem. Nada é somado sobre o período.
+ */
+export function metaMensalDe(porTipo: LinhaTipoO7[]): NonNullable<ResultadoO7['metaMensal']> {
+  const chaves = ordenarNeutro(
+    [...new Set(porTipo.flatMap((t) => t.meses.map((m) => m.mes)))],
+    (c) => [c],
+  )
+  const meses = chaves.map((mes) => {
+    const dosTipos = porTipo.map((t) => ({ tipo: t.tipo, m: t.meses.find((x) => x.mes === mes) }))
+    const emAndamento = dosTipos.some((x) => x.m?.emAndamento === true)
+    const tiposEmFalta = dosTipos.filter((x) => x.m && x.m.entrada > x.m.saida).map((x) => x.tipo)
+    return {
+      mes,
+      emAndamento,
+      cumprida: emAndamento ? null : tiposEmFalta.length === 0,
+      tiposEmFalta,
+    }
+  })
+  const fechados = meses.filter((m) => !m.emAndamento)
+  return {
+    mesesFechados: fechados.length,
+    mesesCumpridos: fechados.filter((m) => m.cumprida === true).length,
+    tiposEmFaltaNosFechados: [...new Set(fechados.flatMap((m) => m.tiposEmFalta))],
+    meses,
+  }
+}
+
 /** O7: entrada x saída por tipo e mês, saldo do período e acumulado. Contagens, sem mínimo de 20. */
 export function calcularO7(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO7 {
   const periodoEscolhido = periodoDe(ctx, f)
@@ -78,6 +110,7 @@ export function calcularO7(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO7 {
     })
     .filter((t) => t.entrou > 0 || t.saiu > 0)
   const porTipo = ordenarNeutro(porTipoBruto, (t) => [-t.saldoAcumulado, t.tipo])
+  const metaMensal = metaMensalDe(porTipo)
 
   return {
     base: baseAmostral(entrou, 'cards que entraram', periodo, {
@@ -87,6 +120,7 @@ export function calcularO7(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO7 {
     criterios: criterios('O7', periodo, periodo, ctx),
     mesesExibidos: meses.length,
     totais: { entrou, saiu },
+    metaMensal,
     porTipo,
   }
 }

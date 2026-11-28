@@ -6485,6 +6485,67 @@
                           ],
                           "additionalProperties": false
                         },
+                        "metaMensal": {
+                          "type": "object",
+                          "properties": {
+                            "mesesFechados": {
+                              "type": "number"
+                            },
+                            "mesesCumpridos": {
+                              "type": "number"
+                            },
+                            "tiposEmFaltaNosFechados": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 80
+                              }
+                            },
+                            "meses": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "mes": {
+                                    "type": "string"
+                                  },
+                                  "emAndamento": {
+                                    "type": "boolean"
+                                  },
+                                  "cumprida": {
+                                    "type": [
+                                      "boolean",
+                                      "null"
+                                    ]
+                                  },
+                                  "tiposEmFalta": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 80
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "mes",
+                                  "emAndamento",
+                                  "cumprida",
+                                  "tiposEmFalta"
+                                ],
+                                "additionalProperties": false
+                              }
+                            }
+                          },
+                          "required": [
+                            "mesesFechados",
+                            "mesesCumpridos",
+                            "tiposEmFaltaNosFechados",
+                            "meses"
+                          ],
+                          "additionalProperties": false
+                        },
                         "porTipo": {
                           "type": "array",
                           "items": {

@@ -284,6 +284,16 @@ describe('O7: saldo acumulado (F4)', () => {
       expect(Math.abs(t.saldoAcumulado)).toBeLessThanOrEqual(t.entrou + t.saiu)
     expect(r.porTipo.some((t) => t.saldoAcumulado !== t.saldoPeriodo)).toBe(true)
   })
+  it('K-872 L1: o mock traz metaMensal na base congelada, coerente com os meses do gráfico e com o contrato', () => {
+    const bm = businessmap.criarContextoBM(base.bm, base.config.hoje, cal)
+    const f = { equipe: [], tipo: [], sistema: [], periodo: { tipo: '12s' as const } }
+    const r = businessmap.calcularO7(bm, f)
+    const meta = r.metaMensal!
+    expect(meta.meses.length).toBe(r.mesesExibidos)
+    expect(meta.mesesFechados).toBe(meta.meses.filter((m) => !m.emAndamento).length)
+    expect(meta.mesesCumpridos).toBe(meta.meses.filter((m) => m.cumprida === true).length)
+    expect(meta.meses.filter((m) => m.emAndamento).every((m) => m.cumprida === null)).toBe(true)
+  })
   it('borda: período de quarta a terça conta a semana parcial do início e nenhum dia após o fim', () => {
     const bm = businessmap.criarContextoBM(base.bm, base.config.hoje, cal)
     const iso = (d: Date) => d.toISOString().slice(0, 10)
