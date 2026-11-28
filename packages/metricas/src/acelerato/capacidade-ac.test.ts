@@ -1,5 +1,4 @@
-import { readFileSync } from 'node:fs'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, expectTypeOf, it } from 'vitest'
 import { CALENDARIO_PADRAO, instanteDeIso } from '../core/calendario'
 import {
   ALVOS_PADRAO,
@@ -132,10 +131,18 @@ describe('bloco Acelerato da aba Capacidade (L7, K-903)', () => {
     expect(r.reincidencia.total.status).not.toBe('ok')
   })
 
-  it('o arquivo não importa businessmap nem lê campo de pessoa', () => {
-    const src = readFileSync(new URL('./capacidade-ac.ts', import.meta.url), 'utf8')
-    expect(src).not.toMatch(/from '[^']*businessmap/i)
-    expect(src).not.toMatch(/\b(nome|email|usuarioKey|titulo|descricao)\b/i)
+  // O import do BusinessMap é barrado pelo no-restricted-imports do eslint.config.js (pasta acelerato).
+  it('sem campo de pessoa: nem no tipo da base nem no resultado', () => {
+    type Pessoa = 'nome' | 'email' | 'usuarioKey' | 'titulo' | 'descricao'
+    expectTypeOf<Extract<keyof Chamado | keyof EtapaChamado, Pessoa>>().toEqualTypeOf<never>()
+    const chaves = new Set<string>()
+    JSON.stringify(calcularCapacidadeAC(ctx, F, EXT), (k, v: unknown) => {
+      chaves.add(k)
+      return v
+    })
+    for (const campo of ['nome', 'email', 'usuarioKey', 'titulo', 'descricao']) {
+      expect(chaves.has(campo)).toBe(false)
+    }
   })
 
   const baseCom = (nP2: number, nP3: number, dia = '2026-09-14'): BaseAC => {
@@ -183,7 +190,7 @@ describe('bloco Acelerato da aba Capacidade (L7, K-903)', () => {
   it('base vazia: incidentes do mes 0, MTTR e reincidencia sem numero publicado', () => {
     const c = criarContextoAC(baseCom(0, 0), HOJE, CALENDARIO_PADRAO)
     const r = calcularCapacidadeAC(c, F, EXT)
-    expect(r.incidentesDoMes?.n ?? 0).toBe(0)
+    expect(r.incidentesDoMes).toEqual({ mes: expect.any(String), emAndamento: true, n: 0 })
     expect(r.reincidencia.cobertura).toEqual({ n: 0, total: 0 })
     expect(r.reincidencia.total.status).not.toBe('ok')
     for (const p of r.mttr.prioridades) expect(p.restauracao.estatistica.status).not.toBe('ok')
