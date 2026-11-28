@@ -76,6 +76,7 @@ export default defineConfig(({ command }) => ({
     env: { METRICAS_DSPD_ESPERA_ASYNC_MS: process.env.METRICAS_DSPD_ESPERA_ASYNC_MS ?? '5000' },
     // K-054: render pesado (jsdom + Recharts) é CPU-bound; com todos os núcleos o tempo por teste
     // estourava sob carga. 4 workers mantêm o tempo total e baixam o pico por teste de ~15 s para ~4 s.
+    // K-937: este valor só vale para o vitest chamado sem flag; os scripts do pacote passam --maxWorkers (K-930) e a flag vence.
     maxWorkers: 4,
     // K-452 (medido, 4 workers, cobertura, máquina livre): isolate padrão 3m57s e 100%; isolate: false 8m00s, 8 arquivos
     // vermelhos (vazamento de estado/memória, SIGKILL de worker) e mais lento. Não adotado; a ordem aleatória nem foi preciso rodar.
