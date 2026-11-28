@@ -26,11 +26,48 @@ interface P {
   filtros: FiltrosSustentacao
 }
 
+const UN_INCIDENTE: [string, string] = ['incidente', 'incidentes']
+const UN_CHAMADO: [string, string] = ['chamado', 'chamados']
+const plural = (n: number, um: string, varios: string) => (n === 1 ? um : varios)
+
+/** Sem sistema informado (K-562/K-579): só contagem, em texto, fora das barras; 0 e campo ausente não aparecem. */
+const TEXTO_SEM_SISTEMA_VAZIO = 'Nenhum sistema com nome no período.'
+const foraDoGrafico = (n: number, unidade: [string, string]) =>
+  `Fora do gráfico: ${fmtInteiro(n)} ${plural(n, unidade[0], unidade[1])} sem sistema informado.`
+const foraDaLista = (n: number, unidade: [string, string]) =>
+  `Fora desta lista: ${fmtInteiro(n)} ${plural(n, unidade[0], unidade[1])} sem sistema informado.`
+
+/** Linha sob as barras; T só entra quando há sistema nomeado. */
+function LinhaSemSistema({
+  n,
+  total,
+  unidade,
+  nomeado,
+  testid = 's12-sem-sistema',
+  totalDe = 'o total do período',
+}: {
+  n: number
+  total: number
+  unidade: [string, string]
+  nomeado: boolean
+  testid?: string
+  totalDe?: string
+}) {
+  return (
+    <p className="text-sm text-texto-2" data-testid={testid}>
+      {`${SEM_SISTEMA_S12}: ${fmtInteiro(n)} ${plural(n, unidade[0], unidade[1])}.`}
+      {nomeado &&
+        ` Fora das barras; com eles, os sistemas somam ${totalDe} (${fmtInteiro(total)}).`}
+    </p>
+  )
+}
+
 /** O17: causa raiz e concentração por sistema dos incidentes encerrados (Acelerato). */
 export function CartaoO17({ filtros }: P) {
   const q = useMetrica('O17', filtros)
   const d = q.dados
   const topo = d?.porCausa?.reduce((a, b) => (b.n > a.n ? b : a), { causa: '', n: -1 })
+  const semSistema = d?.semSistema ?? 0
   return (
     <CartaoComplementar
       id="O17"
@@ -63,16 +100,32 @@ export function CartaoO17({ filtros }: P) {
             />
           )}
           <h4 className="text-sm font-semibold text-texto">Por sistema</h4>
-          <Barras
-            descricao="Incidentes encerrados por sistema"
-            orientacao="horizontal"
-            unidade="incidentes"
-            semLegenda
-            larguraRotulos={140}
-            agrupar={{ substantivo: 'sistemas', unidade: 'incidentes' }}
-            categorias={r.porSistema.map((c) => ({ rotulo: c.sistema, valores: { n: c.n } }))}
-            series={[{ chave: 'n', rotulo: 'Incidentes' }]}
-          />
+          {semSistema > 0 && r.porSistema.length === 0 ? (
+            <p className="text-sm text-texto-2" data-testid="o17-barras-vazio">
+              {TEXTO_SEM_SISTEMA_VAZIO}
+            </p>
+          ) : (
+            <Barras
+              descricao={`Incidentes encerrados por sistema${semSistema > 0 ? `. ${foraDoGrafico(semSistema, UN_INCIDENTE)}` : ''}`}
+              orientacao="horizontal"
+              unidade="incidentes"
+              semLegenda
+              larguraRotulos={140}
+              agrupar={{ substantivo: 'sistemas', unidade: 'incidentes' }}
+              categorias={r.porSistema.map((c) => ({ rotulo: c.sistema, valores: { n: c.n } }))}
+              series={[{ chave: 'n', rotulo: 'Incidentes' }]}
+            />
+          )}
+          {semSistema > 0 && (
+            <LinhaSemSistema
+              n={semSistema}
+              total={r.base.n}
+              unidade={UN_INCIDENTE}
+              nomeado={r.porSistema.length > 0}
+              testid="o17-sem-sistema"
+              totalDe="os incidentes encerrados"
+            />
+          )}
           {r.porCausa !== null && <Leia>A lista de causas é uma proposta do time.</Leia>}
         </div>
       )}
@@ -387,7 +440,12 @@ export const SEM_SISTEMA_S12 = 'Sem sistema informado'
  * Exceção de SLA sem dado mostra "sem dado" (padrão do painel), nunca 0%.
  */
 export const leituraS12 = (d: R12, [sistema, n]: [string, number]) =>
-  `${sistema.trim() ? `${sistema.trim()} é o sistema com mais chamados no período` : 'O maior grupo de chamados no período não tem sistema informado no dado'}: ${fmtInteiro(n)}. Chamados abertos no sistema depois do atendimento: ${d.excecaoSla ? textoTaxa(d.excecaoSla) : 'sem dado (hoje essa marca não vem do Acelerato)'}.`
+  `${sistema.trim() ? `${sistema.trim()} é o sistema com mais chamados no período` : 'O maior grupo de chamados no período não tem sistema informado no dado'}: ${fmtInteiro(n)}. Chamados abertos no sistema depois do atendimento: ${d.excecaoSla ? textoTaxa(d.excecaoSla) : 'sem dado (hoje essa marca não vem do Acelerato)'}.${semSistemaS12(d) > 0 ? ` ${foraDaLista(semSistemaS12(d), UN_CHAMADO)}` : ''}`
+
+const semSistemaS12 = (d: R12) => d.meses.reduce((a, m) => a + (m.semSistema ?? 0), 0)
+
+const leituraS12SemNome = (n: number) =>
+  `Nenhum chamado do período tem sistema informado. ${foraDaLista(n, UN_CHAMADO)}`
 
 const TITULO_CAMPO_SEM_RESPOSTA = 'Sem resposta no período'
 
@@ -400,33 +458,65 @@ const AVISO_S8_SEM_RESPOSTA = {
     'Nenhum incidente do período tem resposta à pergunta "Este problema já ocorreu nos últimos 90 dias?", por isso a taxa não é publicada. Isto não significa zero: significa que ainda não sabemos.',
 }
 
+/** Linha da janela de reincidência: só contagem; sem o campo respondido, nem informados nem reincidentes (viriam 0). */
+function linhaJanela(r: R12) {
+  const j = r.semSistemaJanela
+  if (!j || j.chamados <= 0) return null
+  const n = `${fmtInteiro(j.chamados)} ${plural(j.chamados, 'chamado', 'chamados')}`
+  const detalhe = r.campoDisponivel
+    ? `, ${fmtInteiro(j.informados)} com campo informado, ${fmtInteiro(j.reincidentes)} ${plural(j.reincidentes, 'reincidente', 'reincidentes')}`
+    : ''
+  return (
+    <p className="text-sm text-texto-2" data-testid="s12-sem-sistema-janela">
+      {`${SEM_SISTEMA_S12} na janela de ${fmtInteiro(r.parametros.janelaSemanas)} semanas: ${n}${detalhe}. Fora da tabela.`}
+    </p>
+  )
+}
+
 /** S12: volume por sistema, reincidência e exceção de SLA por registro posterior. */
 export function CartaoS12({ filtros }: P) {
   const q = useMetrica('S12', filtros)
   const d = q.dados
   const ordenados = d ? totaisPorSistema(d) : []
+  const semSistema = d ? semSistemaS12(d) : 0
+  const nomeado = ordenados.length > 0
+  const leitura =
+    d && ordenados[0]
+      ? leituraS12(d, ordenados[0])
+      : d && semSistema > 0
+        ? leituraS12SemNome(semSistema)
+        : undefined
   return (
-    <CartaoComplementar
-      id="S12"
-      q={q}
-      leitura={d && ordenados[0] ? leituraS12(d, ordenados[0]) : undefined}
-      semFonteParcial
-    >
+    <CartaoComplementar id="S12" q={q} leitura={leitura} semFonteParcial>
       {(r) => (
         <div className="flex flex-col gap-3">
-          <Barras
-            descricao="Chamados por sistema no período (soma dos meses)"
-            orientacao="horizontal"
-            unidade="chamados"
-            semLegenda
-            larguraRotulos={140}
-            agrupar={{ substantivo: 'sistemas', unidade: 'chamados' }}
-            categorias={ordenados.map(([sistema, n]) => ({
-              rotulo: sistema || SEM_SISTEMA_S12,
-              valores: { n },
-            }))}
-            series={[{ chave: 'n', rotulo: 'Chamados' }]}
-          />
+          {!nomeado && semSistema > 0 ? (
+            <p className="text-sm text-texto-2" data-testid="s12-barras-vazio">
+              {TEXTO_SEM_SISTEMA_VAZIO}
+            </p>
+          ) : (
+            <Barras
+              descricao={`Chamados por sistema no período (soma dos meses)${semSistema > 0 ? `. ${foraDoGrafico(semSistema, UN_CHAMADO)}` : ''}`}
+              orientacao="horizontal"
+              unidade="chamados"
+              semLegenda
+              larguraRotulos={140}
+              agrupar={{ substantivo: 'sistemas', unidade: 'chamados' }}
+              categorias={ordenados.map(([sistema, n]) => ({
+                rotulo: sistema || SEM_SISTEMA_S12,
+                valores: { n },
+              }))}
+              series={[{ chave: 'n', rotulo: 'Chamados' }]}
+            />
+          )}
+          {semSistema > 0 && (
+            <LinhaSemSistema
+              n={semSistema}
+              total={r.meses.reduce((a, m) => a + m.total, 0)}
+              unidade={UN_CHAMADO}
+              nomeado={nomeado}
+            />
+          )}
           {r.campoDisponivel ? (
             <>
               <TabelaDados
@@ -448,6 +538,7 @@ export function CartaoS12({ filtros }: P) {
                   p: textoTaxa(x.proporcao),
                 }))}
               />
+              {linhaJanela(r)}
               {r.cobertura.n < r.cobertura.total && (
                 <p className="text-sm text-atencao" data-testid="cobertura-S12">
                   Respondida em {fmtInteiro(r.cobertura.n)} de {fmtInteiro(r.cobertura.total)}{' '}
@@ -456,11 +547,14 @@ export function CartaoS12({ filtros }: P) {
               )}
             </>
           ) : (
-            <CampoSemFonte
-              codigo="S12"
-              titulo={TITULO_CAMPO_SEM_RESPOSTA}
-              texto={TEXTO_S12_REINCIDENCIA_SEM_FONTE}
-            />
+            <>
+              <CampoSemFonte
+                codigo="S12"
+                titulo={TITULO_CAMPO_SEM_RESPOSTA}
+                texto={TEXTO_S12_REINCIDENCIA_SEM_FONTE}
+              />
+              {linhaJanela(r)}
+            </>
           )}
           {r.excecaoSla === null && (
             <p className="text-sm text-texto-2" data-testid="nota-S12-excecao-sla">
