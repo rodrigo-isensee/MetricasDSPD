@@ -1,8 +1,9 @@
 import type pg from 'pg';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import {
-  carregarRegrasCategoria, classificarCategoria, lerCategorias, sincronizarCategorias, type ArquivoCategorias,
+  classificarCategoria, lerCategorias, type ArquivoCategorias,
 } from '../src/modulos/businessmap/apontamento/categorias.js';
+import { carregarRegrasCategoria, sincronizarCategorias } from '../src/modulos/businessmap/apontamento/categorias-carga.js';
 import { montarEsquemas, prefixoDeTeste } from '../src/plataforma/db/esquemas.js';
 import { migrar } from '../src/plataforma/db/migrar.js';
 import type { PoolLike } from '../src/plataforma/db/pool.js';
