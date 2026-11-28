@@ -7,7 +7,7 @@
  */
 import type { PessoaRef, RespostaApontamento } from '@metricas-dspd/contratos'
 import { gerarAchados } from './achados'
-import { calcularCapacidade } from './capacidade'
+import { calcularCapacidade, jornadaDaCapacidadeNoDia } from './capacidade'
 import { doTime, ordenarPorPessoa, somaSegundos } from './comum'
 import { calcularDiario } from './diario'
 import { calcularDistribuicao } from './distribuicao'
@@ -66,6 +66,14 @@ export type CalculoApontamento = Pick<
   'kpis' | 'distribuicao' | 'qualidade' | 'matriz' | 'capacidade' | 'diario' | 'achados'
 >
 
+/** Capacidade do recorte por equipe (K-743): sem mês nem pessoa, logo sem utilização e sem o achado dela. */
+const capacidadeSemUtilizacao = (e: EntradaApontamento): CalculoApontamento['capacidade'] => ({
+  horasPorDiaSegundos: jornadaDaCapacidadeNoDia(e.periodo.ate, e.calendario),
+  mensal: [],
+  porPessoa: [],
+  leituraRelativa: true,
+})
+
 /**
  * Calcula os blocos da resposta de `GET /api/apontamento` a partir das linhas sem filtro. O recorte principal é o
  * período com todos os filtros; o mapa diário usa a própria janela e só os filtros de pessoa, equipe e setor (CA-4, K-286, K-337); o valor atípico é
@@ -86,7 +94,12 @@ export function calcularApontamento(e: EntradaApontamento): CalculoApontamento {
   const distribuicao = calcularDistribuicao(recorte)
   const qualidade = calcularQualidade(recorte, atipicos)
   const matriz = calcularMatriz(recorte, e.nivelMatriz)
-  const capacidade = calcularCapacidade(recorte, e.calendario, e.periodo, e.ultimaColetaOk)
+  // K-743 (decisão do dono P-118-B): com equipe escolhida a tela mostra só horas apontadas; capacidade e utilização
+  // ficam no consolidado e no recorte por setor, onde a pessoa conta uma vez (por equipe ela contaria em dobro)
+  const porEquipe = (e.filtros.equipe?.length ?? 0) > 0
+  const capacidade = porEquipe
+    ? capacidadeSemUtilizacao(e)
+    : calcularCapacidade(recorte, e.calendario, e.periodo, e.ultimaColetaOk)
   const diario = calcularDiario(doDiario, e.calendario, e.diario, e.limiteAtipicoSegundos, atipicos)
 
   const marcadas = recorte.filter((l) => ehAtipico(l, atipicos))

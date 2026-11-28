@@ -149,6 +149,8 @@ function construir(base: BaseBM, cal: Calendario): IndiceBM {
     const segmentos: Segmento[] = []
     let aberto: Segmento | null = null
     let entregue = false
+    // K-679 (P-K679-1 = 1a): instante em que o card entrou na entrega e ficou entregue; só muda se voltou a trabalho e entregou de novo.
+    let entrouNaEntregaEm: number | null = null
     let ultima: DimColuna | undefined
     let entradaCompromisso: number | null = null
     for (const t of trs) {
@@ -166,6 +168,7 @@ function construir(base: BaseBM, cal: Calendario): IndiceBM {
           segmentos.push(aberto)
           aberto = null
         }
+        if (!entregue) entrouNaEntregaEm = t.timestamp
         entregue = true
       } else if (
         def.tipo_coluna === 'execucao' &&
@@ -179,7 +182,7 @@ function construir(base: BaseBM, cal: Calendario): IndiceBM {
       }
     }
     if (aberto) segmentos.push(aberto)
-    const entrega = entregue ? (trs[trs.length - 1] as FatoTransicao).timestamp : null
+    const entrega = entregue ? entrouNaEntregaEm : null
     const foiDescartado = descartado(card, entrega)
     // Excluído de verdade: excluído e não entregue antes (O25(b) = B: entregue e depois excluído segue nos cálculos).
     const excluido = card.excluido_em !== null && !entregueAntesDeExcluir(card, entrega)

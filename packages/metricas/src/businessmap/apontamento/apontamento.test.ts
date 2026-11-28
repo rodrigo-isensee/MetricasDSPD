@@ -1224,6 +1224,37 @@ describe('calcularApontamento (blocos da resposta)', () => {
     expect(daEquipeB).toMatchObject({ segundos: 6 * H, atipico: true })
   })
 
+  it('K-743: com equipe escolhida a capacidade sai sem mês nem pessoa (só horas); por setor e consolidado seguem com utilização', () => {
+    const ls = [
+      ...muitas(25, { pessoaRef: 'p1', data: '2026-09-02', equipe: TIME_A, setor: SETOR_A }),
+      ...muitas(25, { pessoaRef: 'p1', data: '2026-09-03', equipe: TIME_B, setor: SETOR_A }),
+    ]
+    const porEquipe = calc(ls, { filtros: { anomalos: 'incluir', equipe: ['time-a'] } })
+    expect(porEquipe.kpis.segundos).toBe(25 * H)
+    expect(porEquipe.capacidade.mensal).toEqual([])
+    expect(porEquipe.capacidade.porPessoa).toEqual([])
+    expect(porEquipe.achados.map((a) => a.codigo)).not.toContain('utilizacao-mensal-variou')
+    expect(capacidadeApontamentoSchema.safeParse(porEquipe.capacidade).success).toBe(true)
+    const porSetor = calc(ls, { filtros: { anomalos: 'incluir', setor: ['setor-a'] } })
+    expect(porSetor.capacidade.porPessoa).toHaveLength(1)
+    expect(calc(ls).capacidade.mensal).toHaveLength(1)
+    expect(
+      calc(ls, { filtros: { anomalos: 'incluir', equipe: [] } }).capacidade.porPessoa,
+    ).toHaveLength(1)
+  })
+
+  it('K-743: com duas equipes escolhidas (a pessoa nos dois times) mensal e porPessoa também saem vazios', () => {
+    const ls = [
+      ...muitas(25, { pessoaRef: 'p1', data: '2026-09-02', equipe: TIME_A, setor: SETOR_A }),
+      ...muitas(25, { pessoaRef: 'p1', data: '2026-09-03', equipe: TIME_B, setor: SETOR_A }),
+    ]
+    const r = calc(ls, { filtros: { anomalos: 'incluir', equipe: ['time-a', 'time-b'] } })
+    expect(r.kpis.segundos).toBe(50 * H)
+    expect(r.capacidade.mensal).toEqual([])
+    expect(r.capacidade.porPessoa).toEqual([])
+    expect(capacidadeApontamentoSchema.safeParse(r.capacidade).success).toBe(true)
+  })
+
   it('outra-area (três pessoas de 6 h no mesmo dia) entra na distribuição, na matriz e nos totais; fica fora dos blocos por pessoa e dia', () => {
     const ls = [
       ...muitas(3, { pessoaRef: 'outra-area', segundos: 6 * H }),
