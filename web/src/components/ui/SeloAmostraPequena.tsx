@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import { fmtInteiro } from '@/lib/formatar'
+import { contagemDaAmostra } from './BadgeBase'
 import { Icone } from './Icone'
 
 const UNIDADES = {
@@ -10,16 +10,27 @@ const UNIDADES = {
   chamado: ['chamado', 'chamados'],
 } as const
 
-export type UnidadeSelo = keyof typeof UNIDADES
+type ChaveSelo = keyof typeof UNIDADES
+/** Uma das chaves de atalho (compatibilidade) ou a unidade da base em texto livre (`base.unidade`, no plural). */
+export type UnidadeSelo = ChaveSelo | (string & {})
 
 interface Props {
   /** Quantos entraram (vem do servidor). */
   n: number
-  /** O que se conta: o padrão é "item"; sprints, frentes, avaliações e chamados dizem a sua. */
-  unidade?: UnidadeSelo
+  /** O que se conta: a `base.unidade` do cartão (K-826); sem ela, "item(ns)". As chaves antigas seguem aceitas. */
+  unidade?: UnidadeSelo | undefined
   /** Frase final do selo; o padrão é "Use com cuidado." O T2 diz o efeito na porcentagem. */
   efeito?: string
   className?: string
+}
+
+function textoDaContagem(n: number, unidade: UnidadeSelo | undefined): string {
+  const u = unidade?.trim()
+  if (u && u in UNIDADES) {
+    const [singular, plural] = UNIDADES[u as ChaveSelo]
+    return contagemDaAmostra(n, n === 1 ? singular : plural)
+  }
+  return contagemDaAmostra(n, u || undefined)
 }
 
 /**
@@ -27,13 +38,8 @@ interface Props {
  * Não diz "mínimo de 20 itens". Quem decide se a amostra é pequena é o servidor; este componente só mostra o
  * aviso quando o chamador o renderiza.
  */
-export function SeloAmostraPequena({
-  n,
-  unidade = 'item',
-  efeito = 'Use com cuidado.',
-  className,
-}: Props) {
-  const [singular, plural] = UNIDADES[unidade]
+export function SeloAmostraPequena({ n, unidade, efeito = 'Use com cuidado.', className }: Props) {
+  const texto = textoDaContagem(n, unidade)
   return (
     <p
       className={clsx(
@@ -44,7 +50,7 @@ export function SeloAmostraPequena({
     >
       <Icone nome="alerta" className="size-3.5" />
       <span>
-        Amostra pequena: {fmtInteiro(n)} {n === 1 ? singular : plural}. {efeito}
+        Amostra pequena: {texto}. {efeito}
       </span>
     </p>
   )

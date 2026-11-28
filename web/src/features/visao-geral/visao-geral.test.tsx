@@ -85,7 +85,7 @@ describe('textos', () => {
       status: 'insuficiente',
       amostra: { n: 12, minimo: 20 },
     })
-    expect(t).toBe('Amostra pequena: 12 itens')
+    expect(t).toBe('Amostra pequena: 12 chamados P1')
   })
   it('alerta com "k de n"', () => {
     expect(

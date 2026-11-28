@@ -5,6 +5,7 @@ import {
   MINIMO_AMOSTRA,
   TIPOS_CARD,
 } from '@metricas-dspd/contratos'
+import { contagemDaAmostra } from '@/components/ui/BadgeBase'
 import { TEXTO_RESUMO } from '@/content/termos'
 import { ROTULO_VISAO } from '@/features/navegacao/visao'
 import { fmtData, fmtInteiro, fmtNumero, fmtPct, plural, textoJanela } from '@/lib/formatar'
@@ -63,11 +64,11 @@ export interface NumeroModelo {
   visao: 'diaria' | 'semanal' | 'sustentacao'
 }
 
-const poucos = (n: number) =>
-  `Amostra pequena: ${fmtInteiro(n)} ${n === 1 ? 'item' : 'itens'}, sem valor calculado.`
+const poucos = (n: number, unidade?: string) =>
+  `Amostra pequena: ${contagemDaAmostra(n, unidade)}, sem valor calculado.`
 
-const avisoPequena = (n: number) =>
-  `Amostra pequena: ${fmtInteiro(n)} ${n === 1 ? 'item' : 'itens'}. Use com cuidado.`
+const avisoPequena = (n: number, unidade?: string) =>
+  `Amostra pequena: ${contagemDaAmostra(n, unidade)}. Use com cuidado.`
 
 type ClasseO3 = ResultadoDe<'O3'>['classes'][number]
 
@@ -174,7 +175,7 @@ export function numeroP85(o3: ResultadoDe<'O3'>): NumeroModelo {
   if (v)
     return {
       ...base,
-      ...(e.status === 'ok' ? {} : { pequena: avisoPequena(e.n) }),
+      ...(e.status === 'ok' ? {} : { pequena: avisoPequena(e.n, o3.base.unidade) }),
       valor: fmtNumero(v.p85, 0),
       leitura: `85 de cada 100 itens do tipo ${c.tipo} foram entregues em até ${fmtNumero(v.p85, 0)} dias úteis, contando do início do trabalho à entrega. Quanto menor, melhor.`,
       secundario: `Tempo típico: 50 de cada 100 itens saíram em até ${fmtNumero(v.p50, 0)} dias úteis`,
@@ -417,11 +418,11 @@ const MESES_EXTENSO = [
 export const mesPorExtenso = (mes: string): string =>
   MESES_EXTENSO[Number(mes.split('-')[1]) - 1] as string
 
-const semValor = (mes: string, n: number): PontoMensal => ({
+const semValor = (mes: string, n: number, unidade?: string): PontoMensal => ({
   mes,
   valor: null,
   n,
-  texto: poucos(n),
+  texto: poucos(n, unidade),
 })
 
 /** Mês de janela incompleta: o contrato traz só a data; a tela não publica estatística nem conta nada (T2.5). */
@@ -451,7 +452,7 @@ export function serieP85(
   return t.meses.map((m) => {
     if (m.janelaIncompleta) return janelaIncompleta(m.mes, m.janelaIncompleta.historicoDesde)
     const c = m.p85PorTipo.find((x) => x.tipo === tipo)
-    if (!c) return semValor(m.mes, 0)
+    if (!c) return semValor(m.mes, 0, t.base.unidade)
     const e = c.estatistica
     const v = e.valor
     if (v)
@@ -459,9 +460,9 @@ export function serieP85(
         mes: m.mes,
         valor: v.p85,
         n: e.n,
-        texto: `${fmtNumero(v.p85, 0)} dias úteis${e.status === 'ok' ? '' : ` (amostra pequena: ${fmtInteiro(e.n)} ${e.n === 1 ? 'item' : 'itens'})`}`,
+        texto: `${fmtNumero(v.p85, 0)} dias úteis${e.status === 'ok' ? '' : ` (amostra pequena: ${contagemDaAmostra(e.n, t.base.unidade)})`}`,
       }
-    return semValor(m.mes, e.n)
+    return semValor(m.mes, e.n, t.base.unidade)
   })
 }
 

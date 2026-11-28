@@ -99,6 +99,7 @@ export function CartaoT2({ filtros }: { filtros: FiltrosFluxo }) {
                       {c.dentroDoSle?.status === 'insuficiente' && (
                         <SeloAmostraPequena
                           n={c.dentroDoSle.n}
+                          unidade={d.base.unidade}
                           efeito="A porcentagem pode mudar muito com poucas entregas."
                         />
                       )}

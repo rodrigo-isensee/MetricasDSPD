@@ -16,6 +16,7 @@ import {
   useOrigemCartao,
   type EstadoFaixa,
   type ItemAtencao,
+  contagemDaAmostra,
 } from '@/components/ui'
 import type { ResultadoVisaoGeral } from '@metricas-dspd/contratos'
 import { AvisosDeContextoFontes } from '@/features/coleta/CalibracaoDasFontes'
@@ -191,7 +192,7 @@ function CartaoNivel({ n, motivoS1 }: { n: Nivel; motivoS1?: string | undefined 
                 ) : (
                   <StatusIndicador i={i} />
                 )}
-                {i.status !== 'insuficiente' && `em ${fmtInteiro(i.base.n)} ${i.base.unidade}`}
+                {i.status !== 'insuficiente' && `em ${contagemDaAmostra(i.base.n, i.base.unidade)}`}
               </span>
             )}
           </li>
@@ -295,7 +296,7 @@ function LinhaEspera({ e }: { e: ResultadoVisaoGeral['esperaInvisivel'][number] 
         <span>
           Amostra pequena
           {r.maiorInsuficiente
-            ? `: ${fmtInteiro(r.maiorInsuficiente.n)} ${r.maiorInsuficiente.n === 1 ? 'item' : 'itens'}${r.maiorInsuficiente.rotulo ? ` (no maior segmento: ${r.maiorInsuficiente.rotulo})` : ''}`
+            ? `: ${contagemDaAmostra(r.maiorInsuficiente.n, cfg.entidade)}${r.maiorInsuficiente.rotulo ? ` (no maior segmento: ${r.maiorInsuficiente.rotulo})` : ''}`
             : ''}
         </span>
       )}

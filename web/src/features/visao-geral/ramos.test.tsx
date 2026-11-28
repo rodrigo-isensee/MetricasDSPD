@@ -75,7 +75,7 @@ describe('textos da Visão geral', () => {
     expect(textoIndicador(ind('O1', 0, null, 'fora'))).toContain('em 0% dos dias úteis')
   })
 
-  it('indicador sem amostra declarada: frase curta; com amostra: "Amostra pequena: n itens"', () => {
+  it('indicador sem amostra declarada: frase curta; com amostra: "Amostra pequena: n" e a unidade da base', () => {
     expect(
       textoIndicador({ ...ind('O2', null), status: 'insuficiente' } as unknown as Indicador),
     ).toBe('Amostra pequena')
@@ -85,14 +85,14 @@ describe('textos da Visão geral', () => {
         status: 'insuficiente',
         amostra: { n: 7 },
       } as unknown as Indicador),
-    ).toBe('Amostra pequena: 7 itens')
+    ).toBe('Amostra pequena: 7 u')
     expect(
       textoIndicador({
         ...ind('O2', null),
         status: 'insuficiente',
         amostra: { n: 1 },
       } as unknown as Indicador),
-    ).toBe('Amostra pequena: 1 item')
+    ).toBe('Amostra pequena: 1 u')
   })
 })
 
@@ -150,14 +150,14 @@ describe('Página Visão geral: ramos', () => {
       }),
     )
     const fl1 = await screen.findByTestId('ei-resumo-fl1')
-    expect(fl1).toHaveTextContent(/Amostra pequena: 9 itens \(no maior segmento: /)
-    expect(screen.getByTestId('ei-resumo-fl2')).toHaveTextContent(/Amostra pequena: 4 itens/)
+    expect(fl1).toHaveTextContent(/Amostra pequena: 9 demandas \(no maior segmento: /)
+    expect(screen.getByTestId('ei-resumo-fl2')).toHaveTextContent(/Amostra pequena: 4 frentes/)
     expect(screen.getByTestId('ei-resumo-fl3')).toHaveTextContent(
       /^Estratégico:Amostra pequena\s*Ver todos/,
     )
   })
 
-  it('espera invisível com 1 item no maior segmento insuficiente: fala "1 item" no singular', async () => {
+  it('espera invisível com 1 item no maior segmento insuficiente: fala "1 frente" no singular', async () => {
     renderizarApp(
       '/',
       new FonteAjustada({
@@ -185,7 +185,7 @@ describe('Página Visão geral: ramos', () => {
       }),
     )
     expect(await screen.findByTestId('ei-resumo-fl2')).toHaveTextContent(
-      /Amostra pequena: 1 item(?!s)/,
+      /Amostra pequena: 1 frente(?!s)/,
     )
   })
 

@@ -33,7 +33,15 @@ function rotuloDoValor(
 }
 
 /** Histograma do O3 de UM tipo. Faixas e a faixa de cada linha vêm do servidor; aqui só se desenha (CA-11). */
-export function HistogramaO3({ classe: c, valor }: { classe: Classe; valor: Valor | undefined }) {
+export function HistogramaO3({
+  classe: c,
+  valor,
+  unidade,
+}: {
+  classe: Classe
+  valor: Valor | undefined
+  unidade?: string
+}) {
   const pequena = c.faixasDiasAmostraPequena
   const dasFaixas = c.faixasDias ?? pequena?.valor
   const linhas = c.faixasDasLinhas ?? c.faixasDasLinhasAmostraPequena?.valor
@@ -60,7 +68,7 @@ export function HistogramaO3({ classe: c, valor }: { classe: Classe; valor: Valo
       : []
   return (
     <div className="flex flex-col gap-2" data-testid="o3-histograma">
-      {pequena && !valor && <SeloAmostraPequena n={pequena.n} />}
+      {pequena && !valor && <SeloAmostraPequena n={pequena.n} unidade={unidade} />}
       <Histograma
         faixas={faixas}
         unidadeX="dias úteis"
