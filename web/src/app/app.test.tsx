@@ -173,7 +173,7 @@ describe('cartão de referência O4 e estados simulados (?mock=)', () => {
     const cartao = await screen.findByTestId('metrica-O4')
     expect(await within(cartao).findByTestId('amostra-insuficiente-O4')).toBeInTheDocument()
     expect(within(cartao).getByTestId('leitura-O4')).toHaveTextContent(
-      /Faixa e mediana indisponíveis: \d+ de 20 itens mínimos/,
+      /Faixa e mediana indisponíveis: amostra pequena, \d+ itens concluídos\./,
     )
   })
 

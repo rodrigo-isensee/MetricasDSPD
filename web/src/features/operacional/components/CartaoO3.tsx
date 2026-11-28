@@ -9,6 +9,7 @@ import {
   SeletorLocal,
   TabelaDados,
   celula,
+  contagemDaAmostra,
 } from '@/components/ui'
 import { NIVEIS_PERCENTIL, fraseDeCada100, leituraPercentil } from '@/content/termos-base'
 import { useMetrica } from '@/data'
@@ -49,7 +50,7 @@ export function CartaoO3({ filtros }: { filtros: FiltrosFluxo }) {
     c && p
       ? `${c.tipo}: ${frase('p50', p.p50)}; ${frase('p85', p.p85)}.`
       : c
-        ? `${c.tipo}: percentis indisponíveis, ${fmtInteiro(c.n)} de 20 itens mínimos.`
+        ? `${c.tipo}: percentis indisponíveis: amostra pequena, ${contagemDaAmostra(c.n, d?.base.unidade)}.`
         : undefined
   const v = c?.variacaoP85
   return (

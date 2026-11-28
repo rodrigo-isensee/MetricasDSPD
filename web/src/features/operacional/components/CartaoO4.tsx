@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { AmostraInsuficiente, CartaoMetrica } from '@/components/ui'
+import { AmostraInsuficiente, CartaoMetrica, contagemDaAmostra } from '@/components/ui'
 import { Barras, marcasDosTipos } from '@/components/charts'
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { entradaDoCatalogo } from '@/content/catalogo-metricas'
@@ -34,7 +34,7 @@ export function CartaoO4({ filtros }: { filtros: FiltrosFluxo }) {
     faixa?.status === 'ok' && janela && d
       ? `Na janela de ${textoJanela(janela)} (${fmtIntervalo(d.janelaFaixa.inicio, d.janelaFaixa.fim)}), a vazão ficou entre ${fmtInteiro(faixa.valor.min)} e ${fmtInteiro(faixa.valor.max)} itens por semana; a mediana é ${fmtInteiro(faixa.valor.mediana)}.`
       : faixa
-        ? `Faixa e mediana indisponíveis: ${fmtInteiro(faixa.n)} de 20 itens mínimos.`
+        ? `Faixa e mediana indisponíveis: amostra pequena, ${contagemDaAmostra(faixa.n, d.base.unidade)}.`
         : undefined
 
   const series = porTipo
