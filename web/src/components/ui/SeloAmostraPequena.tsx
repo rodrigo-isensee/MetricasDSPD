@@ -14,17 +14,31 @@ type ChaveSelo = keyof typeof UNIDADES
 /** Uma das chaves de atalho (compatibilidade) ou a unidade da base em texto livre (`base.unidade`, no plural). */
 export type UnidadeSelo = ChaveSelo | (string & {})
 
-interface Props {
-  /** Quantos entraram (vem do servidor). Sem `texto`, é obrigatório. */
-  n?: number
-  /** Texto próprio antes da frase final, no lugar de "Amostra pequena: <n> <unidade>." (ex.: a série mensal, com um n por mês). */
-  texto?: string
+interface PropsBase {
   /** O que se conta: a `base.unidade` do cartão (K-826); sem ela, "item(ns)". As chaves antigas seguem aceitas. */
   unidade?: UnidadeSelo | undefined
   /** Frase final do selo; o padrão é "Use com cuidado." O T2 diz o efeito na porcentagem. */
   efeito?: string
   className?: string
 }
+
+/**
+ * União discriminada (K-884): ou há `texto` próprio (a série mensal, com um n por mês), ou há `n`.
+ * Sem os dois o tsc barra, em vez de o selo mostrar "0 itens".
+ */
+type Props = PropsBase &
+  (
+    | {
+        /** Texto próprio antes da frase final, no lugar de "Amostra pequena: <n> <unidade>.". */
+        texto: string
+        n?: number
+      }
+    | {
+        /** Quantos entraram (vem do servidor). */
+        n: number
+        texto?: undefined
+      }
+  )
 
 function textoDaContagem(n: number, unidade: UnidadeSelo | undefined): string {
   const u = unidade?.trim()
@@ -40,14 +54,9 @@ function textoDaContagem(n: number, unidade: UnidadeSelo | undefined): string {
  * Não diz "mínimo de 20 itens". Quem decide se a amostra é pequena é o servidor; este componente só mostra o
  * aviso quando o chamador o renderiza.
  */
-export function SeloAmostraPequena({
-  n,
-  texto: textoProprio,
-  unidade,
-  efeito = 'Use com cuidado.',
-  className,
-}: Props) {
-  const texto = textoProprio ?? `Amostra pequena: ${textoDaContagem(n ?? 0, unidade)}.`
+export function SeloAmostraPequena(props: Props) {
+  const { unidade, efeito = 'Use com cuidado.', className } = props
+  const texto = props.texto ?? `Amostra pequena: ${textoDaContagem(props.n, unidade)}.`
   return (
     <p
       className={clsx(

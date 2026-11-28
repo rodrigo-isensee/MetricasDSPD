@@ -53,7 +53,7 @@ function montarLeitura(d: DadosO15): string {
     return `${taxas} Fases sem contagem publicada aparecem sem número (—).`
   return d.base.n === 0
     ? `${taxas} Nenhum bug com fase de detecção no período.`
-    : `${taxas} Nenhuma fase tem contagem publicada, por isso o gráfico não mostra contagens.`
+    : `${taxas} Nenhuma fase tem contagem publicada, por isso não há gráfico de bugs por fase.`
 }
 
 /** Sem percentual: n = 0 diz "nenhum bug"; de 1 a 19, "poucos bugs" (sem repetir o mínimo, 11a). */
