@@ -1,12 +1,18 @@
-import { act, screen, waitFor, within } from '@testing-library/react'
+import { act, renderHook, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import type { ReactNode } from 'react'
+import { MemoryRouter } from 'react-router'
 import { afterEach, describe, expect, it } from 'vitest'
 import type { Dominio, OpcoesFiltro } from '@metricas-dspd/contratos'
 import { MockFonteMetricas } from '@/data/mock/MockFonteMetricas'
+import { Provedores } from '@/app/App'
+import { filtrosParaQuery } from '@/data/http/filtrosParaQuery'
+import { textoFiltros } from '@/features/exportar/modelo'
 import { renderizarApp, renderizarBarra } from '@/test/helpers'
 import { contarAtivos } from './contarAtivos'
 import { colapsarTodos, escreverFluxo, lerFluxo, paramsDeFluxo } from './codec'
 import { PAINEIS } from './paineis'
+import { useFiltros } from './useFiltros'
 import { limiteEspera } from '@/test/espera'
 
 afterEach(() => window.localStorage.clear())
@@ -226,7 +232,7 @@ describe('filtro Setor na BarraFiltros (097 L11)', () => {
     ).toBeInTheDocument()
   })
 
-  it('CA-43: a Sustentação não tem filtro Setor, e `setor` na URL dela é ignorado em silêncio', async () => {
+  it('CA-43 (116 F1): Sustentação com resposta sem `setores` (servidor antigo): sem filtro Setor, e `setor` na URL é ignorado', async () => {
     const r = renderizarBarra('/sustentacao?setor=plataformas', new FonteSetor())
     expect(
       await screen.findByRole('button', { name: /^Equipe de sustentação:/ }),
@@ -283,17 +289,17 @@ describe('setor no codec e nos painéis (097 L11)', () => {
     const p = new URLSearchParams('setor=plataformas&equipe=a')
     expect(contarAtivos(p, 'fluxo')).toBe(2)
     expect(contarAtivos(p, 'fluxo', '', true)).toBe(0)
-    expect(
-      contarAtivos(new URLSearchParams('sust_setor=plataformas'), 'sustentacao', 'sust_'),
-    ).toBe(0)
+    const s = new URLSearchParams('sust_setor=plataformas')
+    expect(contarAtivos(s, 'sustentacao', 'sust_')).toBe(1)
+    expect(contarAtivos(s, 'sustentacao', 'sust_', true)).toBe(0)
   })
 
-  it('FL1, FL2 e FL3 oferecem o setor; a Sustentação, nunca', () => {
+  it('FL1, FL2, FL3 e a Sustentação oferecem o setor, cada um com o seu', () => {
     expect(PAINEIS.operacional.filtros[0]).toBe('setor')
     expect(PAINEIS.tatico.filtros[0]).toBe('setor')
     expect(PAINEIS.estrategico.filtros[0]).toBe('setor')
-    expect(PAINEIS.sustentacao.filtros).not.toContain('setor')
-    expect(PAINEIS.sustentacao.params).not.toContain('setor')
+    expect(PAINEIS.sustentacao.filtros[0]).toBe('setor')
+    expect(PAINEIS.sustentacao.params).toContain('setor')
   })
 })
 
@@ -439,6 +445,111 @@ describe('cascata Setor para Equipe (110, E2.270)', () => {
     expect(busca(r).get('equipe')).toBe('sssc-fluig')
     expect(screen.queryAllByRole('status').some((s) => /saiu da seleção/.test(s.textContent))).toBe(
       false,
+    )
+  })
+})
+
+describe('Setor e Equipe na Sustentação (116 F1)', () => {
+  const SET_AC = [
+    { id: 'ac-a', nome: 'Atendimento A' },
+    { id: 'ac-b', nome: 'Atendimento B' },
+    { id: 'ac-c', nome: 'Atendimento C' },
+  ]
+  /** Equipes do Acelerato: totvs no setor A, senior no B, fluig sem setor (P-116-3 = a). */
+  class FonteAC extends MockFonteMetricas {
+    antigo = false
+    constructor() {
+      super({ latenciaMs: 0 })
+    }
+    override async opcoesFiltro<D extends Dominio>(
+      dominio: D,
+    ): Promise<Extract<OpcoesFiltro, { dominio: D }>> {
+      const r = await super.opcoesFiltro(dominio)
+      if (r.dominio !== 'acelerato' || this.antigo) return r
+      const setorDe: Record<string, string> = { 'sssc-totvs': 'ac-a', 'sssc-senior': 'ac-b' }
+      const equipes = r.equipes.map((e) => (setorDe[e.id] ? { ...e, setorId: setorDe[e.id] } : e))
+      return { ...r, equipes, setores: SET_AC }
+    }
+  }
+  const abrirEquipe = async () => {
+    await userEvent.click(await botaoSetor(/^Equipe de sustentação:/))
+    return screen.findByRole('dialog', { name: 'Equipe de sustentação' })
+  }
+  const hook = (painel: 'operacional' | 'sustentacao', url: string, prefixo?: string) =>
+    renderHook(() => useFiltros(painel as 'operacional', prefixo ? { prefixo } : undefined), {
+      wrapper: ({ children }: { children: ReactNode }) => (
+        <Provedores fonte={new FonteAC()}>
+          <MemoryRouter initialEntries={[url]}>{children}</MemoryRouter>
+        </Provedores>
+      ),
+    })
+
+  it('setor escolhido deixa só as equipes dele; a equipe sem setor só aparece com "Todos"', async () => {
+    const r = renderizarBarra('/sustentacao', new FonteAC())
+    let d = await abrirEquipe()
+    expect(within(d).getAllByRole('checkbox')).toHaveLength(3)
+    await userEvent.click(within(d).getByRole('button', { name: 'Fechar' }))
+    await userEvent.click(await botaoSetor('Setor: Todos'))
+    await userEvent.click(
+      within(await screen.findByRole('dialog', { name: 'Setor' })).getByRole('checkbox', {
+        name: 'Atendimento A',
+      }),
+    )
+    await waitFor(() => expect(busca(r).get('setor')).toBe('ac-a'))
+    d = await abrirEquipe()
+    expect(within(d).getByRole('checkbox', { name: 'SSSC TOTVS' })).toBeTruthy()
+    expect(within(d).queryByRole('checkbox', { name: 'SSSC SENIOR' })).toBeNull()
+    expect(within(d).queryByRole('checkbox', { name: 'SSSC FLUIG' })).toBeNull()
+  })
+
+  it('equipe de outro setor sai da seleção e o anúncio a cita', async () => {
+    const r = renderizarBarra('/sustentacao?equipe=sssc-senior', new FonteAC())
+    await userEvent.click(await botaoSetor('Setor: Todos'))
+    await userEvent.click(
+      within(await screen.findByRole('dialog', { name: 'Setor' })).getByRole('checkbox', {
+        name: 'Atendimento A',
+      }),
+    )
+    await waitFor(() => expect(busca(r).has('equipe')).toBe(false))
+    const status = await screen.findAllByRole('status')
+    expect(status.some((x) => /SSSC SENIOR saiu da seleção/.test(x.textContent))).toBe(true)
+  })
+
+  it('dois setores mostram o aviso de consolidado', async () => {
+    renderizarBarra('/sustentacao?setor=ac-a,ac-b', new FonteAC())
+    expect(await screen.findByTestId('aviso-consolidado-setor')).toHaveTextContent(
+      'Resultado consolidado de 2 setores.',
+    )
+  })
+
+  it('resposta sem `setores` (servidor antigo): sem Setor e sem restrição das equipes', async () => {
+    const fonte = new FonteAC()
+    fonte.antigo = true
+    renderizarBarra('/sustentacao?setor=ac-a', fonte)
+    const d = await abrirEquipe()
+    expect(within(d).getAllByRole('checkbox')).toHaveLength(3)
+    expect(screen.queryByRole('button', { name: /^Setor:/ })).toBeNull()
+  })
+
+  it('o setor do fluxo não aparece na Sustentação, e o da Sustentação não aparece no fluxo', async () => {
+    const url = '?setor=plataformas&sust_setor=ac-a'
+    const sust = hook('sustentacao', `/operacional${url}`, 'sust_')
+    const fluxo = hook('operacional', `/operacional${url}`)
+    await waitFor(() => {
+      expect(sust.result.current.opcoes).toBeDefined()
+      expect(fluxo.result.current.opcoes).toBeDefined()
+    })
+    expect(sust.result.current.filtros.setor).toEqual(['ac-a'])
+    expect(sust.result.current.chips.map((c) => c.valor)).toEqual(['Atendimento A'])
+    expect(fluxo.result.current.filtros.setor).toEqual(['plataformas'])
+  })
+
+  it('a consulta leva `setor` e o arquivo exportado o nomeia', async () => {
+    const r = hook('sustentacao', '/sustentacao?setor=ac-a')
+    await waitFor(() => expect(r.result.current.opcoes).toBeDefined())
+    expect(filtrosParaQuery(r.result.current.filtros)).toContain('setor=ac-a')
+    expect(textoFiltros('S3', r.result.current.filtros, r.result.current.opcoes)).toContain(
+      'Setor: Atendimento A',
     )
   })
 })

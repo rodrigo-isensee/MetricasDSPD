@@ -25,6 +25,7 @@ export function contarAtivos(
   } else {
     const { periodoPadrao } = PAINEIS.sustentacao
     const f = lerSustentacao(params, undefined, periodoPadrao, prefixo).filtros
+    if ((f.setor ?? []).length > 0) ativos.add('setor')
     if (f.equipe.length > 0) ativos.add('equipe')
     if (f.prioridade.length > 0) ativos.add('prioridade')
     if (f.periodo.tipo !== periodoPadrao) ativos.add('periodo')

@@ -65,11 +65,23 @@ export const PAINEIS: Record<PainelId, ConfigPainel> = {
   },
   sustentacao: {
     dominio: 'sustentacao',
-    filtros: ['equipe', 'prioridade', 'periodo'],
+    filtros: ['setor', 'equipe', 'prioridade', 'periodo'],
     periodoPadrao: '6m',
     periodos: PERIODOS_TODOS,
     personalizado: true,
-    params: ['equipe', 'prioridade', 'periodo', 'de', 'ate', 's3', 's4', 's5', 's6', 'ei_sust'],
+    params: [
+      'setor',
+      'equipe',
+      'prioridade',
+      'periodo',
+      'de',
+      'ate',
+      's3',
+      's4',
+      's5',
+      's6',
+      'ei_sust',
+    ],
   },
 }
 
