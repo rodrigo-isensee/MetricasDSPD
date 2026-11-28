@@ -56,6 +56,8 @@ export const TABELAS_FORA_DA_API: readonly string[] = [
   'dspd_bm.ctl_toque_leitura',
   // Pedido 113 (K-600 L2, M2.1): o setor da pessoa é dado pessoal (pseudônimo + centro de custo); sem o prefixo `ref_` valendo, o `dspd_api` a leria inteira. Só coletor, `dspd_ref` e o papel da aba.
   'dspd_bm.ref_pessoa_setor',
+  // Pedido 119 (K-898 L4, data-model §13.2): regras de categoria de investimento da aba Capacidade; o `dspd_api` não as lê (só coletor, `dspd_ref` e o papel da aba).
+  'dspd_bm.ref_capacidade_categoria',
 ];
 
 /**

@@ -106,6 +106,8 @@ GRANT SELECT ON dspd_bm.ref_apontamento_subgrupo TO dspd_coletor;
 
 GRANT SELECT ON dspd_bm.ref_apontamento_termo TO dspd_coletor;
 
+GRANT SELECT ON dspd_bm.ref_capacidade_categoria TO dspd_coletor;
+
 GRANT SELECT ON dspd_bm.ref_coluna TO dspd_coletor;
 
 GRANT SELECT ON dspd_bm.ref_dominio TO dspd_coletor;
@@ -194,6 +196,8 @@ GRANT SELECT, INSERT ON dspd_bm.ref_apontamento_subgrupo TO dspd_ref;
 
 GRANT SELECT, INSERT ON dspd_bm.ref_apontamento_termo TO dspd_ref;
 
+GRANT SELECT, INSERT ON dspd_bm.ref_capacidade_categoria TO dspd_ref;
+
 GRANT SELECT, INSERT ON dspd_bm.ref_coluna TO dspd_ref;
 
 GRANT SELECT, INSERT ON dspd_bm.ref_dominio TO dspd_ref;
@@ -225,6 +229,8 @@ GRANT UPDATE (vigente_ate) ON dspd_bm.ref_apontamento_regra_tipo TO dspd_ref;
 GRANT UPDATE (vigente_ate) ON dspd_bm.ref_apontamento_subgrupo TO dspd_ref;
 
 GRANT UPDATE (vigente_ate) ON dspd_bm.ref_apontamento_termo TO dspd_ref;
+
+GRANT UPDATE (vigente_ate) ON dspd_bm.ref_capacidade_categoria TO dspd_ref;
 
 GRANT UPDATE (vigente_ate) ON dspd_bm.ref_coluna TO dspd_ref;
 
