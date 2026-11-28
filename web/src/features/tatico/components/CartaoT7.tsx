@@ -16,6 +16,7 @@ import { rotulosDeProjetos } from '../rotuloProjeto'
 import { propsCartao } from '@/features/painel/propsCartao'
 
 /** `projetoId` da linha das frentes sem projeto (docs/architecture/118-varredura-de-sentido.md). */
+const PROJETO_NAO_IDENTIFICADO = 'Projeto não identificado'
 const SEM_PROJETO = '-'
 const ehSemProjeto = (p: { projetoId: string; projeto: string }) =>
   p.projetoId === SEM_PROJETO || p.projeto === 'Sem projeto'
@@ -44,16 +45,22 @@ export function CartaoT7({ filtros }: { filtros: FiltrosFluxo }) {
   const rotulo = rotulosDeProjetos(projetos)
   // Uma coluna por projeto (não por título): dois projetos de mesmo título ficam em colunas distintas,
   // desambiguadas pelo rótulo. A frente acha a coluna pelo projetoId; sem ele (campo opcional), pelo título.
-  const colunasProjetos = projetos.map(rotulo)
+  // Com id desconhecido ou sem id e sem título conhecido, a frente não vai a um projeto sem relação:
+  // cai na coluna "Projeto não identificado", criada só quando há frente assim.
   const colunaDe = (i: { projeto: string; projetoId?: string | undefined }) => {
     const porId =
       i.projetoId === undefined ? -1 : projetos.findIndex((p) => p.projetoId === i.projetoId)
-    return porId >= 0
-      ? porId
-      : Math.max(
-          0,
-          projetos.findIndex((p) => p.projeto === i.projeto),
-        )
+    return porId >= 0 ? porId : projetos.findIndex((p) => p.projeto === i.projeto)
+  }
+  const haNaoIdentificada = idades.some((i) => colunaDe(i) < 0)
+  const colunasProjetos = [
+    ...projetos.map(rotulo),
+    ...(haNaoIdentificada ? [PROJETO_NAO_IDENTIFICADO] : []),
+  ]
+  // Mesmo rótulo no gráfico e na tabela (ex.: "Alfa (p1)").
+  const colunaOuUltima = (i: { projeto: string; projetoId?: string | undefined }) => {
+    const c = colunaDe(i)
+    return c >= 0 ? c : projetos.length
   }
   return (
     <CartaoMetrica
@@ -114,7 +121,7 @@ export function CartaoT7({ filtros }: { filtros: FiltrosFluxo }) {
               pontos={idades.map((i) => ({
                 id: i.cardId,
                 rotulo: i.titulo,
-                x: colunaDe(i),
+                x: colunaOuUltima(i),
                 y: i.idadeDiasUteis,
                 forma:
                   i.situacao === 'acima-p95'
@@ -166,7 +173,7 @@ export function CartaoT7({ filtros }: { filtros: FiltrosFluxo }) {
             ]}
             linhas={idades.map((i) => ({
               frente: i.titulo,
-              projeto: i.projeto,
+              projeto: colunasProjetos[colunaOuUltima(i)] ?? i.projeto,
               idade: celula(fmtDiasUteis(i.idadeDiasUteis, 0), i.idadeDiasUteis),
             }))}
             vazio="Nenhuma frente aberta."
