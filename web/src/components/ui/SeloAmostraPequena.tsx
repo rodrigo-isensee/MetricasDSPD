@@ -15,8 +15,10 @@ type ChaveSelo = keyof typeof UNIDADES
 export type UnidadeSelo = ChaveSelo | (string & {})
 
 interface Props {
-  /** Quantos entraram (vem do servidor). */
-  n: number
+  /** Quantos entraram (vem do servidor). Sem `texto`, é obrigatório. */
+  n?: number
+  /** Texto próprio antes da frase final, no lugar de "Amostra pequena: <n> <unidade>." (ex.: a série mensal, com um n por mês). */
+  texto?: string
   /** O que se conta: a `base.unidade` do cartão (K-826); sem ela, "item(ns)". As chaves antigas seguem aceitas. */
   unidade?: UnidadeSelo | undefined
   /** Frase final do selo; o padrão é "Use com cuidado." O T2 diz o efeito na porcentagem. */
@@ -38,8 +40,14 @@ function textoDaContagem(n: number, unidade: UnidadeSelo | undefined): string {
  * Não diz "mínimo de 20 itens". Quem decide se a amostra é pequena é o servidor; este componente só mostra o
  * aviso quando o chamador o renderiza.
  */
-export function SeloAmostraPequena({ n, unidade, efeito = 'Use com cuidado.', className }: Props) {
-  const texto = textoDaContagem(n, unidade)
+export function SeloAmostraPequena({
+  n,
+  texto: textoProprio,
+  unidade,
+  efeito = 'Use com cuidado.',
+  className,
+}: Props) {
+  const texto = textoProprio ?? `Amostra pequena: ${textoDaContagem(n ?? 0, unidade)}.`
   return (
     <p
       className={clsx(
@@ -50,7 +58,7 @@ export function SeloAmostraPequena({ n, unidade, efeito = 'Use com cuidado.', cl
     >
       <Icone nome="alerta" className="size-3.5" />
       <span>
-        Amostra pequena: {texto}. {efeito}
+        {texto} {efeito}
       </span>
     </p>
   )
