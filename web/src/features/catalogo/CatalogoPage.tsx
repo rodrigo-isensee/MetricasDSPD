@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router'
-import { TabelaDados } from '@/components/ui'
+import { TabelaDados, celula } from '@/components/ui'
 import { fmtInteiro } from '@/lib/formatar'
 import { useMediaQuery } from '@/lib/useMediaQuery'
 import { linhasDoCatalogo } from './linhas'
@@ -157,25 +157,28 @@ export function SecaoCatalogo() {
           codigo="catalogo"
           legenda="Catálogo de métricas: código, nome, pergunta, painel, grupo, fonte, granularidade e situação dos dados (real ou sem dado real)"
           colunas={[
-            { chave: 'c', titulo: 'Código' },
-            { chave: 'n', titulo: 'Métrica' },
-            { chave: 'q', titulo: 'Pergunta' },
-            { chave: 'p', titulo: 'Painel' },
-            { chave: 'g', titulo: 'Grupo' },
-            { chave: 'f', titulo: 'Fonte' },
-            { chave: 'gr', titulo: 'Granularidade' },
-            { chave: 's', titulo: 'Dados' },
+            { chave: 'c', titulo: 'Código', ordenar: 'texto' },
+            { chave: 'n', titulo: 'Métrica', ordenar: 'texto' },
+            { chave: 'q', titulo: 'Pergunta', ordenar: 'texto' },
+            { chave: 'p', titulo: 'Painel', ordenar: 'texto' },
+            { chave: 'g', titulo: 'Grupo', ordenar: 'texto' },
+            { chave: 'f', titulo: 'Fonte', ordenar: 'texto' },
+            { chave: 'gr', titulo: 'Granularidade', ordenar: 'texto' },
+            { chave: 's', titulo: 'Dados', ordenar: 'texto' },
             { chave: 'a', titulo: 'Abrir' },
           ]}
           linhas={linhas.map((l) => ({
             c: l.codigo,
-            n: l.anotacao ? (
-              <>
-                {l.nome}
-                <span className="block text-xs text-texto-2">{l.anotacao}</span>
-              </>
-            ) : (
-              l.nome
+            n: celula(
+              l.anotacao ? (
+                <>
+                  {l.nome}
+                  <span className="block text-xs text-texto-2">{l.anotacao}</span>
+                </>
+              ) : (
+                l.nome
+              ),
+              l.nome,
             ),
             q: l.pergunta,
             p: l.painelRotulo,

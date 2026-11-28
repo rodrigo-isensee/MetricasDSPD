@@ -5,7 +5,7 @@ import {
   type MetricaId,
   type VersaoCriterio,
 } from '@metricas-dspd/contratos'
-import { Icone, LIMITE_LINHAS, TabelaDados } from '@/components/ui'
+import { Icone, TabelaDados, celula } from '@/components/ui'
 import { useCriterios } from '@/data'
 import { fmtData } from '@/lib/formatar'
 import { SecaoDados } from './SecaoDados'
@@ -37,18 +37,17 @@ export function MudancasCriterio({ dominio }: { dominio: FonteDaAba }) {
       )}
       {q.data && (
         <TabelaDados
-          limite={LIMITE_LINHAS}
           unidade="mudanças"
           codigo={`CRITERIOS-${dominio}`}
           legenda="Mudanças de critério: data, descrição e métricas afetadas"
           vazio="Nenhuma mudança de critério registrada para esta fonte."
           colunas={[
-            { chave: 'data', titulo: 'Data' },
-            { chave: 'descricao', titulo: 'Descrição' },
-            { chave: 'afeta', titulo: 'Métricas afetadas' },
+            { chave: 'data', titulo: 'Data', ordenar: 'data' },
+            { chave: 'descricao', titulo: 'Descrição', ordenar: 'texto' },
+            { chave: 'afeta', titulo: 'Métricas afetadas', ordenar: 'texto' },
           ]}
           linhas={linhas.map(({ c, afeta }) => ({
-            data: fmtData(c.data),
+            data: celula(fmtData(c.data), c.data),
             descricao: c.descricao,
             afeta: afeta.map((m) => m.replace('_', '-')).join(', '),
           }))}

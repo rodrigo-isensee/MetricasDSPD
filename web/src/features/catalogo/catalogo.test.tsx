@@ -153,16 +153,16 @@ describe('Catálogo de métricas (seção da Ajuda; /metricas continua abrindo)'
     expect(within(tabela).getByRole('row', { name: /^PV1 / })).toHaveTextContent(
       'Pesquisa de percepção',
     )
-    await u.selectOptions(screen.getByLabelText('Grupo'), 'Complementar')
+    await u.selectOptions(screen.getByLabelText('Grupo', { selector: 'select' }), 'Complementar')
     expect(screen.getByTestId('contagem-catalogo')).toHaveTextContent(
       `${complementares} de ${total} linhas`,
     )
-    const opcoes = within(screen.getByLabelText('Painel'))
+    const opcoes = within(screen.getByLabelText('Painel', { selector: 'select' }))
       .getAllByRole('option')
       .map((o) => o.textContent)
     expect(opcoes).toContain('Operacional · Sustentação')
     expect(opcoes).not.toContain('Sustentação')
-    await u.selectOptions(screen.getByLabelText('Painel'), 'sustentacao')
+    await u.selectOptions(screen.getByLabelText('Painel', { selector: 'select' }), 'sustentacao')
     expect(screen.getByTestId('contagem-catalogo')).toHaveTextContent(
       `${sustentacao} de ${total} linhas`,
     )
@@ -190,6 +190,22 @@ describe('Catálogo de métricas (seção da Ajuda; /metricas continua abrindo)'
     await u.click(await screen.findByRole('button', { name: 'Restaurar' }))
     await roteador.navigate('/estrategico')
     expect(await screen.findByTestId('metrica-E4')).toBeInTheDocument()
+  })
+})
+
+describe('K-652 L4e: ordenar o catálogo (CA-4)', () => {
+  it('Código ordena crescente e a coluna Abrir não ordena', async () => {
+    renderizarApp('/ajuda')
+    await screen.findByRole('heading', { level: 2, name: 'Catálogo de métricas' })
+    const t = await screen.findByRole('table', { name: /^Catálogo de métricas:/ })
+    await userEvent.click(await within(t).findByRole('button', { name: /Ordenar por Código/ }))
+    await waitFor(() =>
+      expect(within(t).getByRole('columnheader', { name: /Código/ })).toHaveAttribute(
+        'aria-sort',
+        'ascending',
+      ),
+    )
+    expect(within(t).queryByRole('button', { name: /Ordenar por Abrir/ })).not.toBeInTheDocument()
   })
 })
 
@@ -256,7 +272,7 @@ describe('Busca no catálogo e cartões no celular (F6b)', () => {
     const u = userEvent.setup()
     renderizarApp('/ajuda')
     await screen.findByRole('heading', { level: 2, name: 'Catálogo de métricas' })
-    await u.selectOptions(screen.getByLabelText('Painel'), 'sustentacao')
+    await u.selectOptions(screen.getByLabelText('Painel', { selector: 'select' }), 'sustentacao')
     await u.type(screen.getByRole('searchbox', BUSCA), 'tempo')
     const esperadas = LINHAS.filter(
       (l) => l.painel === 'sustentacao' && /tempo/i.test(`${l.nome} ${l.pergunta}`),
@@ -271,16 +287,16 @@ describe('Busca no catálogo e cartões no celular (F6b)', () => {
     const u = userEvent.setup()
     renderizarApp('/ajuda')
     await screen.findByRole('heading', { level: 2, name: 'Catálogo de métricas' })
-    await u.selectOptions(screen.getByLabelText('Painel'), 'sustentacao')
-    await u.selectOptions(screen.getByLabelText('Grupo'), 'Núcleo')
+    await u.selectOptions(screen.getByLabelText('Painel', { selector: 'select' }), 'sustentacao')
+    await u.selectOptions(screen.getByLabelText('Grupo', { selector: 'select' }), 'Núcleo')
     await u.type(screen.getByRole('searchbox', BUSCA), 'zzzxyz')
     expect(screen.getByTestId('catalogo-vazio')).toHaveTextContent(
       'Nenhuma métrica encontrada para "zzzxyz"',
     )
     expect(screen.queryByRole('table', { name: /^Catálogo de métricas:/ })).not.toBeInTheDocument()
     await u.click(screen.getByRole('button', { name: 'Limpar busca e filtros' }))
-    expect(screen.getByLabelText('Painel')).toHaveValue('todos')
-    expect(screen.getByLabelText('Grupo')).toHaveValue('Todos')
+    expect(screen.getByLabelText('Painel', { selector: 'select' })).toHaveValue('todos')
+    expect(screen.getByLabelText('Grupo', { selector: 'select' })).toHaveValue('Todos')
     expect(screen.getByRole('searchbox', BUSCA)).toHaveValue('')
     expect(screen.getByRole('searchbox', BUSCA)).toHaveFocus()
     expect(screen.getByTestId('contagem-catalogo')).toHaveTextContent(`${total} de ${total} linhas`)
@@ -324,8 +340,8 @@ describe('Filtros que zeram a lista (F6b)', () => {
       const u = userEvent.setup()
       renderizar('/ajuda')
       await screen.findByRole('heading', { level: 2, name: 'Catálogo de métricas' })
-      await u.selectOptions(screen.getByLabelText('Painel'), 'sustentacao')
-      await u.selectOptions(screen.getByLabelText('Grupo'), 'Complementar')
+      await u.selectOptions(screen.getByLabelText('Painel', { selector: 'select' }), 'sustentacao')
+      await u.selectOptions(screen.getByLabelText('Grupo', { selector: 'select' }), 'Complementar')
       expect(screen.getByRole('searchbox', { name: 'Buscar por nome ou pergunta' })).toHaveValue('')
       expect(screen.getByTestId('catalogo-vazio')).toHaveTextContent(
         'Nenhuma métrica encontrada com estes filtros.',
