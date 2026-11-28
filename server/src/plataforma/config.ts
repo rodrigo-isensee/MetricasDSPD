@@ -63,6 +63,9 @@ const esquemaApi = z.object({
   // NÃO usa `vazioIndefinido`: valor vazio ou diferente de 0 e 1 recusa a partida (CA-AP-4); ausente = desligado.
   PG_APONTAMENTO_URL: vazioIndefinido(urlPg.optional()),
   APONTAMENTO_NOMES: z.enum(['0', '1']).default('0'),
+  // Tela Regularidade do apontamento (pedido 113, ADR 0020 R10-8): lida só na partida, no molde do `APONTAMENTO_NOMES` (valor vazio ou fora de 0 e 1 recusa a
+  // partida; ausente = desligado). Desligada, `GET /api/apontamento/regularidade` responde 404 sem corpo. Produção: '0' literal até o dono decidir ligar.
+  REGULARIDADE_APONTAMENTO: z.enum(['0', '1']).default('0'),
   APONTAMENTO_REDE_LOCAL: vazioIndefinido(z.string().regex(IPV4_PRIVADO, 'um IPv4 privado específico').optional()),
   APONTAMENTO_PUBLICACAO_LOOPBACK: vazioIndefinido(z.literal('1').optional()),
   // P-110-27: nomes DNS oficiais aceitos no `Host` e no `Origin` da aba (comparação exata); não afeta `escutaSegura`. Vazia ou ausente = só os locais.

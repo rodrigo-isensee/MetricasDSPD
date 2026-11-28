@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { ESLint } from 'eslint';
 import { describe, expect, it } from 'vitest';
+import { regularidadeLigada } from '../src/entradas/interruptores.js';
 import { carregarConfigApi } from '../src/plataforma/config.js';
 
 // Pedido 059, B4 (ADR 0020 revisão 4, R4-5; CA-AP-4): interruptor `APONTAMENTO_NOMES` e guarda de partida, mais os testes estáticos sobre os arquivos de
@@ -203,5 +204,41 @@ describe('P-110-36: APONTAMENTO_REDE_INTERNA e APONTAMENTO_PROXIES (R8-1)', () =
   });
   it('desligado, as listas são aceitas e sem efeito', () => {
     expect(cfg({ APONTAMENTO_NOMES: '0', ...REDE }).APONTAMENTO_NOMES).toBe('0');
+  });
+});
+
+describe('REGULARIDADE_APONTAMENTO (padrão desligado; pedido 113, R10-8)', () => {
+  it('ausente = desligado; 0 e 1 são aceitos', () => {
+    expect(cfg({}).REGULARIDADE_APONTAMENTO).toBe('0');
+    expect(cfg({ REGULARIDADE_APONTAMENTO: '0' }).REGULARIDADE_APONTAMENTO).toBe('0');
+    expect(cfg({ REGULARIDADE_APONTAMENTO: '1' }).REGULARIDADE_APONTAMENTO).toBe('1');
+  });
+  for (const valor of ['talvez', '', 'true', 'sim', '2'])
+    it(`valor inválido recusa a partida e cita só o nome da variável: "${valor}"`, () => {
+      const msg = recusa({ REGULARIDADE_APONTAMENTO: valor });
+      expect(msg).toContain('REGULARIDADE_APONTAMENTO');
+      expect(msg).not.toContain('SENHA-SECRETA-059');
+    });
+  it('é independente do interruptor de nome: ligar a regularidade não liga o nome real', () => {
+    const c = cfg({ REGULARIDADE_APONTAMENTO: '1' });
+    expect(c.APONTAMENTO_NOMES).toBe('0');
+  });
+});
+
+describe('REGULARIDADE_APONTAMENTO: só o valor 1 liga a rota (A3 do review, R10-8)', () => {
+  it('a leitura da entrada api: só "1" liga; 0, vazio, ausente, true, sim e qualquer outro valor deixam desligada', () => {
+    expect(regularidadeLigada('1')).toBe(true);
+    for (const v of ['0', '', undefined, 'true', 'sim', 'TRUE', ' 1', '1 ', '01', '2', 'on']) expect(regularidadeLigada(v), String(v)).toBe(false);
+  });
+  it('pela configuração, ponta a ponta: só 1 chega ligado; ausente fica 0 e os demais valores recusam a partida', () => {
+    expect(regularidadeLigada(cfg({ REGULARIDADE_APONTAMENTO: '1' }).REGULARIDADE_APONTAMENTO)).toBe(true);
+    expect(regularidadeLigada(cfg({ REGULARIDADE_APONTAMENTO: '0' }).REGULARIDADE_APONTAMENTO)).toBe(false);
+    expect(regularidadeLigada(cfg({}).REGULARIDADE_APONTAMENTO)).toBe(false);
+    for (const v of ['', 'true', 'sim', '2']) expect(recusa({ REGULARIDADE_APONTAMENTO: v }), v).toContain('REGULARIDADE_APONTAMENTO');
+  });
+  it('a entrada api usa a função testada, sem comparação própria', () => {
+    const fonte = readFileSync(fileURLToPath(new URL('../src/entradas/api.ts', import.meta.url)), 'utf8');
+    expect(fonte).toContain('regularidade: regularidadeLigada(cfg.REGULARIDADE_APONTAMENTO)');
+    expect(fonte).not.toMatch(/REGULARIDADE_APONTAMENTO\s*[!=]==/);
   });
 });

@@ -121,7 +121,7 @@ export async function carregarReferencia(db: Consultavel, S: Esquemas): Promise<
   };
 }
 
-type LinhaStaging = { stg_sk: string; id_origem: string; payload: Record<string, unknown>; excluido_detectado: boolean; coletado_em: Date };
+type LinhaStaging = { stg_sk: string; id_origem: string; payload: Record<string, unknown>; excluido_detectado: boolean; fora_do_recorte: boolean; coletado_em: Date };
 type VersaoAtual = Record<string, unknown> & { card_id: string; vigente_de: Date; responsaveis: string[] | null };
 
 /** Insere em lote (`INSERT ... VALUES`, parâmetros sempre posicionais). Devolve as linhas realmente inseridas. */
@@ -222,7 +222,7 @@ async function projetarLote(
   acc: ResultadoProjecao, ctx: ContextoFato,
 ): Promise<void> {
   const stg = await linhas<LinhaStaging>(db,
-    `SELECT DISTINCT ON (id_origem) stg_sk, id_origem, payload, excluido_detectado, coletado_em FROM ${S.bm}.stg_card
+    `SELECT DISTINCT ON (id_origem) stg_sk, id_origem, payload, excluido_detectado, fora_do_recorte, coletado_em FROM ${S.bm}.stg_card
       WHERE id_origem = ANY($1::text[]) ORDER BY id_origem, stg_sk DESC`, [ids]);
   // K-567 (A2): a cadeia de marcas de cada card (só marca e instante, sem payload), para os eventos de exclusão e de volta
   const cadeia = new Map<string, { excluidoDetectado: boolean; coletadoEm: Date }[]>();
@@ -251,7 +251,7 @@ async function projetarLote(
   for (const l of stg) {
     acc.cards += 1;
     const entrada: EntradaCard = {
-      id: l.id_origem, card: l.payload, coletadoEm: new Date(l.coletado_em), excluidoDetectado: l.excluido_detectado, cadeiaDeMarcas: cadeia.get(l.id_origem) ?? [],
+      id: l.id_origem, card: l.payload, coletadoEm: new Date(l.coletado_em), excluidoDetectado: l.excluido_detectado, foraDoRecorte: l.fora_do_recorte, cadeiaDeMarcas: cadeia.get(l.id_origem) ?? [],
       transicoes: transicoesDoStaging(revDe.get(l.id_origem) ?? [], acc.transicoes), tipoDoPai: (id) => tiposDosPais.get(id),
     };
     const p = projetarCard(entrada, ref);
@@ -308,7 +308,7 @@ async function projetarLote(
   // dim_card: projeção, refeita por card (a história fica no staging e em dim_card_versao); `responsaveis` nunca vem do staging
   await db.query(`DELETE FROM ${S.bm}.dim_card WHERE card_id = ANY($1::text[])`, [ok]);
   const COLUNAS_DIM = ['card_id', 'tipo', 'card_pai', 'criado_em', 'comprometido_em', 'iniciado_em', 'saiu_backlog_em', 'concluido_em', 'arquivado_em', 'motivo_descarte', 'titulo',
-    'granularidade', 'equipe', 'quadro_id', 'coluna_atual_id', 'excluido_em', 'data_acordada', 'classe_servico', 'fase_deteccao', 'etapa_deteccao', 'origem_bug', 'severidade', 'tamanho_declarado', ...COLUNAS_LISTA] as const;
+    'granularidade', 'equipe', 'quadro_id', 'coluna_atual_id', 'excluido_em', 'fora_do_recorte', 'data_acordada', 'classe_servico', 'fase_deteccao', 'etapa_deteccao', 'origem_bug', 'severidade', 'tamanho_declarado', ...COLUNAS_LISTA] as const;
   await inserir(db, `${S.bm}.dim_card`, [...COLUNAS_DIM, 'responsaveis', 'coletado_em', 'atualizado_por_coleta_id'],
     projetados.map(({ p }) => [...COLUNAS_DIM.map((c) => (p.dim as unknown as Record<string, Valor>)[c] ?? null), respDe(p.dim.card_id), inicio, coletaId]), '');
   // 105 (O22, B7b, R6-6): o DELETE + INSERT acima zera o primeiro toque; ele se refaz da staging e do controle do toque, sem chamar a API

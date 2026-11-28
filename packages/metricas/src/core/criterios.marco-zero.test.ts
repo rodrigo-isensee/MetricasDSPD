@@ -7,9 +7,19 @@ const {
   MARCO_ZERO_CRITERIO,
   VERSAO_CRITERIO_T15_TAMANHO_SPRINT,
   VERSAO_CRITERIO_O22_PRIMEIRO_TOQUE,
-  marcacoesNoPeriodo,
-  criteriosDe,
+  VERSAO_CRITERIO_BM_FORA_DO_RECORTE,
 } = real
+
+// A versão do "fora do recorte" do BusinessMap (25/11, afeta toda métrica do BusinessMap) tem o seu próprio teste (criterios.fora-do-recorte.test.ts);
+// aqui, onde a pergunta é só a regra do marco, ela fica fora das listas.
+const semForaDoRecorte = <T extends { id: string }>(l: T[]): T[] =>
+  l.filter((m) => m.id !== VERSAO_CRITERIO_BM_FORA_DO_RECORTE.id)
+const marcacoesNoPeriodo = (...a: Parameters<typeof real.marcacoesNoPeriodo>) =>
+  semForaDoRecorte(real.marcacoesNoPeriodo(...a))
+const criteriosDe = (...a: Parameters<typeof real.criteriosDe>) => {
+  const c = real.criteriosDe(...a)
+  return { serie: semForaDoRecorte(c.serie), janela: semForaDoRecorte(c.janela) }
+}
 
 const v = (id: string, data: string): VersaoCriterio => ({
   id,

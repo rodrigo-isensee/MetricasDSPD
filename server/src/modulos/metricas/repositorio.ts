@@ -72,14 +72,14 @@ export type LinhaToque = { card_id: string; toque_situacao: string; primeiro_toq
 export const lerToques = async (db: Consultavel, S: Esquemas = esquemasDoAmbiente()): Promise<LinhaToque[]> =>
   (await db.query<LinhaToque>(
     `SELECT card_id, toque_situacao, primeiro_toque_em FROM ${S.bm}.dim_card
-      WHERE toque_situacao IN ('com_toque', 'sem_toque') ORDER BY card_id`)).rows;
+      WHERE ${CORTE_CARDS} AND toque_situacao IN ('com_toque', 'sem_toque') ORDER BY card_id`)).rows;
 
 /** O22 (P2 = A): os cards fora da conta por leitura incompleta ou autor ainda não disponível (só situação; nenhuma coluna de pessoa). */
 export type LinhaToqueFora = { card_id: string; toque_situacao: 'leitura_incompleta' | 'autor_pendente' };
 export const lerToquesForaDoCalculo = async (db: Consultavel, S: Esquemas = esquemasDoAmbiente()): Promise<LinhaToqueFora[]> =>
   (await db.query<LinhaToqueFora>(
     `SELECT card_id, toque_situacao FROM ${S.bm}.dim_card
-      WHERE toque_situacao IN ('leitura_incompleta', 'autor_pendente') ORDER BY card_id`)).rows;
+      WHERE ${CORTE_CARDS} AND toque_situacao IN ('leitura_incompleta', 'autor_pendente') ORDER BY card_id`)).rows;
 export const toqueForaDeLinhas = (linhas: readonly LinhaToqueFora[]): Record<string, 'leitura_incompleta' | 'autor_pendente'> =>
   Object.fromEntries(linhas.map((l) => [l.card_id, l.toque_situacao]));
 
@@ -104,7 +104,9 @@ export const lerSprints = async (db: Consultavel, S: Esquemas = esquemasDoAmbien
 export const lerSprintFilhos = async (db: Consultavel, S: Esquemas = esquemasDoAmbiente()): Promise<LinhaSprintFilho[]> =>
   (await db.query<LinhaSprintFilho>(
     `SELECT f.sprint_id, f.filho_id FROM ${S.bm}.fato_sprint_filho f JOIN ${S.bm}.dim_sprint s ON s.sprint_id = f.sprint_id
-      WHERE NOT s.descartada ORDER BY f.sprint_id, f.filho_id`)).rows;
+      WHERE NOT s.descartada
+        AND f.filho_id IN (SELECT card_id FROM ${S.bm}.dim_card WHERE ${CORTE_CARDS})
+      ORDER BY f.sprint_id, f.filho_id`)).rows;
 
 /**
  * Pedido 110, L6 (Q-10 refeita, Q-16): o histórico do prazo (`data_acordada`) dos cards de projeto, uma linha por versão de `dim_card_versao` (`vigente_de` e o prazo
@@ -117,7 +119,8 @@ export const lerPrazosDosProjetos = async (db: Consultavel, S: Esquemas = esquem
     `SELECT v.card_id, (extract(epoch FROM v.vigente_de) * 1000)::float8 AS vigente_de, to_char(v.data_acordada, 'YYYY-MM-DD') AS data_acordada
        FROM ${S.bm}.dim_card_versao v
        JOIN ${S.bm}.dim_card c ON c.card_id = v.card_id
-      WHERE c.granularidade = 'projeto'`)).rows;
+      WHERE c.granularidade = 'projeto'
+        AND v.card_id IN (SELECT card_id FROM ${S.bm}.dim_card WHERE ${CORTE_CARDS})`)).rows;
 
 /**
  * Pedido 110 (L7, Q-12): os vínculos `predecessor` de `fato_vinculo` para o T13. Só ids, o booleano `outro_quadro` (nulo = quadro do relacionado desconhecido) e instantes: nenhum

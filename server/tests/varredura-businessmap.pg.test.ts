@@ -10,11 +10,30 @@ import { montarEsquemas, prefixoDeTeste, type Esquemas } from '../src/plataforma
 import { migrar } from '../src/plataforma/db/migrar.js';
 import { criarClienteHttp } from '../src/plataforma/http.js';
 import { subirServidorBm, type Cartao, type ServidorBm } from './businessmap-coleta-duble.js';
-import { novaColeta, poolDe, S, url } from './pg/ctx.js';
+import { novaColeta, poolDe, url } from './pg/ctx.js';
 
 // F5 do plano 052 (K-530) contra o PostgreSQL local: a varredura marca excluído por NOVA versão de stg_card (nunca UPDATE nem DELETE), a reconciliação
 // vai a ctl_reconciliacao com os papéis certos (coletor insere, api só lê, ninguém altera). O BusinessMap é o servidor falso. O test:pg real roda só no CI.
 const d = describe.skipIf(!url);
+
+// K-567 L3b: o 29a (quadro retirado) olha todos os cards gravados fora da lista. Num conjunto de schemas compartilhado ele marcaria os cards dos outros
+// arquivos; por isso este arquivo roda no próprio conjunto de schemas (migrado aqui e removido ao final).
+let S: Esquemas = montarEsquemas('');
+const proprios: Esquemas[] = [];
+async function novoConjunto(): Promise<Esquemas> {
+  const p = prefixoDeTeste();
+  await migrar(url!, { prefixo: p });
+  const E = montarEsquemas(p);
+  proprios.push(E);
+  return E;
+}
+beforeAll(async () => { if (url) S = await novoConjunto(); });
+afterAll(async () => {
+  if (!url) return;
+  const db = poolDe();
+  for (const E of proprios) for (const s of [E.bm, E.ac, E.core]) await db.query(`DROP SCHEMA IF EXISTS ${s} CASCADE`);
+  await db.end();
+});
 const Q = 800_000_000 + Math.floor(Math.random() * 90_000_000); // quadro só deste arquivo e desta execução: a base lida é a dele
 const AGORA = new Date('2026-11-22T12:00:00Z');
 const ids = Array.from({ length: 10 }, (_, i) => Q * 10 + i + 1);
@@ -173,6 +192,88 @@ d('K-234 Lote 2b: varredura e toque como base do controle de mudança (PostgreSQ
       // quadros e lista sem base de sucesso com a chave aqui: só o endereço é comparado
       expect(r?.chaves.includes('host_sha256') ?? false).toBe(recusa);
     }
+  });
+});
+
+// K-567 L3b (6a e 29a) contra o PostgreSQL: marca por versão nova (nunca UPDATE nem DELETE), conferência por card_ids, quadro retirado sem a guarda de massa.
+d('K-567 L3b: card movido (6a), quadro retirado (29a) e volta ao recorte (PostgreSQL)', () => {
+  const Q1 = 810_000_001, Q2 = 810_000_002, Q3 = 810_000_003;
+  const B = 700_000_000 + Math.floor(Math.random() * 90_000_000);
+  const ids = Array.from({ length: 10 }, (_, i) => B + i + 1);
+  const [R1, R2, RX, RF] = [B + 101, B + 102, B + 103, B + 104]; // retirados do quadro Q3: dois sem marca, um excluído, um já fora do recorte
+  let E: Esquemas, db: pg.Pool, coleta = 0;
+  const servidores: ServidorBm[] = [];
+  const cartao = (id: number, extra: Cartao = {}): Cartao => ({ card_id: id, ...extra });
+  const grava = (id: number, quadro: number, marca: { excluido?: boolean; fora?: boolean } = {}, titulo = 'x') =>
+    gravarStgCard(db, { idOrigem: String(id), card: { card_id: id, title: titulo }, coletaId: coleta, agora: new Date('2026-11-01T00:00:00Z'), quadroId: String(quadro), arquivado: false, excluidoDetectado: marca.excluido === true, foraDoRecorte: marca.fora === true }, E);
+  const versoes = async (id: number): Promise<{ quadro_id: string; excluido_detectado: boolean; fora_do_recorte: boolean; anterior_sk: string | null; stg_sk: string }[]> =>
+    (await db.query(`SELECT quadro_id, excluido_detectado, fora_do_recorte, anterior_sk, stg_sk FROM ${E.bm}.stg_card WHERE id_origem = $1 ORDER BY stg_sk`, [String(id)])).rows;
+  const total = async (): Promise<number> => Number((await db.query<{ n: string }>(`SELECT count(*) AS n FROM ${E.bm}.stg_card`)).rows[0]!.n);
+  const executar = async (cards: Record<string, Cartao[]>) => {
+    const s = await subirServidorBm({ cards, porPagina: 100, users: {}, status: {}, corpos: {} });
+    servidores.push(s);
+    const cliente = criarClienteHttp({ urlBase: s.url, apikey: 'chave-k567-de-teste-0123456789', limitePorMinuto: 1000, timeoutMs: 2000 }, { dormir: () => Promise.resolve() });
+    return varrerPresenca({ cliente, pool: db, S: E, quadros: [Q1], hostBase: 'bm.exemplo.test', agora: () => AGORA });
+  };
+  beforeAll(async () => {
+    db = poolDe();
+    E = await novoConjunto();
+    coleta = Number((await db.query<{ coleta_id: string }>(`INSERT INTO ${E.bm}.ctl_coleta (tarefa, iniciado_em, status, versao_coletor) VALUES ('reconciliacao', now(), 'em_andamento', 'teste') RETURNING coleta_id`)).rows[0]!.coleta_id);
+    for (const id of ids) await grava(id, Q1);
+    await grava(R1, Q3); await grava(R2, Q3); await grava(RX, Q3, { excluido: true }); await grava(RF, Q3, { fora: true });
+  });
+  afterEach(async () => { for (const s of servidores.splice(0)) await s.fechar(); });
+  afterAll(async () => { await db.end(); });
+
+  it('A2: resposta da conferência fora do formato não grava nada (nem a marca do quadro retirado)', async () => {
+    const antes = await total();
+    const r = await executar({ [`${Q1}|active`]: ids.slice(0, 8).map((i) => cartao(i)), 'card_ids|active': [cartao(ids[8]!, { board_id: '99' })] });
+    expect(r.estado).toBe('parcial');
+    expect(r.falhas).toEqual({ conferencia_formato: 1 });
+    expect(await total()).toBe(antes);
+  });
+
+  it('6a e 29a: o movido vira fora do recorte com o quadro novo, o sumido vira excluído, o quadro retirado é marcado; nada é apagado nem sobrescrito', async () => {
+    const r = await executar({
+      [`${Q1}|active`]: ids.slice(0, 8).map((i) => cartao(i)),
+      [`${Q2}|active`]: [cartao(ids[8]!, { board_id: Q2 })],
+    });
+    expect(r.estado).toBe('sucesso');
+    expect(r.excluidos).toMatchObject({ candidatos: 2, marcados: 1, guardaDeMassa: false });
+    expect(r.foraDoRecorte).toMatchObject({ movidos: 1, marcados: 1, quadroRetirado: 2, quadroRetiradoPorQuadro: { [String(Q3)]: 2 } });
+
+    const movido = await versoes(ids[8]!);
+    expect(movido.map((v) => [v.quadro_id, v.excluido_detectado, v.fora_do_recorte])).toEqual([[String(Q1), false, false], [String(Q2), false, true]]);
+    expect(movido[1]!.anterior_sk).toBe(movido[0]!.stg_sk);
+    expect((await versoes(ids[9]!)).map((v) => [v.excluido_detectado, v.fora_do_recorte])).toEqual([[false, false], [true, false]]);
+    expect((await versoes(ids[0]!)).length).toBe(1);
+    for (const id of [R1, R2]) expect((await versoes(id)).map((v) => [v.quadro_id, v.excluido_detectado, v.fora_do_recorte])).toEqual([[String(Q3), false, false], [String(Q3), false, true]]);
+    expect((await versoes(RX)).length).toBe(1); // excluído de quadro retirado fica como está
+    expect((await versoes(RF)).length).toBe(1); // já fora do recorte: nada a marcar
+    const c = (await db.query<{ entidade: string; lidos: number; inseridos: number }>(`SELECT entidade, lidos, inseridos FROM ${E.bm}.ctl_coleta_contagem WHERE coleta_id = $1 AND entidade LIKE 'varredura_%retirado%'`, [r.coletaId])).rows;
+    expect(c).toEqual(expect.arrayContaining([
+      expect.objectContaining({ entidade: 'varredura_quadro_retirado', lidos: 2, inseridos: 2 }),
+      expect.objectContaining({ entidade: `varredura_quadro_retirado_${Q3}`, lidos: 2 }),
+    ]));
+  });
+
+  it('segunda execução: nada duplica (as marcas são a última versão)', async () => {
+    const antes = await total();
+    const r = await executar({ [`${Q1}|active`]: ids.slice(0, 8).map((i) => cartao(i)) });
+    expect(r.estado).toBe('sucesso');
+    expect(r.excluidos).toMatchObject({ candidatos: 0, marcados: 0 });
+    expect(r.foraDoRecorte).toMatchObject({ movidos: 0, quadroRetirado: 0 });
+    expect(await total()).toBe(antes);
+  });
+
+  it('volta pela coleta: o card fora do recorte relido num quadro da lista, com o mesmo conteúdo, ganha versão sem a marca', async () => {
+    const antes = await versoes(ids[8]!);
+    expect(await grava(ids[8]!, Q1)).toBe('inserido');
+    const depois = await versoes(ids[8]!);
+    expect(depois.length).toBe(antes.length + 1);
+    expect(depois.at(-1)).toMatchObject({ quadro_id: String(Q1), excluido_detectado: false, fora_do_recorte: false });
+    expect(depois.at(-1)!.anterior_sk).toBe(antes.at(-1)!.stg_sk);
+    expect(await grava(ids[8]!, Q1)).toBe('ja_existente');
   });
 });
 

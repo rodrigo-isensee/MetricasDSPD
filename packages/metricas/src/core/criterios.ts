@@ -650,6 +650,24 @@ export const VERSAO_CRITERIO_O21_ENTREGA_PARA_ENTREGA: VersaoCriterio = {
   afeta: ['O21'],
 }
 
+/** `afeta` do "fora do recorte" do BusinessMap, derivado do catálogo: toda métrica de fonte BusinessMap (sem lista manual; métrica nova entra sozinha). */
+const METRICAS_DO_FORA_DO_RECORTE_BM: MetricaId[] = METRICA_IDS.filter(
+  (id) => fonteDaMetrica(id) === 'businessmap',
+)
+
+/**
+ * Pedido 113 (K-567 L3b, decisões do dono 6a e 29a): o card movido para um quadro que não é acompanhado, ou de um quadro que deixou de ser
+ * acompanhado, ganha a marca "fora do recorte" na varredura e sai da população de todas as métricas do BusinessMap (antes, o movido
+ * virava "excluído" e contava como descartado). A data é a do merge do grupo 0.20.0 (review A2 do L3b).
+ */
+export const VERSAO_CRITERIO_BM_FORA_DO_RECORTE: VersaoCriterio = {
+  id: 'criterio-2026-11-28-bm-fora-do-recorte',
+  data: '2026-11-28',
+  descricao:
+    'Card movido para um quadro que não é acompanhado, ou de um quadro que deixou de ser acompanhado, passou a sair das métricas (fora do recorte), em vez de contar como excluído; volta se o quadro voltar a ser acompanhado',
+  afeta: METRICAS_DO_FORA_DO_RECORTE_BM,
+}
+
 /**
  * Pedido 113 (E18.480, decisão do dono K-603 = b, 2026-11-27): as barras por natureza do E7 deixam de ter lista própria (Sustentação, Evolução, Projetos, Dívida técnica)
  * e passam às quatro fatias do T3, a mesma classificação do T3 e do E4.
@@ -990,6 +1008,7 @@ export const VERSOES_DA_BIBLIOTECA: readonly VersaoCriterio[] = [
   VERSAO_CRITERIO_MESES_PARCIAIS,
   VERSAO_CRITERIO_ENTREGA_PRIMEIRA_ENTRADA,
   VERSAO_CRITERIO_PROJETO_CONCLUIDO_DO_E1,
+  VERSAO_CRITERIO_BM_FORA_DO_RECORTE,
 ]
 
 /**

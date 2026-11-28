@@ -1,4 +1,4 @@
-import { consultaApontamentoSchema, respostaApontamentoSchema } from '@metricas-dspd/contratos';
+import { consultaApontamentoSchema, consultaRegularidadeSchema, respostaApontamentoSchema, respostaRegularidadeSchema } from '@metricas-dspd/contratos';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import type { ZodTypeProvider } from 'fastify-type-provider-zod';
 import { hasZodFastifySchemaValidationErrors } from 'fastify-type-provider-zod';
@@ -7,6 +7,7 @@ import { esquemasDoAmbiente, type Esquemas } from '../../plataforma/db/esquemas.
 import type { Consultavel } from '../../plataforma/db/pool.js';
 import { nomesAceitos, origemPermitida } from './hosts.js';
 import { clienteNaRedeInterna, type RedeDaAba } from './rede.js';
+import { montarRegularidade } from './regularidade.js';
 import { montarApontamento } from './servico.js';
 
 // Pedido 059 (K-193), ADR 0020 revisão 4, R4-5: rota única `GET /api/apontamento` (docs/api/apontamento.md). Consulta estrita (chave desconhecida = 400),
@@ -20,6 +21,8 @@ export type DepsApontamento = {
   agora: () => Date;
   /** `APONTAMENTO_NOMES` ligado: o rótulo da pessoa é o nome real; desligado, "Pessoa n" (padrão). */
   nomesReais: boolean;
+  /** `REGULARIDADE_APONTAMENTO` (R10-8, lido na partida): desligado (padrão), `GET /api/apontamento/regularidade` responde 404 sem corpo. */
+  regularidade?: boolean;
   /** `APONTAMENTO_REDE_LOCAL`: único endereço privado aceito além do loopback no `Host` e no `Origin`. */
   redeLocal?: string;
   /** `APONTAMENTO_HOSTS`: nomes DNS oficiais do ambiente, aceitos no `Host` e no `Origin` (comparação exata). */
@@ -53,6 +56,17 @@ export const serializadorDaAba = { req: (req: { method?: string; url?: string })
 
 export async function rotasApontamento(app: FastifyInstance, deps: DepsApontamento): Promise<void> {
   const aceitos = nomesAceitos(deps.redeLocal, deps.hosts);
+  /**
+   * P-110-36: lê o socket cru (independente de `trustProxy`); qualquer dúvida oculta o nome. Nenhum endereço vai ao log.
+   * K-449 (A2): rede indefinida só libera o nome sem `hosts` (máquina do dono, loopback/LAN); com hosts e sem rede, o nome some (falha fechada).
+   * Vale igual para a aba e para a regularidade (R10-3: conferência do nome por rede, R8-2).
+   */
+  const nomesDaRequisicao = (req: FastifyRequest): boolean => {
+    const semHosts = deps.hosts === undefined || deps.hosts.length === 0;
+    const nomesReais = deps.nomesReais && (deps.rede === undefined ? semHosts : clienteNaRedeInterna(req.raw.socket.remoteAddress, req.headers['x-forwarded-for'], deps.rede));
+    if (deps.nomesReais && !nomesReais) req.log.info({ codigo: 'nome-oculto-fora-da-rede' }, 'nome da pessoa ocultado: cliente fora da rede interna');
+    return nomesReais;
+  };
   await app.register(async (i) => {
     i.setErrorHandler(tratarErroDaAba);
     // Nada de cache em resposta alguma da aba (CA-AP-7), nem a 421, a 400 ou a 500.
@@ -74,15 +88,33 @@ export async function rotasApontamento(app: FastifyInstance, deps: DepsApontamen
       },
     }, async (req) => {
       try {
-        // P-110-36: lê o socket cru (independente de `trustProxy`); qualquer dúvida oculta o nome. Nenhum endereço vai ao log.
-        // K-449 (A2): rede indefinida só libera o nome sem `hosts` (máquina do dono, loopback/LAN); com hosts e sem rede, o nome some (falha fechada).
-        const semHosts = deps.hosts === undefined || deps.hosts.length === 0;
-        const nomesReais = deps.nomesReais && (deps.rede === undefined ? semHosts : clienteNaRedeInterna(req.raw.socket.remoteAddress, req.headers['x-forwarded-for'], deps.rede));
-        if (deps.nomesReais && !nomesReais) req.log.info({ codigo: 'nome-oculto-fora-da-rede' }, 'nome da pessoa ocultado: cliente fora da rede interna');
+        const nomesReais = nomesDaRequisicao(req);
         return await montarApontamento({ db: deps.db, S: deps.S ?? esquemasDoAmbiente(), agora: deps.agora, nomesReais }, req.query);
       } catch (e) {
         // Só a classe e o SQLSTATE vão ao log: a mensagem do driver pode trazer valor (nome, id) e nunca é repassada.
         req.log.error({ erro: (e as Error).constructor.name, sqlstate: (e as { code?: unknown }).code }, 'falha na consulta da aba Apontamento');
+        throw new AppError('INTERNAL_ERROR', 'Erro interno.', 500);
+      }
+    });
+    // Regularidade do apontamento (pedido 113, ADR 0020 R10-3 e R10-8): rota irmã, no mesmo escopo (mesmo `Host`/`Origin`, `no-store`, erro sem eco e log sem consulta).
+    // Consulta própria e fechada (nenhuma chave aceita); o corpo é uma resposta única com todas as pessoas (55b). Interruptor desligado: 404 sem corpo, antes de validar
+    // a consulta e sem dizer por quê. Nada de pessoa, rótulo ou corpo vai ao log.
+    i.withTypeProvider<ZodTypeProvider>().get('/api/apontamento/regularidade', {
+      onRequest: (_req, reply, pronto) => {
+        if (deps.regularidade === true) return pronto();
+        void (reply as unknown as FastifyReply).code(404).send();
+        return undefined;
+      },
+      schema: {
+        tags: ['apontamento'], summary: 'Regularidade do apontamento por pessoa e mês (quatro classes de dia útil contra a jornada; não é controle de ponto)',
+        querystring: consultaRegularidadeSchema, response: { 200: respostaRegularidadeSchema, 400: erroSchema, 500: erroSchema },
+      },
+    }, async (req) => {
+      try {
+        return await montarRegularidade({ db: deps.db, S: deps.S ?? esquemasDoAmbiente(), agora: deps.agora, nomesReais: nomesDaRequisicao(req) });
+      } catch (e) {
+        // Só a classe e o SQLSTATE vão ao log (a mensagem do driver pode trazer valor) e nunca é repassada.
+        req.log.error({ erro: (e as Error).constructor.name, sqlstate: (e as { code?: unknown }).code }, 'falha na consulta da regularidade do apontamento');
         throw new AppError('INTERNAL_ERROR', 'Erro interno.', 500);
       }
     });

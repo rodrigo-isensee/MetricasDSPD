@@ -80,8 +80,9 @@ export function banco(o: OpcoesReal = {}): Respondedor {
   };
 }
 export const leituras = (chamadas: Chamada[], tabela: RegExp): number => chamadas.filter((c) => tabela.test(c.texto)).length;
-// só a leitura dos cards (a do primeiro toque, `toque_situacao IN`, é outra consulta: pedido 105, O22 B8)
-export const NA_REAL = /FROM r_dspd_bm\.dim_card\b(?![^;]*toque_situacao IN)/;
+// só a leitura dos cards (a do primeiro toque, `toque_situacao IN`, é outra consulta: pedido 105, O22 B8; a dos filhos da sprint só usa `dim_card` num
+// IN para o corte, K-567 L3a; a das versões do prazo do E6, `SELECT v.card_id`, também)
+export const NA_REAL = /^(?!SELECT (?:f\.sprint_id|v\.card_id))[\s\S]*FROM r_dspd_bm\.dim_card\b(?![^;]*toque_situacao IN)/;
 export const NO_SEED = /FROM dspd_bm\.dim_card/;
 export const AC_REAL = /FROM r_dspd_ac\.dim_chamado/;
 export const AC_SEED = /FROM dspd_ac\.dim_chamado/;
