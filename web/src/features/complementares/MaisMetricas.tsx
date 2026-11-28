@@ -68,7 +68,7 @@ function Conteudo({
     <details
       open={aberta}
       onToggle={(e) => p.definirSecaoAberta(e.currentTarget.open)}
-      className="rounded-lg border border-acento bg-superficie"
+      className="rounded-lg border border-borda bg-superficie"
       data-testid="mais-metricas"
       id="mais-metricas"
     >

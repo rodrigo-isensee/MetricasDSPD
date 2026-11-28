@@ -73,9 +73,9 @@ export function BotaoMetricas() {
         </Botao>
       </Dialog.Trigger>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-40 bg-black/40 lg:bg-transparent" />
+        <Dialog.Overlay className="fixed inset-0 z-40 bg-black/40 md:bg-transparent" />
         <Dialog.Content
-          className="fixed inset-x-0 bottom-0 z-50 max-h-[85dvh] overflow-auto rounded-t-lg border border-borda-controle bg-superficie p-4 shadow-xl lg:inset-x-auto lg:bottom-auto lg:right-6 lg:top-40 lg:w-[26rem] lg:max-h-[70dvh] lg:rounded-lg"
+          className="fixed inset-x-0 bottom-0 z-50 max-h-[85dvh] overflow-auto rounded-t-lg border border-borda-controle bg-superficie p-4 shadow-xl md:inset-x-auto md:bottom-auto md:right-6 md:top-40 md:w-[26rem] md:max-h-[70dvh] md:rounded-lg"
           data-testid="popover-metricas"
         >
           <Dialog.Title className="text-lg font-bold">

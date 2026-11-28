@@ -1,3 +1,4 @@
+import { AguardandoColeta } from '@/components/ui/AguardandoColeta'
 import { Link } from 'react-router'
 import {
   Botao,
@@ -383,12 +384,6 @@ export default function VisaoGeralPage() {
         }
         publico="Consolidado de todas as equipes (o sistema não compara equipes), sem filtros nesta tela."
       />
-      <p className="text-sm text-texto-2" data-testid="preferencias-valem">
-        As preferências de métricas valem para os painéis. Esta tela mostra tudo.{' '}
-        <Link to="/preferencias" className="alvo inline-flex items-center text-acento underline">
-          Preferências
-        </Link>
-      </p>
       <div className="flex flex-wrap items-center gap-2" data-testid="barra-exportar">
         <BotaoExportar base="visao-geral" />
         <BotaoExportar base="personalizada" />
@@ -399,20 +394,7 @@ export default function VisaoGeralPage() {
           <SeloOrigem origem={origemVisaoGeral} />
         </div>
       )}
-      {d && (
-        <p
-          className="rounded-md border border-borda bg-superficie p-3 text-sm"
-          data-testid="recorte-visao-geral"
-        >
-          Consolidado de todas as equipes. Recorte fixo, igual ao dos painéis, com a janela de cada
-          nível. Operacional e Tático (últimas 12 semanas): {intervalo(d.recortes.fluxo)}.
-          Estratégico (últimos 12 meses): {intervalo(d.recortes.estrategico)}. Sustentação, com
-          janela própria (não são as 12 semanas do fluxo): {intervalo(d.recortes.sustentacao)}.
-        </p>
-      )}
-      {aguardando && (
-        <div className="min-h-screen" aria-hidden="true" data-testid="aguardando-coleta" />
-      )}
+      {aguardando && <AguardandoColeta />}
       {!aguardando && (q.estado === 'carregando' || (q.estado === 'ok' && !pronta)) && (
         // Em tela larga reserva uma tela inteira: o conteúdo real é mais alto e o rodapé, ao descer, não gera CLS.
         <div className="lg:min-h-screen">
@@ -448,6 +430,24 @@ export default function VisaoGeralPage() {
             maximo={6}
             estado={estadoDaFaixa}
           />
+          <section aria-labelledby="vg-reuniao" className="flex flex-col gap-2">
+            <h2 id="vg-reuniao" className="text-lg font-bold">
+              Por reunião
+            </h2>
+            <ul className="grid gap-2 lg:grid-cols-3">
+              {REUNIOES.map(([nome, pergunta, para]) => (
+                <li key={nome} className="rounded-md border border-borda bg-superficie p-3 text-sm">
+                  <Link
+                    to={para}
+                    className="alvo inline-flex items-center font-semibold text-acento underline"
+                  >
+                    {nome}
+                  </Link>
+                  <p className="text-texto-2">{pergunta}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
           <section aria-labelledby="vg-niveis" className="flex flex-col gap-2">
             <h2 id="vg-niveis" className="text-lg font-bold">
               Por nível
@@ -487,26 +487,36 @@ export default function VisaoGeralPage() {
             </p>
             <ul className="flex flex-col gap-2 text-sm">{linhaEI('SUST')}</ul>
           </section>
-          <section aria-labelledby="vg-reuniao" className="flex flex-col gap-2">
-            <h2 id="vg-reuniao" className="text-lg font-bold">
-              Por reunião
-            </h2>
-            <ul className="grid gap-2 lg:grid-cols-3">
-              {REUNIOES.map(([nome, pergunta, para]) => (
-                <li key={nome} className="rounded-md border border-borda bg-superficie p-3 text-sm">
-                  <Link
-                    to={para}
-                    className="alvo inline-flex items-center font-semibold text-acento underline"
-                  >
-                    {nome}
-                  </Link>
-                  <p className="text-texto-2">{pergunta}</p>
-                </li>
-              ))}
-            </ul>
-          </section>
         </>
       )}
+      <details
+        className="rounded-md border border-borda bg-superficie p-3"
+        data-testid="sobre-estes-dados"
+      >
+        <summary className="alvo cursor-pointer text-sm font-semibold">Sobre estes dados</summary>
+        <div className="mt-2 flex flex-col gap-2">
+          <p className="text-sm text-texto-2" data-testid="preferencias-valem">
+            As preferências de métricas valem para os painéis. Esta tela mostra tudo.{' '}
+            <Link
+              to="/preferencias"
+              className="alvo inline-flex items-center text-acento underline"
+            >
+              Preferências
+            </Link>
+          </p>
+          {d && (
+            <p
+              className="rounded-md border border-borda bg-superficie p-3 text-sm"
+              data-testid="recorte-visao-geral"
+            >
+              Consolidado de todas as equipes. Recorte fixo, igual ao dos painéis, com a janela de
+              cada nível. Operacional e Tático (últimas 12 semanas): {intervalo(d.recortes.fluxo)}.
+              Estratégico (últimos 12 meses): {intervalo(d.recortes.estrategico)}. Sustentação, com
+              janela própria (não são as 12 semanas do fluxo): {intervalo(d.recortes.sustentacao)}.
+            </p>
+          )}
+        </div>
+      </details>
     </div>
   )
 }
