@@ -6,7 +6,12 @@ import {
   useNavigationType,
   useSearchParams,
 } from 'react-router'
-import type { FiltrosFluxo, FiltrosSustentacao, OpcoesFiltro } from '@metricas-dspd/contratos'
+import type {
+  FiltrosFluxo,
+  FiltrosSustentacao,
+  OpcoesFiltro,
+  PeriodoPadrao,
+} from '@metricas-dspd/contratos'
 import { PERIODOS_PADRAO, idDoTipo } from '@metricas-dspd/contratos'
 import { useOpcoesFiltro } from '@/data'
 import type { FiltroAtivo } from '@/components/ui'
@@ -33,6 +38,7 @@ import {
   PARAMS_CONHECIDOS,
   ROTULO_FILTRO,
   ROTULO_PERIODO,
+  textoPeriodoCurto,
   rotuloDoFiltro,
   type ChaveFiltro,
   type DominioFiltros,
@@ -70,6 +76,8 @@ export interface UseFiltros<F> {
   dispensarInvalidos: () => void
   /** Rótulos dos filtros guardados na memória da sessão que este painel não usa (ex.: "Equipe" no Estratégico). */
   guardadosNaoAplicaveis: string[]
+  /** Rótulo do período guardado que este painel não oferece ("Período de 4 semanas"), ou null. */
+  periodoGuardadoNaoAplicavel: string | null
 }
 
 interface OpcaoHook {
@@ -281,10 +289,18 @@ export function useFiltros(
       if (params.has(k)) upd[k] = txt[k]
       else if (config.filtros.includes(k)) upd[k] = null
     }
+    // Período que o painel não oferece, vindo da URL (link aberto sem memória): descarte em silêncio
+    // (2.6.1), não vira "guardado". Só o que a pessoa escolheu em painel que oferece é guardado.
+    const periodoOferecido =
+      livre.periodo.tipo === 'custom'
+        ? config.personalizado
+        : (config.periodos as readonly string[]).includes(livre.periodo.tipo)
     if (params.has('periodo')) {
-      upd.periodo = txt.periodo
-      upd.de = txt.de
-      upd.ate = txt.ate
+      if (periodoOferecido) {
+        upd.periodo = txt.periodo
+        upd.de = txt.de
+        upd.ate = txt.ate
+      }
     } else if (config.periodos.length === PAINEIS.operacional.periodos.length) {
       upd.periodo = null
       upd.de = null
@@ -333,6 +349,20 @@ export function useFiltros(
     return { p, invalidos: temInvalidos }
   }, [leitura, opcoes, params, ehSust, config, prefixo])
   const invalidosAgora = leitura.invalidos
+
+  // Período guardado (de outro painel) que este painel não oferece: "Período de 4 semanas" (K-761 A2).
+  const gp = guardados.periodo
+  const periodoGuardadoNaoAplicavel: string | null =
+    !memorizaFluxo || !gp
+      ? null
+      : gp === 'custom'
+        ? config.personalizado
+          ? null
+          : 'Período personalizado'
+        : (PERIODOS_PADRAO as readonly string[]).includes(gp) &&
+            !(config.periodos as readonly string[]).includes(gp)
+          ? `Período de ${textoPeriodoCurto({ tipo: gp as PeriodoPadrao })}`
+          : null
   // A URL que acabou de renderizar alcança (e descarta) a busca pendente; sem isto Voltar a faria renascer (K-565).
   useEffect(() => {
     informarRenderizada(location.pathname, location.search, tipoNavegacao === NavigationType.Pop)
@@ -509,9 +539,13 @@ export function useFiltros(
     invalidos: invalidosEstado,
     dispensarInvalidos,
     guardadosNaoAplicaveis: memorizaFluxo
-      ? (['equipe', 'tipo'] as const)
-          .filter((k) => !config.filtros.includes(k) && guardados[k])
-          .map((k) => ROTULO_FILTRO[k])
+      ? [
+          ...(['equipe', 'tipo'] as const)
+            .filter((k) => !config.filtros.includes(k) && guardados[k])
+            .map((k) => ROTULO_FILTRO[k]),
+          ...(periodoGuardadoNaoAplicavel ? [periodoGuardadoNaoAplicavel] : []),
+        ]
       : [],
+    periodoGuardadoNaoAplicavel,
   }
 }
