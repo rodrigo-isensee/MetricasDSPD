@@ -353,3 +353,17 @@ describe('responsáveis em memória (4b, M-1)', () => {
     expect((await gravarResponsaveis(d.pool, e, S)).dimCard).toBe(false);
   });
 });
+
+describe('119 C1 (E1.83): Finalidade principal (field 52, dropdown) na fronteira', () => {
+  const D = new Map([['52', new Map([['140', 'evolucao_negocio'], ['141', 'saude_tecnologica'], ['142', 'eficiencia_engenharia']])]]);
+  it('casa pelo value_id 140, 141 e 142 e grava só o código do domínio', () => {
+    for (const [id, codigo] of [[140, 'evolucao_negocio'], [141, 'saude_tecnologica'], [142, 'eficiencia_engenharia']] as const) {
+      expect(reduzirCamposCustomizados([{ field_id: 52, values: [{ value_id: id, position: 1 }] }], D)).toEqual([{ field_id: '52', valor: codigo }]);
+    }
+  });
+  it('value_id fora das 3 opções (inclusive um Regulatório futuro) vira desconhecido, nunca texto livre; sem seleção vira nulo', () => {
+    expect(reduzirCamposCustomizados([{ field_id: 52, values: [{ value_id: 143, value: 'Regulatório' }] }], D)).toEqual([{ field_id: '52', valor: 'desconhecido' }]);
+    expect(JSON.stringify(reduzirCamposCustomizados([{ field_id: 52, values: [{ value_id: 143, value: 'Regulatório' }] }], D))).not.toContain('Regulat');
+    expect(reduzirCamposCustomizados([{ field_id: 52, values: [] }], D)).toEqual([{ field_id: '52', valor: null }]);
+  });
+});

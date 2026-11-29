@@ -413,7 +413,7 @@ describe('C2a: data_acordada a partir do deadline nativo (parse estrito, 099-o12
 describe('L2-b: colunas de lista a partir de custom_fields e do mapa field_id -> coluna', () => {
   const COM_MAPA: Referencia = { ...REF, camposLista: new Map([['501', 'origem_demanda'], ['502', 'sistema'], ['503', 'severidade']]) };
   const LISTA = ['sistema', 'area_solicitante', 'fornecedor', 'objetivo_estrategico', 'tamanho_declarado',
-    'responsabilidade_atraso', 'origem_demanda', 'fase_deteccao', 'causa_raiz'] as const;
+    'responsabilidade_atraso', 'origem_demanda', 'fase_deteccao', 'causa_raiz', 'finalidade_principal'] as const;
   const cf = (...c: { field_id: unknown; valor: unknown }[]) => card({ custom_fields: c });
 
   it('campo mapeado preenche a coluna; o que não está no mapa fica nulo e não gera nota', () => {
@@ -464,6 +464,23 @@ describe('L2-b: colunas de lista a partir de custom_fields e do mapa field_id ->
     expect(fora.notas).toContain('campo_fora_do_dominio');
     expect(JSON.stringify(fora.notas)).not.toContain('desconhecido');
     expect(proj(card(), [], {}, ref).dim.causa_raiz).toBeNull();
+  });
+
+  it('119 C1 (E1.83): o field 52 preenche dim.finalidade_principal com o código do domínio; nulo, vazio e desconhecido ficam nulos, com a nota contada e sem o valor', () => {
+    const ref: Referencia = { ...REF, camposLista: new Map([['52', 'finalidade_principal']]) };
+    for (const codigo of ['evolucao_negocio', 'saude_tecnologica', 'eficiencia_engenharia']) {
+      expect(proj(cf({ field_id: '52', valor: codigo }), [], {}, ref).dim.finalidade_principal).toBe(codigo);
+    }
+    const fora = proj(cf({ field_id: '52', valor: 'desconhecido' }), [], {}, ref);
+    expect(fora.dim.finalidade_principal).toBeNull();
+    expect(fora.notas).toContain('campo_fora_do_dominio');
+    expect(JSON.stringify(fora.notas)).not.toContain('desconhecido');
+    const sem = proj(cf({ field_id: '52', valor: null }), [], {}, ref);
+    expect(sem.dim.finalidade_principal).toBeNull();
+    expect(sem.notas).toContain('campo_sem_selecao');
+    expect(proj(card(), [], {}, ref).dim.finalidade_principal).toBeNull();
+    // sem o field no mapa, o campo não entra
+    expect(proj(cf({ field_id: '52', valor: 'saude_tecnologica' }), [], {}, REF).dim.finalidade_principal).toBeNull();
   });
 
   it('105: fase_deteccao deixou de ser coluna de lista; campo mapeado a ela é ignorado e o dim traz nulo (a fase vem da projeção pela coluna do pai)', () => {

@@ -23,7 +23,7 @@ const REF_LINHAS: Record<string, unknown[]> = {
     { ...V, vigente_ate: '2026-10-31', quadro_id: 'Q', coluna_id: '10', workflow_id: 'W', section: 4, eh_descarte: false, papel: 'entrega', tipo_coluna: 'execucao', ordem: 10 },
     { ...V, vigente_de: '2026-10-31', quadro_id: 'Q', coluna_id: '10', workflow_id: 'W', section: 3, eh_descarte: false, papel: 'trabalho', tipo_coluna: 'execucao', ordem: 10 },
   ],
-  ref_dominio: [{ campo: 'campo_customizado', codigo: '5001', rotulo: 'fornecedor' }, { campo: 'motivo_bloqueio', codigo: '11', rotulo: 'Dependência Externa' }],
+  ref_dominio: [{ campo: 'campo_customizado', codigo: '5001', rotulo: 'fornecedor' }, { campo: 'campo_customizado', codigo: '52', rotulo: 'finalidade_principal' }, { campo: 'motivo_bloqueio', codigo: '11', rotulo: 'Dependência Externa' }],
   ref_workflow: [{ ...V, quadro_id: 'Q', workflow_id: 'W', nivel: 'story' }],
   ref_time_workflow: [{ ...V, workflow_id: 'W', time_id: 1, situacao: 'time' }],
   ref_time: [{ ...V, time_id: 1, nome: 'Time A' }],
@@ -194,6 +194,51 @@ describe('projetarBusinessMap (F4)', () => {
     expect(v.valores).toContain(true);
     expect(com(d, 'SELECT DISTINCT ON (id_origem) stg_sk')[0]!.texto).toContain('fora_do_recorte');
     expect(com(d, 'INSERT INTO dspd_bm.dim_card ')[0]!.texto).toContain('fora_do_recorte');
+  });
+
+  it('119 C1 (E1.83): a finalidade principal (campo 52) vai a dim_card e à versão nova; troca de valor gera versão (SCD2), valor igual e valor desconhecido (nulo) não; nada é sobrescrito', async () => {
+    const vigente = (id: string, finalidade: string | null) => ({
+      card_id: id, vigente_de: new Date('2026-10-01T00:00:00Z'), responsaveis: ['7'], titulo: 'T', tipo: 'Bug interno', granularidade: 'story', equipe: 'Time A', quadro_id: 'Q', coluna_atual_id: '3', card_pai: null,
+      motivo_descarte: null, fora_do_recorte: false, finalidade_principal: finalidade,
+    });
+    const campo52 = (id: string, valor: string) => stg(id, { custom_fields: [{ field_id: '52', valor }] });
+    const d = montar({
+      stg: [campo52('1', 'saude_tecnologica'), campo52('2', 'evolucao_negocio'), campo52('3', 'desconhecido')],
+      versoes: [vigente('1', 'evolucao_negocio'), vigente('2', 'evolucao_negocio'), vigente('3', null)],
+      dimCard: [{ card_id: '1', responsaveis: ['7'] }, { card_id: '2', responsaveis: ['7'] }, { card_id: '3', responsaveis: ['7'] }],
+    });
+    const r = await proj(d);
+    expect(r.versoes).toBe(1);
+    const v = com(d, 'INSERT INTO dspd_bm.dim_card_versao')[0]!;
+    expect(v.valores[0]).toBe('1');
+    expect(v.texto).toContain('finalidade_principal');
+    expect(v.valores).toContain('saude_tecnologica');
+    const dim = com(d, 'INSERT INTO dspd_bm.dim_card ')[0]!;
+    expect(dim.texto).toContain('finalidade_principal');
+    expect(dim.valores).toContain('saude_tecnologica');
+    expect(dim.valores).toContain('evolucao_negocio');
+    expect(dim.valores).not.toContain('desconhecido');
+    expect(com(d, 'DELETE FROM dspd_bm.dim_card_versao')).toHaveLength(0);
+  });
+
+  it('119 C1 (A4): valor conhecido que vira desconhecido (opção nova no BusinessMap) grava nulo numa versão nova, sem apagar a anterior', async () => {
+    const vigente = {
+      card_id: '1', vigente_de: new Date('2026-10-01T00:00:00Z'), responsaveis: ['7'], titulo: 'T', tipo: 'Bug interno', granularidade: 'story', equipe: 'Time A', quadro_id: 'Q', coluna_atual_id: '3', card_pai: null,
+      motivo_descarte: null, fora_do_recorte: false, finalidade_principal: 'evolucao_negocio',
+    };
+    const d = montar({
+      stg: [stg('1', { custom_fields: [{ field_id: '52', valor: 'desconhecido' }] })],
+      versoes: [vigente],
+      dimCard: [{ card_id: '1', responsaveis: ['7'] }],
+    });
+    const r = await proj(d);
+    expect(r.versoes).toBe(1);
+    const v = com(d, 'INSERT INTO dspd_bm.dim_card_versao')[0]!;
+    expect(v.valores[0]).toBe('1');
+    expect(v.texto).toContain('finalidade_principal');
+    expect(v.valores).not.toContain('evolucao_negocio');
+    expect(v.valores).not.toContain('desconhecido');
+    expect(com(d, 'DELETE FROM dspd_bm.dim_card_versao')).toHaveLength(0);
   });
 
   it('I-2: o conjunto lido pela coleta da mesma execução entra por gravarResponsaveis; null e card sem entrada não mudam nada', async () => {
