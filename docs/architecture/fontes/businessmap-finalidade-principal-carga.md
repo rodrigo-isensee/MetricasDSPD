@@ -3,7 +3,7 @@
 Pedido 119, C1 (E1.83). Referência do arquivo `businessmap-dominio.json` (campo 52, dropdown) e da migração `0056_bm_dim_card_finalidade_principal`. Quem roda: o dono, depois do merge.
 
 ## Domínio lido da API (2026-11-28)
-Campo 52, dropdown, 3 opções: value_id 140 "Evolução de negócio" (`evolucao_negocio`), 141 "Saúde tecnológica" (`saude_tecnologica`), 142 "Eficiência de engenharia" (`eficiencia_engenharia`). Não há "Regulatório" no campo: a pergunta está com o dono e nenhum mapeamento para ele existe, nem por aproximação. `value_id` novo cai em `desconhecido` (coluna nula, nota `campo_fora_do_dominio`, só a contagem) até o dono atualizar o arquivo.
+Campo 52, dropdown, 4 opções: value_id 140 "Evolução de negócio" (`evolucao_negocio`), 141 "Saúde tecnológica" (`saude_tecnologica`), 142 "Eficiência de engenharia" (`eficiencia_engenharia`). A 4ª opção é "Regulatório", value_id 143, criada pelo dono (decisão C = b, diagnóstico de 29/11 06:39). `value_id` novo cai em `desconhecido` (coluna nula, nota `campo_fora_do_dominio`, só a contagem) até o dono atualizar o arquivo.
 
 ## Sequência
 0. Antes de tudo, conferir com uma consulta só de leitura que a versão de critério do K-623b já está na base: `SELECT 1 FROM dspd_core.ref_versao_criterio WHERE dominio = 'businessmap' AND descricao LIKE '113:criterio-2026-11-27-o15-etapa-coluna%'`. Se não devolver linha, parar e avisar: o `bm:ref-sync` do C1 trocaria a descrição do arquivo e a marca legítima do O15 nunca seria registrada. Nesse caso, rodar antes o `bm:ref-sync` da release anterior.

@@ -1,0 +1,3 @@
+### Adicionado
+
+- Regra de categoria pela Finalidade principal na aba Capacidade do Tático (pedido 119, K-900, lote C2): o arquivo versionado `docs/architecture/fontes/capacidade-categorias.json` ganha as 4 opções do campo 52 (Evolução de negócio, Saúde tecnológica, Eficiência de engenharia e Regulatório, value_id 140 a 143), na versão `2026-11-29-v2`, depois da regra do objetivo Obrigação legal, que continua levando a Regulatório primeiro. Card sem o campo ou com valor desconhecido vai para `nao-classificado`. Nova versão de critério datada na família `capacidade` (T2.6). Vale só para a aba Capacidade.

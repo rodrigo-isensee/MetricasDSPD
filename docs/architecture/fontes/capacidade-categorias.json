@@ -1,6 +1,10 @@
 {
-  "versao": "2026-11-28-v1",
+  "versao": "2026-11-29-v2",
   "regras": [
-    { "id": "regulatorio-objetivo-obrigacao-legal", "ordem": 10, "tipoRegra": "objetivo", "valor": "obrigacao-legal", "categoria": "regulatorio" }
+    { "id": "regulatorio-objetivo-obrigacao-legal", "ordem": 10, "tipoRegra": "objetivo", "valor": "obrigacao-legal", "categoria": "regulatorio" },
+    { "id": "evolucao-negocio-finalidade-evolucao-negocio", "ordem": 20, "tipoRegra": "finalidade", "valor": "evolucao_negocio", "categoria": "evolucao-negocio" },
+    { "id": "saude-tecnologica-finalidade-saude-tecnologica", "ordem": 30, "tipoRegra": "finalidade", "valor": "saude_tecnologica", "categoria": "saude-tecnologica" },
+    { "id": "eficiencia-engenharia-finalidade-eficiencia-engenharia", "ordem": 40, "tipoRegra": "finalidade", "valor": "eficiencia_engenharia", "categoria": "eficiencia-engenharia" },
+    { "id": "regulatorio-finalidade-regulatorio", "ordem": 50, "tipoRegra": "finalidade", "valor": "regulatorio", "categoria": "regulatorio" }
   ]
 }

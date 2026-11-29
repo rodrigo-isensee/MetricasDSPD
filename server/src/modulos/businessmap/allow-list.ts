@@ -108,7 +108,7 @@ function reduzirVinculos(v: unknown): { card_id: unknown; link_type: unknown }[]
 export const CAMPOS_CUSTOMIZADOS_FORA = ['36', '42'] as const;
 
 /**
- * Colunas de lista de `dim_card` que um campo customizado pode alimentar (enum fechado, pedido 069 L2-a). `finalidade_principal` (pedido 119, C1, E1.83): campo 52 "Finalidade principal" (dropdown, 3 opções: value_id 140, 141 e 142); coluna nova pela migração 0056. `causa_raiz` (pedido 105, E7.86): causa raiz do bug do fluxo, campo 48 "Causa Raiz" (dropdown) do BusinessMap; a coluna já existe em `dim_card` e `dim_card_versao`.
+ * Colunas de lista de `dim_card` que um campo customizado pode alimentar (enum fechado, pedido 069 L2-a). `finalidade_principal` (pedido 119, C1, E1.83): campo 52 "Finalidade principal" (dropdown, 4 opções: value_id 140, 141, 142 e 143 Regulatório); coluna nova pela migração 0056. `causa_raiz` (pedido 105, E7.86): causa raiz do bug do fluxo, campo 48 "Causa Raiz" (dropdown) do BusinessMap; a coluna já existe em `dim_card` e `dim_card_versao`.
  * Pedido 105 (E7.3): `classe_servico` saiu daqui; a classe vem só das etiquetas do card (ADR 0020 4i), uma fonte por coluna.
  * `fase_deteccao` saiu em 105 (E7.5): vem só da projeção pela coluna do pai do bug, para não haver duas fontes.
  * `severidade` saiu em 105 (E7.100): vem só do `priority` nativo do card pelo mapa `prioridade_severidade` (`severidadeDaPrioridade`); é a prioridade do painel
