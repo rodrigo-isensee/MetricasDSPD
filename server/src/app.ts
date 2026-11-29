@@ -8,6 +8,7 @@ import { rotasWebhook } from './modulos/businessmap/index.js';
 import { ServicoMetricas, criarFontePesquisaReal, filtrosPadraoDe, rotasMetricas, type FontePesquisa } from './modulos/metricas/index.js';
 import type { ExtensoesMetricas } from './modulos/metricas/index.js';
 import type { ExtensaoTambemBM } from '@metricas-dspd/metricas/businessmap';
+import { rotasExibicao } from './modulos/exibicao/index.js';
 import { rotasOperacao } from './modulos/operacao/index.js';
 import { rotasReferencia } from './modulos/referencia/index.js';
 import type { Esquemas } from './plataforma/db/esquemas.js';
@@ -123,6 +124,7 @@ export async function buildApp(deps: DepsApp): Promise<FastifyInstance> {
   await app.register(async (i) => {
     await rotasReferencia(i, { db: deps.db, S: deps.S, agora: deps.agora, times: !modoMock });
     await rotasOperacao(i, { db: deps.db, S: deps.S, agora: deps.agora });
+    await rotasExibicao(i, { db: deps.db, S: deps.S });
     await rotasMetricas(i, { servico, agora: deps.agora });
   }, { prefix: '/api/v1' });
   if (deps.apontamento) await rotasApontamento(app, { db: deps.apontamento.pool, S: deps.S, agora: deps.agora, nomesReais: deps.apontamento.nomesReais, regularidade: deps.apontamento.regularidade ?? false, redeLocal: deps.apontamento.redeLocal, hosts: deps.apontamento.hosts, rede: deps.apontamento.rede });

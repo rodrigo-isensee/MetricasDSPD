@@ -53,5 +53,6 @@
   "0053_bm_dim_card_etapa_deteccao": "46f40957af148802e1cddad2401dc3848f7e40332f4bce82072975ae9505c06e",
   "0054_bm_fora_do_recorte": "83d23eb2f124ce69c6fc732728c826512fb05fb19df7b23e5e8340d4723746e1",
   "0055_bm_ref_capacidade_categoria": "f643ea370db81ca7af8dff4aaac0cfedaee14df3d1cb46810f98bc83257596c3",
-  "0056_bm_dim_card_finalidade_principal": "9d5144221cfc31a852a9c5a463534edca65dfcc5a91bd5d9b0bcf17ef5561b09"
+  "0056_bm_dim_card_finalidade_principal": "9d5144221cfc31a852a9c5a463534edca65dfcc5a91bd5d9b0bcf17ef5561b09",
+  "0057_core_pref_exibicao_versao": "9493ebefc1c73b45321fad2ddfa02f9f1a786469c5f4ee34f2c64813118b0ee0"
 }

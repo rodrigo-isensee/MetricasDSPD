@@ -164,6 +164,18 @@
       "id",
       "message"
     ],
+    "/api/v1/exibicao": [
+      "atualizadoEm",
+      "code",
+      "desabilitar",
+      "details",
+      "error",
+      "lugar",
+      "message",
+      "paineis",
+      "revisao",
+      "versao"
+    ],
     "/api/v1/filtros/{dominio}": [
       "code",
       "details",

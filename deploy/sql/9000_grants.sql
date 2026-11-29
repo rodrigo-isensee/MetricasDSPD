@@ -406,6 +406,8 @@ GRANT UPDATE (status, tentativas, disponivel_em, reservado_ate, processado_em, u
 
 GRANT INSERT ON dspd_core.outbox TO dspd_webhook;
 
+GRANT SELECT ON dspd_core.pref_exibicao_versao TO dspd_api;
+
 GRANT SELECT, INSERT ON dspd_core.pesq_carga TO dspd_pesquisa;
 
 GRANT SELECT, INSERT ON dspd_core.pesq_participacao TO dspd_pesquisa;

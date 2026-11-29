@@ -1819,6 +1819,23 @@ ALTER TABLE dspd_bm.dim_card_versao ADD COLUMN finalidade_principal varchar(80) 
 
 INSERT INTO dspd_core.pgmigrations (name, run_on) VALUES ('0056_bm_dim_card_finalidade_principal', now());
 
+CREATE TABLE dspd_core.pref_exibicao_versao (
+  versao_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  revisao_base bigint NOT NULL,
+  conteudo jsonb NOT NULL,
+  origem varchar(20) NOT NULL DEFAULT 'tela',
+  registrado_em timestamptz NOT NULL DEFAULT now(),
+  CONSTRAINT uq_pref_exibicao_versao_base UNIQUE (revisao_base),
+  CONSTRAINT ck_pref_exibicao_versao_conteudo CHECK (jsonb_typeof(conteudo) = 'object' AND pg_column_size(conteudo) <= 16384),
+  CONSTRAINT ck_pref_exibicao_versao_origem CHECK (origem IN ('tela','time'))
+);
+
+CREATE TRIGGER tg_pref_exibicao_versao_imutavel BEFORE UPDATE OR DELETE ON dspd_core.pref_exibicao_versao FOR EACH ROW EXECUTE FUNCTION dspd_core.proibir_alteracao();
+
+CREATE TRIGGER tg_pref_exibicao_versao_sem_truncate BEFORE TRUNCATE ON dspd_core.pref_exibicao_versao FOR EACH STATEMENT EXECUTE FUNCTION dspd_core.proibir_alteracao();
+
+INSERT INTO dspd_core.pgmigrations (name, run_on) VALUES ('0057_core_pref_exibicao_versao', now());
+
 REVOKE ALL ON SCHEMA dspd_bm FROM PUBLIC, dspd_coletor, dspd_api, dspd_ref, dspd_webhook, dspd_automacao, dspd_pesquisa, dspd_api_apontamento;
 
 REVOKE ALL ON ALL TABLES IN SCHEMA dspd_bm FROM PUBLIC, dspd_coletor, dspd_api, dspd_ref, dspd_webhook, dspd_automacao, dspd_pesquisa, dspd_api_apontamento;
@@ -2222,6 +2239,8 @@ GRANT SELECT, INSERT, DELETE ON dspd_core.outbox TO dspd_coletor;
 GRANT UPDATE (status, tentativas, disponivel_em, reservado_ate, processado_em, ultimo_erro) ON dspd_core.outbox TO dspd_coletor;
 
 GRANT INSERT ON dspd_core.outbox TO dspd_webhook;
+
+GRANT SELECT ON dspd_core.pref_exibicao_versao TO dspd_api;
 
 GRANT SELECT, INSERT ON dspd_core.pesq_carga TO dspd_pesquisa;
 
