@@ -4,7 +4,7 @@ import type { EtapaDeteccao, FaseDeteccao } from '@metricas-dspd/contratos';
 import { ErroColetaBm } from '../src/modulos/businessmap/coleta.js';
 import { agrupar, instanteDoBm, type Referencia } from '../src/modulos/businessmap/normalizador.js';
 import {
-  analisarArgumentosProjetor, executarProjetor, projetarBusinessMap, projetarFasesDeteccao, TABELAS_LIMPAS_NA_RECONSTRUCAO, TAMANHO_LOTE,
+  analisarArgumentosProjetor, chaveNotaViaTempos, executarProjetor, projetarBusinessMap, projetarFasesDeteccao, TABELAS_LIMPAS_NA_RECONSTRUCAO, TAMANHO_LOTE,
 } from '../src/modulos/businessmap/projetor.js';
 import { montarEsquemas } from '../src/plataforma/db/esquemas.js';
 import { criarDublePg, type Chamada, type Resposta } from './duble-pg.js';
@@ -381,17 +381,29 @@ describe('projetarBusinessMap: evt_bloqueio (lote 4a do 075)', () => {
   });
   const gravados = (d: ReturnType<typeof montar>) => com(d, 'INSERT INTO dspd_bm.evt_bloqueio').flatMap((x) => {
     const v = x.valores;
-    return Array.from({ length: v.length / 9 }, (_, i) => v.slice(i * 9, i * 9 + 9));
+    return Array.from({ length: v.length / 10 }, (_, i) => v.slice(i * 10, i * 10 + 10));
   });
   const BLOQ = { is_blocked: true, block_reason_id: 7, custom_fields: [{ field_id: '5001', valor: 'FORN_A' }] };
 
+  it('K-757 L3: block_times vira evento com fonte tempos, ao lado da via A; a leitura pede só a chave block_times, nunca o payload inteiro', async () => {
+    const bt = [{ reason_id: 7, start: '2026-11-01T08:30:00Z', end: '2026-11-01T08:45:00Z', column_id: 3, lane_id: 1 }];
+    const d = montar({ stg: [stg('1')], bloqueios: [ver('1', 9, { block_times: bt }), ver('1', 10, { is_blocked: true, block_reason_id: 7, block_times: bt })] });
+    const r = await proj(d);
+    const g = gravados(d);
+    expect(g.map((e) => [e[2], e[9]])).toEqual([['inicio', 'comparacao'], ['inicio', 'tempos'], ['fim', 'tempos']]);
+    expect(g[1]![6]).toEqual(new Date('2026-11-01T08:30:00Z'));
+    expect(g[2]![6]).toEqual(new Date('2026-11-01T08:45:00Z'));
+    expect(g[1]![1]).not.toBe(g[0]![1]);
+    expect(r.notas.bloqueio_is_blocked_diverge).toBe(1);
+    expect(com(d, "payload -> 'is_blocked'")[0]!.texto).toContain("payload -> 'block_times' AS block_times");
+  });
   it('abre e fecha por is_blocked, grava idempotente só com os campos usados, e conta só números; nunca lê dspd_ac', async () => {
     const d = montar({ stg: [stg('1')], bloqueios: [ver('1', 9), ver('1', 10, BLOQ), ver('1', 11)] });
     const r = await proj(d);
     expect(r.bloqueios).toEqual({ lidos: 2, inseridos: 0 });
     const [inicio, fim] = gravados(d);
-    expect(inicio).toEqual(['1', expect.stringMatching(/^[0-9a-f]{32}$/), 'inicio', '7', '3', 'FORN_A', new Date(Date.UTC(2026, 10, 1, 10)), AGORA, 88]);
-    expect(fim).toEqual(['1', inicio![1], 'fim', null, '3', null, new Date(Date.UTC(2026, 10, 1, 11)), AGORA, 88]);
+    expect(inicio).toEqual(['1', expect.stringMatching(/^[0-9a-f]{32}$/), 'inicio', '7', '3', 'FORN_A', new Date(Date.UTC(2026, 10, 1, 10)), AGORA, 88, 'comparacao']);
+    expect(fim).toEqual(['1', inicio![1], 'fim', null, '3', null, new Date(Date.UTC(2026, 10, 1, 11)), AGORA, 88, 'comparacao']);
     const q = com(d, 'INSERT INTO dspd_bm.evt_bloqueio')[0]!.texto;
     expect(q).toContain('ON CONFLICT ON CONSTRAINT uq_evt_bloqueio DO NOTHING');
     const leitura = com(d, "payload -> 'is_blocked'")[0]!.texto;
@@ -434,15 +446,15 @@ describe('projetarBusinessMap: evt_bloqueio (lote 4a do 075)', () => {
 
 describe('projetarBusinessMap: fato_bloqueio (lote 4b do 075)', () => {
   const ini = new Date(Date.UTC(2026, 10, 3, 12));
-  const ev = (id: string, motivo: string | null, fim: Date | null) => ({ card_id: '1', id_origem: id, motivo_codigo: motivo, coluna_id: '3', fornecedor_codigo: 'F', ini, fim });
-  const fatos = (d: ReturnType<typeof montar>) => com(d, 'INSERT INTO dspd_bm.fato_bloqueio').flatMap((x) => Array.from({ length: x.valores.length / 10 }, (_, i) => x.valores.slice(i * 10, i * 10 + 10)));
+  const ev = (id: string, motivo: string | null, fim: Date | null) => ({ card_id: '1', id_origem: id, motivo_codigo: motivo, coluna_id: '3', fornecedor_codigo: 'F', fonte: 'comparacao', ini, fim });
+  const fatos = (d: ReturnType<typeof montar>) => com(d, 'INSERT INTO dspd_bm.fato_bloqueio').flatMap((x) => Array.from({ length: x.valores.length / 11 }, (_, i) => x.valores.slice(i * 11, i * 11 + 11)));
   const eventos = [ev('a', '11',new Date(Date.UTC(2026, 10, 3, 14))), ev('b', null, ini), ev('c', '8', null)];
 
   it('monta o fato dos eventos: motivo do mapa ou "não classificado", duração pelo calendário vigente, aberto sem fim e sem duração, fim = início com 0', async () => {
     const d = montar({ stg: [stg('1')], fatos: eventos });
     const r = await proj(d);
     expect(fatos(d).map((f) => [f[2], f[7]])).toEqual([['Dependência Externa', 2],['não classificado', 0], ['não classificado', null]]);
-    expect(fatos(d)[2]).toEqual(['1', 'c', 'não classificado', '3', 'F', ini, null, null, AGORA, 88]);
+    expect(fatos(d)[2]).toEqual(['1', 'c', 'não classificado', '3', 'F', ini, null, null, AGORA, 88, 'comparacao']);
     expect(r.fatosBloqueio).toEqual({ lidos: 3, inseridos: 3 });
     expect(com(d, 'UPDATE dspd_bm.fato_bloqueio')[0]!.texto).toContain('IS DISTINCT FROM');
     expect(com(d, 'INSERT INTO dspd_bm.fato_bloqueio')[0]!.texto).toContain('ON CONFLICT ON CONSTRAINT uq_fato_bloqueio DO NOTHING');
@@ -629,6 +641,17 @@ describe('projetarFasesDeteccao: etapa do bug (113, K-623b L2b)', () => {
     const d = montarFase([{ ...BUG('1', null, 'Em produção', 'Produção'), tipo: 'História' }], [], []);
     await projetarFasesDeteccao(d.pool, S, ref([['3', 'Desenvolvimento']]), 88, AGORA, acc());
     expect(d.chamadas.filter((x) => x.texto.startsWith('UPDATE')).map((x) => x.valores)).toEqual([['1', null, 88, null]]);
+  });
+});
+
+describe('K-757 L3: chave do contador de nota da via B', () => {
+  it('as quatro notas comuns às duas vias levam bloqueio_b_; as demais, bloqueio_ uma vez só', () => {
+    for (const n of ['motivo_ausente', 'motivo_codigo_invalido', 'campo_sem_selecao', 'campo_fora_do_dominio']) expect(chaveNotaViaTempos(n)).toBe(`bloqueio_b_${n}`);
+    expect(chaveNotaViaTempos('inicio_repetido')).toBe('bloqueio_inicio_repetido');
+    expect(chaveNotaViaTempos('is_blocked_diverge')).toBe('bloqueio_is_blocked_diverge');
+  });
+  it('a nota que já nasce bloqueio_* não é prefixada de novo (ADR 0041 item 3.5)', () => {
+    expect(chaveNotaViaTempos('bloqueio_sumiu_da_lista')).toBe('bloqueio_sumiu_da_lista');
   });
 });
 

@@ -144,6 +144,60 @@ d('lote 4a do 075: projetor grava evt_bloqueio', () => {
     expect(await fato(b)).toEqual({ fim: null, duracao_horas_uteis: null, c: r1.coletaId });
   });
 
+  describe('K-757 L3 (ADR 0041): via B pela lista block_times, fonte tempos', () => {
+    const bt = (start: string, end: string | null, extra: object = {}) => ({ reason_id: 7, start, end, column_id: Number(COL_TRABALHO), lane_id: 1, ...extra });
+    const evts = async (id: string) => (await dono.query(`SELECT tipo, fonte, motivo_codigo, ocorrido_em FROM ${E.bm}.evt_bloqueio WHERE card_id = $1 ORDER BY fonte, ocorrido_em, tipo DESC`, [id])).rows;
+
+    it('grava início e fim reais com fonte tempos ao lado da via A (comparacao); fato leva a fonte; reprojeção não cria linha', async () => {
+      const id = novoId();
+      await versao(id, 9); await versao(id, 10, { is_blocked: true, block_reason: { reason_id: 7 }, block_times: [bt('2026-11-01T09:30:00Z', null)] });
+      await versao(id, 12, { is_blocked: false, block_times: [bt('2026-11-01T09:30:00Z', '2026-11-01T10:15:00Z')] });
+      await projetar();
+      expect(await evts(id)).toEqual([
+        { tipo: 'inicio', fonte: 'comparacao', motivo_codigo: '7', ocorrido_em: H(10) }, { tipo: 'fim', fonte: 'comparacao', motivo_codigo: null, ocorrido_em: H(12) },
+        { tipo: 'inicio', fonte: 'tempos', motivo_codigo: '7', ocorrido_em: new Date('2026-11-01T09:30:00Z') }, { tipo: 'fim', fonte: 'tempos', motivo_codigo: null, ocorrido_em: new Date('2026-11-01T10:15:00Z') },
+      ]);
+      const fatos = (await dono.query(`SELECT fonte, inicio, fim FROM ${E.bm}.fato_bloqueio WHERE card_id = $1 ORDER BY fonte`, [id])).rows;
+      expect(fatos).toEqual([{ fonte: 'comparacao', inicio: H(10), fim: H(12) }, { fonte: 'tempos', inicio: new Date('2026-11-01T09:30:00Z'), fim: new Date('2026-11-01T10:15:00Z') }]);
+      const total = await n();
+      expect((await projetar()).fatosBloqueio.inseridos).toBe(0);
+      expect(await n()).toBe(total);
+    });
+
+    it('bloqueio curto entre duas coletas só existe na via B; item em aberto fecha numa projeção seguinte sem sobrescrever o evento de início', async () => {
+      const [curto, aberto] = [novoId(), novoId()];
+      await versao(curto, 9, { block_times: [bt('2026-11-01T09:10:00Z', '2026-11-01T09:20:00Z')] });
+      await versao(aberto, 9, { is_blocked: true, block_times: [bt('2026-11-01T08:00:00Z', null)] });
+      await projetar();
+      expect((await dono.query(`SELECT fonte FROM ${E.bm}.evt_bloqueio WHERE card_id = $1`, [curto])).rows.map((r) => r.fonte)).toEqual(['tempos', 'tempos']);
+      expect((await dono.query(`SELECT fim FROM ${E.bm}.fato_bloqueio WHERE card_id = $1 AND fonte = 'tempos'`, [aberto])).rows).toEqual([{ fim: null }]);
+      await versao(aberto, 11, { is_blocked: false, block_times: [bt('2026-11-01T08:00:00Z', '2026-11-01T10:30:00Z')] });
+      await projetar();
+      expect((await dono.query(`SELECT fim, duracao_horas_uteis FROM ${E.bm}.fato_bloqueio WHERE card_id = $1 AND fonte = 'tempos'`, [aberto])).rows[0]).toMatchObject({ fim: new Date('2026-11-01T10:30:00Z') });
+      expect((await dono.query(`SELECT tipo FROM ${E.bm}.evt_bloqueio WHERE card_id = $1 AND fonte = 'tempos' ORDER BY tipo DESC`, [aberto])).rows.map((r) => r.tipo)).toEqual(['inicio', 'fim']);
+    });
+
+    it('card arquivado com item em aberto fecha no marco; item que some da lista não fecha e conta bloqueio_sumiu_da_lista', async () => {
+      const [arq, sumiu] = [novoId(), novoId()];
+      await versao(arq, 10, { is_blocked: true, block_times: [bt('2026-11-01T08:00:00Z', null)] });
+      await versao(arq, 12, { is_blocked: true, archived_at: '2099-01-01T00:00:00Z', block_times: [bt('2026-11-01T08:00:00Z', null)] });
+      await versao(sumiu, 10, { is_blocked: true, block_times: [bt('2026-11-01T08:00:00Z', null)] });
+      await versao(sumiu, 12, { is_blocked: false, block_times: [] });
+      const r = await projetar();
+      expect((await dono.query(`SELECT ocorrido_em FROM ${E.bm}.evt_bloqueio WHERE card_id = $1 AND fonte = 'tempos' AND tipo = 'fim'`, [arq])).rows).toEqual([{ ocorrido_em: H(12) }]);
+      expect((await dono.query(`SELECT tipo FROM ${E.bm}.evt_bloqueio WHERE card_id = $1 AND fonte = 'tempos'`, [sumiu])).rows).toEqual([{ tipo: 'inicio' }]);
+      expect(r.notas.bloqueio_sumiu_da_lista).toBeGreaterThanOrEqual(1);
+    });
+
+    it('o marcador do comment não chega a evt_bloqueio, fato, contagem nem falha; notas saem em contadores bloqueio_<nota>', async () => {
+      const id = novoId();
+      await versao(id, 10, { is_blocked: true, block_times: [bt('2026-11-01T08:00:00Z', null, { comment: MARCADOR, user_id: 888 }), bt('2026-11-01T08:00:00Z', null, { column_id: 1 })] });
+      const r = await projetar();
+      expect(r.notas.bloqueio_inicio_repetido).toBeGreaterThanOrEqual(1);
+      for (const t of ['evt_bloqueio', 'fato_bloqueio', 'ctl_coleta_contagem', 'ctl_coleta_falha']) expect(Number((await dono.query(`SELECT count(*) AS n FROM ${E.bm}.${t} x WHERE x::text LIKE '%${MARCADOR}%'`)).rows[0].n)).toBe(0);
+    });
+  });
+
   it('CA-075-9: com coleta seed-mock no esquema a projeção recusa antes de escrever evento de bloqueio', async () => {
     await dono.query(`INSERT INTO ${E.bm}.ctl_coleta (tarefa, iniciado_em, status, versao_coletor) VALUES ('coleta_incremental', now(), 'sucesso', 'seed-mock')`);
     const antes = await n();
