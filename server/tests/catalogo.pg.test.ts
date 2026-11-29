@@ -109,7 +109,7 @@ d('catálogo do esquema (testes de catálogo do CI)', () => {
       `SELECT has_table_privilege('dspd_api', c.oid, 'SELECT') OR EXISTS (SELECT 1 FROM pg_attribute a WHERE a.attrelid = c.oid AND a.attnum > 0
          AND has_column_privilege('dspd_api', c.oid, a.attnum, 'SELECT')) AS ok, c.relname AS t
        FROM pg_class c JOIN pg_namespace s ON s.oid = c.relnamespace WHERE s.nspname = ANY($1) AND c.relkind IN ('r', 'v')`, [[S.bm, S.ac, S.core]]);
-    for (const x of r.rows) expect(x.ok, x.t).toBe(!/^(stg_|evt_|(?!dim_card_versao$).*_versao$|outbox|pgmigrations|rec_transicao_par|dim_responsavel|dim_card_raiz|fato_apontamento|apt_pessoa_time|cfg_pessoa_eliminada|ref_apontamento_|ref_pessoa_setor|ref_capacidade_categoria|ctl_toque_leitura)/.test(x.t) || x.t === 'rec_transicao_par');
+    for (const x of r.rows) expect(x.ok, x.t).toBe(!/^(stg_|evt_|(?!dim_card_versao$|pref_exibicao_versao$).*_versao$|outbox|pgmigrations|rec_transicao_par|dim_responsavel|dim_card_raiz|fato_apontamento|apt_pessoa_time|cfg_pessoa_eliminada|ref_apontamento_|ref_pessoa_setor|ref_capacidade_categoria|ctl_toque_leitura)/.test(x.t) || x.t === 'rec_transicao_par');
     expect((await db.query(`SELECT has_column_privilege('dspd_api', $1, 'titulo', 'SELECT') AS ok`, [`${S.bm}.dim_card`])).rows[0]).toEqual({ ok: true });
     // K-471: de dim_card_versao a API lê só o prazo; nenhuma outra coluna.
     const v = await db.query<{ c: string }>(
