@@ -35,10 +35,13 @@ function fraseLeituraFila(situacao: SituacaoFila, semanas: number | null): strin
   return semanas === null ? 'A fila diminui.' : `Semanas para zerar a fila: ${fmtNumero(semanas)}.`
 }
 
+/** Sempre duas casas (1,00; 0,85), como pede a UX (K-948). */
+const RAZAO = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+
 /** A razão chega com 2 casas: 1,00 que não é "estável" diz para que lado a conta pende (K-693). */
 function textoRazao(razao: number, situacao: SituacaoFila): string {
-  const t = fmtNumero(razao, 2)
-  if (t !== '1') return t
+  const t = RAZAO.format(razao)
+  if (t !== '1,00') return t
   if (situacao === 'cresce') return '1,00 (chega um pouco mais do que sai)'
   if (situacao === 'diminui') return '1,00 (sai um pouco mais do que chega)'
   return t
@@ -126,7 +129,7 @@ export function CartaoT4({ filtros }: { filtros: FiltrosFluxo }) {
             {...d.semPrioridade}
             universo="cartões com chegada ou entrega no período"
             codigo="T4"
-            complemento="A base do cartão conta eventos: um cartão que chegou e foi entregue no período conta 2 vezes."
+            complemento="A base conta os itens concluídos no período; as chegadas seguem na tabela e na razão, mas não entram no número da base."
           />
           <SeletorLocal
             codigo="t4"
