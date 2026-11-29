@@ -58,3 +58,109 @@ export const VAZIO_ABA = {
 } as const
 
 export const RODAPE = 'Nenhum indicador isolado demonstra produtividade, eficiência ou causalidade.'
+
+/** F2a: filtros, restaurar, imprimir e nota da linha de base (HTML do dono; G3: Todas as equipes é o total do departamento). */
+export const FILTROS = {
+  rotulo: 'Filtros da capacidade',
+  mes: 'Período (mês)',
+  equipe: 'Equipe',
+  todas: 'Todas as equipes',
+  restaurar: 'Restaurar filtros',
+  imprimir: 'Imprimir visão',
+} as const
+
+/** A base é a média de até 3 meses anteriores no mesmo recorte (L5/L2c). */
+export const MESES_BASE_MAXIMO = 3
+
+export const SEM_BASE = 'Sem linha de base: nenhum mês anterior com dado neste recorte.'
+
+/** F2b: cartões do topo e bloco Capacidade (nomes do HTML do dono; a cobertura segue a G4). */
+export const SEM_DADO_AINDA = 'sem dado ainda'
+export const SEM_BASE_CARTAO = 'sem linha de base'
+export const VS_BASE = 'vs. linha de base'
+
+export const CARTOES_TOPO = {
+  rotulo: 'Resumo do mês',
+  horas: 'Horas trabalhadas',
+  evolucao: 'Evolução e adequação',
+  sustentacao: 'Sustentação',
+  cobertura: 'Cobertura do apontamento',
+} as const
+
+/** Legenda da cobertura (G4): o teto vem do contrato, formatado "8 h 48". */
+export const legendaCobertura = (teto: string) =>
+  'Contam as horas apontadas até ' + teto + ' por dia útil, só em dias úteis.'
+
+export const BLOCO_CAPACIDADE = {
+  titulo: 'Capacidade: nominal, ausências e disponível',
+  barras: {
+    nominal: 'Nominal',
+    ausencia: 'Ausências',
+    disponivel: 'Disponível',
+    extras: 'Horas extras',
+    trabalhadas: 'Trabalhadas',
+    apontadas: 'Apontadas',
+  },
+  disponibilidade: 'Disponibilidade',
+  indisponibilidade: 'Indisponibilidade',
+} as const
+
+/** Aviso 4b: horas apontadas em dia sem vigência na lista do RH. */
+export const avisoForaDaVigencia = (horas: string) =>
+  horas +
+  ' apontadas em dias em que a pessoa não estava ativa na lista do RH. Contam como apontadas, mas não como hora extra nem na cobertura.'
+
+/** F2c: distribuição nas 9 categorias e indicadores transversais. */
+export const ROTULO_CATEGORIA: Record<string, string> = {
+  'evolucao-de-negocio': 'Evolução de negócio',
+  'saude-tecnologica': 'Saúde tecnológica',
+  'eficiencia-de-engenharia': 'Eficiência de engenharia',
+  regulatorio: 'Regulatório',
+  sustentacao: 'Sustentação',
+  consultoria: 'Consultoria',
+  discovery: 'Discovery',
+  capacitacao: 'Capacitação',
+  administrativo: 'Administrativo',
+  'nao-classificado': 'Não classificado',
+}
+
+export const DISTRIBUICAO = {
+  titulo: 'Distribuição do tempo apontado por categoria',
+  legenda: 'Percentual sobre as horas apontadas; Não classificado é hora apontada sem regra.',
+  barra: 'Distribuição proporcional das horas apontadas por categoria',
+  tabela: 'Distribuição por categoria, equivalente à barra',
+  colunas: ['Categoria', '% das horas', 'Horas', 'p.p. contra a base'],
+  semBase: 'sem linha de base',
+  amostra: (n: number) => `Amostra pequena: ${n} apontamento${n === 1 ? '' : 's'}`,
+} as const
+
+export const TRANSVERSAIS = {
+  titulo: 'Indicadores transversais',
+  cobertura: 'Cobertura do apontamento',
+  disponibilidade: 'Disponibilidade',
+  indisponibilidade: 'Indisponibilidade',
+  custo: 'Custo por entrega',
+  semDado: 'sem dado ainda',
+} as const
+
+/** F2e: tabela por pessoa (G1, F = B, G10, decisão H). Só leitura em conjunto: sem ordem por coluna, cor, meta ou total em destaque. */
+export const PESSOAS = {
+  titulo: 'Por pessoa',
+  legenda: 'Capacidade por pessoa, em ordem alfabética',
+  naoEControle: 'Não é controle de ponto nem avaliação individual: serve para leitura em conjunto.',
+  comoLer:
+    'Entra quem está na lista do RH ligado à equipe no período, mesmo sem hora apontada; essa pessoa aparece com zero.',
+  nomesReais: 'Nomes reais da lista do RH. Não use esta tabela para comparar pessoas.',
+  semDado: 'sem dado',
+  colunas: [
+    'Nome',
+    'Nominal',
+    'Apontadas',
+    'Extras',
+    'Ausência',
+    'Disponível',
+    'Disponibilidade',
+    'Cobertura',
+  ],
+  amostra: (dias: number) => `Amostra pequena, ${dias} ${dias === 1 ? 'dia útil' : 'dias úteis'}`,
+} as const

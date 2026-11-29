@@ -1,7 +1,16 @@
+import type { RespostaCapacidade } from '@metricas-dspd/contratos'
 import { useSearchParams } from 'react-router'
 import { Botao, CabecalhoPainel, EsqueletoCartao, EstadoVazio, Icone, Secao } from '@/components/ui'
 import { SeletorLocal } from '@/components/ui/SeletorLocal'
 import { SeletorVisaoTatico } from '../SeletorVisaoTatico'
+import { FiltrosCapacidade, type EquipeCapacidade } from './FiltrosCapacidade'
+import { NotaLinhaDeBase } from './NotaLinhaDeBase'
+import './impressao.css'
+import { BlocoCapacidade } from './BlocoCapacidade'
+import { CartoesTopo } from './CartoesTopo'
+import { Distribuicao } from './Distribuicao'
+import { TabelaPessoas } from './TabelaPessoas'
+import { Transversais } from './Transversais'
 import {
   ABAS,
   CARREGANDO,
@@ -39,10 +48,12 @@ const ehAba = (v: string | null): v is AbaCapacidade => v !== null && VALORES_AB
 function Corpo({
   estado,
   aba,
+  dados,
   onTentarDeNovo,
 }: {
   estado: EstadoCapacidade
   aba: AbaCapacidade
+  dados?: RespostaCapacidade | undefined
   onTentarDeNovo: () => void
 }) {
   if (estado === 'carregando') return <EsqueletoCartao codigo="CAP" titulo="Capacidade" />
@@ -58,6 +69,19 @@ function Corpo({
         </p>
         <p className="text-texto-2">{ERRO.texto}</p>
         <Botao onClick={onTentarDeNovo}>{ERRO.acao}</Botao>
+      </div>
+    )
+  if (aba === 'executiva' && dados)
+    return (
+      <div className="flex flex-col gap-6">
+        <CartoesTopo dados={dados} />
+        <BlocoCapacidade dados={dados} />
+        <Distribuicao investimento={dados.businessmap.investimento} />
+        <Transversais totais={dados.businessmap.capacidade.total} />
+        <TabelaPessoas
+          pessoas={dados.businessmap.capacidade.pessoas}
+          nomesReais={dados.businessmap.capacidade.nomesReais}
+        />
       </div>
     )
   if (aba === 'executiva')
@@ -77,24 +101,42 @@ function Corpo({
  */
 export default function CapacidadePage({
   estado = 'vazio',
+  dados,
   onTentarDeNovo = () => undefined,
+  meses = [],
+  equipes = [],
 }: {
   estado?: EstadoCapacidade
+  /** Resposta do contrato v1 (a busca é do lote da rota do L9); com ela, a Visão executiva mostra os blocos e o padrão do filtro de mês é o `mes` dela. */
+  dados?: RespostaCapacidade
   onTentarDeNovo?: () => void
+  /** Meses `AAAA-MM` do filtro (do mais novo ao mais antigo) e equipes além de "Todas"; a rota do L9 os entrega. */
+  meses?: readonly string[]
+  equipes?: readonly EquipeCapacidade[]
 }) {
   const [params, setParams] = useSearchParams()
   const pedida = params.get('visao')
   const aba: AbaCapacidade = ehAba(pedida) ? pedida : 'executiva'
-  const mudarAba = (v: string) =>
+  const alterar = (mudar: (q: URLSearchParams) => void) =>
     setParams(
       (atual) => {
         const proximo = new URLSearchParams(atual)
-        if (v === 'executiva') proximo.delete('visao')
-        else proximo.set('visao', v)
+        mudar(proximo)
         return proximo
       },
       { replace: true },
     )
+  const mudarAba = (v: string) =>
+    alterar((q) => (v === 'executiva' ? q.delete('visao') : q.set('visao', v)))
+  const mes = params.get('mes') ?? dados?.mes ?? meses[0] ?? ''
+  const opcoesMes = mes && !meses.includes(mes) ? [mes, ...meses] : meses
+  const restaurar = () =>
+    alterar((q) => {
+      q.delete('mes')
+      q.delete('equipe')
+    })
+  const equipePedida = params.get('equipe')
+  const equipe = equipes.some((q) => q.equipe === equipePedida) ? (equipePedida as string) : 'todas'
   return (
     <section aria-label={TITULO} className="flex flex-col gap-6" data-testid="aba-capacidade">
       <CabecalhoPainel titulo="Tático" pergunta={PERGUNTA} slug="tatico-capacidade">
@@ -112,6 +154,17 @@ export default function CapacidadePage({
       <h2 className="sr-only" data-testid="visao-capacidade">
         {TITULO}
       </h2>
+      <FiltrosCapacidade
+        meses={opcoesMes}
+        equipes={equipes}
+        mes={mes}
+        equipe={equipe}
+        onMes={(v) => alterar((q) => q.set('mes', v))}
+        onEquipe={(v) => alterar((q) => q.set('equipe', v))}
+        onRestaurar={restaurar}
+        onImprimir={() => window.print()}
+      />
+      {dados ? <NotaLinhaDeBase base={dados.businessmap.investimento} /> : null}
       <ComoLer />
       <SeletorLocal
         codigo="capacidade"
@@ -120,7 +173,7 @@ export default function CapacidadePage({
         onChange={mudarAba}
         itens={ABAS.itens}
       >
-        <Corpo estado={estado} aba={aba} onTentarDeNovo={onTentarDeNovo} />
+        <Corpo estado={estado} aba={aba} dados={dados} onTentarDeNovo={onTentarDeNovo} />
       </SeletorLocal>
       <p className="text-sm text-texto-2" data-testid="rodape-capacidade">
         {RODAPE}
