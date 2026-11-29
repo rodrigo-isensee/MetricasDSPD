@@ -15,6 +15,7 @@ import {
   YAxis,
 } from 'recharts'
 import { fmtInteiro } from '@/lib/formatar'
+import { FaixaLeitura, LeitorDeToque, leituraDaLinha, useLeituraAoToque } from './FaixaLeitura'
 import { GraficoBase } from './GraficoBase'
 import { Legenda, type ItemLegenda } from './Legenda'
 import { textoTotalDica } from './dica'
@@ -353,6 +354,7 @@ export function Barras({
   extra,
 }: BarrasProps) {
   const horizontal = orientacao === 'horizontal'
+  const { tocado, definir } = useLeituraAoToque()
   const [larguraGrafico, setLarguraGrafico] = useState<number>()
   const plano =
     agrupar && horizontal
@@ -597,6 +599,34 @@ export function Barras({
   return (
     <GraficoBase
       altura={altura}
+      faixa={
+        <FaixaLeitura
+          linhas={cfg.length + (linha ? 1 : 0)}
+          leitura={
+            tocado === null
+              ? null
+              : leituraDaLinha(
+                  dados.find((d) => d.__rotulo === tocado),
+                  tocado,
+                  [
+                    ...cfg,
+                    ...(linha
+                      ? [
+                          {
+                            chave: linha.chave,
+                            rotulo: linha.rotulo,
+                            ...(linha.unidade ? { unidade: linha.unidade } : {}),
+                            ...(linha.formatar ? { formatar: linha.formatar } : {}),
+                          },
+                        ]
+                      : []),
+                  ],
+                  formatar,
+                  unidade,
+                )
+          }
+        />
+      }
       {...(rolar
         ? {
             rolagem: {
@@ -633,6 +663,7 @@ export function Barras({
           }}
         >
           <PadroesSvg uid={uid} />
+          <LeitorDeToque aoMudar={definir} />
           <CartesianGrid
             stroke={EIXO.grade}
             strokeDasharray="3 3"
