@@ -12,7 +12,7 @@ import { focarTituloDaRota } from './focoDeRota'
 import { MenuGaveta, NavegacaoGlobal } from './NavegacaoGlobal'
 import { Rodape } from './Rodape'
 import { SeletorTema } from './SeletorTema'
-import { AvisoMigracaoV1 } from '@/features/preferencias'
+import { AvisoMigracaoV1 } from '@/features/preferencias/AvisoMigracaoV1'
 
 /** Metadados de rota (`handle.titulo`) usados no <title> e no foco do h1. */
 export interface HandleRota {

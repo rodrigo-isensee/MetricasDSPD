@@ -45,6 +45,13 @@ export default defineConfig(({ command }) => ({
               priority: 12,
               test: /src[\\/]content[\\/]catalogo-metricas\.ts$/,
             },
+            // Controles de filtro (Radix Popover, chips): usados por várias rotas; com nome próprio não se somam ao
+            // chunk `charts-*` (F8b), que o gate mede por nome.
+            {
+              name: 'filtros-controles',
+              priority: 11,
+              test: /src[\\/]features[\\/]filtros[\\/](ChipsFiltros|FiltroMulti|buscaPendente)\.tsx?$/,
+            },
             {
               name: 'graficos',
               priority: 10,

@@ -2,12 +2,9 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { useEffect, useMemo, useState } from 'react'
 import { RouterProvider, type DataRouter } from 'react-router'
 import { FonteMetricasProvider, HttpFonteMetricas, type FonteMetricas } from '@/data'
-import { ProvedorMemoriaFiltros } from '@/features/filtros'
-import {
-  LocalStoragePreferencias,
-  ProvedorPreferencias,
-  type FontePreferencias,
-} from '@/features/preferencias'
+import { ProvedorMemoriaFiltros } from '@/features/filtros/memoria'
+import { LocalStoragePreferencias, type FontePreferencias } from '@/features/preferencias/fonte'
+import { ProvedorPreferencias } from '@/features/preferencias/ProvedorPreferencias'
 import { criarRoteador } from './router'
 import { ProvedorTema } from './tema'
 

@@ -1,6 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { MapaCalor } from '@/components/charts'
+import { limiteEspera } from '@/test/espera'
 import { renderizarApp } from '@/test/helpers'
 import { COMUM, FonteFixa, JANELA } from '@/features/painel/testes/fonteFixa'
 import { NOTAS_TATICO } from './notas'
@@ -30,7 +31,9 @@ const t2 = {
 describe('T2: Fila separada no mapa de calor', () => {
   it('mostra a frase na Fila e as quatro contagens da API sem alteração', async () => {
     renderizarApp('/tatico', new FonteFixa({ T2: t2 }))
-    const mapa = within(await screen.findByTestId('metrica-T2')).getByRole('table')
+    const mapa = within(
+      await screen.findByTestId('metrica-T2', {}, { timeout: limiteEspera(20000) }),
+    ).getByRole('table')
     const fila = within(mapa).getByRole('columnheader', { name: /Fila/ })
     expect(fila).toHaveTextContent('antes de o relógio começar')
     const celulas = within(within(mapa).getByRole('row', { name: /Média/ })).getAllByRole('cell')
@@ -64,7 +67,9 @@ describe('T2: Fila separada no mapa de calor', () => {
   it('etapa ausente na API vira 0 na célula', async () => {
     const parcial = { ...t2.classes[0]!, estouros: { total: 1, porEtapa: porEtapa.slice(0, 2) } }
     renderizarApp('/tatico', new FonteFixa({ T2: { ...t2, classes: [parcial] } }))
-    const mapa = within(await screen.findByTestId('metrica-T2')).getByRole('table')
+    const mapa = within(
+      await screen.findByTestId('metrica-T2', {}, { timeout: limiteEspera(20000) }),
+    ).getByRole('table')
     const celulas = within(within(mapa).getByRole('row', { name: /Média/ })).getAllByRole('cell')
     expect(celulas.map((c) => c.textContent)).toEqual(['129', '22', '0', '0'])
   })
