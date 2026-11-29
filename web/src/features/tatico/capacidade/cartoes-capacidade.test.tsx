@@ -40,10 +40,21 @@ describe('119 F2b: cartões do topo e bloco Capacidade', () => {
     expect(screen.queryByText('sem linha de base')).not.toBeInTheDocument()
   })
 
-  it('sem base, a variação some e aparece "sem linha de base" nos quatro cartões', () => {
+  it('cartão Sustentação não mostra % nem variação, só o texto da fonte (FK1, E1.177)', () => {
+    montar(gerarCapacidadeMock({ hoje: HOJE }))
+    const sust = screen.getAllByTestId('cartao-topo')[2]!
+    expect(sust).toHaveTextContent('Sem horas: Sustentação vem do Acelerato')
+    expect(sust).not.toHaveTextContent('%')
+    expect(sust).not.toHaveTextContent('p.p.')
+    expect(sust).not.toHaveTextContent('linha de base')
+  })
+
+  it('sem base, a variação some e aparece "sem linha de base" nos cartões com horas', () => {
     montar(gerarCapacidadeMockSemOpcionais({ hoje: HOJE }))
     const cartoes = screen.getAllByTestId('cartao-topo')
-    for (const c of cartoes) expect(c).toHaveTextContent('sem linha de base')
+    for (const c of cartoes.filter((_, i) => i !== 2)) {
+      expect(c).toHaveTextContent('sem linha de base')
+    }
     expect(cartoes[1]).toHaveTextContent('sem dado ainda')
   })
 
