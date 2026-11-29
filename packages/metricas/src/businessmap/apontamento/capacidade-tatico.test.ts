@@ -173,8 +173,11 @@ describe('cobertura (Q-C) com o teto diário como parâmetro', () => {
     calendario: CAL,
     periodo: { de: '2026-09-08', ate: '2026-09-09' },
   }
-  it('sem teto: apontadas inteiras sobre o nominal', () => {
-    const t = calcularCapacidadeTatico(base).time
+  it('sem teto (null explícito): apontadas inteiras sobre o nominal', () => {
+    const t = calcularCapacidadeTatico({
+      ...base,
+      parametros: { tetoApontadasPorDiaSegundos: null },
+    }).time
     expect(t.apontadasParaCobertura).toBe(15 * H)
     expect(t.coberturaPct).toBeCloseTo((15 * H * 100) / (2 * J), 9)
   })
@@ -188,11 +191,104 @@ describe('cobertura (Q-C) com o teto diário como parâmetro', () => {
     expect(t.apontadas).toBe(15 * H)
   })
   it('o teto não mexe em extras nem ausência', () => {
-    const a = calcularCapacidadeTatico(base).time
+    const a = calcularCapacidadeTatico({
+      ...base,
+      parametros: { tetoApontadasPorDiaSegundos: null },
+    }).time
     const b = calcularCapacidadeTatico({
       ...base,
       parametros: { tetoApontadasPorDiaSegundos: H },
     }).time
     expect([b.extras, b.ausencia]).toEqual([a.extras, a.ausencia])
+  })
+})
+
+describe('cobertura do apontamento (K-920, decisões 4, complemento e 4b)', () => {
+  const periodo = (
+    de: string,
+    ate: string,
+    dias: { data: string; segundos: number }[],
+    vigencias = aberta,
+  ) =>
+    calcularCapacidadeTatico({
+      pessoas: [{ pessoaRef: A, dias, vigencias }],
+      calendario: CAL,
+      periodo: { de, ate },
+    })
+
+  it('o teto padrão é 8 h 48 por dia útil: 10 h cobrem 100%, nunca mais', () => {
+    const t = periodo('2026-09-08', '2026-09-08', [{ data: '2026-09-08', segundos: 10 * H }]).time
+    expect(t.apontadasParaCobertura).toBe(J)
+    expect(t.coberturaPct).toBe(100)
+    expect(t.apontadas).toBe(10 * H)
+    expect(t.extras).toBe(10 * H - J)
+  })
+  it('a cobertura fica de 0 a 100% e dia sem apontamento é 0%', () => {
+    const zero = periodo('2026-09-08', '2026-09-08', []).time
+    expect(zero.coberturaPct).toBe(0)
+    const meio = periodo('2026-09-08', '2026-09-09', [
+      { data: '2026-09-08', segundos: 20 * H },
+    ]).time
+    expect(meio.coberturaPct).toBe(50)
+  })
+  it('sábado e domingo: hora inteira como extra, capacidade zero e fora da cobertura', () => {
+    // 2026-09-12 é sábado e 2026-09-13 domingo
+    const r = periodo('2026-09-12', '2026-09-13', [
+      { data: '2026-09-12', segundos: 4 * H },
+      { data: '2026-09-13', segundos: 2 * H },
+    ])
+    expect(r.porPessoa[0]!.dias.map((d) => [d.nominal, d.extras, d.ausencia])).toEqual([
+      [0, 4 * H, 0],
+      [0, 2 * H, 0],
+    ])
+    expect(r.time.extras).toBe(6 * H)
+    expect(r.time.apontadasParaCobertura).toBe(0)
+    expect(r.time.coberturaPct).toBeNull()
+  })
+  it('feriado do calendário: hora inteira como extra e fora da cobertura', () => {
+    const r = periodo('2026-09-07', '2026-09-08', [
+      { data: '2026-09-07', segundos: 3 * H },
+      { data: '2026-09-08', segundos: J },
+    ])
+    const [feriado, util] = r.porPessoa[0]!.dias
+    expect([feriado!.nominal, feriado!.extras]).toEqual([0, 3 * H])
+    expect([util!.nominal, util!.extras]).toEqual([J, 0])
+    expect(r.time.apontadasParaCobertura).toBe(J)
+    expect(r.time.coberturaPct).toBe(100)
+    expect(r.time.extras).toBe(3 * H)
+  })
+  it('dia fora da lista do RH: conta como apontada, sem extra nem cobertura, com a quantidade para o aviso', () => {
+    const vig: VigenciaRh[] = [{ de: '2026-09-09', ate: null }]
+    const r = periodo(
+      '2026-09-08',
+      '2026-09-09',
+      [
+        { data: '2026-09-08', segundos: 10 * H }, // útil, mas antes da vigência
+        { data: '2026-09-09', segundos: J },
+      ],
+      vig,
+    )
+    const [fora, dentro] = r.porPessoa[0]!.dias
+    expect([fora!.apontadas, fora!.nominal, fora!.extras, fora!.ausencia]).toEqual([
+      10 * H,
+      0,
+      0,
+      0,
+    ])
+    expect(dentro!.extras).toBe(0)
+    expect(r.time.apontadas).toBe(10 * H + J)
+    expect(r.time.extras).toBe(0)
+    expect(r.time.apontadasParaCobertura).toBe(J)
+    expect(r.time.apontadasForaDoRh).toBe(10 * H)
+    expect(r.porPessoa[0]!.total.apontadasForaDoRh).toBe(10 * H)
+  })
+  it('fim de semana fora da lista do RH também vai para o aviso, não para extra', () => {
+    const t = periodo(
+      '2026-09-12',
+      '2026-09-12',
+      [{ data: '2026-09-12', segundos: 5 * H }],
+      [],
+    ).time
+    expect([t.extras, t.apontadasParaCobertura, t.apontadasForaDoRh]).toEqual([0, 0, 5 * H])
   })
 })
