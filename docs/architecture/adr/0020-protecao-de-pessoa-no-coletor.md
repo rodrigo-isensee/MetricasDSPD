@@ -1,6 +1,6 @@
 # 0020 - Proteção de pessoa no coletor: contagem sobre identidade só na fronteira, com saída inteira
 
-Estado: vigente (para a fase 2 do pedido 011, em mock; as ressalvas M-1 a M-4 do parecer de segurança, incorporadas na revisão 1 abaixo, são **pré-condição do primeiro cartão da fase 3**, coleta real). Data: 2026-10-14 (revisão 1: 2026-10-14; revisão 2: 2026-10-28, cadastro de membros e K-130, abaixo; revisão 3: 2026-10-29, nomes dos responsáveis por `GET /users` (Q-8 = B), item 4b, abaixo; as revisões 2 e 3 pedem nova leitura do `security-engineer`; complemento de 2026-10-31, F3 do plano 052: transições e `revision_id` no item 4c e forma final de `dim_responsavel` na R3-2; revisão 4: 2026-11-01, pedido 059, exceção da aba Apontamento, **proposta** até a leitura do `security-engineer`, abaixo; revisão 6: 2026-11-16, pedido 105, E7.144, coleta do primeiro toque do O22, **vigente desde 2026-11-22** (pedido 112, E1.212: parecer do B6 aprovado, review do `tech-lead` e portão de carga aprovado na base real; prova na linha "Estado da revisão" da revisão 6), abaixo; substitui o item 4e e tira o O22 do item 4g; revisão 7: 2026-11-18, pedido 110, E2.74, nomes oficiais de cada ambiente aceitos na aba Apontamento (P-110-27 = A), abaixo; revê a lista fechada de `Host` e `Origin` da R4-5; revisão 9: 2026-11-22, pedido 112, E1.322 (K-549, F0), fonte do O26 = `dim_card_versao.responsaveis` por coleta e `dim_card.passagens` recalculável sem a API, **vigente desde 2026-11-22** (pedido 112, E1.331: parecer da F0s `docs/security/112-k549-f0.md` e review do `tech-lead` `docs/reviews/112-k549-f0.md`, os dois aprovados em `8f1c97cb`; recomendados A1, A2 e A4 e a nota de fuso da segurança incorporados), abaixo; revisão 10: 2026-11-25, pedido 113, E18.155, Regularidade do apontamento por pessoa (exceção 3), **aceita** (parecer `docs/security/113-regularidade-apontamento.md` em `riscos-aceitos`, com o aceite do dono de L-2, L-3, L-11 e L-12) e **vigente quando o dono mesclar o PR do texto da exceção 3**, abaixo; revisão 11: 2026-11-27, pedido 118, E6.511 e E6.525 (K-627), visão diária por pessoa nominal na exceção e nome real também na produção (revê a R8-4 e o critério (iii) da R8), abaixo).
+Estado: vigente (para a fase 2 do pedido 011, em mock; as ressalvas M-1 a M-4 do parecer de segurança, incorporadas na revisão 1 abaixo, são **pré-condição do primeiro cartão da fase 3**, coleta real). Data: 2026-10-14 (revisão 1: 2026-10-14; revisão 2: 2026-10-28, cadastro de membros e K-130, abaixo; revisão 3: 2026-10-29, nomes dos responsáveis por `GET /users` (Q-8 = B), item 4b, abaixo; as revisões 2 e 3 pedem nova leitura do `security-engineer`; complemento de 2026-10-31, F3 do plano 052: transições e `revision_id` no item 4c e forma final de `dim_responsavel` na R3-2; revisão 4: 2026-11-01, pedido 059, exceção da aba Apontamento, **proposta** até a leitura do `security-engineer`, abaixo; revisão 6: 2026-11-16, pedido 105, E7.144, coleta do primeiro toque do O22, **vigente desde 2026-11-22** (pedido 112, E1.212: parecer do B6 aprovado, review do `tech-lead` e portão de carga aprovado na base real; prova na linha "Estado da revisão" da revisão 6), abaixo; substitui o item 4e e tira o O22 do item 4g; revisão 7: 2026-11-18, pedido 110, E2.74, nomes oficiais de cada ambiente aceitos na aba Apontamento (P-110-27 = A), abaixo; revê a lista fechada de `Host` e `Origin` da R4-5; revisão 9: 2026-11-22, pedido 112, E1.322 (K-549, F0), fonte do O26 = `dim_card_versao.responsaveis` por coleta e `dim_card.passagens` recalculável sem a API, **vigente desde 2026-11-22** (pedido 112, E1.331: parecer da F0s `docs/security/112-k549-f0.md` e review do `tech-lead` `docs/reviews/112-k549-f0.md`, os dois aprovados em `8f1c97cb`; recomendados A1, A2 e A4 e a nota de fuso da segurança incorporados), abaixo; revisão 10: 2026-11-25, pedido 113, E18.155, Regularidade do apontamento por pessoa (exceção 3), **aceita** (parecer `docs/security/113-regularidade-apontamento.md` em `riscos-aceitos`, com o aceite do dono de L-2, L-3, L-11 e L-12) e **vigente quando o dono mesclar o PR do texto da exceção 3**, abaixo; revisão 11: 2026-11-27, pedido 118, E6.511 e E6.525 (K-627), visão diária por pessoa nominal na exceção e nome real também na produção (revê a R8-4 e o critério (iii) da R8), abaixo; revisão 12: 2026-11-28, pedido 119, E1.11 (K-894), aba Capacidade do Tático (exceção 2) e campo Finalidade principal no item 4d, **proposta** até o parecer de desenho do `security-engineer`).
 Propósito: definir onde e como o sistema conta trocas de responsável, responsáveis distintos e comentários humanos sem que identidade de pessoa saia do coletor, e fechar por lista tudo o que o coletor e o receptor do webhook gravam. Público: architect, tech-lead, security-engineer, node-backend, qa-engineer. Revisão: antes do primeiro cartão da fase 3 do pedido 011.
 
 - Origem: revisão de desenho do pedido 011 (`docs/alinhamentos/2026-10-14-revisao-desenho-011.md`, ajuste A10 e decisão P-T5); plano `docs/architecture/features/metricas-tambem-disponiveis.md` §3 e §8 a.
@@ -560,6 +560,159 @@ Motivo e decisão do dono que a motiva: dono, 2026-11-27 12:30 (pedido 113, regi
 
 **Pedido de leitura ao `security-engineer` (A manter, Consequências).** Ler R11-1 a R11-3 por delta: (1) conferir que não alargam o perímetro da R4-5 (nenhum papel, coluna, rota ou campo novo); (2) conferir os oráculos acima como suficientes para o B1; (3) registrar o parecer em `docs/security/118-k627-adr0020-r11.md`. Até o parecer, R11-1 a R11-3 ficam **propostas**; o B1 só começa depois dele. A R11-4 já tem parecer (`docs/security/118-k627-nomes.md`).
 
+## Revisão 12 (2026-11-28, pedido 119, E1.11, K-894 A0): aba Capacidade do Tático (exceção 2) e campo Finalidade principal (item 4d)
+
+Estado da revisão: **proposta**. R12-1 a R12-5 e R12-7 a R12-9 passam a vigentes com o parecer de desenho do `security-engineer` (`docs/security/119-capacidade-a0.md`, pedido no fim desta seção). A R12-6 (Q-B) depende também do PR do `CLAUDE.md` com a exceção 2 ampliada (E1.9) mesclado pelo dono. Plano: `docs/architecture/119-plano-lotes.md` (lote A0). A aba só vai a homologação e produção com o parecer aprovado (exceção 2, última frase).
+
+> **Recomendados do parecer incorporados (2026-11-28, E1.72, K-925).** O parecer `docs/security/119-capacidade-a0.md` (aprovado, sobre o texto em `d225a912e`) trouxe sete achados `recomendado`. A1 a A5 e A7 entram no texto abaixo, marcados com o achado: A1 na R12-4; A2 na R12-5; A3 na R12-2 e na R12-3; A4 na R12-6; A5 na R12-3; A7 na R12-10. Os testes do A1 e do A5 entram também na R12-10. **O A6 (quem é "da equipe": quem apontou em card do time sem pertencer a ele sai somado e sem nome, como "Outra área" no apontamento) fica para quando a lista de pertencimento for fixada**, por alteração desta revisão. Até lá, a R12-2 não ganha `apt_pessoa_time` nem outra fonte de pertencimento, e a regra de quem entra em `pessoas[]` não é decidida aqui. Nenhuma outra regra da R12 mudou. Como o texto mudou depois do commit lido, a leitura do `security-engineer` volta por delta (parecer, "Validade").
+
+Decisões do dono que a motivam (pedido 119, `## Decisões do usuário`): P1 (2026-11-27 21:40, nomes e visão por pessoa só nesta aba); P2 = b (Placar e coluna Leitura); P3 = b (custos em reais); P4 = b (Acelerato ao lado); P5 = a (categoria pelo card onde a hora foi apontada); P6 a P8 (capacidade pela lista do RH, extras e ausências, 8 h 48 min); P10 = b; P12 = a; P13 = b (CSV com nomes); P14 (Retrabalho); Finalidade principal (2026-11-28 13:18); Q-A = a; Q-E = a; Q-B = b; Q-C (13:42); Q-F = a; valor médio da hora R$ 140 (13:33); escala padrão de tamanho (14:0x). Texto da exceção 2 mesclado pelo dono no `CLAUDE.md` da `develop` (MR 386).
+
+**R12-1. Perímetro (soma-se à R4-1 e à R10-1).** O nome de pessoa passa a ser lido também pela **aba Capacidade do Tático**, por papel e rota próprios (R12-2, R12-3), só sobre o worklog e os cards do BusinessMap (`dspd_bm`). O papel novo **não tem nenhum acesso a `dspd_ac`**: o bloco do Acelerato (incidentes, MTTR por prioridade e reincidência; Q-F = a) é lido pelo `dspd_api` que já existe, nas mesmas colunas que a S1 e a S8 já leem, sem coluna de pessoa. A separação BusinessMap × Acelerato fica no privilégio, e não só no lint. O staging do Acelerato **não muda**: allow-list na fronteira, nome, e-mail, `usuarioKey`, descrição e título nunca chegam ao staging, e o `dspd_api` continua sem colunas de pessoa. Fora desta aba e da exceção 1, nenhuma rota, DTO, tela ou exportação ganha pessoa. A exceção 1 (`dspd_api_apontamento`, R4-5) não muda.
+
+**R12-2. Papel `dspd_api_capacidade` (GRANT por coluna).**
+- `LOGIN` próprio, senha só no `.env`; nome da variável de conexão fixado pelo `node-backend` com o `devops-engineer`. Criado no `gerarGrants` com lista própria `COLUNAS_API_CAPACIDADE` (`server/src/plataforma/db/grants.ts`), no molde de `COLUNAS_API_APONTAMENTO`.
+- `SELECT` por coluna, ponto de partida (o `node-backend` pode cortar; acrescentar exige alteração desta revisão): `fato_apontamento` (`card_id`, `parent_card_id`, `subtask_id`, `data_apontamento`, `segundos`, `pessoa_ref`, `excluido_em`); `dim_card` (`card_id`, `tipo`, `equipe`, `quadro_id`, `card_pai`, `objetivo_estrategico`, `finalidade_principal`, `tamanho_declarado`); `dim_responsavel` **só** `pessoa_ref` e `responsavel_nome` (nunca `responsavel_id`); `ref_pessoa_setor` (`pessoa_ref`, `centro_custo`, `vigente_de`, `vigente_ate`); `ref_dominio` (`campo`, `codigo`, `rotulo`, `ordem`, `vigente_ate`); as `ref_capacidade_*` (`data-model.md` §13); `ref_calendario`, `ref_calendario_aplicacao`, `ref_feriado`, `ref_versao_criterio`, `ref_versao_criterio_metrica`; o mínimo de `ctl_coleta` para o frescor.
+- **Nada** em `stg_`, `evt_`, `*_versao`, `ctl_coleta_falha`, `dim_card.responsaveis` nem em `dspd_ac`. A fonte das colunas de Discovery (Q-D, colunas que o BusinessMap classifica como discovery) entra por alteração desta revisão quando o lote de Discovery fixar a coluna, sem pessoa.
+- O `dspd_api` não ganha nenhuma coluna de pessoa: `ref_pessoa_setor` continua em `TABELAS_FORA_DA_API` e `COLUNAS_PESSOA` (`lgpd.ts`) não muda (o nome já está lá).
+- Pool próprio aberto só em `server/src/modulos/capacidade/`. Uma regra de lint de import impede outro módulo de importar o pool (técnica do item 3, sem diretiva inline). A fronteira real é o privilégio.
+- **(A3)** O pool da capacidade nunca vai ao módulo `acelerato/`, nem é passado a ele. O bloco Acelerato da aba é lido só pelo pool do `dspd_api`, pelo módulo `acelerato/` (R12-3).
+
+**R12-3. Rota da aba (no molde da R4-5 e da R10-3).**
+- Uma rota só de leitura, `GET /api/v1/tatico/capacidade` (o caminho final é do `node-backend`, ADR 0007). Consulta `strict`: equipe **exatamente uma** e período. Nenhuma chave de pessoa, de ordenação ou de subgrupo. Chave desconhecida ou equipe múltipla respondem 400 sem eco (B-4).
+- **(A5) Teto do período: 12 meses**, como a Regularidade (R10). O teto fica no zod da consulta; período acima dele responde 400 sem eco. O motivo é o "sem cópia" abaixo: o cálculo roda a cada requisição, sem login, e um período de anos pesa no banco e na API. Ampliar o teto passa antes pelo orçamento da ADR 0003 e por alteração desta revisão.
+- `Cache-Control: no-store` em toda resposta (200, 400, 421 e 500), CORS fechado. Sem log de URL completa, consulta, corpo, resposta, rótulo nem `pessoa_ref`, **também no caminho de erro** (400, e 500 com erro do banco). O serializador de requisição do servidor não loga a URL inteira desta rota, como na rota do apontamento.
+- **(A3) Montagem do DTO.** O módulo `server/src/modulos/capacidade/` só monta o DTO e chama `leitura.ts` (R12-6); não faz conta entre os blocos. O bloco BusinessMap vem do repositório do papel novo; o bloco Acelerato vem do módulo `acelerato/`, pelo pool do `dspd_api`, com o cálculo na biblioteca (L7). Uma regra de lint proíbe um arquivo de `capacidade/` de importar funções de cálculo dos dois lados (`businessmap/` e `acelerato/`) no mesmo arquivo, fora do arquivo de montagem.
+- Lista fechada de `Host` e `Origin` com 421 sem corpo (R4-5, R7-1). O nome só sai para cliente na rede interna (R8-2).
+- O nome segue o **mesmo interruptor `APONTAMENTO_NOMES`** e os mesmos ambientes da R8-4, revista pela R11-4. Não entra variável nova. Desligado, o rótulo é "Pessoa n" e a consulta nem seleciona `responsavel_nome`.
+- As funções de `Host`, `Origin` e rede interna do módulo `apontamento/` são reaproveitadas. Se for preciso, saem para `server/src/plataforma/` sem mudar comportamento. O teste da R7-5 continua passando.
+- **Sem cópia (como a R10-4):** o cálculo roda a cada requisição. Nada guarda resultado por pessoa: tabela, view materializada, cache de servidor, arquivo, `localStorage` ou `sessionStorage`.
+- Pessoa com `pessoa_ref` nulo (eliminada a pedido, R4-6) nunca aparece. As horas dela ficam só no total do time.
+
+**R12-4. Contrato e travas da exceção 2.**
+- O contrato `packages/contratos/src/capacidade.ts` é `strict`. A lista `pessoas[]` traz o rótulo (nome, ou "Pessoa n") e os números da exceção 2: capacidade, horas apontadas, extras, ausências e disponível. Não traz `pessoa_ref` nem id de origem: a chave de linha é a posição na ordem da lista (abaixo).
+- **Ordem da lista (A1).** Com o nome ligado e o cliente na rede interna, ordem alfabética do nome. Com o nome desligado ou o cliente fora da rede, a ordem é por `pessoa_ref` (como o apontamento numera hoje), e o `n` de "Pessoa n" é a posição nessa ordem. Nunca ordem alfabética sem nome (exigiria ler o nome, contra a R12-3, ou vazaria a posição de cada pessoa a quem cruzar as duas vistas), e nunca ordem por total (seria ranking).
+- Sem parâmetro nem controle de ordenação por total. O contrato não tem campo `meta`, `media`, `posicao`, `ranking`, `classe`, `faixa`, semáforo nem percentil entre pessoas.
+- O Placar, a coluna Leitura e os cruzamentos não têm dado por pessoa, só do time.
+- Os blocos `businessmap` e `acelerato` são separados. O bloco `leitura` vem da R12-6.
+- A guarda de campo de pessoa (Q1) aceita o rótulo com nome só neste contrato e nesta rota.
+- O "Como ler" traz o aviso "ausência = dia útil sem apontamento; não é controle de ponto". Os números nunca servem para ranking, meta, comparação entre times, ponto ou avaliação individual.
+
+**R12-5. CSV com nome só desta aba (P13).**
+- Gerado no navegador a partir do DTO já carregado. Sem rota nova e sem gravar nada no servidor.
+- Colunas: as de `pessoas[]` e os totais do time. Com o interruptor desligado, sai "Pessoa n".
+- **Escape (A2; injeção de fórmula e de coluna, OWASP).** O nome vem do BusinessMap, onde o próprio usuário edita o nome de exibição:
+  - toda célula de texto vai entre aspas (RFC 4180), com aspas internas dobradas; isso cobre separador, aspas e quebra de linha dentro do texto;
+  - recebe o prefixo `'` a célula de texto que, depois de tirar os espaços iniciais, começa por `=`, `+`, `-`, `@`, tabulação (U+0009), retorno de carro (U+000D), quebra de linha (U+000A) ou as variantes de largura total `＝`, `＋`, `－`, `＠`;
+  - fim de linha LF;
+  - as colunas numéricas saem como número formatado pelo código, sem aspas de gatilho nem prefixo.
+- Nome do arquivo sem nome de pessoa (ex.: `capacidade-<equipe>-<periodo>.csv`). A URL do Blob é revogada depois do download (A2).
+- Com o nome desligado ou o cliente fora da rede, a ordem das linhas é a da R12-4 (A1).
+- É a única exportação com nome. O modelo de exportação do painel (`web/src/features/exportar/modelo.ts`) continua sem a aba.
+- Risco declarado: o arquivo sai do perímetro técnico. Daí em diante, o controle é de uso (exceção 2), não de privilégio.
+
+**R12-6. Leitura e padrão presente com as duas fontes (Q-B = b).**
+- A frase da coluna Leitura e o "padrão presente" de C1 a C3 são **texto escolhido por regra**, a partir de duas variações calculadas cada uma na sua fonte e pela sua função T2.5: a das horas no módulo `businessmap/`, e a dos incidentes, MTTR e reincidência no módulo `acelerato/`.
+- A regra fica numa função pura em pasta neutra da biblioteca (`packages/metricas/src/capacidade/leitura.ts`). Ela recebe só números e sinais já calculados e devolve um código de frase e um booleano. Não importa `businessmap/` nem `acelerato/` (lint) e é a única função do sistema autorizada a receber as duas fontes.
+- A saída vai num bloco próprio do DTO, `leitura`, só com código ou texto e booleano. **Nenhum número combinado** é calculado, gravado, publicado ou desenhado: razão, correlação, índice, percentil, histograma ou previsão.
+- A tabela de frases é versão datada da família `capacidade` (P2, P12).
+- **(A4) Frase sem número.** Toda frase da tabela é texto fixo, só do time: sem marcador de interpolação (`{`, `%`) e sem dígito. Assim nenhuma frase publica número combinado como texto (ex.: "N horas por incidente"), o que contornaria o property test do DTO. Um teste lê todas as entradas da versão `capacidade-leitura` e falha se alguma tiver marcador ou dígito (lote L5, antes de o L8 publicar `leitura`).
+- Até o dono mesclar o PR E1.9, o bloco sai vazio e as linhas mostram as duas variações lado a lado.
+
+**R12-7. Cobertura de apontamentos (Q-C, critério novo datado).**
+- Versão `capacidade-cobertura`: horas apontadas ÷ (31.680 s × dias úteis da pessoa no mês). O total do time é a soma dos numeradores dividida pela soma dos denominadores, como o total da L2.
+- "Dias úteis da pessoa", leitura adotada a confirmar: dias úteis com a pessoa ativa na lista do RH, o mesmo denominador da capacidade (P6).
+- **Pergunta aberta ao dono, não decidida aqui (duas leituras):** com horas extras, a conta literal passa de 100% e deixa de ser o espelho das ausências. O exemplo "10% de ausência aparece como 90%" só vale sem extras. Opções:
+  - a) conta literal, que pode passar de 100%;
+  - b) no numerador, só até 8 h 48 min por dia útil, que dá o espelho exato (1 − ausência ÷ capacidade). **Recomendação: b**, a intenção que o dono declarou.
+- Também ficam com o dono o nome do cartão e se a cobertura sai por pessoa. A exceção 2 lista capacidade, apontadas, extras e ausências, mas não a cobertura. Até a resposta, ela sai só no total do time.
+- O lote P9 segue parado nessas respostas.
+
+**R12-8. Item 4d: campo Finalidade principal (soma-se à lista de 4d).**
+- Entra o campo "Finalidade principal" do board do gerente, como **domínio fechado de seleção única**: domínio `finalidade_principal` em `ref_dominio`, com os códigos `evolucao_negocio`, `saude_tecnologica`, `eficiencia_engenharia` e `regulatorio`.
+- A entrada no catálogo `docs/architecture/fontes/businessmap-dominio.json` leva só `field_id` e os `value_id`. Valor fora do de-para grava `desconhecido`, que é contado e nunca leva o texto recebido.
+- Projeção em `dim_card.finalidade_principal` e `dim_card_versao.finalidade_principal` (`varchar(80)`, SCD2 pela ADR 0016, entra em `COLUNAS_VERSAO`): trocar a finalidade abre versão nova, sem sobrescrever. Nulo = card sem o campo.
+- Não é coluna de pessoa: os segmentos não casam `SEGMENTO_PESSOA`, o que o teste de catálogo confere. O `dspd_api` passa a ler a coluna pela regra por coluna de `dim_card`, sem consumidor fora da aba.
+- **O C1 para e volta ao dono** se a leitura B3-a mostrar o campo como texto livre, usuário ou seleção múltipla, ou o board do gerente fora dos quadros coletados.
+- A herança da Q-E = a (card mais próximo acima com o campo; sem nenhum, `nao_classificado`) é cálculo da biblioteca sobre `card_pai`. Não grava finalidade herdada na base.
+
+**R12-9. Escala padrão de tamanho e valor da hora (decisões das 13:33 e 14:0x).**
+- Versão `capacidade-escala-tamanho`: PP 7.920 s (2,2 h), P 15.840 s (4,4 h), M 31.680 s (8,8 h), G 63.360 s (17,6 h), GG 126.720 s (35,2 h) e XG 253.440 s (70,4 h). São valores de partida, para calibrar depois de um mês de uso. Ficam em `ref_capacidade_escala_tamanho` por `ref:sync`.
+- O valor médio da hora (R$ 140,00) fica em `ref_capacidade_parametro`, com versão datada. Os dois se ajustam sem mudar código.
+- Custo estimado por faixa = segundos da faixa ÷ 3.600 × valor da hora. A escala é estimativa e não usa hora apontada. Card acima de XG não recebe custo da escala; a orientação "quebrar o card" é texto da tela (UX).
+- Se o campo de tamanho do BusinessMap já trouxer outra escala, o de-para é do dono e nunca é inferido.
+- Custo nunca por pessoa: só por time, categoria, faixa ou entrega.
+- **Ponto para o dono antes do P3 (`R-DECISAO`):** o custo por entrega e o administrativo (P3) multiplicam horas **apontadas** pelo valor da hora. A exceção 1 diz "nunca como custo de card", e a lista de métricas proibidas tem "horas apontadas como esforço". O texto da exceção 2 não cita custos. Antes do código do P3, o texto da exceção 2 precisa cobrir isso por PR que o dono mescla.
+
+**R12-10. Testes obrigatórios (somam-se à R4-7 e à R10-10).**
+- Grants:
+  - o `dspd_api_capacidade` lê só a lista da R12-2 e é negado em `stg_`, `evt_`, `*_versao`, `ctl_coleta_falha`, `responsavel_id`, `responsaveis` e em todo `dspd_ac`;
+  - o `dspd_api` continua sem `responsavel_nome`, `pessoa_ref` e `ref_pessoa_setor`;
+  - `COLUNAS_API_APONTAMENTO` não muda (snapshot).
+- Lint do pool: um arquivo fora de `server/src/modulos/capacidade/` que importe o pool falha.
+- Lint da montagem (A3): um arquivo de `capacidade/`, fora do arquivo de montagem, que importe cálculo de `businessmap/` e de `acelerato/` juntos falha.
+- Rota:
+  - devolve `no-store` e responde 400 sem eco para chave desconhecida, para equipe múltipla e para período acima do teto (A5);
+  - não loga consulta, corpo nem resposta (espião no logger);
+  - **caminho de erro (A7):** com 400 e com 500 vindo de erro do banco (marcador de nome no parâmetro), o marcador não aparece no corpo, no log nem no APM, e a resposta tem `no-store`;
+  - responde 421 a `Host` e `Origin` fora da lista, **com o interruptor ligado e também desligado (A7)**;
+  - mostra o nome só com o interruptor ligado e cliente na rede interna;
+  - **ordem (A1):** desligado ou fora da rede, a consulta não seleciona `responsavel_nome` e as linhas saem na ordem de `pessoa_ref`, com "Pessoa n" pela posição;
+  - pessoa eliminada não aparece.
+- **Persistência no navegador (A7):** nada do DTO vai a `localStorage`, `sessionStorage`, IndexedDB ou URL (o filtro pode ficar na URL; a pessoa, nunca).
+- Frases (A4): nenhuma entrada da versão `capacidade-leitura` tem `{`, `%` ou dígito.
+- Guarda Q1: nome em outro contrato, rota ou exportação falha.
+- Contrato:
+  - recusa `meta`, `media`, `posicao`, `ranking`, `classe` e `faixa`;
+  - a ordem é a da R12-4 (alfabética com nome; por `pessoa_ref` sem nome, A1);
+  - o bloco `leitura` não tem campo numérico (property test).
+- `leitura.ts` não importa `businessmap/` nem `acelerato/`.
+- CSV: só existe nesta aba, aplica o escape da R12-5 com os casos do AB4 do parecer (A2), o nome do arquivo não tem pessoa, a URL do Blob é revogada, e a exportação do painel continua sem a aba.
+- Item 4d: valor fora do de-para grava `desconhecido`; campo de texto ou de usuário não entra; troca de finalidade abre versão.
+- Um marcador de nome não aparece em log nem em `ctl_`.
+
+**O que não muda.** As revisões 1 a 11. O staging e a allow-list do Acelerato. O `dspd_api` sem coluna de pessoa. O `dspd_api_apontamento` e a exceção 1. A R4-6 (eliminação). O comentário fora da base (R4-2). `COLUNAS_PESSOA`. Nada muda em `docs/regras/` nem em `tests/config.json`.
+
+**Afrouxa?** Sim, dentro do que o dono já decidiu:
+- a regra "nenhuma métrica serve para avaliação individual" ganha um segundo perímetro técnico com nome (exceção 2, MR 386);
+- a regra das duas fontes ganha a frase da Leitura (Q-B = b), vigente só com o PR E1.9 mesclado pelo dono.
+
+Nenhuma regra de `docs/regras/`, nenhum item de `tests/config.json` e nenhum controle do `dspd_api` sai ou muda.
+
+**Por que o existente não basta (R12).** Lido no código da worktree `119-l1`, sem execução, porque a etapa não teve shell:
+- (a) o `dspd_api` não lê nome (GRANT por coluna, `COLUNAS_PESSOA`), e a exceção 2 manda mostrar o nome: sem papel novo, a decisão não tem onde morar sem afrouxar toda rota;
+- (b) o `dspd_api_apontamento` tem pool restrito por lint a `modulos/apontamento/` e lista `COLUNAS_API_APONTAMENTO` (`grants.ts:14-36`) sem `finalidade_principal`, `card_pai`, `objetivo_estrategico` nem as refs da capacidade. Reaproveitá-lo alargaria a exceção 1 e amarraria a revogação de uma exceção à outra;
+- (c) o lint de fronteiras proíbe `businessmap/` de importar `acelerato/` e o contrário, então a frase da Q-B não tem onde morar sem a pasta neutra da R12-6;
+- (d) o catálogo `businessmap-dominio.json` tem só os campos 48 e 49 (E1.7) e nenhuma finalidade;
+- (e) a exportação do painel não tem nome por desenho (o4), por isso o CSV desta aba é caminho próprio.
+
+**Alternativas (R12).**
+- (a) Reaproveitar o `dspd_api_apontamento` com o lint alargado: rejeitada (item b acima).
+- (b) GRANT de `responsavel_nome` ao `dspd_api`: rejeitada (a R4 já recusou; um erro de código vira vazamento).
+- (c) Papel da capacidade lendo também `dspd_ac`: rejeitada, porque a separação das fontes sairia do privilégio.
+- (d) CSV gerado no servidor: rejeitada (rota nova, arquivo e log com nome).
+- (e) Agregado mensal por pessoa gravado pelo projetor: rejeitada pelo "sem cópia" (R10-4).
+- (f) Frase da Leitura calculada no front: rejeitada (cálculo fora da biblioteca, T2.5).
+
+**Critério de reversão (R12).** Rever se, em teste ou auditoria:
+- (i) nome ou número por pessoa da aba aparecer fora da resposta da rota da capacidade e do CSV dela (outra rota, DTO, exportação, cache, tabela ou log);
+- (ii) o `dspd_api_capacidade` ler `dspd_ac`, `stg_` ou `responsavel_id`, ou abrir conexão fora de `server/src/modulos/capacidade/`;
+- (iii) o bloco `leitura` ganhar campo numérico, ou aparecer na base, no DTO ou num gráfico um número calculado com as duas fontes;
+- (iv) a aba for usada para ranking, meta, comparação entre times, ponto ou avaliação: a exceção volta ao dono;
+- (v) a leitura B3-a mostrar a Finalidade principal como texto livre, usuário ou seleção múltipla: o C1 para e a decisão volta ao dono;
+- (vi) a aba chegar a `homolog` sem o parecer aprovado;
+- (vii) o login (ADR 0009) ficar vigente: R4-5, R8, R11 e R12 são revistas juntas.
+
+**Pedido de leitura ao `security-engineer` (A manter, Consequências).** Modelo de ameaças e parecer de desenho da R12 em `docs/security/119-capacidade-a0.md`, cobrindo:
+- (1) a lista de colunas da R12-2 e a ausência de `dspd_ac` no papel;
+- (2) o reaproveitamento do `APONTAMENTO_NOMES` e da R8-2 na rota nova;
+- (3) o CSV com nome e o escape de fórmula;
+- (4) a pasta neutra da R12-6 como único ponto com as duas fontes;
+- (5) o item 4d;
+- (6) se os testes da R12-10 bastam.
+
+Até o parecer, a revisão fica **proposta**. Os lotes C1, L2, L7, L8, L9, F2, F4 e F5 só vão a `homolog` depois dele (plano, portão de homologação).
+
 ## Alternativas
 
 - **Funções de contagem dentro de `businessmap/` e exportadas como as demais.** Cumpre a biblioteca única com zero mecanismo novo, mas põe uma função que recebe ids de pessoa no mesmo namespace que o front e a API usam. Nada impediria uma métrica futura de chamar `houveTroca` sobre `responsaveis` e publicar algo por pessoa. Rejeitada.
@@ -618,3 +771,5 @@ Rever o desenho se qualquer `stg_` do BusinessMap, no teste da allow-list ou num
 | 2026-11-25 | Revisão 10 (pedido 113, E18.155): parecer S0 `riscos-aceitos` sem bloqueante (`docs/security/113-regularidade-apontamento.md`, sobre `217e4f91`); aceite do dono de L-2, L-3, L-11 e L-12 (`7074394d`); decisões 49a (termos de 13:14), 50a e 51b; A1 a A5 e M-R1 a M-R9 incorporados (R10-1 a R10-10). Lido no código: o classificador casa termo por início de palavra (`packages/metricas/src/coletor/classificarApontamento.ts:146`), o que deixa ambíguos alguns termos da lista (Q-R9 do plano). Texto da exceção 2 ainda fora do `CLAUDE.md` desta worktree. Nenhum código | ajustar; vigente com o PR do texto mesclado pelo dono; Q-R9 e Q-R11 antes do L3; nova leitura do security-engineer no review do L6 (AB-R1 a AB-R12) e antes de ligar em produção (critério (v)) |
 | 2026-11-27 | Revisão 11 (pedido 118, E6.511, K-627 L0; levada à `develop` no E6.525): visão diária por pessoa (AP-DIARIO, bloco `diario` de `GET /api/apontamento`) nominal na exceção pela linha 16 do `CLAUDE.md`; mesmo papel, rota e GRANT da R4-5; travas da R4-8 nominais. Nome real na homologação e na produção sem login (K-627 nomes = b, 16:21): parecer `docs/security/118-k627-nomes.md` aprovado, A1 incorporado (R8-4 e critério (iii) da R8 revistos para a produção). Nenhum código; a virada é configuração do DevOps | ajustar (R8-4 e R8 (iii)); leitura por delta do security-engineer de R11-1 a R11-3 antes do B1; nova leitura depois do smoke S-A/S-C na produção |
 | 2026-11-28 | Revisão 10 levada à `develop` (pedido 121, E1.282; achados A1 e A2 do parecer `docs/security/121-guarda-pessoa-regularidade.md`): o rótulo "exceção 2" passou à aba Capacidade do Tático (pedido 119), e a regularidade entra no `CLAUDE.md` como exceção 3, com o texto aprovado em `217e4f91` e só o número trocado. A R4-5 aponta a rota irmã da R10-3. O aceite do dono (`7074394d`, refeito em `b927833b`) e o parecer S0 seguem na branch do 113: o aceite é gravado só pelo dono | vigente quando o dono mesclar o PR do texto da exceção 3; o aceite vai à `develop` pelo dono |
+| 2026-11-28 | Revisão 12 (pedido 119, E1.11, K-894 A0): aba Capacidade do Tático (exceção 2, MR 386) com papel `dspd_api_capacidade` (GRANT por coluna, sem `dspd_ac`), rota `no-store` sem log, nome pelo `APONTAMENTO_NOMES` e pela R8-2, CSV com nome só na aba, staging do Acelerato inalterado; item 4d com a Finalidade principal (domínio fechado, `finalidade_principal` SCD2); Q-B = b em pasta neutra só com texto e booleano; Q-C como critério novo, com pergunta aberta (extras acima de 100%); escala de tamanho e R$ 140 como versões datadas. Ponto ao dono: custos do P3 com horas apontadas fora do texto da exceção 2. Sem shell: nada rodado; `develop` lida na worktree `119-l1`; nenhum código | pendente; parecer de desenho do security-engineer (`docs/security/119-capacidade-a0.md`) antes de C1 e L9; R12-6 vigente com o PR E1.9 mesclado; nova leitura com o resultado da B3-a (critério (v)) |
+| 2026-11-28 | Revisão 12 revista (pedido 119, E1.72, K-925): parecer de desenho `docs/security/119-capacidade-a0.md` aprovado sobre `d225a912e`, com sete recomendados. Entram no texto A1 (ordem por `pessoa_ref` e "Pessoa n" pela posição sem nome, R12-4), A2 (escape completo do CSV, nome do arquivo sem pessoa, Blob revogado, R12-5), A3 (bloco Acelerato só pelo pool do `dspd_api`, `capacidade/` só monta o DTO, lint da montagem, R12-2 e R12-3), A4 (frase sem marcador nem dígito, com teste, R12-6), A5 (teto de 12 meses no período, 400 sem eco, R12-3) e A7 (testes do caminho de erro, da persistência no navegador e do 421 com o interruptor desligado, R12-10). A6 (pertencimento à equipe) fica para quando a lista de pertencimento for fixada. Nenhuma outra regra mudou. Sem shell: nada rodado; nenhum código | ajustar (texto); leitura por delta do security-engineer (o texto mudou depois de `d225a912e`); A6 por alteração da R12 quando o pertencimento for fixado |
