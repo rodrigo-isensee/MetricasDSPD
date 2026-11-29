@@ -9,7 +9,7 @@ import { FILTROS_FLUXO, FonteAjustada } from '@/features/painel/testes/fonteFixa
 import { renderizarCartao } from '@/test/helpers'
 import { limiteEspera } from '@/test/espera'
 import { CartaoO7 } from './components/CartaoO7'
-import { metaMensalDoDado } from './o7-meta-fixture'
+import { metaMensalDoDado } from '@/test/o7-meta-fixture'
 
 vi.setConfig({ testTimeout: 45000 })
 
