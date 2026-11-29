@@ -42,6 +42,14 @@ export {
   type TotaisCapacidade,
   type VigenciaRh,
 } from './capacidade-tatico'
+export {
+  calcularSerieCapacidade,
+  type BaseCapacidadeTatico,
+  type EntradaSerieCapacidade,
+  type MesCapacidade,
+  type PontoSerieCapacidade,
+  type ResultadoSerieCapacidade,
+} from './capacidade-tatico-serie'
 export { horas, ordenarPorPessoa, pctComPiso, somaSegundos } from './comum'
 export { calcularDiario, faixaDoDia } from './diario'
 export { calcularDistribuicao } from './distribuicao'
