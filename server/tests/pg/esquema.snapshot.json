@@ -347,6 +347,7 @@
  "dspd_bm.dim_card.etapa_deteccao character varying(80) NULL",
  "dspd_bm.dim_card.fora_do_recorte boolean NOT NULL DEFAULT false",
  "dspd_bm.dim_card.finalidade_principal character varying(80) NULL",
+ "dspd_bm.dim_card.passagens smallint NULL",
  "dspd_bm.dim_card_raiz.card_id text NOT NULL",
  "dspd_bm.dim_card_raiz.raiz_card_id text NOT NULL",
  "dspd_bm.dim_card_raiz.profundidade smallint NOT NULL",

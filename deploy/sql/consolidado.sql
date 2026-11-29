@@ -1842,6 +1842,10 @@ ALTER TABLE dspd_bm.fato_bloqueio ADD COLUMN fonte varchar(12) NOT NULL DEFAULT 
 
 INSERT INTO dspd_core.pgmigrations (name, run_on) VALUES ('0058_bm_fonte_bloqueio', now());
 
+ALTER TABLE dspd_bm.dim_card ADD COLUMN passagens smallint NULL CONSTRAINT dim_card_passagens_nao_negativa CHECK (passagens >= 0);
+
+INSERT INTO dspd_core.pgmigrations (name, run_on) VALUES ('0059_bm_dim_card_passagens', now());
+
 REVOKE ALL ON SCHEMA dspd_bm FROM PUBLIC, dspd_coletor, dspd_api, dspd_ref, dspd_webhook, dspd_automacao, dspd_pesquisa, dspd_api_apontamento;
 
 REVOKE ALL ON ALL TABLES IN SCHEMA dspd_bm FROM PUBLIC, dspd_coletor, dspd_api, dspd_ref, dspd_webhook, dspd_automacao, dspd_pesquisa, dspd_api_apontamento;
@@ -1972,7 +1976,7 @@ GRANT SELECT ON dspd_bm.ref_tipo_card TO dspd_coletor;
 
 GRANT SELECT ON dspd_bm.ref_workflow TO dspd_coletor;
 
-GRANT SELECT (card_id, tipo, classe_servico, sistema, area_solicitante, fornecedor, objetivo_estrategico, card_pai, criado_em, comprometido_em, iniciado_em, concluido_em, arquivado_em, motivo_descarte, tamanho_declarado, titulo, granularidade, equipe, quadro_id, coluna_atual_id, excluido_em, eh_subtarefa, data_acordada, responsabilidade_atraso, origem_demanda, fase_deteccao, severidade, causa_raiz, origem_bug, adicionado_apos_inicio_pai, coletado_em, atualizado_por_coleta_id, sistema_origem, primeiro_toque_em, toque_situacao, saiu_backlog_em, etapa_deteccao, fora_do_recorte, finalidade_principal) ON dspd_bm.dim_card TO dspd_api;
+GRANT SELECT (card_id, tipo, classe_servico, sistema, area_solicitante, fornecedor, objetivo_estrategico, card_pai, criado_em, comprometido_em, iniciado_em, concluido_em, arquivado_em, motivo_descarte, tamanho_declarado, titulo, granularidade, equipe, quadro_id, coluna_atual_id, excluido_em, eh_subtarefa, data_acordada, responsabilidade_atraso, origem_demanda, fase_deteccao, severidade, causa_raiz, origem_bug, adicionado_apos_inicio_pai, coletado_em, atualizado_por_coleta_id, sistema_origem, primeiro_toque_em, toque_situacao, saiu_backlog_em, etapa_deteccao, fora_do_recorte, finalidade_principal, passagens) ON dspd_bm.dim_card TO dspd_api;
 
 GRANT SELECT ON dspd_bm.dim_sprint TO dspd_api;
 
