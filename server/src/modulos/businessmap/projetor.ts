@@ -6,7 +6,7 @@ import { emTransacao, type Consultavel, type PoolLike } from '../../plataforma/d
 import { comTravaDaFonte } from '../../plataforma/db/trava.js';
 import { lerCalendarioVigente } from '../referencia/index.js';
 import { COLUNAS_LISTA } from './allow-list.js';
-import { derivarBloqueios, type VersaoBloqueio } from './bloqueios.js';
+import { derivarBloqueios, derivarBloqueiosPorTempos, type VersaoBloqueio } from './bloqueios.js';
 import { ErroColetaBm, exigirEsquemaSemSeed } from './coleta.js';
 import {
   CAMPO_CUSTOMIZADO, CAMPO_ETAPA_DETECCAO_COLUNA, CAMPO_FASE_DETECCAO_COLUNA, CAMPO_MOTIVO_BLOQUEIO, CAMPO_PRIORIDADE_SEVERIDADE, CAMPO_TAMANHO_REGUA, colunasDosCampos, etapasDeLinhas, fasesDeLinhas, motivosDeLinhas, prioridadesDeLinhas, reguaDeLinhas, type LinhaRefDominio,
@@ -27,7 +27,7 @@ import {
 // projeção refeita por card. Nunca escreve nome: `dim_responsavel` é do coletor (F3) e nem consta das tabelas que a reconstrução limpa
 // (DT-1). Não tem cliente HTTP: reprojetar nunca chama o BusinessMap (nem `/users`).
 
-export const VERSAO_PROJETOR = 'bm-f4/5';
+export const VERSAO_PROJETOR = 'bm-f4/6';
 export const TAMANHO_LOTE = 500;
 /** DT-1: a reconstrução limpa SÓ estas tabelas. As outras (evt, versão, fato de transição) são append-only e se completam por idempotência; `fato_bloqueio` é atualizado (fim, duração, motivo), nunca apagado; `dim_responsavel` nunca. */
 export const TABELAS_LIMPAS_NA_RECONSTRUCAO = ['dim_card'] as const;
@@ -156,14 +156,26 @@ const IGUAIS = (a: unknown, b: unknown): boolean => JSON.stringify(a ?? null) ==
 
 type LinhaVersaoBloqueio = {
   id_origem: string; coletado_em: Date; excluido_detectado: boolean; is_blocked: unknown; block_reason_id: unknown; column_id: unknown;
-  archived_at: unknown; custom_fields: unknown;
+  archived_at: unknown; custom_fields: unknown; block_times: unknown;
 };
 
-/** Lote 4a (075, ADR 0029): as versões do `stg_card` só com os campos usados (nunca o payload inteiro) viram `evt_bloqueio`, append-only. */
+/** Notas da via B com o mesmo nome de nota da via A: ganham o prefixo `b_` para os contadores das duas fontes não se somarem (`entidade` tem 40 caracteres). */
+const NOTAS_COMUNS_AS_DUAS_VIAS = new Set(['motivo_ausente', 'motivo_codigo_invalido', 'campo_sem_selecao', 'campo_fora_do_dominio']);
+/** Contador da nota da via B: as quatro comuns às duas vias levam `bloqueio_b_`; a que já nasce `bloqueio_*` não prefixa de novo. */
+export function chaveNotaViaTempos(nota: string): string {
+  if (nota.startsWith('bloqueio_')) return nota;
+  return `bloqueio_${NOTAS_COMUNS_AS_DUAS_VIAS.has(nota) ? 'b_' : ''}${nota}`;
+}
+
+/**
+ * Lote 4a (075, ADR 0029) e K-757 L3 (ADR 0041): as versões do `stg_card` só com os campos usados (nunca o payload inteiro) viram `evt_bloqueio`, append-only.
+ * Duas derivações lado a lado: via A (`is_blocked` entre versões, fonte `comparacao`) e via B (`block_times`, fonte `tempos`); o `id_origem` de cada uma tem identidade própria.
+ */
 async function gravarBloqueios(db: Consultavel, S: Esquemas, ids: readonly string[], ref: Referencia, coletaId: number, inicio: Date, acc: ResultadoProjecao): Promise<void> {
   const versoes = await linhas<LinhaVersaoBloqueio>(db,
     `SELECT id_origem, coletado_em, excluido_detectado, payload -> 'is_blocked' AS is_blocked, payload -> 'block_reason_id' AS block_reason_id,
-      payload -> 'column_id' AS column_id, payload -> 'archived_at' AS archived_at, payload -> 'custom_fields' AS custom_fields
+      payload -> 'column_id' AS column_id, payload -> 'archived_at' AS archived_at, payload -> 'custom_fields' AS custom_fields,
+      payload -> 'block_times' AS block_times
       FROM ${S.bm}.stg_card WHERE id_origem = ANY($1::text[]) ORDER BY id_origem, stg_sk`, [ids]);
   const porColuna = agrupar([...ref.colunas.values()].flat(), (c) => c.coluna_id);
   const marco = (quando: (c: LinhaColuna) => boolean) => (coluna: string, em: string): boolean => { const c = noDia(porColuna.get(coluna), diaDe(Date.parse(em)), []); return c !== undefined && quando(c); };
@@ -173,17 +185,20 @@ async function gravarBloqueios(db: Consultavel, S: Esquemas, ids: readonly strin
     const arquivado = instanteDoBm(v.archived_at);
     porCard.set(v.id_origem, [...(porCard.get(v.id_origem) ?? []), {
       cardId: v.id_origem, coletadoEm: new Date(v.coletado_em).toISOString(), isBlocked: v.is_blocked, blockReasonId: v.block_reason_id, columnId: v.column_id,
-      archivedAt: arquivado === null ? undefined : new Date(arquivado).toISOString(), excluidoDetectado: v.excluido_detectado, customFields: v.custom_fields,
+      archivedAt: arquivado === null ? undefined : new Date(arquivado).toISOString(), excluidoDetectado: v.excluido_detectado, customFields: v.custom_fields, blockTimes: v.block_times,
     }]);
   }
   const registros: (readonly Valor[])[] = [];
   for (const [cardId, vs] of porCard) {
     const r = derivarBloqueios(vs, marcos, ref.camposLista);
     for (const n of new Set(r.notas)) acc.notas[`bloqueio_${n}`] = (acc.notas[`bloqueio_${n}`] ?? 0) + 1;
-    for (const e of r.eventos) registros.push([cardId, e.idOrigem, e.tipo, e.motivoCodigo, e.colunaId, e.fornecedorCodigo, new Date(e.ocorridoEm), inicio, coletaId]);
+    for (const e of r.eventos) registros.push([cardId, e.idOrigem, e.tipo, e.motivoCodigo, e.colunaId, e.fornecedorCodigo, new Date(e.ocorridoEm), inicio, coletaId, 'comparacao']);
+    const t = derivarBloqueiosPorTempos(vs, marcos, ref.camposLista);
+    for (const n of new Set(t.notas)) { const k = chaveNotaViaTempos(n); acc.notas[k] = (acc.notas[k] ?? 0) + 1; }
+    for (const e of t.eventos) registros.push([cardId, e.idOrigem, e.tipo, e.motivoCodigo, e.colunaId, e.fornecedorCodigo, new Date(e.ocorridoEm), inicio, coletaId, 'tempos']);
   }
   acc.bloqueios.lidos += registros.length;
-  acc.bloqueios.inseridos += await inserir(db, `${S.bm}.evt_bloqueio`, ['card_id', 'id_origem', 'tipo', 'motivo_codigo', 'coluna_id', 'fornecedor_codigo', 'ocorrido_em', 'coletado_em', 'coleta_id'],
+  acc.bloqueios.inseridos += await inserir(db, `${S.bm}.evt_bloqueio`, ['card_id', 'id_origem', 'tipo', 'motivo_codigo', 'coluna_id', 'fornecedor_codigo', 'ocorrido_em', 'coletado_em', 'coleta_id', 'fonte'],
     registros, 'ON CONFLICT ON CONSTRAINT uq_evt_bloqueio DO NOTHING');
 }
 
@@ -198,12 +213,12 @@ async function contextoDoFato(db: Consultavel, S: Esquemas): Promise<ContextoFat
 
 /** Lote 4b (075): `fato_bloqueio` dos eventos já gravados (início e fim), com o mapa e o calendário vigentes; só escreve o que é novo ou mudou, sem DELETE. */
 async function montarFatosBloqueio(db: Consultavel, S: Esquemas, ids: readonly string[], ctx: ContextoFato, coletaId: number, inicio: Date, acc: ResultadoProjecao): Promise<void> {
-  const eventos = await linhas<{ card_id: string; id_origem: string; motivo_codigo: string | null; coluna_id: string | null; fornecedor_codigo: string | null; ini: Date; fim: Date | null }>(db,
-    `SELECT i.card_id, i.id_origem, i.motivo_codigo, i.coluna_id, i.fornecedor_codigo, i.ocorrido_em AS ini, f.ocorrido_em AS fim FROM ${S.bm}.evt_bloqueio i
+  const eventos = await linhas<{ card_id: string; id_origem: string; motivo_codigo: string | null; coluna_id: string | null; fornecedor_codigo: string | null; fonte: string; ini: Date; fim: Date | null }>(db,
+    `SELECT i.card_id, i.id_origem, i.fonte, i.motivo_codigo, i.coluna_id, i.fornecedor_codigo, i.ocorrido_em AS ini, f.ocorrido_em AS fim FROM ${S.bm}.evt_bloqueio i
       LEFT JOIN ${S.bm}.evt_bloqueio f ON f.card_id = i.card_id AND f.id_origem = i.id_origem AND f.tipo = 'fim'
       WHERE i.tipo = 'inicio' AND i.card_id = ANY($1::text[])`, [ids]);
   const horas = (e: { ini: Date; fim: Date | null }): number | null => (e.fim === null ? null : Math.round(horasUteisEntre(new Date(e.ini).getTime(), new Date(e.fim).getTime(), ctx.cal) * 100) / 100);
-  const fatos = eventos.map((e) => [e.card_id, e.id_origem, ctx.motivos.get(e.motivo_codigo ?? '') ?? MOTIVO_NAO_CLASSIFICADO, e.coluna_id, e.fornecedor_codigo, e.ini, e.fim, horas(e), inicio, coletaId] as const);
+  const fatos = eventos.map((e) => [e.card_id, e.id_origem, ctx.motivos.get(e.motivo_codigo ?? '') ?? MOTIVO_NAO_CLASSIFICADO, e.coluna_id, e.fornecedor_codigo, e.ini, e.fim, horas(e), inicio, coletaId, e.fonte] as const);
   acc.fatosBloqueio.lidos += fatos.length;
   // o projeto proíbe DO UPDATE: UPDATE só do que mudou (fim, duração ou motivo), depois INSERT do que falta; nunca DELETE
   const col = (i: number): unknown[] => fatos.map((f) => f[i]);
@@ -213,7 +228,7 @@ async function montarFatosBloqueio(db: Consultavel, S: Esquemas, ids: readonly s
       WHERE f.card_id = v.card_id AND f.id_origem = v.id_origem AND (f.fim, f.duracao_horas_uteis, f.motivo) IS DISTINCT FROM (v.fim, v.horas, v.motivo)`,
     [col(0), col(1), col(2), col(6), col(7), coletaId])).rowCount);
   acc.fatosBloqueio.inseridos += await inserir(db, `${S.bm}.fato_bloqueio`,
-    ['card_id', 'id_origem', 'motivo', 'coluna_em_que_bloqueou', 'fornecedor', 'inicio', 'fim', 'duracao_horas_uteis', 'coletado_em', 'atualizado_por_coleta_id'], fatos,
+    ['card_id', 'id_origem', 'motivo', 'coluna_em_que_bloqueou', 'fornecedor', 'inicio', 'fim', 'duracao_horas_uteis', 'coletado_em', 'atualizado_por_coleta_id', 'fonte'], fatos,
     'ON CONFLICT ON CONSTRAINT uq_fato_bloqueio DO NOTHING');
 }
 

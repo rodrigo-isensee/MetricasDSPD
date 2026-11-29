@@ -147,11 +147,12 @@ export const lerTransicoes = async (db: Consultavel, S: Esquemas = esquemasDoAmb
        FROM ${S.bm}.vw_transicao_canonica
       WHERE ${opcoes.tipoResolvidoNaLeitura === true ? '' : 'tipo_coluna IS NOT NULL AND '}direcao IS NOT NULL`)).rows;
 
+/** K-757 L3 (ADR 0041 item 6): uma fonte só, nunca as duas somadas. Até a troca por base do L4, só a via A (`comparacao`); as linhas `tempos` já gravadas pelo projetor ficam fora. */
 export const lerBloqueios = async (db: Consultavel, S: Esquemas = esquemasDoAmbiente()): Promise<LinhaBloqueio[]> =>
   (await db.query<LinhaBloqueio>(
     `SELECT card_id, motivo, coluna_em_que_bloqueou, fornecedor, inicio, fim, duracao_horas_uteis
        FROM ${S.bm}.fato_bloqueio
-      WHERE motivo IS NOT NULL
+      WHERE motivo IS NOT NULL AND fonte = 'comparacao'
       ORDER BY card_id, inicio, bloqueio_sk`)).rows;
 
 export const lerColunas = async (db: Consultavel, S: Esquemas = esquemasDoAmbiente()): Promise<LinhaColuna[]> =>

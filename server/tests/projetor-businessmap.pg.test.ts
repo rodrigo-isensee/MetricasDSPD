@@ -242,6 +242,16 @@ d('F4 do plano 052: projetor contra PostgreSQL', () => {
     expect(await versoes(epico)).toBe(antes);
   });
 
+  it('K-757 L3 (ADR 0041, oráculo): a versão do staging que só acrescenta block_times não cria linha nova em dim_card_versao', async () => {
+    const id = await staging(novo(), [transicao(COL.F, t(2))]);
+    await projetar();
+    const versoes = (): Promise<number> => n('dim_card_versao', 'card_id = $1', [id]);
+    const antes = await versoes();
+    await staging(novo({ card_id: Number(id), block_times: [{ reason_id: 7, start: '2026-08-21T10:00:00Z', end: null, column_id: COL.F, lane_id: 1 }] }), [transicao(COL.F, t(2))], new Date(relogio.getTime() + 60_000));
+    await projetar();
+    expect(await versoes()).toBe(antes);
+  });
+
   it('K-795 (K-731 A1): o card que era projeto e deixa de ser vira granularidade NULL em dim_card, com a versão antiga (projeto) intacta e uma versão nova NULL', async () => {
     const wf35 = (extra: Cartao = {}): Cartao => novo({ board_id: 35, workflow_id: Number(WP), column_id: COL.FP, ...extra });
     const trProjeto = { ...transicao(COL.FP, t(2), null, WP), board_id: 35 };
