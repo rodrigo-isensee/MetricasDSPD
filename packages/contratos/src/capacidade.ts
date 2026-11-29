@@ -154,11 +154,13 @@ const gruposSchema = z.exactOptional(
 /**
  * Governança x finalidade (G5, P6): horas por categoria e coluna, em segundos. `projetoPpm` só nas finalidades e
  * `categoriaPropria` só nas demais (`null` onde o HTML mostra "—"); `total` é o mesmo número da distribuição. A coluna do
- * Unidesk é `semDado: true` até existir fonte (depois entra outra variante, aditiva). Opcional (GV-B, depende do G11).
+ * Unidesk é `semDado: true` até existir fonte (depois entra outra variante, aditiva). Opcional (GV-B, depende do G11); `semProjetoSegundos` é obrigatório dentro dele (GV-0a).
  */
 export const governancaSchema = z
   .object({
     colunaUnidesk: z.object({ semDado: z.literal(true) }).strict(),
+    /** Horas das finalidades fora de projeto no quadro 35 (soma de `total - projetoPpm` nas finalidades, G11 = A), pronta para a frase da tabela (T2.5, sem conta no front). */
+    semProjetoSegundos: segundos,
     linhas: z.array(
       z
         .object({

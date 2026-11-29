@@ -4,6 +4,7 @@ import {
   respostaCapacidadeSchema,
   type RespostaCapacidade,
 } from '@metricas-dspd/contratos'
+import { respostaCapacidadeLeitura } from '@metricas-dspd/contratos/validacao'
 import { leituraDaLinha, type IndicadorPlacar } from '@metricas-dspd/metricas/businessmap'
 import { PARAMETROS_PLACAR_V1, VERSOES_DA_CAPACIDADE } from '@metricas-dspd/metricas/core'
 import {
@@ -25,8 +26,8 @@ describe('capacidade mock (L8): contrato, determinismo e isolamento da base cong
     expect(r.versaoContrato).toBe(1)
   })
 
-  it('hash fixo da fixture (muda só de propósito: a K-919 BK2a tirou a Sustentação das horas)', () => {
-    expect(hashJson(r)).toBe('36ba1693')
+  it('hash fixo da fixture (muda só de propósito: a K-919 BK2a tirou a Sustentação das horas; a CT-031 pôs semProjetoSegundos na governança)', () => {
+    expect(hashJson(r)).toBe('93ee4e4d')
   })
 
   it('é determinística; só as datas seguem o hoje e a semente não a muda', () => {
@@ -302,6 +303,10 @@ describe('capacidade mock (L8): investimento e Placar conferem com a regra da ve
     const g = inv.governanca
     expect(g?.colunaUnidesk).toEqual({ semDado: true })
     const linhas = g?.linhas ?? []
+    // GV-0a: o campo da frase é a soma de total - projetoPpm nas finalidades (as 4 primeiras linhas)
+    expect(g?.semProjetoSegundos).toBe(
+      linhas.slice(0, 4).reduce((s, l) => s + l.total - (l.projetoPpm ?? 0), 0),
+    )
     expect(linhas.map((l) => l.categoria)).toEqual([...C.CATEGORIAS])
     expect(linhas.reduce((s, l) => s + l.total, 0)).toBe(inv.total.segundos)
     for (const [i, l] of linhas.entries()) {
@@ -314,6 +319,15 @@ describe('capacidade mock (L8): investimento e Placar conferem com a regra da ve
       else if (l.categoria === 'nao-classificado')
         expect([l.projetoPpm, l.categoriaPropria]).toEqual([null, null])
       else expect([l.projetoPpm, l.categoriaPropria !== null], l.categoria).toEqual([null, true])
+    }
+  })
+})
+
+describe('capacidade mock (CT-031): as duas respostas da fixture passam no schema e na leitura', () => {
+  it('com e sem opcionais, pela estrita e pela leitura tolerante', () => {
+    for (const x of [r, gerarCapacidadeMockSemOpcionais(CONFIG_PADRAO)]) {
+      expect(respostaCapacidadeSchema.safeParse(x).error?.issues).toBeUndefined()
+      expect(respostaCapacidadeLeitura.safeParse(x).error?.issues).toBeUndefined()
     }
   })
 })

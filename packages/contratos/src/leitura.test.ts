@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
 import { paraLeitura } from './leitura'
 import { respostaApontamentoSchema } from './apontamento'
+import { respostaCapacidadeSchema } from './capacidade'
 import {
   SCHEMAS_RESULTADO,
   SCHEMAS_RESULTADO_LEITURA,
@@ -10,6 +11,7 @@ import {
   paginaColetasLeitura,
   referenciaLeitura,
   respostaApontamentoLeitura,
+  respostaCapacidadeLeitura,
   resultadoO2PaginadoLeitura,
   resultadoO2PaginadoSchema,
   semDadoRealLeitura,
@@ -76,6 +78,7 @@ const TODAS: [string, z.ZodType, z.ZodType][] = [
   ['estado coleta', estadoColetaSchema, estadoColetaLeitura],
   ['pagina coletas', paginaColetasSchema, paginaColetasLeitura],
   ['apontamento', respostaApontamentoSchema, respostaApontamentoLeitura],
+  ['capacidade', respostaCapacidadeSchema, respostaCapacidadeLeitura],
 ]
 
 describe('paraLeitura: forma derivada, em todo nó de todo schema de resposta', () => {

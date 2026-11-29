@@ -5,6 +5,7 @@ import * as s from './schemas'
 import { versaoCriterioSchema } from './comum'
 import { estadoColetaSchema, paginaColetasSchema } from './coletas'
 import { respostaApontamentoSchema } from './apontamento'
+import { respostaCapacidadeSchema } from './capacidade'
 import { paraLeitura } from './leitura'
 import { SCHEMAS_LISTA_CARDS } from './lista-cards'
 import {
@@ -141,6 +142,8 @@ export const versaoCriterioLeitura = paraLeitura(versaoCriterioSchema)
 export const estadoColetaLeitura = paraLeitura(estadoColetaSchema)
 export const paginaColetasLeitura = paraLeitura(paginaColetasSchema)
 export const respostaApontamentoLeitura = paraLeitura(respostaApontamentoSchema)
+/** Capacidade do Tático (B-LT, 119 CT-031): chave nova em objeto fechado não derruba a tela publicada; o `superRefine` da resposta continua valendo (R1). */
+export const respostaCapacidadeLeitura = paraLeitura(respostaCapacidadeSchema)
 
 /** Lista de cards do O10 e do O12 (K-620): as formas de leitura do front, derivadas das estritas de `lista-cards.ts`. */
 export const SCHEMAS_LISTA_CARDS_LEITURA = {
