@@ -989,6 +989,21 @@ export const VERSAO_CRITERIO_CAPACIDADE_CUSTO: VersaoCriterioApontamento = {
   familia: 'capacidade',
 }
 
+/**
+ * Pedido 119 (GV-B1, G5 e G11 = A, T2.6): a tabela Governança x finalidade conta a hora de uma finalidade em Projeto quando ela traz `iniciativaCardId`
+ * (a raiz da cadeia de pais é um card do tipo Projeto no quadro 35, regra do K-668); sem projeto fica só no Total, sem recontar o limite de 100 h.
+ * A coluna do Unidesk fica sem dado até existir fonte. Data provisória (a do PR): o dono confirma a da release.
+ */
+export const VERSAO_CRITERIO_CAPACIDADE_GOVERNANCA: VersaoCriterioApontamento = {
+  id: 'criterio-2026-11-29-capacidade-governanca-projeto',
+  data: '2026-11-29',
+  descricao:
+    'Governança x finalidade da aba Capacidade/Tático: a hora de uma finalidade conta em Projeto quando está sob um projeto do quadro 35 (mesma regra de hora de projeto do Apontamento), sem recontar o limite de 100 h; as demais ficam só no Total e na frase de horas sem projeto; a coluna do Unidesk fica sem dado',
+  afeta: [],
+  ocultaNaHomologacao: true,
+  familia: 'capacidade',
+}
+
 /** Valor médio da hora (decisão do dono de 2026-11-28 13:33): vigente desde a data da versão; a rota lê o valor da configuração e passa à biblioteca. */
 export const VALOR_HORA_PADRAO_REAIS = 140
 
@@ -1006,6 +1021,7 @@ export const VERSOES_DA_CAPACIDADE: readonly VersaoCriterioApontamento[] = [
   VERSAO_CRITERIO_PLACAR_LIMIARES_V2,
   VERSAO_CRITERIO_CAPACIDADE_CUSTO,
   VERSAO_CRITERIO_CAPACIDADE_SUSTENTACAO_ACELERATO,
+  VERSAO_CRITERIO_CAPACIDADE_GOVERNANCA,
 ]
 
 /** Versões do apontamento, à parte das métricas. */
