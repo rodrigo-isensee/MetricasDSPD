@@ -31,3 +31,4 @@ export { gerarExtensaoTambemMock, PARAMETROS_SAZONAIS } from './businessmap/exte
 export { PARAMETROS_FASE2 } from './businessmap/extensaoTambemFase2'
 export { gerarPesquisaMock } from './pesquisa'
 export { gerarBaseBusinessMap } from './businessmap'
+export { gerarCapacidadeMock, gerarCapacidadeMockSemOpcionais } from './capacidade'

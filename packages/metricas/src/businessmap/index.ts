@@ -65,6 +65,8 @@ export { calcularE5 } from './e5'
 export { ENTRADAS_T6 } from './apoio'
 export {
   calcularApontamento,
+  leituraDaLinha,
+  type IndicadorPlacar,
   LIMIARES_ACHADO_PADRAO,
   LIMITE_ATIPICO_HORAS_PADRAO,
   LIMITE_ATIPICO_SEGUNDOS_PADRAO,
