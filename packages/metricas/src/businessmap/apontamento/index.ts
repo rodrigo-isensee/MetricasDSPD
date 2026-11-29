@@ -185,3 +185,13 @@ export {
   type IndicadoresCategoria,
   type IndicadoresDaCategoria,
 } from './indicadores-categoria'
+export {
+  calcularCusto,
+  type CustoAdministrativo,
+  type CustoPorEntrega,
+  type CustoPorFaixa,
+  type EntradaCusto,
+  type EntregaComHoras,
+  type MotivoSemDado,
+  type ResultadoCusto,
+} from './custo'

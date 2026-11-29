@@ -902,6 +902,24 @@ export const PARAMETROS_PLACAR_POR_VERSAO: Readonly<Record<string, ParametrosPla
 }
 
 /**
+ * Pedido 119 (K-914, E1.128, decisões do dono de 2026-11-28 13:33 e 21:49, T2.6): custo estimado em reais = horas apontadas x valor médio da hora
+ * (R$ 140/h, configuração versionada), por entrega e administrativo; por faixa de tamanho fica sem dado (o BusinessMap não traz o campo de tamanho).
+ * Só na aba Capacidade/Tático; nunca por pessoa, nunca como meta. Data provisória (a do PR): o dono confirma a da release.
+ */
+export const VERSAO_CRITERIO_CAPACIDADE_CUSTO: VersaoCriterioApontamento = {
+  id: 'criterio-2026-11-29-capacidade-custo-reais',
+  data: '2026-11-29',
+  descricao:
+    'Custo estimado da aba Capacidade/Tático: horas apontadas vezes o valor médio da hora (R$ 140/h, ajustável por configuração); custo por entrega (cards entregues) e custo administrativo; custo por faixa de tamanho sem dado até o campo de tamanho existir; nunca por pessoa nem como meta',
+  afeta: [],
+  ocultaNaHomologacao: true,
+  familia: 'capacidade',
+}
+
+/** Valor médio da hora (decisão do dono de 2026-11-28 13:33): vigente desde a data da versão; a rota lê o valor da configuração e passa à biblioteca. */
+export const VALOR_HORA_PADRAO_REAIS = 140
+
+/**
  * Versões da aba Capacidade (pedido 119, P6 a P8 e P12), à parte do Apontamento: as regras da aba nova não mudam o Apontamento,
  * então `GET /api/apontamento` não as devolve. A rota da Capacidade (L8 e L9) lê esta lista.
  */
@@ -910,6 +928,7 @@ export const VERSOES_DA_CAPACIDADE: readonly VersaoCriterioApontamento[] = [
   VERSAO_CRITERIO_CAPACIDADE_HORAS_EXTRAS,
   VERSAO_CRITERIO_CAPACIDADE_AUSENCIA,
   VERSAO_CRITERIO_PLACAR_LIMIARES,
+  VERSAO_CRITERIO_CAPACIDADE_CUSTO,
 ]
 
 /** Versões do apontamento, à parte das métricas. */
