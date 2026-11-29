@@ -1,11 +1,10 @@
-import { readFileSync } from 'node:fs'
 import { describe, expect, it, vi } from 'vitest'
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { CALENDARIO_PADRAO } from '../../core/calendario'
 import * as estatistica from '../../core/estatistica'
 import { criarContextoBM } from '../indice'
 import { HOJE_TESTE, trilhaSimples, umaBase, type EspecCard } from '../testing'
-import { calcularIndicadoresCategoria } from './indicadores-categoria'
+import { calcularIndicadoresCategoria, doRecorte } from './indicadores-categoria'
 
 vi.mock('../../core/estatistica', async (orig) => {
   const o = await orig<typeof import('../../core/estatistica')>()
@@ -142,9 +141,22 @@ describe('L6 indicadores por categoria', () => {
     expect(JSON.stringify(r)).not.toContain('Pessoa 01')
   })
 
-  it('o arquivo não importa o Acelerato', () => {
-    const fonte = readFileSync(new URL('./indicadores-categoria.ts', import.meta.url), 'utf8')
-    expect(fonte).not.toMatch(/from\s+['"][^'"]*acelerato/)
+  // A fronteira BusinessMap x Acelerato não se prova lendo a fonte por regex: a regra no-restricted-imports do
+  // eslint.config.js (bloco de packages/metricas/src/businessmap/**, grupo '**/acelerato') já barra o import no lint.
+
+  it('doRecorte filtra marcos e marcosPorId juntos; porId segue inteiro para achar o pai (K-941)', () => {
+    const ctx = criarContextoBM(
+      umaBase([...entregues(2, 'R'), ...entregues(3, 'S')]),
+      HOJE_TESTE,
+      CALENDARIO_PADRAO,
+    )
+    const c = doRecorte(ctx, 'regulatorio', (x) =>
+      x.card_id.startsWith('R') ? 'regulatorio' : 'saude-tecnologica',
+    )
+    expect(c.idx.marcos.map((m) => m.card.card_id)).toEqual(['R0', 'R1'])
+    expect([...c.idx.marcosPorId.keys()].sort()).toEqual(['R0', 'R1'])
+    expect(c.idx.marcosPorId.get('S0')).toBeUndefined()
+    expect(c.idx.porId.size).toBe(ctx.idx.porId.size)
   })
 })
 
