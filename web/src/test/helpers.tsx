@@ -1,5 +1,7 @@
-import { render } from '@testing-library/react'
-import { afterEach, beforeAll } from 'vitest'
+import { render, screen, waitFor, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { cartaoPorId, type PainelComCartoes } from '@metricas-dspd/contratos'
+import { afterEach, beforeAll, expect } from 'vitest'
 import { cartaoGrande } from '@/components/ui/alturasEsqueleto'
 import { createMemoryRouter, RouterProvider, useLocation } from 'react-router'
 import { BarraFiltros, useFiltros, type PainelId } from '@/features/filtros'
@@ -107,4 +109,49 @@ export function renderizarCartao(
     </Provedores>,
   )
   return { ...r, roteador }
+}
+
+/**
+ * Prepara, na sessão, métricas ocultas pela própria tela (pedido 122, F1b): a escolha antiga do navegador não vale
+ * mais, então o único jeito de chegar a um cartão oculto é clicar em Ocultar no mesmo render. Chame depois de
+ * `renderizarApp`. Na tela de Preferências desmarca a caixa da métrica; nos painéis clica em "Ocultar esta métrica".
+ * Complementar em seção fechada: abre a seção, oculta e devolve a seção ao estado em que estava.
+ * Devolve o foco ao corpo da página, como numa tela recém-aberta.
+ */
+export async function ocultarNaSessao(
+  paineis: Partial<Record<PainelComCartoes, readonly string[]>>,
+): Promise<void> {
+  const u = userEvent.setup()
+  for (const [painel, ids] of Object.entries(paineis) as [PainelComCartoes, readonly string[]][]) {
+    for (const id of ids) {
+      const codigo = cartaoPorId(painel, id)?.codigo
+      if (!codigo) throw new Error(`ocultarNaSessao: ${painel}/${id} não está no catálogo`)
+      // Preferências (caixas por painel) ou painel (cartões): espera a tela escolher antes de olhar qual é.
+      await screen.findAllByTestId(/^(grupo-|metrica-)/)
+      const grupo = screen.queryByTestId(`grupo-${painel}`)
+      if (grupo) {
+        const caixa = await within(grupo).findByRole('checkbox', {
+          name: new RegExp(`\\(${codigo}\\)`),
+        })
+        if ((caixa as HTMLInputElement).checked) await u.click(caixa)
+        continue
+      }
+      const nome = `Ocultar esta métrica ${codigo}`
+      let abriu: HTMLDetailsElement | null = null
+      if (!screen.queryByRole('button', { name: nome })) {
+        const mais = screen.queryByTestId<HTMLDetailsElement>('mais-metricas')
+        if (mais && !mais.open) {
+          await u.click(within(mais).getByText(/^Mais métricas/))
+          abriu = mais
+        }
+      }
+      await u.click(await screen.findByRole('button', { name: nome }))
+      await waitFor(() => expect(screen.queryByRole('button', { name: nome })).toBeNull())
+      if (abriu?.isConnected && abriu.open) {
+        await u.click(within(abriu).getByText(/^Mais métricas/))
+        await waitFor(() => expect(abriu?.open).toBe(false))
+      }
+    }
+  }
+  ;(document.activeElement as HTMLElement | null)?.blur()
 }

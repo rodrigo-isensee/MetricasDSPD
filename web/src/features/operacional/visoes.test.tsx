@@ -1,7 +1,7 @@
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
-import { renderizarApp } from '@/test/helpers'
+import { ocultarNaSessao, renderizarApp } from '@/test/helpers'
 import { limiteEspera } from '@/test/espera'
 
 const visaoMarcada = () =>
@@ -328,16 +328,9 @@ describe('filtros por visão (CA-5, CA-6)', () => {
 
 describe('índice da visão (CA-10)', () => {
   it('a Sustentação lista as seções na ordem; ocultar S3 e S4 retira Volume e resolução', async () => {
-    window.localStorage.setItem(
-      'metricas-dspd:preferencias:v1',
-      JSON.stringify({
-        versao: 1,
-        paineis: { sustentacao: { ocultar: ['s3', 's4'] } },
-        atualizadoEm: '2026-10-10T00:00:00.000Z',
-      }),
-    )
     try {
       renderizarApp('/operacional?cadencia=sustentacao')
+      await ocultarNaSessao({ sustentacao: ['s3', 's4'] })
       const nav = await screen.findByRole(
         'navigation',
         { name: 'Ir para' },

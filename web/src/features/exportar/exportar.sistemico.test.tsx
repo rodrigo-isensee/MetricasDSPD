@@ -1,9 +1,9 @@
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { CHAVE_PREFERENCIAS, cartoesDoPainel } from '@metricas-dspd/contratos'
+import { cartoesDoPainel } from '@metricas-dspd/contratos'
 import { MockFonteMetricas } from '@/data/mock/MockFonteMetricas'
-import { renderizarApp } from '@/test/helpers'
+import { ocultarNaSessao, renderizarApp } from '@/test/helpers'
 import * as carregar from './carregarPdf'
 import { limiteEspera } from '@/test/espera'
 
@@ -34,17 +34,10 @@ const textoDoPdf = (i = blobs.length - 1) => (blobs[i] as Blob).text()
 
 describe('Exportar nos painéis (sistêmico)', () => {
   it('lista só as métricas visíveis, gera o PDF e só então carrega o chunk', async () => {
-    window.localStorage.setItem(
-      CHAVE_PREFERENCIAS,
-      JSON.stringify({
-        versao: 1,
-        paineis: { operacional: { ocultar: ['o9', 'o10'] } },
-        atualizadoEm: '2026-10-10T00:00:00.000Z',
-      }),
-    )
     const spy = vi.spyOn(carregar, 'carregarPdf')
     const user = userEvent.setup()
     renderizarApp('/operacional?cadencia=semanal&periodo=4s')
+    await ocultarNaSessao({ operacional: ['o9', 'o10'] })
     const dlg = await abrir(user, 'Exportar')
     expect(spy).not.toHaveBeenCalled()
     expect(within(dlg).getAllByRole('checkbox')).toHaveLength(
@@ -117,16 +110,9 @@ describe('Exportação personalizada (sistêmico)', () => {
   })
 
   it('métrica oculta não aparece na personalizada; sem seleção, o botão não gera', async () => {
-    window.localStorage.setItem(
-      CHAVE_PREFERENCIAS,
-      JSON.stringify({
-        versao: 1,
-        paineis: { tatico: { ocultar: ['t2'] } },
-        atualizadoEm: '2026-10-10T00:00:00.000Z',
-      }),
-    )
     const user = userEvent.setup()
     renderizarApp('/tatico')
+    await ocultarNaSessao({ tatico: ['t2'] })
     const dlg = await abrirVarios(user)
     expect(within(dlg).queryByRole('checkbox', { name: /T2 / })).not.toBeInTheDocument()
     expect(within(dlg).getByRole('checkbox', { name: /T1 / })).toBeInTheDocument()

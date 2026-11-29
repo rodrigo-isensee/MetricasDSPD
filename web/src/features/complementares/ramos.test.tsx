@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { act, render, screen, waitFor, within } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import {
   CATALOGO_CARTOES,
@@ -13,7 +13,7 @@ import {
   FonteAjustada,
 } from '@/features/painel/testes/fonteFixa'
 import { fmtDiasUteis } from '@/lib/formatar'
-import { fonteDeTeste, renderizarApp, renderizarCartao } from '@/test/helpers'
+import { fonteDeTeste, ocultarNaSessao, renderizarApp, renderizarCartao } from '@/test/helpers'
 import { MemoryRouter } from 'react-router'
 import { PREFERENCIAS_PADRAO } from '@metricas-dspd/contratos'
 import type { FontePreferencias } from '@/features/preferencias/fonte'
@@ -67,19 +67,11 @@ describe('ramos dos componentes complementares', () => {
   })
 
   it('com todas as métricas do painel ocultas, a seção diz quantas complementares estão ocultas', async () => {
-    window.localStorage.setItem(
-      'metricas-dspd:preferencias:v1',
-      JSON.stringify({
-        versao: 1,
-        paineis: {
-          estrategico: {
-            ocultar: ['e1', 'e2', 'e3', 'ei-fl3', 'e4', 'e5', 'e6', 'e7', 'e8', 'e9'],
-          },
-        },
-        atualizadoEm: '2026-10-10T00:00:00.000Z',
-      }),
-    )
-    renderizarApp('/estrategico')
+    const { roteador } = renderizarApp('/preferencias')
+    await ocultarNaSessao({
+      estrategico: ['e1', 'e2', 'e3', 'ei-fl3', 'e4', 'e5', 'e6', 'e7', 'e8', 'e9'],
+    })
+    await act(() => roteador.navigate('/estrategico'))
     await screen.findByTestId('painel-oculto-vazio')
     expect(screen.queryByTestId('mais-metricas')).not.toBeInTheDocument()
     expect(screen.getByTestId('mais-metricas-ocultas')).toHaveTextContent(

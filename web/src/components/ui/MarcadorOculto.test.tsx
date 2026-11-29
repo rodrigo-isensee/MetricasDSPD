@@ -17,13 +17,12 @@ function comPrefs(noPadrao: boolean, mostrarNoLugar = vi.fn()) {
 }
 
 describe('MarcadorOculto', () => {
-  it('oculta no padrão da pessoa: diz que fica assim nas próximas visitas', () => {
+  it('CA-2: mesmo com a métrica no padrão guardado, diz só "oculta só nesta visita", nunca "próximas visitas"', () => {
     comPrefs(true)
     expect(
-      screen.getByRole('heading', {
-        name: /Fluxo \(PV1\) · oculta · fica assim nas próximas visitas/,
-      }),
+      screen.getByRole('heading', { name: /Fluxo \(PV1\) · oculta só nesta visita/ }),
     ).toBeInTheDocument()
+    expect(screen.queryByText(/próximas visitas/)).toBeNull()
   })
 
   it('oculta só nesta visita: diz "só nesta visita"', () => {

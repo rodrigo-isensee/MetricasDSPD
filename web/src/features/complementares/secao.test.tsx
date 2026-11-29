@@ -1,8 +1,8 @@
-import { screen, waitFor, within } from '@testing-library/react'
+import { act, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { CATALOGO_CARTOES } from '@metricas-dspd/contratos'
-import { fonteDeTeste, renderizarApp } from '@/test/helpers'
+import { fonteDeTeste, ocultarNaSessao, renderizarApp } from '@/test/helpers'
 
 const PAINEIS = [
   [
@@ -153,28 +153,16 @@ describe('Mais métricas deste painel', () => {
   })
 
   it('pedir um complementar oculto o mostra de novo (link direto)', async () => {
-    window.localStorage.setItem(
-      'metricas-dspd:preferencias:v1',
-      JSON.stringify({
-        versao: 1,
-        paineis: { tatico: { ocultar: ['t6'] } },
-        atualizadoEm: '2026-10-10T00:00:00.000Z',
-      }),
-    )
-    renderizarApp('/tatico#t6')
+    const { roteador } = renderizarApp('/preferencias')
+    await ocultarNaSessao({ tatico: ['t6'] })
+    await act(() => roteador.navigate('/tatico#t6'))
     expect(await screen.findByTestId('metrica-T6')).toBeInTheDocument()
   })
 
   it('sem complementar visível a seção vira uma linha de aviso, nunca some calada', async () => {
-    window.localStorage.setItem(
-      'metricas-dspd:preferencias:v1',
-      JSON.stringify({
-        versao: 1,
-        paineis: { tatico: { ocultar: ['t6', 't8', 't15', 't10', 't11', 't12', 't13', 't14'] } },
-        atualizadoEm: '2026-10-10T00:00:00.000Z',
-      }),
-    )
-    renderizarApp('/tatico')
+    const { roteador } = renderizarApp('/preferencias')
+    await ocultarNaSessao({ tatico: ['t6', 't8', 't15', 't10', 't11', 't12', 't13', 't14'] })
+    await act(() => roteador.navigate('/tatico'))
     await screen.findByRole('heading', { level: 1, name: 'Tático' })
     await screen.findByTestId('botao-metricas')
     expect(screen.queryByTestId('mais-metricas')).not.toBeInTheDocument()
@@ -184,15 +172,9 @@ describe('Mais métricas deste painel', () => {
   })
 
   it('na Sustentação, as 6 complementares ocultas aparecem na linha de aviso', async () => {
-    window.localStorage.setItem(
-      'metricas-dspd:preferencias:v1',
-      JSON.stringify({
-        versao: 1,
-        paineis: { sustentacao: { ocultar: ['s8', 's9', 's10', 's11', 'o17', 's12'] } },
-        atualizadoEm: '2026-10-10T00:00:00.000Z',
-      }),
-    )
-    renderizarApp('/operacional?cadencia=sustentacao')
+    const { roteador } = renderizarApp('/preferencias')
+    await ocultarNaSessao({ sustentacao: ['s8', 's9', 's10', 's11', 'o17', 's12'] })
+    await act(() => roteador.navigate('/operacional?cadencia=sustentacao'))
     expect(await screen.findByTestId('mais-metricas-ocultas')).toHaveTextContent(
       '6 complementares ocultas pelas suas preferências',
     )

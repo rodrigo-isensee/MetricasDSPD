@@ -15,6 +15,9 @@ export type MarcadoresOcultas = 'mostrar' | 'esconder'
 /** Chave própria: o perfil versionado do contrato (`CHAVE_PREFERENCIAS`) descarta campo que não conhece. */
 export const CHAVE_MARCADORES = 'metricas-dspd:marcadores-ocultas:v1'
 
+/** Marca local do aviso da migração da v1 (pedido 122, P-122-F): guardada ao fechar o aviso, nunca apagada. */
+export const CHAVE_AVISO_MIGRACAO = 'metricas-dspd:aviso-preferencias-122:v1'
+
 /**
  * Porta das preferências de métricas. Hoje: `LocalStoragePreferencias` (sem login). Com o SSO entra
  * uma implementação HTTP (`GET`/`PUT /me/preferencias-metricas`, sem parâmetro de usuário) e a tela
@@ -29,6 +32,9 @@ export interface FontePreferencias {
   /** Valor ausente, ilegível ou desconhecido vira `mostrar`: quem já tem preferência salva não muda. */
   obterMarcadores?(): Promise<MarcadoresOcultas>
   salvarMarcadores?(m: MarcadoresOcultas): Promise<void>
+  /** A pessoa já fechou o aviso da migração neste navegador? Ausente ou ilegível vale `false`. */
+  avisoMigracaoVisto?(): Promise<boolean>
+  marcarAvisoMigracaoVisto?(): Promise<void>
 }
 
 /** Rejeição de `salvar` quando o perfil guardado vem de versão mais nova (A6): a tela mostra aviso próprio. */
@@ -79,6 +85,27 @@ export class LocalStoragePreferencias implements FontePreferencias {
       } catch {
         resolver('mostrar')
       }
+    })
+  }
+
+  avisoMigracaoVisto(): Promise<boolean> {
+    return new Promise((resolver) => {
+      try {
+        resolver(this.armazenamento.getItem(CHAVE_AVISO_MIGRACAO) !== null)
+      } catch {
+        resolver(false)
+      }
+    })
+  }
+
+  marcarAvisoMigracaoVisto(): Promise<void> {
+    return new Promise((resolver) => {
+      try {
+        this.armazenamento.setItem(CHAVE_AVISO_MIGRACAO, '1')
+      } catch {
+        // Sem gravar, o aviso volta na próxima carga: pior que isso é quebrar a tela.
+      }
+      resolver()
     })
   }
 

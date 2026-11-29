@@ -1,19 +1,17 @@
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { act, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { describe, expect, it } from 'vitest'
 import {
-  CHAVE_PREFERENCIAS,
   cartoesDoPainel,
   corpoSemDadoReal,
   origemDaMetrica,
   type MetricaId,
   type EstadoColeta,
-  type PreferenciasMetricas,
   MOTIVO_O26_HISTORICO_RESPONSAVEIS,
 } from '@metricas-dspd/contratos'
 import { CartaoMetrica } from '@/components/ui'
 import { SemDadoRealErro } from '@/data'
-import { fonteDeTeste, renderizarApp } from '@/test/helpers'
+import { fonteDeTeste, ocultarNaSessao, renderizarApp } from '@/test/helpers'
 import { fraseDoMotivo } from '@/lib/fraseDoMotivo'
 import { contarSemDadoReal, origemDoCartao } from './OrigemDosCartoes'
 
@@ -70,15 +68,6 @@ const fonteApi = () =>
         }),
     },
   }) as typeof fonteDeTeste
-
-function ocultarTudo(painel: 'operacional') {
-  const p: PreferenciasMetricas = {
-    versao: 1,
-    paineis: { [painel]: { ocultar: cartoesDoPainel(painel).map((c) => c.id) } },
-    atualizadoEm: '2026-10-31T00:00:00.000Z',
-  }
-  window.localStorage.setItem(CHAVE_PREFERENCIAS, JSON.stringify(p))
-}
 
 describe('origem do cartão (pedido 060)', () => {
   it('com a API real, cartão cuja métrica é mock no contrato está sem dado real, com o motivo, e nunca é fictício', () => {
@@ -265,8 +254,10 @@ describe('Visão geral sem dado real', () => {
 
 describe('painel com todas as métricas ocultas (P-5 = B)', () => {
   it('a faixa "Período de ajuste", o selo de frescor e a nota de sem dado real continuam visíveis', async () => {
-    ocultarTudo('operacional')
-    renderizarApp('/operacional?cadencia=semanal', fonteApi())
+    // As 12 do núcleo se espalham pela Diária e pela Semanal: oculta tudo nas Preferências e vai para o painel.
+    const { roteador } = renderizarApp('/preferencias', fonteApi())
+    await ocultarNaSessao({ operacional: cartoesDoPainel('operacional').map((c) => c.id) })
+    await act(() => roteador.navigate('/operacional?cadencia=semanal'))
     expect(await screen.findByTestId('painel-oculto-vazio')).toBeInTheDocument()
     await waitFor(() =>
       expect(screen.getByTestId('faixa-calibracao-businessmap')).toBeInTheDocument(),

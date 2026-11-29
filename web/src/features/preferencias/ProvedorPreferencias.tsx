@@ -17,15 +17,10 @@ import {
   type PreferenciasMetricas,
 } from '@metricas-dspd/contratos'
 import { nomeComCodigo } from '@/content/termos'
-import {
-  ErroVersaoMaisNova,
-  ocultosValidos,
-  type FontePreferencias,
-  type MarcadoresOcultas,
-} from './fonte'
+import { ocultosValidos, type FontePreferencias, type MarcadoresOcultas } from './fonte'
 
-type ResultadoSalvar = 'salvo' | 'erro' | 'versao-nova'
-export type EstadoSalvar = 'ocioso' | 'salvo' | 'erro' | 'versao-nova'
+type ResultadoSalvar = 'salvo' | 'erro'
+export type EstadoSalvar = 'ocioso' | 'salvo' | 'erro'
 
 export interface PreferenciasValor {
   /** false até a primeira leitura da fonte: os painéis esperam para não piscar com o recorte errado. */
@@ -48,6 +43,9 @@ export interface PreferenciasValor {
   desfazerRestaurarPadrao: () => void
   /** `null` volta ao perfil ("Usar minhas preferências"); lista vazia = "Mostrar todas". */
   definirNaVisita: (painel: PainelComCartoes, ocultos: readonly CartaoId[] | null) => void
+  /** Aviso da migração da v1 (P-122-F): a pessoa tinha ocultado algo neste navegador e ainda não fechou o aviso. */
+  avisoMigracao: boolean
+  dispensarAvisoMigracao: () => void
   /** Seção "Mais métricas deste painel" aberta na visita (fechada por padrão; vale na sessão, não no perfil). */
   secaoAberta: (painel: PainelComCartoes) => boolean
   definirSecaoAberta: (painel: PainelComCartoes, aberta: boolean) => void
@@ -61,9 +59,15 @@ export function usePreferencias(): PreferenciasValor {
   return v
 }
 
+/** Alguma métrica ocultada na v1 guardada no navegador (o que o aviso da migração conta). */
+const v1TinhaOcultas = (p: PreferenciasMetricas) =>
+  Object.values(p.paineis).some((x) => x.ocultar.length > 0)
+
 /**
- * Estado das preferências no navegador: perfil (persistido pela `FontePreferencias`) e ajustes da
- * visita (só em memória, nunca persistidos nem na URL). Nada aqui chega a cálculo, alerta ou aviso.
+ * Estado das preferências no navegador. Pedido 122 (F1b, P-122-F): a v1 guardada no navegador NÃO decide mais o
+ * que fica habilitado (quem decide é a exibição para todos, `features/exibicao`): é lida só para o aviso da
+ * migração e nunca é apagada nem regravada aqui. O ajuste feito na tela vale na sessão (memória), sem tocar na v1.
+ * Nada aqui chega a cálculo, alerta ou aviso.
  */
 export function ProvedorPreferencias({
   fonte,
@@ -75,6 +79,7 @@ export function ProvedorPreferencias({
   const [prefs, setPrefs] = useState<PreferenciasMetricas>(PREFERENCIAS_PADRAO)
   const [marcadores, setMarcadores] = useState<MarcadoresOcultas>('mostrar')
   const [pronto, setPronto] = useState(false)
+  const [avisoMigracao, setAvisoMigracao] = useState(false)
   const [estadoSalvar, setEstadoSalvar] = useState<EstadoSalvar>('ocioso')
   const [visita, setVisita] = useState<Partial<Record<PainelComCartoes, readonly CartaoId[]>>>({})
   const [abertas, setAbertas] = useState<Partial<Record<PainelComCartoes, boolean>>>({})
@@ -93,37 +98,35 @@ export function ProvedorPreferencias({
       (fonte.obterMarcadores?.() ?? Promise.resolve<MarcadoresOcultas>('mostrar')).catch(
         () => 'mostrar',
       )
-    void Promise.all([fonte.obter().catch(() => PREFERENCIAS_PADRAO), lerMarcadores()]).then(
-      ([p, m]) => {
-        if (!vivo) return
-        atual.current = p
-        setPrefs(p)
-        setMarcadores(m)
-        setPronto(true)
-      },
-    )
+    const lerVisto = (): Promise<boolean> =>
+      (fonte.avisoMigracaoVisto?.() ?? Promise.resolve(false)).catch(() => false)
+    void Promise.all([
+      fonte.obter().catch(() => PREFERENCIAS_PADRAO),
+      lerMarcadores(),
+      lerVisto(),
+    ]).then(([v1, m, visto]) => {
+      if (!vivo) return
+      // A v1 só acende o aviso: o recorte parte do padrão (tudo habilitado), como a marcação para todos.
+      setAvisoMigracao(!visto && v1TinhaOcultas(v1))
+      setMarcadores(m)
+      setPronto(true)
+    })
     return () => {
       vivo = false
     }
   }, [fonte])
 
-  const gravar = useCallback(
-    (paineis: PreferenciasMetricas['paineis']) => {
-      const prox: PreferenciasMetricas = {
-        versao: 1,
-        paineis,
-        atualizadoEm: new Date().toISOString(),
-      }
-      // A escolha fica na tela mesmo se salvar falhar (spec, fluxo 5).
-      atual.current = prox
-      setPrefs(prox)
-      return fonte.salvar(prox).then(
-        (): ResultadoSalvar => 'salvo',
-        (e: unknown): ResultadoSalvar => (e instanceof ErroVersaoMaisNova ? 'versao-nova' : 'erro'),
-      )
-    },
-    [fonte],
-  )
+  const gravar = useCallback((paineis: PreferenciasMetricas['paineis']) => {
+    const prox: PreferenciasMetricas = {
+      versao: 1,
+      paineis,
+      atualizadoEm: new Date().toISOString(),
+    }
+    // F1b: o ajuste vale na sessão; a v1 guardada fica intacta (a volta de versão ainda a lê).
+    atual.current = prox
+    setPrefs(prox)
+    return Promise.resolve<ResultadoSalvar>('salvo')
+  }, [])
 
   // A escolha fica na tela mesmo se salvar falhar, como as demais.
   const gravarMarcadores = useCallback(
@@ -140,9 +143,7 @@ export function ProvedorPreferencias({
   // Uma ou mais gravações juntas: o estado final prioriza a falha, para o salvo de uma não apagar o aviso da outra.
   const concluir = useCallback((gravacoes: Promise<ResultadoSalvar>[]) => {
     void Promise.all(gravacoes).then((rs) =>
-      setEstadoSalvar(
-        rs.includes('versao-nova') ? 'versao-nova' : rs.includes('erro') ? 'erro' : 'salvo',
-      ),
+      setEstadoSalvar(rs.includes('erro') ? 'erro' : 'salvo'),
     )
   }, [])
 
@@ -154,6 +155,11 @@ export function ProvedorPreferencias({
       estadoSalvar,
       marcadoresOcultas: marcadores,
       definirMarcadoresOcultas: (m) => concluir([gravarMarcadores(m)]),
+      avisoMigracao,
+      dispensarAvisoMigracao: () => {
+        setAvisoMigracao(false)
+        void (fonte.marcarAvisoMigracaoVisto?.() ?? Promise.resolve()).catch(() => undefined)
+      },
       ocultosSalvos: salvos,
       ocultosNaVisita: (p) => visita[p] ?? salvos(p),
       definirSalvos: (p, ocultos) => {
@@ -170,7 +176,7 @@ export function ProvedorPreferencias({
           visita,
           abertas,
           marcadores,
-          // Nomeia o que o Desfazer devolve: o padrão salvo e o ajuste da visita (ambos voltam).
+          // Nomeia o que o Desfazer devolve: o que estava oculto na sessão e o ajuste da visita (ambos voltam).
           codigos: PAINEIS_COM_CARTOES.flatMap((p) => {
             const voltam = [...salvos(p), ...(visita[p] ?? [])]
             return cartoesDoPainel(p)
@@ -218,6 +224,7 @@ export function ProvedorPreferencias({
     prefs,
     marcadores,
     pronto,
+    avisoMigracao,
     estadoSalvar,
     visita,
     abertas,

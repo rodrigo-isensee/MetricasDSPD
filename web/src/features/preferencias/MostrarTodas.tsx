@@ -6,8 +6,7 @@ import { usePreferenciasPainel } from '@/components/ui/PreferenciasPainel'
 import { rotuloDesfazer } from './rotuloDesfazer'
 
 /**
- * "Mostrar todas" com confirmação que nomeia o que muda. Vale só nesta visita: o padrão salvo não
- * muda. O Desfazer fica na própria tela, sem prazo (`DesfazerMostrarTodas`).
+ * "Mostrar todas" com confirmação que nomeia o que muda. Vale só nesta visita. O Desfazer fica na própria tela, sem prazo (`DesfazerMostrarTodas`).
  */
 export function MostrarTodas() {
   const p = usePreferenciasPainel()
@@ -47,8 +46,7 @@ export function MostrarTodas() {
           <Dialog.Description className="mt-2 text-sm">
             {ocultas.length === 1 ? 'A métrica oculta' : `As ${ocultas.length} métricas ocultas`} (
             {ocultas.join(', ')}) {ocultas.length === 1 ? 'passa' : 'passam'} a aparecer nesta
-            visita. Seu padrão salvo não muda. Você pode desfazer logo depois, sem prazo, pelo botão
-            que aparece nesta tela.
+            visita. Você pode desfazer logo depois, sem prazo, pelo botão que aparece nesta tela.
           </Dialog.Description>
           <div className="mt-4 flex justify-end gap-2">
             <Dialog.Close asChild>

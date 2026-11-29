@@ -1,12 +1,12 @@
-import { render, screen, waitFor } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
-import { describe, expect, it, vi } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import { PREFERENCIAS_PADRAO } from '@metricas-dspd/contratos'
 import { usePreferenciasPainel } from '@/components/ui'
 import { BotaoMetricas } from './BotaoMetricas'
 import { DesfazerMostrarTodas, MostrarTodas } from './MostrarTodas'
-import { ErroVersaoMaisNova, type FontePreferencias } from './fonte'
+import type { FontePreferencias } from './fonte'
 import { ProvedorPainelPreferencias } from './ProvedorPainelPreferencias'
 import { ProvedorPreferencias, usePreferencias } from './ProvedorPreferencias'
 
@@ -168,125 +168,75 @@ describe('ProvedorPreferencias e ProvedorPainelPreferencias', () => {
     expect(regiao).toHaveTextContent(texto)
   })
 
-  it('K-074 F2 (U1): Ocultar grava no padrão da pessoa; Mostrar do marcador tira do padrão; o ajuste da caixa Métricas segue só na visita', async () => {
-    const u = userEvent.setup()
-    const salvar = vi.fn(() => Promise.resolve())
-    const fonte: FontePreferencias = { ...fonteLocal(), salvar }
-    function Padrao() {
+  describe('regra de sessão: Ocultar e Mostrar do marcador nunca passam para o padrão o que só a visita escondeu', () => {
+    function Sessao() {
       const p = usePreferenciasPainel()
       return (
         <div>
           <button onClick={() => p?.ocultarCartao('o2')}>ocultar-o2</button>
+          <button onClick={() => p?.ocultarCartao('o5')}>ocultar-o5</button>
+          <button onClick={() => p?.mostrar('o5')}>mostrar-o5</button>
+          <button onClick={() => p?.mostrarTodas()}>mostrar-todas</button>
           <button onClick={() => p?.mostrarNoLugar('o2')}>mostrar-no-lugar-o2</button>
+          <button onClick={() => p?.mostrarNoLugar('o5')}>mostrar-no-lugar-o5</button>
           <button onClick={() => p?.alternar('o3', false)}>caixa-o3</button>
           <output data-testid="padrao-o2">{String(p?.ocultoNoPadrao('o2'))}</output>
           <output data-testid="padrao-o3">{String(p?.ocultoNoPadrao('o3'))}</output>
-          <output data-testid="n">{p?.visiveis}</output>
-        </div>
-      )
-    }
-    const ultimo = () => (salvar.mock.calls.at(-1) as unknown as [{ paineis: unknown }])[0].paineis
-    render(
-      <MemoryRouter>
-        <ProvedorPreferencias fonte={fonte}>
-          <ProvedorPainelPreferencias painel="operacional">
-            <Padrao />
-          </ProvedorPainelPreferencias>
-        </ProvedorPreferencias>
-      </MemoryRouter>,
-    )
-    await u.click(await screen.findByRole('button', { name: 'ocultar-o2' }))
-    expect(ultimo()).toEqual({ operacional: { ocultar: ['o2'] } })
-    expect(screen.getByTestId('padrao-o2')).toHaveTextContent('true')
-    await u.click(screen.getByRole('button', { name: 'caixa-o3' }))
-    expect(screen.getByTestId('n')).toHaveTextContent('10')
-    expect(screen.getByTestId('padrao-o3')).toHaveTextContent('false')
-    expect(salvar).toHaveBeenCalledTimes(1)
-    await u.click(screen.getByRole('button', { name: 'mostrar-no-lugar-o2' }))
-    // Sem promoção: o O3 escondido só na visita não vira padrão.
-    expect(ultimo()).toEqual({ operacional: { ocultar: [] } })
-    expect(screen.getByTestId('padrao-o3')).toHaveTextContent('false')
-    expect(screen.getByTestId('n')).toHaveTextContent('11')
-    expect(screen.getByTestId('padrao-o2')).toHaveTextContent('false')
-  })
-
-  it('K-074 F2 (A1): Mostrar todas na visita e depois Ocultar O2 não apaga do padrão o O5 oculto antes', async () => {
-    const u = userEvent.setup()
-    const salvar = vi.fn(() => Promise.resolve())
-    const fonte: FontePreferencias = {
-      ...fonteLocal(),
-      obter: () =>
-        Promise.resolve({ ...PREFERENCIAS_PADRAO, paineis: { operacional: { ocultar: ['o5'] } } }),
-      salvar,
-    }
-    function Perda() {
-      const p = usePreferenciasPainel()
-      return (
-        <div>
-          <button onClick={() => p?.mostrarTodas()}>mostrar-todas</button>
-          <button onClick={() => p?.ocultarCartao('o2')}>ocultar-o2</button>
-          <output data-testid="padrao-o5">{String(p?.ocultoNoPadrao('o5'))}</output>
-          <output data-testid="n">{p?.visiveis}</output>
-        </div>
-      )
-    }
-    render(
-      <MemoryRouter>
-        <ProvedorPreferencias fonte={fonte}>
-          <ProvedorPainelPreferencias painel="operacional">
-            <Perda />
-          </ProvedorPainelPreferencias>
-        </ProvedorPreferencias>
-      </MemoryRouter>,
-    )
-    await u.click(await screen.findByRole('button', { name: 'mostrar-todas' }))
-    expect(screen.getByTestId('n')).toHaveTextContent('12')
-    await u.click(screen.getByRole('button', { name: 'ocultar-o2' }))
-    const ultimo = (salvar.mock.calls.at(-1) as unknown as [{ paineis: unknown }])[0].paineis
-    expect(ultimo).toEqual({ operacional: { ocultar: ['o5', 'o2'] } })
-    expect(screen.getByTestId('padrao-o5')).toHaveTextContent('true')
-    // O ajuste da visita (tudo visível) segue valendo para o O5, e só o O2 sai.
-    expect(screen.getByTestId('n')).toHaveTextContent('11')
-  })
-
-  it('K-446 (A2 do review): Mostrar no marcador de um cartão que estava no padrão e só aparecia na visita tira o id também do padrão', async () => {
-    const u = userEvent.setup()
-    const salvar = vi.fn(() => Promise.resolve())
-    const fonte: FontePreferencias = {
-      ...fonteLocal(),
-      obter: () =>
-        Promise.resolve({ ...PREFERENCIAS_PADRAO, paineis: { operacional: { ocultar: ['o5'] } } }),
-      salvar,
-    }
-    function Seq() {
-      const p = usePreferenciasPainel()
-      return (
-        <div>
-          <button onClick={() => p?.mostrar('o5')}>mostrar-o5</button>
-          <button onClick={() => p?.ocultarCartao('o5')}>ocultar-o5</button>
-          <button onClick={() => p?.mostrarNoLugar('o5')}>mostrar-no-lugar-o5</button>
           <output data-testid="padrao-o5">{String(p?.ocultoNoPadrao('o5'))}</output>
           <output data-testid="oculto-o5">{String(p?.estaOculto('o5'))}</output>
+          <output data-testid="n">{p?.visiveis}</output>
         </div>
       )
     }
-    render(
-      <MemoryRouter>
-        <ProvedorPreferencias fonte={fonte}>
-          <ProvedorPainelPreferencias painel="operacional">
-            <Seq />
-          </ProvedorPainelPreferencias>
-        </ProvedorPreferencias>
-      </MemoryRouter>,
-    )
-    await u.click(await screen.findByRole('button', { name: 'mostrar-o5' }))
-    expect(screen.getByTestId('oculto-o5')).toHaveTextContent('false')
-    await u.click(screen.getByRole('button', { name: 'ocultar-o5' }))
-    await u.click(screen.getByRole('button', { name: 'mostrar-no-lugar-o5' }))
-    const ultimo = (salvar.mock.calls.at(-1) as unknown as [{ paineis: unknown }])[0].paineis
-    expect(ultimo).toEqual({ operacional: { ocultar: [] } })
-    expect(screen.getByTestId('padrao-o5')).toHaveTextContent('false')
-    expect(screen.getByTestId('oculto-o5')).toHaveTextContent('false')
+    const montar = () =>
+      render(
+        <MemoryRouter>
+          <ProvedorPreferencias fonte={fonteLocal()}>
+            <ProvedorPainelPreferencias painel="operacional">
+              <Sessao />
+            </ProvedorPainelPreferencias>
+          </ProvedorPreferencias>
+        </MemoryRouter>,
+      )
+
+    it('U1: Mostrar do marcador tira o cartão do padrão e não promove o O3 escondido só na visita', async () => {
+      const u = userEvent.setup()
+      montar()
+      await u.click(await screen.findByRole('button', { name: 'ocultar-o2' }))
+      expect(screen.getByTestId('padrao-o2')).toHaveTextContent('true')
+      await u.click(screen.getByRole('button', { name: 'caixa-o3' }))
+      expect(screen.getByTestId('n')).toHaveTextContent('10')
+      expect(screen.getByTestId('padrao-o3')).toHaveTextContent('false')
+      await u.click(screen.getByRole('button', { name: 'mostrar-no-lugar-o2' }))
+      expect(screen.getByTestId('padrao-o3')).toHaveTextContent('false')
+      expect(screen.getByTestId('padrao-o2')).toHaveTextContent('false')
+      expect(screen.getByTestId('n')).toHaveTextContent('11')
+    })
+
+    it('A1: Mostrar todas na visita e depois Ocultar O2 não apaga do padrão o O5 oculto antes', async () => {
+      const u = userEvent.setup()
+      montar()
+      await u.click(await screen.findByRole('button', { name: 'ocultar-o5' }))
+      await u.click(screen.getByRole('button', { name: 'mostrar-todas' }))
+      expect(screen.getByTestId('n')).toHaveTextContent('12')
+      await u.click(screen.getByRole('button', { name: 'ocultar-o2' }))
+      expect(screen.getByTestId('padrao-o5')).toHaveTextContent('true')
+      expect(screen.getByTestId('padrao-o2')).toHaveTextContent('true')
+      // O ajuste da visita (tudo visível) segue valendo para o O5, e só o O2 sai.
+      expect(screen.getByTestId('n')).toHaveTextContent('11')
+    })
+
+    it('A2: Mostrar no marcador de um cartão que estava no padrão e só aparecia na visita tira o id também do padrão', async () => {
+      const u = userEvent.setup()
+      montar()
+      await u.click(await screen.findByRole('button', { name: 'ocultar-o5' }))
+      await u.click(screen.getByRole('button', { name: 'mostrar-o5' }))
+      expect(screen.getByTestId('oculto-o5')).toHaveTextContent('false')
+      await u.click(screen.getByRole('button', { name: 'ocultar-o5' }))
+      await u.click(screen.getByRole('button', { name: 'mostrar-no-lugar-o5' }))
+      expect(screen.getByTestId('padrao-o5')).toHaveTextContent('false')
+      expect(screen.getByTestId('oculto-o5')).toHaveTextContent('false')
+    })
   })
 
   it('K-074 F5 / review A1: depois do Restaurar padrão, mudar a visita ou a seção solta o Desfazer e o nomeia com os códigos da visita', async () => {
@@ -392,62 +342,6 @@ describe('ProvedorPreferencias e ProvedorPainelPreferencias', () => {
     expect(screen.getByTestId('anuncio-preferencias')).toHaveTextContent(
       'Voltaram a ficar ocultas: Tempo de ciclo (O3).',
     )
-  })
-
-  describe('review A1 (E1.170): gravações juntas do Restaurar e do Desfazer', () => {
-    function Cena() {
-      const p = usePreferencias()
-      return (
-        <div>
-          <button onClick={() => p.definirMarcadoresOcultas('esconder')}>esconder</button>
-          <button onClick={p.restaurarPadrao}>restaurar</button>
-          <button onClick={p.desfazerRestaurarPadrao}>desfazer</button>
-          <output data-testid="estado">{p.estadoSalvar}</output>
-        </div>
-      )
-    }
-    const montar = (f: FontePreferencias) =>
-      render(
-        <MemoryRouter>
-          <ProvedorPreferencias fonte={f}>
-            <Cena />
-          </ProvedorPreferencias>
-        </MemoryRouter>,
-      )
-
-    it('Restaurar padrão: perfil falha e marcadores salvam, o erro continua à vista', async () => {
-      const u = userEvent.setup()
-      const f: FontePreferencias = {
-        ...fonteLocal(),
-        salvar: () => Promise.reject(new Error('rede')),
-        obterMarcadores: () => Promise.resolve('esconder'),
-        salvarMarcadores: () => Promise.resolve(),
-      }
-      montar(f)
-      await u.click(await screen.findByRole('button', { name: 'restaurar' }))
-      await waitFor(() => expect(screen.getByTestId('estado')).toHaveTextContent('erro'))
-      await new Promise((r) => setTimeout(r, 20))
-      expect(screen.getByTestId('estado')).toHaveTextContent('erro')
-    })
-
-    it('Desfazer: perfil falha com versão nova e marcadores salvam, o aviso continua', async () => {
-      const u = userEvent.setup()
-      let falha = false
-      const f: FontePreferencias = {
-        ...fonteLocal(),
-        salvar: () => (falha ? Promise.reject(new ErroVersaoMaisNova()) : Promise.resolve()),
-        obterMarcadores: () => Promise.resolve('esconder'),
-        salvarMarcadores: () => Promise.resolve(),
-      }
-      montar(f)
-      await u.click(await screen.findByRole('button', { name: 'restaurar' }))
-      await waitFor(() => expect(screen.getByTestId('estado')).toHaveTextContent('salvo'))
-      falha = true
-      await u.click(screen.getByRole('button', { name: 'desfazer' }))
-      await waitFor(() => expect(screen.getByTestId('estado')).toHaveTextContent('versao-nova'))
-      await new Promise((r) => setTimeout(r, 20))
-      expect(screen.getByTestId('estado')).toHaveTextContent('versao-nova')
-    })
   })
 
   describe('K510 foco depois de Mostrar (CA-12 e CA-13)', () => {
