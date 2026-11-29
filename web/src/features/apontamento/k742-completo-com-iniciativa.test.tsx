@@ -119,6 +119,12 @@ describe('K-742 F1, CA-10: o completo com iniciativa na qualidade geral', () => 
     expect(within(el).getByTestId('nota-AP-QUALIDADE')).toHaveTextContent(COMO_LER_ANTES)
   })
 
+  it('abaixo do piso, a leitura diz que o percentual aparece com 20 apontamentos com iniciativa ou mais', async () => {
+    renderizar(poucos)
+    const el = await cartao('AP-QUALIDADE')
+    expect(el).toHaveTextContent('o percentual aparece com 20 apontamentos com iniciativa ou mais.')
+  })
+
   it('com amostra pequena (k de n), mostra a contagem com iniciativa e nenhum percentual', async () => {
     renderizar(poucos)
     const el = await cartao('AP-QUALIDADE')
