@@ -120,6 +120,19 @@ describe("O26: passagens de mão (D-5' = B, Q-a = 1 passagem, Q-b = conta)", () 
     expect(r.base.n).toBe(23)
   })
 
+  it('K-549 F1b A2: card sem responsável (passagens ausente) fica em semDado e não entra em faixa, percentual nem P85', () => {
+    const g = grupo('m', 20, 'Melhoria', 1, 2)
+    const r = calcularO26(
+      ctxDe([...g.cards, entregue('sem-resp', 'Melhoria', 2)]),
+      F,
+      extDe(g.mapa),
+    )
+    expect(bloco(r, 'Melhoria')).toMatchObject({ entregas: 20, semDado: 1 })
+    expect(faixa(r, 'Melhoria', '0')?.itens).toBe(0)
+    expect(faixa(r, 'Melhoria', '1')?.pct).toEqual({ status: 'ok', k: 20, n: 20, pct: 100 })
+    expect(bloco(r, 'Melhoria')?.faixas.reduce((a, f) => a + f.itens, 0)).toBe(20)
+  })
+
   it('um bloco por tipo (regra 7): 20 em um tipo não destrava o outro', () => {
     const a = grupo('a', 20, 'Requisição', 1, 2)
     const b = grupo('b', 19, 'Melhoria', 1, 2)

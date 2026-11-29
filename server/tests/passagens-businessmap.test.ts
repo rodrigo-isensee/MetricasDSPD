@@ -75,6 +75,14 @@ describe('passagensDoCard: sem dado (nulo, nunca 0)', () => {
     expect(calcular(versoes, { comprometidoEm: 'não é data' })).toBeNull();
     expect(calcular([v('lixo', 'A')])).toBeNull();
   });
+  it('K-549 F1b A2: card sem responsável em nenhuma versão é nulo, não 0', () => {
+    expect(calcular([v('2026-11-10T00:00:00Z'), v('2026-11-15T00:00:00Z')])).toBeNull();
+    expect(calcular([v('2026-11-10T00:00:00Z')])).toBeNull();
+  });
+  it('K-549 F1b A2: com responsável em alguma versão da sequência continua com dado (0 quando não trocou)', () => {
+    expect(calcular([v('2026-11-10T00:00:00Z'), v('2026-11-15T00:00:00Z', 'A')])).toBe(0);
+    expect(calcular([v('2026-11-10T00:00:00Z', 'A')])).toBe(0);
+  });
   it('aceita Date além de texto', () => {
     expect(calcular(versoes, { comprometidoEm: new Date(COMPROMETIDO), concluidoEm: new Date(CONCLUIDO) })).toBe(1);
   });
