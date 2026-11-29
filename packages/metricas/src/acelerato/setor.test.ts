@@ -185,7 +185,12 @@ describe('recorte por setor (K-664 B3a)', () => {
       calcularS5,
       calcularS6,
       calcularS7,
-      (c, f) => calcularS8(c, f),
+      // O S8 ganhou o campo aditivo `abertos` (K-892, K-940; mesmo valor de `encerrados`, sem mudar regra): sai do resumo
+      // para o hash continuar medindo o resultado do código de 644c2b6f8.
+      (c, f) => {
+        const r = calcularS8(c, f)
+        return { ...r, meses: r.meses.map(({ abertos: _abertos, ...resto }) => resto) }
+      },
       calcularS9,
       calcularS10,
       calcularS11,
