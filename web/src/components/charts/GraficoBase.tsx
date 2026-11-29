@@ -15,6 +15,8 @@ interface Props {
    */
   rolagem?: { visivel: number; rotulo: string }
   legenda?: ReactNode
+  /** Faixa de leitura ao toque (F12c), acima do gráfico; some enquanto o gráfico espera a vez. */
+  faixa?: ReactNode
   children: ReactNode
 }
 
@@ -29,6 +31,7 @@ export function GraficoBase({
   densa = false,
   rolagem,
   legenda,
+  faixa,
   children,
 }: Props) {
   const { modo, idLeitura, legenda: cap, codigo } = useModoTabela()
@@ -37,6 +40,7 @@ export function GraficoBase({
   return (
     <figure aria-describedby={idLeitura} className="m-0">
       <figcaption className="sr-only">{cap ?? tabela.legenda}</figcaption>
+      {vez && faixa}
       {rolagem ? (
         // Região com rolagem precisa de nome e de foco para quem usa o teclado (axe: scrollable-region-focusable).
         <div
@@ -47,13 +51,16 @@ export function GraficoBase({
           style={{ height: rolagem.visivel, minHeight: 200, overflowY: 'auto' }}
           className="w-full text-xs"
         >
-          <div style={{ height: altura }} aria-hidden={densa || undefined}>
+          <div
+            style={{ height: altura, touchAction: 'pan-y pinch-zoom' }}
+            aria-hidden={densa || undefined}
+          >
             {vez ? children : null}
           </div>
         </div>
       ) : (
         <div
-          style={{ height: altura, minHeight: 200 }}
+          style={{ height: altura, minHeight: 200, touchAction: 'pan-y pinch-zoom' }}
           aria-hidden={densa || undefined}
           className="w-full text-xs"
         >
