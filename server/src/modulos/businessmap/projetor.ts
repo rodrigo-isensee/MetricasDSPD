@@ -12,6 +12,7 @@ import {
   CAMPO_CUSTOMIZADO, CAMPO_ETAPA_DETECCAO_COLUNA, CAMPO_FASE_DETECCAO_COLUNA, CAMPO_MOTIVO_BLOQUEIO, CAMPO_PRIORIDADE_SEVERIDADE, CAMPO_TAMANHO_REGUA, colunasDosCampos, etapasDeLinhas, fasesDeLinhas, motivosDeLinhas, prioridadesDeLinhas, reguaDeLinhas, type LinhaRefDominio,
 } from './dominio-businessmap.js';
 import { etapaDeDeteccao, faseDeDeteccao, TIPOS_DE_BUG, type TransicaoDoPai } from './fase-deteccao.js';
+import { projetarPassagens } from './projetar-passagens.js';
 import { gravarResponsaveis, COLUNAS_VERSAO } from './responsaveis.js';
 import { projetarToque } from './toque-gravacao.js';
 import { lerTipoProjetoVigente } from './referencia.js';
@@ -70,6 +71,8 @@ export interface ResultadoProjecao {
   deteccoesGravadas: number;
   /** 105 (segurança A1): linhas da régua de tamanho ignoradas por time inexistente em `ref_time` (só a contagem; nunca o time nem o valor). */
   reguaLinhasDescartadas: number;
+  /** K-549 F1c (O26): cards do lote com e sem `dim_card.passagens` (só contagens; nunca id nem conjunto). */
+  passagens: { comDado: number; semDado: number };
 }
 
 type Valor = string | number | boolean | Date | readonly string[] | null;
@@ -338,6 +341,11 @@ async function projetarLote(
     const g = await gravarResponsaveis(db, { cardId: l.id_origem, responsaveis: [...r], stgCardSk: l.stg_sk, vigenteDe: inicio, coletaId, agora: inicio }, S);
     if (g.versao || g.dimCard) acc.responsaveisGravados += 1;
   }
+
+  // K-549 F1c (R9-7): por último, depois do DELETE + INSERT de `dim_card` e das versões novas de responsáveis; lê só o banco, uma leitura e uma gravação por lote
+  const pas = await projetarPassagens(db, S, ok);
+  acc.passagens.comDado += pas.comDado;
+  acc.passagens.semDado += pas.semDado;
 }
 
 /**
@@ -470,7 +478,7 @@ export async function projetarBusinessMap(d: DepsProjecao): Promise<ResultadoPro
     const coletaId = Number(ctl.rows[0]!.coleta_id);
     const acc: ResultadoProjecao = {
       coletaId, cards: 0, semCriacao: 0, versoes: 0, eventos: { lidos: 0, inseridos: 0 }, transicoes: { lidas: 0, inseridas: 0, semInstante: 0 }, bloqueios: { lidos: 0, inseridos: 0 }, fatosBloqueio: { lidos: 0, inseridos: 0 }, notas: {},
-      responsaveisGravados: 0, sprints: { projetadas: 0 }, vinculosSprint: { lidos: 0, inseridos: 0 }, vinculos: { lidos: 0, inseridos: 0 }, deteccoesGravadas: 0, reguaLinhasDescartadas: 0,
+      responsaveisGravados: 0, sprints: { projetadas: 0 }, vinculosSprint: { lidos: 0, inseridos: 0 }, vinculos: { lidos: 0, inseridos: 0 }, deteccoesGravadas: 0, reguaLinhasDescartadas: 0, passagens: { comDado: 0, semDado: 0 },
     };
     if (d.reconstruir === true) for (const t of TABELAS_LIMPAS_NA_RECONSTRUCAO) await db.query(`DELETE FROM ${S.bm}.${t}`);
     const ref = { ...(await carregarReferencia(db, S)), tiposNomeReal: d.tiposNomeReal === true };
@@ -501,6 +509,8 @@ export async function projetarBusinessMap(d: DepsProjecao): Promise<ResultadoPro
     await contagem('projecao_sprint', acc.sprints.projetadas, acc.sprints.projetadas, 0);
     await contagem('projecao_sprint_vinculo', acc.vinculosSprint.lidos, acc.vinculosSprint.inseridos, 0);
     await contagem('projecao_vinculo', acc.vinculos.lidos, acc.vinculos.inseridos, 0);
+    await contagem('projecao_passagens_com_dado', acc.passagens.comDado, acc.passagens.comDado, 0);
+    await contagem('projecao_passagens_sem_dado', acc.passagens.semDado, acc.passagens.semDado, 0);
     // motivo de card fora ou com ressalva (nunca id): `lidos` = quantidade de cards
     for (const [nota, n] of Object.entries(acc.notas)) await contagem(`nota_${nota}`.slice(0, 40), n, n, 0);
     await db.query(`UPDATE ${S.bm}.ctl_coleta SET status = 'sucesso', finalizado_em = $2 WHERE coleta_id = $1`, [coletaId, d.agora()]);
