@@ -6,21 +6,10 @@ import { LinhaFiltrosGuardados, useMemoriaAtual } from '@/features/filtros'
 import { textoBusca } from '@/features/filtros/codec'
 import { SecaoPainel } from '@/features/preferencias'
 import { PainelFluxo, PainelSustentacao } from '@/features/painel/PainelPagina'
-import { CartaoEIFL1 } from '@/features/espera-invisivel/components/CartaoEI'
+import { REGISTRO_OPERACIONAL } from '@/features/painel/registro/operacional'
 import { MaisMetricas } from '@/features/complementares/MaisMetricas'
 import { cartaoDeFluxo } from '@/features/complementares/registro'
 import { AtencaoDiaria, AtencaoSemanal, IndiceSemanal } from './AtencaoFluxo'
-import { CartaoBloqueados } from './components/CartaoBloqueados'
-import { CartaoO1 } from './components/CartaoO1'
-import { CartaoO2 } from './components/CartaoO2'
-import { CartaoO3 } from './components/CartaoO3'
-import { CartaoO4 } from './components/CartaoO4'
-import { CartaoO7 } from './components/CartaoO7'
-import { CartaoO9 } from './components/CartaoO9'
-import { CartaoO10 } from './components/CartaoO10'
-import { CartaoO12 } from './components/CartaoO12'
-import { CartaoO15 } from './components/CartaoO15'
-import { CartaoO18 } from './components/CartaoO18'
 import { SECAO_MAIS_METRICAS, type SecaoDoIndice } from './IndiceDeSecoes'
 import { VisaoResumo } from './resumo/VisaoResumo'
 import { ANUNCIO_DA_VISAO, carregarSustentacao, SeletorVisao } from './SeletorVisao'
@@ -53,17 +42,20 @@ const SECOES: readonly SecaoDoIndice[] = [
   SECAO_MAIS_METRICAS,
 ]
 
+/** F5 do 122: as seções montam pelo registro (lugar e habilitada). O O23 é bloco do O2 e vai com ele; o Resumo, o Pede atenção e a exportação não passam por aqui (P2). */
+const pelo = (filtros: FiltrosFluxo) => ({
+  registro: REGISTRO_OPERACIONAL,
+  painel: 'operacional' as const,
+  filtros,
+})
+
 function ConteudoFluxo({ filtros, visao }: { filtros: FiltrosFluxo; visao: 'diaria' | 'semanal' }) {
   const [params] = useSearchParams()
   if (visao === 'diaria') {
     return (
       <>
         <AtencaoDiaria filtros={filtros} />
-        <SecaoPainel cartoes={['o2', 'bloqueados', 'o1']}>
-          <CartaoO2 filtros={filtros} />
-          <CartaoBloqueados filtros={filtros} />
-          <CartaoO1 filtros={filtros} />
-        </SecaoPainel>
+        <SecaoPainel cartoes={['o2', 'bloqueados', 'o1']} {...pelo(filtros)} />
         <p className="text-sm">
           <Link
             to={hrefDaVisao('semanal', params)}
@@ -79,31 +71,17 @@ function ConteudoFluxo({ filtros, visao }: { filtros: FiltrosFluxo; visao: 'diar
     <>
       <AtencaoSemanal filtros={filtros} />
       <IndiceSemanal filtros={filtros} secoes={SECOES} />
-      <SecaoPainel cartoes={['o3', 'o9']} id="tempo" titulo="Tempo">
-        <CartaoO3 filtros={filtros} />
-        <CartaoO9 filtros={filtros} />
-      </SecaoPainel>
-      <SecaoPainel cartoes={['o4']} id="fluxo" titulo="Fluxo">
-        <CartaoO4 filtros={filtros} />
-      </SecaoPainel>
-      <SecaoPainel cartoes={['o12']} id="compromissos" titulo="Compromissos">
-        <CartaoO12 filtros={filtros} />
-      </SecaoPainel>
-      <SecaoPainel cartoes={['o10', 'o7']} id="backlog" titulo="Backlog">
-        <CartaoO10 filtros={filtros} />
-        <CartaoO7 filtros={filtros} />
-      </SecaoPainel>
-      <SecaoPainel cartoes={['o15', 'o18']} id="qualidade" titulo="Qualidade">
-        <CartaoO15 filtros={filtros} />
-        <CartaoO18 filtros={filtros} />
-      </SecaoPainel>
+      <SecaoPainel cartoes={['o3', 'o9']} id="tempo" titulo="Tempo" {...pelo(filtros)} />
+      <SecaoPainel cartoes={['o4']} id="fluxo" titulo="Fluxo" {...pelo(filtros)} />
+      <SecaoPainel cartoes={['o12']} id="compromissos" titulo="Compromissos" {...pelo(filtros)} />
+      <SecaoPainel cartoes={['o10', 'o7']} id="backlog" titulo="Backlog" {...pelo(filtros)} />
+      <SecaoPainel cartoes={['o15', 'o18']} id="qualidade" titulo="Qualidade" {...pelo(filtros)} />
       <SecaoPainel
         cartoes={['ei-fl1']}
         id="espera-invisivel"
         titulo="Quanto tempo uma demanda espera até o time assumi-la?"
-      >
-        <CartaoEIFL1 filtros={filtros} />
-      </SecaoPainel>
+        {...pelo(filtros)}
+      />
       <MaisMetricas fonte="BusinessMap" renderizar={(id) => cartaoDeFluxo(id, filtros)} />
     </>
   )
