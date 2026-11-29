@@ -145,7 +145,7 @@ const responder = (o: Opcoes, p: Pedido): { status: number; corpo: unknown } => 
     const total = state === 'active' ? 7 : futuro ? 0 : antigo ? 3 : 5;
     return { status: 200, corpo: { data: { data: total === 0 ? [] : [card(1, true)], pagination: { all_pages: total } } } };
   }
-  if ((m = /^\/cards\/(\d+)\/revisions$/.exec(p.caminho))) {
+  if (/^\/cards\/(\d+)\/revisions$/.test(p.caminho)) {
     return { status: 200, corpo: { data: [{ revision: 1, owner_user_id: 5, changed_at: 'VALOR-MARCADOR', column_id: 1 }] } };
   }
   if ((m = /^\/cards\/(\d+)\/comments$/.exec(p.caminho))) {
