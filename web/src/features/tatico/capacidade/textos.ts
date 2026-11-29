@@ -1,13 +1,16 @@
 /**
- * Textos da aba Capacidade (119, F1). Sem número escrito à mão: esta fatia ainda não tem dado.
+ * Textos da aba Capacidade (119, F1). Sem número escrito à mão: esta fatia ainda não tem dado. Estrutura do HTML do dono com um cabeçalho só (G2).
  */
 
 export const TITULO = 'Capacidade'
 
-export const PERGUNTA = 'Como o tempo apontado se distribui por categoria e por equipe?'
+export const PERGUNTA = 'Onde investimos nossa capacidade e o que ela gerou?'
+
+export const SUBTITULO =
+  '9 categorias de investimento, ausências medidas à parte, resultados comparados com a linha de base'
 
 export const FINALIDADE =
-  'Esta aba serve só para ver como o tempo apontado se distribui. Não há ranking, meta por pessoa, comparação entre equipes nem avaliação individual.'
+  'Esta aba mostra, para o departamento, como o tempo apontado se distribui por categoria e que resultados acompanham cada uma, para leitura em conjunto. Não há ranking, meta por pessoa, comparação entre equipes nem avaliação individual.'
 
 export const COMO_LER = {
   titulo: 'Como ler esta aba',
@@ -33,3 +36,25 @@ export const ERRO = {
   texto: 'Tivemos um problema ao buscar os dados desta aba. Os outros painéis não foram afetados.',
   acao: 'Tentar de novo',
 } as const
+
+export const ABAS = {
+  rotulo: 'Visões da capacidade',
+  itens: [
+    { valor: 'executiva', rotulo: 'Visão executiva' },
+    { valor: 'placar', rotulo: 'Placar esforço × resultado' },
+    { valor: 'cruzamentos', rotulo: 'Cruzamentos e análise' },
+  ],
+} as const
+
+export const VAZIO_ABA = {
+  placar: {
+    titulo: 'Placar ainda sem dado',
+    texto: 'O Placar esforço × resultado aparece aqui quando houver dado de capacidade.',
+  },
+  cruzamentos: {
+    titulo: 'Cruzamentos ainda sem dado',
+    texto: 'Os cruzamentos e a análise aparecem aqui quando houver dado de capacidade.',
+  },
+} as const
+
+export const RODAPE = 'Nenhum indicador isolado demonstra produtividade, eficiência ou causalidade.'

@@ -45,6 +45,27 @@ describe('119 F1: rota /tatico/capacidade', () => {
     expect(como).not.toHaveTextContent(/uma equipe por vez/)
   })
 
+  it('o cabeçalho traz a pergunta e o subtítulo do HTML e o rodapé do HTML fecha a página', async () => {
+    renderizarApp('/tatico/capacidade')
+    expect(
+      await screen.findByText('Onde investimos nossa capacidade e o que ela gerou?'),
+    ).toBeInTheDocument()
+    expect(screen.getByTestId('subtitulo-capacidade')).toHaveTextContent(
+      '9 categorias de investimento, ausências medidas à parte, resultados comparados com a linha de base',
+    )
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
+    expect(screen.getByTestId('rodape-capacidade')).toHaveTextContent(
+      'Nenhum indicador isolado demonstra produtividade, eficiência ou causalidade',
+    )
+  })
+
+  it('K-945: a finalidade cobre distribuição e resultados e mantém o que não há', async () => {
+    montar('vazio')
+    const f = await screen.findByTestId('finalidade-capacidade')
+    expect(f).toHaveTextContent('como o tempo apontado se distribui por categoria e que resultados')
+    expect(f).not.toHaveTextContent('serve só para')
+  })
+
   it('anuncia a visão ao leitor de tela com um h2 Capacidade', async () => {
     montar('vazio')
     expect(await screen.findByRole('heading', { level: 2, name: 'Capacidade' })).toBeInTheDocument()
