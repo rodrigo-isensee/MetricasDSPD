@@ -198,10 +198,46 @@ export const SLE_BM_PROVISORIO: {
   recalcularEm: '2027-01',
 }
 
-/** Pedido 105 (E7.55): início do histórico de passagens de mão das demandas na base (2026-11-09), exibido como 09/11/2026. */
-export const O26_INICIO_HISTORICO_PASSAGENS = '09/11/2026'
-/** Pedido 105 (E7.55): início do histórico (2026-11-09) mais 12 semanas, a janela da métrica (2027-02-01), exibido como 01/02/2027. */
-export const O26_DATA_DADO_REAL = '01/02/2027'
+/**
+ * K-549 F1e (D-1): constante ÚNICA do início do histórico de passagens de mão das demandas na base, como instante ISO com fuso.
+ * A virada, o motivo e as datas exibidas saem dela; nenhum outro lugar repete a data.
+ */
+export const O26_INICIO_HISTORICO_PASSAGENS_ISO = '2026-11-09T00:00:00-03:00'
+/** K-549 F1e: a janela da métrica, 12 semanas (84 dias). */
+export const O26_JANELA_DIAS = 84
+
+const MS_POR_DIA = 86_400_000
+
+/** Instante da virada do O26: início do histórico + 84 dias (2027-02-01T00:00:00-03:00), em milissegundos. */
+export function o26ViradaMs(): number {
+  return Date.parse(O26_INICIO_HISTORICO_PASSAGENS_ISO) + O26_JANELA_DIAS * MS_POR_DIA
+}
+
+/** Virada como instante ISO em UTC (2027-02-01T03:00:00.000Z). */
+export const O26_VIRADA_ISO = new Date(o26ViradaMs()).toISOString()
+
+/** Data pura (aaaa-mm-dd) vale a meia-noite no fuso da constante; texto com hora e fuso passa como está. */
+function comFuso(texto: string): string {
+  const fuso = /([+-]\d{2}:\d{2})$/.exec(O26_INICIO_HISTORICO_PASSAGENS_ISO)?.[1] ?? 'Z'
+  return /^\d{4}-\d{2}-\d{2}$/.test(texto) ? `${texto}T00:00:00${fuso}` : texto
+}
+
+/** dd/mm/aaaa do dia local (no fuso da constante) de um instante. Sem Intl: o fuso fixo vem do próprio texto ISO. */
+function diaLocal(ms: number): string {
+  const m = /([+-])(\d{2}):(\d{2})$/.exec(O26_INICIO_HISTORICO_PASSAGENS_ISO)
+  const deslocamento = m ? (m[1] === '-' ? -1 : 1) * (Number(m[2]) * 60 + Number(m[3])) : 0
+  const d = new Date(ms + deslocamento * 60_000)
+  const dd = String(d.getUTCDate()).padStart(2, '0')
+  const mm = String(d.getUTCMonth() + 1).padStart(2, '0')
+  return `${dd}/${mm}/${d.getUTCFullYear()}`
+}
+
+/** Pedido 105 (E7.55): início do histórico de passagens de mão das demandas na base, exibido como 09/11/2026 (derivado da constante ISO). */
+export const O26_INICIO_HISTORICO_PASSAGENS = diaLocal(
+  Date.parse(O26_INICIO_HISTORICO_PASSAGENS_ISO),
+)
+/** Pedido 105 (E7.55): início do histórico mais 12 semanas, a janela da métrica, exibido como 01/02/2027 (derivado da constante ISO). */
+export const O26_DATA_DADO_REAL = diaLocal(o26ViradaMs())
 /**
  * Pedido 105 (E7.55, decisão 2 do dono de 16/11): o O26 (passagens de mão) segue sem dado real até juntar 12 semanas de histórico de
  * passagens das demandas. Texto revisado pela UX; K-773: a demanda é o sujeito da frase, sem gente (regra inviolável). Frase completa (maiúscula e ponto final), exibida como está pelo componente.
@@ -251,7 +287,15 @@ export const semDadoRealSchema = z
   .meta({ id: 'SemDadoReal' })
 export type SemDadoReal = z.infer<typeof semDadoRealSchema>
 
-export function origemDaMetrica(id: MetricaId): OrigemDaMetrica {
+/**
+ * `corte` (K-549 F1e, opcional): instante de referência (data ou ISO). Só o O26 o usa: com corte na virada (início + 84 dias) ou depois dela, é `real`;
+ * antes, `sem-dado`. Sem corte, o O26 segue `sem-dado` (comportamento anterior).
+ */
+export function origemDaMetrica(id: MetricaId, corte?: Date | string): OrigemDaMetrica {
+  if (id === 'O26' && corte !== undefined) {
+    const ms = corte instanceof Date ? corte.getTime() : Date.parse(comFuso(corte))
+    return Number.isFinite(ms) && ms >= o26ViradaMs() ? 'real' : 'sem-dado'
+  }
   return METRICAS_ORIGEM_REAL.has(id) ? 'real' : 'sem-dado'
 }
 
