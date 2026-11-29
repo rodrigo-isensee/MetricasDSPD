@@ -86,12 +86,12 @@ describe('GET /api/v1/exibicao', () => {
     expect(r.json().revisao).toBe(9)
   })
 
-  it('conteúdo inválido (não objeto, versão desconhecida) vira o padrão, sem erro', async () => {
+  it('conteúdo inválido (não objeto, versão desconhecida) vira o padrão vazio, com a revisão e a data das colunas (A1 do B3a), sem erro', async () => {
     for (const conteudo of [[], 'x', null, { versao: 3, paineis: {} }, { paineis: {} }]) {
       const { app } = await montar((c) => (ehMarcacao(c) ? versao(conteudo) : []))
       const r = await app.inject('/api/v1/exibicao')
       expect(r.statusCode).toBe(200)
-      expect(r.json()).toEqual(MARCACAO_PADRAO)
+      expect(r.json()).toEqual({ versao: 2, revisao: 7, paineis: {}, atualizadoEm: '2026-11-27T10:00:00.123Z' })
     }
   })
 

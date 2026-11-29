@@ -247,7 +247,7 @@ describe('OpenAPI', () => {
   it('gerado = versionado (docs/api/openapi.json), sem listen e sem banco', async () => {
     const semBanco = { query: () => Promise.reject(new Error('x')) };
     const pool = { ...semBanco, connect: () => Promise.reject(new Error('x')), end: () => Promise.resolve() };
-    const app = await buildApp({ db: semBanco, agora: () => new Date(0), nivelLog: 'silent', webhook: { pool, segredo: 'so-para-gerar-o-contrato' }, apontamento: { pool, nomesReais: false } });
+    const app = await buildApp({ db: semBanco, agora: () => new Date(0), nivelLog: 'silent', webhook: { pool, segredo: 'so-para-gerar-o-contrato' }, apontamento: { pool, nomesReais: false }, exibicao: { pool } });
     const gerado = await gerarOpenapi(app);
     const versionado = await readFile(new URL('../../docs/api/openapi.json', import.meta.url), 'utf8');
     expect(gerado).toBe(versionado);
@@ -262,7 +262,7 @@ describe('OpenAPI', () => {
   it('todo $ref do contrato resolve para um schema existente em components (K-821)', async () => {
     const semBanco = { query: () => Promise.reject(new Error('x')) };
     const pool = { ...semBanco, connect: () => Promise.reject(new Error('x')), end: () => Promise.resolve() };
-    const app = await buildApp({ db: semBanco, agora: () => new Date(0), nivelLog: 'silent', webhook: { pool, segredo: 'so-para-gerar-o-contrato' }, apontamento: { pool, nomesReais: false } });
+    const app = await buildApp({ db: semBanco, agora: () => new Date(0), nivelLog: 'silent', webhook: { pool, segredo: 'so-para-gerar-o-contrato' }, apontamento: { pool, nomesReais: false }, exibicao: { pool } });
     const doc = JSON.parse(await gerarOpenapi(app)) as { components?: { schemas?: Record<string, unknown> } };
     const refs: string[] = [];
     const varrer = (no: unknown): void => {
