@@ -12,6 +12,7 @@ import { focarTituloDaRota } from './focoDeRota'
 import { MenuGaveta, NavegacaoGlobal } from './NavegacaoGlobal'
 import { Rodape } from './Rodape'
 import { SeletorTema } from './SeletorTema'
+import { AvisoMigracaoV1 } from '@/features/preferencias'
 
 /** Metadados de rota (`handle.titulo`) usados no <title> e no foco do h1. */
 export interface HandleRota {
@@ -124,6 +125,7 @@ export function AppShell() {
         tabIndex={-1}
         className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-4 outline-none sm:px-6"
       >
+        <AvisoMigracaoV1 />
         <TituloErroContext.Provider value={definirErro}>
           <OrigemDosCartoes>
             <CalibracaoDasFontes>

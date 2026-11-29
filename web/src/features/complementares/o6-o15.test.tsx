@@ -2,7 +2,7 @@ import { screen, waitFor, within } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import { FILTROS_FLUXO } from '@/features/painel/testes/fonteFixa'
 import userEvent from '@testing-library/user-event'
-import { renderizarApp, renderizarCartao } from '@/test/helpers'
+import { ocultarNaSessao, renderizarApp, renderizarCartao } from '@/test/helpers'
 import { CartaoO13, CartaoO16, CartaoO6 } from './fluxo'
 
 vi.setConfig({ testTimeout: 45000 })
@@ -33,15 +33,8 @@ describe('O6 Previsibilidade e links para o O15', () => {
   })
 
   it('com o O15 oculto nas preferências, o O13 cita o O15 em texto, sem link morto', async () => {
-    window.localStorage.setItem(
-      'metricas-dspd:preferencias:v1',
-      JSON.stringify({
-        versao: 1,
-        paineis: { operacional: { ocultar: ['o15'] } },
-        atualizadoEm: '2026-10-10T00:00:00.000Z',
-      }),
-    )
     renderizarApp('/operacional?cadencia=semanal')
+    await ocultarNaSessao({ operacional: ['o15'] })
     await userEvent.setup().click(await screen.findByText(/Mais métricas desta visão/))
     const o13 = await screen.findByTestId('metrica-O13')
     await waitFor(() => expect(o13).toHaveAttribute('data-estado', 'ok'))

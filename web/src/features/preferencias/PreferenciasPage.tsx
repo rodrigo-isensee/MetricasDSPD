@@ -223,8 +223,8 @@ export default function PreferenciasPage() {
         Preferências de métricas
       </h1>
       <p className="text-sm text-texto-2">
-        Suas escolhas ficam salvas neste navegador. Ninguém as vê e elas não entram em nenhum
-        cálculo.
+        O que você oculta vale só nesta visita. Na próxima, tudo aparece de novo. Ninguém vê o que
+        você oculta e isso não entra em nenhum cálculo.
       </p>
       {!prefs.pronto ? (
         <div role="status" aria-busy="true" data-testid="preferencias-carregando">
@@ -242,7 +242,7 @@ export default function PreferenciasPage() {
             <RestaurarPadrao ocultos={codigosOcultos} gatilho={gatilho} />
             {codigosOcultos.length === 0 && (
               <span id="restaurar-nada-oculto" className="text-sm text-texto-2">
-                Nada oculto no seu padrão.
+                Nada oculto nesta visita.
               </span>
             )}
             {prefs.podeDesfazerRestaurar && (
@@ -264,26 +264,16 @@ export default function PreferenciasPage() {
             )}
             {/* Região permanente: o texto entra e o leitor de tela anuncia (CA-2). */}
             <div role="status">
-              {prefs.estadoSalvar === 'salvo' && (
-                <p className="flex items-center gap-2 text-sm text-ok">
-                  <Icone nome="check" /> Salvo neste navegador
-                </p>
-              )}
               {prefs.podeDesfazerRestaurar ? (
                 <p className="sr-only">Padrão restaurado. O botão Desfazer segue nesta tela.</p>
               ) : (
                 <p className="sr-only">{anuncioDesfeito}</p>
               )}
             </div>
-            {prefs.estadoSalvar === 'versao-nova' && (
-              <p role="alert" className="flex items-center gap-2 text-sm text-alerta">
-                <Icone nome="alerta" /> Suas preferências foram salvas por uma versão mais nova do
-                sistema e não serão alteradas aqui.
-              </p>
-            )}
             {prefs.estadoSalvar === 'erro' && (
               <p role="alert" className="flex items-center gap-2 text-sm text-alerta">
-                <Icone nome="alerta" /> Não foi possível salvar suas preferências. Tente de novo.
+                <Icone nome="alerta" /> Não foi possível guardar sua escolha de marcadores. Ela vale
+                nesta tela, mas pode não continuar na próxima visita.
               </p>
             )}
           </div>

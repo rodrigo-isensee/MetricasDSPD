@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { CATALOGO_CARTOES, cartaoPorIdGlobal } from '@metricas-dspd/contratos'
 import { ContextoPreferenciasPainel, type PreferenciasPainel } from '@/components/ui'
-import { renderizarApp, renderizarCartao } from '@/test/helpers'
+import { ocultarNaSessao, renderizarApp, renderizarCartao } from '@/test/helpers'
 import { LeiaJunto } from './LeiaJunto'
 
 vi.setConfig({ testTimeout: 60000 })
@@ -144,15 +144,8 @@ describe('Leia junto em todos os cartões do núcleo que têm complementares', (
   })
 
   it('o link some quando o destino está oculto', async () => {
-    window.localStorage.setItem(
-      'metricas-dspd:preferencias:v1',
-      JSON.stringify({
-        versao: 1,
-        paineis: { operacional: { ocultar: ['o27'] } },
-        atualizadoEm: '2026-10-10T00:00:00.000Z',
-      }),
-    )
     renderizarApp('/operacional?cadencia=semanal')
+    await ocultarNaSessao({ operacional: ['o27'] })
     const leia = await screen.findByTestId('leia-junto-o15')
     expect(within(leia).queryByRole('link', { name: /O27/ })).not.toBeInTheDocument()
     expect(within(leia).getAllByRole('link')).toHaveLength(2)

@@ -1,23 +1,11 @@
 import { act, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { CHAVE_PREFERENCIAS } from '@metricas-dspd/contratos'
-import { renderizarApp } from '@/test/helpers'
+import { ocultarNaSessao, renderizarApp } from '@/test/helpers'
 
 // K-533 F1b (docs/ux/121-k533-fatias-restantes.md): o que faltava do "ocultar no lugar" da F1 do K-074.
-// F1b-CA-2 (texto "oculta nesta visita") não vale: a F2 já entregue grava no padrão da pessoa e o anúncio diz
-// "Fica assim nas próximas visitas"; aqui se prova só a parte que continua verdadeira (sem a palavra Desfazer).
-
-function guardar(ocultar: string[]) {
-  window.localStorage.setItem(
-    CHAVE_PREFERENCIAS,
-    JSON.stringify({
-      versao: 1,
-      paineis: { operacional: { ocultar } },
-      atualizadoEm: '2026-10-10T00:00:00.000Z',
-    }),
-  )
-}
+// Pedido 122 (P5 = 5a): o Ocultar vale só nesta visita; o anúncio termina em "Vale só nesta visita." e o marcador diz
+// "oculta só nesta visita". Aqui se prova a parte do anúncio que não depende do texto (região status, sem Desfazer).
 
 afterEach(() => {
   vi.useRealTimers()
@@ -63,8 +51,8 @@ describe('K-533 F1b', () => {
   })
 
   it('F1b-CA-4: o resumo "N de M do núcleo visíveis" aparece em texto na faixa, e o da seção em cada título', async () => {
-    guardar(['o3'])
     renderizarApp('/operacional?cadencia=semanal')
+    await ocultarNaSessao({ operacional: ['o3'] })
     const faixa = await screen.findByTestId('faixa-ocultas')
     expect(within(faixa).getByTestId('faixa-visiveis')).toHaveTextContent(
       '11 de 12 do núcleo visíveis',
@@ -83,8 +71,8 @@ describe('K-533 F1b', () => {
 
   it('F1b-CA-5: ao ocultar a última métrica da seção o foco vai a "Mostrar métricas da seção"', async () => {
     const u = userEvent.setup()
-    guardar(['o10'])
     renderizarApp('/operacional?cadencia=semanal')
+    await ocultarNaSessao({ operacional: ['o10'] })
     await screen.findByTestId('metrica-O7')
     await u.click(screen.getByRole('button', { name: 'Ocultar esta métrica O7' }))
     const botao = within(await screen.findByTestId('secao-oculta')).getByRole('button')

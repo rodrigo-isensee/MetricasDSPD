@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from '@testing-library/react'
+import { act, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
@@ -10,7 +10,7 @@ import {
 } from '@metricas-dspd/contratos'
 import { MockFonteMetricas } from '@/data/mock/MockFonteMetricas'
 import { FonteAjustada } from '@/features/painel/testes/fonteFixa'
-import { renderizarApp } from '@/test/helpers'
+import { ocultarNaSessao, renderizarApp } from '@/test/helpers'
 import { limiteEspera } from '@/test/espera'
 
 afterEach(() => window.localStorage.clear())
@@ -27,16 +27,6 @@ const numero = async (id: string) => {
   })
   return el
 }
-const guardarPrefs = (paineis: Record<string, string[]>) =>
-  window.localStorage.setItem(
-    CHAVE_PREFERENCIAS,
-    JSON.stringify({
-      versao: 1,
-      paineis: Object.fromEntries(Object.entries(paineis).map(([k, v]) => [k, { ocultar: v }])),
-      atualizadoEm: '2026-10-10T00:00:00.000Z',
-    }),
-  )
-
 // Marcas de critério: padrão desligado (decisão 42a); estes testes cobrem o desenho com a chave ligada.
 beforeEach(() => vi.stubEnv('VITE_MARCAS_CRITERIO', 'ligada'))
 afterEach(() => vi.unstubAllEnvs())
@@ -510,9 +500,10 @@ describe('Resumo: filtros, preferências e exportação (CA-29, CA-30)', () => {
   })
 
   it('K-446 CA-8 e CA-9: cartão oculto vira marcador, a série some, "Mostrar" volta, e nenhuma chave nova é gravada', async () => {
-    guardarPrefs({ operacional: ['o3'], sustentacao: ['s2'] })
-    const antes = window.localStorage.getItem(CHAVE_PREFERENCIAS)
-    renderizarApp('/operacional')
+    // O Resumo não tem o botão Ocultar: oculta nas Preferências e abre o Resumo.
+    const { roteador } = renderizarApp('/preferencias')
+    await ocultarNaSessao({ operacional: ['o3'], sustentacao: ['s2'] })
+    await act(() => roteador.navigate('/operacional'))
     const p85 = await numero('p85')
     expect(within(p85).getByTestId('numero-p85-oculto')).toHaveTextContent(
       'Este número está oculto nas suas preferências.',
@@ -539,13 +530,13 @@ describe('Resumo: filtros, preferências e exportação (CA-29, CA-30)', () => {
     expect(rotulo).toHaveAttribute('tabindex', '-1')
     expect(rotulo).toHaveFocus()
     expect(await screen.findByTestId('tendencia-fluxo-p85')).toBeInTheDocument()
-    expect(window.localStorage.getItem(CHAVE_PREFERENCIAS)).toBe(antes)
-    expect(window.localStorage.length).toBe(1)
+    expect(window.localStorage.getItem(CHAVE_PREFERENCIAS)).toBeNull()
   })
 
   it('com as duas séries de um bloco ocultas, a tendência dele some inteira', async () => {
-    guardarPrefs({ operacional: ['o3', 'o4'], sustentacao: ['s2', 's3'] })
-    renderizarApp('/operacional')
+    const { roteador } = renderizarApp('/preferencias')
+    await ocultarNaSessao({ operacional: ['o3', 'o4'], sustentacao: ['s2', 's3'] })
+    await act(() => roteador.navigate('/operacional'))
     await numero('p85')
     await numero('volume')
     expect(screen.queryByTestId('tendencia-fluxo')).toBeNull()

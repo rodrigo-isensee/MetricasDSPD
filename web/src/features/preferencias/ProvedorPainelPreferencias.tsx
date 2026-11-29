@@ -181,7 +181,7 @@ export function ProvedorPainelPreferencias({
         c.grupo === 'percepcao'
           ? `${nomeComCodigo(c.rotulo, c.codigo)} oculta.`
           : `${nomeComCodigo(c.rotulo, c.codigo)} oculta. ${restantes} de ${doGrupo.length} ${qual} visíveis.`
-      const base = `${resumo} Fica assim nas próximas visitas.`
+      const base = `${resumo} Vale só nesta visita.`
       foco.current = {
         tipo: 'mostrar',
         id,

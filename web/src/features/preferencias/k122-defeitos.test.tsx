@@ -1,20 +1,9 @@
-import { screen, waitFor, within } from '@testing-library/react'
-import { afterEach, describe, expect, it } from 'vitest'
-import { CHAVE_PREFERENCIAS } from '@metricas-dspd/contratos'
-import { fonteDeTeste, renderizarApp } from '@/test/helpers'
+import { act, screen, waitFor, within } from '@testing-library/react'
+import { describe, expect, it } from 'vitest'
+import { fonteDeTeste, ocultarNaSessao, renderizarApp } from '@/test/helpers'
 
 // Pedido 122, E1.4: os dois defeitos da aba Preferências (docs/qa/122-preferencias-reproducao.md, B-122-1 e B-122-2).
-
-function guardar(painel: string, ocultar: string[]) {
-  window.localStorage.setItem(
-    CHAVE_PREFERENCIAS,
-    JSON.stringify({
-      versao: 1,
-      paineis: { [painel]: { ocultar } },
-      atualizadoEm: '2026-10-10T00:00:00.000Z',
-    }),
-  )
-}
+// F1b (P5 = 5a): a escolha antiga do navegador não vale mais; o oculto de hoje é o da sessão, feito pelo botão Ocultar.
 
 /** Fonte que conta cada chamada de `obter` por métrica. */
 function fonteContada() {
@@ -34,40 +23,52 @@ function fonteContada() {
   return { fonte, chamadas }
 }
 
-afterEach(() => window.localStorage.clear())
-
 // Cartões do núcleo que a faixa "Pede atenção" do painel não consulta por conta própria.
+// A terceira coluna é a mesma tela com outro filtro: troca que faz os cartões que seguem visíveis pedirem de novo.
 const CASOS = [
-  ['operacional', '/operacional?cadencia=semanal', 'O7'],
-  ['tatico', '/tatico', 'T1'],
-  ['sustentacao', '/operacional?cadencia=sustentacao', 'S5'],
+  [
+    'operacional',
+    '/operacional?cadencia=semanal',
+    '/operacional?cadencia=semanal&periodo=4s',
+    'O7',
+  ],
+  ['tatico', '/tatico', '/tatico?periodo=4s', 'T1'],
+  [
+    'sustentacao',
+    '/operacional?cadencia=sustentacao',
+    '/operacional?cadencia=sustentacao&sust_prioridade=p1',
+    'S5',
+  ],
 ] as const
 
-describe('B-122-1: métrica do núcleo desmarcada não pede dados ao servidor para o seu cartão', () => {
-  for (const [painel, rota, codigo] of CASOS) {
-    it(`${codigo}: visível pede; desmarcada não pede, e o marcador continua na tela`, async () => {
+describe('B-122-1: métrica do núcleo oculta na sessão não pede dados ao servidor para o seu cartão', () => {
+  for (const [painel, rota, rotaOutroPeriodo, codigo] of CASOS) {
+    it(`${codigo}: visível pede; oculta na sessão não pede de novo, e o marcador continua na tela`, async () => {
       const visivel = fonteContada()
       const a = renderizarApp(rota, visivel.fonte)
       await screen.findByTestId(`metrica-${codigo}`)
       await waitFor(() => expect(visivel.chamadas).toContain(codigo))
       a.unmount()
 
-      guardar(painel, [codigo.toLowerCase()])
       const oculta = fonteContada()
-      renderizarApp(rota, oculta.fonte)
-      const marcador = await screen.findByTestId(`marcador-oculta-${codigo}`)
-      expect(marcador).toBeVisible()
-      // Espera os demais cartões do painel pedirem: se o oculto fosse pedir, já teria pedido.
-      await waitFor(() => expect(oculta.chamadas.length).toBeGreaterThan(2))
-      expect(oculta.chamadas).not.toContain(codigo)
+      const { roteador } = renderizarApp(rota, oculta.fonte)
+      await screen.findByTestId(`metrica-${codigo}`)
+      await ocultarNaSessao({ [painel]: [codigo.toLowerCase()] })
+      expect(await screen.findByTestId(`marcador-oculta-${codigo}`)).toBeVisible()
+      // Depois de ocultar, uma troca de filtro faz os outros cartões pedirem de novo: se o oculto fosse pedir, pediria agora.
+      const antes = oculta.chamadas.length
+      await act(() => roteador.navigate(rotaOutroPeriodo))
+      await waitFor(() => expect(oculta.chamadas.length).toBeGreaterThan(antes))
+      expect(oculta.chamadas.slice(antes)).not.toContain(codigo)
+      expect(screen.getByTestId(`marcador-oculta-${codigo}`)).toBeVisible()
     })
   }
 })
 
 describe('B-122-2: a faixa do topo conta e diz o mesmo para núcleo e complementar ocultos', () => {
   it('só complementar oculta: não diz "12 de 12 métricas visíveis" junto de "1 métrica oculta"', async () => {
-    guardar('operacional', ['o5'])
     renderizarApp('/operacional?cadencia=semanal')
+    await ocultarNaSessao({ operacional: ['o5'] })
     const faixa = await screen.findByTestId('faixa-ocultas')
     expect(faixa).toHaveTextContent('1 métrica oculta')
     expect(within(faixa).getByTestId('faixa-visiveis')).toHaveTextContent(
@@ -77,8 +78,8 @@ describe('B-122-2: a faixa do topo conta e diz o mesmo para núcleo e complement
   })
 
   it('núcleo e complementar ocultos: os dois grupos descontam a oculta de cada um', async () => {
-    guardar('operacional', ['o3', 'o5'])
     renderizarApp('/operacional?cadencia=semanal')
+    await ocultarNaSessao({ operacional: ['o3', 'o5'] })
     const faixa = await screen.findByTestId('faixa-ocultas')
     expect(faixa).toHaveTextContent('2 métricas ocultas')
     expect(within(faixa).getByTestId('faixa-visiveis')).toHaveTextContent(
@@ -87,8 +88,8 @@ describe('B-122-2: a faixa do topo conta e diz o mesmo para núcleo e complement
   })
 
   it('só núcleo oculto: o texto curto de sempre', async () => {
-    guardar('operacional', ['o3'])
     renderizarApp('/operacional?cadencia=semanal')
+    await ocultarNaSessao({ operacional: ['o3'] })
     const faixa = await screen.findByTestId('faixa-ocultas')
     expect(within(faixa).getByTestId('faixa-visiveis')).toHaveTextContent(
       '11 de 12 do núcleo visíveis',
