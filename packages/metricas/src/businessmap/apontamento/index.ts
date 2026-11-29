@@ -154,3 +154,10 @@ export function calcularApontamento(e: EntradaApontamento): CalculoApontamento {
     ),
   }
 }
+export {
+  CATEGORIA_REGULATORIO,
+  calcularIndicadoresCategoria,
+  type CategoriaDeCard,
+  type IndicadoresCategoria,
+  type IndicadoresDaCategoria,
+} from './indicadores-categoria'
