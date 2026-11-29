@@ -837,6 +837,20 @@ export interface FrasesLeituraPlacar {
 }
 
 /**
+ * Pedido 119 (C2, K-900, decisões do dono de 2026-11-28 e de 2026-11-29 06:21, T2.6): a categoria de investimento pela Finalidade principal do card
+ * (campo 52 do BusinessMap). Regulatório vem do objetivo Obrigação legal, que vale primeiro, e da opção Regulatório do campo (value_id 143). Data provisória (a do PR): o dono confirma a da release.
+ */
+export const VERSAO_CRITERIO_CAPACIDADE_CATEGORIA_FINALIDADE: VersaoCriterioApontamento = {
+  id: 'criterio-2026-11-29-capacidade-categoria-finalidade',
+  data: '2026-11-29',
+  descricao:
+    'Categoria de investimento pela Finalidade principal do card: Evolução de negócio, Saúde tecnológica, Eficiência de engenharia e Regulatório; o objetivo Obrigação legal vale primeiro e também leva a Regulatório; sem o campo, não classificado',
+  afeta: [],
+  ocultaNaHomologacao: true,
+  familia: 'capacidade',
+}
+
+/**
  * Pedido 119 (K-920, decisões 4, complemento e 4b do dono de 2026-11-29, T2.6): a cobertura do apontamento conta no máximo 8 h 48 min
  * por dia útil (0 a 100%); sábado, domingo e feriado ficam fora da cobertura e a hora apontada neles conta inteira como hora extra;
  * hora num dia fora da lista do RH conta como apontada, mas não como extra nem na cobertura, e a saída traz a quantidade para o aviso.
@@ -940,13 +954,14 @@ export const VERSAO_CRITERIO_CAPACIDADE_CUSTO: VersaoCriterioApontamento = {
 export const VALOR_HORA_PADRAO_REAIS = 140
 
 /**
- * Versões da aba Capacidade (pedido 119, P6 a P8, P12 e K-920), à parte do Apontamento: as regras da aba nova não mudam o Apontamento,
+ * Versões da aba Capacidade (pedido 119, P6 a P8, P12, C2 e K-920), à parte do Apontamento: as regras da aba nova não mudam o Apontamento,
  * então `GET /api/apontamento` não as devolve. A rota da Capacidade (L8 e L9) lê esta lista.
  */
 export const VERSOES_DA_CAPACIDADE: readonly VersaoCriterioApontamento[] = [
   VERSAO_CRITERIO_CAPACIDADE_LISTA_DO_RH,
   VERSAO_CRITERIO_CAPACIDADE_HORAS_EXTRAS,
   VERSAO_CRITERIO_CAPACIDADE_AUSENCIA,
+  VERSAO_CRITERIO_CAPACIDADE_CATEGORIA_FINALIDADE,
   VERSAO_CRITERIO_CAPACIDADE_COBERTURA,
   VERSAO_CRITERIO_PLACAR_LIMIARES,
   VERSAO_CRITERIO_CAPACIDADE_CUSTO,

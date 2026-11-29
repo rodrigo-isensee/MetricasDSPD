@@ -75,16 +75,15 @@ describe('bm:ref-sync: o arquivo versionado', () => {
     expect(lido.arquivo.campos.map((c) => c.field_id)).not.toContain('42');
   });
 
-  it('119 C1 (E1.83): o campo 52 (Finalidade principal) traz só as 3 opções lidas da API, pelo value_id, sem Regulatório', () => {
+  it('119 C1 (E1.83): o campo 52 (Finalidade principal) traz as 4 opções pelo value_id, com Regulatório (143)', () => {
     const lido = lerDominioBm();
     expect(lido.arquivo.campos[3]).toMatchObject({ field_id: '52', type: 'dropdown', coluna: 'finalidade_principal' });
     // Escrito AQUI, não importado do código (B-1 da ADR 0020): domínio lido da API em 2026-11-28.
     expect(lido.arquivo.campos[3]!.valores.map((v) => [v.value_id, v.codigo, v.rotulo])).toEqual([
-      ['140', 'evolucao_negocio', 'Evolução de negócio'], ['141', 'saude_tecnologica', 'Saúde tecnológica'], ['142', 'eficiencia_engenharia', 'Eficiência de engenharia'],
+      ['140', 'evolucao_negocio', 'Evolução de negócio'], ['141', 'saude_tecnologica', 'Saúde tecnológica'], ['142', 'eficiencia_engenharia', 'Eficiência de engenharia'], ['143', 'regulatorio', 'Regulatório'],
     ]);
-    expect(JSON.stringify(lido.arquivo.campos[3])).not.toMatch(/regulat/i);
     expect(listasDoArquivo(lido.arquivo)['valor_id_finalidade_principal']).toEqual([
-      { codigo: '140', rotulo: 'evolucao_negocio' }, { codigo: '141', rotulo: 'saude_tecnologica' }, { codigo: '142', rotulo: 'eficiencia_engenharia' },
+      { codigo: '140', rotulo: 'evolucao_negocio' }, { codigo: '141', rotulo: 'saude_tecnologica' }, { codigo: '142', rotulo: 'eficiencia_engenharia' }, { codigo: '143', rotulo: 'regulatorio' },
     ]);
     expect(listasDoArquivo(lido.arquivo)['valor_id_responsabilidade_atraso']).toEqual([
       { codigo: '137', rotulo: 'Interno' }, { codigo: '138', rotulo: 'Solicitante' }, { codigo: '139', rotulo: 'Terceiro' }]);

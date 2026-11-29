@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   analisarCategorias, CATEGORIAS, classificarCategoria, ErroCategorias, lerCategorias, slug, TIPOS_DE_REGRA, type ArquivoCategorias, type CardParaCategoria,
@@ -23,10 +24,28 @@ const recusa = (f: () => unknown): ErroCategorias => {
 };
 
 describe('arquivo versionado das regras de categoria', () => {
-  it('o arquivo do repositório é válido e só tem a regra do Regulatório pelo objetivo Obrigação legal (P5)', () => {
+  it('o arquivo do repositório é válido: Regulatório pelo objetivo Obrigação legal primeiro (P5) e as 4 finalidades do campo 52 (C2)', () => {
     const { sha256 } = lerCategorias();
-    expect(DO_REPO.regras).toEqual([{ id: 'regulatorio-objetivo-obrigacao-legal', ordem: 10, tipoRegra: 'objetivo', valor: 'obrigacao-legal', categoria: 'regulatorio' }]);
+    expect(DO_REPO.versao).toBe('2026-11-29-v2');
+    expect(DO_REPO.regras.map((r) => [r.ordem, r.tipoRegra, r.valor, r.categoria])).toEqual([
+      [10, 'objetivo', 'obrigacao-legal', 'regulatorio'],
+      [20, 'finalidade', 'evolucao_negocio', 'evolucao-negocio'],
+      [30, 'finalidade', 'saude_tecnologica', 'saude-tecnologica'],
+      [40, 'finalidade', 'eficiencia_engenharia', 'eficiencia-engenharia'],
+      [50, 'finalidade', 'regulatorio', 'regulatorio'],
+    ]);
     expect(sha256).toMatch(/^[0-9a-f]{64}$/);
+  });
+  it('as regras de finalidade usam os códigos do campo 52 em businessmap-dominio.json (value_id 140 a 143, Regulatório incluído)', () => {
+    const dominio = JSON.parse(readFileSync(new URL('../../docs/architecture/fontes/businessmap-dominio.json', import.meta.url), 'utf8')) as {
+      campos: { field_id: string; valores: { codigo: string; value_id?: string }[] }[];
+    };
+    const valores = dominio.campos.find((c) => c.field_id === '52')?.valores ?? [];
+    expect(valores.map((v) => [v.value_id, v.codigo])).toEqual([['140', 'evolucao_negocio'], ['141', 'saude_tecnologica'], ['142', 'eficiencia_engenharia'], ['143', 'regulatorio']]);
+    const deFinalidade = DO_REPO.regras.filter((r) => r.tipoRegra === 'finalidade');
+    expect(deFinalidade.map((r) => r.valor)).toEqual(valores.map((v) => v.codigo));
+    const ordem = (id: string) => DO_REPO.regras.find((r) => r.id === id)!.ordem;
+    expect(ordem('regulatorio-finalidade-regulatorio')).toBeGreaterThan(ordem('regulatorio-objetivo-obrigacao-legal'));
   });
   it('JSON inválido, campo desconhecido, categoria fora da lista e tipo fora da lista são recusados sem citar o valor', () => {
     expect(recusa(() => analisarCategorias('{ não é json')).message).toBe('o arquivo das categorias da capacidade não é um JSON válido');
@@ -101,6 +120,33 @@ describe('classificação da categoria (P5 e Q-E = a)', () => {
     a.pai = a;
     expect(classificarCategoria(a, comFinalidade).categoria).toBe('nao-classificado');
     expect(classificarCategoria({ ehSubtarefa: true, pai: { ehSubtarefa: true, get pai() { return this; } } }, comFinalidade).categoria).toBe('nao-classificado');
+  });
+  it('C2: card com a Finalidade principal vai para a categoria do campo (as 4 opções do campo 52)', () => {
+    for (const [finalidade, categoria, regraId] of [
+      ['evolucao_negocio', 'evolucao-negocio', 'evolucao-negocio-finalidade-evolucao-negocio'],
+      ['saude_tecnologica', 'saude-tecnologica', 'saude-tecnologica-finalidade-saude-tecnologica'],
+      ['eficiencia_engenharia', 'eficiencia-engenharia', 'eficiencia-engenharia-finalidade-eficiencia-engenharia'],
+    ] as const) {
+      expect(classificarCategoria({ finalidade }, regras)).toEqual({ categoria, regraId });
+    }
+  });
+  it('C2: objetivo Obrigação legal com finalidade Saúde tecnológica cai em Regulatório (P5, objetivo primeiro)', () => {
+    expect(classificarCategoria({ objetivo: 'Obrigação legal', finalidade: 'saude_tecnologica' }, regras)).toEqual({ categoria: 'regulatorio', regraId: 'regulatorio-objetivo-obrigacao-legal' });
+  });
+  it('E1.109: card com a finalidade Regulatório (campo 52, value_id 143) vai a Regulatório; o objetivo Obrigação legal segue primeiro', () => {
+    expect(classificarCategoria({ finalidade: 'regulatorio' }, regras)).toEqual({ categoria: 'regulatorio', regraId: 'regulatorio-finalidade-regulatorio' });
+    expect(classificarCategoria({ finalidade: 'Regulatório' }, regras).categoria).toBe('regulatorio');
+    expect(classificarCategoria({ objetivo: 'Obrigação legal', finalidade: 'regulatorio' }, regras).regraId).toBe('regulatorio-objetivo-obrigacao-legal');
+    expect(classificarCategoria({ ehSubtarefa: true, pai: { finalidade: 'regulatorio' } }, regras).categoria).toBe('regulatorio');
+  });
+  it('C2: finalidade desconhecida, vazia ou sem o campo (card Kaizen) cai em nao-classificado', () => {
+    for (const c of [{ finalidade: 'desconhecido' }, { finalidade: '' }, { finalidade: null }, { tipo: 'Kaizen' }] as CardParaCategoria[]) {
+      expect(classificarCategoria(c, regras)).toEqual({ categoria: 'nao-classificado', regraId: null });
+    }
+  });
+  it('C2: a subtarefa de card com o campo segue o card dela', () => {
+    expect(classificarCategoria({ ehSubtarefa: true, finalidade: 'evolucao_negocio', pai: { finalidade: 'saude_tecnologica' } }, regras).categoria).toBe('saude-tecnologica');
+    expect(classificarCategoria({ ehSubtarefa: true, pai: { finalidade: 'eficiencia_engenharia' } }, regras).categoria).toBe('eficiencia-engenharia');
   });
   it('slug: minúsculas, sem acento, separador único', () => {
     expect(slug('  Obrigação  Legal! ')).toBe('obrigacao-legal');
