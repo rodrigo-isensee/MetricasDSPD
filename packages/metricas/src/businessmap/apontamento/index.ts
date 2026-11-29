@@ -53,6 +53,14 @@ export {
 export { horas, ordenarPorPessoa, pctComPiso, somaSegundos } from './comum'
 export { calcularDiario, faixaDoDia } from './diario'
 export { calcularDistribuicao } from './distribuicao'
+export {
+  calcularGovernanca,
+  CATEGORIAS_PROPRIAS_GOVERNANCA,
+  FINALIDADES_GOVERNANCA,
+  type LinhaDaGovernanca,
+  type LinhaGovernanca,
+  type ResultadoGovernanca,
+} from './governanca'
 export { diasAtipicos, ehAtipico, filtrar, flagsEfetivas } from './filtros'
 export {
   calcularGrupos,

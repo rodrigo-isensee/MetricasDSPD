@@ -8,7 +8,7 @@ import {
 describe('versões da família capacidade (119 L1: P6, P7, P8; C2; K-920: cobertura)', () => {
   const capacidade: readonly VersaoCriterioApontamento[] = VERSOES_DA_CAPACIDADE
 
-  it('são nove, uma por regra (lista do RH, horas extras, ausência, limiares do Placar v1 e v2, categoria pela finalidade, cobertura, custo, sustentação pelo Acelerato)', () => {
+  it('são dez, uma por regra (lista do RH, horas extras, ausência, limiares do Placar v1 e v2, categoria pela finalidade, cobertura, custo, sustentação pelo Acelerato, governança)', () => {
     expect(capacidade.map((v) => v.id).sort()).toEqual([
       'criterio-2026-11-28-capacidade-ausencia',
       'criterio-2026-11-28-capacidade-horas-extras',
@@ -17,6 +17,7 @@ describe('versões da família capacidade (119 L1: P6, P7, P8; C2; K-920: cobert
       'criterio-2026-11-29-capacidade-categoria-finalidade',
       'criterio-2026-11-29-capacidade-cobertura',
       'criterio-2026-11-29-capacidade-custo-reais',
+      'criterio-2026-11-29-capacidade-governanca-projeto',
       'criterio-2026-11-29-capacidade-sustentacao-acelerato',
       'criterio-2026-11-29-placar-limiares-v2',
     ])
