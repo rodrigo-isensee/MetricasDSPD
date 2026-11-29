@@ -135,6 +135,16 @@ export const lerVinculos = async (db: Consultavel, S: Esquemas = esquemasDoAmbie
       WHERE tipo_vinculo = 'predecessor' ORDER BY card_id, card_relacionado_id, criado_em`)).rows;
 
 /**
+ * K-549 F1d (plano 112 §8; ADR 0020, revisão 9): `dim_card.passagens`, o inteiro de passagens de mão por card, só os não nulos (nulo = sem dado, nunca zero). Só `card_id` e o inteiro:
+ * nenhuma coluna de pessoa (`responsaveis` fica em `dim_card_versao` e não é lida). Quais cards entram e a faixa são da biblioteca (`calcularO26`).
+ */
+export type LinhaPassagens = { card_id: string; passagens: number };
+export const lerPassagens = async (db: Consultavel, S: Esquemas = esquemasDoAmbiente()): Promise<LinhaPassagens[]> =>
+  (await db.query<LinhaPassagens>(
+    `SELECT card_id, passagens::int AS passagens FROM ${S.bm}.dim_card
+      WHERE ${CORTE_CARDS} AND passagens IS NOT NULL ORDER BY card_id`)).rows;
+
+/**
  * Lê a view canônica (`vw_transicao_canonica`: todas as revision + webhooks sem par em `rec_transicao_par`), nunca `fato_transicao`
  * direto: a mesma transição gravada pela coleta e pelo webhook contaria em dobro (auditoria R1/C1).
  * Sem ORDER BY: a biblioteca ordena as transições de cada card (timestamp, destino, origem); ordenar no banco custaria um sort em disco.
