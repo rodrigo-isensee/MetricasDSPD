@@ -428,11 +428,18 @@ export function idsDoC4(
     if (prefixo)
       ids.push(...(Object.keys(SCHEMAS_TAMBEM).filter((k) => k.startsWith(prefixo)) as MetricaId[]))
   }
-  const desabilitadas = new Set(
+  const exibidas = new Set(
     habilitada
-      ? CATALOGO_CARTOES.filter((c) => c.painel === painel && !habilitada(c.id)).flatMap((c) => [
+      ? CATALOGO_CARTOES.filter((c) => c.painel === painel && habilitada(c.id)).flatMap((c) => [
           ...c.metricas,
         ])
+      : [],
+  )
+  const desabilitadas = new Set(
+    habilitada
+      ? CATALOGO_CARTOES.filter((c) => c.painel === painel && !habilitada(c.id))
+          .flatMap((c) => [...c.metricas])
+          .filter((m) => !exibidas.has(m))
       : [],
   )
   return [...new Set(ids)].filter((m) => !desabilitadas.has(m))

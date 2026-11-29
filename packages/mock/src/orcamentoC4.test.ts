@@ -153,6 +153,15 @@ describe('emenda C4 da ADR 0003 (pedido 011)', () => {
     expect(ms).toBeLessThan(LIMITE_CI_GERADOR_MS)
   })
 
+  it('premissa do filtro final: cada métrica pertence a um só cartão (K-923, review A2)', () => {
+    const dono = new Map<string, string>()
+    for (const c of CATALOGO_CARTOES)
+      for (const m of c.metricas) {
+        expect(dono.get(m) ?? c.id, `métrica ${m} em dois cartões`).toBe(c.id)
+        dono.set(m, c.id)
+      }
+  })
+
   for (const painel of PAINEIS) {
     for (const cadencia of CADENCIAS[painel]) {
       for (const periodo of ['12s', '12m'] as const) {
@@ -172,9 +181,23 @@ describe('emenda C4 da ADR 0003 (pedido 011)', () => {
             piorLugar,
             (id) => id !== fechadaCartao(painel),
           )
-          expect(semUmaDesabilitada.length, 'desabilitada fora da C4').toBeLessThanOrEqual(
-            piorIds.length,
+          const metricasDaDesabilitada =
+            CATALOGO_CARTOES.find((c) => c.id === fechadaCartao(painel))?.metricas ?? []
+          for (const m of metricasDaDesabilitada)
+            expect(semUmaDesabilitada, 'desabilitada fora da C4').not.toContain(m)
+          const semUmaDesabilitadaAberta = idsDoC4(
+            painel,
+            'aberta',
+            cadencia,
+            piorLugar,
+            (id) => id !== fechadaCartao(painel),
           )
+          for (const m of metricasDaDesabilitada)
+            expect(semUmaDesabilitadaAberta, 'desabilitada fora da C4 aberta').not.toContain(m)
+          if (metricasDaDesabilitada.some((m) => piorIds.includes(m)))
+            expect(semUmaDesabilitada.length, 'desabilitada fora da C4').toBeLessThan(
+              piorIds.length,
+            )
           const abertaIds = idsDoC4(painel, 'aberta', cadencia, padrao, habPadrao)
           const extras = abertaIds.filter((id) => !fechadaIds.includes(id))
           let melhor = { f: Infinity, p: Infinity, a: Infinity, fator: 1, load: 0 }

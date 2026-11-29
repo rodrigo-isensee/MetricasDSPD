@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest'
 import {
   CARTOES_RETIRADOS,
   CATALOGO_CARTOES,
+  type CartaoCatalogo,
+  type CartaoId,
   COM_EXTENSAO_MOCK,
   PAINEIS_COM_CARTOES,
   PAINEIS_DO_PAPEL,
@@ -331,6 +333,26 @@ describe('idsDoC4 (fonte única do C4, ADR 0003)', () => {
       expect(idsDoC4(painel, 'fechada', 'semanal', lug, hab).length).toBeLessThanOrEqual(
         cheia.length,
       )
+    }
+  })
+  it('métrica de cartão desabilitado fica se outro cartão habilitado do painel a exibe (K-923, review A2)', () => {
+    const catalogo = CATALOGO_CARTOES as CartaoCatalogo[]
+    const base = catalogo.find(
+      (c) => c.painel === 'operacional' && c.grupo === 'nucleo' && c.secao !== 'diaria',
+    )!
+    const metrica = base.metricas[0]!
+    const gemeo: CartaoCatalogo = { ...base, id: 'TESTE-GEMEO', grupo: 'complementar' }
+    catalogo.push(gemeo)
+    try {
+      const sem = (id: CartaoId) => id !== gemeo.id
+      const semBase = (id: CartaoId) => id !== base.id
+      expect(idsDoC4('operacional', 'aberta', 'semanal', undefined, semBase)).toContain(metrica)
+      expect(idsDoC4('operacional', 'aberta', 'semanal', undefined, sem)).toContain(metrica)
+      expect(idsDoC4('operacional', 'aberta', 'semanal', undefined, () => false)).not.toContain(
+        metrica,
+      )
+    } finally {
+      catalogo.pop()
     }
   })
   it('painel sem 011 (sustentação) devolve só o catálogo', () => {
