@@ -8,13 +8,13 @@
  * quantos entraram e o mês parcial é marcado, nunca escondido. As horas sem categoria ficam na faixa própria
  * `nao-classificado`, sempre presente e por último.
  */
-import type { PctComPiso } from '@metricas-dspd/contratos'
+import { CATEGORIA_NAO_CLASSIFICADO, type PctComPiso } from '@metricas-dspd/contratos'
 import { PARAMETROS_PLACAR_V1, type ParametrosPlacar } from '../../core/criterios'
 import { amostraPequena } from '../../core/estatistica'
 import { ordenarNeutro } from '../../core/ordenar'
 import { horas, pctComPiso } from './comum'
 
-export const NAO_CLASSIFICADO = 'nao-classificado'
+export const NAO_CLASSIFICADO = CATEGORIA_NAO_CLASSIFICADO
 
 /** Horas apontadas de um mês numa categoria, já somadas (sem pessoa). `mes` no formato AAAA-MM. */
 export interface LinhaInvestimento {

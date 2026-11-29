@@ -54,6 +54,36 @@ export const CATEGORIA_SUSTENTACAO = 'sustentacao'
  * linha do Placar sai com `pct` nulo. O front a usa para mostrar a linha Sustentação mesmo sem a categoria na distribuição.
  */
 export const CATEGORIAS_SEM_HORAS_BUSINESSMAP = [CATEGORIA_SUSTENTACAO] as const
+
+/**
+ * Lista única dos ids de categoria da aba Capacidade (pedido 119, F-ID1), a fonte de servidor, biblioteca e mock; o CHECK da migração
+ * 0055 repete os 9 ids de horas. Ordem de exibição (UX, docs/ux/revisoes/119-ordem-categorias.md): as 4 finalidades, a Sustentação (sem horas) em 5.º, as 4 de
+ * categoria própria e a faixa `nao-classificado` por último.
+ */
+export const CATEGORIA_CAPACIDADE = {
+  evolucaoNegocio: 'evolucao-negocio',
+  saudeTecnologica: 'saude-tecnologica',
+  eficienciaEngenharia: 'eficiencia-engenharia',
+  regulatorio: 'regulatorio',
+  consultoria: 'consultoria',
+  discovery: 'discovery',
+  capacitacao: 'capacitacao',
+  administrativo: 'administrativo',
+} as const
+export const CATEGORIAS_CAPACIDADE = [
+  CATEGORIA_CAPACIDADE.evolucaoNegocio,
+  CATEGORIA_CAPACIDADE.saudeTecnologica,
+  CATEGORIA_CAPACIDADE.eficienciaEngenharia,
+  CATEGORIA_CAPACIDADE.regulatorio,
+  CATEGORIA_SUSTENTACAO,
+  CATEGORIA_CAPACIDADE.consultoria,
+  CATEGORIA_CAPACIDADE.discovery,
+  CATEGORIA_CAPACIDADE.capacitacao,
+  CATEGORIA_CAPACIDADE.administrativo,
+  CATEGORIA_NAO_CLASSIFICADO,
+] as const
+export type CategoriaCapacidade = (typeof CATEGORIAS_CAPACIDADE)[number]
+export const categoriaCapacidadeSchema = z.enum(CATEGORIAS_CAPACIDADE)
 const semHorasDoBusinessMap = (id: string): boolean =>
   (CATEGORIAS_SEM_HORAS_BUSINESSMAP as readonly string[]).includes(id)
 
@@ -73,10 +103,6 @@ const segundos = z.number().int().nonnegative()
 const contagem = z.number().int().nonnegative()
 const rotulo = z.string().min(1).max(MAX_ROTULO)
 const aviso = z.string().min(1).max(MAX_ROTULO)
-const categoriaId = z
-  .string()
-  .regex(/^[a-z0-9]+([-_][a-z0-9]+)*$/)
-  .max(40)
 
 /**
  * Cobertura com o teto diário de 8 h 48 min e só em dia útil (06:43): nunca passa de 100% (folga só para o arredondamento);
@@ -98,7 +124,7 @@ export const movimentoEsforcoSchema = z.enum(MOVIMENTOS_ESFORCO)
 
 export const categoriaInvestimentoSchema = z
   .object({
-    categoria: categoriaId,
+    categoria: categoriaCapacidadeSchema,
     segundos,
     apontamentos: contagem,
     /** Parte das horas do mês, com o piso de 20 apontamentos (ADR 0039). */
@@ -164,7 +190,7 @@ export const governancaSchema = z
     linhas: z.array(
       z
         .object({
-          categoria: categoriaId,
+          categoria: categoriaCapacidadeSchema,
           projetoPpm: segundos.nullable(),
           categoriaPropria: segundos.nullable(),
           total: segundos,
@@ -207,7 +233,7 @@ export const investimentoCapacidadeSchema = z
           categorias: z.array(
             z
               .object({
-                categoria: categoriaId,
+                categoria: categoriaCapacidadeSchema,
                 segundos,
                 pct: z.number().nonnegative().nullable(),
                 amostraPequena: z.boolean(),
@@ -345,7 +371,9 @@ export function indicadorPlacarSchema<
 }
 const indicadorBusinessMapSchema = indicadorPlacarSchema('businessmap')
 /** O indicador do Acelerato leva `linhaPlacar`: só a posição na tela (Q-B = b, P4); o nome não é `categoria` (o Acelerato não entra na distribuição de horas, e a Sustentação não tem horas: decisão de 29/11 às 10:21). */
-const indicadorAceleratoSchema = indicadorPlacarSchema('acelerato', { linhaPlacar: categoriaId })
+const indicadorAceleratoSchema = indicadorPlacarSchema('acelerato', {
+  linhaPlacar: categoriaCapacidadeSchema,
+})
 export type IndicadorPlacarBusinessMap = z.infer<typeof indicadorBusinessMapSchema>
 export type IndicadorPlacarAcelerato = z.infer<typeof indicadorAceleratoSchema>
 
@@ -358,7 +386,7 @@ export const placarCapacidadeSchema = z
     linhas: z.array(
       z
         .object({
-          categoria: categoriaId,
+          categoria: categoriaCapacidadeSchema,
           pct: z.number().nonnegative().nullable(),
           variacaoPp: z.number().nullable(),
           movimento: movimentoEsforcoSchema,
@@ -404,7 +432,7 @@ const fatiaObrigacaoLegalSchema = z
 
 const indicadoresDaCategoriaSchema = z
   .object({
-    categoria: categoriaId,
+    categoria: categoriaCapacidadeSchema,
     /** Itens entregues na janela (O4). */
     entregas: z.object({ itens: contagem }).strict(),
     /** Acordos de prazo e quantos venceram (O12). */
@@ -722,7 +750,7 @@ export const leituraCapacidadeSchema = z
     linhas: z.array(
       z
         .object({
-          categoria: categoriaId,
+          categoria: categoriaCapacidadeSchema,
           /** `null` quando a linha não tem nenhum indicador com dado. */
           frase: z.string().min(1).max(MAX_ROTULO).nullable(),
           /** Ids dos indicadores do bloco `acelerato` que entraram na frase (podem ser vazios). */
@@ -762,7 +790,7 @@ const CRUZAMENTOS_SO_HORAS: readonly string[] = ['consultoria-alta', 'discovery-
 export const cruzamentoSchema = z
   .object({
     id: z.enum(IDS_CRUZAMENTO),
-    categoria: categoriaId,
+    categoria: categoriaCapacidadeSchema,
     indicador: z
       .object({ bloco: z.enum([BLOCO_BUSINESSMAP, BLOCO_ACELERATO]), id: indicadorComum.id })
       .strict()

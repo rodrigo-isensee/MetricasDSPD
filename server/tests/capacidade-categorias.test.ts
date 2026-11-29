@@ -1,4 +1,6 @@
 import { readFileSync } from 'node:fs';
+import { CATEGORIAS_CAPACIDADE, categoriaCapacidadeSchema, respostaCapacidadeSchema } from '@metricas-dspd/contratos';
+import { gerarCapacidadeMock } from '@metricas-dspd/mock';
 import { describe, expect, it } from 'vitest';
 import {
   analisarCategorias, CATEGORIAS, classificarCategoria, ErroCategorias, lerCategorias, slug, TIPOS_DE_REGRA, type ArquivoCategorias, type CardParaCategoria,
@@ -67,9 +69,23 @@ describe('arquivo versionado das regras de categoria', () => {
   });
   it('as listas do código batem com o CHECK da migração 0055 (categoria e tipo de regra)', () => {
     const sql = m0055.ddl(S_PADRAO).up.join('\n');
-    for (const c of CATEGORIAS) expect(sql).toContain(`'${c}'`);
+    // F-ID1: a lista conferida com o CHECK é a do contrato (a fonte única), não uma cópia do servidor.
+    for (const c of CATEGORIAS_CAPACIDADE) expect(sql).toContain(`'${c}'`);
     for (const t of TIPOS_DE_REGRA) expect(sql).toContain(`'${t}'`);
-    expect(CATEGORIAS).toHaveLength(10);
+    expect(CATEGORIAS_CAPACIDADE).toHaveLength(10);
+    expect(CATEGORIAS).toBe(CATEGORIAS_CAPACIDADE);
+  });
+  it('o DTO da capacidade só aceita ids da lista do contrato: a grafia antiga do mock é recusada', () => {
+    // Mutante declarado: trocar z.enum(CATEGORIAS_CAPACIDADE) por z.string() em categoriaCapacidadeSchema faz este teste falhar.
+    const dto = JSON.parse(JSON.stringify(gerarCapacidadeMock({ hoje: '2026-10-09T18:00:00-03:00' }))) as { businessmap: { investimento: { categorias: { categoria: string }[] } } };
+    expect(respostaCapacidadeSchema.safeParse(dto).success).toBe(true);
+    for (const ruim of ['eficiencia-de-engenharia', 'evolucao-de-negocio']) {
+      // o schema da categoria direto: sem depender de a governança do mock também recusar o DTO
+      expect(categoriaCapacidadeSchema.safeParse(ruim).success).toBe(false);
+      const copia = structuredClone(dto);
+      copia.businessmap.investimento.categorias[0]!.categoria = ruim;
+      expect(respostaCapacidadeSchema.safeParse(copia).success).toBe(false);
+    }
   });
 });
 
