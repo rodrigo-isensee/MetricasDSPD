@@ -82,7 +82,7 @@ describe('K-693: semana atípica, frase pela média e coerente com a razão', ()
     expect(frase).toContain('(média das semanas completas)')
     expect(tabela).not.toContain('chega um pouco')
     expect(tabela).not.toContain('sai um pouco')
-    expect(tabela).toContain('A fila fica estável')
+    expect(tabela).toContain('Não zera: a fila está estável')
   })
 
   it('razão 1,00 com a fila diminuindo mostra o sentido "sai um pouco mais"', async () => {

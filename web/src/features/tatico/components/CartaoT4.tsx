@@ -1,4 +1,4 @@
-import { NIVEIS_PRIORIDADE_BM, type FiltrosFluxo } from '@metricas-dspd/contratos'
+import { NIVEIS_PRIORIDADE_BM, type FiltrosFluxo, type ResultadoT4 } from '@metricas-dspd/contratos'
 import { SerieLinhas } from '@/components/charts'
 import {
   AmostraInsuficiente,
@@ -26,7 +26,14 @@ const verboSair = (v: number) => (fmtNumero(v) === '1' ? 'sai' : 'saem')
 const FILA_CRESCE = 'A fila cresce: chegam mais itens do que saem'
 const FILA_ESTAVEL = 'A fila fica estável: chegam tantos itens quanto saem'
 
-type SituacaoFila = 'cresce' | 'estavel' | 'diminui'
+/** Derivado do contrato (ResultadoT4): a fonte única do enum, sem cópia à mão. */
+type SituacaoFila = Extract<
+  ResultadoT4['classes'][number]['estatistica'],
+  { status: 'ok' }
+>['valor']['situacaoFila']
+
+const CELULA_CRESCE = 'Não zera: a fila cresce'
+const CELULA_ESTAVEL = 'Não zera: a fila está estável'
 
 /** Só a fila que diminui tem semanas para zerar; cresce e estável não dizem que a fila zera. */
 function fraseLeituraFila(situacao: SituacaoFila, semanas: number | null): string {
@@ -48,8 +55,8 @@ function textoRazao(razao: number, situacao: SituacaoFila): string {
 }
 
 function celulaZerar(situacao: SituacaoFila, semanas: number | null): string {
-  if (situacao === 'cresce') return FILA_CRESCE
-  if (situacao === 'estavel') return FILA_ESTAVEL
+  if (situacao === 'cresce') return CELULA_CRESCE
+  if (situacao === 'estavel') return CELULA_ESTAVEL
   return semanas === null ? '—' : fmtNumero(semanas)
 }
 
