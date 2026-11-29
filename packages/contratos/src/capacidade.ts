@@ -32,9 +32,10 @@ import { resultadoS1, resultadoS8 } from './schemas'
  * Nenhum outro campo do contrato traz pessoa. O `recorte` é o filtro de equipe (G3): `todas` é o total do departamento.
  *
  * Horas em segundos inteiros (o front só formata). Percentual de 1 a 19 itens sai com o aviso e a quantidade (ADR 0039);
- * indicador sem fonte sai como `semDado`, sem valor e sem situação, nunca simulado (P10). A categoria `sustentacao` existe só
- * na distribuição de horas do bloco `businessmap` (Q-A = a): o bloco `acelerato` não tem categoria (`linhaPlacar` é só a posição
- * do indicador na tela). Os campos opcionais (`z.exactOptional`: `base`, `serie`, `grupos`, `cruzamentos`, `custo`,
+ * indicador sem fonte sai como `semDado`, sem valor e sem situação, nunca simulado (P10). Sustentação vem só do Acelerato, que não
+ * traz horas (decisão do dono de 29/11 às 10:21, que troca a Q-A = a): `sustentacao` nunca é categoria da distribuição nem da série
+ * de horas do `businessmap`, e a linha Sustentação do Placar sai sem esforço (`pct` nulo, sem indicador do BusinessMap). O bloco
+ * `acelerato` não tem categoria (`linhaPlacar` é só a posição do indicador na tela). Os campos opcionais (`z.exactOptional`: `base`, `serie`, `grupos`, `cruzamentos`, `custo`,
  * `governanca`) dependem de biblioteca ainda não pronta: ausentes, o front mostra "sem dado ainda", e o L9b os preenche
  * sem nova volta do contrato. Mudar a forma depois que o front começar é mudança de contrato (`docs/contratos/politica-de-mudanca.md`).
  */
@@ -46,8 +47,15 @@ export const BLOCO_ACELERATO = 'acelerato'
 
 /** Faixa própria das horas sem categoria: sempre presente e por último (L5). */
 export const CATEGORIA_NAO_CLASSIFICADO = 'nao-classificado'
-/** Categoria de horas em cards de sustentação do BusinessMap (Q-A = a): só na distribuição do bloco `businessmap`. */
+/** Id da linha e do grupo Sustentação: não é categoria de horas do BusinessMap (decisão de 29/11 às 10:21, que troca a Q-A = a). */
 export const CATEGORIA_SUSTENTACAO = 'sustentacao'
+/**
+ * Ids que ficam sem horas do BusinessMap: nunca entram em `investimento.categorias` nem em `investimento.serie[].categorias`, e a
+ * linha do Placar sai com `pct` nulo. O front a usa para mostrar a linha Sustentação mesmo sem a categoria na distribuição.
+ */
+export const CATEGORIAS_SEM_HORAS_BUSINESSMAP = [CATEGORIA_SUSTENTACAO] as const
+const semHorasDoBusinessMap = (id: string): boolean =>
+  (CATEGORIAS_SEM_HORAS_BUSINESSMAP as readonly string[]).includes(id)
 
 // ---------- primitivos ----------
 const dataCivil = z
@@ -217,6 +225,24 @@ export const investimentoCapacidadeSchema = z
         path: ['categorias'],
         message: 'categoria repetida',
       })
+    ids.forEach((id, k) => {
+      if (semHorasDoBusinessMap(id))
+        ctx.addIssue({
+          code: 'custom',
+          path: ['categorias', k, 'categoria'],
+          message: 'Sustentação não tem horas do BusinessMap: não entra na distribuição',
+        })
+    })
+    i.serie.forEach((p, n) =>
+      p.categorias.forEach((c, k) => {
+        if (semHorasDoBusinessMap(c.categoria))
+          ctx.addIssue({
+            code: 'custom',
+            path: ['serie', n, 'categorias', k, 'categoria'],
+            message: 'Sustentação não tem horas do BusinessMap: não entra na série',
+          })
+      }),
+    )
     if (ids[ids.length - 1] !== CATEGORIA_NAO_CLASSIFICADO)
       ctx.addIssue({
         code: 'custom',
@@ -316,7 +342,7 @@ export function indicadorPlacarSchema<
   ])
 }
 const indicadorBusinessMapSchema = indicadorPlacarSchema('businessmap')
-/** O indicador do Acelerato leva `linhaPlacar`: só a posição na tela (Q-B = b, P4); o nome não é `categoria` (Q-A: o Acelerato não entra na distribuição de horas). */
+/** O indicador do Acelerato leva `linhaPlacar`: só a posição na tela (Q-B = b, P4); o nome não é `categoria` (o Acelerato não entra na distribuição de horas, e a Sustentação não tem horas: decisão de 29/11 às 10:21). */
 const indicadorAceleratoSchema = indicadorPlacarSchema('acelerato', { linhaPlacar: categoriaId })
 export type IndicadorPlacarBusinessMap = z.infer<typeof indicadorBusinessMapSchema>
 export type IndicadorPlacarAcelerato = z.infer<typeof indicadorAceleratoSchema>
@@ -798,6 +824,15 @@ export const respostaCapacidadeSchema = z
         message: 'investimento e Placar são do mês escolhido',
       })
     const linhas = new Set(bm.placar.linhas.map((l) => l.categoria))
+    bm.placar.linhas.forEach((l, i) => {
+      if (semHorasDoBusinessMap(l.categoria) && (l.pct !== null || l.indicadores.length > 0))
+        ctx.addIssue({
+          code: 'custom',
+          path: ['businessmap', 'placar', 'linhas', i],
+          message:
+            'a linha sem horas (Sustentação) sai com pct nulo e sem indicador do BusinessMap',
+        })
+    })
     r.leitura.linhas.forEach((l, i) => {
       if (!linhas.has(l.categoria))
         ctx.addIssue({

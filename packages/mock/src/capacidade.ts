@@ -7,22 +7,24 @@ import type { ConfigMock } from './config'
  * hashes da base congelada não mudam. O mês escolhido é o último mês fechado antes de `hoje`; as datas seguem o `hoje`, os
  * valores do cenário são fixos e exercitam cada regra: as 9 categorias e o `nao-classificado`, base incompleta (2 meses),
  * amostra pequena (pessoa com 12 dias úteis, indicador com 5 itens, Obrigação legal com 6), horas extras, ausência, horas fora
- * da vigência (4b), cobertura de 100% pelo teto diário, indicador sem fonte (`semDado`, P10), a categoria `sustentacao` só nas
- * horas do BusinessMap (Q-A = a), os indicadores do Acelerato nas linhas do Placar (`linhaPlacar`), a leitura e os
- * cruzamentos. `gerarCapacidadeMock` traz TODOS os opcionais preenchidos (o front trabalha sobre ela);
+ * da vigência (4b), cobertura de 100% pelo teto diário, indicador sem fonte (`semDado`, P10), a Sustentação sem horas do
+ * BusinessMap (decisão de 29/11 às 10:21, que troca a Q-A = a: fora da distribuição e da série, linha do Placar com `pct` nulo,
+ * C1 e C2 `sem-dado`), os indicadores do Acelerato nas linhas do Placar (`linhaPlacar`), a leitura e os cruzamentos. `gerarCapacidadeMock` traz TODOS os opcionais preenchidos (o front trabalha sobre ela);
  * `gerarCapacidadeMockSemOpcionais` é a mesma resposta sem eles (estado "sem dado ainda"). Os nomes são inventados e valem só
  * nesta fixture.
  */
 
 const JORNADA = 31680 // 8 h 48 min, em segundos (versão de critério da capacidade)
 
-/** Categorias na ordem de exibição (as 4 finalidades, depois as 5 de categoria própria), a faixa própria por último. */
+/**
+ * Categorias de horas do BusinessMap na ordem de exibição (as 4 finalidades, depois as 4 de categoria própria), a faixa própria
+ * por último. A Sustentação não está aqui: vem do Acelerato, sem horas (`CATEGORIAS_SEM_HORAS_BUSINESSMAP`).
+ */
 const CATEGORIAS = [
   'evolucao-de-negocio',
   'saude-tecnologica',
   'eficiencia-de-engenharia',
   'regulatorio',
-  'sustentacao',
   'consultoria',
   'discovery',
   'capacitacao',
@@ -33,14 +35,14 @@ type Categoria = (typeof CATEGORIAS)[number]
 
 /** Horas e apontamentos por categoria, dois meses de base e o mês escolhido (mesma ordem de `CATEGORIAS`). */
 const SEGUNDOS = {
-  base2: [740000, 360000, 255000, 115000, 410000, 48000, 40000, 70000, 110000, 90000],
-  base1: [760000, 380000, 245000, 130000, 430000, 50000, 60000, 69000, 105000, 75000],
-  mes: [700000, 400000, 240000, 150000, 450000, 68000, 42000, 74000, 106000, 67920],
+  base2: [946395, 460408, 326122, 147075, 48000, 40000, 70000, 110000, 90000],
+  base1: [975709, 487855, 314538, 166898, 50000, 60000, 69000, 105000, 75000],
+  mes: [911410, 520805, 312483, 195302, 68000, 42000, 74000, 106000, 67920],
 } as const
 const APONTAMENTOS = {
-  base2: [105, 55, 38, 20, 44, 7, 5, 9, 13, 12],
-  base1: [112, 57, 35, 22, 45, 8, 6, 9, 12, 10],
-  mes: [110, 60, 34, 24, 46, 8, 6, 9, 12, 9],
+  base2: [105, 55, 38, 20, 7, 5, 9, 13, 12],
+  base1: [112, 57, 35, 22, 8, 6, 9, 12, 10],
+  mes: [110, 60, 34, 24, 8, 6, 9, 12, 9],
 } as const
 
 /** Movimento do esforço de cada categoria contra a base (o teste confere com a biblioteca). */
@@ -50,19 +52,21 @@ const MOVIMENTOS = [
   'queda',
   'alta',
   'alta',
-  'alta',
   'estavel',
   'estavel',
   'estavel',
   'queda',
 ] as const
 
-/** Grupos de categoria (P3): índices em `CATEGORIAS`; o cartão "Evolução e adequação" lê o primeiro. */
+/**
+ * Grupos de categoria (P3): índices em `CATEGORIAS`; o cartão "Evolução e adequação" lê o primeiro. O grupo `sustentacao` não tem
+ * categoria de horas (índices vazios): sai com `pct`, `basePct` e `variacaoPp` nulos (K-919).
+ */
 const GRUPOS = [
   ['evolucao-adequacao', [0, 1, 2, 3]],
-  ['sustentacao', [4]],
-  ['consultoria-discovery', [5, 6]],
-  ['capacitacao-administrativo', [7, 8]],
+  ['sustentacao', []],
+  ['consultoria-discovery', [4, 5]],
+  ['capacitacao-administrativo', [6, 7]],
 ] as const
 
 /** Horas de projeto (PPM) das 4 finalidades na governança (G5): o resto vai só no total da linha. */
@@ -133,6 +137,8 @@ const FRASES = {
   altaPior: 'Atenção: mais horas e resultado pior',
   misto: 'Sinais mistos: investigar indicador a indicador',
   estavelMelhor: 'Mesmo esforço, resultado melhor',
+  // frase da biblioteca para a linha sem base (a frase `semHoras` da Sustentação entra na BK2b)
+  semBase: 'Sem linha de base suficiente',
 } as const
 
 type Unidade = 'pct' | 'numero' | 'reais' | 'dias' | 'horas'
@@ -223,13 +229,15 @@ export function gerarCapacidadeMock(config: Pick<ConfigMock, 'hoje'>): RespostaC
   const gruposDoPonto = (tabela: readonly number[]) =>
     GRUPOS.map(([id, indices]) => ({
       id,
-      pct: pctGrupo(tabela, indices),
+      pct: indices.length === 0 ? null : pctGrupo(tabela, indices),
       basePct: null,
       variacaoPp: null,
       amostraPequena: false,
     }))
   // a base do mês escolhido é a média dos dois meses anteriores, como em cada categoria
   const gruposDoMes = GRUPOS.map(([id, indices]) => {
+    if (indices.length === 0)
+      return { id, pct: null, basePct: null, variacaoPp: null, amostraPequena: false }
     const pct = pctGrupo(SEGUNDOS.mes, indices)
     const basePct = (pctGrupo(SEGUNDOS.base2, indices) + pctGrupo(SEGUNDOS.base1, indices)) / 2
     return { id, pct, basePct, variacaoPp: umaCasa(pct - basePct), amostraPequena: false }
@@ -274,7 +282,7 @@ export function gerarCapacidadeMock(config: Pick<ConfigMock, 'hoje'>): RespostaC
 
   const categoriaDe = (c: Categoria) =>
     categorias[CATEGORIAS.indexOf(c)] as (typeof categorias)[number]
-  const linha = (c: Categoria) => ({
+  const linha = (c: Exclude<Categoria, 'nao-classificado'>) => ({
     categoria: c,
     pct: categoriaDe(c).pct,
     variacaoPp: categoriaDe(c).variacaoPp,
@@ -414,20 +422,12 @@ export function gerarCapacidadeMock(config: Pick<ConfigMock, 'hoje'>): RespostaC
             ],
           },
           {
-            ...linha('sustentacao'),
-            indicadores: [
-              comDado(
-                'entregas-sustentacao',
-                'Entregas de sustentação',
-                'numero',
-                'businessmap',
-                30,
-                29,
-                'estavel',
-                46,
-              ),
-              semDado('satisfacao-cliente', 'Satisfação do cliente', 'pct', 'businessmap'),
-            ],
+            // sem horas do BusinessMap: nunca 0%, e o esforço não se mede (os indicadores do Acelerato vêm em `acelerato`)
+            categoria: 'sustentacao',
+            pct: null,
+            variacaoPp: null,
+            movimento: 'sem-base' as const,
+            indicadores: [],
           },
           {
             ...linha('consultoria'),
@@ -672,7 +672,7 @@ export function gerarCapacidadeMock(config: Pick<ConfigMock, 'hoje'>): RespostaC
         { categoria: 'regulatorio', frase: FRASES.amostraPequena, indicadoresAcelerato: [] },
         {
           categoria: 'sustentacao',
-          frase: FRASES.misto,
+          frase: FRASES.semBase,
           indicadoresAcelerato: ['incidentes-contexto', 'mttr-p1', 'mttr-p2', 'reincidencia'],
         },
         { categoria: 'consultoria', frase: null, indicadoresAcelerato: [] },
@@ -686,13 +686,13 @@ export function gerarCapacidadeMock(config: Pick<ConfigMock, 'hoje'>): RespostaC
         id: 'sustentacao-incidentes-alta',
         categoria: 'sustentacao',
         indicador: { bloco: 'acelerato', id: 'incidentes-contexto' },
-        estado: 'presente',
+        estado: 'sem-dado',
       },
       {
         id: 'sustentacao-incidentes-estaveis',
         categoria: 'sustentacao',
         indicador: { bloco: 'acelerato', id: 'incidentes-contexto' },
-        estado: 'nao-observado',
+        estado: 'sem-dado',
       },
       {
         id: 'saude-incidentes-queda',

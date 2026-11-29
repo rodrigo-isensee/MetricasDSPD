@@ -4,6 +4,7 @@ import {
   BLOCO_ACELERATO,
   BLOCO_BUSINESSMAP,
   CATEGORIA_NAO_CLASSIFICADO,
+  CATEGORIAS_SEM_HORAS_BUSINESSMAP,
   CATEGORIA_SUSTENTACAO,
   VERSAO_CONTRATO_CAPACIDADE,
   indicadorPlacarSchema,
@@ -111,7 +112,7 @@ function exemplo(): RespostaCapacidade {
         total: { segundos: 360000, apontamentos: 30 },
         categorias: [
           {
-            categoria: CATEGORIA_SUSTENTACAO,
+            categoria: 'saude-tecnologica',
             segundos: 90000,
             apontamentos: 12,
             participacao: { status: 'insuficiente', n: 12, minimo: 20, pct: 25 },
@@ -152,7 +153,7 @@ function exemplo(): RespostaCapacidade {
           colunaUnidesk: { semDado: true },
           linhas: [
             {
-              categoria: CATEGORIA_SUSTENTACAO,
+              categoria: 'saude-tecnologica',
               projetoPpm: null,
               categoriaPropria: 90000,
               total: 90000,
@@ -175,7 +176,7 @@ function exemplo(): RespostaCapacidade {
             amostraPequena: false,
             grupos: grupos(),
             categorias: [
-              { categoria: CATEGORIA_SUSTENTACAO, segundos: 90000, pct: 25, amostraPequena: false },
+              { categoria: 'saude-tecnologica', segundos: 90000, pct: 25, amostraPequena: false },
             ],
           },
         ],
@@ -186,7 +187,7 @@ function exemplo(): RespostaCapacidade {
         baseIncompleta: true,
         linhas: [
           {
-            categoria: CATEGORIA_SUSTENTACAO,
+            categoria: 'saude-tecnologica',
             pct: 25,
             variacaoPp: 5,
             movimento: 'alta',
@@ -216,6 +217,14 @@ function exemplo(): RespostaCapacidade {
                 aviso: null,
               },
             ],
+          },
+          // Sustentação vem só do Acelerato: sem horas, sem esforço e sem indicador do BusinessMap (K-919)
+          {
+            categoria: CATEGORIA_SUSTENTACAO,
+            pct: null,
+            variacaoPp: null,
+            movimento: 'sem-base',
+            indicadores: [],
           },
         ],
       },
@@ -552,13 +561,14 @@ describe('contrato capacidade v1: fronteira BusinessMap x Acelerato (guarda por 
     ])
   })
 
-  it('o bloco acelerato não tem categoria: sustentacao só na distribuição do businessmap (Q-A = a); linhaPlacar é só a posição na tela', () => {
+  it('o bloco acelerato não tem categoria; sustentacao não é categoria de horas do businessmap; linhaPlacar é só a posição na tela', () => {
     expect(doBloco('acelerato').filter((c) => /categoria/i.test(c))).toEqual([])
     const r = exemplo()
-    const comSustentacao = JSON.stringify(r.businessmap.investimento).includes(
-      CATEGORIA_SUSTENTACAO,
-    )
-    expect(comSustentacao).toBe(true)
+    const inv = r.businessmap.investimento
+    expect(inv.categorias.some((c) => c.categoria === CATEGORIA_SUSTENTACAO)).toBe(false)
+    expect(
+      inv.serie.some((p) => p.categorias.some((c) => c.categoria === CATEGORIA_SUSTENTACAO)),
+    ).toBe(false)
     const semPosicao = JSON.stringify(r.acelerato, (k, v: unknown) =>
       k === 'linhaPlacar' ? undefined : v,
     )
@@ -1058,5 +1068,101 @@ describe('contrato capacidade v1 (L8v): recorte, obrigatórios novos e opcionais
     expect(quebra((r) => (g(r).linhas[0]!.categoria = 'inexistente'))).toBe(false)
     expect(quebra((r) => ((g(r).colunaUnidesk as Obj).semDado = false))).toBe(false)
     expect(quebra((r) => ((g(r).colunaUnidesk as Obj).valor = 3))).toBe(false)
+  })
+})
+
+describe('contrato capacidade v1 (K-919 BK2a): Sustentação sem horas do BusinessMap', () => {
+  const quebra = (mexer: (r: RespostaCapacidade) => void): boolean => {
+    const r = clone(exemplo())
+    mexer(r)
+    return respostaCapacidadeSchema.safeParse(r).success
+  }
+  const categoriaDeHoras = (id: string) => ({
+    categoria: id,
+    segundos: 0,
+    apontamentos: 0,
+    participacao: { status: 'insuficiente' as const, n: 0, minimo: 20 as const },
+    pct: null,
+    amostraPequena: false,
+    baseAmostraPequena: false,
+    basePct: null,
+    variacaoPp: null,
+    movimento: 'sem-base' as const,
+  })
+
+  it('K1: a constante lista só a sustentacao, e a versão do contrato continua 1', () => {
+    expect([...CATEGORIAS_SEM_HORAS_BUSINESSMAP]).toEqual(['sustentacao'])
+    expect(CATEGORIAS_SEM_HORAS_BUSINESSMAP[0]).toBe(CATEGORIA_SUSTENTACAO)
+    expect(VERSAO_CONTRATO_CAPACIDADE).toBe(1)
+  })
+
+  it('K2: a resposta de exemplo (sem horas na Sustentação) é válida', () => {
+    const r = exemplo()
+    const linha = r.businessmap.placar.linhas.find((l) => l.categoria === 'sustentacao')
+    expect(linha).toMatchObject({ pct: null, indicadores: [] })
+  })
+
+  it('K2: recusa sustentacao entre as categorias de horas do BusinessMap', () => {
+    expect(
+      quebra((r) => {
+        const inv = r.businessmap.investimento
+        inv.categorias.splice(inv.categorias.length - 1, 0, categoriaDeHoras('sustentacao'))
+      }),
+    ).toBe(false)
+  })
+
+  it('K2: a mesma categoria de horas, com outro id, é aceita (a recusa é só da Sustentação)', () => {
+    expect(
+      quebra((r) => {
+        const inv = r.businessmap.investimento
+        inv.categorias.splice(inv.categorias.length - 1, 0, categoriaDeHoras('consultoria'))
+        inv.serie[0]!.categorias.push({
+          categoria: 'consultoria',
+          segundos: 0,
+          pct: null,
+          amostraPequena: false,
+        })
+      }),
+    ).toBe(true)
+  })
+
+  it('K2: recusa sustentacao em serie[].categorias', () => {
+    expect(
+      quebra((r) => {
+        r.businessmap.investimento.serie[0]!.categorias.push({
+          categoria: 'sustentacao',
+          segundos: 0,
+          pct: null,
+          amostraPequena: false,
+        })
+      }),
+    ).toBe(false)
+  })
+
+  it('K2: recusa a linha Sustentação do Placar com pct numérico (nunca 0 nem valor)', () => {
+    expect(
+      quebra((r) => {
+        r.businessmap.placar.linhas[1]!.pct = 25
+      }),
+    ).toBe(false)
+    expect(
+      quebra((r) => {
+        r.businessmap.placar.linhas[1]!.pct = 0
+      }),
+    ).toBe(false)
+  })
+
+  it('K2: recusa a linha Sustentação com indicador do BusinessMap', () => {
+    expect(
+      quebra((r) => {
+        r.businessmap.placar.linhas[1]!.indicadores = clone(
+          r.businessmap.placar.linhas[0]!.indicadores,
+        )
+      }),
+    ).toBe(false)
+  })
+
+  it('K2: as outras linhas do Placar seguem livres (pct numérico e indicadores)', () => {
+    expect(quebra((r) => (r.businessmap.placar.linhas[0]!.pct = 30))).toBe(true)
   })
 })
