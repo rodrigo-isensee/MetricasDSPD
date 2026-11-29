@@ -8,6 +8,7 @@ import {
   criarContextoAC,
   type BaseAC,
   type Chamado,
+  type ConfigAC,
   type EtapaChamado,
   type ExtensaoAC,
 } from './index'
@@ -143,7 +144,9 @@ describe('bloco Acelerato da aba Capacidade (L7, K-903)', () => {
   // O import do BusinessMap é barrado pelo no-restricted-imports do eslint.config.js (pasta acelerato).
   it('sem campo de pessoa: nem no tipo da base nem no resultado', () => {
     type Pessoa = 'nome' | 'email' | 'usuarioKey' | 'titulo' | 'descricao'
-    expectTypeOf<Extract<keyof Chamado | keyof EtapaChamado, Pessoa>>().toEqualTypeOf<never>()
+    expectTypeOf<
+      Extract<keyof Chamado | keyof EtapaChamado | keyof ConfigAC | keyof ExtensaoAC, Pessoa>
+    >().toEqualTypeOf<never>()
     const chaves = new Set<string>()
     JSON.stringify(calcularCapacidadeAC(ctx, F, EXT), (k, v: unknown) => {
       chaves.add(k)
