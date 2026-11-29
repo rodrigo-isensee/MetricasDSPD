@@ -52,8 +52,8 @@ const classeT4 =
   (r: { classes: { classe: string; estatistica: { valor: Record<string, unknown> } }[] }) => {
     const media = r.classes.find((c) => c.classe === 'Média')
     if (!media) throw new Error('fixture sem a prioridade Média')
-    media.estatistica.valor['chegada'] = { min: 0, max: 5, mediana: chegada }
-    media.estatistica.valor['vazao'] = { min: 0, max: 5, mediana: vazao }
+    media.estatistica.valor['chegada'] = { min: 0, max: 5, mediana: chegada, media: chegada }
+    media.estatistica.valor['vazao'] = { min: 0, max: 5, mediana: vazao, media: vazao }
   }
 
 describe('T4: plural da leitura (D12)', () => {
@@ -67,6 +67,27 @@ describe('T4: plural da leitura (D12)', () => {
     const el = await cartao('T4')
     await waitFor(() => expect(el).toHaveAttribute('data-estado', 'ok'))
     expect(await within(el).findByTestId('leitura-T4')).toHaveTextContent(texto)
+  })
+
+  it('sem a média na resposta: nunca mostra NaN nem inventa número', async () => {
+    renderizarApp(
+      '/tatico',
+      new FonteAjustada({
+        T4: (r: {
+          classes: { classe: string; estatistica: { valor: Record<string, unknown> } }[]
+        }) => {
+          const media = r.classes.find((c) => c.classe === 'Média')
+          if (!media) throw new Error('fixture sem a prioridade Média')
+          media.estatistica.valor['chegada'] = { min: 0, max: 5, mediana: 2 }
+          media.estatistica.valor['vazao'] = { min: 0, max: 5, mediana: 1 }
+        },
+      }),
+    )
+    const el = await cartao('T4')
+    await waitFor(() => expect(el).toHaveAttribute('data-estado', 'ok'))
+    const leitura = await within(el).findByTestId('leitura-T4')
+    expect(leitura).toHaveTextContent('média semanal de chegada e saída indisponível')
+    expect(leitura).not.toHaveTextContent('NaN')
   })
 })
 
