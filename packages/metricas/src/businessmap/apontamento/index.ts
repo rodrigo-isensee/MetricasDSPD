@@ -70,6 +70,15 @@ export {
   type IdGrupoInvestimento,
   type ResultadoGrupos,
 } from './grupos'
+export {
+  calcularCruzamentos,
+  IDS_CRUZAMENTOS,
+  type EntradaCruzamentos,
+  type EstadoCruzamento,
+  type IdCruzamento,
+  type IndicadorDoCruzamento,
+  type ResultadoCruzamento,
+} from './cruzamentos'
 export { calcularMatriz } from './matriz'
 export {
   calcularInvestimento,
