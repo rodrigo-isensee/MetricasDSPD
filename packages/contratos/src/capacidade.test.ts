@@ -11,6 +11,7 @@ import {
   respostaApontamentoSchema,
   respostaCapacidadeSchema,
   respostaRegularidadeSchema,
+  type CategoriaCapacidade,
   totaisPessoaCapacidadeSchema,
   type RespostaCapacidade,
 } from '.'
@@ -596,7 +597,8 @@ describe('contrato capacidade v1: fronteira BusinessMap x Acelerato (guarda por 
     r1.leitura.linhas[0]?.indicadoresAcelerato.push('inexistente')
     expect(respostaCapacidadeSchema.safeParse(r1).success).toBe(false)
     const r2 = clone(exemplo())
-    if (r2.leitura.linhas[0]) r2.leitura.linhas[0].categoria = 'outra-categoria'
+    if (r2.leitura.linhas[0])
+      r2.leitura.linhas[0].categoria = 'outra-categoria' as unknown as CategoriaCapacidade
     expect(respostaCapacidadeSchema.safeParse(r2).success).toBe(false)
   })
 })
@@ -1067,7 +1069,9 @@ describe('contrato capacidade v1 (L8v): recorte, obrigatórios novos e opcionais
       }),
     ).toBe(false)
     expect(quebra((r) => g(r).linhas.push(g(r).linhas[0]!))).toBe(false)
-    expect(quebra((r) => (g(r).linhas[0]!.categoria = 'inexistente'))).toBe(false)
+    expect(
+      quebra((r) => (g(r).linhas[0]!.categoria = 'inexistente' as unknown as CategoriaCapacidade)),
+    ).toBe(false)
     expect(quebra((r) => ((g(r).colunaUnidesk as Obj).semDado = false))).toBe(false)
     expect(quebra((r) => ((g(r).colunaUnidesk as Obj).valor = 3))).toBe(false)
   })
@@ -1079,7 +1083,7 @@ describe('contrato capacidade v1 (K-919 BK2a): Sustentação sem horas do Busine
     mexer(r)
     return respostaCapacidadeSchema.safeParse(r).success
   }
-  const categoriaDeHoras = (id: string) => ({
+  const categoriaDeHoras = (id: CategoriaCapacidade) => ({
     categoria: id,
     segundos: 0,
     apontamentos: 0,

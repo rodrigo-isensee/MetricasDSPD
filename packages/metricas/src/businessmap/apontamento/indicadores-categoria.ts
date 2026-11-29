@@ -3,12 +3,13 @@
  * função T2.5 de percentis. Só BusinessMap (nunca importa o Acelerato); só story (frente e projeto nunca entram no mesmo histograma);
  * nada de pessoa. A categoria do card vem de quem chama (`categoriaDe`, as regras do L4): este arquivo não decide categoria.
  */
-import type {
-  FiltrosFluxo,
-  Intervalo,
-  Percentis,
-  ResultadoO12,
-  ResultadoO4,
+import {
+  CATEGORIA_CAPACIDADE,
+  type FiltrosFluxo,
+  type Intervalo,
+  type Percentis,
+  type ResultadoO12,
+  type ResultadoO4,
 } from '@metricas-dspd/contratos'
 import { diaDeIso, fimDoExpediente } from '../../core/calendario'
 import { amostraPequena, percentis, taxa } from '../../core/estatistica'
@@ -67,7 +68,7 @@ export interface IndicadoresCategoria {
   obrigacaoLegal: FatiaObrigacaoLegal
 }
 
-export const CATEGORIA_REGULATORIO = 'regulatorio'
+export const CATEGORIA_REGULATORIO = CATEGORIA_CAPACIDADE.regulatorio
 
 /**
  * Contexto só com os cards da categoria: as métricas existentes leem por ele sem saber de categoria. Filtra `marcos` e

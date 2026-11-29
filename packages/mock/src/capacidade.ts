@@ -1,4 +1,11 @@
-import type { RespostaCapacidade } from '@metricas-dspd/contratos'
+import {
+  CATEGORIA_CAPACIDADE,
+  CATEGORIA_NAO_CLASSIFICADO,
+  CATEGORIA_SUSTENTACAO,
+  CATEGORIAS_CAPACIDADE,
+  type CategoriaCapacidade,
+  type RespostaCapacidade,
+} from '@metricas-dspd/contratos'
 import type { ConfigMock } from './config'
 
 /**
@@ -16,22 +23,12 @@ import type { ConfigMock } from './config'
 
 const JORNADA = 31680 // 8 h 48 min, em segundos (versão de critério da capacidade)
 
-/**
- * Categorias de horas do BusinessMap na ordem de exibição (as 4 finalidades, depois as 4 de categoria própria), a faixa própria
- * por último. A Sustentação não está aqui: vem do Acelerato, sem horas (`CATEGORIAS_SEM_HORAS_BUSINESSMAP`).
- */
-const CATEGORIAS = [
-  'evolucao-de-negocio',
-  'saude-tecnologica',
-  'eficiencia-de-engenharia',
-  'regulatorio',
-  'consultoria',
-  'discovery',
-  'capacitacao',
-  'administrativo',
-  'nao-classificado',
-] as const
-type Categoria = (typeof CATEGORIAS)[number]
+/** Categorias de horas do BusinessMap, na ordem de exibição da lista do contrato; a Sustentação (sem horas) fica de fora. */
+const CATEGORIAS = CATEGORIAS_CAPACIDADE.filter(
+  (c): c is Exclude<CategoriaCapacidade, typeof CATEGORIA_SUSTENTACAO> =>
+    c !== CATEGORIA_SUSTENTACAO,
+)
+type Categoria = Exclude<CategoriaCapacidade, typeof CATEGORIA_SUSTENTACAO>
 
 /** Horas e apontamentos por categoria, dois meses de base e o mês escolhido (mesma ordem de `CATEGORIAS`). */
 const SEGUNDOS = {
@@ -282,7 +279,7 @@ export function gerarCapacidadeMock(config: Pick<ConfigMock, 'hoje'>): RespostaC
 
   const categoriaDe = (c: Categoria) =>
     categorias[CATEGORIAS.indexOf(c)] as (typeof categorias)[number]
-  const linha = (c: Exclude<Categoria, 'nao-classificado'>) => ({
+  const linha = (c: Exclude<Categoria, typeof CATEGORIA_NAO_CLASSIFICADO>) => ({
     categoria: c,
     pct: categoriaDe(c).pct,
     variacaoPp: categoriaDe(c).variacaoPp,
@@ -296,7 +293,7 @@ export function gerarCapacidadeMock(config: Pick<ConfigMock, 'hoje'>): RespostaC
     semProjetoSegundos: soma(PROJETO_PPM.map((p, i) => (SEGUNDOS.mes[i] as number) - p)),
     linhas: CATEGORIAS.map((categoria, i) => {
       const segundos = SEGUNDOS.mes[i] as number
-      if (categoria === 'nao-classificado')
+      if (categoria === CATEGORIA_NAO_CLASSIFICADO)
         return { categoria, projetoPpm: null, categoriaPropria: null, total: segundos }
       if (i < PROJETO_PPM.length)
         return {
@@ -361,7 +358,7 @@ export function gerarCapacidadeMock(config: Pick<ConfigMock, 'hoje'>): RespostaC
         baseIncompleta: true,
         linhas: [
           {
-            ...linha('evolucao-de-negocio'),
+            ...linha(CATEGORIA_CAPACIDADE.evolucaoNegocio),
             indicadores: [
               comDado('entregas', 'Entregas', 'numero', 'businessmap', 14, 12, 'melhor', 28),
               comDado(
@@ -377,7 +374,7 @@ export function gerarCapacidadeMock(config: Pick<ConfigMock, 'hoje'>): RespostaC
             ],
           },
           {
-            ...linha('saude-tecnologica'),
+            ...linha(CATEGORIA_CAPACIDADE.saudeTecnologica),
             indicadores: [
               comDado(
                 'estoque-divida',
@@ -392,7 +389,7 @@ export function gerarCapacidadeMock(config: Pick<ConfigMock, 'hoje'>): RespostaC
             ],
           },
           {
-            ...linha('eficiencia-de-engenharia'),
+            ...linha(CATEGORIA_CAPACIDADE.eficienciaEngenharia),
             indicadores: [
               comDado('retrabalho', 'Retrabalho', 'pct', 'businessmap', 12, 10, 'pior', 34),
               comDado(
@@ -409,7 +406,7 @@ export function gerarCapacidadeMock(config: Pick<ConfigMock, 'hoje'>): RespostaC
             ],
           },
           {
-            ...linha('regulatorio'),
+            ...linha(CATEGORIA_CAPACIDADE.regulatorio),
             indicadores: [
               comDado(
                 'prazos-cumpridos',
@@ -425,30 +422,30 @@ export function gerarCapacidadeMock(config: Pick<ConfigMock, 'hoje'>): RespostaC
           },
           {
             // sem horas do BusinessMap: nunca 0%, e o esforço não se mede (os indicadores do Acelerato vêm em `acelerato`)
-            categoria: 'sustentacao',
+            categoria: CATEGORIA_SUSTENTACAO,
             pct: null,
             variacaoPp: null,
             movimento: 'sem-base' as const,
             indicadores: [],
           },
           {
-            ...linha('consultoria'),
+            ...linha(CATEGORIA_CAPACIDADE.consultoria),
             indicadores: [
               semDado('hipoteses-testadas', 'Hipóteses testadas', 'numero', 'businessmap'),
             ],
           },
           {
-            ...linha('discovery'),
+            ...linha(CATEGORIA_CAPACIDADE.discovery),
             indicadores: [semDado('descartadas-cedo', 'Descartadas cedo', 'pct', 'businessmap')],
           },
           {
-            ...linha('capacitacao'),
+            ...linha(CATEGORIA_CAPACIDADE.capacitacao),
             indicadores: [
               semDado('avaliacoes-com-evolucao', 'Avaliações com evolução', 'pct', 'businessmap'),
             ],
           },
           {
-            ...linha('administrativo'),
+            ...linha(CATEGORIA_CAPACIDADE.administrativo),
             indicadores: [
               comDado(
                 'custo-administrativo',
@@ -468,7 +465,7 @@ export function gerarCapacidadeMock(config: Pick<ConfigMock, 'hoje'>): RespostaC
         janela: { inicio: janelaPercentis.inicio, fim: janelaPercentis.fim },
         categorias: [
           {
-            categoria: 'evolucao-de-negocio',
+            categoria: CATEGORIA_CAPACIDADE.evolucaoNegocio,
             entregas: { itens: 28 },
             prazos: { acordos: 22, vencidos: 3 },
             n: 28,
@@ -478,7 +475,7 @@ export function gerarCapacidadeMock(config: Pick<ConfigMock, 'hoje'>): RespostaC
             estoqueDividaTecnica: 11,
           },
           {
-            categoria: 'regulatorio',
+            categoria: CATEGORIA_CAPACIDADE.regulatorio,
             entregas: { itens: 6 },
             prazos: { acordos: 5, vencidos: 1 },
             n: 6,
@@ -488,7 +485,7 @@ export function gerarCapacidadeMock(config: Pick<ConfigMock, 'hoje'>): RespostaC
             estoqueDividaTecnica: 2,
           },
           {
-            categoria: 'administrativo',
+            categoria: CATEGORIA_CAPACIDADE.administrativo,
             entregas: { itens: 0 },
             prazos: { acordos: 0, vencidos: 0 },
             n: 0,
@@ -633,7 +630,7 @@ export function gerarCapacidadeMock(config: Pick<ConfigMock, 'hoje'>): RespostaC
             'pior',
             24,
           ),
-          linhaPlacar: 'saude-tecnologica',
+          linhaPlacar: CATEGORIA_CAPACIDADE.saudeTecnologica,
         },
         {
           ...comDado(
@@ -646,76 +643,102 @@ export function gerarCapacidadeMock(config: Pick<ConfigMock, 'hoje'>): RespostaC
             'contexto',
             24,
           ),
-          linhaPlacar: 'sustentacao',
+          linhaPlacar: CATEGORIA_SUSTENTACAO,
         },
         {
           ...comDado('mttr-p1', 'MTTR P1 (horas)', 'horas', 'acelerato', 3.5, 4.2, 'melhor', 22),
-          linhaPlacar: 'sustentacao',
+          linhaPlacar: CATEGORIA_SUSTENTACAO,
         },
         {
           ...comDado('mttr-p2', 'MTTR P2 (horas)', 'horas', 'acelerato', 10, 10.2, 'estavel', 9),
-          linhaPlacar: 'sustentacao',
+          linhaPlacar: CATEGORIA_SUSTENTACAO,
         },
         {
           ...comDado('reincidencia', 'Reincidência', 'pct', 'acelerato', 8, 6, 'pior', 22),
-          linhaPlacar: 'sustentacao',
+          linhaPlacar: CATEGORIA_SUSTENTACAO,
         },
       ],
     },
     leitura: {
       linhas: [
-        { categoria: 'evolucao-de-negocio', frase: FRASES.queda, indicadoresAcelerato: [] },
         {
-          categoria: 'saude-tecnologica',
+          categoria: CATEGORIA_CAPACIDADE.evolucaoNegocio,
+          frase: FRASES.queda,
+          indicadoresAcelerato: [],
+        },
+        {
+          categoria: CATEGORIA_CAPACIDADE.saudeTecnologica,
           frase: FRASES.altaPior,
           indicadoresAcelerato: ['incidentes-mes'],
         },
-        { categoria: 'eficiencia-de-engenharia', frase: FRASES.misto, indicadoresAcelerato: [] },
-        { categoria: 'regulatorio', frase: FRASES.amostraPequena, indicadoresAcelerato: [] },
         {
-          categoria: 'sustentacao',
+          categoria: CATEGORIA_CAPACIDADE.eficienciaEngenharia,
+          frase: FRASES.misto,
+          indicadoresAcelerato: [],
+        },
+        {
+          categoria: CATEGORIA_CAPACIDADE.regulatorio,
+          frase: FRASES.amostraPequena,
+          indicadoresAcelerato: [],
+        },
+        {
+          categoria: CATEGORIA_SUSTENTACAO,
           frase: FRASES.semBase,
           indicadoresAcelerato: ['incidentes-contexto', 'mttr-p1', 'mttr-p2', 'reincidencia'],
         },
-        { categoria: 'consultoria', frase: null, indicadoresAcelerato: [] },
-        { categoria: 'discovery', frase: null, indicadoresAcelerato: [] },
-        { categoria: 'capacitacao', frase: null, indicadoresAcelerato: [] },
-        { categoria: 'administrativo', frase: FRASES.estavelMelhor, indicadoresAcelerato: [] },
+        { categoria: CATEGORIA_CAPACIDADE.consultoria, frase: null, indicadoresAcelerato: [] },
+        { categoria: CATEGORIA_CAPACIDADE.discovery, frase: null, indicadoresAcelerato: [] },
+        { categoria: CATEGORIA_CAPACIDADE.capacitacao, frase: null, indicadoresAcelerato: [] },
+        {
+          categoria: CATEGORIA_CAPACIDADE.administrativo,
+          frase: FRASES.estavelMelhor,
+          indicadoresAcelerato: [],
+        },
       ],
     },
     cruzamentos: [
       {
         id: 'sustentacao-incidentes-alta',
-        categoria: 'sustentacao',
+        categoria: CATEGORIA_SUSTENTACAO,
         indicador: { bloco: 'acelerato', id: 'incidentes-contexto' },
         estado: 'sem-dado',
       },
       {
         id: 'sustentacao-incidentes-estaveis',
-        categoria: 'sustentacao',
+        categoria: CATEGORIA_SUSTENTACAO,
         indicador: { bloco: 'acelerato', id: 'incidentes-contexto' },
         estado: 'sem-dado',
       },
       {
         id: 'saude-incidentes-queda',
-        categoria: 'saude-tecnologica',
+        categoria: CATEGORIA_CAPACIDADE.saudeTecnologica,
         indicador: { bloco: 'acelerato', id: 'incidentes-mes' },
         estado: 'nao-observado',
       },
       {
         id: 'capacitacao-sem-evolucao',
-        categoria: 'capacitacao',
+        categoria: CATEGORIA_CAPACIDADE.capacitacao,
         indicador: { bloco: 'businessmap', id: 'avaliacoes-com-evolucao' },
         estado: 'sem-dado',
       },
       {
         id: 'administrativo-sem-melhora',
-        categoria: 'administrativo',
+        categoria: CATEGORIA_CAPACIDADE.administrativo,
         indicador: { bloco: 'businessmap', id: 'custo-administrativo' },
         estado: 'sem-base',
       },
-      { id: 'consultoria-alta', categoria: 'consultoria', indicador: null, estado: 'presente' },
-      { id: 'discovery-alta', categoria: 'discovery', indicador: null, estado: 'nao-observado' },
+      {
+        id: 'consultoria-alta',
+        categoria: CATEGORIA_CAPACIDADE.consultoria,
+        indicador: null,
+        estado: 'presente',
+      },
+      {
+        id: 'discovery-alta',
+        categoria: CATEGORIA_CAPACIDADE.discovery,
+        indicador: null,
+        estado: 'nao-observado',
+      },
     ],
   }
 }

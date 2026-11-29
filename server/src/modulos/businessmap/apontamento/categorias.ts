@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { CATEGORIA_NAO_CLASSIFICADO, CATEGORIAS_CAPACIDADE, type CategoriaCapacidade } from '@metricas-dspd/contratos';
 import { z } from 'zod';
 
 // Pedido 119, E1.20 (L4, K-898): mecanismo das categorias de investimento da aba Capacidade do Tático (decisão P5 e Q-E = a do dono).
@@ -13,13 +14,10 @@ export const ARQUIVO_CATEGORIAS = new URL('../../../../../docs/architecture/font
 export const PREFIXO_REFERENCIA_CATEGORIAS = '119:ref-capacidade-categorias:';
 export const MAX_REGRAS = 200;
 /** Categoria de saída quando nenhuma regra casa (e, com a herança da Q-E = a, quando nenhum card da cadeia tem a finalidade). */
-export const CATEGORIA_NAO_CLASSIFICADO = 'nao-classificado';
-/** As 10 categorias (data-model §13.2; as 9 do dono mais a de saída). O CHECK da migração 0055 repete esta lista. */
-export const CATEGORIAS = [
-  'sustentacao', 'discovery', 'administrativo', 'capacitacao', 'consultoria', 'evolucao-negocio', 'saude-tecnologica',
-  'eficiencia-engenharia', 'regulatorio', CATEGORIA_NAO_CLASSIFICADO,
-] as const;
-export type Categoria = (typeof CATEGORIAS)[number];
+export { CATEGORIA_NAO_CLASSIFICADO };
+/** As 10 categorias (data-model §13.2): a lista única do contrato (F-ID1), sem lista própria. O CHECK da migração 0055 repete os ids. */
+export const CATEGORIAS = CATEGORIAS_CAPACIDADE;
+export type Categoria = CategoriaCapacidade;
 /** O que a regra olha no card. `finalidade` herda do card acima (Q-E = a); os demais valem só no próprio card. `coluna` é a etapa. */
 export const TIPOS_DE_REGRA = ['objetivo', 'finalidade', 'tipo', 'template', 'coluna', 'card_sprint_ciclo'] as const;
 export type TipoDeRegra = (typeof TIPOS_DE_REGRA)[number];

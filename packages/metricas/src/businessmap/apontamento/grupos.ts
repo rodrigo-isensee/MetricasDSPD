@@ -10,6 +10,7 @@
  *
  * No ponto da série só há a participação do mês: `basePct` e `variacaoPp` saem nulos (a base é do mês escolhido).
  */
+import { CATEGORIA_CAPACIDADE as C } from '@metricas-dspd/contratos'
 import { amostraPequena } from '../../core/estatistica'
 import type { ResultadoInvestimento } from './investimento'
 
@@ -25,14 +26,14 @@ export type IdGrupoInvestimento = (typeof IDS_GRUPOS)[number]
 /** Categorias de cada grupo (ids das categorias de horas do BusinessMap). `sustentacao` não tem nenhuma. */
 export const CATEGORIAS_DOS_GRUPOS: Readonly<Record<IdGrupoInvestimento, readonly string[]>> = {
   'evolucao-adequacao': [
-    'evolucao-negocio',
-    'saude-tecnologica',
-    'eficiencia-engenharia',
-    'regulatorio',
+    C.evolucaoNegocio,
+    C.saudeTecnologica,
+    C.eficienciaEngenharia,
+    C.regulatorio,
   ],
   sustentacao: [],
-  'consultoria-discovery': ['consultoria', 'discovery'],
-  'capacitacao-administrativo': ['capacitacao', 'administrativo'],
+  'consultoria-discovery': [C.consultoria, C.discovery],
+  'capacitacao-administrativo': [C.capacitacao, C.administrativo],
 }
 
 export interface GrupoInvestimento {

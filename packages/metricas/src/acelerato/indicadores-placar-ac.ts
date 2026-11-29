@@ -1,4 +1,9 @@
-import { CATEGORIA_SUSTENTACAO, type IndicadorPlacarAcelerato } from '@metricas-dspd/contratos'
+import {
+  CATEGORIA_CAPACIDADE,
+  CATEGORIA_SUSTENTACAO,
+  type CategoriaCapacidade,
+  type IndicadorPlacarAcelerato,
+} from '@metricas-dspd/contratos'
 import { amostraPequena } from '../core/estatistica'
 import type { CapacidadeAC } from './capacidade-ac'
 
@@ -13,7 +18,7 @@ import type { CapacidadeAC } from './capacidade-ac'
  * De 1 a 19 chamados o valor sai com o aviso e a quantidade (ADR 0039); sem chamado ou sem estatística, sai `semDado`.
  * Nenhum dado de pessoa e nenhum import do BusinessMap (fronteira BM x AC).
  */
-const LINHA_SAUDE_TECNOLOGICA = 'saude-tecnologica'
+const LINHA_SAUDE_TECNOLOGICA = CATEGORIA_CAPACIDADE.saudeTecnologica
 
 type Situacao = 'sem-base' | 'contexto'
 
@@ -21,7 +26,7 @@ interface Medida {
   id: string
   rotulo: string
   unidade: IndicadorPlacarAcelerato['unidade']
-  linhaPlacar: string
+  linhaPlacar: CategoriaCapacidade
   situacao: Situacao
 }
 
