@@ -456,9 +456,9 @@ const t4 = {
 
 describe('T4 demanda x capacidade', () => {
   it.each([
-    [1, 1, 'Média: chega 1 item por semana e sai 1 (medianas).'],
-    [0.96, 0.96, 'Média: chega 1 item por semana e sai 1 (medianas).'],
-    [3, 2, 'Média: chegam 3 itens por semana e saem 2 (medianas).'],
+    [1, 1, 'Média: chega 1 item por semana e sai 1 (média das semanas completas).'],
+    [0.96, 0.96, 'Média: chega 1 item por semana e sai 1 (média das semanas completas).'],
+    [3, 2, 'Média: chegam 3 itens por semana e saem 2 (média das semanas completas).'],
   ])('K-677: leitura pelo valor exibido (chegada %s, vazão %s)', async (c, v, esperado) => {
     const um = {
       ...t4,

@@ -35,6 +35,15 @@ function fraseLeituraFila(situacao: SituacaoFila, semanas: number | null): strin
   return semanas === null ? 'A fila diminui.' : `Semanas para zerar a fila: ${fmtNumero(semanas)}.`
 }
 
+/** A razão chega com 2 casas: 1,00 que não é "estável" diz para que lado a conta pende (K-693). */
+function textoRazao(razao: number, situacao: SituacaoFila): string {
+  const t = fmtNumero(razao, 2)
+  if (t !== '1') return t
+  if (situacao === 'cresce') return '1,00 (chega um pouco mais do que sai)'
+  if (situacao === 'diminui') return '1,00 (sai um pouco mais do que chega)'
+  return t
+}
+
 function celulaZerar(situacao: SituacaoFila, semanas: number | null): string {
   if (situacao === 'cresce') return FILA_CRESCE
   if (situacao === 'estavel') return FILA_ESTAVEL
@@ -48,9 +57,14 @@ export function CartaoT4({ filtros }: { filtros: FiltrosFluxo }) {
   const classes = d?.classes ?? []
   const sel = classes.find((c) => slug(c.classe) === aba)
   const e = sel?.estatistica
+  const mediaChegada = e?.status === 'ok' ? e.valor.chegada.media : undefined
+  const mediaVazao = e?.status === 'ok' ? e.valor.vazao.media : undefined
+  const temMedia = Number.isFinite(mediaChegada) && Number.isFinite(mediaVazao)
   const leitura =
     sel && e?.status === 'ok'
-      ? `${sel.classe}: ${verboChegar(e.valor.chegada.mediana)} ${fmtNumero(e.valor.chegada.mediana)} ${fmtNumero(e.valor.chegada.mediana) === '1' ? 'item' : 'itens'} por semana e ${verboSair(e.valor.vazao.mediana)} ${fmtNumero(e.valor.vazao.mediana)} (medianas). ${fraseLeituraFila(e.valor.situacaoFila, e.valor.semanasParaZerar)}`
+      ? temMedia
+        ? `${sel.classe}: ${verboChegar(mediaChegada as number)} ${fmtNumero(mediaChegada as number)} ${fmtNumero(mediaChegada as number) === '1' ? 'item' : 'itens'} por semana e ${verboSair(mediaVazao as number)} ${fmtNumero(mediaVazao as number)} (média das semanas completas). ${fraseLeituraFila(e.valor.situacaoFila, e.valor.semanasParaZerar)}`
+        : `${sel.classe}: média semanal de chegada e saída indisponível. ${fraseLeituraFila(e.valor.situacaoFila, e.valor.semanasParaZerar)}`
       : sel && e
         ? `${sel.classe}: razão, faixas e semanas para zerar indisponíveis: amostra pequena, ${contagemDaAmostra(e.n, d?.base.unidade)}.`
         : undefined
@@ -101,7 +115,7 @@ export function CartaoT4({ filtros }: { filtros: FiltrosFluxo }) {
                 razao:
                   v.valor.razao === null
                     ? celula('Indefinida (sem chegadas)', null)
-                    : celula(fmtNumero(v.valor.razao, 2), v.valor.razao),
+                    : celula(textoRazao(v.valor.razao, v.valor.situacaoFila), v.valor.razao),
                 backlog: celula(fmtInteiro(v.valor.backlog), v.valor.backlog),
                 zerar: celulaZerar(v.valor.situacaoFila, v.valor.semanasParaZerar),
                 status: <StatusMeta status={c.statusMeta} />,
@@ -112,7 +126,7 @@ export function CartaoT4({ filtros }: { filtros: FiltrosFluxo }) {
             {...d.semPrioridade}
             universo="cartões com chegada ou entrega no período"
             codigo="T4"
-            complemento="A chegada total é maior que a soma das prioridades acima."
+            complemento="A base do cartão conta eventos: um cartão que chegou e foi entregue no período conta 2 vezes."
           />
           <SeletorLocal
             codigo="t4"
