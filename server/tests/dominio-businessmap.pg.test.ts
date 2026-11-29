@@ -55,7 +55,7 @@ d('bm:ref-sync contra PostgreSQL (papel dspd_ref, vigência, versão de critéri
       expect(a.prioridade_severidade).toHaveLength(4);
       expect(a.fase_deteccao_coluna.length).toBeGreaterThan(0);
       expect(a.tamanho_regua).toHaveLength(63);
-      expect(a.campos).toHaveLength(3);
+      expect(a.campos).toHaveLength(4);
       expect(a.campos[0]).toMatchObject({ field_id: '48', coluna: 'causa_raiz' });
       expect(a.campos[1]).toMatchObject({ field_id: '49', coluna: 'origem_demanda' });
       expect(a.campos[0]!.valores).toHaveLength(12);
@@ -64,12 +64,12 @@ d('bm:ref-sync contra PostgreSQL (papel dspd_ref, vigência, versão de critéri
       expect(a.campos[2]!.valores.map((v) => [v.value_id, v.codigo])).toEqual([['137', 'Interno'], ['138', 'Solicitante'], ['139', 'Terceiro']]);
       // cada campo grava 1 linha de campo_customizado, uma por opção e uma por value_id (valor_id_<coluna>)
       const doCampo = a.campos.length + a.campos.reduce((n, c) => n + 2 * c.valores.length, 0);
-      expect(doCampo).toBe(45);
+      expect(doCampo).toBe(52);
       const comCentroCusto = a.setores.filter((v) => v.centro_custo !== undefined).length;
       expect(comCentroCusto).toBe(4);
       const esperadas = doCampo + a.setores.length + comCentroCusto + a.prioridade_severidade.length + a.fase_deteccao_coluna.length + a.etapa_deteccao_coluna.length + a.motivo_bloqueio.length + a.tamanho_regua.length;
-      expect(await sincronizarDominioBm(pool, S, real, D1, AGORA)).toMatchObject({ campos: 3, inseridas: esperadas, fechadas: 0, versaoRegistrada: true });
-      expect((await linhas(c, 'campo_customizado')).map((l) => [l.codigo, l.rotulo])).toEqual([['48', 'causa_raiz'], ['49', 'origem_demanda'], ['51', 'responsabilidade_atraso']]);
+      expect(await sincronizarDominioBm(pool, S, real, D1, AGORA)).toMatchObject({ campos: 4, inseridas: esperadas, fechadas: 0, versaoRegistrada: true });
+      expect((await linhas(c, 'campo_customizado')).map((l) => [l.codigo, l.rotulo])).toEqual([['48', 'causa_raiz'], ['49', 'origem_demanda'], ['51', 'responsabilidade_atraso'], ['52', 'finalidade_principal']]);
       for (const campo of a.campos) {
         expect((await linhas(c, campo.coluna)).map((l) => l.codigo).sort()).toEqual(campo.valores.map((v) => v.codigo).sort());
         // as linhas valor_id_<coluna> (codigo = value_id, rotulo = código do domínio) gravadas pelo dspd_ref

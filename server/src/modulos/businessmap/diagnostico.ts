@@ -11,9 +11,10 @@ export const CAMINHOS_PERMITIDOS = [
   '/boards/{id}/workflows',
   '/cardTypes',
   '/customFields',
+  '/customFields/52/allowedValues',
 ] as const;
 
-const PADRAO_CAMINHO = /^\/(workspaces|boards|cardTypes|customFields)$|^\/boards\/\d+\/(currentStructure|workflows)$/;
+const PADRAO_CAMINHO = /^\/(workspaces|boards|cardTypes|customFields)$|^\/boards\/\d+\/(currentStructure|workflows)$|^\/customFields\/52\/allowedValues$/;
 
 export const CAMPOS_PERMITIDOS = [
   'workspace_id', 'board_id', 'workflow_id', 'column_id', 'lane_id', 'type_id', 'parent_column_id',
@@ -264,6 +265,32 @@ export interface ResultadoDiagnostico {
 
 export interface DepsDiagnostico extends DepsCliente {
   env: Record<string, string | undefined>;
+  /** Quadro conferido contra BUSINESSMAP_QUADROS_IDS (padrão: 35). */
+  quadroId?: number;
+}
+
+export const QUADRO_FINALIDADE_ID = 35;
+
+/** Lista fechada das quatro finalidades (plano 119, linha C1); só estes rótulos podem ser impressos. */
+export const FINALIDADES_ESPERADAS = ['Evolução de negócio', 'Saúde tecnológica', 'Eficiência de engenharia', 'Regulatório'] as const;
+export const ROTULO_FORA_DA_LISTA = '(rótulo fora da lista esperada)';
+
+const normalizar = (t: string): string =>
+  t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+
+/** Valores permitidos do campo 52: só value_id, position e, se casar com a lista fechada, o rótulo da lista (nunca o texto da API). */
+export async function valoresFinalidade(cliente: Cliente): Promise<No[]> {
+  const itens = await listar(cliente, '/customFields/52/allowedValues', ['value_id', 'position', 'value']);
+  return itens.map((n) => {
+    const bruto = n.campos.value;
+    const alvo = typeof bruto === 'string' ? normalizar(bruto) : '';
+    const rotulo = FINALIDADES_ESPERADAS.find((f) => normalizar(f) === alvo) ?? ROTULO_FORA_DA_LISTA;
+    const campos: Record<string, Escalar> = {};
+    if (n.campos.value_id !== undefined) campos.value_id = n.campos.value_id;
+    if (n.campos.position !== undefined) campos.position = n.campos.position;
+    campos['rótulo'] = rotulo;
+    return { campos, filhos: {} };
+  });
 }
 
 const idDe = (no: No): number | undefined => {
@@ -306,10 +333,24 @@ export async function diagnosticar(deps: DepsDiagnostico): Promise<ResultadoDiag
     }
     secoes.push(await secao('Tipos de card', '/cardTypes'));
     secoes.push(await secao('Campos customizados (id, nome e tipo)', '/customFields', CAMPOS_CAMPO_CUSTOMIZADO));
+    const titulo52 = 'Campo 52: valores permitidos (value_id, position e rótulo esperado)';
+    const quadroId = deps.quadroId ?? QUADRO_FINALIDADE_ID;
+    try {
+      secoes.push({ titulo: titulo52, nos: await valoresFinalidade(cliente) });
+    } catch (e) {
+      const erro = e as ErroDiagnostico;
+      if (erro.tipo === 'autenticacao') throw erro;
+      secoes.push({ titulo: titulo52, aviso: limpar(`${erro.tipo}: ${erro.message}`) });
+    }
+    const naLista = cfg.quadrosIds?.includes(quadroId) ?? false;
+    secoes.push({
+      titulo: `Conferência: quadro ${quadroId} em BUSINESSMAP_QUADROS_IDS`,
+      aviso: naLista ? 'sim' : `não${cfg.quadrosIds ? '' : ' (variável sem lista)'}`,
+    });
     const partes = [
       '# Diagnóstico da estrutura do BusinessMap',
       '',
-      `Gerado em ${new Date((deps.agora ?? Date.now)()).toISOString()}. Só leitura: sem cards, sem campos de pessoa, sem valores de campos; confira os nomes de quadro, coluna e raia antes de colar.`,
+      `Gerado em ${new Date((deps.agora ?? Date.now)()).toISOString()}. Só leitura: sem cards, sem campos de pessoa, sem valores de card; confira os nomes de quadro, coluna e raia antes de colar.`,
     ];
     for (const s of secoes) {
       partes.push('', `## ${s.titulo}`, '');

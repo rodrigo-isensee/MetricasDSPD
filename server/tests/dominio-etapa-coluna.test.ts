@@ -59,11 +59,11 @@ describe('K-623b L2a: o arquivo versionado traz o mapa coluna -> etapa', () => {
     for (const id of readyToArchive) expect(mapa.get(id), id).toBe('Em produção');
   });
 
-  it('virou lista do ref_dominio com o campo etapa_deteccao_coluna e a versão de critério marca o O15', () => {
+  it('virou lista do ref_dominio com o campo etapa_deteccao_coluna e a versão de critério do arquivo (119 C1) não marca métrica', () => {
     const listas = listasDoArquivo(lido.arquivo);
     expect(listas[CAMPO_ETAPA_DETECCAO_COLUNA]).toHaveLength(346);
     expect(listas[CAMPO_ETAPA_DETECCAO_COLUNA]![0]).toEqual({ codigo: lido.arquivo.etapa_deteccao_coluna[0]!.codigo, rotulo: lido.arquivo.etapa_deteccao_coluna[0]!.rotulo });
-    expect(lido.arquivo.versao_criterio.afeta).toEqual(['O15']);
+    expect(lido.arquivo.versao_criterio.afeta).toEqual([]);
   });
 });
 

@@ -147,6 +147,8 @@ export interface LinhaDimCard {
   etapa_deteccao: string | null;
   /** Causa raiz do bug do fluxo (campo 48 do BusinessMap, dropdown; código do `ref_dominio`); nula sem o campo ou com valor fora da lista (pedido 105, E7.86). */
   causa_raiz: string | null;
+  /** Finalidade principal do card (campo 52 do BusinessMap, dropdown; código do `ref_dominio`); nula sem o campo ou com valor fora das 3 opções (pedido 119, C1). */
+  finalidade_principal: string | null;
   /** Prazo nativo do card (`deadline`), dia civil `AAAA-MM-DD`; nulo se ausente ou fora da forma (099-o12-deadline §2). */
   data_acordada: string | null;
   /** Entrega a que o bug pertence pelo vínculo do BusinessMap (pai e filho ou relacionado); nulo fora de bug ou sem vínculo com entrega (pedido 105, O18). */

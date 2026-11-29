@@ -103,6 +103,8 @@ const estrutura: Rota = (caminho) => {
           ],
         },
       };
+    case '/customFields/52/allowedValues':
+      return { corpo: { data: [{ value_id: 7, value: 'Evolução de negócio', position: 1 }] } };
     default:
       return { status: 404, corpo: {} };
   }
@@ -117,7 +119,8 @@ const dormirFalso = () => vi.fn(async (...args: [number]) => void args);
 const semChaveNemPessoa = (texto: string) => {
   expect(texto).not.toContain(KEY);
   for (const p of PESSOA) expect(texto).not.toContain(p);
-  expect(texto).not.toContain('allowedValues');
+  // a chave allowedValues do corpo de /customFields não sai; só o caminho /customFields/52/allowedValues pode aparecer em aviso
+  expect(texto).not.toMatch(/(?<!\/52\/)allowedValues/);
 };
 
 // E2.389: o estado de habilitação do workflow passa pela allow-list (campo sem dado de pessoa); nome e e-mail continuam fora.
@@ -146,14 +149,14 @@ describe('E2.389: is_enabled na allow-list', () => {
 describe('CAMINHOS_PERMITIDOS e o cliente só GET', () => {
   it('é a lista fechada de estrutura', () => {
     expect([...CAMINHOS_PERMITIDOS]).toEqual([
-      '/workspaces', '/boards', '/boards/{id}/currentStructure', '/boards/{id}/workflows', '/cardTypes', '/customFields',
+      '/workspaces', '/boards', '/boards/{id}/currentStructure', '/boards/{id}/workflows', '/cardTypes', '/customFields', '/customFields/52/allowedValues',
     ]);
   });
 
   it('recusa caminho fora da lista antes da rede', async () => {
     const s = await servir(estrutura);
     const cliente = criarCliente(lerConfig(env(s.urlBase)), { dormir: dormirFalso() });
-    for (const c of ['/cards', '/users', '/boards/10/cards', '/boards/x/workflows', '/customFields/3/allowedValues', '/boards/10', '/apiLimits', '']) {
+    for (const c of ['/cards', '/users', '/boards/10/cards', '/boards/x/workflows', '/customFields/53/allowedValues', '/customFields/52', '/customFields/52/allowedValues/1', '/customFields/52/allowedValues?x=1', '/customFields/x', '/boards/10', '/apiLimits', '']) {
       await expect(cliente.get(c)).rejects.toMatchObject({ tipo: 'caminho' });
     }
     expect(s.requisicoes).toHaveLength(0);
@@ -165,7 +168,7 @@ describe('CAMINHOS_PERMITIDOS e o cliente só GET', () => {
     expect(r.codigo).toBe(0);
     expect(r.erro).toBe('');
     const padroes = CAMINHOS_PERMITIDOS.map((c) => new RegExp(`^${c.replace('{id}', '\\d+')}$`));
-    expect(s.requisicoes.length).toBe(1 + 1 + 2 * 2 + 1 + 1);
+    expect(s.requisicoes.length).toBe(1 + 1 + 2 * 2 + 1 + 1 + 1);
     for (const q of s.requisicoes) {
       expect(q.metodo).toBe('GET');
       expect(padroes.some((p) => p.test(q.caminho))).toBe(true);
@@ -186,7 +189,7 @@ describe('CAMINHOS_PERMITIDOS e o cliente só GET', () => {
     const s = await servir(estrutura);
     const r = await diagnosticar({ env: env(s.urlBase, { BUSINESSMAP_LIMITE_POR_MINUTO: '1000', BUSINESSMAP_QUADROS_IDS: '10' }) });
     expect(r.codigo).toBe(0);
-    expect(s.requisicoes.length).toBe(1 + 1 + 2 + 1 + 1);
+    expect(s.requisicoes.length).toBe(1 + 1 + 2 + 1 + 1 + 1);
   });
 
   it('não espera quando o intervalo já passou e espera o intervalo quando não passou', async () => {
@@ -323,12 +326,88 @@ describe('429 esgotado seguido de erro de rede', () => {
   });
 });
 
+describe('E1.77: campo 52 (allowedValues) e quadro 35', () => {
+  const duasPaginas: Rota = (c, q) => {
+    if (c !== '/customFields/52/allowedValues') return estrutura(c, q, 1);
+    const pagina = (itens: unknown[], atual: number) => ({ corpo: { data: { pagination: { all_pages: 2, current_page: atual }, data: itens } } });
+    return q === '?page=2'
+      ? pagina([
+        { value_id: 13, value: 'REGULATÓRIO ', position: 4, ...PESSOAS_NO_CORPO },
+        { value_id: 14, value: 'Fulano da Silva', position: 5, color: 'ff0000', ...PESSOAS_NO_CORPO },
+      ], 2)
+      : pagina([
+        { value_id: 11, value: 'evolucao  de   NEGOCIO', position: 1, ...PESSOAS_NO_CORPO },
+        { value_id: 12, value: 'Saúde tecnológica', position: 2 },
+        { value_id: 15, value: 'Eficiência de engenharia', position: 3 },
+      ], 1);
+  };
+
+  it('lê as duas páginas, imprime o rótulo da lista e esconde o texto fora dela, só GET', async () => {
+    const s = await servir(duasPaginas);
+    const r = await diagnosticar({ env: env(s.urlBase, { BUSINESSMAP_QUADROS_IDS: '10,35' }), dormir: dormirFalso() });
+    expect(r.codigo).toBe(0);
+    expect(r.saida).toContain('## Campo 52: valores permitidos (value_id, position e rótulo esperado)');
+    for (const l of [
+      '- value_id=11 · position=1 · rótulo=Evolução de negócio',
+      '- value_id=12 · position=2 · rótulo=Saúde tecnológica',
+      '- value_id=15 · position=3 · rótulo=Eficiência de engenharia',
+      '- value_id=13 · position=4 · rótulo=Regulatório',
+      '- value_id=14 · position=5 · rótulo=(rótulo fora da lista esperada)',
+    ]) expect(r.saida).toContain(l);
+    expect(r.saida).not.toContain('Fulano');
+    expect(r.saida).not.toContain('ff0000');
+    expect(r.saida).not.toContain('REGULATÓRIO');
+    semChaveNemPessoa(r.saida);
+    const q52 = s.requisicoes.filter((q) => q.caminho === '/customFields/52/allowedValues');
+    expect(q52.map((q) => q.metodo)).toEqual(['GET', 'GET']);
+    expect(q52.map((q) => q.consulta)).toEqual(['', '?page=2']);
+    expect(s.requisicoes.some((q) => q.caminho === '/customFields/52')).toBe(false);
+  });
+
+  it('item sem value textual vira fora da lista e item sem id não ganha id', async () => {
+    const s = await servir((c, q) => (c === '/customFields/52/allowedValues' ? { corpo: { data: [{ value: 5 }, { value_id: 1 }] } } : estrutura(c, q, 1)));
+    const r = await diagnosticar({ env: env(s.urlBase), dormir: dormirFalso() });
+    expect(r.saida).toContain('- rótulo=(rótulo fora da lista esperada)\n- value_id=1 · rótulo=(rótulo fora da lista esperada)');
+  });
+
+  it('diz sim quando o quadro 35 está na lista, sem imprimir a lista', async () => {
+    const s = await servir(estrutura);
+    const r = await diagnosticar({ env: env(s.urlBase, { BUSINESSMAP_QUADROS_IDS: '10,35' }), dormir: dormirFalso() });
+    expect(r.saida).toContain('## Conferência: quadro 35 em BUSINESSMAP_QUADROS_IDS\n\n> sim');
+    expect(r.saida).not.toContain('10,35');
+  });
+
+  it('diz não quando o quadro está fora da lista ou a variável não tem lista; quadroId por parâmetro', async () => {
+    const s = await servir(estrutura);
+    const fora = await diagnosticar({ env: env(s.urlBase, { BUSINESSMAP_QUADROS_IDS: '10' }), dormir: dormirFalso() });
+    expect(fora.saida).toContain('## Conferência: quadro 35 em BUSINESSMAP_QUADROS_IDS\n\n> não\n');
+    const sem = await diagnosticar({ env: env(s.urlBase), dormir: dormirFalso() });
+    expect(sem.saida).toContain('> não (variável sem lista)');
+    const dez = await diagnosticar({ env: env(s.urlBase, { BUSINESSMAP_QUADROS_IDS: '10' }), dormir: dormirFalso(), quadroId: 10 });
+    expect(dez.saida).toContain('## Conferência: quadro 10 em BUSINESSMAP_QUADROS_IDS\n\n> sim');
+  });
+
+  it('404 vira aviso, formato estranho vira aviso só com as chaves do topo; 401 aborta', async () => {
+    const s1 = await servir((c, q) => (c === '/customFields/52/allowedValues' ? { status: 404, corpo: {} } : estrutura(c, q, 1)));
+    const a = await diagnosticar({ env: env(s1.urlBase), dormir: dormirFalso() });
+    expect(a.codigo).toBe(0);
+    expect(a.saida).toContain('> http: GET /customFields/52/allowedValues respondeu 404');
+    const s2 = await servir((c, q) => (c === '/customFields/52/allowedValues' ? { corpo: { nome: 1, email: 'x@y.z' } } : estrutura(c, q, 1)));
+    const b = await diagnosticar({ env: env(s2.urlBase), dormir: dormirFalso() });
+    expect(b.saida).toContain('> formato: formato não reconhecido: nome, email');
+    expect(b.saida).not.toContain('x@y.z');
+    const s3 = await servir((c, q) => (c === '/customFields/52/allowedValues' ? { status: 401 } : estrutura(c, q, 1)));
+    const c3 = await diagnosticar({ env: env(s3.urlBase), dormir: dormirFalso() });
+    expect(c3.codigo).toBe(1);
+  });
+});
+
 describe('cabeçalho do relatório', () => {
   it('promete só leitura, sem campos de pessoa, e pede conferir os nomes antes de colar', async () => {
     const s = await servir(estrutura);
     const r = await diagnosticar({ env: env(s.urlBase), dormir: dormirFalso() });
     expect(r.saida).toContain(
-      'Só leitura: sem cards, sem campos de pessoa, sem valores de campos; confira os nomes de quadro, coluna e raia antes de colar.',
+      'Só leitura: sem cards, sem campos de pessoa, sem valores de card; confira os nomes de quadro, coluna e raia antes de colar.',
     );
   });
 });

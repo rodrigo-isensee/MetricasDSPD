@@ -62,9 +62,9 @@ describe('bm:ref-sync: o arquivo versionado', () => {
     expect(listas['valor_id_causa_raiz']).toHaveLength(12);
     expect(listas['valor_id_origem_demanda']![0]).toEqual({ codigo: '126', rotulo: 'Erro em entrega anterior' });
     expect(listas['origem_demanda']![0]).toEqual({ codigo: 'Erro em entrega anterior', rotulo: '1. Erro em entrega anterior' });
-    // K-623b L2a: a versão do arquivo é a do mapa de etapas e marca o O15 (a K-600 L3, sem métrica, já foi carregada)
-    expect(lido.arquivo.versao_criterio.afeta).toEqual(['O15']);
-    expect(lido.arquivo.versao_criterio.descricao).toContain('113:criterio-2026-11-27-o15-etapa-coluna');
+    // 119 C1: a versão do arquivo é a da coleta do campo 52, sem métrica afetada (a do K-623b, que marcou o O15, já foi carregada)
+    expect(lido.arquivo.versao_criterio.afeta).toEqual([]);
+    expect(lido.arquivo.versao_criterio.descricao).toContain('119:finalidade-principal-campo-52');
   });
 
   it('E7.214: o campo 51 (Responsabilidade do Atraso) traz as 3 opções do catálogo pelo value_id, com o código do contrato; o campo 42 (pessoa) não entra', () => {
@@ -73,6 +73,19 @@ describe('bm:ref-sync: o arquivo versionado', () => {
     // Escrito AQUI, não importado do código (B-1 da ADR 0020): catálogo do spike allowedValues de 2026-11-16.
     expect(lido.arquivo.campos[2]!.valores.map((v) => [v.value_id, v.codigo])).toEqual([['137', 'Interno'], ['138', 'Solicitante'], ['139', 'Terceiro']]);
     expect(lido.arquivo.campos.map((c) => c.field_id)).not.toContain('42');
+  });
+
+  it('119 C1 (E1.83): o campo 52 (Finalidade principal) traz só as 3 opções lidas da API, pelo value_id, sem Regulatório', () => {
+    const lido = lerDominioBm();
+    expect(lido.arquivo.campos[3]).toMatchObject({ field_id: '52', type: 'dropdown', coluna: 'finalidade_principal' });
+    // Escrito AQUI, não importado do código (B-1 da ADR 0020): domínio lido da API em 2026-11-28.
+    expect(lido.arquivo.campos[3]!.valores.map((v) => [v.value_id, v.codigo, v.rotulo])).toEqual([
+      ['140', 'evolucao_negocio', 'Evolução de negócio'], ['141', 'saude_tecnologica', 'Saúde tecnológica'], ['142', 'eficiencia_engenharia', 'Eficiência de engenharia'],
+    ]);
+    expect(JSON.stringify(lido.arquivo.campos[3])).not.toMatch(/regulat/i);
+    expect(listasDoArquivo(lido.arquivo)['valor_id_finalidade_principal']).toEqual([
+      { codigo: '140', rotulo: 'evolucao_negocio' }, { codigo: '141', rotulo: 'saude_tecnologica' }, { codigo: '142', rotulo: 'eficiencia_engenharia' },
+    ]);
     expect(listasDoArquivo(lido.arquivo)['valor_id_responsabilidade_atraso']).toEqual([
       { codigo: '137', rotulo: 'Interno' }, { codigo: '138', rotulo: 'Solicitante' }, { codigo: '139', rotulo: 'Terceiro' }]);
   });
@@ -90,11 +103,11 @@ describe('bm:ref-sync: o arquivo versionado', () => {
     // Escrito AQUI, não importado do código (B-1 da ADR 0020): rótulos exatamente como o dono passou, na ordem dele.
     const ROTULOS = ['Requisitos mal definidos', 'Requisito alterado', 'Erro de lógica / codificação', 'Falha de integração', 'Dados / massa de teste',
       'Configuração de ambiente', 'Efeito colateral', 'Dependência externa', 'Teste insuficiente', 'Layout / Interface', 'Não é bug', 'Outros'];
-    expect(lido.arquivo.campos).toHaveLength(3);
+    expect(lido.arquivo.campos).toHaveLength(4);
     expect(lido.arquivo.campos[0]).toMatchObject({ field_id: '48', type: 'dropdown', coluna: 'causa_raiz' });
     expect(lido.arquivo.campos[0]!.valores.map((v) => v.rotulo)).toEqual(ROTULOS);
     expect(new Set(lido.arquivo.campos[0]!.valores.map((v) => v.codigo)).size).toBe(12);
-    expect(listasDoArquivo(lido.arquivo)['campo_customizado']).toEqual([{ codigo: '48', rotulo: 'causa_raiz' }, { codigo: '49', rotulo: 'origem_demanda' }, { codigo: '51', rotulo: 'responsabilidade_atraso' }]);
+    expect(listasDoArquivo(lido.arquivo)['campo_customizado']).toEqual([{ codigo: '48', rotulo: 'causa_raiz' }, { codigo: '49', rotulo: 'origem_demanda' }, { codigo: '51', rotulo: 'responsabilidade_atraso' }, { codigo: '52', rotulo: 'finalidade_principal' }]);
     // C8a: escrito AQUI, não importado do código (B-1 da ADR 0020); fato da OpenAPI v2 do BusinessMap, escala decrescente
     expect(lido.arquivo.prioridade_severidade).toEqual([
       { codigo: '1', rotulo: 'Crítica' }, { codigo: '2', rotulo: 'Alta' }, { codigo: '3', rotulo: 'Média' }, { codigo: '4', rotulo: 'Baixa' },
