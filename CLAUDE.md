@@ -21,6 +21,11 @@ Projeto full-stack: back-end em Node.js (`server/`), front-end em React (`web/`)
 - **BusinessMap e Acelerato nunca se misturam** em nenhum cálculo, histograma, percentil ou previsão. Na aba Capacidade do Tático as duas fontes aparecem lado a lado, sem cálculo combinado (exceção 2, P4), salvo a frase da coluna Leitura do Placar e o padrão presente dos cruzamentos C1 a C3, texto automático de leitura e não estatística (exceção 2, Q-B = b, 2026-11-28).
 - Story, frente e projeto **nunca no mesmo histograma**.
 - Tempo em horas/dias úteis; percentis 50/85/95 em janela móvel de 12 semanas; **abaixo de 20 itens a estatística sai com o aviso "amostra pequena, use com cuidado" e quantos itens entraram, nunca sem eles**, a partir de 1 item e em todas as métricas (decisões 4a e 11a do dono, 2026-11-23; mudança de critério registrada, T2.6; ADR 0039). Os mínimos de anonimato da pesquisa (respondentes por grupo) não mudam. Antes de 2026-11-23 a regra era "abaixo de 20 itens, não publicar".
+  - **Exceção do tempo de ciclo na aba Capacidade do Tático** (decisão G6 do dono, 2026-11-29 07:06, pedido 119: "mostrar como no html").
+    Só nessa aba, e só para o tempo de ciclo por categoria, o painel mostra apenas a mediana (P50), como no HTML de referência, sem P85 e P95.
+    A mediana é o P50, não a média: a proibição de média de tempo de ciclo sem percentis continua.
+    O resto da regra vale também na aba: tempo em horas ou dias úteis, janela móvel de 12 semanas, aviso de amostra pequena abaixo de 20 itens (ADR 0039) e cálculo pela biblioteca compartilhada (T2.5).
+    Fora desse tempo de ciclo e fora dessa aba, o sistema segue com os percentis 50/85/95.
 - Carga incremental: **nunca sobrescrever histórico**; cards arquivados e excluídos permanecem na base.
 - Todo cálculo de tempo, percentil e Monte Carlo passa pela biblioteca compartilhada (T2.5); nenhuma métrica com cálculo próprio.
 - Mudança de critério de cálculo é registrada com data e marcada nos gráficos (T2.6).
