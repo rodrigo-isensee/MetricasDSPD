@@ -240,7 +240,7 @@ describe('T4: demanda x capacidade', () => {
     })
     const el = await pronto('T4')
     expect(within(el).getByTestId('leitura-T4')).toHaveTextContent(
-      'amostra pequena, 9 chegadas e entregas',
+      'amostra pequena, 9 itens concluídos',
     )
     expect(within(el).getByTestId('amostra-insuficiente-T4')).toBeInTheDocument()
   })
