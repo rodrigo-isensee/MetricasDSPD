@@ -13,6 +13,7 @@ import {
 } from 'recharts'
 import type { MarcacaoCriterio } from '@metricas-dspd/contratos'
 import { fmtData, fmtNumero } from '@/lib/formatar'
+import { FaixaLeitura, LeitorDeToque, leituraDaLinha, useLeituraAoToque } from './FaixaLeitura'
 import { GraficoBase } from './GraficoBase'
 import { Legenda, type ItemLegenda } from './Legenda'
 import { LegendaEmAndamento, type PeriodoEmAndamento } from './LegendaEmAndamento'
@@ -92,6 +93,7 @@ export function SerieLinhas({
   periodo,
 }: SerieLinhasProps) {
   const uid = uidSvg(useId())
+  const { tocado, definir } = useLeituraAoToque()
   const cfg = series.map((s, i) => ({ ...s, cor: s.cor ?? corNaPosicao(i) }))
   const emAndamento = new Set(pontos.flatMap((p, i) => (p.emAndamento ? [i] : [])))
   const dados = pontos.map((p) => {
@@ -142,6 +144,28 @@ export function SerieLinhas({
     <GraficoBase
       altura={altura}
       tabela={{ legenda: descricao, colunas, linhas }}
+      faixa={
+        <FaixaLeitura
+          linhas={cfg.length}
+          leitura={
+            tocado === null
+              ? null
+              : leituraDaLinha(
+                  dados.find((d) => d.__x === tocado),
+                  pontos.find((p) => p.x === tocado)?.emAndamento
+                    ? `${formatarX(tocado)} (em andamento)`
+                    : formatarX(tocado),
+                  cfg.map((s) => ({
+                    chave: s.chave,
+                    rotulo: s.rotulo,
+                    ...(s.eixoDireito ? { unidade: unidadeDireita ?? unidade } : {}),
+                  })),
+                  formatar,
+                  unidade,
+                )
+          }
+        />
+      }
       legenda={
         <>
           <Legenda itens={legenda} />
@@ -170,6 +194,7 @@ export function SerieLinhas({
       >
         <ComposedChart data={dados} margin={{ top: 12, right: 12, bottom: 4, left: 4 }}>
           <PadroesSvg uid={uid} />
+          <LeitorDeToque aoMudar={definir} />
           <CartesianGrid stroke={EIXO.grade} strokeDasharray="3 3" vertical={false} />
           <XAxis
             dataKey="__x"

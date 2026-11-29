@@ -12,6 +12,7 @@ import {
 } from 'recharts'
 import type { MarcacaoCriterio } from '@metricas-dspd/contratos'
 import { fmtData, fmtDataCurta, fmtInteiro } from '@/lib/formatar'
+import { FaixaLeitura, LeitorDeToque, leituraDaLinha, useLeituraAoToque } from './FaixaLeitura'
 import { GraficoBase } from './GraficoBase'
 import { Legenda } from './Legenda'
 import { LegendaMarcavel } from './LegendaMarcavel'
@@ -73,6 +74,7 @@ export function AreaEmpilhada({
   etapasMarcaveis,
 }: Props) {
   const uid = uidSvg(useId())
+  const { tocado, definir } = useLeituraAoToque()
   const cfg = series.map((s, i) => ({
     ...s,
     cor: s.cor ?? corNaPosicao(i),
@@ -92,6 +94,22 @@ export function AreaEmpilhada({
   return (
     <GraficoBase
       altura={altura}
+      faixa={
+        <FaixaLeitura
+          linhas={visiveis.length}
+          leitura={
+            tocado === null
+              ? null
+              : leituraDaLinha(
+                  dados.find((d) => d.__x === tocado),
+                  formatarX(tocado),
+                  visiveis,
+                  formatar,
+                  unidade,
+                )
+          }
+        />
+      }
       tabela={{
         legenda: descricao,
         colunas: [
@@ -140,6 +158,7 @@ export function AreaEmpilhada({
       >
         <ComposedChart data={dados} margin={{ top: 12, right: 12, bottom: 4, left: 4 }}>
           <PadroesSvg uid={uid} />
+          <LeitorDeToque aoMudar={definir} />
           <CartesianGrid stroke={EIXO.grade} strokeDasharray="3 3" vertical={false} />
           <XAxis dataKey="__x" tick={EIXO.tick} stroke={EIXO.stroke} tickFormatter={formatarX} />
           <YAxis
