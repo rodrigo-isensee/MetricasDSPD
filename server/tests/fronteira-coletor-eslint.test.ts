@@ -214,6 +214,7 @@ describe('fronteira do coletor no eslint (K-088)', () => {
 
   it.each([
     ['businessmap importa a biblioteca', 'src/modulos/businessmap/zz.ts', `import { contaComoToque } from '${PACOTE}';\nexport { contaComoToque };\n`],
+    ['businessmap importa contarPassagens (passagens.ts, K-549 F1b)', 'src/modulos/businessmap/passagens.ts', `import { contarPassagens } from '${PACOTE}';\nexport { contarPassagens };\n`],
     ['o coletor do acelerato (outro arquivo) segue livre', 'src/modulos/acelerato/zz.ts', "export { coletarAcelerato } from './coletor.js';\n"],
     ['import() literal de outro alvo segue livre', 'src/plataforma/zz.ts', "export const m = await import('./db/extensoes-mock.js');\n"],
     ['import() de template sem expressão de outro alvo segue livre', 'src/plataforma/zz.ts', 'export const m = await import(`./db/extensoes-mock.js`);\n'],
