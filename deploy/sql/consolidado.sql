@@ -1836,6 +1836,12 @@ CREATE TRIGGER tg_pref_exibicao_versao_sem_truncate BEFORE TRUNCATE ON dspd_core
 
 INSERT INTO dspd_core.pgmigrations (name, run_on) VALUES ('0057_core_pref_exibicao_versao', now());
 
+ALTER TABLE dspd_bm.evt_bloqueio ADD COLUMN fonte varchar(12) NOT NULL DEFAULT 'comparacao' CONSTRAINT ck_evt_bloqueio_fonte CHECK (fonte IN ('comparacao', 'tempos'));
+
+ALTER TABLE dspd_bm.fato_bloqueio ADD COLUMN fonte varchar(12) NOT NULL DEFAULT 'comparacao' CONSTRAINT ck_fato_bloqueio_fonte CHECK (fonte IN ('comparacao', 'tempos'));
+
+INSERT INTO dspd_core.pgmigrations (name, run_on) VALUES ('0058_bm_fonte_bloqueio', now());
+
 REVOKE ALL ON SCHEMA dspd_bm FROM PUBLIC, dspd_coletor, dspd_api, dspd_ref, dspd_webhook, dspd_automacao, dspd_pesquisa, dspd_api_apontamento;
 
 REVOKE ALL ON ALL TABLES IN SCHEMA dspd_bm FROM PUBLIC, dspd_coletor, dspd_api, dspd_ref, dspd_webhook, dspd_automacao, dspd_pesquisa, dspd_api_apontamento;

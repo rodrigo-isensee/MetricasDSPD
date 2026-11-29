@@ -55,6 +55,7 @@ import * as m0054 from '../migrations/0054_bm_fora_do_recorte.js';
 import * as m0055 from '../migrations/0055_bm_ref_capacidade_categoria.js';
 import * as m0056 from '../migrations/0056_bm_dim_card_finalidade_principal.js';
 import * as m0057 from '../migrations/0057_core_pref_exibicao_versao.js';
+import * as m0058 from '../migrations/0058_bm_fonte_bloqueio.js';
 import type { Ddl } from '../src/plataforma/db/ddl.js';
 import type { Esquemas } from '../src/plataforma/db/esquemas.js';
 
@@ -95,6 +96,7 @@ export const MIGRACOES: Record<string, Modulo> = {
   '0055_bm_ref_capacidade_categoria': m0055,
   '0056_bm_dim_card_finalidade_principal': m0056,
   '0057_core_pref_exibicao_versao': m0057,
+  '0058_bm_fonte_bloqueio': m0058,
 };
 
 export const arquivosDeMigracao = (): string[] =>
