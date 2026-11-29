@@ -143,7 +143,7 @@ export function CartaoQualidadeGeral() {
       ? COMPLETO.nenhum
       : g.completos.status === 'ok'
         ? `${fmtNumero(g.completos.pct, 0)}% dos apontamentos de card com iniciativa estão completos (${fmtInteiro(g.completos.k)} de ${fmtInteiro(g.completos.n)}).`
-        : `Dos apontamentos de card com iniciativa, ${fmtInteiro(g.completos.k)} de ${fmtApontamentos(g.completos.n)} estão completos; o percentual aparece com 20 apontamentos ou mais.`
+        : `Dos apontamentos de card com iniciativa, ${fmtInteiro(g.completos.k)} de ${fmtApontamentos(g.completos.n)} estão completos; o percentual aparece com 20 apontamentos com iniciativa ou mais.`
     : undefined
   return (
     <CartaoApontamento
