@@ -146,6 +146,26 @@ describe('indicadores do Acelerato do Placar (L7b, O6)', () => {
     })
   })
 
+  it('MTTR é o P50, não o P85: chamados de durações diferentes separam os dois percentis', () => {
+    const base = baseCom({ P2: 25 }, '2026-10-05')
+    // 10 dos 25 chamados restauram só no dia seguinte: P50 fica no grupo rápido e P85 no lento
+    const lentos = new Set(base.chamados.slice(0, 10).map((c) => c.chamado_id))
+    const chamados = base.chamados.map((c) =>
+      lentos.has(c.chamado_id) ? { ...c, restaurado_em: t('2026-10-06T17:00-03:00') } : c,
+    )
+    const cap = calcularCapacidadeAC(
+      criarContextoAC({ ...base, chamados }, HOJE, CALENDARIO_PADRAO),
+      F,
+      EXT,
+    )
+    const est = cap.mttr.prioridades.find((p) => p.prioridade === 'P2')?.restauracao.estatistica
+    expect(est?.status).toBe('ok')
+    expect(est?.valor?.p50).toBeLessThan(est?.valor?.p85 ?? 0)
+    const p2 = por(indicadoresPlacarAC(cap), 'mttr-p2')
+    expect(p2.atual).toBe(est?.valor?.p50)
+    expect(p2.atual).not.toBe(est?.valor?.p85)
+  })
+
   it('prioridade sem chamado sai semDado, sem valor nem situação', () => {
     expect(por(lista, 'mttr-p1')).toMatchObject({
       semDado: true,
