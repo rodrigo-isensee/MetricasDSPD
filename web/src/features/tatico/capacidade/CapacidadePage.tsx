@@ -9,6 +9,7 @@ import './impressao.css'
 import { BlocoCapacidade } from './BlocoCapacidade'
 import { CartoesTopo } from './CartoesTopo'
 import { Distribuicao } from './Distribuicao'
+import { Placar } from './Placar'
 import { TabelaPessoas } from './TabelaPessoas'
 import { Transversais } from './Transversais'
 import {
@@ -86,6 +87,7 @@ function Corpo({
     )
   if (aba === 'executiva')
     return <EstadoVazio codigo="CAP" titulo={VAZIO.titulo} texto={VAZIO.texto} />
+  if (aba === 'placar' && dados) return <Placar dados={dados} />
   return (
     <EstadoVazio
       codigo={`CAP-${aba}`}

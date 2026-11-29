@@ -21,6 +21,29 @@ describe('Distribuicao (F2c)', () => {
     expect(screen.getByRole('img', { name: /distribuição proporcional/i })).toBeInTheDocument()
   })
 
+  it('linha Sustentação sempre presente, sem barra, sem % e com o texto da fonte (FK1, E1.177)', () => {
+    render(<Distribuicao investimento={inv} />)
+    const linha = screen.getByTestId('linha-sem-horas')
+    expect(within(linha).getByRole('rowheader')).toHaveTextContent('Sustentação')
+    expect(linha).toHaveTextContent('Sem horas: Sustentação vem do Acelerato')
+    expect(linha).not.toHaveTextContent('%')
+    expect(linha.querySelector('[data-testid="barra-celula"], [role="img"]')).toBeNull()
+    expect(screen.getAllByTestId('linha-categoria').length).toBe(
+      screen.getAllByTestId('faixa-categoria').length,
+    )
+  })
+
+  it('mesmo se a categoria sustentacao vier no DTO, a linha não ganha faixa nem %', () => {
+    const base = inv.categorias[0]!
+    const alterado = {
+      ...inv,
+      categorias: [...inv.categorias, { ...base, categoria: 'sustentacao', pct: 0 }],
+    }
+    render(<Distribuicao investimento={alterado} />)
+    expect(screen.getAllByTestId('linha-sem-horas')).toHaveLength(1)
+    expect(screen.getAllByTestId('faixa-categoria')).toHaveLength(inv.categorias.length)
+  })
+
   it('amostra pequena mostra o aviso com a quantidade', () => {
     const alterado = {
       ...inv,

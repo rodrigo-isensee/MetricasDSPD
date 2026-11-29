@@ -134,6 +134,9 @@ export const DISTRIBUICAO = {
   amostra: (n: number) => `Amostra pequena: ${n} apontamento${n === 1 ? '' : 's'}`,
 } as const
 
+/** FK1: Sustentação não tem horas do BusinessMap; vem do Acelerato (decisão do dono de 29/11, 10:21). */
+export const SEM_HORAS_SUSTENTACAO = 'Sem horas: Sustentação vem do Acelerato'
+
 export const TRANSVERSAIS = {
   titulo: 'Indicadores transversais',
   cobertura: 'Cobertura do apontamento',
@@ -164,3 +167,50 @@ export const PESSOAS = {
   ],
   amostra: (dias: number) => `Amostra pequena, ${dias} ${dias === 1 ? 'dia útil' : 'dias úteis'}`,
 } as const
+
+/** F3: Placar esforço × resultado (G6, G6b, P10). A frase da Leitura e o aviso de amostra vêm do DTO; o front só formata. */
+export const PLACAR = {
+  titulo: 'Placar esforço × resultado',
+  legenda:
+    'Cada linha mostra o esforço (horas apontadas) ao lado dos indicadores da categoria, para leitura em conjunto.',
+  tabela: 'Placar esforço × resultado por categoria',
+  colunas: ['Categoria', 'Esforço', 'Resultados', 'Leitura'],
+  semDado: 'sem dado ainda',
+  semBase: 'sem linha de base',
+  semLeitura: 'sem leitura automática',
+  base: 'base',
+  janelaCiclo: 'janela de 12 semanas',
+  notas: [
+    '* Indicadores sugeridos, a validar.',
+    'Contexto = volume sem julgamento.',
+    'O tempo de ciclo mostra só a mediana, na janela móvel de 12 semanas.',
+  ],
+} as const
+
+/** Etiqueta da situação: sempre texto, com o símbolo como apoio (nunca só cor). */
+export const SITUACAO: Record<string, { texto: string; simbolo: string }> = {
+  melhor: { texto: 'Melhor', simbolo: '▲' },
+  pior: { texto: 'Pior', simbolo: '▼' },
+  estavel: { texto: 'Estável', simbolo: '▬' },
+  contexto: { texto: 'Contexto', simbolo: '●' },
+  'sem-base': { texto: 'Sem base', simbolo: '○' },
+}
+
+export const MOVIMENTO_ESFORCO: Record<string, { texto: string; simbolo: string }> = {
+  alta: { texto: 'em alta', simbolo: '▲' },
+  queda: { texto: 'em queda', simbolo: '▼' },
+  estavel: { texto: 'estável', simbolo: '▬' },
+}
+
+/** Cor de identificação da categoria (apoio visual; o nome vem sempre em texto). */
+export const COR_CATEGORIA: Record<string, string> = {
+  'evolucao-de-negocio': '#4f46e5',
+  'saude-tecnologica': '#0891b2',
+  'eficiencia-de-engenharia': '#059669',
+  regulatorio: '#ca8a04',
+  sustentacao: '#ea580c',
+  consultoria: '#db2777',
+  discovery: '#7c3aed',
+  capacitacao: '#0d9488',
+  administrativo: '#64748b',
+}
