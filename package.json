@@ -11,10 +11,11 @@
     "build": "pnpm --filter @metricas-dspd/web build",
     "typecheck": "pnpm --filter @metricas-dspd/web run typecheck && pnpm --filter @metricas-dspd/e2e run typecheck",
     "lint": "eslint .",
+    "lint:alterados": "bash scripts/lint-alterados.sh",
     "format": "prettier --write web e2e scripts eslint.config.js tsconfig.base.json package.json",
     "format:check": "prettier --check web e2e scripts eslint.config.js tsconfig.base.json package.json",
     "test": "pnpm --filter @metricas-dspd/web test",
-    "test:pacotes": "node --test scripts/checar-pacotes.test.mjs",
+    "test:pacotes": "node --test scripts/checar-pacotes.test.mjs scripts/lint-alterados.test.mjs",
     "e2e": "pnpm --filter @metricas-dspd/e2e test:e2e",
     "pronto": "pnpm run test:pacotes && node scripts/checar-pacotes.mjs && pnpm run lint && pnpm run format:check && pnpm -r --if-present run pronto"
   },
