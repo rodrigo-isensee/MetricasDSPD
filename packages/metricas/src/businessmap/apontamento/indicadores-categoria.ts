@@ -69,11 +69,19 @@ export interface IndicadoresCategoria {
 
 export const CATEGORIA_REGULATORIO = 'regulatorio'
 
-/** Contexto só com os cards da categoria: as métricas existentes leem por ele sem saber de categoria. */
-const doRecorte = (ctx: ContextoBM, cat: string, de: CategoriaDeCard): ContextoBM => ({
-  ...ctx,
-  idx: { ...ctx.idx, marcos: ctx.idx.marcos.filter((m) => de(m.card) === cat) },
-})
+/**
+ * Contexto só com os cards da categoria: as métricas existentes leem por ele sem saber de categoria. Filtra `marcos` e
+ * `marcosPorId` juntos (as duas visões dos mesmos cards, K-941). `porId` fica inteiro de propósito: é a dimensão de
+ * busca do pai (projeto e frente de um card), e o pai de um card da categoria pode ser de outra; filtrá-lo mudaria o
+ * resultado de quem resolve o projeto por ele (E2, T7).
+ */
+export const doRecorte = (ctx: ContextoBM, cat: string, de: CategoriaDeCard): ContextoBM => {
+  const marcos = ctx.idx.marcos.filter((m) => de(m.card) === cat)
+  return {
+    ...ctx,
+    idx: { ...ctx.idx, marcos, marcosPorId: new Map(marcos.map((m) => [m.card.card_id, m])) },
+  }
+}
 
 export function calcularIndicadoresCategoria(
   ctx: ContextoBM,
