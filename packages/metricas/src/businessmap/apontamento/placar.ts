@@ -61,6 +61,12 @@ export interface EntradaPlacar {
   investimento: ResultadoInvestimento
   /** Indicadores por categoria; categoria sem entrada não tem linha de Placar (só as com indicador). */
   indicadores: Readonly<Record<string, readonly IndicadorEntrada[]>>
+  /**
+   * Categorias sem horas na fonte (Sustentação, k917 §3.1): a linha sai sempre, com `pct`, `variacaoPp` e base nulos, `movimento: 'sem-base'`
+   * e a frase `semHoras` da versão na Leitura (`null` se a versão não a tem), nunca 0%. Os indicadores da linha saem sempre vazios:
+   * os do Acelerato vão ao bloco `acelerato` pela `linhaPlacar`, não por aqui.
+   */
+  linhasSemHoras?: readonly string[]
   parametros?: ParametrosPlacar
 }
 
@@ -136,10 +142,25 @@ export function leituraDaLinha(
 
 export function calcularPlacar(e: EntradaPlacar): ResultadoPlacar {
   const par = e.parametros ?? PARAMETROS_PLACAR_V1
-  const linhas = e.investimento.categorias.flatMap((c): LinhaPlacar[] => {
+  const semHoras = [...new Set(e.linhasSemHoras ?? [])]
+  const fraseSemHoras = par.frases.semHoras ?? null
+  const linhasSemHoras = semHoras.map((categoria): LinhaPlacar => ({
+    categoria,
+    pct: null,
+    variacaoPp: null,
+    movimento: 'sem-base',
+    indicadores: [],
+    leitura: fraseSemHoras,
+  }))
+  const comHoras = e.investimento.categorias.flatMap((c): LinhaPlacar[] => {
     const entradas = e.indicadores[c.categoria]
     // a faixa própria nao-classificado não tem resultado ligado a ela; categoria sem indicador não tem linha
-    if (c.categoria === NAO_CLASSIFICADO || entradas === undefined) return []
+    if (
+      c.categoria === NAO_CLASSIFICADO ||
+      entradas === undefined ||
+      semHoras.includes(c.categoria)
+    )
+      return []
     const indicadores = entradas.map((i) => indicadorDoPlacar(i, par))
     return [
       {
@@ -156,6 +177,6 @@ export function calcularPlacar(e: EntradaPlacar): ResultadoPlacar {
     mes: e.investimento.mes,
     mesesBase: e.investimento.mesesBase,
     baseIncompleta: e.investimento.baseIncompleta,
-    linhas,
+    linhas: [...comHoras, ...linhasSemHoras],
   }
 }
