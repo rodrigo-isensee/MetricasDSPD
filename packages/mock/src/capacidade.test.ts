@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { respostaCapacidadeSchema, type RespostaCapacidade } from '@metricas-dspd/contratos'
+import {
+  CATEGORIAS_SEM_HORAS_BUSINESSMAP,
+  respostaCapacidadeSchema,
+  type RespostaCapacidade,
+} from '@metricas-dspd/contratos'
 import { leituraDaLinha, type IndicadorPlacar } from '@metricas-dspd/metricas/businessmap'
 import { PARAMETROS_PLACAR_V1, VERSOES_DA_CAPACIDADE } from '@metricas-dspd/metricas/core'
 import {
@@ -21,8 +25,8 @@ describe('capacidade mock (L8): contrato, determinismo e isolamento da base cong
     expect(r.versaoContrato).toBe(1)
   })
 
-  it('hash fixo da fixture (muda só de propósito: a volta L8v mudou a forma e o cenário)', () => {
-    expect(hashJson(r)).toBe('a33bb6e2')
+  it('hash fixo da fixture (muda só de propósito: a K-919 BK2a tirou a Sustentação das horas)', () => {
+    expect(hashJson(r)).toBe('36ba1693')
   })
 
   it('é determinística; só as datas seguem o hoje e a semente não a muda', () => {
@@ -102,7 +106,8 @@ describe('capacidade mock (L8): investimento e Placar conferem com a regra da ve
 
   it('as 9 categorias seguem a ordem do cenário, com nao-classificado por último, e somam o mês', () => {
     expect(inv.categorias.map((c) => c.categoria)).toEqual([...C.CATEGORIAS])
-    expect(inv.categorias).toHaveLength(10)
+    expect(inv.categorias).toHaveLength(9)
+    expect(inv.categorias.map((c) => c.categoria)).not.toContain('sustentacao')
     expect(inv.categorias.at(-1)?.categoria).toBe('nao-classificado')
     expect(inv.categorias.reduce((s, c) => s + c.segundos, 0)).toBe(inv.total.segundos)
     expect(inv.serie.at(-1)?.segundos).toBe(inv.total.segundos)
@@ -141,6 +146,11 @@ describe('capacidade mock (L8): investimento e Placar conferem com a regra da ve
     ])
     for (const [g, [id, indices]] of grupos.map((x, k) => [x, C.GRUPOS[k]!] as const)) {
       expect(g.id).toBe(id)
+      if (indices.length === 0) {
+        // Sustentação: sem horas do BusinessMap, o grupo sai com tudo nulo (nunca 0)
+        expect([g.pct, g.basePct, g.variacaoPp]).toEqual([null, null, null])
+        continue
+      }
       const esperado = indices.reduce<number>((s, i) => s + (inv.categorias[i]?.pct ?? 0), 0)
       expect(g.pct).toBeCloseTo(esperado, 9)
     }
@@ -157,7 +167,6 @@ describe('capacidade mock (L8): investimento e Placar conferem com a regra da ve
     'custo-por-entrega': 'menor-melhor',
     'custo-administrativo': 'menor-melhor',
     'prazos-cumpridos': 'maior-melhor',
-    'entregas-sustentacao': 'maior-melhor',
     'incidentes-mes': 'menor-melhor',
     'incidentes-contexto': 'contexto',
     'mttr-p1': 'menor-melhor',
@@ -186,7 +195,7 @@ describe('capacidade mock (L8): investimento e Placar conferem com a regra da ve
   const comDado = todos.filter((i) => !i.semDado)
 
   it('a situação de cada indicador com dado confere com os limiares da versão', () => {
-    expect(comDado.length).toBe(13)
+    expect(comDado.length).toBe(12)
     for (const i of comDado)
       expect(i.situacao, i.id).toBe(
         situacaoEsperada({ ...i, atual: i.atual ?? 0, base: i.base ?? 0 }),
@@ -238,7 +247,6 @@ describe('capacidade mock (L8): investimento e Placar conferem com a regra da ve
     const sem = todos.filter((i) => i.semDado)
     expect(sem.map((i) => i.id)).toEqual([
       'custo-por-faixa',
-      'satisfacao-cliente',
       'hipoteses-testadas',
       'descartadas-cedo',
       'avaliacoes-com-evolucao',
@@ -282,6 +290,12 @@ describe('capacidade mock (L8): investimento e Placar conferem com a regra da ve
     }
     // o cruzamento do Capacitação usa o indicador sem dado e dá sem-dado
     expect(cruz.find((c) => c.id === 'capacitacao-sem-evolucao')?.estado).toBe('sem-dado')
+    // C1 e C2: sem horas de sustentação não há lado das horas; continuam citando o indicador do Acelerato (K4)
+    for (const id of ['sustentacao-incidentes-alta', 'sustentacao-incidentes-estaveis'])
+      expect(cruz.find((c) => c.id === id)).toMatchObject({
+        estado: 'sem-dado',
+        indicador: { bloco: 'acelerato', id: 'incidentes-contexto' },
+      })
   })
 
   it('a governança fecha com a distribuição: total igual, projeto só nas finalidades, Unidesk sem dado (G5)', () => {
@@ -397,12 +411,28 @@ describe('capacidade mock (L8): capacidade por pessoa e fronteira das fontes', (
     expect(texto).not.toMatch(/"nome"/)
   })
 
-  it('a categoria sustentacao existe só na distribuição do businessmap; o bloco acelerato não tem categoria (linhaPlacar é só a posição)', () => {
+  it('a Sustentação não tem horas do BusinessMap: fora da distribuição e da série, linha do Placar sem esforço (K4)', () => {
     const sust = (v: unknown): boolean =>
       JSON.stringify(v, (k, x: unknown) => (k === 'linhaPlacar' ? undefined : x)).includes(
         'sustentacao',
       )
-    expect(sust(r.businessmap.investimento)).toBe(true)
+    const inv = r.businessmap.investimento
+    expect(C.CATEGORIAS).not.toContain(CATEGORIAS_SEM_HORAS_BUSINESSMAP[0])
+    expect(inv.categorias.some((c) => c.categoria === 'sustentacao')).toBe(false)
+    expect(inv.serie.some((p) => p.categorias.some((c) => c.categoria === 'sustentacao'))).toBe(
+      false,
+    )
+    expect(inv.governanca?.linhas.some((l) => l.categoria === 'sustentacao')).toBe(false)
+    const linha = r.businessmap.placar.linhas.find((l) => l.categoria === 'sustentacao')
+    expect(linha).toEqual({
+      categoria: 'sustentacao',
+      pct: null,
+      variacaoPp: null,
+      movimento: 'sem-base',
+      indicadores: [],
+    })
+    // nenhum indicador do BusinessMap de sustentação (entregas, satisfação) e nenhuma hora no bloco
+    expect(JSON.stringify(r.businessmap)).not.toContain('entregas-sustentacao')
     expect(sust(r.acelerato)).toBe(false)
     expect(JSON.stringify(r.acelerato)).not.toMatch(/"categoria"/)
   })
