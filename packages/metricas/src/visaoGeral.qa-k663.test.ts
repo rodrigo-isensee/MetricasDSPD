@@ -50,9 +50,9 @@ describe('K-663 T2', () => {
   })
 })
 
-// 2 entregues (chegada + saída) e o resto só chega: n = chegadas + saídas; razão C/V acima de 1,0 = fora
+// n entregues (P-115-2: n = saídas) e n só chegadas: razão C/V = 2 (fora da meta)
 const t4Cards = (n: number): EspecCard[] => [
-  ...varios(2, (i) => ({
+  ...varios(n, (i) => ({
     id: `E${i}`,
     criado: '2026-09-02T08:00-03:00',
     trilha: trilhaSimples(
@@ -62,7 +62,7 @@ const t4Cards = (n: number): EspecCard[] => [
       '2026-09-03T16:00-03:00',
     ),
   })),
-  ...varios(n - 4, (i): EspecCard => ({
+  ...varios(n, (i): EspecCard => ({
     id: `C${i}`,
     criado: '2026-09-02T08:00-03:00',
     trilha: [
@@ -75,8 +75,8 @@ describe('K-663 T4', () => {
   it.each([
     [19, true],
     [20, false],
-  ])('n=%i (chegadas + saídas): alerta conta; aviso=%s', (n, aviso) => {
-    const cards = t4Cards(n) // V = 2, C = n - 2
+  ])('n=%i (saídas): alerta conta; aviso=%s', (n, aviso) => {
+    const cards = t4Cards(n) // V = n, C = 2n
     const a = alerta(vg(umaBase(cards)), 'T4_RAZAO_FORA')
     expect(a).toMatchObject({ valor: 1, de: 1 })
     if (aviso) expect(a).toMatchObject({ amostraPequena: true })

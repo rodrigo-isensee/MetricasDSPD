@@ -432,9 +432,9 @@ Resultado da base fictícia determinística (semente padrão), validado pelo sch
         {
           "metrica": "T4",
           "codigo": "T4",
-          "valor": 3,
-          "de": 4,
-          "base": {"n":1089,"unidade":"chegadas e entregas"},
+          "valor": 2,
+          "de": 3,
+          "base": {"n":487,"unidade":"itens concluídos"},
           "status": "fora",
           "amostra": null
         }

@@ -55,7 +55,8 @@ export function calcularT4(ctx: ContextoBM, f: FiltrosFluxo): ResultadoT4 {
     const completas = linhas.filter((l) => !l.emAndamento)
     const somaC = completas.reduce((s, l) => s + l.chegada, 0)
     const somaV = completas.reduce((s, l) => s + l.vazao, 0)
-    const n = somaC + somaV
+    // P-115-2 = 4a: o mínimo de 20 conta os itens concluídos (saídas) da prioridade nas semanas completas.
+    const n = somaV
     total += n
     const backlog = xs.filter(
       (m) => m.ativo && m.entrega === null && !m.arquivadoSemDesfecho,
@@ -111,8 +112,8 @@ export function calcularT4(ctx: ContextoBM, f: FiltrosFluxo): ResultadoT4 {
     }
   })
   return {
-    // A base conta eventos (chegadas + entregas); o complemento conta cartões distintos com prioridade (K-694).
-    base: baseAmostral(total, 'chegadas e entregas', periodo, {
+    // A base conta os itens concluídos por prioridade (P-115-2); o complemento conta cartões distintos com prioridade (K-694).
+    base: baseAmostral(total, 'itens concluídos', periodo, {
       n: cartoesDe(cards.filter((m) => m.card.prioridade !== null)),
       unidade: 'cartões com prioridade',
     }),

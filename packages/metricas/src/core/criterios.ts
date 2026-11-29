@@ -661,6 +661,17 @@ export const VERSAO_CRITERIO_T4_SITUACAO_DA_FILA: VersaoCriterio = {
   afeta: ['T4'],
 }
 
+/**
+ * Pedido 115 (B2, decisão do dono P-115-2 = 4a, 2026-11-26): o mínimo de 20 do T4 conta os itens concluídos (saídas) da prioridade nas semanas completas.
+ */
+export const VERSAO_CRITERIO_T4_MINIMO_DE_ITENS: VersaoCriterio = {
+  id: 'criterio-2026-11-28-t4-minimo-de-itens',
+  data: '2026-11-28',
+  descricao:
+    'T4: o mínimo de 20 itens por prioridade passa a contar os itens concluídos (saídas) nas semanas completas, e não mais chegadas mais saídas; a base mostra "itens concluídos"',
+  afeta: ['T4'],
+}
+
 /** `afeta` do "fora do recorte" do BusinessMap, derivado do catálogo: toda métrica de fonte BusinessMap (sem lista manual; métrica nova entra sozinha). */
 const METRICAS_DO_FORA_DO_RECORTE_BM: MetricaId[] = METRICA_IDS.filter(
   (id) => fonteDaMetrica(id) === 'businessmap',
@@ -1074,6 +1085,7 @@ export const VERSOES_DA_BIBLIOTECA: readonly VersaoCriterio[] = [
   VERSAO_CRITERIO_T7_SEM_PROJETO_NAO_CONTA,
   VERSAO_CRITERIO_O21_ENTREGA_PARA_ENTREGA,
   VERSAO_CRITERIO_T4_SITUACAO_DA_FILA,
+  VERSAO_CRITERIO_T4_MINIMO_DE_ITENS,
   VERSAO_CRITERIO_O7_MESES_MOSTRADOS,
   VERSAO_CRITERIO_S11_CONVERSAO_SO_NO_ESCOPO,
   VERSAO_CRITERIO_S12_REINCIDENCIA,
