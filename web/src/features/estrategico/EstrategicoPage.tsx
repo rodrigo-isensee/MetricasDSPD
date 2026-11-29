@@ -3,12 +3,16 @@ import { SecaoPainel } from '@/features/preferencias'
 import { useMetrica } from '@/data'
 import { PainelFluxo } from '@/features/painel/PainelPagina'
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
-import { CartaoEIFL3 } from '@/features/espera-invisivel/components/CartaoEI'
-import { CartaoE1 } from './components/CartaoE1'
-import { CartaoE2 } from './components/CartaoE2'
-import { CartaoE3 } from './components/CartaoE3'
+import { REGISTRO_ESTRATEGICO } from '@/features/painel/registro/estrategico'
 import { MaisMetricas } from '@/features/complementares/MaisMetricas'
 import { cartaoDeFluxo } from '@/features/complementares/registro'
+
+/** F4 do 122: as seções montam pelo registro do painel (lugar e habilitada); o Pede atenção e a exportação seguem pelo catálogo. */
+const pelo = (filtros: FiltrosFluxo) => ({
+  registro: REGISTRO_ESTRATEGICO,
+  painel: 'estrategico' as const,
+  filtros,
+})
 
 function Atencao({ filtros }: { filtros: FiltrosFluxo }) {
   const qE2 = useMetrica('E2', filtros)
@@ -48,24 +52,24 @@ export default function EstrategicoPage() {
       {(filtros) => (
         <>
           <Atencao filtros={filtros} />
-          <SecaoPainel cartoes={['e1']} id="prazo" titulo="Quanto tempo leva decidir e entregar?">
-            <CartaoE1 filtros={filtros} />
-          </SecaoPainel>
+          <SecaoPainel
+            cartoes={['e1']}
+            id="prazo"
+            titulo="Quanto tempo leva decidir e entregar?"
+            {...pelo(filtros)}
+          />
           <SecaoPainel
             cartoes={['e2', 'e3']}
             id="apostas"
             titulo="As entregas refletem as prioridades e geram resultado?"
-          >
-            <CartaoE2 filtros={filtros} />
-            <CartaoE3 filtros={filtros} />
-          </SecaoPainel>
+            {...pelo(filtros)}
+          />
           <SecaoPainel
             cartoes={['ei-fl3']}
             id="espera-invisivel"
             titulo="Quanto do tempo do solicitante fica fora da nossa gestão?"
-          >
-            <CartaoEIFL3 filtros={filtros} />
-          </SecaoPainel>
+            {...pelo(filtros)}
+          />
           <MaisMetricas fonte="BusinessMap" renderizar={(id) => cartaoDeFluxo(id, filtros)} />
         </>
       )}
