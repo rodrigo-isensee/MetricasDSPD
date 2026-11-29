@@ -3,17 +3,17 @@ import { SecaoPainel } from '@/features/preferencias'
 import { useMetrica } from '@/data'
 import { PainelFluxo } from '@/features/painel/PainelPagina'
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
-import { CartaoEIFL2 } from '@/features/espera-invisivel/components/CartaoEI'
 import { SeletorVisaoTatico } from './SeletorVisaoTatico'
-import { CartaoT1 } from './components/CartaoT1'
-import { CartaoT2 } from './components/CartaoT2'
-import { CartaoT3 } from './components/CartaoT3'
-import { CartaoT4 } from './components/CartaoT4'
-import { CartaoT5 } from './components/CartaoT5'
-import { CartaoT7 } from './components/CartaoT7'
-import { CartaoT9 } from './components/CartaoT9'
+import { REGISTRO_TATICO } from '@/features/painel/registro/tatico'
 import { MaisMetricas } from '@/features/complementares/MaisMetricas'
 import { cartaoDeFluxo } from '@/features/complementares/registro'
+
+/** F3 do 122: as seções montam pelo registro do painel (lugar e habilitada); o Pede atenção e a exportação seguem pelo catálogo. */
+const pelo = (filtros: FiltrosFluxo) => ({
+  registro: REGISTRO_TATICO,
+  painel: 'tatico' as const,
+  filtros,
+})
 
 function Atencao({ filtros }: { filtros: FiltrosFluxo }) {
   const qT2 = useMetrica('T2', filtros)
@@ -72,34 +72,26 @@ export default function TaticoPage() {
             cartoes={['t2', 't1', 't5']}
             id="publicado"
             titulo="Estamos cumprindo o que publicamos?"
-          >
-            <CartaoT2 filtros={filtros} />
-            <CartaoT1 filtros={filtros} />
-            <CartaoT5 filtros={filtros} />
-          </SecaoPainel>
+            {...pelo(filtros)}
+          />
           <SecaoPainel
             cartoes={['t4', 't3']}
             id="fila"
             titulo="O que entra, e o que sai da fila para isso caber?"
-          >
-            <CartaoT4 filtros={filtros} />
-            <CartaoT3 filtros={filtros} />
-          </SecaoPainel>
+            {...pelo(filtros)}
+          />
           <SecaoPainel
             cartoes={['t9', 't7']}
             id="projetos"
             titulo="Os projetos estão avançando de verdade?"
-          >
-            <CartaoT9 filtros={filtros} />
-            <CartaoT7 filtros={filtros} />
-          </SecaoPainel>
+            {...pelo(filtros)}
+          />
           <SecaoPainel
             cartoes={['ei-fl2']}
             id="espera-invisivel"
             titulo="Quanto do tempo do solicitante fica fora da nossa gestão?"
-          >
-            <CartaoEIFL2 filtros={filtros} />
-          </SecaoPainel>
+            {...pelo(filtros)}
+          />
           <MaisMetricas fonte="BusinessMap" renderizar={(id) => cartaoDeFluxo(id, filtros)} />
         </>
       )}

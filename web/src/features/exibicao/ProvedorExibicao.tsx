@@ -34,6 +34,14 @@ export function useExibicao(): ExibicaoValor {
   return v
 }
 
+/**
+ * Como `useExibicao`, mas sem provedor vale o padrão (tudo habilitado, lugar do catálogo): telas que ainda não
+ * esperam o provedor continuam como hoje.
+ */
+export function useExibicaoOuPadrao(): ExibicaoValor {
+  return useContext(Ctx) ?? { estado: 'resolvida', marcacao: MARCACAO_PADRAO }
+}
+
 export interface LugarDoPainel {
   resolvida: boolean
   marcacao: MarcacaoExibicao
@@ -44,7 +52,15 @@ export interface LugarDoPainel {
 }
 
 export function useLugar(painel: PainelComCartoes): LugarDoPainel {
-  const { estado, marcacao } = useExibicao()
+  return useLugarDe(painel, useExibicao())
+}
+
+/** `useLugar` tolerante: sem provedor, o padrão. */
+export function useLugarOuPadrao(painel: PainelComCartoes): LugarDoPainel {
+  return useLugarDe(painel, useExibicaoOuPadrao())
+}
+
+function useLugarDe(painel: PainelComCartoes, { estado, marcacao }: ExibicaoValor): LugarDoPainel {
   return useMemo(
     () => ({
       resolvida: estado === 'resolvida',

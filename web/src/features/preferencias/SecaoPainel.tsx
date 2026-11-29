@@ -1,4 +1,6 @@
-import { useRef, type ReactNode } from 'react'
+import { useRef, type ComponentType, type ReactNode } from 'react'
+import type { FiltrosFluxo, PainelComCartoes } from '@metricas-dspd/contratos'
+import { useLugarOuPadrao } from '@/features/exibicao'
 import { Botao } from '@/components/ui/Botao'
 import { Secao } from '@/components/ui/Secao'
 import { usePreferenciasPainel } from '@/components/ui/PreferenciasPainel'
@@ -8,7 +10,53 @@ import { useGradeSemVazios } from '@/components/ui/useGradeSemVazios'
  * `Secao` que conhece o recorte: com todos os cartões dela ocultos mostra a orientação para voltar;
  * com o painel inteiro oculto some (o estado vazio é do painel). Sem `titulo`, é só o grupo de cartões.
  */
-export function SecaoPainel({
+export function SecaoPainel(props: PropsSecaoPainel) {
+  const { registro, ...resto } = props
+  if (registro) return <SecaoPeloRegistro {...resto} registro={registro} />
+  return <SecaoBase {...resto} />
+}
+
+export interface PropsSecaoPainel {
+  cartoes: readonly string[]
+  titulo?: string
+  pergunta?: string
+  id?: string
+  /** F3 do 122: com `registro`, `painel` e `filtros`, a seção monta os cartões pelo registro (lugar e habilitada). */
+  registro?: Readonly<Record<string, ComponentType<{ filtros: FiltrosFluxo }>>>
+  painel?: PainelComCartoes
+  filtros?: FiltrosFluxo
+  children?: ReactNode
+}
+
+/**
+ * Monta pelo registro do painel só o que o `lugarEfetivo` põe no painel e a `habilitadaEfetiva` deixa vir (P1 do 122):
+ * a desabilitada não é montada (nenhuma consulta à fonte). Exportações, Resumo e Pede atenção não passam por aqui (P2).
+ * Enquanto a marcação não resolve (sem cópia local, até o prazo), nada é montado, para não consultar o que pode estar desabilitado.
+ */
+function SecaoPeloRegistro({
+  registro,
+  painel,
+  filtros,
+  cartoes,
+  ...resto
+}: Omit<PropsSecaoPainel, 'registro'> & { registro: NonNullable<PropsSecaoPainel['registro']> }) {
+  const l = useLugarOuPadrao(painel ?? 'tatico')
+  if (!painel || !filtros) throw new Error('SecaoPainel com registro exige painel e filtros')
+  if (!l.resolvida) return null
+  const ids = cartoes.filter((id) => registro[id] && l.lugar(id) === 'painel' && l.habilitada(id))
+  if (ids.length === 0) return null
+  const montados = ids.flatMap((id) => {
+    const Cartao = registro[id]
+    return Cartao ? [<Cartao key={id} filtros={filtros} />] : []
+  })
+  return (
+    <SecaoBase cartoes={ids} {...resto}>
+      {montados}
+    </SecaoBase>
+  )
+}
+
+function SecaoBase({
   cartoes,
   titulo,
   children,
@@ -18,7 +66,7 @@ export function SecaoPainel({
   titulo?: string
   pergunta?: string
   id?: string
-  children: ReactNode
+  children?: ReactNode
 }) {
   const p = usePreferenciasPainel()
   const grade = useRef<HTMLDivElement>(null)
