@@ -31,10 +31,18 @@ const statusDe = (c: Classe) =>
 
 const ETAPAS = ['Fila', 'Espera', 'Execução', 'Homologação'] as const
 
+// K-949 (UX 121-k949): o complemento "sem ciclo medido" some quando 0 ou nulo; maior que 0, vira frase própria.
+export const fraseSemCiclo = (n: number): string =>
+  n === 1
+    ? '1 entrega ficou de fora porque não tem ciclo medido.'
+    : `${fmtInteiro(n)} entregas ficaram de fora porque não têm ciclo medido.`
+
 export function CartaoT2({ filtros }: { filtros: FiltrosFluxo }) {
   const q = useMetricaDoCartao('T2', filtros)
   const d = q.dados
   const classes = d?.classes ?? []
+  const semCiclo = d?.base.complemento?.n ?? 0
+  const { complemento: _fora, ...baseSemComplemento } = d?.base ?? {}
   // Decisão 11a: o valor aparece a partir de 1 item, com o selo de amostra pequena; quem manda o valor é o servidor.
   const publicadas = classes.flatMap((c) => {
     const t = valorDe(c)
@@ -51,6 +59,7 @@ export function CartaoT2({ filtros }: { filtros: FiltrosFluxo }) {
   return (
     <CartaoMetrica
       {...propsCartao('T2', q, NOTAS_TATICO.T2)}
+      {...(d ? { base: baseSemComplemento as typeof d.base } : {})}
       {...(d && publicadas.length === 0 ? { baseVariante: 'insuficiente' as const } : {})}
       {...(leitura ? { leitura } : {})}
       {...(d ? { janelaPercentis: d.janelaPercentis, periodo: filtros.periodo } : {})}
@@ -120,6 +129,7 @@ export function CartaoT2({ filtros }: { filtros: FiltrosFluxo }) {
               )
             })}
           </ul>
+          {semCiclo > 0 && <p className="text-sm text-texto-2">{fraseSemCiclo(semCiclo)}</p>}
           <SemPrioridade {...d.semPrioridade} universo="entregues" codigo="T2" />
           {comSle.length > 0 && (
             <MapaCalor
