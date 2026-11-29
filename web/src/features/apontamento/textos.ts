@@ -108,6 +108,14 @@ export const FAIXAS: Record<FaixaDiario, string> = {
   'mais-de-8h': 'mais de 8 h',
 }
 
+/** K-627 F1 (SG-7): aviso de finalidade, fixo e sempre visível; "meta" só aparece negada (decisão de UX, E1.543). */
+export const AVISO_FINALIDADE_DIARIO =
+  'Estas horas são o registro do apontamento, para a gestão: não são ponto, meta nem avaliação, e não comparam pessoas.'
+
+/** K-627 F1 (SG-7, F-1, D-1 a): a legenda separa o corte da faixa da jornada e diz que a escala não julga. */
+export const NOTA_FAIXA_JORNADA =
+  'Quanto mais intensa a cor, mais horas apontadas; a cor não indica bom nem ruim. Os cortes de 4 h e 8 h só separam as faixas de cor; não são a jornada.'
+
 export const ANOMALIA = {
   marca: 'Possível erro de apontamento',
   filtro: 'Ocultar possíveis erros',
@@ -305,7 +313,7 @@ export const CARTOES = {
   diario: {
     pergunta: 'Como as horas se distribuem pelos dias, por pessoa?',
     comoLer:
-      "Cada célula é o total apontado por uma pessoa em um dia, em faixas fixas: até 4 h, de 4 a 8 h e mais de 8 h. As faixas não mudam com a carga, então a mesma cor sempre significa a mesma faixa. Cinza neutro é fim de semana ou feriado; célula vazia com borda é dia útil sem apontamento. 'Possível erro de apontamento' marca dias acima do limite. O Setor e a Equipe escolhidos na barra recortam este mapa; os demais filtros e o período da barra não o afetam, e a janela dele é a escolhida aqui. O dia atípico é decidido sobre o dia inteiro da pessoa, em qualquer setor ou equipe.",
+      "Serve para a gestão do apontamento: ver os dias em que o registro das horas ficou em falta ou fora do padrão. Não é ponto, meta nem avaliação, e não compara pessoas. Cada célula é o total apontado por uma pessoa em um dia, em faixas fixas: até 4 h, de 4 a 8 h e mais de 8 h. Esses cortes só separam as faixas de cor; não são a jornada de trabalho nem um limite de dia completo. A escala tem uma cor só: quanto mais escura, mais horas apontadas, sem leitura de bom ou ruim. As faixas não mudam com a carga, então a mesma cor sempre significa a mesma faixa. Cinza neutro é fim de semana ou feriado; célula vazia com borda é dia útil sem apontamento. 'Possível erro de apontamento' marca dias acima do limite. O Setor e a Equipe escolhidos na barra recortam este mapa; os demais filtros e o período da barra não o afetam, e a janela dele é a escolhida aqui. O dia atípico é decidido sobre o dia inteiro da pessoa, em qualquer setor ou equipe.",
     criterio: 'Faixas fixas; limite de possível erro configurável no servidor.',
   },
 } satisfies Record<string, TextosCartao>

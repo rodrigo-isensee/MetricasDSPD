@@ -11,6 +11,8 @@ import {
   CARTOES,
   DIARIO_VAZIO,
   FAIXAS,
+  AVISO_FINALIDADE_DIARIO,
+  NOTA_FAIXA_JORNADA,
   NOTA_MAPA_EQUIPE,
   NOTA_MAPA_PROJETO,
 } from '../textos'
@@ -79,7 +81,7 @@ function LegendaMapa({ limite }: { limite: number }) {
         Apontamento em fim de semana ou feriado
       </li>
       <li className="inline-flex items-center gap-1.5">
-        <Icone nome="alerta" className="size-4 text-atencao" />
+        <Icone nome="alerta" className="size-4 text-texto-2" />
         {ANOMALIA.marca} (mais de {fmtNumero(limite / 3600, 0)} h no dia)
       </li>
     </ul>
@@ -320,6 +322,16 @@ function Diario({ r }: { r: RespostaApontamento }) {
       </p>
       {linhas.length > 0 && <NotaNomesOcultos r={r} />}
       {linhas.length > 0 && <AvisoOrdemEscolhida />}
+      {linhas.length > 0 && (
+        <>
+          <p className="text-sm" data-testid="aviso-finalidade-diario">
+            {AVISO_FINALIDADE_DIARIO}
+          </p>
+          <p className="text-xs text-texto-2" data-testid="nota-faixa-jornada">
+            {NOTA_FAIXA_JORNADA}
+          </p>
+        </>
+      )}
       {linhas.length === 0 ? (
         <div className="flex flex-col items-start gap-2 text-sm" data-testid="diario-sem-pessoas">
           <p>
