@@ -10,6 +10,7 @@
 | [`metricas.md`](metricas.md) | detalhe das rotas de métrica, filtros, referência e cache |
 | [`apontamento.md`](apontamento.md) | aba Apontamento (`GET /api/apontamento`) |
 | [`regularidade-apontamento.md`](regularidade-apontamento.md) | tela Regularidade do apontamento (`GET /api/apontamento/regularidade`, pedido 113) |
+| [`capacidade.md`](capacidade.md) | aba Capacidade do Tático, contrato `capacidade` v1 (pedido 119, L8; a rota é do L9) |
 | [`exibicao.md`](exibicao.md) | marcação de exibição (`GET /api/v1/exibicao`, pedidos 117 e 122) |
 | [`fontes.md`](fontes.md) | estado de coleta, histórico de coletas, critérios e webhook |
 
