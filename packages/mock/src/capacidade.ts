@@ -292,6 +292,8 @@ export function gerarCapacidadeMock(config: Pick<ConfigMock, 'hoje'>): RespostaC
   // governança x finalidade (G5): projeto só nas 4 finalidades, categoria própria nas demais, o total é o da distribuição
   const governanca = {
     colunaUnidesk: { semDado: true as const },
+    // horas das finalidades fora de projeto: soma de total - projetoPpm nas 4 finalidades (G11 = A)
+    semProjetoSegundos: soma(PROJETO_PPM.map((p, i) => (SEGUNDOS.mes[i] as number) - p)),
     linhas: CATEGORIAS.map((categoria, i) => {
       const segundos = SEGUNDOS.mes[i] as number
       if (categoria === 'nao-classificado')

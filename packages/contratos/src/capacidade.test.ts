@@ -14,6 +14,7 @@ import {
   totaisPessoaCapacidadeSchema,
   type RespostaCapacidade,
 } from '.'
+import { respostaCapacidadeLeitura } from './validacao'
 
 const tot = (
   nominal: number,
@@ -151,6 +152,7 @@ function exemplo(): RespostaCapacidade {
         grupos: grupos(),
         governanca: {
           colunaUnidesk: { semDado: true },
+          semProjetoSegundos: 170000,
           linhas: [
             {
               categoria: 'saude-tecnologica',
@@ -1164,5 +1166,74 @@ describe('contrato capacidade v1 (K-919 BK2a): Sustentação sem horas do Busine
 
   it('K2: as outras linhas do Placar seguem livres (pct numérico e indicadores)', () => {
     expect(quebra((r) => (r.businessmap.placar.linhas[0]!.pct = 30))).toBe(true)
+  })
+})
+
+describe('contrato capacidade v1 (119 CT-031): semProjetoSegundos e leitura tolerante', () => {
+  const sem = (mexer: (r: RespostaCapacidade) => void, schema: z.ZodType): boolean => {
+    const r = clone(exemplo())
+    mexer(r)
+    return schema.safeParse(r).success
+  }
+
+  it('GV-0a: governanca sem semProjetoSegundos, ou com valor fora de segundos, é recusada', () => {
+    expect(sem(() => {}, respostaCapacidadeSchema)).toBe(true)
+    expect(
+      sem((r) => {
+        delete (r.businessmap.investimento.governanca as Obj).semProjetoSegundos
+      }, respostaCapacidadeSchema),
+    ).toBe(false)
+    expect(
+      sem((r) => {
+        r.businessmap.investimento.governanca!.semProjetoSegundos = -1
+      }, respostaCapacidadeSchema),
+    ).toBe(false)
+    expect(
+      sem((r) => {
+        r.businessmap.investimento.governanca!.semProjetoSegundos = 1.5
+      }, respostaCapacidadeSchema),
+    ).toBe(false)
+  })
+
+  it('GV-0a: a resposta sem governanca continua válida (o campo é opcional, nenhum servidor a emite ainda)', () => {
+    expect(
+      sem((r) => {
+        delete r.businessmap.investimento.governanca
+      }, respostaCapacidadeSchema),
+    ).toBe(true)
+  })
+
+  it('B-LT: a leitura ignora chave nova em objeto fechado e a estrita a recusa', () => {
+    const mexer = (r: RespostaCapacidade): void => {
+      ;(r.businessmap.investimento.governanca as Obj).provaReal = 1
+      ;(r.businessmap.investimento as Obj).campoNovo = 'x'
+    }
+    expect(sem(mexer, respostaCapacidadeSchema)).toBe(false)
+    expect(sem(mexer, respostaCapacidadeLeitura)).toBe(true)
+    const r = clone(exemplo())
+    mexer(r)
+    const lida = respostaCapacidadeLeitura.parse(r)
+    expect('campoNovo' in lida.businessmap.investimento).toBe(false)
+    expect('provaReal' in (lida.businessmap.investimento.governanca as Obj)).toBe(false)
+  })
+
+  it('B-LT: a leitura mantém o superRefine e os checks da resposta', () => {
+    expect(
+      sem((r) => {
+        r.businessmap.investimento.governanca!.linhas.push(
+          r.businessmap.investimento.governanca!.linhas[0]!,
+        )
+      }, respostaCapacidadeLeitura),
+    ).toBe(false)
+    expect(
+      sem((r) => {
+        r.businessmap.investimento.grupos!.pop()
+      }, respostaCapacidadeLeitura),
+    ).toBe(false)
+    expect(
+      sem((r) => {
+        delete (r.businessmap.investimento.governanca as Obj).semProjetoSegundos
+      }, respostaCapacidadeLeitura),
+    ).toBe(false)
   })
 })
