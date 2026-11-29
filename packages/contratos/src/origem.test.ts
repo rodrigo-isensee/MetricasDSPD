@@ -34,6 +34,10 @@ import {
   notaCartaoIdSchema,
   notaMotivosIdSchema,
   origemDaMetrica,
+  O26_DATA_DADO_REAL,
+  O26_INICIO_HISTORICO_PASSAGENS,
+  O26_INICIO_HISTORICO_PASSAGENS_ISO,
+  O26_VIRADA_ISO,
   TEXTO_NOTA_CARTAO,
 } from './origem'
 import {
@@ -164,6 +168,28 @@ describe('origemDaMetrica (H-13)', () => {
     expect(motivoSemDadoReal('O26')).not.toMatch(/respons[aá]ve|pessoa|quem |agente/i)
     expect(MOTIVO_O26_HISTORICO_PASSAGENS).toBe(MOTIVO_O26_HISTORICO_RESPONSAVEIS)
     expect(corpoSemDadoReal('O26').motivo).toBe(MOTIVO_O26_HISTORICO_RESPONSAVEIS)
+  })
+
+  it('K-549 F1e: constante única do início (ISO com fuso); virada = início + 84 dias; motivo derivado', () => {
+    expect(O26_INICIO_HISTORICO_PASSAGENS_ISO).toBe('2026-11-09T00:00:00-03:00')
+    expect(O26_VIRADA_ISO).toBe('2027-02-01T03:00:00.000Z')
+    expect(O26_INICIO_HISTORICO_PASSAGENS).toBe('09/11/2026')
+    expect(O26_DATA_DADO_REAL).toBe('01/02/2027')
+    expect(motivoSemDadoReal('O26')).toContain(`desde ${O26_INICIO_HISTORICO_PASSAGENS}`)
+    expect(motivoSemDadoReal('O26')).toContain(`a partir de ${O26_DATA_DADO_REAL}`)
+  })
+
+  it('K-549 F1e: origemDaMetrica do O26 com o corte injetado vira na data (corte 31/01 sem dado, 01/02 real)', () => {
+    expect(origemDaMetrica('O26', '2027-01-31')).toBe('sem-dado')
+    expect(origemDaMetrica('O26', '2027-02-01')).toBe('real')
+    expect(origemDaMetrica('O26', '2027-01-31T23:59:59-03:00')).toBe('sem-dado')
+    expect(origemDaMetrica('O26', '2027-02-01T00:00:00-03:00')).toBe('real')
+    expect(origemDaMetrica('O26', new Date('2027-02-01T02:59:59.999Z'))).toBe('sem-dado')
+    expect(origemDaMetrica('O26', new Date('2027-02-01T03:00:00.000Z'))).toBe('real')
+    expect(origemDaMetrica('O26', 'lixo')).toBe('sem-dado')
+    // o corte só vale para o O26; as demais seguem o mapa
+    expect(origemDaMetrica('O1', '2020-01-01')).toBe('real')
+    expect(origemDaMetrica('T5', '2030-01-01')).toBe('sem-dado')
   })
 
   it('E1, E9 e EI_FL3 são reais, sem motivo de mock (110, L3); a Visão geral é real (110 E2.321)', () => {
