@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest'
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { SCHEMAS_RESULTADO } from '@metricas-dspd/contratos/validacao'
+import { marcacoesNoPeriodo } from '../core/criterios'
 import { CALENDARIO_PADRAO, diaDeIso, isoDeDia } from '../core/calendario'
 import { calcularT1, calcularT2, calcularT4 } from './index'
 import { criarContextoBM } from './indice'
@@ -70,14 +71,24 @@ describe('K-694: base.complemento do T1, T2 e T4', () => {
     expect(SCHEMAS_RESULTADO.T2.safeParse(r).success).toBe(true)
   })
 
-  it('T4: base conta eventos; complemento conta cartões com prioridade e fecha com o total de cartões', () => {
-    // 10 chegam e saem na janela (2 eventos cada), 4 só chegam (1 evento), 3 sem prioridade.
+  it('T4: base conta os concluídos (P-115-2); complemento conta cartões com prioridade e fecha com o total de cartões', () => {
+    // 10 chegam e saem na janela (10 concluídos), 4 só chegam (0 concluídos), 3 sem prioridade.
     const especs = [...entregues(10, 'Crítica'), ...soChegadas(4, 'Alta'), ...entregues(3, null)]
     const r = calcularT4(ctxDe(especs), F)
-    expect(r.base.unidade).toBe('chegadas e entregas')
-    expect(r.base.n).toBe(10 * 2 + 4)
+    expect(r.base.unidade).toBe('itens concluídos')
+    expect(r.base.n).toBe(10)
     expect(r.base.complemento).toEqual({ n: 14, unidade: 'cartões com prioridade' })
     expect((r.base.complemento?.n ?? 0) + r.semPrioridade.n).toBe(r.semPrioridade.total)
     expect(SCHEMAS_RESULTADO.T4.safeParse(r).success).toBe(true)
+  })
+
+  it('T4 P-115-2: Baixa com 8 concluídos e 14 chegadas é insuficiente; base soma o n; critério marcado', () => {
+    const r = calcularT4(ctxDe([...entregues(8, 'Baixa'), ...soChegadas(6, 'Baixa')]), F)
+    const baixa = r.classes.find((c) => c.classe === 'Baixa')!
+    expect(baixa.n).toBe(8)
+    expect(baixa.estatistica.status).toBe('insuficiente')
+    expect(r.base.n).toBe(r.classes.reduce((s, c) => s + c.n, 0))
+    const marcas = marcacoesNoPeriodo('T4', { inicio: '2026-11-01', fim: '2026-12-06' }, [])
+    expect(marcas.map((m) => m.id)).toContain('criterio-2026-11-28-t4-minimo-de-itens')
   })
 })

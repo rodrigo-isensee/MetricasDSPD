@@ -30,13 +30,12 @@ describe('K-694 com a base do mock', () => {
       expect(SCHEMAS_RESULTADO[s].safeParse(r).success).toBe(true)
   })
 
-  it('T4: complemento + sem prioridade = total de cartões; base de eventos >= cartões com prioridade e <= o dobro', () => {
+  it('T4: complemento + sem prioridade = total de cartões; base de concluídos <= cartões com prioridade', () => {
     const r = calcularT4(ctx, todos)
     const c = r.base.complemento?.n ?? -1
     expect(c).toBeGreaterThan(100)
     expect(c + r.semPrioridade.n).toBe(r.semPrioridade.total)
-    expect(r.base.n).toBeGreaterThanOrEqual(c)
-    expect(r.base.n).toBeLessThanOrEqual(2 * c)
+    expect(r.base.n).toBeLessThanOrEqual(c)
     expect(SCHEMAS_RESULTADO.T4.safeParse(r).success).toBe(true)
   })
 })

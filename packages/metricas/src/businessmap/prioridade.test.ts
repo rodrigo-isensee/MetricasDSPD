@@ -31,15 +31,6 @@ const entregues = (n: number, prioridade: Nivel): EspecCard[] =>
       trilha: trilhaSimples(em(k0, '08:00'), em(k0, '09:00'), em(k0, '10:00'), em(k0 + 2, '16:00')),
     }
   })
-/** `n` stories que só chegaram (sem entrega). */
-const chegadas = (n: number, prioridade: Nivel): EspecCard[] =>
-  Array.from({ length: n }, (_, i) => ({
-    id: `C${seq++}`,
-    prioridade,
-    criado: em(i % 8, '08:00'),
-    trilha: [['Aguardando priorização', em(i % 8, '08:00')]] as [string, string][],
-  }))
-
 /** 19 Crítica, 20 Alta, 20 Média, 19 Baixa e 7 sem prioridade. */
 const mistura = (fabrica: (n: number, p: Nivel) => EspecCard[]): EspecCard[] => [
   ...fabrica(19, 'Crítica'),
@@ -91,7 +82,7 @@ describe('E7.100: separação pela prioridade nativa do BusinessMap', () => {
   })
 
   it('T4: uma linha por nível, nenhuma agregada; fronteira 19 e 20; sem prioridade contada', () => {
-    const r = calcularT4(ctxDe(mistura(chegadas)), F)
+    const r = calcularT4(ctxDe(mistura(entregues)), F)
     expect(r.classes.map((c) => c.classe)).toEqual([...NIVEIS_PRIORIDADE_BM])
     const c = porNivel(r.classes)
     expect([c.Crítica!.n, c.Alta!.n, c.Média!.n, c.Baixa!.n]).toEqual([19, 20, 20, 19])

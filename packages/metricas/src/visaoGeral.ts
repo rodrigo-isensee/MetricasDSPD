@@ -246,7 +246,7 @@ export function calcularVisaoGeral(
       codigo: 'T4',
       valor: t4Fora,
       de: t4Ok.length,
-      base: { n: t4.base.n, unidade: 'chegadas e entregas' },
+      base: { n: t4.base.n, unidade: t4.base.unidade },
       status: grupoStatus(t4Ok.length, t4Fora),
       amostra: null,
     },

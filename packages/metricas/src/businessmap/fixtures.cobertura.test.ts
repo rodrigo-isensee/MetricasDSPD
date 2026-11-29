@@ -365,8 +365,8 @@ describe('T1, T2, T3, T4, T5, E1: divisões por zero e dados ausentes', () => {
     )
     const r = calcularT4(ctxDe(base), { ...F, periodo: { tipo: '12s' } })
     const padrao = r.classes.find((c) => c.classe === 'Média')
-    expect(padrao?.estatistica.status).toBe('ok')
-    if (padrao?.estatistica.status === 'ok') expect(padrao.estatistica.valor.razao).toBeNull()
+    // P-115-2: o mínimo conta concluídos; só chegadas (n = 0) não publica razão.
+    expect(padrao?.estatistica.status).toBe('insuficiente')
     const curto = calcularT4(ctxDe(base), {
       ...F,
       periodo: { tipo: 'custom', de: '2026-10-05', ate: '2026-10-09' },
