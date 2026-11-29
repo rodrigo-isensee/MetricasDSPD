@@ -70,7 +70,28 @@ describe('K-693 e K-694: frase pela média, razão 1,00 e base do T4', () => {
       '1,00 (chega um pouco mais do que sai)',
     )
     const faixaSem = within(el).getByTestId('sem-prioridade-T4')
-    expect(faixaSem).toHaveTextContent('conta 2 vezes')
+    expect(faixaSem).toHaveTextContent(
+      'A base conta os itens concluídos no período; as chegadas seguem na tabela e na razão, mas não entram no número da base.',
+    )
     expect(faixaSem).not.toHaveTextContent('A chegada total é maior')
+  })
+})
+
+describe('K-948: a razão sempre com duas casas', () => {
+  it.each([
+    [1, 'estavel', '1,00'],
+    [1.5, 'diminui', '1,50'],
+    [0.85, 'diminui', '0,85'],
+  ])('razão %s (%s) aparece como %s', async (razao, situacao, esperado) => {
+    const d = dto(2, 2)
+    const e = d.classes[0]!.estatistica
+    e.valor.razao = razao
+    e.valor.situacaoFila = situacao as never
+    renderizarApp('/tatico', new FonteFixa({ T4: d }))
+    const el = await screen.findByTestId('metrica-T4')
+    const linha = within(within(el).getByTestId('tabela-T4-classes')).getByRole('row', {
+      name: /^Média/,
+    })
+    expect(within(linha).getAllByRole('cell')[2]).toHaveTextContent(esperado)
   })
 })
