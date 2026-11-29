@@ -167,7 +167,7 @@ describe('T4: demanda x capacidade', () => {
     expect(leitura).not.toHaveTextContent('cresce')
     const tabela = within(el).getByTestId('tabela-T4-classes')
     const linha = within(tabela).getByRole('row', { name: /^Média/ })
-    expect(linha).toHaveTextContent('A fila fica estável: chegam tantos itens quanto saem')
+    expect(linha).toHaveTextContent('Não zera: a fila está estável')
     expect(linha).not.toHaveTextContent('cresce')
   })
 
@@ -204,6 +204,34 @@ describe('T4: demanda x capacidade', () => {
     })
     const el = await pronto('T4')
     expect(within(el).getByTestId('leitura-T4')).toHaveTextContent('A fila cresce')
+    const linha = within(within(el).getByTestId('tabela-T4-classes')).getByRole('row', {
+      name: /^Média/,
+    })
+    expect(linha).toHaveTextContent('Não zera: a fila cresce')
+  })
+
+  it('K-922: fixture 251 chegadas x 250 entregas cresce, mesmo com razão arredondada 1,00', async () => {
+    renderizarCartao(<CartaoT4 filtros={FILTROS_FLUXO} />, {
+      fonte: comClasse(
+        (c) =>
+          (c.estatistica = ok({
+            situacaoFila: 'cresce',
+            semanasParaZerar: null,
+            razao: 251 / 250,
+            chegada: { mediana: 251, media: 251 },
+            vazao: { mediana: 250, media: 250 },
+          })),
+      ),
+    })
+    const el = await pronto('T4')
+    const leitura = within(el).getByTestId('leitura-T4')
+    expect(leitura).toHaveTextContent('A fila cresce: chegam mais itens do que saem.')
+    expect(leitura).not.toHaveTextContent('estável')
+    const linha = within(within(el).getByTestId('tabela-T4-classes')).getByRole('row', {
+      name: /^Média/,
+    })
+    expect(linha).toHaveTextContent('1,00 (chega um pouco mais do que sai)')
+    expect(linha).toHaveTextContent('Não zera: a fila cresce')
   })
 
   it('prioridade com amostra insuficiente: leitura "n de 20" e bloco de amostra insuficiente', async () => {
