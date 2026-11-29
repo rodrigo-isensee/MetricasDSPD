@@ -28,8 +28,8 @@ function realDoMaisProximo(caminho: string): string {
     try {
       return resto.length === 0 ? realpathSync(atual) : join(realpathSync(atual), ...resto.reverse());
     } catch (e) {
-      if (codigoFs(e) !== 'ENOENT') throw new Error(`diretório da saída bruta inacessível (${codigoFs(e)})`);
-      if (existeSemSeguir(atual)) throw new Error('diretório da saída bruta com link simbólico quebrado recusado');
+      if (codigoFs(e) !== 'ENOENT') throw new Error(`diretório da saída bruta inacessível (${codigoFs(e)})`, { cause: e });
+      if (existeSemSeguir(atual)) throw new Error('diretório da saída bruta com link simbólico quebrado recusado', { cause: e });
       resto.push(basename(atual));
       atual = dirname(atual);
     }
@@ -68,7 +68,7 @@ async function prepararSaida(dir: string): Promise<void> {
     }
   } catch (e) {
     if ((e as Error).message.startsWith('diretório')) throw e;
-    throw new Error(`não foi possível preparar o diretório da saída bruta (${codigoFs(e)})`);
+    throw new Error(`não foi possível preparar o diretório da saída bruta (${codigoFs(e)})`, { cause: e });
   }
 }
 

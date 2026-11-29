@@ -135,7 +135,7 @@ export function criarCliente(cfg: ConfigDiagnostico, deps: DepsCliente = {}) {
     const alvo = caminho + consulta;
     let falhas = 0;
     let esperas = 0;
-    let limite429 = false;
+    let limite429: boolean;
     for (;;) {
       await espacar();
       let falha: { tipo: 'indisponivel' | 'tempo-esgotado'; detalhe: string };
