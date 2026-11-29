@@ -5,15 +5,16 @@ import {
   type VersaoCriterioApontamento,
 } from './criterios.js'
 
-describe('versões da família capacidade (119 L1: P6, P7, P8)', () => {
+describe('versões da família capacidade (119 L1: P6, P7, P8; K-920: cobertura)', () => {
   const capacidade: readonly VersaoCriterioApontamento[] = VERSOES_DA_CAPACIDADE
 
-  it('são cinco, uma por regra (lista do RH, horas extras, ausência, limiares do Placar, custo)', () => {
+  it('são seis, uma por regra (lista do RH, horas extras, ausência, limiares do Placar, cobertura, custo)', () => {
     expect(capacidade.map((v) => v.id).sort()).toEqual([
       'criterio-2026-11-28-capacidade-ausencia',
       'criterio-2026-11-28-capacidade-horas-extras',
       'criterio-2026-11-28-capacidade-lista-do-rh',
       'criterio-2026-11-28-placar-limiares-v1',
+      'criterio-2026-11-29-capacidade-cobertura',
       'criterio-2026-11-29-capacidade-custo-reais',
     ])
   })

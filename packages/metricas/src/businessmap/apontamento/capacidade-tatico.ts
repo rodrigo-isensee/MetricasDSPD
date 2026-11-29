@@ -9,12 +9,16 @@
  * - disponível = nominal - ausências; disponibilidade e indisponibilidade em % do nominal.
  * Dia fora da vigência no RH: nominal, extras e ausência 0 (as horas, se houver, ficam só em `apontadas`).
  * O total do time é a soma dos totais das pessoas, com os percentuais refeitos sobre as somas.
- * Cobertura (Q-C): apontadas sobre nominal, o espelho da ausência. O teto diário das apontadas é parâmetro e não
- * tem padrão (pergunta aberta ao dono): sem ele, a hora extra entra inteira e a cobertura pode passar de 100%.
+ * Cobertura (K-920, decisões 4, complemento e 4b): só dia útil ativo no RH conta, com teto diário de 8 h 48 (padrão da
+ * versão datada, parâmetro), de 0 a 100%. Sábado, domingo e feriado: hora inteira como extra e fora da cobertura. Dia
+ * fora da lista do RH: apontada sem extra nem cobertura; `apontadasForaDoRh` leva a quantidade ao aviso da tela.
  */
 import type { PessoaRef } from '@metricas-dspd/contratos'
 import { diaDeIso, ehDiaUtil, isoDeDia, type Calendario } from '../../core/calendario'
-import { PARAMETROS_CAPACIDADE_APONTAMENTO } from '../../core/criterios'
+import {
+  PARAMETROS_CAPACIDADE_APONTAMENTO,
+  PARAMETROS_COBERTURA_APONTAMENTO,
+} from '../../core/criterios'
 import { amostraPequena } from '../../core/estatistica'
 import type { DiaRegularidade } from './regularidade'
 
@@ -33,7 +37,7 @@ export interface PessoaCapacidadeEntrada {
 
 export interface ParametrosCapacidadeTatico {
   jornadaSegundos: number
-  /** Teto diário das apontadas só na cobertura; `null` = sem teto. Sem padrão decidido pelo dono. */
+  /** Teto diário das apontadas só na cobertura; `null` = sem teto. Padrão: 8 h 48 (decisão 4, versão datada). */
   tetoApontadasPorDiaSegundos: number | null
 }
 
@@ -63,9 +67,11 @@ export interface TotaisCapacidade {
   /** disponível sobre nominal, em %; `null` com nominal 0. */
   disponibilidadePct: number | null
   indisponibilidadePct: number | null
-  /** Q-C: apontadas (com o teto diário, se houver) sobre nominal, em %; `null` com nominal 0. */
+  /** Decisão 4: apontadas de dia útil ativo (com o teto diário) sobre nominal, em %; `null` com nominal 0. */
   coberturaPct: number | null
   apontadasParaCobertura: number
+  /** Decisão 4b: segundos apontados em dia fora da lista do RH (sem extra nem cobertura), para o aviso da tela. */
+  apontadasForaDoRh: number
   /** Dias úteis nominais na soma (n da regra de amostra pequena, 1 a 19 sai com o aviso). */
   diasNominais: number
   amostraPequena: boolean
@@ -94,6 +100,7 @@ interface Somas {
   extras: number
   ausencia: number
   apontadasParaCobertura: number
+  apontadasForaDoRh: number
   diasNominais: number
 }
 
@@ -115,6 +122,7 @@ const somar = (a: Somas, b: Somas): Somas => ({
   extras: a.extras + b.extras,
   ausencia: a.ausencia + b.ausencia,
   apontadasParaCobertura: a.apontadasParaCobertura + b.apontadasParaCobertura,
+  apontadasForaDoRh: a.apontadasForaDoRh + b.apontadasForaDoRh,
   diasNominais: a.diasNominais + b.diasNominais,
 })
 
@@ -124,12 +132,16 @@ const ZERO: Somas = {
   extras: 0,
   ausencia: 0,
   apontadasParaCobertura: 0,
+  apontadasForaDoRh: 0,
   diasNominais: 0,
 }
 
 export function calcularCapacidadeTatico(e: EntradaCapacidadeTatico): ResultadoCapacidadeTatico {
   const jornada = e.parametros?.jornadaSegundos ?? PARAMETROS_CAPACIDADE_APONTAMENTO.jornadaSegundos
-  const teto = e.parametros?.tetoApontadasPorDiaSegundos ?? null
+  const teto =
+    e.parametros?.tetoApontadasPorDiaSegundos === undefined
+      ? PARAMETROS_COBERTURA_APONTAMENTO.tetoApontadasPorDiaSegundos
+      : e.parametros.tetoApontadasPorDiaSegundos
   const ini = diaDeIso(e.periodo.de)
   const fim = diaDeIso(e.periodo.ate)
   const porPessoa: CapacidadePessoaDia[] = []
@@ -154,7 +166,9 @@ export function calcularCapacidadeTatico(e: EntradaCapacidadeTatico): ResultadoC
         apontadas,
         extras,
         ausencia,
-        apontadasParaCobertura: ativo ? (teto === null ? apontadas : Math.min(apontadas, teto)) : 0,
+        apontadasParaCobertura:
+          ativo && util ? (teto === null ? apontadas : Math.min(apontadas, teto)) : 0,
+        apontadasForaDoRh: ativo ? 0 : apontadas,
         diasNominais: nominal > 0 ? 1 : 0,
       })
     }
