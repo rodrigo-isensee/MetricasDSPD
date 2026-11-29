@@ -1,5 +1,5 @@
 import { useRef, type ComponentType, type ReactNode } from 'react'
-import type { FiltrosFluxo, PainelComCartoes } from '@metricas-dspd/contratos'
+import type { FiltrosFluxo, FiltrosSustentacao, PainelComCartoes } from '@metricas-dspd/contratos'
 import { useLugarOuPadrao } from '@/features/exibicao'
 import { Botao } from '@/components/ui/Botao'
 import { Secao } from '@/components/ui/Secao'
@@ -16,15 +16,21 @@ export function SecaoPainel(props: PropsSecaoPainel) {
   return <SecaoBase {...resto} />
 }
 
+/** Filtros do painel: o fluxo (BusinessMap) e a Sustentação (Acelerato) têm formas distintas e nunca se misturam. */
+type FiltrosDoPainel = FiltrosFluxo | FiltrosSustentacao
+type RegistroDoPainel =
+  | Readonly<Record<string, ComponentType<{ filtros: FiltrosFluxo }>>>
+  | Readonly<Record<string, ComponentType<{ filtros: FiltrosSustentacao }>>>
+
 export interface PropsSecaoPainel {
   cartoes: readonly string[]
   titulo?: string
   pergunta?: string
   id?: string
   /** F3 do 122: com `registro`, `painel` e `filtros`, a seção monta os cartões pelo registro (lugar e habilitada). */
-  registro?: Readonly<Record<string, ComponentType<{ filtros: FiltrosFluxo }>>>
+  registro?: RegistroDoPainel
   painel?: PainelComCartoes
-  filtros?: FiltrosFluxo
+  filtros?: FiltrosDoPainel
   children?: ReactNode
 }
 
@@ -46,7 +52,8 @@ function SecaoPeloRegistro({
   const ids = cartoes.filter((id) => registro[id] && l.lugar(id) === 'painel' && l.habilitada(id))
   if (ids.length === 0) return null
   const montados = ids.flatMap((id) => {
-    const Cartao = registro[id]
+    // Cada painel passa o registro e os filtros do seu fluxo; a união só existe na fronteira deste componente.
+    const Cartao = registro[id] as ComponentType<{ filtros: FiltrosDoPainel }> | undefined
     return Cartao ? [<Cartao key={id} filtros={filtros} />] : []
   })
   return (

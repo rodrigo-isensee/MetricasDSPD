@@ -10,18 +10,17 @@ import {
 } from '@/features/operacional/IndiceDeSecoes'
 import { textoPeriodoCurto } from '@/features/filtros/paineis'
 import { itensSustentacao } from '@/features/operacional/atencao'
-import { CartaoEISust } from '@/features/espera-invisivel/components/CartaoEI'
 import { AvisoForaDoRecorte } from './components/AvisoForaDoRecorte'
-import { CartaoS1 } from './components/CartaoS1'
-import { CartaoS2 } from './components/CartaoS2'
-import { CartaoS3 } from './components/CartaoS3'
-import { CartaoS4 } from './components/CartaoS4'
-import { CartaoS5 } from './components/CartaoS5'
-import { CartaoS6 } from './components/CartaoS6'
-import { CartaoS7 } from './components/CartaoS7'
-import { CartaoPV1 } from '@/features/percepcao/CartaoPV1'
+import { REGISTRO_SUSTENTACAO } from '@/features/painel/registro/sustentacao'
 import { MaisMetricas } from '@/features/complementares/MaisMetricas'
 import { cartaoDeSustentacao } from '@/features/complementares/registro'
+
+/** F6 do 122: as seções montam pelo registro do painel (lugar e habilitada); o Pede atenção e a exportação seguem pelo catálogo. */
+const pelo = (filtros: FiltrosSustentacao) => ({
+  registro: REGISTRO_SUSTENTACAO,
+  painel: 'sustentacao' as const,
+  filtros,
+})
 
 /** "Pede atenção no período": S2 abaixo de 90% e S1 com mediana acima do alvo, por prioridade (SUS-01). */
 function Atencao({ filtros }: { filtros: FiltrosSustentacao }) {
@@ -108,44 +107,35 @@ export default function VisaoSustentacao({ filtros }: { filtros: FiltrosSustenta
         id="prazos"
         titulo="Prazos"
         pergunta="Cumprimos o combinado, em cada prioridade?"
-      >
-        <CartaoS2 filtros={filtros} />
-        <CartaoS1 filtros={filtros} />
-      </SecaoPainel>
+        {...pelo(filtros)}
+      />
       <SecaoPainel
         cartoes={['s3', 's4']}
         id="volume"
         titulo="Volume e resolução"
         pergunta="Quanto chega e onde é resolvido?"
-      >
-        <CartaoS3 filtros={filtros} />
-        <CartaoS4 filtros={filtros} />
-      </SecaoPainel>
+        {...pelo(filtros)}
+      />
       <SecaoPainel
         cartoes={['s5', 's6', 's7']}
         id="causas"
         titulo="Escalação, encerramento e reclassificação"
-      >
-        <CartaoS5 filtros={filtros} />
-        <CartaoS6 filtros={filtros} />
-        <CartaoS7 filtros={filtros} />
-      </SecaoPainel>
+        {...pelo(filtros)}
+      />
       <SecaoPainel
         cartoes={['ei-sust']}
         id="espera"
         titulo="Quanto do tempo do chamado fica parado em espera?"
-      >
-        <CartaoEISust filtros={filtros} />
-      </SecaoPainel>
+        {...pelo(filtros)}
+      />
       <MaisMetricas fonte="Acelerato" renderizar={(id) => cartaoDeSustentacao(id, filtros)} />
       <SecaoPainel
         cartoes={['pv1']}
         id="percepcao"
         titulo="Percepção de valor · pesquisa trimestral"
         pergunta={`O serviço entrega valor para as áreas atendidas? ${TEXTO_RESUMO.leiaAoLado}`}
-      >
-        <CartaoPV1 />
-      </SecaoPainel>
+        {...pelo(filtros)}
+      />
     </>
   )
 }
