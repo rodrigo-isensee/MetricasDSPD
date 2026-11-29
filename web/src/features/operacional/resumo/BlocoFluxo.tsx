@@ -19,6 +19,7 @@ import {
   type NumeroModelo,
 } from './modelo'
 import { FiltroEquipeBloco } from './FiltroEquipeBloco'
+import { AvisoSetorAtivo } from './AvisoSetorAtivo'
 import { FiltroSetorBloco } from './FiltroSetorBloco'
 import { NumeroChave } from './NumeroChave'
 import { TendenciaFluxo } from './TendenciaFluxo'
@@ -109,6 +110,7 @@ function ConteudoFluxo() {
         <FiltroSetorBloco uso={uso} />
         <FiltroEquipeBloco bloco="fluxo" uso={uso} />
       </div>
+      <AvisoSetorAtivo bloco="fluxo" uso={uso} />
       <FaixaAtencao
         nivel="h3"
         titulo="Pede atenção · Projetos (BusinessMap)"

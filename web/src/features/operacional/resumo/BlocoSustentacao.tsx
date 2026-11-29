@@ -11,6 +11,7 @@ import { FILTROS_SUST_RESUMO, filtrosTendencia, useReferenciaDasTendencias } fro
 import { useDestinoDaVisao, useDestinoNaVisao } from './destinos'
 import { ROTULO_NUMERO, alertasDoResumo, numeroS1, numeroS2, numeroS3 } from './modelo'
 import { FiltroEquipeBloco } from './FiltroEquipeBloco'
+import { AvisoSetorAtivo } from './AvisoSetorAtivo'
 import { FiltroSetorBloco } from './FiltroSetorBloco'
 import { NumeroChave } from './NumeroChave'
 import { TendenciaSustentacao } from './TendenciaSustentacao'
@@ -52,6 +53,7 @@ function ConteudoSustentacao() {
         <FiltroSetorBloco bloco="sustentacao" uso={uso} />
         <FiltroEquipeBloco bloco="sustentacao" uso={uso} />
       </div>
+      <AvisoSetorAtivo bloco="sustentacao" uso={uso} />
       <FaixaAtencao
         nivel="h3"
         titulo="Pede atenção · Chamados de suporte (Acelerato)"
