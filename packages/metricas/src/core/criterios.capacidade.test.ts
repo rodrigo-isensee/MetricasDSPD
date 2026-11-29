@@ -8,11 +8,12 @@ import {
 describe('versões da família capacidade (119 L1: P6, P7, P8)', () => {
   const capacidade: readonly VersaoCriterioApontamento[] = VERSOES_DA_CAPACIDADE
 
-  it('são três, uma por regra (lista do RH, horas extras, ausência)', () => {
+  it('são quatro, uma por regra (lista do RH, horas extras, ausência, limiares do Placar)', () => {
     expect(capacidade.map((v) => v.id).sort()).toEqual([
       'criterio-2026-11-28-capacidade-ausencia',
       'criterio-2026-11-28-capacidade-horas-extras',
       'criterio-2026-11-28-capacidade-lista-do-rh',
+      'criterio-2026-11-28-placar-limiares-v1',
     ])
   })
 

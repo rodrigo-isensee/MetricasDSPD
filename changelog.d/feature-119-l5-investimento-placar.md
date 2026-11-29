@@ -1,0 +1,3 @@
+### Adicionado
+
+- Distribuição das horas por categoria de investimento e Placar esforço x resultado da aba Capacidade (pedido 119, K-901, lote L5): cálculo puro em `@metricas-dspd/metricas` com participação em % e em horas, série mensal, linha de base de até 3 meses, variação em p.p., situação pelos limiares da versão `criterio-2026-11-28-placar-limiares-v1` e frases da Leitura em tabela versionada. O percentual, a variação e a série saem com a marca de amostra pequena (de 1 a 19 apontamentos no mês, ADR 0039); o `nao-classificado` é faixa própria, sempre por último. Só horas do BusinessMap; nenhum dado de pessoa.

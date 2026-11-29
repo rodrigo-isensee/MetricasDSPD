@@ -47,6 +47,30 @@ export { calcularDiario, faixaDoDia } from './diario'
 export { calcularDistribuicao } from './distribuicao'
 export { diasAtipicos, ehAtipico, filtrar, flagsEfetivas } from './filtros'
 export { calcularMatriz } from './matriz'
+export {
+  calcularInvestimento,
+  mesAnterior,
+  NAO_CLASSIFICADO,
+  type CategoriaInvestimento,
+  type EntradaInvestimento,
+  type LinhaInvestimento,
+  type MesDaSerie,
+  type MovimentoEsforco,
+  type ResultadoInvestimento,
+} from './investimento'
+export {
+  calcularPlacar,
+  leituraDaLinha,
+  situacaoDoIndicador,
+  type DirecaoIndicador,
+  type EntradaPlacar,
+  type IndicadorEntrada,
+  type IndicadorPlacar,
+  type LinhaPlacar,
+  type ResultadoPlacar,
+  type SituacaoIndicador,
+  type UnidadeIndicador,
+} from './placar'
 export { calcularQualidade } from './qualidade'
 export {
   calcularRetrabalho,
