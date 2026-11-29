@@ -33,6 +33,7 @@ const instante = (v: Instante | null): number | null => {
  * - card sem `comprometidoEm`;
  * - `comprometidoEm` anterior ao início do histórico (instantes, não datas);
  * - nenhuma versão até `concluidoEm`;
+ * - card sem responsável em nenhuma versão da sequência (decisão do dono de 10:23, K-549 F1b A2: sem dado, nunca 0);
  * - instante ilegível (nunca vira 0).
  * A sequência é a versão vigente em `comprometidoEm` (a última com `vigenteDe <= comprometidoEm`) ou, se não houver, a
  * primeira depois dele, mais as versões com `vigenteDe` em `(comprometidoEm, concluidoEm]`. Troca depois de `concluidoEm` não conta.
@@ -55,5 +56,7 @@ export function passagensDoCard(e: EntradaPassagens): number | null {
   ordenadas.forEach((v, i) => {
     if (v.t <= inicio) primeira = i;
   });
-  return contarPassagens(ordenadas.slice(primeira).map((v) => v.conjunto));
+  const sequencia = ordenadas.slice(primeira).map((v) => v.conjunto);
+  if (sequencia.every((c) => c.size === 0)) return null;
+  return contarPassagens(sequencia);
 }
