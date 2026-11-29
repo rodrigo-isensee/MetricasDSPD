@@ -1,11 +1,14 @@
 import { test, expect, rodarAxe } from '../fixtures/base'
 import { ROTAS } from '../fixtures/constantes'
-import { semParteDeAjusteDePrioridade } from '../../server/src/modulos/metricas/parte-sem-dado.js'
+import {
+  comNotaExcecaoSlaSemFonte,
+  semParteDeAjusteDePrioridade,
+} from '../../server/src/modulos/metricas/parte-sem-dado.js'
 
 // QA 069 L9-a (K-220), plano em docs/qa/069-z7-l9a.md. Roda contra a SPA em VITE_FONTE=api e a API em modo mock
 // (`scripts/com-api-mock.sh`, ADR 0038), que serve S3 e S2 do núcleo do mock (com número).
 // A API em modo mock não aplica a regra do L9-a; a spec intercepta S3 e S2 e passa a resposta pela MESMA função do servidor
-// (`semParteDeAjusteDePrioridade`, importada sem cópia). O portão `real && !AJUSTE_PRIORIDADE_COM_FONTE` do servico.ts fica
+// (`semParteDeAjusteDePrioridade` no S3 e `comNotaExcecaoSlaSemFonte` no S2, desde o pedido 105; importadas sem cópia). O portão `real && !AJUSTE_PRIORIDADE_COM_FONTE` do servico.ts fica
 // com o teste pg (painel-real-f6), que roda na CI. Sem banco.
 const NOTA_S3 = 'Ajustes manuais de prioridade: sem dado real'
 const NOTA_S2 = 'Chamados abertos no sistema depois do atendimento ficam de fora do cálculo.'
@@ -18,7 +21,8 @@ async function aplicarRegraDoServidor(
   await page.route(new RegExp(`/api/v1/metricas/${id}(\\?.*)?$`), async (route) => {
     const resposta = await route.fetch()
     const corpo = await resposta.json()
-    const saida = semParteDeAjusteDePrioridade(id, corpo)
+    const saida =
+      id === 'S3' ? semParteDeAjusteDePrioridade(id, corpo) : comNotaExcecaoSlaSemFonte(id, corpo)
     capturas.push(saida)
     await route.fulfill({ response: resposta, json: saida })
   })
