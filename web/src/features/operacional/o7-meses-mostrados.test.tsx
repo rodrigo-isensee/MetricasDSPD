@@ -1,5 +1,5 @@
 import { screen, waitFor, within } from '@testing-library/react'
-import { metaMensalDoDado } from './o7-meta-fixture'
+import { metaMensalDoDado } from '@/test/o7-meta-fixture'
 import { describe, expect, it } from 'vitest'
 import { renderizarApp } from '@/test/helpers'
 import { COMUM, FonteFixa, J } from '@/features/painel/testes/fonteFixa'

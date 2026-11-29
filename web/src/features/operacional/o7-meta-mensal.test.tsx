@@ -1,5 +1,5 @@
 import { screen, waitFor, within } from '@testing-library/react'
-import { metaMensalDoDado, type TipoComMeses } from './o7-meta-fixture'
+import { metaMensalDoDado, type TipoComMeses } from '@/test/o7-meta-fixture'
 import { describe, expect, it } from 'vitest'
 import { renderizarCartao } from '@/test/helpers'
 import { COMUM, FILTROS_FLUXO, FonteFixa, J } from '@/features/painel/testes/fonteFixa'
