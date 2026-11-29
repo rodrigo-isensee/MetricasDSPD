@@ -8,7 +8,7 @@ import {
 } from '@metricas-dspd/metricas/businessmap';
 import type {
   LinhaAlvo, LinhaBloqueio, LinhaCard, LinhaChamado, LinhaColuna, LinhaColunaReal, LinhaDominio, LinhaEtapa, LinhaFicha, LinhaGlobal,
-  LinhaSprint, LinhaSprintFilho, LinhaTransicao, LinhaVersaoPrazo, LinhaVinculo,
+  LinhaPassagens, LinhaSprint, LinhaSprintFilho, LinhaTransicao, LinhaVersaoPrazo, LinhaVinculo,
 } from './repositorio.js';
 
 /**
@@ -163,6 +163,11 @@ export function datasProjetoDeVersoes(linhas: readonly LinhaVersaoPrazo[]): Reco
     else lista.push(versao);
   }
   return Object.fromEntries([...por].map(([id, versoes]) => [id, { versoes }]));
+}
+
+/** K-549 F1d: `passagens` por card do O26 (só os não nulos; nulo = sem dado, ausente do mapa). */
+export function extensaoPassagens(linhas: readonly LinhaPassagens[]): ExtensaoTambemBM {
+  return { ...EXTENSAO_TAMBEM_BM_VAZIA, passagens: Object.fromEntries(linhas.map((l) => [l.card_id, l.passagens])) };
 }
 
 /**

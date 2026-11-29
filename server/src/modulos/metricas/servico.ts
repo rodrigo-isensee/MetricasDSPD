@@ -18,10 +18,10 @@ import {
 import type { FontePesquisa } from './fonte-pesquisa.js';
 import { NOTA_T12_NA_RESPOSTA, comGuardaDaNotaT12 } from './guarda-t12.js';
 import { linkDoCard } from '../../plataforma/link-card.js';
-import { datasProjetoDeVersoes, extensaoSprints, extensaoVinculos, extrasAC, montarBaseAC, montarBaseBM, type ExtrasAC, type RefBM } from './mapa.js';
+import { datasProjetoDeVersoes, extensaoSprints, extensaoPassagens, extensaoVinculos, extrasAC, montarBaseAC, montarBaseBM, type ExtrasAC, type RefBM } from './mapa.js';
 import {
   lerAlocacao, lerAlvos, lerBloqueios, lerCards, lerChamados, lerColunas, lerColunasReais, lerDominio, lerEtapas, lerFichas, lerFluxosProc, lerCargaToqueConcluida, lerHistoricoDesdeBM, lerUltimoToqueGravado, lerLimiteFrentes, lerPessoasPorTime,
-  lerLimitesWip, lerPrazosDosProjetos, lerSle, lerSprintFilhos, lerSprints, lerToques, lerToquesForaDoCalculo, toqueForaDeLinhas, primeiroToqueDeLinhas, lerTransicoes,
+  lerLimitesWip, lerPassagens, lerPrazosDosProjetos, lerSle, lerSprintFilhos, lerSprints, lerToques, lerToquesForaDoCalculo, toqueForaDeLinhas, primeiroToqueDeLinhas, lerTransicoes,
   lerVersoesColuna, lerVinculos,
 } from './repositorio.js';
 
@@ -279,7 +279,7 @@ export class ServicoMetricas {
     const falhas: { id: MetricaId; erro: string }[] = [];
     let metricas = 0;
     for (const id of METRICA_IDS) {
-      if (dominioDe(id) === 'pesquisa' || this.semDadoReal(id)) continue;
+      if (dominioDe(id) === 'pesquisa' || this.semDadoReal(id, agoraDate)) continue;
       try {
         await this.calcular(id, filtrosPadrao(id), {}, agoraDate);
         metricas += 1;
@@ -291,8 +291,9 @@ export class ServicoMetricas {
   }
 
   /** `true` = a métrica não tem dado real hoje: fora de `METRICAS_ORIGEM_REAL` e sem o modo mock explícito. */
-  private semDadoReal(id: MetricaId): boolean {
-    return this.deps.modoMock !== true && origemDaMetrica(id) !== 'real';
+  private semDadoReal(id: MetricaId, agora: Date): boolean {
+    // K-549 F1d: só o O26 depende do instante (a virada de início do histórico + 84 dias, decidida em `contratos`); as demais ignoram o corte.
+    return this.deps.modoMock !== true && origemDaMetrica(id, agora) !== 'real';
   }
 
   /** Data de referência futura: 400 (o mesmo erro do cálculo e da lista de cards). */
@@ -346,7 +347,7 @@ export class ServicoMetricas {
     const agora = agoraDate.getTime();
     const hoje = dataCivil(agoraDate);
     this.exigirDataNaoFutura(op, hoje);
-    if (this.semDadoReal(id)) return { semDadoReal: true, resultado: corpoSemDadoReal(id), dataReferencia: op.dataReferencia ?? hoje, versaoCriterio: '0', chave: `${id}|sem-dado-real` };
+    if (this.semDadoReal(id, agoraDate)) return { semDadoReal: true, resultado: corpoSemDadoReal(id), dataReferencia: op.dataReferencia ?? hoje, versaoCriterio: '0', chave: `${id}|sem-dado-real` };
     const bm = await this.carga('businessmap', agora);
     const { corte, dataReferencia, versaoCriterio, chave } = await this.corteDoCalculo(id, filtros, op, agoraDate, bm, null);
     const ctx = this.contextoBM(bm, corte);
@@ -363,7 +364,7 @@ export class ServicoMetricas {
     // Pedido 060 (P3): o mapa de origem é um portão. Fora dele (e fora do modo mock explícito) nada é lido nem calculado: responde o estado
     // "sem dado real" com o motivo, sem número.
     const semDado = (): Calculo => ({ resultado: corpoSemDadoReal(id), dataReferencia: op.dataReferencia ?? hoje, versaoCriterio: '0', chave: `${id}|sem-dado-real`, semDadoReal: true });
-    if (this.semDadoReal(id)) return semDado();
+    if (this.semDadoReal(id, agoraDate)) return semDado();
     const real = this.real;
     if (dom === 'pesquisa') return this.calcularPesquisa(id, op.dataReferencia ?? hoje);
     const bm = dom === 'acelerato' ? null : await this.carga('businessmap', agora);
@@ -388,6 +389,8 @@ export class ServicoMetricas {
       return { ...semDado(), resultado: { ...corpoSemDadoReal(id), motivo: MOTIVO_FLUXOS_PROC_NAO_CARREGADOS }, chave: `${id}|sem-fluxos-proc` };
     }
     const { corte, dataReferencia, versaoCriterio, chave } = await this.corteDoCalculo(id, filtros, op, agoraDate, bm, ac);
+    // K-549 F1d (D-1, review A1): o portão pelo relógio acima fica; a origem do O26 também se checa pelo corte da consulta (dataReferencia ou fim da última coleta), nunca só pelo relógio.
+    if (this.deps.modoMock !== true && origemDaMetrica(id, new Date(corte)) !== 'real') return semDado();
     const cacheKey = dom === 'ambos' ? 'ambos' : dom;
     let mapa = this.resultados.get(cacheKey);
     if (mapa === undefined) {
@@ -414,6 +417,8 @@ export class ServicoMetricas {
       ...((id === 'T8' || id === 'T15') && real ? { ext: { bm: (bm as NonNullable<typeof bm>).extSprints as ExtensaoBM, ac: EXTENSAO_AC_VAZIA } } : {}),
       // Pedido 110 (L7, Q-12): na base real o T13 lê `fato_vinculo` (só `predecessor`, ids e instantes); a regra de contar o vínculo anterior à coleta é da biblioteca. Só o BusinessMap.
       ...(id === 'T13' && real ? { tambem: extensaoVinculos(await lerVinculos(this.deps.db, this.deps.S)) } : {}),
+      // K-549 F1d (plano 112 §8): na base real (e depois da virada, decidida pela origem) o O26 lê `dim_card.passagens` (inteiro por card, nunca quem); card com `passagens` nulo fica de fora e sai em `semDado`, nunca "0 passagens". Só o BusinessMap.
+      ...(id === 'O26' && real ? { tambem: extensaoPassagens(await lerPassagens(this.deps.db, this.deps.S)) } : {}),
       // Pedido 105 (E7.64): na base real o T11 lê `dim_card` (a regra de chegada é da biblioteca); as outras da extensão seguem sem dado real.
       // Pedido 105 (O22, B8): na base real o O22 lê o primeiro toque projetado em `dim_card`; card não lido, com autor pendente ou leitura incompleta fica ausente (sem dado), nunca "sem toque".
       ...(id === 'O22' && real ? { tambem: { ...EXTENSAO_TAMBEM_BM_VAZIA, primeiroToque: (bm as NonNullable<typeof bm>).primeiroToque as Record<string, number | null>, toqueForaDoCalculo: (bm as NonNullable<typeof bm>).toqueFora as Record<string, 'leitura_incompleta' | 'autor_pendente'> } } : {}),
