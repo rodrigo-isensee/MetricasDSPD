@@ -825,14 +825,91 @@ export const VERSAO_CRITERIO_CAPACIDADE_AUSENCIA: VersaoCriterioApontamento = {
   familia: 'capacidade',
 }
 
+/** Frases da coluna Leitura do Placar (P2): esforço (horas da categoria) x resultado (indicadores), como no protótipo do dono. */
+export interface FrasesLeituraPlacar {
+  semBase: string
+  estavel: string
+  /** Só indicadores de 1 a 19 itens na linha: nenhum conta para a leitura (decisão D = b do dono). */
+  amostraPequena: string
+  misto: string
+  /** Por movimento do esforço (`alta`, `estavel`, `queda`) e por resultado (`melhor`, `pior`). */
+  porMovimento: Record<'alta' | 'estavel' | 'queda', Record<'melhor' | 'pior', string>>
+}
+
 /**
- * Versões da aba Capacidade (pedido 119, P6 a P8), à parte do Apontamento: as regras da aba nova não mudam o Apontamento,
+ * Limiares e frases do Placar esforço x resultado. Parâmetros de versão (P12): trocar a versão troca o resultado sem
+ * mudar o código dos cálculos.
+ */
+export interface ParametrosPlacar {
+  /** Máximo de meses anteriores que formam a linha de base (média). */
+  mesesBaseMax: number
+  /** Indicador em %: variação abaixo disto, em pontos percentuais, é estável. */
+  limiarPontosPercentuais: number
+  /** Indicador em número: variação abaixo desta fração da base é estável (com o piso `limiarMinimoAbsoluto`). */
+  limiarRelativo: number
+  limiarMinimoAbsoluto: number
+  /** Esforço (parte das horas da categoria): variação abaixo deste valor, em p.p., é "estável". */
+  limiarEsforcoPontosPercentuais: number
+  frases: FrasesLeituraPlacar
+}
+
+/**
+ * Pedido 119 (P12 = a, decisão do dono de 2026-11-28, T2.6): limiares do Placar como no protótipo do dono, como versão de critério:
+ * 1 p.p. para indicador em %, 5% da base (piso 0,5) para indicador em número, 0,5 p.p. para o esforço, linha de base de até 3 meses.
+ * Data provisória (a do PR): o dono confirma a da release.
+ */
+export const VERSAO_CRITERIO_PLACAR_LIMIARES: VersaoCriterioApontamento = {
+  id: 'criterio-2026-11-28-placar-limiares-v1',
+  data: '2026-11-28',
+  descricao:
+    'Placar esforço x resultado: linha de base com a média de até 3 meses anteriores; variação abaixo de 1 p.p. (indicador em %) ou abaixo de 5% da base (indicador em número) é estável; esforço estável abaixo de 0,5 p.p. (0,5 já é alta ou queda); frases da coluna Leitura como no protótipo; indicador de 1 a 19 itens fica fora da frase e, se só sobrar amostra pequena, a frase é "Amostra pequena: sem leitura automática"',
+  afeta: [],
+  ocultaNaHomologacao: true,
+  familia: 'capacidade',
+}
+
+export const PARAMETROS_PLACAR_V1: ParametrosPlacar = {
+  mesesBaseMax: 3,
+  limiarPontosPercentuais: 1,
+  limiarRelativo: 0.05,
+  limiarMinimoAbsoluto: 0.5,
+  limiarEsforcoPontosPercentuais: 0.5,
+  frases: {
+    semBase: 'Sem linha de base suficiente',
+    estavel: 'Estável: seguir acompanhando',
+    amostraPequena: 'Amostra pequena: sem leitura automática',
+    misto: 'Sinais mistos: investigar indicador a indicador',
+    porMovimento: {
+      alta: {
+        melhor: 'Investimento possivelmente rendendo',
+        pior: 'Atenção: mais horas e resultado pior',
+      },
+      estavel: {
+        melhor: 'Mesmo esforço, resultado melhor',
+        pior: 'Atenção: resultado piorou sem mudança de esforço',
+      },
+      queda: {
+        melhor: 'Eficiência: menos horas, resultado melhor',
+        pior: 'Possível subinvestimento',
+      },
+    },
+  },
+}
+
+/** Parâmetros por id de versão: quem lê a versão do critério acha aqui os limiares e as frases dela. */
+export const PARAMETROS_PLACAR_POR_VERSAO: Readonly<Record<string, ParametrosPlacar>> = {
+  [VERSAO_CRITERIO_PLACAR_LIMIARES.id]: PARAMETROS_PLACAR_V1,
+}
+
+/**
+ * Versões da aba Capacidade (pedido 119, P6 a P8 e P12), à parte do Apontamento: as regras da aba nova não mudam o Apontamento,
  * então `GET /api/apontamento` não as devolve. A rota da Capacidade (L8 e L9) lê esta lista.
  */
 export const VERSOES_DA_CAPACIDADE: readonly VersaoCriterioApontamento[] = [
   VERSAO_CRITERIO_CAPACIDADE_LISTA_DO_RH,
   VERSAO_CRITERIO_CAPACIDADE_HORAS_EXTRAS,
   VERSAO_CRITERIO_CAPACIDADE_AUSENCIA,
+  VERSAO_CRITERIO_PLACAR_LIMIARES,
 ]
 
 /** Versões do apontamento, à parte das métricas. */
