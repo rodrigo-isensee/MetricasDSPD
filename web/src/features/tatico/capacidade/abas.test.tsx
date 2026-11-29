@@ -1,0 +1,73 @@
+import { screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { describe, expect, it } from 'vitest'
+import { renderizarApp } from '@/test/helpers'
+
+describe('119 F1 correção: três abas internas da Capacidade', () => {
+  it('abre na Visão executiva, com tablist, três abas e um tabpanel', async () => {
+    renderizarApp('/tatico/capacidade')
+    const lista = await screen.findByRole('tablist', { name: 'Visões da capacidade' })
+    expect(lista).toBeInTheDocument()
+    const abas = screen.getAllByRole('tab')
+    expect(abas.map((a) => a.textContent)).toEqual([
+      'Visão executiva',
+      'Placar esforço × resultado',
+      'Cruzamentos e análise',
+    ])
+    expect(screen.getByRole('tab', { name: 'Visão executiva' })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    )
+    expect(screen.getByRole('tabpanel')).toHaveAccessibleName('Visão executiva')
+    expect(await screen.findByTestId('estado-vazio-CAP')).toBeInTheDocument()
+  })
+
+  it('as três abas trocam por seta do teclado, com vazio honesto nas outras duas', async () => {
+    const u = userEvent.setup()
+    const { roteador } = renderizarApp('/tatico/capacidade')
+    const primeira = await screen.findByRole('tab', { name: 'Visão executiva' })
+    primeira.focus()
+    await u.keyboard('{ArrowRight}')
+    expect(screen.getByRole('tab', { name: 'Placar esforço × resultado' })).toHaveFocus()
+    expect(await screen.findByTestId('estado-vazio-CAP-placar')).toHaveTextContent(
+      'Placar ainda sem dado',
+    )
+    expect(roteador.state.location.search).toBe('?visao=placar')
+    await u.keyboard('{ArrowRight}')
+    expect(screen.getByRole('tab', { name: 'Cruzamentos e análise' })).toHaveFocus()
+    expect(await screen.findByTestId('estado-vazio-CAP-cruzamentos')).toHaveTextContent(
+      'Cruzamentos ainda sem dado',
+    )
+    await u.keyboard('{ArrowRight}')
+    expect(screen.getByRole('tab', { name: 'Visão executiva' })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    )
+    expect(roteador.state.location.search).toBe('')
+  })
+
+  it('?visao=placar abre o Placar; valor desconhecido cai na Visão executiva', async () => {
+    const { unmount } = renderizarApp('/tatico/capacidade?visao=placar')
+    expect(await screen.findByRole('tab', { name: 'Placar esforço × resultado' })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    )
+    expect(await screen.findByTestId('estado-vazio-CAP-placar')).toBeInTheDocument()
+    unmount()
+    renderizarApp('/tatico/capacidade?visao=xyz')
+    expect(await screen.findByRole('tab', { name: 'Visão executiva' })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    )
+  })
+
+  it('o Como ler fica acima das abas e vale em todas', async () => {
+    const u = userEvent.setup()
+    renderizarApp('/tatico/capacidade')
+    await u.click(await screen.findByRole('tab', { name: 'Cruzamentos e análise' }))
+    expect(screen.getByTestId('como-ler')).toHaveTextContent('Não é controle de ponto')
+    expect(
+      screen.getByTestId('como-ler').compareDocumentPosition(screen.getByRole('tablist')),
+    ).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
+  })
+})
