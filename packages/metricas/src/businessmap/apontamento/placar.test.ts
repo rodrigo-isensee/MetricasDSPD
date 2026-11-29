@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   PARAMETROS_PLACAR_V1,
   PARAMETROS_PLACAR_POR_VERSAO,
+  PARAMETROS_PLACAR_V2,
   type ParametrosPlacar,
 } from '../../core/criterios'
 import { calcularInvestimento, NAO_CLASSIFICADO, type LinhaInvestimento } from './investimento'
@@ -220,5 +221,68 @@ describe('L5 Placar e coluna Leitura', () => {
   it('o resultado não carrega campo de pessoa', () => {
     const r = calcularPlacar({ investimento: invest(55), indicadores: { negocio: [ind()] } })
     expect(JSON.stringify(r)).not.toMatch(/pessoa|nome|email|usuario/i)
+  })
+})
+
+describe('BK2b-lib linha sem horas (Sustentação, k917 §3.1)', () => {
+  const acelerato = ind({
+    id: 'incidentes-mes',
+    origem: 'acelerato',
+    direcao: 'menor-melhor',
+    n: 40,
+  })
+  const placar = (parametros?: ParametrosPlacar) =>
+    calcularPlacar({
+      investimento: invest(55),
+      indicadores: { negocio: [ind()], sustentacao: [acelerato] },
+      linhasSemHoras: ['sustentacao'],
+      ...(parametros ? { parametros } : {}),
+    })
+
+  it('a linha sem horas sai com pct, variacaoPp nulos, sem-base e a frase semHoras, nunca 0', () => {
+    const l = placar(PARAMETROS_PLACAR_V2).linhas.find((x) => x.categoria === 'sustentacao')!
+    expect(l.pct).toBeNull()
+    expect(l.variacaoPp).toBeNull()
+    expect(l.movimento).toBe('sem-base')
+    expect(l.leitura).toBe(PARAMETROS_PLACAR_V2.frases.semHoras)
+    // entrada preenchida para a categoria: a linha sem horas segue vazia (os do Acelerato vão ao bloco acelerato)
+    expect(l.indicadores).toEqual([])
+  })
+
+  it('com os parâmetros da v1 a linha sem horas não recebe a frase da v2 (leitura nula)', () => {
+    const l = placar().linhas.find((x) => x.categoria === 'sustentacao')!
+    expect(l.leitura).toBeNull()
+    expect(l.movimento).toBe('sem-base')
+  })
+
+  it('sem indicadores a linha existe, vazia, e a categoria não duplica', () => {
+    const r = calcularPlacar({
+      investimento: invest(55),
+      indicadores: { negocio: [ind()] },
+      linhasSemHoras: ['sustentacao', 'sustentacao'],
+      parametros: PARAMETROS_PLACAR_V2,
+    })
+    const l = r.linhas.filter((x) => x.categoria === 'sustentacao')
+    expect(l).toHaveLength(1)
+    expect(l[0]!.indicadores).toEqual([])
+  })
+
+  it('as demais linhas não mudam (regressão sobre a v1) e a v1 fica idêntica', () => {
+    const sem = calcularPlacar({ investimento: invest(55), indicadores: { negocio: [ind()] } })
+    const com = placar()
+    expect(com.linhas.filter((x) => x.categoria !== 'sustentacao')).toEqual(sem.linhas)
+    expect(sem.linhas.map((x) => x.categoria)).toEqual(['negocio'])
+    expect(PARAMETROS_PLACAR_V1.frases.semHoras).toBeUndefined()
+    const { frases: f2, ...r2 } = PARAMETROS_PLACAR_V2
+    const { frases: f1, ...r1 } = PARAMETROS_PLACAR_V1
+    expect(r2).toEqual(r1)
+    const { semHoras: _s, ...resto } = f2
+    expect(resto).toEqual(f1)
+  })
+
+  it('a versão v2 está registrada por id', () => {
+    expect(PARAMETROS_PLACAR_POR_VERSAO['criterio-2026-11-29-placar-limiares-v2']).toBe(
+      PARAMETROS_PLACAR_V2,
+    )
   })
 })

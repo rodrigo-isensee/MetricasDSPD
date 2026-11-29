@@ -832,6 +832,8 @@ export interface FrasesLeituraPlacar {
   /** Só indicadores de 1 a 19 itens na linha: nenhum conta para a leitura (decisão D = b do dono). */
   amostraPequena: string
   misto: string
+  /** Linha sem horas (Sustentação, k917 §3.1): sem esforço medido não há leitura de esforço x resultado. Só a v2 traz; a v1 não muda (T2.6). */
+  semHoras?: string
   /** Por movimento do esforço (`alta`, `estavel`, `queda`) e por resultado (`melhor`, `pior`). */
   porMovimento: Record<'alta' | 'estavel' | 'queda', Record<'melhor' | 'pior', string>>
 }
@@ -930,9 +932,46 @@ export const PARAMETROS_PLACAR_V1: ParametrosPlacar = {
   },
 }
 
+/**
+ * Pedido 119 (BK2b-lib, k917 §3.1, T2.6): Placar v2 = os mesmos limiares da v1 mais a frase `semHoras` da linha Sustentação (sem horas no BusinessMap).
+ * A v1 não muda. Data provisória (a do PR): o dono confirma a da release.
+ */
+export const VERSAO_CRITERIO_PLACAR_LIMIARES_V2: VersaoCriterioApontamento = {
+  id: 'criterio-2026-11-29-placar-limiares-v2',
+  data: '2026-11-29',
+  descricao:
+    'Placar esforço x resultado v2: os mesmos limiares e frases da v1, mais a frase da linha sem horas (Sustentação): "Horas de sustentação vêm do Acelerato, que não traz horas: sem leitura automática"; a linha sem horas sai sem percentual, sem variação e sem base, nunca 0%',
+  afeta: [],
+  ocultaNaHomologacao: true,
+  familia: 'capacidade',
+}
+
+export const PARAMETROS_PLACAR_V2: ParametrosPlacar = {
+  ...PARAMETROS_PLACAR_V1,
+  frases: {
+    ...PARAMETROS_PLACAR_V1.frases,
+    semHoras: 'Horas de sustentação vêm do Acelerato, que não traz horas: sem leitura automática',
+  },
+}
+
 /** Parâmetros por id de versão: quem lê a versão do critério acha aqui os limiares e as frases dela. */
 export const PARAMETROS_PLACAR_POR_VERSAO: Readonly<Record<string, ParametrosPlacar>> = {
   [VERSAO_CRITERIO_PLACAR_LIMIARES.id]: PARAMETROS_PLACAR_V1,
+  [VERSAO_CRITERIO_PLACAR_LIMIARES_V2.id]: PARAMETROS_PLACAR_V2,
+}
+
+/**
+ * Pedido 119 (BK2b-lib, k917 §3.1, decisão do dono de 2026-11-29 10:21, T2.6): Sustentação vem só do Acelerato. Nenhuma hora do BusinessMap entra na categoria
+ * Sustentação; a linha mostra os indicadores do Acelerato, sem horas e sem leitura de esforço. Data provisória (a do PR): o dono confirma a da release.
+ */
+export const VERSAO_CRITERIO_CAPACIDADE_SUSTENTACAO_ACELERATO: VersaoCriterioApontamento = {
+  id: 'criterio-2026-11-29-capacidade-sustentacao-acelerato',
+  data: '2026-11-29',
+  descricao:
+    'Sustentação vem só do Acelerato: nenhuma hora do BusinessMap entra na categoria Sustentação; a linha mostra os indicadores do Acelerato, sem horas e sem leitura de esforço; C1 e C2 sem dado até haver horas de sustentação; substitui a regra de 2026-11-28 (hora do BusinessMap em card de sustentação)',
+  afeta: [],
+  ocultaNaHomologacao: true,
+  familia: 'capacidade',
 }
 
 /**
@@ -964,7 +1003,9 @@ export const VERSOES_DA_CAPACIDADE: readonly VersaoCriterioApontamento[] = [
   VERSAO_CRITERIO_CAPACIDADE_CATEGORIA_FINALIDADE,
   VERSAO_CRITERIO_CAPACIDADE_COBERTURA,
   VERSAO_CRITERIO_PLACAR_LIMIARES,
+  VERSAO_CRITERIO_PLACAR_LIMIARES_V2,
   VERSAO_CRITERIO_CAPACIDADE_CUSTO,
+  VERSAO_CRITERIO_CAPACIDADE_SUSTENTACAO_ACELERATO,
 ]
 
 /** Versões do apontamento, à parte das métricas. */
