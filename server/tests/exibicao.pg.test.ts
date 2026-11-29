@@ -71,11 +71,13 @@ d('0057, B3a: marcação de exibição contra o PostgreSQL', () => {
     expect(j.atualizadoEm).toBe(registrado);
   });
 
-  it('a API só lê: dspd_api faz SELECT e não faz INSERT, UPDATE, DELETE nem TRUNCATE; coletor e ref não leem', async () => {
+  it('B3b-1 (sem papel novo): dspd_api faz SELECT e INSERT só de conteudo e revisao_base; não grava origem, não faz UPDATE, DELETE nem TRUNCATE; coletor e ref não leem', async () => {
     await inserir(0, v2());
     expect((await api.query(`SELECT versao_id FROM ${S.core}.${T}`)).rows).toHaveLength(1);
+    await api.query(`INSERT INTO ${S.core}.${T} (revisao_base, conteudo) VALUES (1, '{}')`);
+    expect((await dono.query<{ origem: string }>(`SELECT origem FROM ${S.core}.${T} WHERE revisao_base = 1`)).rows[0]!.origem).toBe('tela');
     for (const sql of [
-      `INSERT INTO ${S.core}.${T} (revisao_base, conteudo) VALUES (99, '{}')`,
+      `INSERT INTO ${S.core}.${T} (revisao_base, conteudo, origem) VALUES (99, '{}', 'time')`,
       `UPDATE ${S.core}.${T} SET origem = 'time'`, `DELETE FROM ${S.core}.${T}`, `TRUNCATE ${S.core}.${T}`,
     ]) expect((await falha(api, sql)).code, sql).toBe('42501');
     for (const p of [coletor, ref]) expect((await falha(p, `SELECT versao_id FROM ${S.core}.${T}`)).code).toBe('42501');
