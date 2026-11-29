@@ -529,7 +529,7 @@ Plano: `docs/architecture/plano-sustentacao-no-operacional.md`. Decisão: [ADR 0
 ### S8: critério de contagem (decisão 14, 2026-10-11)
 
 - Campo novo e obrigatório em `resultadoS8`: `cobertura: { n: number, total: number }` ("n de N": n = incidentes do período com o campo `reincidente` informado; total = incidentes abertos no período). Sem extensão: `{ n: 0, total: N }`.
-- Semântica alterada: `meses[].encerrados` já guardava incidentes **abertos** no mês; o campo novo `meses[].abertos` (0.25.0) traz o mesmo valor com o nome certo e `encerrados` fica obsoleto, mantido com o mesmo valor até o `/api/v2` (antes, encerrados) e `reabertos` os chamados reincidentes abertos no mês; `base.unidade` = "incidentes abertos". Critério versionado (T2.6): marcar a mudança nos gráficos.
+- Semântica alterada: `meses[].encerrados` já guardava incidentes **abertos** no mês; o campo novo `meses[].abertos` (0.25.0) traz o mesmo valor com o nome certo e `encerrados` fica obsoleto, mantido com o mesmo valor até o `/api/v2`; `reabertos` são os chamados reincidentes abertos no mês; `base.unidade` = "incidentes abertos". Critério versionado (T2.6): marcar a mudança nos gráficos.
 
 - Rodada 2 (R2-1/R2-2/R2-3): campos novos e obrigatórios `resultadoS8.meses[].informados`, `resultadoS12.cobertura {n,total}` e `resultadoS12.reincidencia[].informados`; a taxa da S8 e a proporção da S12 passam a dividir por `informados`. `leiaJunto` (catálogo em `cartoes.ts`) segue o mapa final da decisão 19 e pode apontar para cartão de outro painel (ids únicos; novo `cartaoPorIdGlobal(id)`).
 
