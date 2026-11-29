@@ -46,6 +46,14 @@ export { horas, ordenarPorPessoa, pctComPiso, somaSegundos } from './comum'
 export { calcularDiario, faixaDoDia } from './diario'
 export { calcularDistribuicao } from './distribuicao'
 export { diasAtipicos, ehAtipico, filtrar, flagsEfetivas } from './filtros'
+export {
+  calcularGrupos,
+  CATEGORIAS_DOS_GRUPOS,
+  IDS_GRUPOS,
+  type GrupoInvestimento,
+  type IdGrupoInvestimento,
+  type ResultadoGrupos,
+} from './grupos'
 export { calcularMatriz } from './matriz'
 export {
   calcularInvestimento,
