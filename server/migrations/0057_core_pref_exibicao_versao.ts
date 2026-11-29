@@ -8,7 +8,7 @@ import type { Esquemas } from '../src/plataforma/db/esquemas.js';
  * `atualizadoEm`. `revisao_base` UNIQUE monta a cadeia linear: o `versao_id` substituído (0 na primeira), a base da gravação sem corrida do B3b-2.
  * `conteudo` é só `{ versao, paineis }`, sem dado de pessoa, objeto e até 16 KiB. `origem`: `tela` (rota de escrita) ou `time` (mudança do time, só pelo migrador).
  * Gatilhos `appendOnly` barram UPDATE, DELETE e TRUNCATE para qualquer papel (segunda barreira; a primeira é o GRANT). Nesta migração a API só LÊ (`SELECT` a `dspd_api`,
- * linha explícita em `gerarGrants`); o papel de escrita `dspd_exibicao` é do B3b-1. Sem coluna de pessoa.
+ * linha explícita em `gerarGrants`); a escrita (B3b) usa a conexão da API, com INSERT só de `conteudo` e `revisao_base` (decisão do dono de 10:26, sem papel novo). Sem coluna de pessoa.
  * `down`: remove a tabela só se estiver vazia (o histórico das marcações não é apagado para voltar); com versão gravada, recusa sem tocar em nada.
  */
 const T = 'pref_exibicao_versao';

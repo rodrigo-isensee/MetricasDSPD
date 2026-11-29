@@ -167,7 +167,10 @@ export function gerarGrants(S: Esquemas, cat: Catalogo): string[] {
   // Pesquisa (PV1): sem coluna de pessoa em nenhuma tabela, então `COLUNAS_PESSOA` não muda. A carga só insere (append-only também por gatilho);
   // lê a lista fechada e as versões de critério para validar. A API só lê.
   // Pedidos 117 e 122 (B3a, ADR 0040): a marcação de exibição é lida pela API (`GET /exibicao`), que continua sem nenhuma escrita; o prefixo `pref_` não entra pelas regras de `ref_` e `pesq_`.
-  if (cat.core.pref_exibicao_versao) out.push(`GRANT SELECT ON ${S.core}.pref_exibicao_versao TO dspd_api`);
+  // Pedido 122 (B3b-1, decisão do dono de 10:26): sem papel novo; a gravação usa a conexão da API, que insere só `conteudo` e `revisao_base` (GRANT por coluna): `origem` fica no DEFAULT 'tela',
+  // sem UPDATE, DELETE nem TRUNCATE (gatilho appendOnly como segunda barreira). Só nesta tabela; nenhuma outra ganha escrita para a API.
+  if (cat.core.pref_exibicao_versao)
+    out.push(`GRANT SELECT ON ${S.core}.pref_exibicao_versao TO dspd_api`, `GRANT INSERT (conteudo, revisao_base) ON ${S.core}.pref_exibicao_versao TO dspd_api`);
   const pesq = COM(Object.keys(cat.core), 'pesq_');
   g('SELECT, INSERT', S.core, pesq, 'dspd_pesquisa');
   g('SELECT', S.core, COM(Object.keys(cat.core), 'ref_pesq_', 'ref_versao_criterio'), 'dspd_pesquisa');

@@ -2252,6 +2252,8 @@ GRANT INSERT ON dspd_core.outbox TO dspd_webhook;
 
 GRANT SELECT ON dspd_core.pref_exibicao_versao TO dspd_api;
 
+GRANT INSERT (conteudo, revisao_base) ON dspd_core.pref_exibicao_versao TO dspd_api;
+
 GRANT SELECT, INSERT ON dspd_core.pesq_carga TO dspd_pesquisa;
 
 GRANT SELECT, INSERT ON dspd_core.pesq_participacao TO dspd_pesquisa;
