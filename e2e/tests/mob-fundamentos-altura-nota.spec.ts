@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url'
 import type { Page } from '@playwright/test'
 import { test, expect, rodarAxe } from '../fixtures/base'
 
-// F9b do K-074 (MOB-CA-5 e MOB-CA-26): nada fica fixo com altura menor que 600 px, e a explicação de
+// F9b do K-074 (MOB-CA-5 e MOB-CA-20): nada fica fixo com altura menor que 600 px, e a explicação de
 // "amostra insuficiente" é uma nota escrita sob a tabela, não um title.
 const PACOTE = JSON.parse(
   readFileSync(
@@ -60,9 +60,9 @@ test.describe('MOB-CA-5 viewport alto 800x800', () => {
 })
 
 for (const altura of [500, 800]) {
-  test.describe(`MOB-CA-26 nota da amostra insuficiente em 1024x${altura}`, () => {
+  test.describe(`MOB-CA-20 nota da amostra insuficiente em 1024x${altura}`, () => {
     test.use({ viewport: { width: 1024, height: altura } })
-    test(`MOB-CA-26: nota sob a tabela, lida pelo leitor de tela, sem title e sem violação do axe (${altura}) @movel`, async ({
+    test(`MOB-CA-20: nota sob a tabela, lida pelo leitor de tela, sem title e sem violação do axe (${altura}) @movel`, async ({
       page,
     }) => {
       await page.route(/\/api\/apontamento\?/, (route) =>
