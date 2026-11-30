@@ -44,7 +44,7 @@ describe('T1 e T2: nenhuma prioridade com amostra suficiente', () => {
     })
     const el = await pronto('T2')
     expect(within(el).getByTestId('leitura-T2')).toHaveTextContent(
-      'Nenhuma prioridade tem amostra suficiente para publicar a aderência ao SLE.',
+      'Nenhuma prioridade tem amostra suficiente para publicar a aderência ao prazo combinado (SLE).',
     )
   })
 })
@@ -66,7 +66,9 @@ describe('T2: fronteira de 20 itens', () => {
     const el = await pronto('T2')
     const itens = within(el).getAllByTestId(/^t2-/)
     for (const li of itens) {
-      expect(li).toHaveTextContent('SLE não definido para esta prioridade (20 cards).')
+      expect(li).toHaveTextContent(
+        'Prazo combinado (SLE) não definido para esta prioridade (20 cards).',
+      )
       expect(li).not.toHaveTextContent('Amostra insuficiente')
     }
   })
@@ -76,7 +78,9 @@ describe('T2: fronteira de 20 itens', () => {
     const el = await pronto('T2')
     const itens = within(el).getAllByTestId(/^t2-/)
     for (const li of itens) {
-      expect(li).toHaveTextContent('SLE não definido para esta prioridade (1 card).')
+      expect(li).toHaveTextContent(
+        'Prazo combinado (SLE) não definido para esta prioridade (1 card).',
+      )
     }
   })
 
@@ -85,7 +89,9 @@ describe('T2: fronteira de 20 itens', () => {
     const el = await pronto('T2')
     const itens = within(el).getAllByTestId(/^t2-/)
     for (const li of itens) {
-      expect(li).toHaveTextContent('SLE não definido para esta prioridade (19 cards).')
+      expect(li).toHaveTextContent(
+        'Prazo combinado (SLE) não definido para esta prioridade (19 cards).',
+      )
       expect(li).not.toHaveTextContent('Sem entregas suficientes')
     }
   })

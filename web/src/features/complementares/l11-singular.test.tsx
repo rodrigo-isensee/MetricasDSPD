@@ -121,7 +121,7 @@ describe('L11: singular com 1 item', () => {
     expect(
       within(c)
         .getAllByRole('table')
-        .some((t) => /P85 do total: \d+ dias úteis; amostra pequena: 1 card\)/.test(t.textContent)),
+        .some((t) => /\(amostra pequena: 1 card\)/.test(t.textContent)),
     ).toBe(true)
   })
 })

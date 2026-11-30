@@ -2,6 +2,7 @@ import { NIVEIS_PRIORIDADE_BM, type FiltrosFluxo } from '@metricas-dspd/contrato
 import { Barras } from '@/components/charts'
 import {
   CartaoMetrica,
+  ReguaPercentis,
   contagemDaAmostra,
   maioriaSemPrioridade,
   SemPrioridade,
@@ -52,7 +53,7 @@ export function CartaoT1({ filtros }: { filtros: FiltrosFluxo }) {
   const atual = sel ?? publicadas[0]
   const janela = d?.janelaPercentis
   const leitura = sel
-    ? `Para a prioridade ${sel.c.classe}, a mediana do lead time é ${fmtDiasUteis(sel.e.valor.total.p50)}; ${fmtDiasUteis(sel.e.valor.blocos.fila)} de fila (mediana), ${fmtPct(sel.e.valor.fracaoFilaPct)} do tempo antes de a equipe assumir o pedido${sel.pequena ? ` (amostra pequena: ${contagemDaAmostra(sel.c.n, d?.base.unidade)})` : ''}.`
+    ? `Em ${sel.c.classe}, o pedido leva ${fmtDiasUteis(sel.e.valor.total.p50)} do pedido à entrega (tempo típico, o lead time). A fila leva ${fmtDiasUteis(sel.e.valor.blocos.fila)} (tempo típico da etapa) e ${fmtPct(sel.e.valor.fracaoFilaPct)} do tempo passa antes de a equipe assumir o pedido${sel.pequena ? ` (amostra pequena: ${contagemDaAmostra(sel.c.n, d?.base.unidade)})` : ''}.`
     : publicadas.length === 0 && d
       ? maioriaSemPrioridade(d.semPrioridade)
         ? 'A maior parte dos cartões deste recorte está sem prioridade; nenhuma prioridade tem valor calculado para o lead time.'
@@ -70,13 +71,13 @@ export function CartaoT1({ filtros }: { filtros: FiltrosFluxo }) {
         <div className="flex flex-col gap-3">
           {publicadas.length > 0 && (
             <Barras
-              descricao="Lead time por prioridade: mediana de cada bloco"
+              descricao="Lead time por prioridade: tempo típico de cada etapa (dias úteis)"
               orientacao="horizontal"
               modo="empilhado"
               unidade="dias úteis"
               formatar={(v) => fmtNumero(v, 1)}
               categorias={publicadas.map(({ c, e, pequena }) => ({
-                rotulo: `${c.classe} (P85 do total: ${fmtDiasUteis(e.valor.total.p85, 0)}${pequena ? `; amostra pequena: ${contagemDaAmostra(c.n, d.base.unidade)}` : ''})`,
+                rotulo: `${c.classe}${pequena ? ` (amostra pequena: ${contagemDaAmostra(c.n, d.base.unidade)})` : ''}`,
                 valores: {
                   fila: e.valor.blocos.fila,
                   espera: e.valor.blocos.espera,
@@ -118,12 +119,26 @@ export function CartaoT1({ filtros }: { filtros: FiltrosFluxo }) {
             >
               {atual?.pequena && <SeloAmostraPequena n={atual.c.n} unidade={d.base.unidade} />}
               {atual && (
+                <div>
+                  <p className="m-0 text-sm font-semibold">
+                    Do pedido à entrega, prioridade {atual.c.classe}
+                  </p>
+                  <ReguaPercentis
+                    unidade="dias úteis"
+                    valores={[
+                      { nivel: 'p50', valor: atual.e.valor.total.p50 },
+                      { nivel: 'p85', valor: atual.e.valor.total.p85 },
+                    ]}
+                  />
+                </div>
+              )}
+              {atual && (
                 <TabelaDados
                   ordemFixa
                   legenda={`Decomposição do lead time, prioridade ${atual.c.classe}`}
                   colunas={[
                     { chave: 'bloco', titulo: 'Bloco' },
-                    { chave: 'mediana', titulo: 'Mediana', alinhar: 'direita' },
+                    { chave: 'mediana', titulo: 'Tempo típico (P50)', alinhar: 'direita' },
                     { chave: 'dono', titulo: 'Dono sugerido da ação' },
                   ]}
                   linhas={BLOCOS.map(([bloco, chave]) => ({
@@ -137,8 +152,9 @@ export function CartaoT1({ filtros }: { filtros: FiltrosFluxo }) {
           )}
           <SemPrioridade {...d.semPrioridade} universo="entregues" codigo="T1" />
           <p className="text-sm text-texto-2">
-            As medianas dos blocos e a mediana do total são medidas separadas; uma não é a soma da
-            outra. Janela de percentis: {textoJanela(d.janelaPercentis)}.
+            O comprimento de cada barra é a soma dos tempos típicos das quatro etapas. Ele não é
+            igual ao tempo típico total, porque cada tempo típico é calculado à parte. Janela de
+            percentis: {textoJanela(d.janelaPercentis)}.
           </p>
           {t4Visivel && (
             <p className="text-sm">
