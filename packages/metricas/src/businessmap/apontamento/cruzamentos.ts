@@ -1,13 +1,14 @@
 /**
- * Pedido 119, L5c (P4, k917 §3.1): os cruzamentos C4 a C7 de horas e resultado da aba Capacidade/Tático, como no HTML do
- * dono (C1 a C3 entram no BK3). Função pura da biblioteca T2.5 que recebe só números (variação das horas por categoria e valores dos indicadores
+ * Pedido 119, L5c e BK3 (P4, k917 §3.1): os sete cruzamentos de horas e resultado da aba Capacidade/Tático, como no HTML do
+ * dono. Função pura da biblioteca T2.5 que recebe só números (variação das horas por categoria e valores dos indicadores
  * já calculados por quem chama): não importa `acelerato` nem recalcula nada. O bloco de cada indicador (BusinessMap ou
  * Acelerato) é rótulo de origem, nunca soma as fontes.
  *
  * Limiares da versão P12 (`ParametrosPlacar`): 0,5 p.p. nas horas e 5% no indicador. Nenhum dado de pessoa.
  *
  * Estados, nesta ordem de precedência:
- * - `sem-dado`: o indicador que o teste usa não existe ou não tem fonte (P10); só C6 e C7 não usam indicador;
+ * - `sem-dado`: C1 e C2 com `sustentacao` entre as linhas sem horas (o lado das horas não tem fonte), ou o indicador que o
+ *   teste usa não existe ou não tem fonte (P10); só C6 e C7 não usam indicador;
  * - `sem-base`: variação das horas ou valor do indicador contra a base ausente;
  * - `amostra-pequena`: indicador com 1 a 19 itens (G7, ADR 0039); nunca `presente`, nem `nao-observado`;
  * - `presente` ou `nao-observado`: o teste do HTML.
@@ -15,8 +16,11 @@
 import { PARAMETROS_PLACAR_V1, type ParametrosPlacar } from '../../core/criterios'
 import { amostraPequena } from '../../core/estatistica'
 
-/** Ids fixos, na ordem de exibição (C4 a C7 do `IDS_CRUZAMENTO` do contrato; C1 a C3 entram no BK3). */
+/** Ids fixos, na ordem de exibição (o mesmo conjunto de `IDS_CRUZAMENTO` do contrato). */
 export const IDS_CRUZAMENTOS = [
+  'sustentacao-incidentes-alta',
+  'sustentacao-incidentes-estaveis',
+  'saude-incidentes-queda',
   'capacitacao-sem-evolucao',
   'administrativo-sem-melhora',
   'consultoria-alta',
@@ -37,7 +41,7 @@ export interface IndicadorDoCruzamento {
   base: number | null
   /** Itens por trás do valor; de 1 a 19 o cruzamento sai `amostra-pequena`. */
   n?: number
-  /** Para C4 e C5 ("sem evolução", "sem melhora"): `maior-melhor` (padrão) ou `menor-melhor`. */
+  /** Só para C4 e C5 ("sem evolução", "sem melhora"): `maior-melhor` (padrão) ou `menor-melhor`. */
   direcao?: 'maior-melhor' | 'menor-melhor'
 }
 
@@ -46,6 +50,8 @@ export interface EntradaCruzamentos {
   horas: Readonly<Record<string, number | null>>
   /** Indicador de cada cruzamento que usa indicador; ausente = sem dado. */
   indicadores: Readonly<Partial<Record<IdCruzamento, IndicadorDoCruzamento>>>
+  /** Categorias sem horas de fonte (hoje `sustentacao`): C1 e C2 saem `sem-dado` quando ela está aqui. */
+  linhasSemHoras?: readonly string[]
   parametros?: ParametrosPlacar
 }
 
@@ -56,7 +62,7 @@ export interface ResultadoCruzamento {
   estado: EstadoCruzamento
 }
 
-type Teste = 'alta-sem-melhora' | 'so-horas'
+type Teste = 'alta-e-sobe' | 'alta-e-estavel' | 'alta-e-cai' | 'alta-sem-melhora' | 'so-horas'
 
 /** Definição fixa de cada cruzamento: categoria das horas, bloco do indicador (`null` = só horas) e teste do HTML. */
 const DEFINICAO: Readonly<
@@ -65,6 +71,21 @@ const DEFINICAO: Readonly<
     { categoria: string; bloco: 'businessmap' | 'acelerato' | null; teste: Teste }
   >
 > = {
+  'sustentacao-incidentes-alta': {
+    categoria: 'sustentacao',
+    bloco: 'acelerato',
+    teste: 'alta-e-sobe',
+  },
+  'sustentacao-incidentes-estaveis': {
+    categoria: 'sustentacao',
+    bloco: 'acelerato',
+    teste: 'alta-e-estavel',
+  },
+  'saude-incidentes-queda': {
+    categoria: 'saude-tecnologica',
+    bloco: 'acelerato',
+    teste: 'alta-e-cai',
+  },
   'capacitacao-sem-evolucao': {
     categoria: 'capacitacao',
     bloco: 'businessmap',
@@ -79,6 +100,11 @@ const DEFINICAO: Readonly<
   'discovery-alta': { categoria: 'discovery', bloco: null, teste: 'so-horas' },
 }
 
+const SO_COM_HORAS_DE_FONTE: readonly IdCruzamento[] = [
+  'sustentacao-incidentes-alta',
+  'sustentacao-incidentes-estaveis',
+]
+
 function estadoDe(
   id: IdCruzamento,
   e: EntradaCruzamentos,
@@ -89,6 +115,8 @@ function estadoDe(
   const indicadorId = def.bloco === null || ind === undefined ? null : ind.id
   const com = (estado: EstadoCruzamento) => ({ estado, indicadorId })
 
+  if (SO_COM_HORAS_DE_FONTE.includes(id) && (e.linhasSemHoras ?? []).includes(def.categoria))
+    return com('sem-dado')
   if (def.bloco !== null && (ind === undefined || ind.semDado === true)) return com('sem-dado')
 
   const dh = e.horas[def.categoria] ?? null
@@ -100,10 +128,22 @@ function estadoDe(
   const i = ind as IndicadorDoCruzamento
   if (i.atual === null || i.base === null || !Number.isFinite(i.atual) || !Number.isFinite(i.base))
     return com('sem-base')
+  if (def.teste !== 'alta-sem-melhora' && i.base === 0) return com('sem-base') // variação relativa sem base
   if (i.n !== undefined && amostraPequena(i.n)) return com('amostra-pequena')
 
-  const semMelhora = i.direcao === 'menor-melhor' ? i.atual >= i.base : i.atual <= i.base
-  return com(horasAltas && semMelhora ? 'presente' : 'nao-observado')
+  if (def.teste === 'alta-sem-melhora') {
+    const semMelhora = i.direcao === 'menor-melhor' ? i.atual >= i.base : i.atual <= i.base
+    return com(horasAltas && semMelhora ? 'presente' : 'nao-observado')
+  }
+  const rel = (i.atual - i.base) / Math.abs(i.base)
+  const lim = par.limiarRelativo
+  const indicadorOk =
+    def.teste === 'alta-e-sobe'
+      ? rel >= lim
+      : def.teste === 'alta-e-estavel'
+        ? Math.abs(rel) < lim
+        : rel <= -lim
+  return com(horasAltas && indicadorOk ? 'presente' : 'nao-observado')
 }
 
 export function calcularCruzamentos(e: EntradaCruzamentos): ResultadoCruzamento[] {
