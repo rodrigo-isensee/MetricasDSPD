@@ -4,7 +4,7 @@ import { chmodSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync }
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it, vi } from 'vitest';
-import { analisarArgumentosPessoaSetor, analisarLista, ErroPessoaSetor, lerListaPrivada, planejar, TETO_BYTES, type Existente, type Pessoa } from '../src/modulos/businessmap/pessoa-setor/index.js';
+import { analisarArgumentosPessoaSetor, analisarLista, ErroPessoaSetor, lerListaPrivada, planejar, TETO_BYTES, type Existente, type ExistenteGrupo, type Pessoa } from '../src/modulos/businessmap/pessoa-setor/index.js';
 
 // Pedido 113 (K-600 L4): leitura do arquivo (AB1 a AB4, M3.1 a M3.5), validação e casamento (AB5 a AB7, 17a) e diferença de vigência (AB8). SÓ dados sintéticos gerados aqui.
 const CAB = 'centro_custo;setor;cadastro;nome';
@@ -118,9 +118,9 @@ describe('113 K-600 L4: formato, casamento e diferença', () => {
     expect(msgs).toEqual(expect.arrayContaining([expect.stringContaining('linha 2: coluna centro_custo inválida'), expect.stringContaining('linha 2: coluna nome inválida')]));
     expect(msgs.every((m) => m !== '' && !m.includes(marcador))).toBe(true);
   });
-  it('lê com BOM e CRLF, descarta cadastro e setor, normaliza centro e nome', () => {
+  it('lê com BOM e CRLF, descarta o setor, não leva o cadastro adiante, normaliza centro e nome', () => {
     const l = analisarLista(`\uFEFF${CAB};usuario_bm\r\n065302;Rótulo;000001;  Pessoa  TESTE 01 ;101\r\n`, CENTROS);
-    expect(l).toEqual([{ centro: '65302', nome: 'pessoa teste 01', usuarioBm: '101' }]);
+    expect(l).toEqual([{ centro: '65302', nome: 'pessoa teste 01', grupo: 2, usuarioBm: '101' }]);
   });
   it('par único por nome normalizado (acento e caixa) e por usuario_bm; centro novo abre', () => {
     const l = analisarLista(lista('65302;x;1;pessoa téste 01', '65304;x;2;Nome Sem Par;102'), CENTROS);
@@ -151,5 +151,93 @@ describe('113 K-600 L4: formato, casamento e diferença', () => {
     expect(planejar(analisarLista(lista('65302;x;1;Pessoa Teste 01', '65302;x;2;Pessoa Teste 02'), CENTROS), pessoas, ex, '2026-12-01').iguais).toBe(2);
     const volta: Existente[] = [{ pessoaRef: '1', centro: '65302', vigenteDe: '2026-10-01', vigenteAte: '2026-12-05' }];
     expect(mensagem(() => planejar(analisarLista(lista('65302;x;1;Pessoa Teste 01'), CENTROS), pessoas, volta, '2026-12-05'))).toMatch(/não é posterior/);
+  });
+});
+
+// Pedido 123 (RHC-B2, O-B2a): grupo de contas pela lista do RH. M3.5 forma A: o cadastro é lido só para igualdade, dentro de `analisarLista`; sai só o número da primeira linha.
+describe('123 RHC-B2: grupo de contas pelo mesmo cadastro', () => {
+  const CADASTRO = 'MARCADOR-CADASTRO-SINTETICO-7741';
+  const CAB5 = `${CAB};usuario_bm`;
+  const tres: Pessoa[] = [
+    { pessoaRef: '10', responsavelId: '201', nome: 'Pessoa Grupo' }, { pessoaRef: '11', responsavelId: '202', nome: 'Pessoa Grupo' }, { pessoaRef: '12', responsavelId: '203', nome: 'Outra Pessoa' },
+  ];
+  const duas = analisarLista([CAB5, `65302;x;${CADASTRO};Pessoa Grupo;201`, `65304;x;000555;Outra Pessoa;203`, `65302;x;${CADASTRO};Pessoa Grupo;202`].join('\n'), CENTROS);
+
+  it('o marcador do cadastro não aparece em Linha, Plano nem erro; grupo é o número da primeira linha do arquivo', () => {
+    expect(duas.map((l) => l.grupo)).toEqual([2, 3, 2]);
+    const plano = planejar(duas, tres, [], '2026-12-01');
+    expect(JSON.stringify(duas)).not.toContain(CADASTRO);
+    expect(JSON.stringify(plano)).not.toContain(CADASTRO);
+    expect(JSON.stringify(plano)).not.toContain('grupo":2'); // o número do grupo não sai de planejar
+    expect(Object.keys(plano).sort()).toEqual(['abrir', 'abrirGrupo', 'ambiguas', 'casadas', 'contasAgrupadas', 'fechar', 'fecharGrupo', 'grupos', 'iguais', 'iguaisGrupo', 'lidas', 'semPar']);
+    const erros = [
+      mensagem(() => analisarLista([CAB5, `65302;x;${CADASTRO};Pessoa Grupo;201`, `65304;x;${CADASTRO};Pessoa Grupo;202`].join('\n'), CENTROS)),
+      mensagem(() => analisarLista([CAB5, `65302;x;${CADASTRO};Pessoa Grupo;201`, `65302;x;${CADASTRO};Outra Pessoa;202`].join('\n'), CENTROS)),
+      mensagem(() => analisarLista([CAB5, `65302;x;${CADASTRO};Pessoa Grupo;201`, `99999;x;${CADASTRO};Pessoa Grupo;202`].join('\n'), CENTROS)),
+    ];
+    expect(erros[0]).toBe('linha 3: cadastro repetido com centro ou nome diferente');
+    expect(erros[1]).toBe('linha 3: cadastro repetido com centro ou nome diferente');
+    expect(erros[2]).toBe('linha 3: coluna centro_custo inválida');
+    expect(erros.some((m) => m.includes(CADASTRO))).toBe(false);
+  });
+  it('cadastro vazio não junta: cada linha forma um grupo sozinha', () => {
+    const l = analisarLista([CAB5, '65302;x;;Pessoa Grupo;201', '65302;x;;Pessoa Grupo;202'].join('\n'), CENTROS);
+    expect(l.map((x) => x.grupo)).toEqual([2, 3]);
+    expect(planejar(l, tres, [], '2026-12-01')).toMatchObject({ grupos: 0, contasAgrupadas: 0, abrirGrupo: [], fecharGrupo: [] });
+  });
+  it('duas contas do mesmo cadastro formam um grupo; principal = último apontamento, empate = menor pessoa_ref, nada apontado = menor pessoa_ref', () => {
+    const base = planejar(duas, tres, [], '2026-12-01', { ultimoApontamento: new Map([['10', '2026-10-01'], ['11', '2026-11-20']]) });
+    expect(base).toMatchObject({ grupos: 1, contasAgrupadas: 2, iguaisGrupo: 0, fecharGrupo: [] });
+    expect(base.abrirGrupo).toEqual([{ pessoaRef: '10', principal: '11' }, { pessoaRef: '11', principal: '11' }]);
+    const empate = planejar(duas, tres, [], '2026-12-01', { ultimoApontamento: new Map([['10', '2026-11-20'], ['11', '2026-11-20']]) });
+    expect(empate.abrirGrupo.map((x) => x.principal)).toEqual(['10', '10']);
+    const nenhum = planejar(duas, tres, [], '2026-12-01');
+    expect(nenhum.abrirGrupo.map((x) => x.principal)).toEqual(['10', '10']);
+    const sóUma = planejar(duas, tres, [], '2026-12-01', { ultimoApontamento: new Map([['11', '2026-01-02']]) });
+    expect(sóUma.abrirGrupo.map((x) => x.principal)).toEqual(['11', '11']);
+    expect(JSON.stringify(base)).not.toContain('2026-11-20'); // a data do apontamento morre em memória (A4)
+  });
+  it('recarga igual não abre nada; principal que muda ou conta que sai fecha e abre; vigência não posterior recusa com mensagem fixa (A6)', () => {
+    const gravado = (pessoaRef: string, principal: string, vigenteDe = '2026-11-01', vigenteAte: string | null = null): ExistenteGrupo => ({ pessoaRef, principal, vigenteDe, vigenteAte });
+    const ap = { ultimoApontamento: new Map([['11', '2026-11-20']]) };
+    const igual = planejar(duas, tres, [], '2026-12-01', { ...ap, existentes: [gravado('10', '11'), gravado('11', '11')] });
+    expect(igual).toMatchObject({ iguaisGrupo: 2, abrirGrupo: [], fecharGrupo: [] });
+    // P-RHC2 (A: fixa): mesmo conjunto de contas, apontamento novo em outra conta: a principal gravada fica, sem vigência nova e sem recusa pela A6 (mesma data)
+    const fixa = planejar(duas, tres, [], '2026-11-01', { ultimoApontamento: new Map([['10', '2026-11-25']]), existentes: [gravado('10', '11'), gravado('11', '11')] });
+    expect(fixa).toMatchObject({ iguaisGrupo: 2, abrirGrupo: [], fecharGrupo: [] });
+    // conjunto mudado (a principal gravada era de um grupo de três contas): escolhe de novo
+    const muda = planejar(duas, tres, [], '2026-12-01', { ultimoApontamento: new Map([['10', '2026-11-25']]), existentes: [gravado('10', '12'), gravado('11', '12'), gravado('12', '12')] });
+    expect(muda.fecharGrupo).toEqual(['10', '11', '12']);
+    expect(muda.abrirGrupo).toEqual([{ pessoaRef: '10', principal: '10' }, { pessoaRef: '11', principal: '10' }]);
+    const desfeito = analisarLista([CAB5, `65302;x;000001;Pessoa Grupo;201`, `65302;x;000002;Pessoa Grupo;202`].join('\n'), CENTROS);
+    expect(planejar(desfeito, tres, [], '2026-12-01', { existentes: [gravado('10', '10'), gravado('11', '10')] })).toMatchObject({ grupos: 0, abrirGrupo: [], fecharGrupo: ['10', '11'] });
+    for (const dia of ['2026-11-01', '2026-10-31']) {
+      const m = mensagem(() => planejar(duas, tres, [], dia, { existentes: [gravado('10', '12', '2026-11-01'), gravado('11', '12', '2026-11-01'), gravado('12', '12', '2026-11-01')] }));
+      expect(m).toBe('a data de vigência da lista não é posterior à vigência já gravada de uma conta que muda de grupo, sai dele ou volta');
+    }
+  });
+  describe('principal fixa (P-RHC2, A): quando escolhe de novo e quando mantém a gravada', () => {
+    const gravado = (pessoaRef: string, principal: string, vigenteDe = '2026-11-01', vigenteAte: string | null = null): ExistenteGrupo => ({ pessoaRef, principal, vigenteDe, vigenteAte });
+    const novo = { ultimoApontamento: new Map([['10', '2026-11-25']]) }; // a conta 10 apontou mais recente: se escolher de novo, a principal vira 10
+    it('A1 (MF3): conta que sai do grupo (10, 11 e 12 com principal 11; lista só com 10 e 11) escolhe de novo', () => {
+      const p = planejar(duas, tres, [], '2026-12-01', { ...novo, existentes: [gravado('10', '11'), gravado('11', '11'), gravado('12', '11')] });
+      expect(p.iguaisGrupo).toBe(0);
+      expect(p.abrirGrupo).toEqual([{ pessoaRef: '10', principal: '10' }, { pessoaRef: '11', principal: '10' }]);
+      expect(p.fecharGrupo).toEqual(['10', '11', '12']);
+    });
+    it('A2 (MF2): troca de conta com o mesmo tamanho de grupo (de 10 e 12 para 10 e 11) escolhe de novo', () => {
+      const p = planejar(duas, tres, [], '2026-12-01', { ultimoApontamento: new Map([['11', '2026-11-25']]), existentes: [gravado('10', '10'), gravado('12', '10')] });
+      expect(p.iguaisGrupo).toBe(0);
+      expect(p.abrirGrupo).toEqual([{ pessoaRef: '10', principal: '11' }, { pessoaRef: '11', principal: '11' }]);
+      expect(p.fecharGrupo).toEqual(['10', '12']);
+    });
+    it('A3 (MF5): linha fechada depois da vigente, na ordem do array, não sobrescreve a principal gravada', () => {
+      const p = planejar(duas, tres, [], '2026-12-01', { ...novo, existentes: [gravado('10', '11'), gravado('11', '11'), gravado('10', '12', '2026-10-01', '2026-10-31')] });
+      expect(p).toMatchObject({ iguaisGrupo: 2, abrirGrupo: [], fecharGrupo: [] });
+    });
+  });
+  it('sem par ou ambígua: o plano não traz nada de grupo para gravar', () => {
+    const l = analisarLista([CAB5, `65302;x;${CADASTRO};Pessoa Grupo;201`, `65302;x;${CADASTRO};Pessoa Grupo;999`].join('\n'), CENTROS);
+    expect(planejar(l, tres, [], '2026-12-01')).toMatchObject({ semPar: 1, abrirGrupo: [], fecharGrupo: [] });
   });
 });

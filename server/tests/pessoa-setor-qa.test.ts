@@ -117,7 +117,7 @@ describe('113 K-600 L4 (QA): carga com banco de mentira', () => {
   it('AB5: o resultado tem só contagens e o flag gravou (nenhuma chave nem valor de texto)', async () => {
     const b = banco([MARCADOR]);
     const r = await carregarPessoaSetor({ coletor: b.coletor, ref: b.ref, S }, `${CAB}\n65302;${MARCADOR};000777;${MARCADOR}`, args('2026-11-23', false));
-    expect(Object.keys(r).sort()).toEqual(['abertas', 'ambiguas', 'casadas', 'fechadas', 'gravou', 'iguais', 'lidas', 'semPar']);
+    expect(Object.keys(r).sort()).toEqual(['abertas', 'abertasGrupo', 'ambiguas', 'casadas', 'contasAgrupadas', 'fechadas', 'fechadasGrupo', 'gravou', 'grupos', 'iguais', 'iguaisGrupo', 'lidas', 'semPar']);
     expect(Object.values(r).every((v) => typeof v === 'number' || typeof v === 'boolean')).toBe(true);
   });
   it('AB8: vigência anterior à gravada recusa antes de qualquer escrita e a mensagem não leva nome', async () => {
@@ -129,7 +129,7 @@ describe('113 K-600 L4 (QA): carga com banco de mentira', () => {
   });
   it('pessoa que sai e volta: vigência depois do fechamento abre de novo, sem fechar nada; no mesmo dia do fechamento recusa', async () => {
     const pessoas: Pessoa[] = [{ pessoaRef: '1', responsavelId: '101', nome: 'Pessoa Qa Um' }];
-    const linhas = [{ centro: '65302', nome: 'pessoa qa um' }];
+    const linhas = [{ centro: '65302', nome: 'pessoa qa um', grupo: 2 }];
     const fechada: Existente[] = [{ pessoaRef: '1', centro: '65302', vigenteDe: '2026-10-01', vigenteAte: '2026-11-30' }];
     expect(planejar(linhas, pessoas, fechada, '2026-12-01')).toMatchObject({ abrir: [{ pessoaRef: '1', centro: '65302' }], fechar: [], iguais: 0 });
     expect(mensagem(() => planejar(linhas, pessoas, fechada, '2026-11-30'))).toMatch(/não é posterior/);
