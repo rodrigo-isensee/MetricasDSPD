@@ -304,6 +304,15 @@ export function gerarCapacidadeMock(config: Pick<ConfigMock, 'hoje'>): RespostaC
         }
       return { categoria, projetoPpm: null, categoriaPropria: segundos, total: segundos }
     }),
+    // prova real (GV-0b): projetos do quadro 35 com horas no mês, em ordem por id; limite de 100 h; fora de qualquer soma
+    provaReal: {
+      limiteSegundos: 360000,
+      projetos: [
+        { cardId: '1001', segundosMes: 72000, segundosAcumulados: 288000, abaixoDoLimite: true },
+        { cardId: '1002', segundosMes: 36000, segundosAcumulados: 360000, abaixoDoLimite: false },
+        { cardId: '1003', segundosMes: 54000, segundosAcumulados: 900000, abaixoDoLimite: false },
+      ],
+    },
   }
 
   const janelaPercentis = {

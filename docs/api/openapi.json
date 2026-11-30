@@ -56905,6 +56905,58 @@
                                     ],
                                     "additionalProperties": false
                                   }
+                                },
+                                "provaReal": {
+                                  "type": "object",
+                                  "properties": {
+                                    "limiteSegundos": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "projetos": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "cardId": {
+                                            "type": "string",
+                                            "minLength": 1
+                                          },
+                                          "titulo": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 200
+                                          },
+                                          "segundosMes": {
+                                            "type": "integer",
+                                            "minimum": 0,
+                                            "maximum": 9007199254740991
+                                          },
+                                          "segundosAcumulados": {
+                                            "type": "integer",
+                                            "minimum": 0,
+                                            "maximum": 9007199254740991
+                                          },
+                                          "abaixoDoLimite": {
+                                            "type": "boolean"
+                                          }
+                                        },
+                                        "required": [
+                                          "cardId",
+                                          "segundosMes",
+                                          "segundosAcumulados",
+                                          "abaixoDoLimite"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    }
+                                  },
+                                  "required": [
+                                    "limiteSegundos",
+                                    "projetos"
+                                  ],
+                                  "additionalProperties": false
                                 }
                               },
                               "required": [

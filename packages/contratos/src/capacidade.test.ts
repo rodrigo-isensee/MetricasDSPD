@@ -1230,9 +1230,43 @@ describe('contrato capacidade v1 (119 CT-031): semProjetoSegundos e leitura tole
     ).toBe(true)
   })
 
+  it('GV-0b: provaReal é opcional; com ela, abaixoDoLimite precisa casar com segundosAcumulados < limiteSegundos', () => {
+    const prova = (): Obj => ({
+      limiteSegundos: 360000,
+      projetos: [
+        { cardId: '1001', segundosMes: 3600, segundosAcumulados: 359999, abaixoDoLimite: true },
+        {
+          cardId: '1002',
+          titulo: 'Projeto B',
+          segundosMes: 3600,
+          segundosAcumulados: 360000,
+          abaixoDoLimite: false,
+        },
+      ],
+    })
+    const com = (mexer: (p: Obj) => void): boolean =>
+      sem((r) => {
+        const p = prova()
+        mexer(p)
+        ;(r.businessmap.investimento.governanca as Obj).provaReal = p
+      }, respostaCapacidadeSchema)
+    expect(com(() => {})).toBe(true)
+    // 99 h 59 min 59 s: abaixo; exatamente 100 h: não abaixo
+    expect(com((p) => ((p.projetos as Obj[])[0]!.abaixoDoLimite = false))).toBe(false)
+    expect(com((p) => ((p.projetos as Obj[])[1]!.abaixoDoLimite = true))).toBe(false)
+    expect(com((p) => ((p.projetos as Obj[])[1]!.segundosAcumulados = 359999))).toBe(false)
+    // título é opcional; id repetido, campo de pessoa e valor fora de segundos são recusados
+    expect(com((p) => delete (p.projetos as Obj[])[1]!.titulo)).toBe(true)
+    expect(com((p) => ((p.projetos as Obj[])[1]!.cardId = '1001'))).toBe(false)
+    expect(com((p) => ((p.projetos as Obj[])[0]!.responsavel = 'x'))).toBe(false)
+    expect(com((p) => ((p.projetos as Obj[])[0]!.segundosMes = 1.5))).toBe(false)
+    expect(com((p) => (p.extra = 1))).toBe(false)
+    expect(com((p) => (p.projetos = []))).toBe(true)
+  })
+
   it('B-LT: a leitura ignora chave nova em objeto fechado e a estrita a recusa', () => {
     const mexer = (r: RespostaCapacidade): void => {
-      ;(r.businessmap.investimento.governanca as Obj).provaReal = 1
+      ;(r.businessmap.investimento.governanca as Obj).chaveFutura = 1
       ;(r.businessmap.investimento as Obj).campoNovo = 'x'
     }
     expect(sem(mexer, respostaCapacidadeSchema)).toBe(false)
@@ -1241,7 +1275,7 @@ describe('contrato capacidade v1 (119 CT-031): semProjetoSegundos e leitura tole
     mexer(r)
     const lida = respostaCapacidadeLeitura.parse(r)
     expect('campoNovo' in lida.businessmap.investimento).toBe(false)
-    expect('provaReal' in (lida.businessmap.investimento.governanca as Obj)).toBe(false)
+    expect('chaveFutura' in (lida.businessmap.investimento.governanca as Obj)).toBe(false)
   })
 
   it('B-LT: a leitura mantém o superRefine e os checks da resposta', () => {
