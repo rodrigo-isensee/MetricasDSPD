@@ -3,6 +3,10 @@ import { describe, expect, it } from 'vitest'
 import { gerarCapacidadeMock } from '@metricas-dspd/mock'
 import { Distribuicao } from './Distribuicao'
 import { Transversais } from './Transversais'
+import { COMO_LER, LEGENDA_ADMINISTRATIVO, TIPOS_ADMINISTRATIVO } from './textos'
+
+// Lista fechada de capacidade-categorias.json (develop do back, versão 2026-11-29-v3): regras com categoria administrativo.
+const TIPOS_DA_BK1B = ['Gestão', 'Status report', 'Sprint']
 
 const dto = gerarCapacidadeMock({ hoje: '2026-11-15T12:00:00-03:00' })
 const inv = dto.businessmap.investimento
@@ -42,6 +46,21 @@ describe('Distribuicao (F2c)', () => {
     render(<Distribuicao investimento={alterado} />)
     expect(screen.getAllByTestId('linha-sem-horas')).toHaveLength(1)
     expect(screen.getAllByTestId('faixa-categoria')).toHaveLength(inv.categorias.length)
+  })
+
+  it('legenda do Administrativo e Como ler dizem a regra da BK1b, com tipos da lista e sem pessoa nem meta (FK2)', () => {
+    render(<Distribuicao investimento={inv} />)
+    const linha = screen
+      .getAllByTestId('linha-categoria')
+      .find((l) => within(l).queryByTestId('legenda-administrativo'))!
+    expect(linha).toHaveTextContent('Administrativo')
+    const comoLer = COMO_LER.itens.find((i) => i.startsWith('Administrativo'))!
+    for (const texto of [screen.getByTestId('legenda-administrativo').textContent, comoLer]) {
+      for (const t of TIPOS_DA_BK1B) expect(texto).toContain(t)
+      expect(texto).not.toMatch(/meta/i)
+    }
+    expect(LEGENDA_ADMINISTRATIVO).toContain('Gestão')
+    expect([...TIPOS_ADMINISTRATIVO]).toEqual(TIPOS_DA_BK1B)
   })
 
   it('amostra pequena mostra o aviso com a quantidade', () => {

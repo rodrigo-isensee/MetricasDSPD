@@ -13,12 +13,22 @@ export const SUBTITULO =
 export const FINALIDADE =
   'Esta aba mostra, para o departamento, como o tempo apontado se distribui por categoria e que resultados acompanham cada uma, para leitura em conjunto. Não há ranking, meta por pessoa, comparação entre equipes nem avaliação individual.'
 
+/** FK2: tipos de card que a regra da BK1b manda para o Administrativo (capacidade-categorias.json da develop do back, versão 2026-11-29-v3: tipo gestao, status-report e sprint). */
+export const TIPOS_ADMINISTRATIVO = ['Gestão', 'Status report', 'Sprint'] as const
+
+const listaTipos = TIPOS_ADMINISTRATIVO.join(', ').replace(/, ([^,]*)$/, ' e $1')
+
+export const LEGENDA_ADMINISTRATIVO = `Horas apontadas em cards dos tipos ${listaTipos}.`
+
 export const COMO_LER = {
   titulo: 'Como ler esta aba',
   itens: [
     'Ausência de apontamento significa dia útil sem apontamento. Não é controle de ponto.',
     'Nenhuma visão compara equipes entre si.',
     'Esta aba fica fora da exportação do painel.',
+    'Administrativo reúne as horas apontadas em cards dos tipos ' +
+      listaTipos +
+      '. A regra é por tipo de card, não por pessoa.',
   ],
 } as const
 
