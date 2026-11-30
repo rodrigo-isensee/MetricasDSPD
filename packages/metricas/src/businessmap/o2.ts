@@ -4,6 +4,8 @@ import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { diaDeIso, horasUteisEntre, fimDoExpediente } from '../core/calendario'
 import { LIMITE_PARADO_DIAS_UTEIS } from '../core/criterios'
 import { percentis, taxa } from '../core/estatistica'
+import { minimo } from '../core/extremos'
+import { situacaoDoItem } from './situacao-idade'
 import { slug } from '../slug'
 import { amostraBM } from './amostra'
 import {
@@ -53,12 +55,8 @@ export function calcularO2(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO2 {
 
   const itens = ordenarNeutro(aberto, ({ m }) => [m.card.card_id]).map(({ m, e }) => {
     const idade = du(ctx, idadeHUEm(ctx, m, t))
-    const ref = referenciaPorTipo.get(m.card.tipo)
-    let situacao: ResultadoO2['itens'][number]['situacao'] = 'sem-referencia'
-    if (ref && ref.status === 'ok') {
-      situacao =
-        idade > ref.valor.p95 ? 'acima-p95' : idade > ref.valor.p85 ? 'entre-p85-p95' : 'dentro'
-    }
+    const ref = referenciaPorTipo.get(m.card.tipo) as Estatistica<Percentis>
+    const sit = situacaoDoItem(idade, ref)
     const semMover = du(ctx, horasUteisEntre(e.ultimaTransicao as number, t, ctx.cal))
     const motivo = e.bloqueioAberto?.motivo ?? null
     return {
@@ -68,7 +66,7 @@ export function calcularO2(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO2 {
       etapa: umaEquipe ? (e.coluna as string) : e.tipoColuna === 'fila' ? 'Fila' : 'Execução',
       idadeDiasUteis: r2(idade),
       semMoverHaDiasUteis: r2(semMover),
-      situacao,
+      ...sit,
       bloqueioMotivo: motivo,
     }
   })
@@ -90,6 +88,19 @@ export function calcularO2(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO2 {
   const sugerido = ordenarNeutro(comAbertos, (x) => [-x.acimaP85, -x.abertos, x.tipo])[0]
   const acimaP95 = itens.filter((i) => i.situacao === 'acima-p95').length
   const algumaRef = tipos.some((x) => x.referencia.status === 'ok' && x.abertos > 0)
+  // Sem nenhuma referência de 20 ou mais, o veredito da mesma regra sobre as referências de amostra pequena (n = a menor delas).
+  const pequenas = itens.flatMap((i) =>
+    i.situacaoAmostraPequena ? [i.situacaoAmostraPequena] : [],
+  )
+  const statusMetaPequena =
+    algumaRef || pequenas.length === 0
+      ? undefined
+      : {
+          n: minimo(pequenas.map((p) => p.n)),
+          valor: pequenas.some((p) => p.valor === 'acima-p95')
+            ? ('fora' as const)
+            : ('dentro' as const),
+        }
   return {
     base: baseAmostral(itens.length, 'itens abertos', janela, {
       n: concluidos,
@@ -112,5 +123,6 @@ export function calcularO2(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO2 {
       })),
     },
     statusMeta: !algumaRef ? 'sem-referencia' : acimaP95 === 0 ? 'dentro' : 'fora',
+    ...(statusMetaPequena ? { statusMetaAmostraPequena: statusMetaPequena } : {}),
   }
 }

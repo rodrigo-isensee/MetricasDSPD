@@ -66,39 +66,43 @@ export function calcularT5(ctx: ContextoBM, f: FiltrosFluxo): ResultadoT5 {
     fim: isoDeDia(somarMeses(diaDeIso(periodo.fim), -6)),
   }
   const ant = noPeriodo(anteriorJ)
-  // Seleção separada da ordem de exibição: os 2 sistemas com maior parcela de falha, só para a variação.
-  const comPct = porSistema.flatMap((g) =>
-    g.estatistica.status === 'ok' ? [{ g, pct: g.estatistica.valor.pctFalha }] : [],
-  )
+  // Seleção separada da ordem de exibição: os 2 sistemas com maior parcela de falha, só para a variação. Entram os de amostra pequena
+  // (1 a 19 itens, ADR 0039, 11a), que levam o valor nos irmãos `...AmostraPequena`.
+  // Todo grupo tem ao menos 1 item (os nomes saem dos próprios itens), então `valor` existe sempre.
+  const comPct = porSistema.map((g) => ({
+    g,
+    pct: (g.estatistica.valor as { pctFalha: number }).pctFalha,
+  }))
   const piores = ordenarNeutro(comPct, (x) => [-x.pct, -x.g.n, x.g.nome]).slice(0, 2)
   const variacaoSemestre = piores.map(({ g, pct: atualPct }) => {
     const doAnt = ant.filter((m) => m.card.sistema === g.nome)
-    const anteriorPct = publicavel(doAnt.length)
-      ? r2((doAnt.filter((m) => m.card.origem_demanda !== null).length / doAnt.length) * 100)
-      : null
-    const ok = anteriorPct !== null && anteriorPct !== 0
-    // De 1 a 19 itens no semestre anterior: irmãos `...AmostraPequena` com `n` (ADR 0039, decisão 11a); os campos velhos seguem null.
-    const aPeq = amostraPequena(doAnt.length)
-      ? r2((doAnt.filter((m) => m.card.origem_demanda !== null).length / doAnt.length) * 100)
-      : null
+    const pctAnt =
+      doAnt.length === 0
+        ? null
+        : r2((doAnt.filter((m) => m.card.origem_demanda !== null).length / doAnt.length) * 100)
+    const atualPequena = amostraPequena(g.n)
+    const anteriorPequena = amostraPequena(doAnt.length)
+    const anteriorPct = publicavel(doAnt.length) ? pctAnt : null
+    const ok = anteriorPct !== null && anteriorPct !== 0 && !atualPequena
+    // Variação com algum lado de 1 a 19 itens: o irmão leva `n` = o menor dos dois lados; os campos velhos seguem null.
+    const nVar = Math.min(g.n, doAnt.length)
     return {
       sistema: g.nome,
-      atualPct,
+      atualPct: atualPequena ? null : atualPct,
       anteriorPct,
       variacaoPct: ok ? r2(((atualPct - anteriorPct) / anteriorPct) * 100) : null,
-      ...(aPeq === null
-        ? {}
-        : {
-            anteriorPctAmostraPequena: { n: doAnt.length, valor: aPeq },
-            ...(aPeq !== 0
-              ? {
-                  variacaoPctAmostraPequena: {
-                    n: doAnt.length,
-                    valor: r2(((atualPct - aPeq) / aPeq) * 100),
-                  },
-                }
-              : {}),
-          }),
+      ...(atualPequena ? { atualPctAmostraPequena: { n: g.n, valor: atualPct } } : {}),
+      ...(anteriorPequena
+        ? { anteriorPctAmostraPequena: { n: doAnt.length, valor: pctAnt as number } }
+        : {}),
+      ...((atualPequena || anteriorPequena) && pctAnt !== null && pctAnt !== 0
+        ? {
+            variacaoPctAmostraPequena: {
+              n: nVar,
+              valor: r2(((atualPct - pctAnt) / pctAnt) * 100),
+            },
+          }
+        : {}),
     }
   })
   return {
