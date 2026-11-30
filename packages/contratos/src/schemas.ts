@@ -863,6 +863,14 @@ export const resultadoS3 = z.object({
           pctAmostraPequena: amostraPequenaSchema(z.number()).optional(),
         }),
       ),
+      /** Pedido 121 (P-L6-3): chamados do mês sem P1 a P5; `n` + soma das prioridades = `total`. `pct` null com menos de 20 no mês (ADR 0039). Opcional: compatível. */
+      semPrioridade: z
+        .object({
+          n: z.number(),
+          pct: z.number().nullable(),
+          pctAmostraPequena: amostraPequenaSchema(z.number()).optional(),
+        })
+        .optional(),
       /** P1 + P2 em %, null com menos de 20 chamados no mês. */
       p1p2Pct: z.number().nullable(),
       /** K-592 L3c: de 1 a 19 chamados no mês, o P1 + P2 em % com `n`; `p1p2Pct` segue null. */

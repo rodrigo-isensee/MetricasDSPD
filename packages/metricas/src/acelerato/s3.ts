@@ -44,12 +44,20 @@ export function calcularS3(ctx: ContextoAC, f: FiltrosSustentacao): ResultadoS3 
         ...pctPequeno(n, doMes.length, 'pct'),
       }
     })
+    const semN = doMes.length - por.reduce((a, l) => a + l.n, 0)
+    const semPct = pctOuNulo(semN, doMes.length)
     const p1p2 = doMes.filter((x) => x.c.prioridade === 'P1' || x.c.prioridade === 'P2').length
     return {
       mes: b.chave,
       emAndamento: b.emAndamento,
       total: doMes.length,
       porPrioridade: por,
+      /** Chamados do mês sem P1 a P5 (121, P-L6-3): mesma base e regra dos 20 das prioridades. */
+      semPrioridade: {
+        n: semN,
+        pct: semPct === null ? null : r2(semPct),
+        ...pctPequeno(semN, doMes.length, 'pct'),
+      },
       p1p2Pct: publicavel(doMes.length) ? r2((p1p2 / doMes.length) * 100) : null,
       ...pctPequeno(p1p2, doMes.length, 'p1p2Pct'),
       ajustesManuais: doMes.filter((x) => x.c.prioridade_ajustada_manualmente).length,
