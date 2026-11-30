@@ -93,7 +93,7 @@ export const SEM_BASE = 'Sem linha de base: nenhum mês anterior com dado neste 
 
 /** F2b: cartões do topo e bloco Capacidade (nomes do HTML do dono; a cobertura segue a G4). */
 export const SEM_DADO_AINDA = 'sem dado ainda'
-export const SEM_BASE_CARTAO = 'sem linha de base'
+export const SEM_BASE_CARTAO = 'Sem linha de base'
 export const VS_BASE = 'vs. linha de base'
 
 export const CARTOES_TOPO = {
@@ -102,6 +102,9 @@ export const CARTOES_TOPO = {
   evolucao: 'Evolução e adequação',
   sustentacao: 'Sustentação',
   cobertura: 'Cobertura do apontamento',
+  descHoras: 'Inclui horas extras',
+  descEvolucao: 'Negócio + saúde + eficiência + regulatório',
+  descSustentacao: 'Sustentação vem do Acelerato',
 } as const
 
 /** Legenda da cobertura (G4): o teto vem do contrato, formatado "8 h 48". */
