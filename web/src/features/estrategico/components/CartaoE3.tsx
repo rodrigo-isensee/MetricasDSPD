@@ -1,5 +1,5 @@
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
-import { CartaoMetrica, RegiaoRolavel } from '@/components/ui'
+import { CartaoMetrica, TabelaDados } from '@/components/ui'
 import { propsCartao } from '@/features/painel/propsCartao'
 import { fmtInteiro, fmtPct } from '@/lib/formatar'
 import { NOTAS_ESTRATEGICO } from '../notas'
@@ -55,63 +55,51 @@ export function CartaoE3({ filtros }: { filtros: FiltrosFluxo }) {
             {fmtInteiro(d.comFicha.k)} de {fmtInteiro(d.comFicha.n)} iniciativas com resultado
             declarado
           </p>
-          <RegiaoRolavel rotulo="Iniciativas e resultados" testid="tabela-E3">
-            <table className="w-full text-sm">
-              <caption className="sr-only">Entrega × resultado por iniciativa</caption>
-              <thead>
-                <tr>
-                  <th scope="col" className="px-2 py-1 text-left">
-                    Iniciativa
-                  </th>
-                  <th scope="col" className="px-2 py-1 text-left">
-                    Resultado esperado
-                  </th>
-                  <th scope="col" className="px-2 py-1 text-left">
-                    Ganho medido ÷ previsto
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {lista.map((i) => (
-                  <tr key={i.cardId} className="border-t border-borda align-top">
-                    <th scope="row" className="px-2 py-1 text-left font-medium">
-                      {i.nome} <span className="font-normal text-texto-2">({i.situacao})</span>
-                    </th>
-                    <td className="px-2 py-1">
-                      {i.ficha ? (
-                        <>
-                          {i.ficha.resultadoEsperado}
-                          <br />
-                          Declarado antes do início:{' '}
-                          {i.ficha.declaradoAntesDoInicio ? 'sim' : 'não'}
-                        </>
-                      ) : (
-                        <span className="rounded bg-atencao-fundo px-2 py-0.5 font-semibold text-atencao">
-                          Sem resultado declarado
-                        </span>
-                      )}
-                    </td>
-                    <td className="px-2 py-1">
-                      {i.ficha && i.ficha.declaradoAntesDoInicio && i.atingimentoPct !== null ? (
-                        <div className="flex items-center gap-2">
-                          <BarraAtingimento pct={i.atingimentoPct} />
-                          <span>
-                            {fmtPct(i.atingimentoPct)} · {i.ficha.medida}
-                          </span>
-                        </div>
-                      ) : (
-                        <span className="text-texto-2">
-                          {i.ficha
-                            ? 'Sem medição comparável com o previsto declarado antes do início'
-                            : '—'}
-                        </span>
-                      )}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </RegiaoRolavel>
+          <div className="[&_tbody_td]:align-top [&_tbody_th]:align-top">
+            <TabelaDados
+              codigo="E3"
+              legenda="Entrega × resultado por iniciativa"
+              vazio="Nenhuma iniciativa no recorte."
+              colunas={[
+                { chave: 'i', titulo: 'Iniciativa' },
+                { chave: 'r', titulo: 'Resultado esperado' },
+                { chave: 'g', titulo: 'Ganho medido ÷ previsto' },
+              ]}
+              linhas={lista.map((i) => ({
+                i: (
+                  <>
+                    {i.nome} <span className="font-normal text-texto-2">({i.situacao})</span>
+                  </>
+                ),
+                r: i.ficha ? (
+                  <>
+                    {i.ficha.resultadoEsperado}
+                    <br />
+                    Declarado antes do início: {i.ficha.declaradoAntesDoInicio ? 'sim' : 'não'}
+                  </>
+                ) : (
+                  <span className="rounded bg-atencao-fundo px-2 py-0.5 font-semibold text-atencao">
+                    Sem resultado declarado
+                  </span>
+                ),
+                g:
+                  i.ficha && i.ficha.declaradoAntesDoInicio && i.atingimentoPct !== null ? (
+                    <div className="flex items-center gap-2">
+                      <BarraAtingimento pct={i.atingimentoPct} />
+                      <span>
+                        {fmtPct(i.atingimentoPct)} · {i.ficha.medida}
+                      </span>
+                    </div>
+                  ) : (
+                    <span className="text-texto-2">
+                      {i.ficha
+                        ? 'Sem medição comparável com o previsto declarado antes do início'
+                        : '—'}
+                    </span>
+                  ),
+              }))}
+            />
+          </div>
         </div>
       )}
     </CartaoMetrica>
