@@ -134,7 +134,13 @@ function Corpo({ d }: { d: Ok }) {
       </p>
       <section aria-labelledby="pv1-distribuicao" className="flex flex-col gap-2">
         <h4 id="pv1-distribuicao" className="text-sm font-bold">
-          Distribuição das respostas por pergunta (consolidado)
+          Como as pessoas responderam a cada pergunta (todas as áreas juntas)
+          {consolidado.status === 'publicado' && (
+            <span className="font-normal text-texto-2" data-testid="n-consolidado">
+              {' '}
+              · {fmtInteiro(consolidado.n)} respostas
+            </span>
+          )}
         </h4>
         {consolidado.status === 'base-insuficiente' ? (
           <BaseInsuficiente
