@@ -139,6 +139,8 @@ export interface BarrasProps {
   notaDaCategoria?: (rotulo: string) => string | undefined
   /** Unidade para eixo e tabela ("itens", "dias úteis", "%"). */
   unidade?: string
+  /** Unidade só dos títulos das colunas da tabela, quando a célula é a contagem e o gráfico, o percentual (E2). */
+  unidadeTabela?: string
   formatar?: (v: number) => string
   /**
    * Formato decidido pela célula (série da categoria), não pelo valor: vale na tabela, na dica e no rótulo
@@ -359,6 +361,7 @@ export function Barras({
   modo = 'agrupado',
   somaTotal = false,
   unidade = 'itens',
+  unidadeTabela,
   formatar = (v) => fmtInteiro(v),
   formatarCelula,
   referencias = [],
@@ -471,7 +474,7 @@ export function Barras({
     { chave: '__cat', titulo: 'Categoria' },
     ...cfg.map((s) => ({
       chave: s.chave,
-      titulo: `${s.rotulo} (${unidade})`,
+      titulo: `${s.rotulo} (${unidadeTabela ?? unidade})`,
       alinhar: 'direita' as const,
     })),
     ...(comTotal

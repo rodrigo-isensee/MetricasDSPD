@@ -309,18 +309,21 @@ function naturezasDoE7(d: ResultadoE7) {
   return presentes.length > 0 ? presentes : NATUREZAS_T3
 }
 
+/** Participação do sistema: a publicada (20 ou mais) ou a de 1 a 19 entregas (K-658 L7b); o front não calcula. */
+const participacaoDe = (s: ResultadoE7['sistemas'][number]) =>
+  s.participacao ?? s.participacaoAmostraPequena?.valor ?? null
+
 function leituraE7(d: ResultadoE7): string | undefined {
   const s = d.sistemas[0]
   if (!s) return undefined
-  if (d.total < 20)
-    return `${fmtInteiro(d.total)} ${plural(d.total, 'entrega', 'entregas')} no período: abaixo de 20, só a contagem por sistema é publicada.`
-  if (s.participacao?.status !== 'ok')
-    return `${fmtInteiro(d.total)} entregas no período, mas nenhum sistema chegou a 20 entregas: só a contagem por sistema é publicada.`
+  const p = participacaoDe(s)
+  if (!p)
+    return `${fmtInteiro(d.total)} ${plural(d.total, 'entrega', 'entregas')} no período, mas nenhum percentual por sistema foi publicado: só a contagem por sistema.`
   const nova = s.porNatureza.find((x) => nomeNatureza(x) === 'Correção em produção')
   const achada = nova ?? s.porNatureza.find((x) => nomeNatureza(x) === 'Sustentação')
   const sust = achada?.taxa
   const nome = nova ? 'correção em produção' : 'sustentação'
-  return `O sistema ${s.sistema} ficou com ${textoTaxa(s.participacao)} das entregas do período${sust?.status === 'ok' ? `, ${textoTaxa(sust)} delas de ${nome}` : ''}.`
+  return `O sistema ${s.sistema} ficou com ${textoTaxa(p)} das entregas do período${sust?.status === 'ok' ? `, ${textoTaxa(sust)} delas de ${nome}` : ''}.`
 }
 
 /**
@@ -335,19 +338,23 @@ export function CartaoE7({ filtros }: P) {
       id="E7"
       q={q}
       semTabela
-      baseVariante={d && d.total >= 20 ? 'ok' : 'insuficiente'}
+      baseVariante="ok"
       aplicaveis={['sistema', 'periodo']}
       leitura={d ? leituraE7(d) : undefined}
     >
       {(r) => {
-        const rotulo = (s: ResultadoE7['sistemas'][number]) =>
-          s.participacao?.status === 'ok'
-            ? `${s.sistema} · ${textoTaxa(s.participacao)} (${fmtInteiro(s.entregas)})`
+        const rotulo = (s: ResultadoE7['sistemas'][number]) => {
+          const p = participacaoDe(s)
+          if (p?.status === 'ok')
+            return `${s.sistema} · ${textoTaxa(p)} (${fmtInteiro(s.entregas)})`
+          return p
+            ? `${s.sistema} · ${textoTaxa(p)}`
             : `${s.sistema} · ${fmtInteiro(s.entregas)} de ${fmtInteiro(r.total)}`
+        }
         const naturezas = naturezasDoE7(r)
         return (
           <div className="flex flex-col gap-3">
-            {r.total < 20 && (
+            {r.sistemas.length > 0 && r.sistemas.every((x) => !participacaoDe(x)) && (
               <AmostraInsuficiente
                 n={r.total}
                 unidade={r.base.unidade}
@@ -390,7 +397,7 @@ export function CartaoE7({ filtros }: P) {
             <TabelaDados
               codigo="E7"
               ordemPadrao="Ordem inicial: do sistema com mais entregas para o com menos"
-              legenda="Entregas e participação por sistema; Ordem inicial: do sistema com mais entregas para o com menos; sistemas com menos de 20 entregas mostram k de n"
+              legenda="Entregas e participação por sistema; Ordem inicial: do sistema com mais entregas para o com menos; sistemas com menos de 20 entregas trazem o aviso de amostra pequena"
               colunas={[
                 { chave: 's', titulo: 'Sistema', ordenar: 'texto' },
                 {
@@ -410,13 +417,15 @@ export function CartaoE7({ filtros }: P) {
               amostraInsuficiente={(i) => r.sistemas[i]?.participacao?.status !== 'ok'}
               linhas={r.sistemas.map((s) => ({
                 s: s.sistema,
-                p:
-                  s.participacao?.status === 'ok'
-                    ? celula(textoTaxa(s.participacao), s.participacao.pct)
+                p: (() => {
+                  const p = participacaoDe(s)
+                  return p
+                    ? celula(textoTaxa(p), p.pct ?? null)
                     : celula(
-                        `${fmtInteiro(s.entregas)} de ${fmtInteiro(r.total)} (percentual não publicado, menos de 20)`,
+                        `${fmtInteiro(s.entregas)} de ${fmtInteiro(r.total)} (percentual não publicado)`,
                         null,
-                      ),
+                      )
+                })(),
                 e: celula(fmtInteiro(s.entregas), s.entregas),
               }))}
             />

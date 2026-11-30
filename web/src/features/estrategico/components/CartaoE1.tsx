@@ -3,7 +3,7 @@ import { Dispersao } from '@/components/charts'
 import { AmostraInsuficiente, CartaoMetrica, NumeroGrande, ReguaPercentis } from '@/components/ui'
 import { leituraPercentil, rotuloDoNivel } from '@/content/termos-base'
 import { propsCartao } from '@/features/painel/propsCartao'
-import { fmtDiasUteis, fmtInteiro, fmtPct, fmtTrimestre, textoJanela } from '@/lib/formatar'
+import { fmtDiasUteis, fmtInteiro, fmtPct, fmtTrimestre, plural, textoJanela } from '@/lib/formatar'
 import { NOTAS_ESTRATEGICO } from '../notas'
 import { LeiaJunto } from '@/features/complementares/LeiaJunto'
 import { useMetricaDoCartao } from '@/features/painel/useMetricaDoCartao'
@@ -43,8 +43,7 @@ export function CartaoE1({ filtros }: { filtros: FiltrosFluxo }) {
             <div className="flex flex-col gap-3">
               <p className="text-sm text-texto-2" data-testid="e1-bases">
                 Pontos: {fmtInteiro(seg.pontos.length)} projetos concluídos no período · Percentis:{' '}
-                {fmtInteiro(e.n)}{' '}
-                {e.status === 'insuficiente' ? 'de 20 projetos mínimos' : 'projetos'} nas últimas{' '}
+                {fmtInteiro(e.n)} {plural(e.n, 'projeto', 'projetos')} nas últimas{' '}
                 {textoJanela(d.janelaPercentis)}
               </p>
               {seg.pontos.length > 0 && (

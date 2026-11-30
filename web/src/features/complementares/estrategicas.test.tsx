@@ -127,13 +127,13 @@ describe('E6 Datas do portfólio', () => {
 })
 
 describe('E7 Entregas por sistema (participação percentual, sem valores em reais)', () => {
-  it('mostra a participação por sistema, ordenada por volume, com "k de n" abaixo de 20 entregas', async () => {
+  it('mostra a participação por sistema, ordenada por volume, com o percentual que o servidor mandar (K-658 L7b)', async () => {
     const el = await abrir('E7', <CartaoE7 filtros={FILTROS_FLUXO} />)
     const tabela = within(el).getByRole('table', { name: /Entregas e participação por sistema/ })
     const linhas = within(tabela).getAllByRole('row').slice(1)
     expect(linhas[0]).toHaveTextContent(/Protheus\s*\d+(,\d)?%\s*\d+/)
     const ultima = linhas.at(-1)!
-    expect(ultima).toHaveTextContent(/\d+ de \d+ \(percentual não publicado, menos de 20\)/)
+    expect(ultima).toHaveTextContent(/\d+(,\d)?%\s*\d+/)
     expect(el).toHaveTextContent(/O sistema Protheus ficou com \d+(,\d)?% das entregas do período/)
     expect(el).toHaveTextContent('Não inclui os chamados da sustentação (Acelerato)')
   })
@@ -489,6 +489,7 @@ describe('ramos de leitura dos cartões', () => {
           ...s,
           entregas: 10,
           participacao: null,
+          participacaoAmostraPequena: undefined,
           porNatureza: s.porNatureza.map((x) => ({
             ...x,
             taxa: { status: 'insuficiente', k: 1, n: 10, minimo: 20 },
@@ -498,7 +499,7 @@ describe('ramos de leitura dos cartões', () => {
     })
     const el = await abrir('E7', <CartaoE7 filtros={FILTROS_FLUXO} />, fonte)
     expect(el).toHaveTextContent(
-      /60 entregas no período, mas nenhum sistema chegou a 20 entregas: só a contagem por sistema é publicada\./,
+      /60 entregas no período, mas nenhum percentual por sistema foi publicado: só a contagem por sistema\./,
     )
     expect(el.textContent).not.toMatch(/abaixo de 20, só a contagem/)
     expect(el.textContent).not.toMatch(/\d%/)
