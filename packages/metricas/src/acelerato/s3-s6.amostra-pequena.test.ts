@@ -80,6 +80,36 @@ describe('S3: percentual por prioridade e P1+P2 do mês', () => {
   })
 })
 
+describe('S3: semPrioridade por mês (121, P-L6-3)', () => {
+  const sem = (n: number, semN: number) => {
+    const chamados = Array.from({ length: n }, (_, i) => {
+      const { prioridade: _p, ...c } = chamado(i)
+      return i < semN ? c : { ...c, prioridade: 'P3' as const }
+    })
+    const base: BaseAC = { chamados, etapas: [], config: { alvos: ALVOS_PADRAO, criterios: [] } }
+    return calcularS3(criarContextoAC(base, HOJE, CALENDARIO_PADRAO), F).meses.filter(
+      (m) => m.total > 0,
+    )[0]
+  }
+  it('25 chamados, 5 sem prioridade: n 5, pct 20 e a soma fecha o total', () => {
+    const m = sem(25, 5)
+    expect(m?.semPrioridade).toEqual({ n: 5, pct: 20 })
+    expect((m?.porPrioridade.reduce((a, p) => a + p.n, 0) ?? 0) + (m?.semPrioridade?.n ?? 0)).toBe(
+      m?.total,
+    )
+  })
+  it('19 chamados: pct null e irmão com n e valor', () => {
+    expect(sem(19, 5)?.semPrioridade).toEqual({
+      n: 5,
+      pct: null,
+      pctAmostraPequena: { n: 19, valor: 26.32 },
+    })
+  })
+  it('sem chamado sem prioridade: n 0', () => {
+    expect(sem(25, 0)?.semPrioridade).toEqual({ n: 0, pct: 0 })
+  })
+})
+
 describe('S4: percentual do nível dentro da prioridade', () => {
   const niveis = (i: number) => ({ nivel_resolucao: i < 4 ? ('N2' as const) : ('N1' as const) })
   const nivelN2 = (n: number) =>
