@@ -26,14 +26,17 @@ describe('0061: esforco_declarado em dim_card e dim_card_versao', () => {
     for (const q of ddl.up) expect(q).not.toMatch(/DEFAULT|CHECK|UPDATE|GRANT|INSERT/i);
   });
 
-  it('não é coluna de pessoa: GRANT por coluna só ao dspd_api_capacidade em dim_card; fora do dspd_api e de dim_card_versao', () => {
+  it('não é coluna de pessoa: GRANT por coluna só ao dspd_api_capacidade (dim_card e dim_card_versao, K916-R1a); fora do dspd_api', () => {
     expect(COLUNAS_PESSOA.some((p) => p.endsWith('.esforco_declarado'))).toBe(false);
     expect(COLUNAS_API_CAPACIDADE['bm.dim_card']).toContain('esforco_declarado');
     expect(COLUNAS_FORA_DA_API).toContain('dspd_bm.dim_card.esforco_declarado');
     expect(COLUNAS_API_VERSAO['dim_card_versao']).not.toContain('esforco_declarado');
     for (const f of ['9000_grants.sql', 'consolidado.sql']) {
       const grants = lerSql(f).split('\n').filter((l) => l.startsWith('GRANT') && l.includes('esforco_declarado'));
-      expect(grants).toEqual([`GRANT SELECT (card_id, tipo, equipe, objetivo_estrategico, card_pai, finalidade_principal, esforco_declarado, titulo) ON dspd_bm.dim_card TO dspd_api_capacidade;`]);
+      expect(grants).toEqual([
+        `GRANT SELECT (card_id, tipo, equipe, objetivo_estrategico, card_pai, finalidade_principal, esforco_declarado, titulo) ON dspd_bm.dim_card TO dspd_api_capacidade;`,
+        `GRANT SELECT (card_id, vigente_de, esforco_declarado) ON dspd_bm.dim_card_versao TO dspd_api_capacidade;`,
+      ]);
     }
     expect(lerSql('consolidado.sql')).toContain(`'${NOME}'`);
     expect(lerSql(`${NOME}.sql`)).toContain('ADD COLUMN esforco_declarado numeric(7,2) NULL');

@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { montarEsquemas, S_PADRAO } from '../src/plataforma/db/esquemas.js';
 import { COLUNAS_API_APONTAMENTO, COLUNAS_API_CAPACIDADE, gerarGrants, PAPEIS, PAPEL_CAPACIDADE, type Catalogo } from '../src/plataforma/db/grants.js';
@@ -57,9 +59,10 @@ describe('papel dspd_api_capacidade (R12-2)', () => {
     const selects = doPapel.filter((g) => !g.startsWith('GRANT USAGE'));
     for (const g of selects) expect(g, g).toMatch(/^GRANT SELECT \([a-z_, ]+\) ON \w+\.\w+ TO dspd_api_capacidade$/);
     expect(selects.map((g) => /ON \w+\.(\w+) TO/.exec(g)![1]).sort()).toEqual([
-      'ctl_coleta', 'dim_card', 'dim_responsavel', 'fato_apontamento', 'ref_calendario', 'ref_calendario_aplicacao', 'ref_capacidade_categoria', 'ref_feriado', 'ref_pessoa_grupo', 'ref_pessoa_setor', 'ref_tipo_card',
+      'ctl_coleta', 'dim_card', 'dim_card_versao', 'dim_responsavel', 'fato_apontamento', 'ref_calendario', 'ref_calendario_aplicacao', 'ref_capacidade_categoria', 'ref_feriado', 'ref_pessoa_grupo', 'ref_pessoa_setor', 'ref_tipo_card',
     ]);
-    expect(doPapel.join('\n')).not.toMatch(/INSERT|UPDATE|DELETE|TRUNCATE|stg_|evt_|_versao|ctl_coleta_falha|cfg_/);
+    // K916-R1a (revisão da R12-2): `dim_card_versao` é a única `*_versao` concedida, e só com três colunas (testada abaixo)
+    expect(doPapel.join('\n').replace(/dim_card_versao/g, '')).not.toMatch(/INSERT|UPDATE|DELETE|TRUNCATE|stg_|evt_|_versao|ctl_coleta_falha|cfg_/);
   });
   it('de dim_responsavel só `pessoa_ref` e o nome; nunca `responsavel_id`, `responsaveis`, hash, comentário ou categoria do apontamento', () => {
     expect(doPapel).toContain(`GRANT SELECT (pessoa_ref, responsavel_nome) ON ${S_PADRAO.bm}.dim_responsavel TO dspd_api_capacidade`);
@@ -85,12 +88,22 @@ describe('papel dspd_api_capacidade (R12-2)', () => {
     expect(COLUNAS_PESSOA.some((p) => p.endsWith('.iniciativa_card_id'))).toBe(false);
     expect(grants.filter((g) => g.endsWith(' TO dspd_api') && g.includes('fato_apontamento') && g.includes('iniciativa_card_id'))).toEqual([]);
   });
-  it('K916-B1: o papel lê esforco_declarado de dim_card (número em horas, sem pessoa) e só ele; o dspd_api e as versões não o leem', () => {
+  it('K916-B1 e K916-R1a: o papel lê esforco_declarado de dim_card e, em dim_card_versao, só card_id, vigente_de e esforco_declarado; o dspd_api não lê o Esforço em dim_card', () => {
     expect(COLUNAS_API_CAPACIDADE['bm.dim_card']).toContain('esforco_declarado');
     expect(COLUNAS_PESSOA.some((p) => p.endsWith('.esforco_declarado'))).toBe(false);
+    expect(doPapel).toContain(`GRANT SELECT (card_id, vigente_de, esforco_declarado) ON ${S_PADRAO.bm}.dim_card_versao TO dspd_api_capacidade`);
+    expect(COLUNAS_API_CAPACIDADE['bm.dim_card_versao']).toEqual(['card_id', 'vigente_de', 'esforco_declarado']);
+    // nenhuma coluna de pessoa em dim_card_versao para o papel (`responsaveis` fica de fora)
+    expect(COLUNAS_API_CAPACIDADE['bm.dim_card_versao']!.some((c) => COLUNAS_PESSOA.includes(`dspd_bm.dim_card_versao.${c}`))).toBe(false);
     expect(grants.filter((g) => g.includes('esforco_declarado') && g.endsWith(' TO dspd_api'))).toEqual([]);
-    expect(grants.filter((g) => g.includes('esforco_declarado')).every((g) => g.includes(`ON ${S_PADRAO.bm}.dim_card TO dspd_api_capacidade`))).toBe(true);
-    expect(grants.filter((g) => g.includes('dim_card_versao') && g.includes('esforco_declarado'))).toEqual([]);
+    expect(grants.filter((g) => g.includes('esforco_declarado')).every((g) => g.endsWith(' TO dspd_api_capacidade'))).toBe(true);
+  });
+  it('K916-R1a (guarda K-775): nenhuma consulta de capacidade/repositorio.ts que lê esforco_declarado lê pessoa_ref nem responsaveis', () => {
+    const fonte = readFileSync(fileURLToPath(new URL('../src/modulos/capacidade/repositorio.ts', import.meta.url)), 'utf8');
+    const consultas = [...fonte.matchAll(/`(SELECT[^`]*)`/g)].map((m) => m[1]!);
+    const comEsforco = consultas.filter((q) => q.includes('esforco_declarado'));
+    expect(comEsforco.length).toBeGreaterThanOrEqual(1);
+    for (const q of comEsforco) expect(q, q).not.toMatch(/pessoa_ref|responsaveis|responsavel_nome|dim_responsavel|fato_apontamento/);
   });
   it('E1.190: o papel lê card_pai e finalidade_principal de dim_card (rótulo e elo, sem pessoa); o dspd_api não muda', () => {
     expect(doPapel).toContain(`GRANT SELECT (card_id, tipo, equipe, objetivo_estrategico, card_pai, finalidade_principal, esforco_declarado, titulo) ON ${S_PADRAO.bm}.dim_card TO dspd_api_capacidade`);

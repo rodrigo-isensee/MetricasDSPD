@@ -44,7 +44,7 @@ export const PAPEL_CAPACIDADE = 'dspd_api_capacidade';
 
 /**
  * R12-2 (ponto de partida cortado ao que a rota lê; acrescentar exige alteração da revisão): SELECT por coluna e nada além. De `dim_responsavel` só `pessoa_ref` e o nome
- * (nunca `responsavel_id`); de `fato_apontamento`, sem `logged_time_id`, hash, comentário nem categoria; de `dim_card`, sem `responsaveis`. Nada em `stg_`, `evt_`, `*_versao`,
+ * (nunca `responsavel_id`); de `fato_apontamento`, sem `logged_time_id`, hash, comentário nem categoria; de `dim_card`, sem `responsaveis`. Nada em `stg_`, `evt_`, `*_versao` (exceto `dim_card_versao`: `card_id`, `vigente_de`, `esforco_declarado`, K916-R1a),
  * `ctl_coleta_falha` nem em `dspd_ac` (o papel não tem USAGE no schema do Acelerato). `type_id` (fato) e `ref_tipo_card` (com `nome`, E1.174) entram para a categoria do tipo do card (nota E1.69, `mapa_tipos`),
  * e `ref_capacidade_categoria` para as regras de categoria de investimento (L4); `finalidade_principal` (E1.190) e `esforco_declarado` (K916-B1) já entram; `tamanho_declarado` entra quando o lote que os lê vier.
  */
@@ -55,6 +55,9 @@ export const COLUNAS_API_CAPACIDADE: Readonly<Record<string, readonly string[]>>
   // K916-B1 (119): `esforco_declarado` (número do campo 45, em horas, sem pessoa) entra para a faixa de esforço da Capacidade
   // GV-B3b (123, P-GV-T = 1a): `titulo` do card do projeto, só para a prova real da Governança (texto do BusinessMap, sem coluna de pessoa)
   'bm.dim_card': ['card_id', 'tipo', 'equipe', 'objetivo_estrategico', 'card_pai', 'finalidade_principal', 'esforco_declarado', 'titulo'],
+  // K916-R1a (119, P-K916-R1 = b, 13:20; revisão da R12-2 pendente de parecer do security-engineer): o histórico do Esforço, só estas três colunas (nunca `responsaveis`); o Esforço do dia da
+  // entrega só existe aqui (SCD2). Guarda K-775: nenhuma consulta que lê `esforco_declarado` lê `pessoa_ref` (teste estático em `capacidade-papel.test.ts`).
+  'bm.dim_card_versao': ['card_id', 'vigente_de', 'esforco_declarado'],
   'bm.dim_responsavel': ['pessoa_ref', 'responsavel_nome'],
   'bm.ref_pessoa_setor': ['pessoa_ref', 'vigente_de', 'vigente_ate'],
   // Pedido 123 (RHC-B1, E1.322; A5): contas da mesma pessoa (junção na leitura, ADR 0020 R12-2); `incluido_por_versao_id` fica de fora.
