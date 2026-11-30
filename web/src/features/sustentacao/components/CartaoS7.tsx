@@ -1,5 +1,11 @@
 import { Barras } from '@/components/charts'
-import { CartaoMetrica, NumeroGrande, StatusMeta, TabelaDados } from '@/components/ui'
+import {
+  CartaoMetrica,
+  NumeroGrande,
+  SeloAmostraPequena,
+  StatusMeta,
+  TabelaDados,
+} from '@/components/ui'
 import type { FiltrosSustentacao, ResultadoS7 } from '@metricas-dspd/contratos'
 import { entradaDoCatalogo } from '@/content/catalogo-metricas'
 import { fmtInteiro, fmtMes, fmtPct, plural } from '@/lib/formatar'
@@ -47,7 +53,7 @@ function BlocoMensal({
       <TabelaDados
         codigo={`S7-${id}`}
         ordemFixa
-        legenda={`${titulo}: contagem e % dos chamados do mês (a % some com menos de 20 chamados no mês)`}
+        legenda={`${titulo}: contagem e % dos chamados do mês (com menos de 20 chamados no mês a % vem com o aviso de amostra pequena)`}
         colunas={[
           { chave: 'mes', titulo: 'Mês' },
           { chave: 'n', titulo: 'Ocorrências', alinhar: 'direita' },
@@ -58,7 +64,17 @@ function BlocoMensal({
           mes: m.emAndamento ? `${fmtMes(m.mes)} (em andamento)` : fmtMes(m.mes),
           n: fmtInteiro(m.ocorrencias),
           total: fmtInteiro(m.total),
-          pct: m.pct.status === 'ok' ? fmtPct(m.pct.pct, 1) : <TextoInsuficiente n={m.pct.n} />,
+          pct:
+            m.pct.status === 'ok' ? (
+              fmtPct(m.pct.pct, 1)
+            ) : m.pct.pct !== undefined ? (
+              <div className="flex flex-col items-end gap-1">
+                {fmtPct(m.pct.pct, 1)}
+                <SeloAmostraPequena n={m.pct.n} unidade="chamado" />
+              </div>
+            ) : (
+              <TextoInsuficiente n={m.pct.n} />
+            ),
         }))}
       />
     </section>

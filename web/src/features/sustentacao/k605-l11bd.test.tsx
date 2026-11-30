@@ -48,13 +48,13 @@ describe('S5 e S6: evolução e leitura (L11b-d)', () => {
     )
   })
 
-  it('S5: com n 19 mantém o texto atual, sem a frase dos dois motivos', async () => {
+  it('S5: com n 19 mostra o aviso de amostra pequena, sem a frase dos dois motivos', async () => {
     renderizarCartao(<CartaoS5 filtros={FILTROS_SUSTENTACAO} />, {
       fonte: new FonteAjustada({ S5: nDe(19) }),
     })
     const el = await pronto('S5')
     expect(within(el).getByTestId('leitura-S5')).toHaveTextContent(
-      /^19 chamados escalados; abaixo de 20 só as contagens são publicadas\.$/,
+      /^19 chamados escalados; abaixo de 20 os percentuais vêm com o aviso de amostra pequena\.$/,
     )
   })
 
