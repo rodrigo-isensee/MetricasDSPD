@@ -9,6 +9,7 @@ import {
   AmostraInsuficiente,
   CelulaInsuficiente,
   EstadoSemDadoReal,
+  SeloAmostraPequena,
   SeletorLocal,
   StatusMeta,
   ReguaPercentis,
@@ -23,7 +24,7 @@ import { textoTaxa } from '@/features/painel/propsCartao'
 import { fmtHU } from '@/features/sustentacao/formatar'
 import { CartaoComplementar } from './CartaoComplementar'
 import { NotaForaDoFluxo } from '@/features/sustentacao/components/comuns'
-import { CampoSemFonte, Leia } from './comuns'
+import { CampoSemFonte, Leia, ListaInsuficientes } from './comuns'
 
 // Valor de ordenação de uma taxa: só com status ok; de 1 a 19 itens o percentual não ordena (CA-8).
 const pctOrd = (t: Parameters<typeof textoTaxa>[0]) => (t.status === 'ok' ? (t.pct ?? null) : null)
@@ -81,7 +82,7 @@ export function CartaoO17({ filtros }: P) {
       semFonteParcial
       leitura={
         topo && topo.n > 0
-          ? `A causa raiz mais frequente é ${topo.causa}, com ${fmtInteiro(topo.n)} incidentes.`
+          ? `A causa raiz mais frequente é ${topo.causa}, com ${fmtInteiro(topo.n)} ${plural(topo.n, 'incidente', 'incidentes')}.`
           : undefined
       }
     >
@@ -152,6 +153,7 @@ function textoSemResposta(r: {
 export function CartaoS8({ filtros }: P) {
   const q = useMetrica('S8', filtros)
   const d = q.dados
+  const statusS8 = d && (d.total.status === 'ok' ? d.statusMeta : d.statusMetaAmostraPequena?.valor)
   return (
     <CartaoComplementar
       id="S8"
@@ -166,7 +168,7 @@ export function CartaoS8({ filtros }: P) {
         )
       }
       leitura={
-        d?.total.status === 'ok'
+        d?.total.pct !== undefined
           ? `${textoTaxa(d.total)} dos incidentes com resposta à pergunta dos 90 dias são reincidentes. Sem resposta fica fora da conta.`
           : undefined
       }
@@ -181,7 +183,7 @@ export function CartaoS8({ filtros }: P) {
             categorias={r.meses.map((m) => ({
               rotulo: fmtMes(m.mes),
               emAndamento: m.emAndamento,
-              valores: { taxa: m.taxa.status === 'ok' ? m.taxa.pct : null },
+              valores: { taxa: m.taxa.pct ?? null },
             }))}
             series={[{ chave: 'taxa', rotulo: '% reincidentes' }]}
             referencias={[
@@ -212,11 +214,18 @@ export function CartaoS8({ filtros }: P) {
               t: textoTaxa(m.taxa),
             }))}
           />
-          {r.total.status === 'ok' ? (
-            <StatusMeta
-              status={r.statusMeta}
-              texto={r.statusMeta === 'dentro' ? 'Abaixo de 5%' : 'Acima de 5%'}
-            />
+          {r.total.pct !== undefined ? (
+            <>
+              {r.total.status === 'insuficiente' && (
+                <SeloAmostraPequena n={r.total.n} unidade={r.base.unidade} />
+              )}
+              {statusS8 && (
+                <StatusMeta
+                  status={statusS8}
+                  texto={statusS8 === 'dentro' ? 'Abaixo de 5%' : 'Acima de 5%'}
+                />
+              )}
+            </>
           ) : (
             <AmostraInsuficiente
               n={r.total.n}
@@ -298,7 +307,7 @@ export function CartaoS9({ filtros }: P) {
             ]}
             amostraInsuficiente={(i) => r.porMotivo[i]?.estatistica.status !== 'ok'}
             linhas={r.porMotivo.map((m) => {
-              const v = m.estatistica.status === 'ok' ? m.estatistica.valor : undefined
+              const v = m.estatistica.valor
               const c = (k: 'p50' | 'p85' | 'p95') =>
                 ord(v ? fmtHU(v[k]) : <CelulaInsuficiente />, v ? v[k] : null)
               return {
@@ -309,6 +318,20 @@ export function CartaoS9({ filtros }: P) {
                 p95: c('p95'),
               }
             })}
+          />
+          <ListaInsuficientes
+            unidade={r.base.unidade}
+            itens={r.porMotivo.flatMap((m) =>
+              m.estatistica.status === 'insuficiente' && m.estatistica.valor
+                ? [
+                    {
+                      rotulo: m.motivo,
+                      n: m.estatistica.n,
+                      valor: `P50 ${fmtHU(m.estatistica.valor.p50)}, P85 ${fmtHU(m.estatistica.valor.p85)}`,
+                    },
+                  ]
+                : [],
+            )}
           />
         </div>
       )}
@@ -328,7 +351,8 @@ export function CartaoS10({ filtros }: P) {
     d?.prioridades.find((p) => p.n > 0) ??
     d?.prioridades[0]
   const algumaOk = !!d?.prioridades.some((p) => p.estatistica.status === 'ok')
-  const valorOk = atual?.estatistica.status === 'ok' ? atual.estatistica.valor : null
+  const valorOk = atual?.estatistica.valor ?? null
+  const faixas = atual?.histograma ?? atual?.histogramaAmostraPequena?.valor ?? null
   const aceitos = atual && (
     <p className="text-sm">Aceitos em até 15 minutos: {textoTaxa(atual.aceitosEm15min)}.</p>
   )
@@ -374,9 +398,12 @@ export function CartaoS10({ filtros }: P) {
                       texto={{ substantivo: 'chamados', verbo: 'ficaram' }}
                       valores={NIVEIS.map((nivel) => ({ nivel, valor: valorOk[nivel] }))}
                     />
-                    {atual.histograma && (
+                    {atual.estatistica.status === 'insuficiente' && (
+                      <SeloAmostraPequena n={atual.estatistica.n} unidade={r.base.unidade} />
+                    )}
+                    {faixas && (
                       <Histograma
-                        faixas={atual.histograma}
+                        faixas={faixas}
                         unidadeX="horas úteis"
                         unidadeY="chamados"
                         descricao={`Horas úteis em Aguardando atribuição, ${atual.prioridade}`}
@@ -601,6 +628,22 @@ export function CartaoS12({ filtros }: P) {
                   r: ord(fmtInteiro(x.reincidentes), x.reincidentes),
                   p: ord(textoTaxa(x.proporcao), pctOrd(x.proporcao)),
                 }))}
+              />
+              <ListaInsuficientes
+                unidade={r.base.unidade}
+                itens={r.reincidencia.flatMap((x) =>
+                  x.proporcao.status === 'insuficiente' &&
+                  x.proporcao.pct !== undefined &&
+                  x.proporcao.n > 0
+                    ? [
+                        {
+                          rotulo: x.sistema.trim() || SEM_SISTEMA_S12,
+                          n: x.proporcao.n,
+                          valor: fmtPct(x.proporcao.pct, 1),
+                        },
+                      ]
+                    : [],
+                )}
               />
               {linhaJanela(r)}
               {r.cobertura.n < r.cobertura.total && (
