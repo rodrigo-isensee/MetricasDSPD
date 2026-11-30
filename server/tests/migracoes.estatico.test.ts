@@ -47,9 +47,9 @@ function todasColunas(sqls: string[]): { tabela: string; coluna: string; def: st
 const colunas = todasColunas(todoSql);
 const tipoDe = (t: string, c: string): string => colunas.find((x) => x.tabela === t && x.coluna === c)!.def;
 /** Contagem explícita: mudou o esquema, atualize aqui conscientemente. */
-const COLUNAS_FORA_STG_ESPERADAS = 589; // 0059 (121, K-549 F1a): +1, dim_card.passagens (a varredura vê o ADD COLUMN); 0058 (121, K-757 L2): +2, evt_bloqueio.fonte e fato_bloqueio.fonte (a varredura vê os ADD COLUMN); 0057 (117 e 122, B3a): pref_exibicao_versao, 5 colunas (versao_id, revisao_base, conteudo, origem, registrado_em); 0056 (119, C1): +2, dim_card.finalidade_principal e dim_card_versao.finalidade_principal (a varredura vê os ADD COLUMN); 0055 (119, K-898 L4): ref_capacidade_categoria, 9 colunas (vigencia_id, regra_id, ordem, tipo_regra, valor, categoria, incluido_por_versao_id, vigente_de, vigente_ate); 0054 (113, K-567 L3b): +2, dim_card.fora_do_recorte e dim_card_versao.fora_do_recorte (a de stg_card fica fora da conta); 0053 (113, K-623b L2b): +2, dim_card.etapa_deteccao e dim_card_versao.etapa_deteccao (a varredura vê os ADD COLUMN); 0049 (113): +1, dim_card.saiu_backlog_em (a varredura vê o ADD COLUMN); 0039 (105, B7b): ctl_toque_leitura, 8 colunas (as 2 de dim_card entram por ALTER e esta varredura não as vê); 0017 do Acelerato: 5 colunas em cada uma das duas dimensões do chamado; 0018 e 0019 do BusinessMap (F0 do 052); 0020 (F3): dim_responsavel, 4 colunas; 0023 a 0028 (059, A1): evt_apontamento 10, pessoa_ref 1, cfg_pessoa_eliminada 2, ref_apontamento_* 11, dim_card_raiz 8, fato_apontamento 22; 0029 (059, E2.19): type_id em fato_apontamento, 1 (stg_apontamento fica fora da conta); 0030 (059, E2.27): vigente_de e vigente_ate em cada uma das 3 ref_apontamento_*, 6 (vigencia_id, identidade, o contador não vê); 0031 (059, E2.27): executado_por em cfg_pessoa_eliminada, 1; 0034 (063, K-200): ctl_apontamento_cobertura, 6 colunas (cobertura_sk, card_id, estado, coleta_id, detectado_em, sistema_origem); 0036 (099, D3): unidade_pa e unidade_r em ref_alvo_prioridade, 2 (as duas colunas de prazo só mudam de nome); 0037 (099, K-314): exibir_pa e exibir_r em ref_alvo_prioridade, 2; 0038 (099, D1): fluxo em dim_chamado, 1 (dim_chamado_versao não ganha); 0040 (105, E7.238): escala_p em dim_chamado, 1; 0042 (105, E7.499): dim_sprint 8 colunas e fato_sprint_filho 6; 0044 (110, E2.389): habilitado em ref_workflow, 1; 0046 (110, L7): fato_vinculo, 12 colunas; 0048 (113, K-600 L2): ref_pessoa_setor, 5 colunas; 0051 (113, K-274 B2): motivo em ref_workflow, 1
+const COLUNAS_FORA_STG_ESPERADAS = 591; // 0060 (121, K-529 B0): +2, urgencia_variante em dim_chamado e dim_chamado_versao (a varredura vê os ADD COLUMN); 0059 (121, K-549 F1a): +1, dim_card.passagens (a varredura vê o ADD COLUMN); 0058 (121, K-757 L2): +2, evt_bloqueio.fonte e fato_bloqueio.fonte (a varredura vê os ADD COLUMN); 0057 (117 e 122, B3a): pref_exibicao_versao, 5 colunas (versao_id, revisao_base, conteudo, origem, registrado_em); 0056 (119, C1): +2, dim_card.finalidade_principal e dim_card_versao.finalidade_principal (a varredura vê os ADD COLUMN); 0055 (119, K-898 L4): ref_capacidade_categoria, 9 colunas (vigencia_id, regra_id, ordem, tipo_regra, valor, categoria, incluido_por_versao_id, vigente_de, vigente_ate); 0054 (113, K-567 L3b): +2, dim_card.fora_do_recorte e dim_card_versao.fora_do_recorte (a de stg_card fica fora da conta); 0053 (113, K-623b L2b): +2, dim_card.etapa_deteccao e dim_card_versao.etapa_deteccao (a varredura vê os ADD COLUMN); 0049 (113): +1, dim_card.saiu_backlog_em (a varredura vê o ADD COLUMN); 0039 (105, B7b): ctl_toque_leitura, 8 colunas (as 2 de dim_card entram por ALTER e esta varredura não as vê); 0017 do Acelerato: 5 colunas em cada uma das duas dimensões do chamado; 0018 e 0019 do BusinessMap (F0 do 052); 0020 (F3): dim_responsavel, 4 colunas; 0023 a 0028 (059, A1): evt_apontamento 10, pessoa_ref 1, cfg_pessoa_eliminada 2, ref_apontamento_* 11, dim_card_raiz 8, fato_apontamento 22; 0029 (059, E2.19): type_id em fato_apontamento, 1 (stg_apontamento fica fora da conta); 0030 (059, E2.27): vigente_de e vigente_ate em cada uma das 3 ref_apontamento_*, 6 (vigencia_id, identidade, o contador não vê); 0031 (059, E2.27): executado_por em cfg_pessoa_eliminada, 1; 0034 (063, K-200): ctl_apontamento_cobertura, 6 colunas (cobertura_sk, card_id, estado, coleta_id, detectado_em, sistema_origem); 0036 (099, D3): unidade_pa e unidade_r em ref_alvo_prioridade, 2 (as duas colunas de prazo só mudam de nome); 0037 (099, K-314): exibir_pa e exibir_r em ref_alvo_prioridade, 2; 0038 (099, D1): fluxo em dim_chamado, 1 (dim_chamado_versao não ganha); 0040 (105, E7.238): escala_p em dim_chamado, 1; 0042 (105, E7.499): dim_sprint 8 colunas e fato_sprint_filho 6; 0044 (110, E2.389): habilitado em ref_workflow, 1; 0046 (110, L7): fato_vinculo, 12 colunas; 0048 (113, K-600 L2): ref_pessoa_setor, 5 colunas; 0051 (113, K-274 B2): motivo em ref_workflow, 1
 
-const COLUNAS_F2 = ['arquivado', 'com_agente', 'reincidente_90d', 'fora_do_recorte', 'categoria_key', 'fluxo', 'escala_p'];
+const COLUNAS_F2 = ['arquivado', 'com_agente', 'reincidente_90d', 'fora_do_recorte', 'categoria_key', 'fluxo', 'escala_p', 'urgencia_variante'];
 describe('migrações e singleTransaction', () => {
   it('nenhuma migração usa CONCURRENTLY (incompatível com o `up` em transação única)', () => {
     expect(todoSql.filter((q) => /CONCURRENTLY/i.test(q))).toEqual([]);
@@ -200,7 +200,7 @@ describe('migrações (análise estática, sem banco)', () => {
       .filter((k) => k !== 'justificativa_ajuste').map((k) => (k === 'tipo_fila' ? 'tipo' : k));
     chamado.push('etapa'); // etapa atual: extensão do data-model §4, fora da interface Chamado
     chamado.push('justificativa_informada'); // 0014 (FA-003): só o indicador, fora de ATRIBUTOS_CHAMADO (0008/0009 imutáveis)
-    chamado.push('arquivado', 'com_agente', 'reincidente_90d', 'fora_do_recorte', 'categoria_key', 'fluxo', 'escala_p'); // fluxo: 0038 (pedido 099, D1); escala_p: 0040 (pedido 105, E7.238); 0017 (F2 do Acelerato): fora de ATRIBUTOS_CHAMADO
+    chamado.push('arquivado', 'com_agente', 'reincidente_90d', 'fora_do_recorte', 'categoria_key', 'fluxo', 'escala_p', 'urgencia_variante'); // urgencia_variante: 0060 (pedido 121, K-529 B0); fluxo: 0038 (pedido 099, D1); escala_p: 0040 (pedido 105, E7.238); 0017 (F2 do Acelerato): fora de ATRIBUTOS_CHAMADO
     chamado.sort();
     const cols = colunas.filter((c) => c.tabela === `${S_PADRAO.ac}.dim_chamado`).map((c) => c.coluna);
     expect(cols.filter((c) => !['chamado_id', 'coletado_em', 'atualizado_por_coleta_id', 'sistema_origem'].includes(c)).sort()).toEqual(
@@ -269,5 +269,34 @@ describe('checksums das migrações', () => {
     const gravado = JSON.parse(readFileSync(new URL('../migrations/checksums.json', import.meta.url), 'utf8')) as Record<string, string>;
     expect(Object.keys(gravado)).toEqual(nomes);
     for (const n of nomes) expect(checksumDe(MIGRACOES[n]!.ddl), n).toBe(gravado[n]);
+  });
+});
+
+describe('0060 urgencia_variante (pedido 121, K-529 B0; controles B0-1 a B0-5 da segurança)', () => {
+  const N = '0060_ac_dim_chamado_urgencia_variante';
+  const { up, down } = MIGRACOES[N]!.ddl(S_PADRAO);
+  const T = [`${S_PADRAO.ac}.dim_chamado`, `${S_PADRAO.ac}.dim_chamado_versao`];
+  it('B0-1: só dois ADD COLUMN varchar(80) NULL, sem DEFAULT, UPDATE nem CHECK (B0-5); a descida só tira a coluna', () => {
+    expect(up).toEqual(T.map((t) => `ALTER TABLE ${t} ADD COLUMN urgencia_variante varchar(80) NULL`));
+    expect(down).toEqual(T.map((t) => `ALTER TABLE ${t} DROP COLUMN urgencia_variante`));
+    for (const q of up) expect(q).not.toMatch(/DEFAULT|UPDATE|CHECK|GRANT|INSERT/i);
+    for (const t of T) expect(tipoDe(t, 'urgencia_variante')).toBe('urgencia_variante varchar(80) NULL');
+  });
+  it('B0-2: fora de ATRIBUTOS_CHAMADO e das views (0008 e 0009 sem a coluna)', () => {
+    expect(ATRIBUTOS_CHAMADO.map(([n]) => n)).not.toContain('urgencia_variante');
+    const views = todoSql.filter((q) => q.startsWith('CREATE VIEW') || q.startsWith('CREATE OR REPLACE VIEW'));
+    expect(views.length).toBeGreaterThan(0);
+    for (const v of views) expect(v).not.toContain('urgencia_variante');
+    for (const n of nomes.filter((x) => x < N && x.startsWith('00') && /^000[89]_/.test(x)))
+      expect(JSON.stringify(MIGRACOES[n]!.ddl(S_PADRAO))).not.toContain('urgencia_variante');
+  });
+  it('B0-3: nenhum GRANT escrito à mão na migração; o SQL gerado só traz os dois ALTER e o registro', () => {
+    const sql = readFileSync(new URL(`../../deploy/sql/${N}.sql`, import.meta.url), 'utf8');
+    expect(sql).not.toMatch(/GRANT|UPDATE|DEFAULT|CHECK/i);
+    expect(sql.match(/ADD COLUMN urgencia_variante varchar\(80\) NULL;/g)).toHaveLength(2);
+  });
+  it('B0-4: a coluna não é de pessoa e as listas LGPD não a citam', () => {
+    expect(colunaDePessoa('urgencia_variante')).toBe(false);
+    expect(JSON.stringify([...COLUNAS_PESSOA])).not.toContain('urgencia_variante');
   });
 });

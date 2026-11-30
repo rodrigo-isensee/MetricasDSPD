@@ -1846,6 +1846,12 @@ ALTER TABLE dspd_bm.dim_card ADD COLUMN passagens smallint NULL CONSTRAINT dim_c
 
 INSERT INTO dspd_core.pgmigrations (name, run_on) VALUES ('0059_bm_dim_card_passagens', now());
 
+ALTER TABLE dspd_ac.dim_chamado ADD COLUMN urgencia_variante varchar(80) NULL;
+
+ALTER TABLE dspd_ac.dim_chamado_versao ADD COLUMN urgencia_variante varchar(80) NULL;
+
+INSERT INTO dspd_core.pgmigrations (name, run_on) VALUES ('0060_ac_dim_chamado_urgencia_variante', now());
+
 REVOKE ALL ON SCHEMA dspd_bm FROM PUBLIC, dspd_coletor, dspd_api, dspd_ref, dspd_webhook, dspd_automacao, dspd_pesquisa, dspd_api_apontamento;
 
 REVOKE ALL ON ALL TABLES IN SCHEMA dspd_bm FROM PUBLIC, dspd_coletor, dspd_api, dspd_ref, dspd_webhook, dspd_automacao, dspd_pesquisa, dspd_api_apontamento;
