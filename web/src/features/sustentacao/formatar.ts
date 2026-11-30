@@ -5,9 +5,9 @@ type ClasseS1 = ResultadoS1['prioridades'][number]['restauracao']
 type UnidadeExibicao = NonNullable<ClasseS1['exibirEm']>
 type Relogio = ClasseS1['unidade']
 
-/** "h úteis" com até 2 casas e sem zeros sobrando (15 min = "0,25 h úteis"). Nunca minutos nem horas corridas (J2). */
+/** "horas úteis" com até 2 casas e sem zeros sobrando (15 min = "0,25 horas úteis"). Nunca minutos nem horas corridas (J2). */
 export function fmtHU(h: number): string {
-  return `${fmtNumero(h, 2)} ${h === 1 ? 'h útil' : 'h úteis'}`
+  return `${fmtNumero(h, 2)} ${h === 1 ? 'hora útil' : 'horas úteis'}`
 }
 
 /**

@@ -207,7 +207,7 @@ describe('tela Visão geral', () => {
     expect(within(ei).getByTestId('ei-fonte-sust')).toHaveTextContent(
       'Fonte diferente (Acelerato). Não comparável com os níveis acima.',
     )
-    expect(within(ei).getByTestId('ei-resumo-sust')).toHaveTextContent(/h úteis/)
+    expect(within(ei).getByTestId('ei-resumo-sust')).toHaveTextContent(/horas? úteis?/)
   })
 
   it('K-444 A3: os links de rota da espera invisível levam a classe alvo (44 px no toque)', async () => {

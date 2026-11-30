@@ -773,7 +773,17 @@ describe('ramos dos componentes complementares', () => {
     await waitFor(() => expect(el).toHaveAttribute('data-estado', 'ok'), {
       timeout: limiteEspera(8000),
     })
-    expect(el.textContent).toContain('26,4 h úteis')
+    expect(el.textContent).toContain('26,4 horas úteis')
+    expect(el.textContent).not.toMatch(/h úteis?\b/)
+    expect(
+      within(el).getByRole('heading', {
+        name: 'Quanto tempo o chamado fica parado esperando alguém de fora, por motivo',
+      }),
+    ).toBeInTheDocument()
+    for (const nome of ['Tempo típico (P50)', 'Prazo seguro (P85)', 'Limite do normal (P95)'])
+      expect(
+        within(el).getByRole('columnheader', { name: new RegExp(nome.replace(/[()]/g, '\\$&')) }),
+      ).toBeInTheDocument()
     expect(el.textContent).not.toMatch(/dias? úteis|\d min\b/)
   })
 
@@ -792,12 +802,16 @@ describe('ramos dos componentes complementares', () => {
     const a = renderizarCartao(<CartaoS10 filtros={FILTROS_SUSTENTACAO} />, {
       fonte: new FonteAjustada(ajuste(null)),
     })
-    expect(await screen.findByTestId('percentis-S10')).toHaveTextContent(/P50.*P85.*P95/)
+    expect(await screen.findByTestId('regua-niveis')).toHaveTextContent(/P50.*P85.*P95/)
+    expect(screen.getByTestId('frase-S10')).toHaveTextContent(
+      /o chamado típico espera 1 hora útil na fila de atribuição antes de alguém aceitar; 85 de cada 100 esperam até 2 horas úteis\./,
+    )
+    expect(screen.queryByText(/P50 .* · P85/)).toBeNull()
     a.unmount()
     renderizarCartao(<CartaoS10 filtros={FILTROS_SUSTENTACAO} />, {
       fonte: new FonteAjustada(ajuste([{ rotulo: '0 a 1 h', min: 0, max: 1, contagem: 12 }])),
     })
-    expect(await screen.findByTestId('percentis-S10')).toBeInTheDocument()
+    expect(await screen.findByTestId('regua-niveis')).toBeInTheDocument()
   })
 
   it('S10 com P1 vazia abre na primeira prioridade com dado e resume o n de cada uma', async () => {
@@ -815,7 +829,7 @@ describe('ramos dos componentes complementares', () => {
         },
       }),
     })
-    expect(await screen.findByTestId('percentis-S10')).toHaveTextContent(/P50.*P85.*P95/)
+    expect(await screen.findByTestId('regua-niveis')).toHaveTextContent(/P50.*P85.*P95/)
     const resumo = screen.getByTestId('resumo-S10')
     expect(resumo).toHaveTextContent(/raramente passa pela fila de atribuição/)
     expect(resumo).toHaveTextContent(/P1 0 · P2 0 · P3 30/)

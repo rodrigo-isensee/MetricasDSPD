@@ -32,6 +32,7 @@ import {
 } from '@/data'
 import { entradaDoCatalogo } from '@/content/catalogo-metricas'
 import { fraseDoMotivo } from '@/lib/fraseDoMotivo'
+import { fmtHU } from '@/features/sustentacao/formatar'
 import { fmtData, fmtInteiro, fmtNumero, fmtPct } from '@/lib/formatar'
 import {
   NOME_DO_NIVEL,
@@ -274,7 +275,8 @@ function comAba(rota: `${string}#${string}`, param: string, aba: string): string
 function LinhaEspera({ e }: { e: ResultadoVisaoGeral['esperaInvisivel'][number] }) {
   const cfg = EI_NIVEIS[e.nivel]
   const r = resumirEspera(e.segmentos)
-  const un = e.unidade === 'horas-uteis' ? 'h úteis' : 'dias úteis'
+  const horas = e.unidade === 'horas-uteis'
+  const un = 'dias úteis'
   const casas = e.unidade === 'horas-uteis' ? 2 : 1
   const ok = r.escolhido
   // K-687 (S1-24): o link abre o cartão na aba do segmento que o resumo citou, não na primeira.
@@ -288,10 +290,11 @@ function LinhaEspera({ e }: { e: ResultadoVisaoGeral['esperaInvisivel'][number] 
       <span className="font-semibold">{cfg.rotulo}:</span>
       {ok ? (
         <span>
-          {ok.rotulo ? `${ok.rotulo}: ` : ''}cliente {fmtNumero(ok.est.valor.cliente, casas)} {un},
-          time {fmtNumero(ok.est.valor.time, casas)} {un}, espera invisível{' '}
-          <strong>{fmtPct(ok.est.valor.indicePct, 0)}</strong> ({fmtInteiro(ok.est.n)}{' '}
-          {cfg.entidade})
+          {ok.rotulo ? `${ok.rotulo}: ` : ''}cliente{' '}
+          {horas ? fmtHU(ok.est.valor.cliente) : `${fmtNumero(ok.est.valor.cliente, casas)} ${un}`},
+          time {horas ? fmtHU(ok.est.valor.time) : `${fmtNumero(ok.est.valor.time, casas)} ${un}`},
+          espera invisível <strong>{fmtPct(ok.est.valor.indicePct, 0)}</strong> (
+          {fmtInteiro(ok.est.n)} {cfg.entidade})
         </span>
       ) : (
         <span>

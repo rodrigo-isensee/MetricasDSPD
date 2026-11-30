@@ -203,9 +203,9 @@ describe('Página Visão geral: ramos', () => {
     )
     const fl1 = await screen.findByTestId('ei-resumo-fl1')
     expect(fl1).toHaveTextContent(/cliente \d+(,\d)? dias úteis, time \d+(,\d)? dias úteis/)
-    expect(fl1).not.toHaveTextContent('h úteis')
+    expect(fl1).not.toHaveTextContent(/horas? úteis?/)
     expect(screen.getByTestId('ei-resumo-fl2')).toHaveTextContent(
-      /cliente \d+(,\d{2})? h úteis, time \d+(,\d{2})? h úteis/,
+      /cliente \d+(,\d{2})? horas? úteis?, time \d+(,\d{2})? horas? úteis?/,
     )
   })
 

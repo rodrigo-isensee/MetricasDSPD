@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { NIVEIS_PERCENTIL, rotuloDoNivel } from '@/content/termos-base'
 import { TERMOS } from '@/content/termos'
 import { ReguaPercentis } from './ReguaPercentis'
+import { fmtHU } from '@/features/sustentacao/formatar'
 
 /**
  * K-605 L0, decisão 26a: o nome em palavras é o mesmo na Ajuda (termos.ts), na régua e na legenda, porque nascem da fonte
@@ -43,5 +44,24 @@ describe('nome acessível da régua sem palavra técnica (critério 8)', () => {
     const nome = getByRole('list').getAttribute('aria-label') ?? ''
     expect(nome).toMatch(/tempo típico/i)
     expect(nome).not.toMatch(/percentil|P\d\d/i)
+  })
+})
+
+describe('régua com unidade escrita pelo formatador (E1.34 A2)', () => {
+  it('valor 1 fica no singular e sem unidade repetida', () => {
+    const { getByTestId } = render(
+      <ReguaPercentis
+        unidade=""
+        formatar={fmtHU}
+        valores={[
+          { nivel: 'p50', valor: 1 },
+          { nivel: 'p85', valor: 2 },
+        ]}
+      />,
+    )
+    const texto = getByTestId('regua-niveis').textContent
+    expect(texto).toContain('1 hora útil')
+    expect(texto).not.toContain('1 horas')
+    expect(texto).toContain('2 horas úteis')
   })
 })
