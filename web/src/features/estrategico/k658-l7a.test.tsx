@@ -9,24 +9,24 @@ import { renderizarApp } from '@/test/helpers'
  */
 type Obj = Record<string, unknown>
 
-const segmentos = (n: number, irmao: boolean) => [
+const segmentos = (n: number, irmao: boolean, nIrmao = n) => [
   {
     categoria: 'Objetivo A',
     tipo: 'objetivo' as const,
-    n: n - 3,
+    n: n - Math.min(3, n),
     pct: null,
-    ...(irmao ? { pctAmostraPequena: { n, valor: 80 } } : {}),
+    ...(irmao ? { pctAmostraPequena: { n: nIrmao, valor: 80 } } : {}),
   },
   {
     categoria: 'Fora de objetivo',
     tipo: 'fora-de-objetivo' as const,
-    n: 3,
+    n: Math.min(3, n),
     pct: null,
-    ...(irmao ? { pctAmostraPequena: { n, valor: 20 } } : {}),
+    ...(irmao ? { pctAmostraPequena: { n: nIrmao, valor: 20 } } : {}),
   },
 ]
 
-const e2 = (n: number, irmao: boolean, extra: Obj = {}) => ({
+const e2 = (n: number, irmao: boolean, extra: Obj = {}, nIrmao = n) => ({
   ...COMUM,
   base: { n, unidade: 'itens entregues', janela: J },
   trimestres: [
@@ -34,11 +34,21 @@ const e2 = (n: number, irmao: boolean, extra: Obj = {}) => ({
       trimestre: '2026-T1',
       emAndamento: false,
       n,
-      segmentos: segmentos(n, irmao),
-      evolucaoVinculada: { status: 'insuficiente' as const, k: n - 3, n, minimo: 20 as const },
+      segmentos: segmentos(n, irmao, nIrmao),
+      evolucaoVinculada: {
+        status: 'insuficiente' as const,
+        k: n - Math.min(3, n),
+        n,
+        minimo: 20 as const,
+      },
     },
   ],
-  evolucaoVinculada: { status: 'insuficiente' as const, k: n - 3, n, minimo: 20 as const },
+  evolucaoVinculada: {
+    status: 'insuficiente' as const,
+    k: n - Math.min(3, n),
+    n,
+    minimo: 20 as const,
+  },
   statusMeta: 'sem-referencia' as const,
   ...extra,
 })
@@ -57,6 +67,12 @@ describe('K-658 L7a: E2 com 1 a 19 itens', () => {
       'Amostra pequena: 12 itens entregues.',
     )
     expect(lista).not.toHaveTextContent('percentuais indisponíveis')
+    // A leitura do cartão não contradiz a lista logo abaixo.
+    const leitura = within(el).getByTestId('leitura-E2')
+    expect(leitura).toHaveTextContent(
+      'Percentuais de amostra pequena, 12 itens entregues: leia como indício.',
+    )
+    expect(leitura).not.toHaveTextContent('Percentuais indisponíveis')
   })
 
   it('mostra o semáforo do irmão com o selo', async () => {
@@ -65,6 +81,31 @@ describe('K-658 L7a: E2 com 1 a 19 itens', () => {
     )
     expect(await within(el).findAllByTestId('selo-amostra-pequena')).toHaveLength(2)
     expect(el).toHaveTextContent('Fora da meta')
+    expect(within(el).getByTestId('leitura-E2')).toHaveTextContent(
+      'O semáforo é de amostra pequena, sobre a meta de 60%.',
+    )
+  })
+
+  it.each([
+    [1, '1 item entregue'],
+    [19, '19 itens entregues'],
+  ])('com n = %i: selo e leitura com a contagem certa', async (n, contagem) => {
+    const el = await abrir(e2(n, true))
+    expect(await within(el).findByTestId('selo-amostra-pequena')).toHaveTextContent(
+      `Amostra pequena: ${contagem}.`,
+    )
+    expect(within(el).getByTestId('leitura-E2')).toHaveTextContent(
+      `Percentuais de amostra pequena, ${contagem}: leia como indício.`,
+    )
+  })
+
+  it('o selo da categoria e o do semáforo mostram o n do irmão, não o da base', async () => {
+    const el = await abrir(
+      e2(12, true, { statusMetaAmostraPequena: { n: 9, valor: 'fora' as const } }, 9),
+    )
+    const selos = await within(el).findAllByTestId('selo-amostra-pequena')
+    expect(selos).toHaveLength(2)
+    for (const selo of selos) expect(selo).toHaveTextContent('Amostra pequena: 9 itens entregues.')
   })
 
   it('sem o irmão, só o aviso: sem percentual, sem selo e sem semáforo', async () => {
@@ -74,5 +115,20 @@ describe('K-658 L7a: E2 com 1 a 19 itens', () => {
     )
     expect(within(el).queryByTestId('selo-amostra-pequena')).not.toBeInTheDocument()
     expect(el).not.toHaveTextContent(/Dentro da meta|Fora da meta/)
+    const leitura = within(el).getByTestId('leitura-E2')
+    expect(leitura).toHaveTextContent(
+      'Percentuais indisponíveis: amostra pequena, 12 itens entregues.',
+    )
+    // Sem o semáforo de amostra pequena, a leitura não cita a meta de 60% do semáforo.
+    expect(leitura).not.toHaveTextContent('O semáforo é de amostra pequena, sobre a meta de 60%.')
+  })
+
+  it('com o status ok, a leitura não traz a frase do semáforo de amostra pequena', async () => {
+    const ok = { status: 'ok' as const, k: 30, n: 40, pct: 75, minimo: 20 as const }
+    const el = await abrir(e2(40, false, { evolucaoVinculada: ok, statusMeta: 'dentro' as const }))
+    const leitura = await within(el).findByTestId('leitura-E2')
+    expect(leitura).toHaveTextContent('75% da capacidade de evolução está ligada a um objetivo')
+    expect(leitura).not.toHaveTextContent('O semáforo é de amostra pequena, sobre a meta de 60%.')
+    expect(within(el).queryByTestId('selo-amostra-pequena')).not.toBeInTheDocument()
   })
 })
