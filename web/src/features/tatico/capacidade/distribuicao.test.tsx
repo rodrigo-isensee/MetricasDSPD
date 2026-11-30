@@ -37,7 +37,7 @@ describe('Distribuicao (F2c)', () => {
     const base = inv.categorias[0]!
     const alterado = {
       ...inv,
-      categorias: [...inv.categorias, { ...base, categoria: 'sustentacao', pct: 0 }],
+      categorias: [...inv.categorias, { ...base, categoria: 'sustentacao' as const, pct: 0 }],
     }
     render(<Distribuicao investimento={alterado} />)
     expect(screen.getAllByTestId('linha-sem-horas')).toHaveLength(1)
