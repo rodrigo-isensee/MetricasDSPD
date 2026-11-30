@@ -9,6 +9,7 @@ import { NOTAS_TATICO } from './notas'
 import { CartaoT3 } from './components/CartaoT3'
 import { CartaoT4 } from './components/CartaoT4'
 import { CartaoT5 } from './components/CartaoT5'
+import { CartaoT9 } from './components/CartaoT9'
 
 const pronto = async (codigo: string) => {
   const el = await screen.findByTestId(`metrica-${codigo}`)
@@ -66,18 +67,21 @@ const COM_VALOR = {
   origens: [{ origem: 'Erro em entrega anterior', n: 2, pct: 40 }],
   origemMaior: 'Erro em entrega anterior',
 }
-const t5 = (n: number, irmao: boolean) => (r: { porSistema: Grupo[] }) => {
-  r.porSistema.forEach((g) => {
-    g.n = n
-    g.estatistica = {
-      status: 'insuficiente',
-      n,
-      minimo: 20,
-      janela: { inicio: '2026-07-18', fim: '2026-10-09' },
-      ...(irmao ? { valor: COM_VALOR } : {}),
-    }
-  })
-}
+const t5 =
+  (n: number, irmao: boolean) => (r: { porSistema: Grupo[]; variacaoSemestre: unknown[] }) => {
+    // A variação do semestre da fixture traz o próprio selo (n = 10): fora do alvo destes testes.
+    r.variacaoSemestre = []
+    r.porSistema.forEach((g) => {
+      g.n = n
+      g.estatistica = {
+        status: 'insuficiente',
+        n,
+        minimo: 20,
+        janela: { inicio: '2026-07-18', fim: '2026-10-09' },
+        ...(irmao ? { valor: COM_VALOR } : {}),
+      }
+    })
+  }
 
 describe.each([1, 19])('K-658 L4a, T5 com n = %i', (n) => {
   it('com valor no envelope: parcela de falha, selo com o n e leitura sem "nenhum grupo"', async () => {
@@ -244,5 +248,113 @@ describe('K-658 L4a, notas do Tático', () => {
       const t = JSON.stringify(NOTAS_TATICO[c])
       expect(t).not.toMatch(/menos de 20|mínimo de 20|20 itens/i)
     }
+  })
+})
+
+// Review L4a A2: T3 com o status do envelope fora de ok e a leitura de indício do status ok.
+const t3Status =
+  (status: string, irmao: boolean) => (r: { status: string; naturezas: Fatia[] }) => {
+    t3(5, irmao)(r)
+    r.status = status
+  }
+describe('K-658 L4a, T3 com status do envelope', () => {
+  it('fora de ok com irmão: mostra o gráfico e a leitura de percentuais com amostra pequena', async () => {
+    renderizarCartao(<CartaoT3 filtros={FILTROS_FLUXO} />, {
+      fonte: new FonteAjustada({ T3: t3Status('insuficiente', true) }),
+    })
+    const el = await pronto('T3')
+    const leitura = within(el).getByTestId('leitura-T3')
+    expect(leitura).toHaveTextContent('Percentuais com amostra pequena')
+    expect(leitura).toHaveTextContent('leia como indício')
+    expect(within(el).queryByTestId('t3-sem-fatia')).toBeNull()
+    expect(selos(el)).toHaveLength(1)
+  })
+  it('ok com fatia de amostra pequena: a leitura manda ler como indício', async () => {
+    renderizarCartao(<CartaoT3 filtros={FILTROS_FLUXO} />, {
+      fonte: new FonteAjustada({ T3: t3Status('ok', true) }),
+    })
+    const el = await pronto('T3')
+    expect(within(el).getByTestId('leitura-T3')).toHaveTextContent(
+      'Fatia com amostra pequena traz o selo e o número de itens: leia como indício.',
+    )
+  })
+})
+
+// Review L4a A3, caso (c) do plano: com 20 ou mais, sem selo nem texto de amostra pequena (o T4 já tem o seu).
+describe.each([20, 35])('K-658 L4a, T3 e T5 com n = %i (limite de 20)', (n) => {
+  it('T3: percentual da fatia sem selo nem texto de amostra pequena', async () => {
+    renderizarCartao(<CartaoT3 filtros={FILTROS_FLUXO} />, {
+      fonte: new FonteAjustada({
+        T3: (r: { status: string; naturezas: Fatia[] }) => {
+          r.status = 'ok'
+          r.naturezas.forEach((f) => {
+            f.abaixoDe20 = false
+            f.itens.quantidade = n
+            f.itens.pct = 25
+            delete f.itens.pctAmostraPequena
+          })
+        },
+      }),
+    })
+    const el = await pronto('T3')
+    expect(within(el).getAllByText(new RegExp(`realizado 25.*${n} itens`)).length).toBeGreaterThan(
+      0,
+    )
+    expect(selos(el)).toHaveLength(0)
+    // O texto fixo do "Como ler" cita o selo; vale a leitura do cartão e a lista das fatias.
+    expect(within(el).getByTestId('leitura-T3')).not.toHaveTextContent(/amostra pequena|indício/i)
+    expect(within(el).getByRole('list', { name: 'Divisão por fatia' })).not.toHaveTextContent(
+      /amostra pequena/i,
+    )
+  })
+  it('T5: parcela de falha sem selo nem texto de amostra pequena', async () => {
+    renderizarCartao(<CartaoT5 filtros={FILTROS_FLUXO} />, {
+      fonte: new FonteAjustada({
+        T5: (r: { porSistema: Grupo[]; variacaoSemestre: unknown[] }) => {
+          r.variacaoSemestre = []
+          r.porSistema.forEach((g) => {
+            g.n = n
+            g.estatistica = {
+              status: 'ok',
+              n,
+              valor: COM_VALOR,
+              janela: { inicio: '2026-07-18', fim: '2026-10-09' },
+            }
+          })
+        },
+      }),
+    })
+    const el = await pronto('T5')
+    expect(within(el).getByTestId('leitura-T5')).toHaveTextContent('40%')
+    expect(selos(el)).toHaveLength(0)
+    expect(within(el).queryByTestId('t5-sem-amostra')).toBeNull()
+    expect(within(el).getByTestId('leitura-T5')).not.toHaveTextContent(/amostra pequena|indício/i)
+  })
+})
+
+// UX K-652 L5a A1: a célula Frentes do T9 é só barra; o leitor de tela precisa das quatro contagens em texto.
+describe('K-652 L5a, T9 coluna Frentes', () => {
+  it('a linha traz em texto as quatro contagens', async () => {
+    renderizarCartao(<CartaoT9 filtros={FILTROS_FLUXO} />, {
+      fonte: new FonteAjustada({
+        T9: (x: {
+          projetos: {
+            concluidas: number
+            emAndamento: number
+            aFazer: number
+            adicionadas: number
+          }[]
+        }) => {
+          const p = x.projetos[0]!
+          p.concluidas = 3
+          p.emAndamento = 2
+          p.aFazer = 4
+          p.adicionadas = 1
+        },
+      }),
+    })
+    const el = await pronto('T9')
+    const textos = [...el.querySelectorAll('.sr-only')].map((n) => n.textContent)
+    expect(textos).toContain('3 concluídas, 2 em andamento, 4 a fazer, 1 adicionadas')
   })
 })

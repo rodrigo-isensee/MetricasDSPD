@@ -99,6 +99,10 @@ export const COMPLETO = {
   /** n = 0: nunca "0 de 0 completos". */
   nenhum: 'Nenhum apontamento de card com iniciativa no recorte.',
   kpiNenhum: 'nenhum apontamento de card com iniciativa no recorte',
+  /** Cartão de qualidade geral: frase que vem antes do gráfico. */
+  maisDeUmProblema: 'Cada apontamento pode ter mais de um problema.',
+  /** Recorte sem nenhum problema de qualidade: texto no lugar do gráfico sem barras. */
+  semProblema: 'Nenhum problema de qualidade neste recorte.',
 } as const
 
 export const FAIXAS: Record<FaixaDiario, string> = {

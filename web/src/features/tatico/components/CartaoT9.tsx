@@ -80,19 +80,25 @@ export function CartaoT9({ filtros }: { filtros: FiltrosFluxo }) {
             linhas={projetos.map((p) => ({
               p: rotulo(p),
               f: (
-                <div aria-hidden="true" className="flex h-4 w-48 gap-px overflow-hidden rounded">
-                  {(['concluidas', 'andamento', 'aFazer', 'adicionadas'] as const).map((k) => {
-                    const n =
-                      k === 'concluidas'
-                        ? p.concluidas
-                        : k === 'andamento'
-                          ? p.emAndamento
-                          : k === 'aFazer'
-                            ? p.aFazer
-                            : p.adicionadas
-                    return n > 0 ? <span key={k} style={{ ...ESTILOS[k], flexGrow: n }} /> : null
-                  })}
-                </div>
+                <>
+                  <div aria-hidden="true" className="flex h-4 w-48 gap-px overflow-hidden rounded">
+                    {(['concluidas', 'andamento', 'aFazer', 'adicionadas'] as const).map((k) => {
+                      const n =
+                        k === 'concluidas'
+                          ? p.concluidas
+                          : k === 'andamento'
+                            ? p.emAndamento
+                            : k === 'aFazer'
+                              ? p.aFazer
+                              : p.adicionadas
+                      return n > 0 ? <span key={k} style={{ ...ESTILOS[k], flexGrow: n }} /> : null
+                    })}
+                  </div>
+                  <span className="sr-only">
+                    {fmtInteiro(p.concluidas)} concluídas, {fmtInteiro(p.emAndamento)} em andamento,{' '}
+                    {fmtInteiro(p.aFazer)} a fazer, {fmtInteiro(p.adicionadas)} adicionadas
+                  </span>
+                </>
               ),
               a: (
                 <>
