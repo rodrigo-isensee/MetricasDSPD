@@ -14,6 +14,10 @@ const moeda = (v: number) =>
     maximumFractionDigits: 2,
   }).format(v)
 
+/** Segundos em "h min", como a tabela por pessoa e o arquivo da lista por pessoa. Só formata o que veio do DTO. */
+export const formatarHoras = (s: number) =>
+  `${Math.floor(s / 3600)} h ${String(Math.floor((s % 3600) / 60)).padStart(2, '0')} min`
+
 export function formatarValor(unidade: UnidadeIndicador, v: number): string {
   switch (unidade) {
     case 'pct':
