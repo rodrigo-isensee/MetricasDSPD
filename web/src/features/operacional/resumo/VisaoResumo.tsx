@@ -62,8 +62,11 @@ export function VisaoResumo({ extra }: { extra: ReactNode }) {
         <BotaoExportar base="personalizada" preSelecionar={PRE_SELECAO} />
       </div>
       <LinhaFiltrosGuardados visao="resumo" />
-      <BlocoFluxo />
-      <BlocoSustentacao />
+      {/* K-533 F12a (F12-CA-2): fontes sempre empilhadas, de 320 a 1920 px; nunca lado a lado. */}
+      <div className="flex flex-col gap-4" data-testid="blocos-fontes">
+        <BlocoFluxo />
+        <BlocoSustentacao />
+      </div>
     </div>
   )
 }

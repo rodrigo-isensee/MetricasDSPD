@@ -76,7 +76,13 @@ function ConteudoFluxo({ filtros, visao }: { filtros: FiltrosFluxo; visao: 'diar
       <SecaoPainel cartoes={['o4']} id="fluxo" titulo="Fluxo" {...pelo(filtros)} />
       <SecaoPainel cartoes={['o12']} id="compromissos" titulo="Compromissos" {...pelo(filtros)} />
       <SecaoPainel cartoes={['o10', 'o7']} id="backlog" titulo="Backlog" {...pelo(filtros)} />
-      <SecaoPainel cartoes={['o15', 'o18']} id="qualidade" titulo="Qualidade" {...pelo(filtros)} />
+      <SecaoPainel
+        cartoes={['o15', 'o18']}
+        id="qualidade"
+        titulo="Qualidade"
+        paresNoTablet
+        {...pelo(filtros)}
+      />
       <SecaoPainel
         cartoes={['ei-fl1']}
         id="espera-invisivel"

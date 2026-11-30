@@ -7,6 +7,7 @@ export function Secao({
   pergunta,
   id,
   resumo,
+  paresNoTablet,
   children,
 }: {
   titulo: string
@@ -14,6 +15,8 @@ export function Secao({
   id?: string
   /** Texto curto ao lado do título (ex.: 11 de 12 visíveis), fora do h2 para não entrar no nome da seção. */
   resumo?: string
+  /** K-533 F12a: de 768 a 1023 px os cartões ficam em 2 colunas (pares); sem isto, um por linha. */
+  paresNoTablet?: boolean
   children: ReactNode
 }) {
   const grade = useRef<HTMLDivElement>(null)
@@ -42,7 +45,11 @@ export function Secao({
         </div>
         {pergunta && <p className="text-sm text-texto-2">{pergunta}</p>}
       </div>
-      <div ref={grade} className="grade-sem-vazios grid grid-cols-1 gap-4 lg:grid-cols-12">
+      <div
+        ref={grade}
+        data-testid={id ? `grade-${id}` : undefined}
+        className={`grade-sem-vazios grid grid-cols-1 gap-4 ${paresNoTablet ? 'md:grid-cols-2 ' : ''}lg:grid-cols-12`}
+      >
         {children}
       </div>
     </section>
