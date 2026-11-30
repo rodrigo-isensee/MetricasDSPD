@@ -1224,6 +1224,19 @@ export const VERSAO_CRITERIO_MESES_PARCIAIS: VersaoCriterio = {
 }
 
 /**
+ * Pedido 121 (K-757 L4, ADR 0041 item 7): início, fim e motivo do bloqueio do BusinessMap passam a vir da lista `block_times` do card, por base
+ * (a leitura troca quando a base tem a carga inicial do coletor `bm-f3/2`). A correção vale para todo o período (U-1 da ADR 0016), com a marca nesta data
+ * (a do PR; a do merge corrige se escorregar). A descrição da versão de 2026-11-01 não é editada (histórico).
+ */
+export const VERSAO_CRITERIO_BLOQUEIO_POR_TEMPOS: VersaoCriterio = {
+  id: 'criterio-2026-11-29-bloqueio-por-tempos',
+  data: '2026-11-29',
+  descricao:
+    'Início, fim e motivo do bloqueio passaram a vir do histórico de bloqueios do card no BusinessMap: instantes reais, inclusive bloqueios mais curtos que o intervalo entre coletas (antes, o instante da coleta que viu a mudança)',
+  afeta: ['O1', 'O2', 'O5', 'O19', 'BLOQUEADOS', 'T1', 'T2', 'T10', 'T12'],
+}
+
+/**
  * K-549 F2 (pedido 121, E1.627): o O26 (passagens de mão por demanda) passa a ser contado por coleta, a partir do histórico de
  * passagens que a base guarda desde o início do histórico (constante única `O26_INICIO_HISTORICO_PASSAGENS_ISO`, em `contratos`), e vale
  * como dado real desde a virada (início + 84 dias). A data do critério NÃO é literal: sai da virada do contrato (`O26_DATA_DADO_REAL`,
@@ -1308,6 +1321,7 @@ export const VERSOES_DA_BIBLIOTECA: readonly VersaoCriterio[] = [
   VERSAO_CRITERIO_ENTREGA_PRIMEIRA_ENTRADA,
   VERSAO_CRITERIO_PROJETO_CONCLUIDO_DO_E1,
   VERSAO_CRITERIO_BM_FORA_DO_RECORTE,
+  VERSAO_CRITERIO_BLOQUEIO_POR_TEMPOS,
   VERSAO_CRITERIO_O26_PASSAGENS_POR_COLETA,
 ]
 

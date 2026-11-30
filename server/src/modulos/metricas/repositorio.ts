@@ -1,3 +1,4 @@
+import { INICIO_DOS_DADOS } from '@metricas-dspd/metricas/core';
 import { z } from 'zod';
 import { esquemasDoAmbiente, type Esquemas } from '../../plataforma/db/esquemas.js';
 import type { Consultavel } from '../../plataforma/db/pool.js';
@@ -157,13 +158,36 @@ export const lerTransicoes = async (db: Consultavel, S: Esquemas = esquemasDoAmb
        FROM ${S.bm}.vw_transicao_canonica
       WHERE ${opcoes.tipoResolvidoNaLeitura === true ? '' : 'tipo_coluna IS NOT NULL AND '}direcao IS NOT NULL`)).rows;
 
-/** K-757 L3 (ADR 0041 item 6): uma fonte só, nunca as duas somadas. Até a troca por base do L4, só a via A (`comparacao`); as linhas `tempos` já gravadas pelo projetor ficam fora. */
-export const lerBloqueios = async (db: Consultavel, S: Esquemas = esquemasDoAmbiente()): Promise<LinhaBloqueio[]> =>
-  (await db.query<LinhaBloqueio>(
+/**
+ * K-757 L4 (ADR 0041 item 6): uma fonte só por base, nunca as duas somadas, nunca card a card. `tempos` quando a base tem carga inicial com sucesso do coletor que lê
+ * `block_times` (`versaoColetor`, a `VERSAO_COLETOR` atual; a retomada só de mesma versão garante que todas as páginas leram a lista) e com `inicio_carga` no máximo em
+ * `INICIO_DOS_DADOS`; antes disso, `comparacao` (via A). Linhas das duas fontes ficam gravadas (append-only); só a leitura escolhe.
+ */
+export const fonteDoBloqueio = async (db: Consultavel, versaoColetor: string, S: Esquemas = esquemasDoAmbiente()): Promise<'tempos' | 'comparacao'> => {
+  const r = await db.query<{ parametros: unknown }>(
+    `SELECT parametros FROM ${S.bm}.ctl_coleta
+      WHERE tarefa = 'coleta_incremental' AND parametros ->> 'tipo' = 'carga_inicial' AND status = 'sucesso' AND versao_coletor = $1`, [versaoColetor]);
+  const cobre = r.rows.some((l) => {
+    const p = InicioDaCarga.safeParse(l.parametros);
+    return p.success && p.data.inicio_carga <= INICIO_DOS_DADOS;
+  });
+  return cobre ? 'tempos' : 'comparacao';
+};
+
+/**
+ * Resultado da leitura de bloqueios: as linhas da fonte da base e a própria fonte. O corte de 01/11/2026 (ADR 0041 item 5, review A1 da L4) não vale no SQL: a fonte `tempos`
+ * traz bloqueios desde 2025, e quem corta é a biblioteca (`cortarBloqueiosNoCorte`, T2.5), mantendo o tempo depois do corte. A `comparacao` nasce na primeira coleta e não precisa dele.
+ */
+export type BloqueiosLidos = { linhas: LinhaBloqueio[]; fonte: 'tempos' | 'comparacao' };
+export const lerBloqueios = async (db: Consultavel, versaoColetor: string, S: Esquemas = esquemasDoAmbiente()): Promise<BloqueiosLidos> => {
+  const fonte = await fonteDoBloqueio(db, versaoColetor, S);
+  const linhas = (await db.query<LinhaBloqueio>(
     `SELECT card_id, motivo, coluna_em_que_bloqueou, fornecedor, inicio, fim, duracao_horas_uteis
        FROM ${S.bm}.fato_bloqueio
-      WHERE motivo IS NOT NULL AND fonte = 'comparacao'
-      ORDER BY card_id, inicio, bloqueio_sk`)).rows;
+      WHERE motivo IS NOT NULL AND fonte = $1
+      ORDER BY card_id, inicio, bloqueio_sk`, [fonte])).rows;
+  return { linhas, fonte };
+};
 
 export const lerColunas = async (db: Consultavel, S: Esquemas = esquemasDoAmbiente()): Promise<LinhaColuna[]> =>
   (await db.query<LinhaColuna>(

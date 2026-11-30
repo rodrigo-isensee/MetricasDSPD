@@ -1,5 +1,6 @@
 export * from './modelo'
 export * from './indice'
+export { cortarBloqueiosNoCorte, INSTANTE_CORTE_BLOQUEIO } from './bloqueios'
 export { calcularO1 } from './o1'
 export { calcularO2 } from './o2'
 export { calcularBloqueados } from './bloqueados'
