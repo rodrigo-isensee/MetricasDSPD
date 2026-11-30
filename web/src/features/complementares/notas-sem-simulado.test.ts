@@ -18,7 +18,7 @@ describe('notas sem texto de dado fictício', () => {
       'Os grupos se sobrepõem: um P1 pode ter contorno.',
     )
     expect(NOTAS_TATICO.T2.cuidados).toBe(
-      'O prazo combinado (SLE) é um valor de configuração, publicado com data; só é considerado firme após 60 dias de dados confiáveis e 20 itens por prioridade. Antes disso aparece com o aviso de amostra pequena. Enquanto os prazos não forem aprovados, o prazo combinado (SLE) fica não definido.',
+      'O prazo combinado (SLE) é um valor de configuração, publicado com data. Os prazos de hoje, publicados em 17/11/2026, são provisórios: saíram antes dos 60 dias de dados confiáveis e serão recalculados em janeiro de 2027. A data de cada prazo continua visível no cartão; quando o novo prazo for publicado, o anterior fica no histórico e os gráficos marcam a mudança. Prioridade sem prazo publicado fica como não definida.',
     )
     expect(NOTAS_TATICO.T2.comoSeCalcula).toContain('A aderência aparece desde a primeira entrega')
     expect(NOTAS_TATICO.T2.comoSeCalcula).not.toContain(
@@ -48,8 +48,26 @@ describe('notas sem texto de dado fictício', () => {
     expect(NOTAS_COMPLEMENTARES.S8.cuidados).toContain(
       'Depende do preenchimento da pergunta dos 90 dias no Acelerato',
     )
-    expect(NOTAS_COMPLEMENTARES.S8.cuidados).toContain('até ela ser respondida')
+    expect(NOTAS_COMPLEMENTARES.S8.cuidados).toContain(
+      'o percentual sai com o aviso de amostra pequena',
+    )
     expect(NOTAS_COMPLEMENTARES.S8.cuidados).not.toContain('campo')
+  })
+
+  it('K-804 CA-1 a CA-4: a nota do T2 diz que o prazo de 17/11/2026 e provisorio', () => {
+    const { comoSeCalcula, comoLer, cuidados } = NOTAS_TATICO.T2
+    for (const texto of [comoSeCalcula, cuidados]) {
+      expect(texto).toContain('provisórios')
+      expect(texto).toContain('17/11/2026')
+      expect(texto).toContain('janeiro de 2027')
+      expect(texto).toContain('60 dias de dados confiáveis')
+    }
+    expect(comoLer).toContain('Enquanto o prazo combinado (SLE) for provisório')
+    expect(comoSeCalcula).toContain('"Prazo combinado (SLE) não definido"')
+    const tudo = JSON.stringify(NOTAS_TATICO.T2)
+    expect(tudo).not.toContain('só vale')
+    expect(tudo).not.toContain('só é considerado firme')
+    expect(tudo).not.toContain('20 itens')
   })
 
   it('W2-F8 A6 a A8: T2 sem jargão interno e S5 sem julgar conduta', () => {

@@ -207,7 +207,7 @@ describe('T2 aderência ao SLE', () => {
     expect(linha).toHaveTextContent(
       '4 de 5 entregues dentro do prazo combinado (SLE) de 7 dias úteis',
     )
-    expect(linha).toHaveTextContent('publicado em 02/03/2026')
+    expect(linha).toHaveTextContent('publicado em 02/03/2026, provisório')
     expect(linha.querySelector('[data-status="dentro"]')).not.toBeNull()
     expect(linha.querySelector('[data-status="sem-referencia"]')).toBeNull()
     expect(within(linha).getByTestId('selo-amostra-pequena')).toHaveTextContent(
