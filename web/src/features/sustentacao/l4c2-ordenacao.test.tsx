@@ -31,10 +31,11 @@ async function ordenar(tabela: HTMLElement, coluna: string, sentido: 'ascending'
   const botao = await within(tabela).findByRole('button', { name: `Ordenar por ${coluna}` })
   await userEvent.click(botao)
   await waitFor(() =>
-    expect(within(tabela).getByRole('columnheader', { name: new RegExp(coluna) })).toHaveAttribute(
-      'aria-sort',
-      sentido,
-    ),
+    expect(
+      within(tabela).getByRole('columnheader', {
+        name: new RegExp(coluna.replace(/[()]/g, '\\$&')),
+      }),
+    ).toHaveAttribute('aria-sort', sentido),
   )
 }
 
@@ -72,9 +73,9 @@ describe('K-652 L4c-2: ordenação nas tabelas da Sustentação', () => {
       })
     })
     const t = within(el).getByTestId('tabela-S1-MTTR-detalhe')
-    await ordenar(t, 'Tempo típico', 'ascending')
+    await ordenar(t, 'Tempo típico (P50)', 'ascending')
     expect(primeiraColuna(t)).toEqual(['P5', 'P3', 'P2', 'P4', 'P1'])
-    await ordenar(t, 'Tempo típico', 'descending')
+    await ordenar(t, 'Tempo típico (P50)', 'descending')
     expect(primeiraColuna(t)).toEqual(['P4', 'P2', 'P3', 'P5', 'P1'])
     await ordenar(t, 'Base', 'ascending')
     expect(primeiraColuna(t)).toEqual(['P4', 'P3', 'P2', 'P5', 'P1'])
