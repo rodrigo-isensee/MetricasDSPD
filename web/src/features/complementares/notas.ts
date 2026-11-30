@@ -202,23 +202,23 @@ const NOTAS_COMPLEMENTARES_BASE: Record<Id, TextoNota> = {
     oQueE:
       'De cada 100 incidentes com resposta, quantos são a volta de um problema que já tinha ocorrido nos últimos 90 dias. Conta por mês de abertura.',
     comoSeCalcula:
-      'A pergunta no chamado é: "Este problema já ocorreu nos últimos 90 dias?". Taxa = chamados com resposta "sim" ÷ chamados com resposta (sim ou não). Chamado sem resposta fica fora da conta, e o cartão diz quantos ficaram sem resposta. Só mostra o percentual com 20 incidentes com resposta ou mais; antes, "dados insuficientes".',
+      'A pergunta no chamado é: "Este problema já ocorreu nos últimos 90 dias?". Taxa = chamados com resposta "sim" ÷ chamados com resposta (sim ou não). Chamado sem resposta fica fora da conta, e o cartão diz quantos ficaram sem resposta. Com menos de 20 incidentes com resposta, o percentual aparece com o aviso de amostra pequena e quantos incidentes entraram.',
     comoLer:
       'A meta é abaixo de 5%. Taxa alta sugere que a correção anterior não resolveu a causa. Cada incidente responde "sim" ou "não" à pergunta "Este problema já ocorreu nos últimos 90 dias?"; reincidente é o "sim". Incidente sem resposta fica fora da conta, e o cartão diz quantos são. Quanto mais respostas, mais confiável a taxa.',
     meta: 'Abaixo de 5%.',
     cuidados:
-      'Depende do preenchimento da pergunta dos 90 dias no Acelerato: com menos de 20 incidentes com resposta, o cartão mostra dados insuficientes até ela ser respondida.',
+      'Depende do preenchimento da pergunta dos 90 dias no Acelerato: com menos de 20 incidentes com resposta, o percentual sai com o aviso de amostra pequena.',
   },
   S9: {
     oQueE:
       'Quanto tempo o chamado fica parado esperando algo de quem está fora da sustentação, e se essa parte respondeu dentro da data que ela mesma prometeu.',
     comoSeCalcula:
-      'Cada pendência vai de quando o chamado entra na etapa "Pendente" até ele sair dela, em horas úteis. Para cada motivo, o cartão mostra o tempo típico (P50: 50 de cada 100 pendências duraram até esse tempo), o prazo seguro (P85: 85 de cada 100) e o limite do normal (P95: 95 de cada 100). O retorno no prazo = pendências em que o retorno veio até a data prevista ÷ pendências que tinham data prevista. Motivo com menos de 20 pendências não mostra tempo típico (P50), prazo seguro (P85) nem limite do normal (P95).',
+      'Cada pendência vai de quando o chamado entra na etapa "Pendente" até ele sair dela, em horas úteis. Para cada motivo, o cartão mostra o tempo típico (P50: 50 de cada 100 pendências duraram até esse tempo), o prazo seguro (P85: 85 de cada 100) e o limite do normal (P95: 95 de cada 100). O retorno no prazo = pendências em que o retorno veio até a data prevista ÷ pendências que tinham data prevista. Motivo com menos de 20 pendências mostra os tempos com o aviso de amostra pequena e quantas pendências entraram.',
     comoLer:
       'P1 a P5 são prioridades de chamado, não percentis. Os percentis aparecem escritos como tempo típico (P50) e prazo seguro (P85). Mostra onde o chamado fica esperando alguém de fora. Hoje o motivo da pendência não é preenchido no Acelerato; por isso quase tudo aparece como "Não classificado".',
     meta: SEM_ALVO,
     cuidados:
-      'Motivos com menos de 20 pendências não publicam o tempo típico (P50), o prazo seguro (P85) nem o limite do normal (P95). O motivo da pendência não está sendo preenchido no Acelerato; por isso aparece como Não classificado.',
+      'Motivos com menos de 20 pendências mostram os tempos com o aviso de amostra pequena. O motivo da pendência não está sendo preenchido no Acelerato; por isso aparece como Não classificado.',
   },
   S10: {
     oQueE:
@@ -229,7 +229,7 @@ const NOTAS_COMPLEMENTARES_BASE: Record<Id, TextoNota> = {
       'P1 a P5 são prioridades de chamado, não percentis. Os percentis aparecem escritos como tempo típico (P50) e prazo seguro (P85). Quanto mais barras longas à direita do histograma, mais chamados esperaram. Uma fila longa antes do aceite aumenta o tempo até restaurar o serviço (S1). A meta é que o aceite ocorra em até 15 minutos.',
     meta: 'Aceite em até 15 minutos.',
     cuidados:
-      'Prioridades com menos de 20 chamados não publicam o tempo típico (P50), o prazo seguro (P85) nem o limite do normal (P95).',
+      'Prioridades com menos de 20 chamados mostram os tempos e o histograma com o aviso de amostra pequena.',
   },
   S11: {
     oQueE:
