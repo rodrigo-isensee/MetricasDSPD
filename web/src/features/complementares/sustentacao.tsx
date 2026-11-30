@@ -12,6 +12,7 @@ import {
   SeletorLocal,
   StatusMeta,
   TabelaDados,
+  celula as ord,
 } from '@/components/ui'
 import { useMetrica } from '@/data'
 import { fraseDoMotivo } from '@/lib/fraseDoMotivo'
@@ -21,6 +22,9 @@ import { fmtHU } from '@/features/sustentacao/formatar'
 import { CartaoComplementar } from './CartaoComplementar'
 import { NotaForaDoFluxo } from '@/features/sustentacao/components/comuns'
 import { CampoSemFonte, Leia } from './comuns'
+
+// Valor de ordenação de uma taxa: só com status ok; de 1 a 19 itens o percentual não ordena (CA-8).
+const pctOrd = (t: Parameters<typeof textoTaxa>[0]) => (t.status === 'ok' ? (t.pct ?? null) : null)
 
 interface P {
   filtros: FiltrosSustentacao
@@ -191,6 +195,7 @@ export function CartaoS8({ filtros }: P) {
           )}
           <TabelaDados
             codigo="S8-meses"
+            ordemFixa
             legenda="Incidentes com resposta à pergunta dos 90 dias (denominador da taxa), por mês de abertura"
             colunas={[
               { chave: 'm', titulo: 'Mês' },
@@ -255,16 +260,30 @@ export function CartaoS9({ filtros }: P) {
           codigo="S9"
           legenda="Horas úteis em Pendente, por motivo: P50, P85 e P95"
           colunas={[
-            { chave: 'm', titulo: 'Motivo' },
-            { chave: 'n', titulo: 'Pendências', alinhar: 'direita' },
-            { chave: 'p50', titulo: 'P50', termo: 'p50', alinhar: 'direita' },
-            { chave: 'p85', titulo: 'P85', termo: 'p85', alinhar: 'direita' },
-            { chave: 'p95', titulo: 'P95', termo: 'p95', alinhar: 'direita' },
+            { chave: 'm', titulo: 'Motivo', ordenar: 'texto' },
+            {
+              chave: 'n',
+              titulo: 'Pendências',
+              alinhar: 'direita',
+              ordenar: 'numero',
+              barra: true,
+            },
+            { chave: 'p50', titulo: 'P50', termo: 'p50', alinhar: 'direita', ordenar: 'numero' },
+            { chave: 'p85', titulo: 'P85', termo: 'p85', alinhar: 'direita', ordenar: 'numero' },
+            { chave: 'p95', titulo: 'P95', termo: 'p95', alinhar: 'direita', ordenar: 'numero' },
           ]}
+          amostraInsuficiente={(i) => r.porMotivo[i]?.estatistica.status !== 'ok'}
           linhas={r.porMotivo.map((m) => {
             const v = m.estatistica.status === 'ok' ? m.estatistica.valor : undefined
-            const c = (k: 'p50' | 'p85' | 'p95') => (v ? fmtHU(v[k]) : <CelulaInsuficiente />)
-            return { m: m.motivo, n: fmtInteiro(m.n), p50: c('p50'), p85: c('p85'), p95: c('p95') }
+            const c = (k: 'p50' | 'p85' | 'p95') =>
+              ord(v ? fmtHU(v[k]) : <CelulaInsuficiente />, v ? v[k] : null)
+            return {
+              m: m.motivo,
+              n: ord(fmtInteiro(m.n), m.n),
+              p50: c('p50'),
+              p85: c('p85'),
+              p95: c('p95'),
+            }
           })}
         />
       )}
@@ -379,12 +398,12 @@ export function CartaoS11({ filtros }: P) {
               codigo="S11"
               legenda="Chamados com avaliação de Problema registrada, por grupo (os grupos se sobrepõem)"
               colunas={[
-                { chave: 'g', titulo: 'Grupo' },
-                { chave: 't', titulo: 'Com avaliação', alinhar: 'direita' },
+                { chave: 'g', titulo: 'Grupo', ordenar: 'texto' },
+                { chave: 't', titulo: 'Com avaliação', alinhar: 'direita', ordenar: 'numero' },
               ]}
               linhas={r.porGrupo.map((g) => ({
                 g: g.grupo === 'Contorno' ? 'Encerrados por contorno' : g.grupo,
-                t: celula(g.taxa),
+                t: ord(celula(g.taxa), pctOrd(g.taxa)),
               }))}
             />
             <Leia>
@@ -523,19 +542,26 @@ export function CartaoS12({ filtros }: P) {
                 codigo="S12-reincidencia"
                 legenda={`Reincidência por sistema nas últimas ${fmtInteiro(r.parametros.janelaSemanas)} semanas`}
                 vazio="Nenhum chamado na janela."
+                unidade="sistemas"
                 colunas={[
-                  { chave: 's', titulo: 'Sistema' },
-                  { chave: 'n', titulo: 'Chamados', alinhar: 'direita' },
-                  { chave: 'i', titulo: 'Com resposta', alinhar: 'direita' },
-                  { chave: 'r', titulo: 'Reincidentes', alinhar: 'direita' },
-                  { chave: 'p', titulo: 'Proporção', alinhar: 'direita' },
+                  { chave: 's', titulo: 'Sistema', ordenar: 'texto' },
+                  {
+                    chave: 'n',
+                    titulo: 'Chamados',
+                    alinhar: 'direita',
+                    ordenar: 'numero',
+                    barra: true,
+                  },
+                  { chave: 'i', titulo: 'Com resposta', alinhar: 'direita', ordenar: 'numero' },
+                  { chave: 'r', titulo: 'Reincidentes', alinhar: 'direita', ordenar: 'numero' },
+                  { chave: 'p', titulo: 'Proporção', alinhar: 'direita', ordenar: 'numero' },
                 ]}
                 linhas={r.reincidencia.map((x) => ({
                   s: x.sistema.trim() || SEM_SISTEMA_S12,
-                  n: fmtInteiro(x.chamados),
-                  i: fmtInteiro(x.informados),
-                  r: fmtInteiro(x.reincidentes),
-                  p: textoTaxa(x.proporcao),
+                  n: ord(fmtInteiro(x.chamados), x.chamados),
+                  i: ord(fmtInteiro(x.informados), x.informados),
+                  r: ord(fmtInteiro(x.reincidentes), x.reincidentes),
+                  p: ord(textoTaxa(x.proporcao), pctOrd(x.proporcao)),
                 }))}
               />
               {linhaJanela(r)}
