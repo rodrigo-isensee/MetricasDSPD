@@ -470,13 +470,14 @@ describe('F6: tipo do card, tipo da coluna na leitura e O1 pelo limite da coluna
   });
 
   it('sem coluna com limite (0), o O1 mostra o WIP sem limite', async () => {
-    const d = criarDublePg((c) => (/FROM r_dspd_bm\.ref_coluna c/.test(c.texto) ? COLUNAS.map((k) => ({ ...k, limite_wip: 0 })) : banco()(c)));
+    const base = banco(); // uma vez só: banco() monta o doble do seed inteiro e, chamado por consulta, levava ~6 s
+    const d = criarDublePg((c) => (/FROM r_dspd_bm\.ref_coluna c/.test(c.texto) ? COLUNAS.map((k) => ({ ...k, limite_wip: 0 })) : base(c)));
     const app = await buildApp({ db: d.pool, S: REAL, agora: () => AGORA, nivelLog: 'silent' });
     const r = (await app.inject('/api/v1/metricas/O1?equipe=time-a')).json() as { hoje: { limite: number; acimaDoLimite: number }; statusMeta: string; porColuna: { limite: number | null }[] };
     expect(r.hoje).toMatchObject({ limite: 0, acimaDoLimite: 0 });
     expect(r.statusMeta).toBe('sem-referencia');
     expect(r.porColuna[0]!.limite).toBeNull();
-  }, 30_000); // passa em ~9 s isolado e estoura os 5 s padrão sob carga; só o prazo, a asserção não muda
+  });
 
   it('card sem tipo (não item) fica fora do contexto e o log leva só a contagem; tipo com nome real entra (113 E13.20)', async () => {
     const linhas: string[] = [];
