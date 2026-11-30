@@ -7,6 +7,13 @@ import {
   type IdCruzamento,
 } from './cruzamentos'
 
+const inc = (atual: number, base: number, n?: number) => ({
+  id: 'incidentes-mes',
+  atual,
+  base,
+  ...(n === undefined ? {} : { n }),
+})
+
 const entrada = (p: Partial<EntradaCruzamentos> = {}): EntradaCruzamentos => ({
   horas: {},
   indicadores: {},
@@ -16,12 +23,127 @@ const entrada = (p: Partial<EntradaCruzamentos> = {}): EntradaCruzamentos => ({
 const estado = (r: ReturnType<typeof calcularCruzamentos>, id: IdCruzamento) =>
   r.find((x) => x.id === id)!.estado
 
-describe('calcularCruzamentos (L5c)', () => {
-  it('devolve os ids C4 a C7 do contrato, cada um uma vez, na ordem fixa', () => {
+describe('calcularCruzamentos (L5c e BK3)', () => {
+  it('devolve os sete ids do contrato, cada um uma vez, na ordem fixa', () => {
     const r = calcularCruzamentos(entrada())
-    expect(r.map((x) => x.id)).toEqual(IDS_CRUZAMENTO.slice(3))
-    expect([...IDS_CRUZAMENTOS]).toEqual(IDS_CRUZAMENTO.slice(3))
+    expect(r.map((x) => x.id)).toEqual([...IDS_CRUZAMENTO])
+    expect([...IDS_CRUZAMENTOS]).toEqual([...IDS_CRUZAMENTO])
     expect(r.every((x) => (ESTADOS_CRUZAMENTO as readonly string[]).includes(x.estado))).toBe(true)
+  })
+
+  it('C3: Saúde tecnológica a +0,5 p.p. e incidentes a -5% dão presente, citando o Acelerato', () => {
+    const r = calcularCruzamentos(
+      entrada({
+        horas: { 'saude-tecnologica': 0.5 },
+        indicadores: { 'saude-incidentes-queda': inc(95, 100) },
+      }),
+    )
+    const c3 = r.find((x) => x.id === 'saude-incidentes-queda')!
+    expect(c3.estado).toBe('presente')
+    expect(c3.categoria).toBe('saude-tecnologica')
+    expect(c3.indicador).toEqual({ bloco: 'acelerato', id: 'incidentes-mes' })
+  })
+
+  it('C3: abaixo dos limiares é não observado (0,4 p.p. nas horas; -4% no indicador)', () => {
+    const horas = (v: number) => ({ 'saude-tecnologica': v })
+    expect(
+      estado(
+        calcularCruzamentos(
+          entrada({ horas: horas(0.4), indicadores: { 'saude-incidentes-queda': inc(90, 100) } }),
+        ),
+        'saude-incidentes-queda',
+      ),
+    ).toBe('nao-observado')
+    expect(
+      estado(
+        calcularCruzamentos(
+          entrada({ horas: horas(1), indicadores: { 'saude-incidentes-queda': inc(96, 100) } }),
+        ),
+        'saude-incidentes-queda',
+      ),
+    ).toBe('nao-observado')
+  })
+
+  it('C3 com amostra pequena do indicador dá amostra-pequena, nunca presente (G7)', () => {
+    const r = calcularCruzamentos(
+      entrada({
+        horas: { 'saude-tecnologica': 2 },
+        indicadores: { 'saude-incidentes-queda': inc(50, 100, 12) },
+      }),
+    )
+    expect(estado(r, 'saude-incidentes-queda')).toBe('amostra-pequena')
+    // com 20 itens a amostra é publicável
+    const ok = calcularCruzamentos(
+      entrada({
+        horas: { 'saude-tecnologica': 2 },
+        indicadores: { 'saude-incidentes-queda': inc(50, 100, 20) },
+      }),
+    )
+    expect(estado(ok, 'saude-incidentes-queda')).toBe('presente')
+  })
+
+  it('sem base nas horas, ou sem base no indicador, dá sem-base', () => {
+    expect(
+      estado(
+        calcularCruzamentos(
+          entrada({
+            horas: { 'saude-tecnologica': null },
+            indicadores: { 'saude-incidentes-queda': inc(50, 100) },
+          }),
+        ),
+        'saude-incidentes-queda',
+      ),
+    ).toBe('sem-base')
+    expect(
+      estado(
+        calcularCruzamentos(
+          entrada({
+            horas: { 'saude-tecnologica': 2 },
+            indicadores: {
+              'saude-incidentes-queda': { id: 'incidentes-mes', atual: 50, base: null },
+            },
+          }),
+        ),
+        'saude-incidentes-queda',
+      ),
+    ).toBe('sem-base')
+    expect(
+      estado(calcularCruzamentos(entrada({ horas: { consultoria: null } })), 'consultoria-alta'),
+    ).toBe('sem-base')
+  })
+
+  it('C1 e C2: com sustentacao entre as linhas sem horas dão sem-dado e continuam citando o indicador', () => {
+    const r = calcularCruzamentos(
+      entrada({
+        horas: { sustentacao: 3 },
+        indicadores: {
+          'sustentacao-incidentes-alta': { id: 'incidentes-contexto', atual: 120, base: 100 },
+          'sustentacao-incidentes-estaveis': { id: 'incidentes-contexto', atual: 100, base: 100 },
+        },
+        linhasSemHoras: ['sustentacao'],
+      }),
+    )
+    for (const id of ['sustentacao-incidentes-alta', 'sustentacao-incidentes-estaveis'] as const) {
+      const c = r.find((x) => x.id === id)!
+      expect(c.estado).toBe('sem-dado')
+      expect(c.indicador).toEqual({ bloco: 'acelerato', id: 'incidentes-contexto' })
+    }
+  })
+
+  it('C1 e C2 com horas de fonte seguem o teste do HTML (alta e +5% / estável)', () => {
+    const horas = { sustentacao: 1 }
+    const alta = calcularCruzamentos(
+      entrada({ horas, indicadores: { 'sustentacao-incidentes-alta': inc(105, 100) } }),
+    )
+    expect(estado(alta, 'sustentacao-incidentes-alta')).toBe('presente')
+    const estavel = calcularCruzamentos(
+      entrada({ horas, indicadores: { 'sustentacao-incidentes-estaveis': inc(103, 100) } }),
+    )
+    expect(estado(estavel, 'sustentacao-incidentes-estaveis')).toBe('presente')
+    const naoEstavel = calcularCruzamentos(
+      entrada({ horas, indicadores: { 'sustentacao-incidentes-estaveis': inc(105, 100) } }),
+    )
+    expect(estado(naoEstavel, 'sustentacao-incidentes-estaveis')).toBe('nao-observado')
   })
 
   it('C4: indicador sem dado dá sem-dado; sem entrada também; nunca presente', () => {
@@ -110,7 +232,15 @@ describe('calcularCruzamentos (L5c)', () => {
 
   it('sem base alguma, os cruzamentos de indicador sem entrada são sem-dado e os de horas são sem-base', () => {
     const r = calcularCruzamentos(entrada())
-    expect(r.map((x) => x.estado)).toEqual(['sem-dado', 'sem-dado', 'sem-base', 'sem-base'])
+    expect(r.map((x) => x.estado)).toEqual([
+      'sem-dado',
+      'sem-dado',
+      'sem-dado',
+      'sem-dado',
+      'sem-dado',
+      'sem-base',
+      'sem-base',
+    ])
   })
 
   it('os limiares vêm da versão: parâmetros próprios mudam o resultado sem mudar o código', () => {
