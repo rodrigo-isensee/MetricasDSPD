@@ -80,6 +80,11 @@ describe('papel dspd_api_capacidade (R12-2)', () => {
     expect(todos).toContain(`GRANT SELECT ON ${S_PADRAO.bm}.ref_tipo_card TO dspd_api`);
     expect(todos.filter((g) => g.includes('ref_tipo_card') && g.endsWith(' TO dspd_api') && g.includes('('))).toEqual([]);
   });
+  it('B-GOV1: o papel lê iniciativa_card_id de fato_apontamento (coluna sem pessoa) e o dspd_api não ganha GRANT por coluna novo em fato_apontamento', () => {
+    expect(doPapel).toContain(`GRANT SELECT (card_id, parent_card_id, subtask_id, iniciativa_card_id, data_apontamento, segundos, pessoa_ref, type_id, excluido_em) ON ${S_PADRAO.bm}.fato_apontamento TO dspd_api_capacidade`);
+    expect(COLUNAS_PESSOA.some((p) => p.endsWith('.iniciativa_card_id'))).toBe(false);
+    expect(grants.filter((g) => g.endsWith(' TO dspd_api') && g.includes('fato_apontamento') && g.includes('iniciativa_card_id'))).toEqual([]);
+  });
   it('toda coluna concedida existe no catálogo das migrações (nome errado não pode ser descartado em silêncio)', () => {
     const cat = catalogo();
     for (const [chave, colunas] of Object.entries(COLUNAS_API_CAPACIDADE)) {

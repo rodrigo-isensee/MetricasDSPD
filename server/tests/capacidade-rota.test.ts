@@ -64,6 +64,8 @@ interface Opcoes {
   regras?: { regra_id: string; ordem: number; tipo_regra: string; valor: string; categoria: string }[];
   /** Dias apontados de cada pessoa (todas as pessoas, qualquer período); ausente = um dia só, 2026-10-05, de 1000 s vezes o número da pessoa. */
   dias?: { data: string; segundos: string }[];
+  /** Horas do mês escolhido com a raiz-projeto (leitura da Governança); ausente = as de `horas` do mês pedido, sem projeto. */
+  horasGov?: { mes: string; tipo: string | null; tipo_nome?: string | null; objetivo: string | null; categoria_tipo: string | null; iniciativa: string | null; apontamentos: number; segundos: string }[];
   /** Apontamentos um a um (data, segundos, categoria do tipo) que alimentam o retrabalho; ausente = nenhum. */
   linhasRetrabalho?: { data: string; segundos: string; categoria_tipo: string | null }[];
 }
@@ -84,6 +86,7 @@ function banco(op: Opcoes = {}) {
     if (t.includes('FROM dspd_bm.ctl_coleta')) return [{ coleta_id: '7', status: 'sucesso', iniciado_em: new Date('2026-11-02T09:00:00Z'), finalizado_em: new Date('2026-11-02T09:10:00Z') }];
     if (t.includes('ref_calendario_aplicacao')) return op.feriados === undefined ? [] : [{ calendario_id: '1', offset_minutos: -180 }];
     if (t.includes('FROM dspd_core.ref_feriado WHERE')) return (op.feriados ?? []).map((data) => ({ data }));
+    if (t.includes('f.iniciativa_card_id::text AS iniciativa')) return op.horasGov ?? (op.horas ?? HORAS).map((h) => ({ ...h, iniciativa: null })).filter((h) => h.mes === String(c.valores[0]).slice(0, 7));
     if (t.includes("to_char(f.data_apontamento, 'YYYY-MM') AS mes")) return op.horas ?? HORAS;
     if (t.includes("to_char(f.data_apontamento, 'YYYY-MM-DD') AS data")) return op.linhasRetrabalho ?? [];
     if (t.includes('SELECT DISTINCT r.pessoa_ref')) return (op.pessoas ?? ['10', '2', '9']).map((pessoa_ref) => ({ pessoa_ref }));
@@ -211,6 +214,34 @@ describe('GET /api/v1/tatico/capacidade: resposta', () => {
     expect(bm.investimento.mesesDaBase.map((m) => m.mes)).toEqual(['2026-09']);
     expect(bm.capacidade.base).toBeUndefined();
     expect(bm.capacidade.serie?.at(-1)?.mes).toBe('2026-10');
+  });
+
+  it('B-GOV2: governanca do mês e da equipe pela biblioteca; total igual ao da distribuição, sem sustentacao, Unidesk sem dado, hora sem projeto só no Total', async () => {
+    const horasGov = [
+      { mes: '2026-10', tipo: 'Melhoria', objetivo: 'obrigacao_legal', categoria_tipo: 'melhoria', iniciativa: '77', apontamentos: 20, segundos: '60000' },
+      { mes: '2026-10', tipo: 'Melhoria', objetivo: 'obrigacao_legal', categoria_tipo: 'melhoria', iniciativa: null, apontamentos: 10, segundos: '40000' },
+      { mes: '2026-10', tipo: 'Bug', objetivo: null, categoria_tipo: 'bug_interno', iniciativa: null, apontamentos: 25, segundos: '50000' },
+    ];
+    const { app, db } = await montar({ horasGov });
+    const inv = respostaCapacidadeSchema.parse((await get(app, URL_OK)).json()).businessmap.investimento;
+    const g = inv.governanca;
+    expect(g?.colunaUnidesk).toEqual({ semDado: true });
+    expect(g?.linhas.some((l) => l.categoria === 'sustentacao')).toBe(false);
+    expect(g?.linhas.find((l) => l.categoria === 'regulatorio')).toMatchObject({ projetoPpm: 60000, categoriaPropria: null, total: 100000 });
+    expect(g?.semProjetoSegundos).toBe(40000);
+    for (const l of g?.linhas ?? []) expect(l.total).toBe(inv.categorias.find((c) => c.categoria === l.categoria)?.segundos ?? 0);
+    expect(db.chamadas.filter((c) => c.texto.includes('f.iniciativa_card_id::text AS iniciativa'))).toHaveLength(1);
+    expect(db.chamadas.find((c) => c.texto.includes('f.iniciativa_card_id::text AS iniciativa'))!.valores[0]).toBe('2026-10-01');
+  });
+
+  it('B-CPE: custo-por-entrega sai com atual nulo (nunca 0) enquanto a regra das entregas está aberta', async () => {
+    const regras = [...REGRAS, { regra_id: 'eficiencia-objetivo-x', ordem: 11, tipo_regra: 'objetivo', valor: 'x', categoria: 'eficiencia-engenharia' }];
+    const horas = [{ mes: '2026-10', tipo: 'Melhoria', objetivo: 'x', categoria_tipo: 'melhoria', apontamentos: 30, segundos: '80000' }, ...HORAS];
+    const { app } = await montar({ regras, horas });
+    const linhas = respostaCapacidadeSchema.parse((await get(app, URL_OK)).json()).businessmap.placar.linhas;
+    const custo = linhas.flatMap((l) => l.indicadores).filter((i) => i.id === 'custo-por-entrega');
+    expect(custo.length).toBeGreaterThan(0);
+    for (const i of custo) expect(i.atual).toBeNull();
   });
 
   it('L9b-1: o retrabalho entra no Placar pela biblioteca (parte das horas em card de correção, com o piso de 20 apontamentos) e o custo administrativo segue as horas da categoria', async () => {
