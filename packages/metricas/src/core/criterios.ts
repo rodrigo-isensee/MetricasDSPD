@@ -1,6 +1,7 @@
 import { CALENDARIO_PADRAO, diaDeIso, instanteDeIso } from './calendario'
 import {
   METRICA_IDS,
+  O26_DATA_DADO_REAL,
   fonteDaMetrica,
   type Intervalo,
   type MarcacaoCriterio,
@@ -1222,6 +1223,24 @@ export const VERSAO_CRITERIO_MESES_PARCIAIS: VersaoCriterio = {
   ],
 }
 
+/**
+ * K-549 F2 (pedido 121, E1.627): o O26 (passagens de mão por demanda) passa a ser contado por coleta, a partir do histórico de
+ * passagens que a base guarda desde o início do histórico (constante única `O26_INICIO_HISTORICO_PASSAGENS_ISO`, em `contratos`), e vale
+ * como dado real desde a virada (início + 84 dias). A data do critério NÃO é literal: sai da virada do contrato (`O26_DATA_DADO_REAL`,
+ * dd/mm/aaaa) e vira aaaa-mm-dd. O sujeito do texto é a demanda, nunca pessoa. Só o O26 é afetado.
+ */
+export const DATA_CRITERIO_O26_POR_COLETA: string = O26_DATA_DADO_REAL.split('/')
+  .reverse()
+  .join('-')
+
+export const VERSAO_CRITERIO_O26_PASSAGENS_POR_COLETA: VersaoCriterio = {
+  id: `criterio-${DATA_CRITERIO_O26_POR_COLETA}-o26-passagens-por-coleta`,
+  data: DATA_CRITERIO_O26_POR_COLETA,
+  descricao:
+    'O26 passa a contar as passagens de mão de cada demanda por coleta, a partir do histórico guardado na base desde o início do histórico de passagens; a métrica vale como dado real desde a virada, 12 semanas depois do início do histórico',
+  afeta: ['O26'],
+}
+
 /** Versões de critério que pertencem à biblioteca (constantes únicas); somam-se às da base, sem repetir id. */
 export const VERSOES_DA_BIBLIOTECA: readonly VersaoCriterio[] = [
   VERSAO_CRITERIO_PARADOS_V1,
@@ -1289,6 +1308,7 @@ export const VERSOES_DA_BIBLIOTECA: readonly VersaoCriterio[] = [
   VERSAO_CRITERIO_ENTREGA_PRIMEIRA_ENTRADA,
   VERSAO_CRITERIO_PROJETO_CONCLUIDO_DO_E1,
   VERSAO_CRITERIO_BM_FORA_DO_RECORTE,
+  VERSAO_CRITERIO_O26_PASSAGENS_POR_COLETA,
 ]
 
 /**
