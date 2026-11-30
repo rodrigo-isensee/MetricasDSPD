@@ -140,6 +140,7 @@ export function CartaoS3({ filtros }: { filtros: FiltrosSustentacao }) {
           )}
           <TabelaDados
             codigo="S3-resumo"
+            ordemFixa
             legenda="Chamados por mês, proporção de P1 e P2 e ajustes manuais de prioridade no mês (cruzamento com S7)"
             colunas={[
               { chave: 'mes', titulo: 'Mês' },

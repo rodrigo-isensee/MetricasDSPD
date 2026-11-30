@@ -46,6 +46,7 @@ function BlocoMensal({
       />
       <TabelaDados
         codigo={`S7-${id}`}
+        ordemFixa
         legenda={`${titulo}: contagem e % dos chamados do mês (a % some com menos de 20 chamados no mês)`}
         colunas={[
           { chave: 'mes', titulo: 'Mês' },
