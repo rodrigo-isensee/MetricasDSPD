@@ -107,6 +107,76 @@ describe('Cruzamentos (F3b)', () => {
     expect(screen.getByText(/quer dizer pontos percentuais/)).toBeInTheDocument()
   })
 
+  it('o C5 lê Prazos cumpridos da linha Evolução de negócio, mesmo com outro valor em linha anterior', () => {
+    const linhas = dto.businessmap.placar.linhas
+    const evolucao = linhas.find((l) => l.categoria === 'evolucao-negocio')!
+    const regulatorio = linhas.find((l) => l.categoria === 'regulatorio')!
+    const trocar = (l: typeof evolucao, valor: number) => ({
+      ...l,
+      indicadores: l.indicadores.map((i) =>
+        i.id === 'prazos-cumpridos' ? ({ ...i, atual: valor } as typeof i) : i,
+      ),
+    })
+    const dados = {
+      ...dto,
+      businessmap: {
+        ...dto.businessmap,
+        placar: {
+          ...dto.businessmap.placar,
+          linhas: [
+            trocar(regulatorio, 11),
+            trocar(evolucao, 77),
+            ...linhas.filter((l) => l !== evolucao && l !== regulatorio),
+          ],
+        },
+      },
+    }
+    render(<Cruzamentos dados={dados} />)
+    const indicador = within(cartao('administrativo-sem-melhora')).getByTestId(
+      'indicador-cruzamento',
+    )
+    expect(indicador).toHaveTextContent('77')
+    expect(indicador).not.toHaveTextContent('11')
+  })
+
+  it('o C4 lê Avaliações com evolução da linha Capacitação, mesmo com outro valor em linha anterior', () => {
+    const linhas = dto.businessmap.placar.linhas
+    const capacitacao = linhas.find((l) => l.categoria === 'capacitacao')!
+    const regulatorio = linhas.find((l) => l.categoria === 'regulatorio')!
+    // No mock o indicador do C4 vem sem dado; parte-se de um indicador com dado, com o id do C4.
+    const base = {
+      ...linhas
+        .find((l) => l.categoria === 'evolucao-negocio')!
+        .indicadores.find((i) => i.id === 'prazos-cumpridos')!,
+      id: 'avaliacoes-com-evolucao',
+    }
+    const comValor = (l: typeof capacitacao, valor: number) => ({
+      ...l,
+      indicadores: [
+        ...l.indicadores.filter((i) => i.id !== 'avaliacoes-com-evolucao'),
+        { ...base, atual: valor } as typeof base,
+      ],
+    })
+    const dados = {
+      ...dto,
+      businessmap: {
+        ...dto.businessmap,
+        placar: {
+          ...dto.businessmap.placar,
+          linhas: [
+            comValor(regulatorio, 11),
+            comValor(capacitacao, 77),
+            ...linhas.filter((l) => l !== capacitacao && l !== regulatorio),
+          ],
+        },
+      },
+    }
+    render(<Cruzamentos dados={dados} />)
+    const indicador = within(cartao('capacitacao-sem-evolucao')).getByTestId('indicador-cruzamento')
+    expect(indicador).toHaveTextContent('77')
+    expect(indicador).not.toHaveTextContent('11')
+  })
+
   it('o MTTR vem explicado no cartão de sustentação', () => {
     render(<Cruzamentos dados={dto} />)
     expect(
