@@ -26,7 +26,9 @@ describe('K-663: selo de amostra pequena nos alertas da Visão geral', () => {
   it('alerta sem o marcador (20 ou mais) não mostra o selo', async () => {
     renderizarApp('/', comAlertas([{ ...base, valor: 2 }]))
     const f = await faixa()
-    expect(await f.findByText(/Aderência ao SLE abaixo de 85%/)).toBeInTheDocument()
+    expect(
+      await f.findByText(/Aderência ao prazo combinado \(SLE\) abaixo de 85%/),
+    ).toBeInTheDocument()
     expect(f.queryByText(/Amostra pequena/)).toBeNull()
   })
 

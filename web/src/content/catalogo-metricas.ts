@@ -148,7 +148,7 @@ const NUCLEO: readonly EntradaCatalogo[] = [
   {
     id: 'T2',
     codigo: 'T2',
-    nome: 'Aderência ao SLE',
+    nome: 'Aderência ao prazo combinado (SLE)',
     pergunta: 'Estamos cumprindo o que prometemos, e quando falhamos, onde?',
     painel: 'tatico',
     fonte: 'BusinessMap',

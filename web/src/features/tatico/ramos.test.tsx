@@ -512,7 +512,11 @@ describe('Painel Tático: faixa "Pede atenção"', () => {
       }),
     )
     await screen.findByTestId('faixa-atencao')
-    expect(await screen.findByText(/abaixo da meta em \d+ prioridades/)).toBeInTheDocument()
+    expect(
+      await screen.findByText(
+        /Aderência ao prazo combinado \(SLE\) abaixo da meta em \d+ prioridades/,
+      ),
+    ).toBeInTheDocument()
     expect(screen.queryByText(/desvio acima de 10 p\.p\./)).not.toBeInTheDocument()
   })
 })
