@@ -601,3 +601,15 @@ describe('Faixa "Pede atenção na semana": P85 subiu', () => {
     expect(link.getAttribute('href')).toBe('#o3')
   })
 })
+
+describe('K-533 F12a: pares do Semanal no tablet (F12-CA-1)', () => {
+  it('F12-CA-1: Qualidade em pares de 768 a 1023 px; Tempo (O3), Fluxo (O4) um por linha', async () => {
+    renderizarApp(URL)
+    await cartao('O3')
+    expect(screen.getByTestId('grade-qualidade').className).toMatch(/\bmd:grid-cols-2\b/)
+    for (const id of ['tempo', 'fluxo']) {
+      expect(screen.getByTestId(`grade-${id}`).className).not.toMatch(/\bmd:grid-cols-/)
+    }
+    expect(screen.getByTestId('metrica-O3').className).toMatch(/\blg:col-span-12\b/)
+  })
+})

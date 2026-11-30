@@ -37,6 +37,7 @@ export interface PropsSecaoPainel {
   registro?: RegistroDoPainel
   painel?: PainelComCartoes
   filtros?: FiltrosDoPainel
+  paresNoTablet?: boolean
   children?: ReactNode
 }
 
@@ -96,6 +97,7 @@ function SecaoBase({
   titulo?: string
   pergunta?: string
   id?: string
+  paresNoTablet?: boolean
   children?: ReactNode
 }) {
   const p = usePreferenciasPainel()
@@ -105,7 +107,7 @@ function SecaoBase({
   const vazia = !!p && cartoes.every((c) => p.estaOculto(c))
   const corpo = vazia ? (
     <div
-      className="flex flex-wrap items-center gap-3 text-sm lg:col-span-12"
+      className="flex flex-wrap items-center gap-3 text-sm col-span-full"
       data-testid="secao-oculta"
     >
       <p>Todas as métricas desta seção estão ocultas.</p>

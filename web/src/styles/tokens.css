@@ -261,8 +261,9 @@ body {
   background-color: var(--superficie);
 }
 
-/* Grade sem vaga em branco: o par de um cartão largo também ocupa a largura toda (K-625; ver `useGradeSemVazios`). */
-@media (min-width: 1024px) {
+/* Grade sem vaga em branco: o par de um cartão largo também ocupa a largura toda (K-625; ver `useGradeSemVazios`).
+   A partir de 768 px, porque a grade de pares do tablet (K-533 F12a) deixa um cartão só em meia largura. */
+@media (min-width: 768px) {
   .grade-sem-vazios > [data-par-largo] {
     grid-column: 1 / -1;
   }
