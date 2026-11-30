@@ -16,6 +16,7 @@ import { Governanca } from './Governanca'
 import { Placar } from './Placar'
 import { TabelaPessoas } from './TabelaPessoas'
 import { Transversais } from './Transversais'
+import { equipeDoFiltro } from './meses'
 import {
   ABAS,
   CARREGANDO,
@@ -115,6 +116,7 @@ export default function CapacidadePage({
   meses = [],
   equipes = [],
   mes: mesDaRota,
+  equipe: equipeDaRota,
 }: {
   estado?: EstadoCapacidade
   /** Resposta do contrato v1 (a busca é do lote da rota do L9); com ela, a Visão executiva mostra os blocos e o padrão do filtro de mês é o `mes` dela. */
@@ -125,6 +127,8 @@ export default function CapacidadePage({
   equipes?: readonly EquipeCapacidade[]
   /** Mês já resolvido pela rota (o da URL, se está na lista); sem ele, a página lê `?mes=` da URL. */
   mes?: string | undefined
+  /** Equipe já resolvida pela rota (a da URL, se está na lista, ou `todas`); sem ela, a página resolve pela URL. */
+  equipe?: string | undefined
 }) {
   const [params, setParams] = useSearchParams()
   const pedida = params.get('visao')
@@ -148,7 +152,7 @@ export default function CapacidadePage({
       q.delete('equipe')
     })
   const equipePedida = params.get('equipe')
-  const equipe = equipes.some((q) => q.equipe === equipePedida) ? (equipePedida as string) : 'todas'
+  const equipe = equipeDaRota ?? equipeDoFiltro(equipePedida, equipes)
   return (
     <section aria-label={TITULO} className="flex flex-col gap-6" data-testid="aba-capacidade">
       <CabecalhoPainel titulo="Tático" pergunta={PERGUNTA} slug="tatico-capacidade">

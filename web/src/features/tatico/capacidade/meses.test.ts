@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { consultaDoMes, mesesDoHistorico } from './meses'
+import { consultaDoMes, equipeDoFiltro, mesesDoHistorico } from './meses'
 
 describe('mesesDoHistorico', () => {
   it('vai do mês corrente para trás, no máximo 12', () => {
@@ -49,5 +49,18 @@ describe('consultaDoMes', () => {
   it('equipe=todas não vai; uma equipe vai', () => {
     expect('equipe' in consultaDoMes('2026-10', 'todas', '2026-10-23')).toBe(false)
     expect(consultaDoMes('2026-10', 'portal', '2026-10-23').equipe).toBe('portal')
+  })
+})
+
+describe('equipeDoFiltro', () => {
+  const lista = [{ equipe: 'portal' }]
+
+  it('devolve a equipe pedida quando está na lista', () => {
+    expect(equipeDoFiltro('portal', lista)).toBe('portal')
+  })
+
+  it('cai em todas quando falta ou está fora da lista', () => {
+    expect(equipeDoFiltro(null, lista)).toBe('todas')
+    expect(equipeDoFiltro('inexistente', lista)).toBe('todas')
   })
 })
