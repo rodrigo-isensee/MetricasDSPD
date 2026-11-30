@@ -5,7 +5,7 @@ import { calcularGovernanca, type LinhaGovernanca } from './governanca'
 const h = (
   categoria: string,
   segundos: number,
-  iniciativaCardId: number | null = null,
+  iniciativaCardId: number | string | null = null,
 ): LinhaGovernanca => ({
   categoria,
   segundos,
@@ -35,6 +35,16 @@ describe('governança x finalidade (GV-B1, G11 = A)', () => {
     })
     expect(linha(r, 'regulatorio')?.projetoPpm).toBe(0)
     expect(linha(r, 'regulatorio')?.total).toBe(900)
+  })
+
+  it('iniciativaCardId vazio não conta como Projeto: fica só no Total', () => {
+    const rv = calcularGovernanca([h('evolucao-negocio', 600, ''), h('evolucao-negocio', 300, 501)])
+    expect(linha(rv, 'evolucao-negocio')).toEqual({
+      categoria: 'evolucao-negocio',
+      projetoPpm: 300,
+      categoriaPropria: null,
+      total: 900,
+    })
   })
 
   it('categoria própria nunca tem Projeto, mesmo com raiz-projeto; finalidade nunca tem categoria própria', () => {
