@@ -2,14 +2,7 @@ import type { ReactNode } from 'react'
 import type { RespostaCapacidade } from '@metricas-dspd/contratos'
 import { fmtHoras } from '@/features/apontamento/formatar'
 import { fmtNumero, fmtPct } from '@/lib/formatar'
-import {
-  CARTOES_TOPO,
-  legendaCobertura,
-  SEM_BASE_CARTAO,
-  SEM_DADO_AINDA,
-  SEM_HORAS_SUSTENTACAO,
-  VS_BASE,
-} from './textos'
+import { CARTOES_TOPO, legendaCobertura, SEM_BASE_CARTAO, SEM_DADO_AINDA, VS_BASE } from './textos'
 
 const comSinal = (v: number) => (v > 0 ? '+' : '') + fmtNumero(v, 1)
 
@@ -30,7 +23,7 @@ export function Variacao({
   const medida =
     valor == null ? '' : unidade === 'h' ? comSinal(valor / 3600) + ' h' : comSinal(valor) + ' p.p.'
   return (
-    <span className="text-xs text-texto-2">
+    <span className="block text-xs tabular-nums text-texto-2">
       {valor == null ? SEM_BASE_CARTAO : medida + ' ' + VS_BASE}
     </span>
   )
@@ -47,15 +40,21 @@ function Cartao({
 }) {
   return (
     <li
-      className="flex flex-col gap-1 rounded-md border border-borda p-3"
+      className="min-w-0 rounded-[14px] border border-t-4 border-borda border-t-[#212492] bg-superficie p-[17px] max-[440px]:p-3"
       data-testid="cartao-topo"
     >
-      <h3 className="text-sm font-semibold text-texto">{titulo}</h3>
-      <p className="text-2xl font-bold text-texto">{valor}</p>
+      <h3 className="text-xs font-[650] text-texto-2">{titulo}</h3>
+      <p className="my-[3px] text-[29px] font-bold tracking-[-1px] tabular-nums text-texto max-[440px]:text-[23px]">
+        {valor}
+      </p>
       {children}
     </li>
   )
 }
+
+const Descricao = ({ texto }: { texto: string }) => (
+  <p className="m-0 text-xs text-texto-2">{texto}</p>
+)
 
 /** Quatro cartões do topo (HTML do dono). Tudo vem do DTO; sem o dado, "sem dado ainda". */
 export function CartoesTopo({ dados }: { dados: RespostaCapacidade }) {
@@ -72,18 +71,18 @@ export function CartoesTopo({ dados }: { dados: RespostaCapacidade }) {
     >
       <Cartao titulo={CARTOES_TOPO.horas} valor={fmtHoras(cap.total.trabalhadas)}>
         <Variacao valor={base?.variacao.trabalhadas} unidade="h" />
+        <Descricao texto={CARTOES_TOPO.descHoras} />
       </Cartao>
       <Cartao titulo={CARTOES_TOPO.evolucao} valor={pct(evolucao?.pct)}>
         <Variacao valor={evolucao?.variacaoPp} unidade="p.p." />
+        <Descricao texto={CARTOES_TOPO.descEvolucao} />
       </Cartao>
-      <Cartao titulo={CARTOES_TOPO.sustentacao} valor="—">
-        <span className="text-xs text-texto-2">{SEM_HORAS_SUSTENTACAO}</span>
+      <Cartao titulo={CARTOES_TOPO.sustentacao} valor={SEM_DADO_AINDA}>
+        <Descricao texto={CARTOES_TOPO.descSustentacao} />
       </Cartao>
       <Cartao titulo={CARTOES_TOPO.cobertura} valor={pct(cap.total.coberturaPct)}>
         <Variacao valor={base?.variacao.coberturaPp} unidade="p.p." />
-        <span className="text-xs text-texto-2">
-          {legendaCobertura(fmtHM(cap.tetoApontadasPorDiaSegundos))}
-        </span>
+        <Descricao texto={legendaCobertura(fmtHM(cap.tetoApontadasPorDiaSegundos))} />
       </Cartao>
     </ul>
   )
