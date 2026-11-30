@@ -85,6 +85,10 @@ describe('papel dspd_api_capacidade (R12-2)', () => {
     expect(COLUNAS_PESSOA.some((p) => p.endsWith('.iniciativa_card_id'))).toBe(false);
     expect(grants.filter((g) => g.endsWith(' TO dspd_api') && g.includes('fato_apontamento') && g.includes('iniciativa_card_id'))).toEqual([]);
   });
+  it('E1.190: o papel lê card_pai e finalidade_principal de dim_card (rótulo e elo, sem pessoa); o dspd_api não muda', () => {
+    expect(doPapel).toContain(`GRANT SELECT (card_id, tipo, equipe, objetivo_estrategico, card_pai, finalidade_principal) ON ${S_PADRAO.bm}.dim_card TO dspd_api_capacidade`);
+    for (const c of ['card_pai', 'finalidade_principal']) expect(COLUNAS_PESSOA.some((p) => p.endsWith(`.dim_card.${c}`))).toBe(false);
+  });
   it('toda coluna concedida existe no catálogo das migrações (nome errado não pode ser descartado em silêncio)', () => {
     const cat = catalogo();
     for (const [chave, colunas] of Object.entries(COLUNAS_API_CAPACIDADE)) {

@@ -15,11 +15,18 @@ export interface LinhaHoraBruta {
   tipoNome: string | null;
   /** `dim_card.objetivo_estrategico` do card onde a hora vale (só o próprio card, sem herança). */
   objetivo: string | null;
+  /** Finalidade principal (campo 52, `dim_card.finalidade_principal`) do card onde a hora vale ou, sem ela, a do card mais próximo acima (Q-E = a, até 20 níveis); só rótulo de lista fechada. */
+  finalidade: string | null;
   /** Categoria do tipo do card pelo `mapa_tipos` (`ref_tipo_card.categoria`, nota E1.69); `null` sem tipo ou sem categoria. */
   categoriaTipo: string | null;
   apontamentos: number;
   segundos: number;
 }
+
+/** Finalidade herdada (Q-E = a): a do card-alvo `a` ou a do primeiro card acima com o campo, subindo por `card_pai` (teto de 20 níveis, guarda contra ciclo). Só colunas sem pessoa. */
+const JOIN_FINALIDADE = (bm: string): string =>
+  `LEFT JOIN LATERAL (WITH RECURSIVE s(card_pai, fin, n) AS (SELECT a.card_pai, a.finalidade_principal, 0 UNION ALL SELECT d.card_pai, d.finalidade_principal, s.n + 1 FROM s JOIN ${bm}.dim_card d ON d.card_id = s.card_pai WHERE s.fin IS NULL AND s.n < 20)
+       SELECT fin FROM s WHERE fin IS NOT NULL ORDER BY n LIMIT 1) h ON true`;
 
 /** Nomes distintos de time em `dim_card.equipe` (coluna de time, nunca de pessoa): é daqui que o slug da consulta volta ao nome. */
 export async function lerNomesDeEquipe(db: Consultavel, S: Esquemas): Promise<string[]> {
@@ -34,19 +41,20 @@ export async function lerNomesDeEquipe(db: Consultavel, S: Esquemas): Promise<st
  */
 export async function lerHorasPorMes(db: Consultavel, S: Esquemas, de: string, ate: string, equipes: readonly string[] | null): Promise<LinhaHoraBruta[]> {
   if (equipes !== null && equipes.length === 0) return [];
-  const r = await db.query<{ mes: string; tipo: string | null; tipo_nome: string | null; objetivo: string | null; categoria_tipo: string | null; apontamentos: number; segundos: string }>(
-    `SELECT to_char(f.data_apontamento, 'YYYY-MM') AS mes, a.tipo, t.nome AS tipo_nome, a.objetivo_estrategico AS objetivo, t.categoria AS categoria_tipo,
+  const r = await db.query<{ mes: string; tipo: string | null; tipo_nome: string | null; objetivo: string | null; finalidade: string | null; categoria_tipo: string | null; apontamentos: number; segundos: string }>(
+    `SELECT to_char(f.data_apontamento, 'YYYY-MM') AS mes, a.tipo, t.nome AS tipo_nome, a.objetivo_estrategico AS objetivo, h.fin AS finalidade, t.categoria AS categoria_tipo,
             COUNT(*)::int AS apontamentos, COALESCE(SUM(f.segundos), 0)::bigint AS segundos
      FROM ${S.bm}.fato_apontamento f
      LEFT JOIN ${S.bm}.dim_card c ON c.card_id = f.card_id
      LEFT JOIN ${S.bm}.dim_card p ON p.card_id = f.parent_card_id
      LEFT JOIN ${S.bm}.dim_card a ON a.card_id = COALESCE(CASE WHEN f.subtask_id IS NOT NULL THEN p.card_id END, c.card_id, p.card_id)
+     ${JOIN_FINALIDADE(S.bm)}
      LEFT JOIN ${S.bm}.ref_tipo_card t ON t.tipo_id = f.type_id AND t.vigente_ate IS NULL
      WHERE f.excluido_em IS NULL AND f.data_apontamento BETWEEN $1::date AND $2::date AND ($3::text[] IS NULL OR a.equipe = ANY($3::text[]))
-     GROUP BY 1, 2, 3, 4, 5
-     ORDER BY 1, 2, 3, 4, 5`,
+     GROUP BY 1, 2, 3, 4, 5, 6
+     ORDER BY 1, 2, 3, 4, 5, 6`,
     [de, ate, equipes === null ? null : [...equipes]]);
-  return r.rows.map((l) => ({ mes: l.mes, tipo: l.tipo, tipoNome: l.tipo_nome, objetivo: l.objetivo, categoriaTipo: l.categoria_tipo, apontamentos: l.apontamentos, segundos: Number(l.segundos) }));
+  return r.rows.map((l) => ({ mes: l.mes, tipo: l.tipo, tipoNome: l.tipo_nome, objetivo: l.objetivo, finalidade: l.finalidade, categoriaTipo: l.categoria_tipo, apontamentos: l.apontamentos, segundos: Number(l.segundos) }));
 }
 
 /** Entrega a somar: o card (story) e o dia (AAAA-MM-DD, local) até o qual as horas dele e das subtarefas contam. */
@@ -81,19 +89,20 @@ export interface LinhaHoraDaGovernanca extends LinhaHoraBruta { iniciativaCardId
  */
 export async function lerHorasDaGovernanca(db: Consultavel, S: Esquemas, de: string, ate: string, equipes: readonly string[] | null): Promise<LinhaHoraDaGovernanca[]> {
   if (equipes !== null && equipes.length === 0) return [];
-  const r = await db.query<{ mes: string; tipo: string | null; tipo_nome: string | null; objetivo: string | null; categoria_tipo: string | null; iniciativa: string | null; apontamentos: number; segundos: string }>(
-    `SELECT to_char(f.data_apontamento, 'YYYY-MM') AS mes, a.tipo, t.nome AS tipo_nome, a.objetivo_estrategico AS objetivo, t.categoria AS categoria_tipo, f.iniciativa_card_id::text AS iniciativa,
+  const r = await db.query<{ mes: string; tipo: string | null; tipo_nome: string | null; objetivo: string | null; finalidade: string | null; categoria_tipo: string | null; iniciativa: string | null; apontamentos: number; segundos: string }>(
+    `SELECT to_char(f.data_apontamento, 'YYYY-MM') AS mes, a.tipo, t.nome AS tipo_nome, a.objetivo_estrategico AS objetivo, h.fin AS finalidade, t.categoria AS categoria_tipo, f.iniciativa_card_id::text AS iniciativa,
             COUNT(*)::int AS apontamentos, COALESCE(SUM(f.segundos), 0)::bigint AS segundos
      FROM ${S.bm}.fato_apontamento f
      LEFT JOIN ${S.bm}.dim_card c ON c.card_id = f.card_id
      LEFT JOIN ${S.bm}.dim_card p ON p.card_id = f.parent_card_id
      LEFT JOIN ${S.bm}.dim_card a ON a.card_id = COALESCE(CASE WHEN f.subtask_id IS NOT NULL THEN p.card_id END, c.card_id, p.card_id)
+     ${JOIN_FINALIDADE(S.bm)}
      LEFT JOIN ${S.bm}.ref_tipo_card t ON t.tipo_id = f.type_id AND t.vigente_ate IS NULL
      WHERE f.excluido_em IS NULL AND f.data_apontamento BETWEEN $1::date AND $2::date AND ($3::text[] IS NULL OR a.equipe = ANY($3::text[]))
-     GROUP BY 1, 2, 3, 4, 5, 6
-     ORDER BY 1, 2, 3, 4, 5, 6`,
+     GROUP BY 1, 2, 3, 4, 5, 6, 7
+     ORDER BY 1, 2, 3, 4, 5, 6, 7`,
     [de, ate, equipes === null ? null : [...equipes]]);
-  return r.rows.map((l) => ({ mes: l.mes, tipo: l.tipo, tipoNome: l.tipo_nome, objetivo: l.objetivo, categoriaTipo: l.categoria_tipo, iniciativaCardId: l.iniciativa, apontamentos: l.apontamentos, segundos: Number(l.segundos) }));
+  return r.rows.map((l) => ({ mes: l.mes, tipo: l.tipo, tipoNome: l.tipo_nome, objetivo: l.objetivo, finalidade: l.finalidade, categoriaTipo: l.categoria_tipo, iniciativaCardId: l.iniciativa, apontamentos: l.apontamentos, segundos: Number(l.segundos) }));
 }
 
 /** Apontamento a apontamento, sem pessoa: só a data, os segundos e a categoria do tipo do card (a entrada do retrabalho da biblioteca, L3, que conta apontamentos para o piso de 20). */

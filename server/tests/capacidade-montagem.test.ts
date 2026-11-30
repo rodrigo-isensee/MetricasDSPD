@@ -15,7 +15,7 @@ const REGRAS: RegraCategoria[] = [
 ];
 
 describe('classificarLinhas (P5, nota E1.69)', () => {
-  const bruta = (o: Partial<Parameters<typeof classificarLinhas>[0][number]> = {}) => ({ mes: '2026-10', tipo: 'Melhoria', tipoNome: null, objetivo: null, categoriaTipo: null, apontamentos: 3, segundos: 3600, ...o });
+  const bruta = (o: Partial<Parameters<typeof classificarLinhas>[0][number]> = {}) => ({ mes: '2026-10', tipo: 'Melhoria', tipoNome: null, objetivo: null, finalidade: null, categoriaTipo: null, apontamentos: 3, segundos: 3600, ...o });
   it('a hora num card de um tipo do mapa_tipos sai com a categoria que o mapa dá a esse tipo', () => {
     const [l] = classificarLinhas([bruta({ tipo: 'Bug', categoriaTipo: 'bug_interno' })], REGRAS);
     expect(l).toMatchObject({ categoriaTipo: 'bug_interno', categoria: 'nao-classificado', mes: '2026-10', segundos: 3600, apontamentos: 3 });
@@ -28,6 +28,11 @@ describe('classificarLinhas (P5, nota E1.69)', () => {
       bruta({ tipoNome: null }),
     ], REGRAS);
     expect(r.map((l) => l.categoria)).toEqual(['regulatorio', 'sustentacao', 'nao-classificado', 'nao-classificado']);
+  });
+  it('E1.190: a regra de finalidade casa pela Finalidade da linha (campo 52); objetivo ainda vence pela ordem', () => {
+    const regras = [...REGRAS, { id: 'f', ordem: 90, tipoRegra: 'finalidade', valor: 'saude_tecnologica', categoria: 'saude-tecnologica' } as (typeof REGRAS)[number]];
+    const r = classificarLinhas([bruta({ finalidade: 'Saúde tecnológica' }), bruta({ finalidade: 'saude_tecnologica', objetivo: 'obrigacao_legal' }), bruta({ finalidade: 'Outra' })], regras);
+    expect(r.map((l) => l.categoria)).toEqual(['saude-tecnologica', 'regulatorio', 'nao-classificado']);
   });
   it('a regra de tipo compara o nome do tipo (tipoNome), nunca dim_card.tipo (BK1b, E1.176, aceite 7)', () => {
     const r = classificarLinhas([
