@@ -1,5 +1,5 @@
 import {
-  CATEGORIA_CAPACIDADE, CATEGORIAS_CAPACIDADE, CATEGORIAS_SEM_HORAS_BUSINESSMAP, EQUIPE_TODAS, MAX_ROTULO, ROTULO_PESSOA_NAO_IDENTIFICADA, VERSAO_CONTRATO_CAPACIDADE,
+  CATEGORIA_CAPACIDADE, CATEGORIAS_CAPACIDADE, LINHA_DO_INDICADOR_CRUZAMENTO, CATEGORIAS_SEM_HORAS_BUSINESSMAP, EQUIPE_TODAS, MAX_ROTULO, ROTULO_PESSOA_NAO_IDENTIFICADA, VERSAO_CONTRATO_CAPACIDADE,
   type CategoriaCapacidade, type EventoColeta, type FiltrosFluxo, type FiltrosSustentacao, type IndicadorPlacarAcelerato, type IndicadorPlacarBusinessMap, type PessoaRef, type RespostaCapacidade,
 } from '@metricas-dspd/contratos';
 import { calcularCapacidadeAC, indicadoresPlacarAC } from '@metricas-dspd/metricas/acelerato';
@@ -354,7 +354,7 @@ export async function montarCapacidade(d: DepsMontagem, c: ConsultaCapacidade): 
       'sustentacao-incidentes-estaveis': doAceleratoParaCruzamento(doAc('incidentes-contexto'), incidentes),
       'saude-incidentes-queda': doAceleratoParaCruzamento(doAc('incidentes-mes'), incidentes),
       'capacitacao-sem-evolucao': doBusinessMapParaCruzamento(entradasDoPlacar[CATEGORIA_CAPACIDADE.capacitacao]?.find((i) => i.id === 'avaliacoes-com-evolucao')),
-      'administrativo-sem-melhora': doBusinessMapParaCruzamento(entradasDoPlacar[CATEGORIA_CAPACIDADE.administrativo]?.find((i) => i.id === 'custo-administrativo')),
+      'administrativo-sem-melhora': doBusinessMapParaCruzamento(entradasDoPlacar[LINHA_DO_INDICADOR_CRUZAMENTO['administrativo-sem-melhora']]?.find((i) => i.id === 'prazos-cumpridos')),
     },
     linhasSemHoras: CATEGORIAS_SEM_HORAS_BUSINESSMAP, parametros: PARAMETROS_PLACAR_V2,
   });

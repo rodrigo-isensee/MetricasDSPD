@@ -26,8 +26,8 @@ describe('capacidade mock (L8): contrato, determinismo e isolamento da base cong
     expect(r.versaoContrato).toBe(1)
   })
 
-  it('hash fixo da fixture (muda só de propósito: a K-919 BK2a tirou a Sustentação das horas; a CT-031 pôs semProjetoSegundos na governança)', () => {
-    expect(hashJson(r)).toBe('93ee4e4d')
+  it('hash fixo da fixture (muda só de propósito: a K-919 BK2a tirou a Sustentação das horas; a CT-031 pôs semProjetoSegundos na governança; a CRZ-2 pôs Prazos cumpridos na Evolução)', () => {
+    expect(hashJson(r)).toBe('688e5688')
   })
 
   it('é determinística; só as datas seguem o hoje e a semente não a muda', () => {
@@ -196,7 +196,7 @@ describe('capacidade mock (L8): investimento e Placar conferem com a regra da ve
   const comDado = todos.filter((i) => !i.semDado)
 
   it('a situação de cada indicador com dado confere com os limiares da versão', () => {
-    expect(comDado.length).toBe(12)
+    expect(comDado.length).toBe(13)
     for (const i of comDado)
       expect(i.situacao, i.id).toBe(
         situacaoEsperada({ ...i, atual: i.atual ?? 0, base: i.base ?? 0 }),

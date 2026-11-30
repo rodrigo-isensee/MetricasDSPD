@@ -371,6 +371,16 @@ export function gerarCapacidadeMock(config: Pick<ConfigMock, 'hoje'>): RespostaC
                 'melhor',
                 28,
               ),
+              comDado(
+                'prazos-cumpridos',
+                'Prazos cumpridos',
+                'pct',
+                'businessmap',
+                85,
+                82,
+                'melhor',
+                28,
+              ),
             ],
           },
           {
@@ -724,7 +734,7 @@ export function gerarCapacidadeMock(config: Pick<ConfigMock, 'hoje'>): RespostaC
       {
         id: 'administrativo-sem-melhora',
         categoria: CATEGORIA_CAPACIDADE.administrativo,
-        indicador: { bloco: 'businessmap', id: 'custo-administrativo' },
+        indicador: { bloco: 'businessmap', id: 'prazos-cumpridos' },
         estado: 'sem-base',
       },
       {
