@@ -5,6 +5,7 @@ import {
   SeloAmostraPequena,
   StatusMeta,
   TabelaDados,
+  celula as ord,
   useModoTabela,
 } from '@/components/ui'
 import type { FiltrosSustentacao, ResultadoS1 } from '@metricas-dspd/contratos'
@@ -38,6 +39,9 @@ const prazo = (c: Classe, h: number, hd: number) => formatadorDaLinha(c, hd)(h)
 /** Regra 4a (resposta 11a): o valor é o do servidor, de 1 a 19 também (`estatistica.valor` no `insuficiente`); sem ele, "—". */
 const celula = (c: Classe, campo: 'p50' | 'p85' | 'p95' | 'media', hd: number) =>
   c.estatistica.valor ? prazo(c, c.estatistica.valor[campo], hd) : '—'
+
+const tempo = (c: Classe, campo: 'p50' | 'p85' | 'p95' | 'media', hd: number) =>
+  ord(celula(c, campo, hd), c.estatistica.valor?.[campo] ?? null)
 
 /** Veredito: o do `statusMeta`; com `sem-referencia` e amostra pequena, o do irmão (sempre com o selo). */
 const statusDe = (c: Classe) =>
@@ -117,25 +121,39 @@ function Bloco({
             codigo={`S1-${k}-detalhe`}
             legenda={`${medida.titulo}: alvo, tempo típico, P85, P95 e média por prioridade (a média nunca aparece sozinha)`}
             colunas={[
-              { chave: 'p', titulo: 'Prioridade' },
-              { chave: 'alvo', titulo: 'Alvo', alinhar: 'direita' },
-              { chave: 'p50', titulo: 'Tempo típico', termo: 'p50', alinhar: 'direita' },
-              { chave: 'p85', titulo: 'P85', termo: 'p85', alinhar: 'direita' },
-              { chave: 'p95', titulo: 'P95', termo: 'p95', alinhar: 'direita' },
-              { chave: 'media', titulo: 'Média (referência)', alinhar: 'direita' },
-              { chave: 'base', titulo: 'Base', alinhar: 'direita' },
+              { chave: 'p', titulo: 'Prioridade', ordenar: 'texto' },
+              { chave: 'alvo', titulo: 'Alvo', alinhar: 'direita', ordenar: 'numero' },
+              {
+                chave: 'p50',
+                titulo: 'Tempo típico',
+                termo: 'p50',
+                alinhar: 'direita',
+                ordenar: 'numero',
+              },
+              { chave: 'p85', titulo: 'P85', termo: 'p85', alinhar: 'direita', ordenar: 'numero' },
+              { chave: 'p95', titulo: 'P95', termo: 'p95', alinhar: 'direita', ordenar: 'numero' },
+              {
+                chave: 'media',
+                titulo: 'Média (referência)',
+                alinhar: 'direita',
+                ordenar: 'numero',
+              },
+              { chave: 'base', titulo: 'Base', alinhar: 'direita', ordenar: 'numero' },
               { chave: 'status', titulo: 'Situação' },
             ]}
+            amostraInsuficiente={(i) =>
+              linhas[i]?.[medida.chave].estatistica.status === 'insuficiente'
+            }
             linhas={linhas.map((l) => {
               const c = l[medida.chave]
               return {
                 p: l.prioridade,
-                alvo: prazo(c, c.alvoHoras, horasPorDiaUtil),
-                p50: celula(c, 'p50', horasPorDiaUtil),
-                p85: celula(c, 'p85', horasPorDiaUtil),
-                p95: celula(c, 'p95', horasPorDiaUtil),
-                media: celula(c, 'media', horasPorDiaUtil),
-                base: `${fmtInteiro(c.n)} ${plural(c.n, 'chamado', 'chamados')}`,
+                alvo: ord(prazo(c, c.alvoHoras, horasPorDiaUtil), c.alvoHoras),
+                p50: tempo(c, 'p50', horasPorDiaUtil),
+                p85: tempo(c, 'p85', horasPorDiaUtil),
+                p95: tempo(c, 'p95', horasPorDiaUtil),
+                media: tempo(c, 'media', horasPorDiaUtil),
+                base: ord(`${fmtInteiro(c.n)} ${plural(c.n, 'chamado', 'chamados')}`, c.n),
                 status: <StatusDaLinha c={c} />,
               }
             })}
