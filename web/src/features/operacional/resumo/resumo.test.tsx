@@ -256,6 +256,11 @@ describe('Resumo: tendência (CA-27)', () => {
     expect(within(p85).getByTestId('tendencia-fluxo-p85-frase')).toHaveTextContent(
       /^Em setembro: \d+ dias úteis, \d+ a (mais|menos) que em agosto\.$|^Em setembro: \d+ dias úteis, igual a agosto\.$/,
     )
+    const frase = within(p85).getByTestId('tendencia-fluxo-p85-frase')
+    expect(
+      frase.compareDocumentPosition(within(p85).getByTestId('tendencia-fluxo-p85-grafico')) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy()
     await userEvent.click(within(p85).getByRole('button', { name: 'Ver como tabela' }))
     const t = within(p85).getByRole('table')
     expect(within(t).getAllByRole('row')).toHaveLength(7)

@@ -1,4 +1,4 @@
-import { cleanup, render, screen, within } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ModoTabelaContext } from '../ui'
@@ -245,6 +245,40 @@ describe('GraficoMensal', () => {
     )
     expect(container.textContent).toContain('sem prioridade avaliada')
     expect(container.textContent).not.toContain('poucos itens')
+  })
+  it('escreve o valor inteiro sobre cada ponto publicado e, na mudança de critério, fora do topo (CA-10)', () => {
+    const { container } = render(
+      <div style={{ width: 640, height: 160 }}>
+        <GraficoMensal
+          dados={dados}
+          forma="barras"
+          unidade="itens"
+          marcas={[{ id: 'c', mes: '2026-06', data: '2026-06-10' }]}
+        />
+      </div>,
+    )
+    const rotulos = [...container.querySelectorAll('[data-testid="rotulo-valor"]')]
+    expect(rotulos.map((r) => r.textContent)).toEqual(['8', '9'])
+  })
+  it('a dica diz mês, valor e unidade; o ponto sem valor diz o motivo (CA-9)', async () => {
+    const d = [
+      { mes: '2026-04', valor: 8 },
+      { mes: '2026-05', valor: null, texto: 'Poucos itens (n=12)' },
+    ]
+    const { container } = render(
+      <div style={{ width: 640, height: 160 }}>
+        <GraficoMensal dados={d} forma="barras" unidade="itens" marcas={[]} />
+      </div>,
+    )
+    const area = container.querySelector('.recharts-wrapper') as HTMLElement
+    const caixa = vi
+      .spyOn(area, 'getBoundingClientRect')
+      .mockReturnValue(new DOMRect(0, 0, 640, 160))
+    expect(caixa).toBeDefined()
+    fireEvent.mouseMove(area, { clientX: 150, clientY: 80 })
+    expect(await screen.findByTestId('dica-mensal')).toHaveTextContent('Abril de 2026: 8 itens')
+    fireEvent.mouseMove(area, { clientX: 500, clientY: 80 })
+    expect(await screen.findByText(/Maio de 2026: Poucos itens \(n=12\)/)).toBeInTheDocument()
   })
   it('linha com teto do eixo e linha de mudança de critério; barras sem marcador', () => {
     const a = render(
