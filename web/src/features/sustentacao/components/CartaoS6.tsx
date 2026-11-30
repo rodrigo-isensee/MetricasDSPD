@@ -15,7 +15,9 @@ export function CartaoS6({ filtros }: { filtros: FiltrosSustentacao }) {
   const leitura = d
     ? d.taxaContorno.status === 'ok'
       ? `${fmtPct(d.taxaContorno.pct, 0)} dos encerramentos foram por contorno (${fmtInteiro(d.taxaContorno.k)} de ${fmtInteiro(d.taxaContorno.n)}): cada um é candidato a Registro de Problema.`
-      : `Taxa de contorno indisponível: amostra pequena, ${contagemDaAmostra(d.taxaContorno.n, d.base.unidade)} (${fmtInteiro(d.taxaContorno.k)} por contorno).`
+      : d.taxaContorno.pct !== undefined
+        ? `Taxa de contorno em amostra pequena: ${fmtPct(d.taxaContorno.pct, 0)}, ${fmtInteiro(d.taxaContorno.k)} por contorno em ${contagemDaAmostra(d.taxaContorno.n, d.base.unidade)}.`
+        : `Taxa de contorno indisponível: amostra pequena, ${contagemDaAmostra(d.taxaContorno.n, d.base.unidade)} (${fmtInteiro(d.taxaContorno.k)} por contorno).`
     : undefined
   return (
     <CartaoMotivos
@@ -33,15 +35,15 @@ export function CartaoS6({ filtros }: { filtros: FiltrosSustentacao }) {
             <NotaForaDoFluxo n={d.foraDoFluxo} testid="s6-fora-do-fluxo" />
             <NumeroGrande
               data-testid="s6-taxa-contorno"
-              valor={t.status === 'ok' ? fmtPct(t.pct, 0) : '—'}
+              valor={t.pct !== undefined ? fmtPct(t.pct, 0) : '—'}
               rotulo="Taxa de contorno"
               textoCompleto={
-                t.status === 'ok'
-                  ? `Taxa de contorno: ${fmtPct(t.pct, 0)}, ${t.k} de ${t.n} encerramentos`
+                t.pct !== undefined
+                  ? `Taxa de contorno${t.status === 'ok' ? '' : ' (amostra pequena)'}: ${fmtPct(t.pct, 0)}, ${t.k} de ${t.n} ${t.n === 1 ? 'encerramento' : 'encerramentos'}`
                   : `Taxa de contorno indisponível: ${t.k} de ${t.n}, abaixo de 20`
               }
               complemento={
-                t.status === 'ok' ? (
+                t.pct !== undefined ? (
                   `${fmtInteiro(t.k)} de ${fmtInteiro(t.n)}`
                 ) : (
                   <TextoInsuficiente n={t.n} />

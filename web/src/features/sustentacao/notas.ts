@@ -49,7 +49,7 @@ export const NOTAS_SUSTENTACAO: Record<string, TextoNota> = {
     oQueE:
       'Por que os chamados saíram do primeiro nível (N1) e foram resolvidos em outro nível (N2 ou N3) ou pelo fornecedor: quantos foram por cada motivo. Escalar é passar o chamado adiante porque o primeiro nível não pôde resolver.',
     comoSeCalcula:
-      'Conta os chamados escalados, pelo campo "Motivo da escalação", nos cinco fluxos do PROC (o procedimento de gestão de incidentes de sistemas). Percentual = chamados do motivo ÷ chamados escalados. Um motivo preenchido que não está na lista vira "Outro"; campo vazio vira "Não informado" e só aparece na tabela. Com menos de 20 chamados escalados, só as contagens são mostradas, sem percentual.',
+      'Conta os chamados escalados, pelo campo "Motivo da escalação", nos cinco fluxos do PROC (o procedimento de gestão de incidentes de sistemas). Percentual = chamados do motivo ÷ chamados escalados. Um motivo preenchido que não está na lista vira "Outro"; campo vazio vira "Não informado" e só aparece na tabela. Com menos de 20 chamados escalados, os percentuais aparecem com o aviso de amostra pequena e quantos chamados entraram.',
     comoLer:
       'Cada motivo pede uma ação diferente: falta de conhecimento pede treinamento ou base de conhecimento; falta de acesso, liberação de acesso. Um motivo pequeno também merece leitura própria.',
     meta: 'Reduzir a escalação por falta de conhecimento técnico no primeiro nível (N1); meta acompanhada, sem número.',
@@ -60,7 +60,7 @@ export const NOTAS_SUSTENTACAO: Record<string, TextoNota> = {
     oQueE:
       'Como os chamados terminaram: resolvidos de verdade, resolvidos com contorno, reclassificados (nem eram incidente), sem retorno do solicitante ou duplicados.',
     comoSeCalcula:
-      'Conta os chamados encerrados pelo campo "Motivo de encerramento", nos cinco fluxos do PROC (o procedimento de gestão de incidentes de sistemas). Percentual = chamados do motivo ÷ chamados encerrados. Contorno é uma solução provisória: o serviço volta, mas a causa de fundo continua. Taxa de contorno = encerrados por contorno ÷ todos os encerrados. Motivo preenchido que não está na lista vira "Outro"; campo vazio vira "Não informado" (só na tabela). Com menos de 20 chamados, só a contagem.',
+      'Conta os chamados encerrados pelo campo "Motivo de encerramento", nos cinco fluxos do PROC (o procedimento de gestão de incidentes de sistemas). Percentual = chamados do motivo ÷ chamados encerrados. Contorno é uma solução provisória: o serviço volta, mas a causa de fundo continua. Taxa de contorno = encerrados por contorno ÷ todos os encerrados. Motivo preenchido que não está na lista vira "Outro"; campo vazio vira "Não informado" (só na tabela). Com menos de 20 chamados, o percentual e a taxa de contorno aparecem com o aviso de amostra pequena e quantos chamados entraram.',
     comoLer:
       'Contorno é a matéria-prima da Gestão de Problemas: cada um pode virar um Registro de Problema (o cadastro para tratar a causa de fundo). "Reclassificado" mostra a qualidade do que entra (aqui só entre incidentes; o S7 conta o mesmo motivo em chamados de todas as naturezas, por isso os números podem diferir); "sem retorno" e "duplicado" mostram a organização da fila.',
     meta: 'Acompanhamento contínuo da taxa de contorno, sem número.',
@@ -71,7 +71,7 @@ export const NOTAS_SUSTENTACAO: Record<string, TextoNota> = {
     oQueE:
       'Duas coisas diferentes, contadas separadas. Ajuste de prioridade: quantos chamados tiveram a prioridade mudada à mão, e quantos desses têm justificativa. Reclassificação de tipo: quantos chamados, de qualquer natureza, foram encerrados como "Reclassificado, não é incidente" (não eram incidente). No S6 esse mesmo motivo conta só incidentes, por isso os números podem diferir.',
     comoSeCalcula:
-      'Conta, por mês, os chamados com o campo "Prioridade ajustada manualmente" marcado "Sim" (ajuste de prioridade); desses, "justificado" é o que tem o campo de justificativa preenchido (não vazio). A reclassificação de tipo conta os chamados de todas as naturezas encerrados com o motivo "Reclassificado, não é incidente"; o S6 conta esse motivo só entre incidentes. Percentual só em mês com 20 chamados ou mais. Os dois blocos nunca são somados.',
+      'Conta, por mês, os chamados com o campo "Prioridade ajustada manualmente" marcado "Sim" (ajuste de prioridade); desses, "justificado" é o que tem o campo de justificativa preenchido (não vazio). A reclassificação de tipo conta os chamados de todas as naturezas encerrados com o motivo "Reclassificado, não é incidente"; o S6 conta esse motivo só entre incidentes. Em mês com menos de 20 chamados, o percentual aparece com o aviso de amostra pequena e quantos chamados entraram. Os dois blocos nunca são somados.',
     comoLer:
       'Ajuste de prioridade frequente e constante sugere que a matriz Impacto × Urgência não está bem calibrada. Reclassificação de tipo frequente sugere que o catálogo de tipos confunde quem abre o chamado. Os motivos do ajuste ainda são texto livre; por isso a tela não os lista.',
     meta: 'Sempre justificada; reduzir a reclassificação de tipo.',

@@ -4,7 +4,7 @@ import { CartaoMetrica, SeloAmostraPequena, TabelaDados, celula } from '@/compon
 import { MOTIVO_OUTRO, type BaseAmostral } from '@metricas-dspd/contratos'
 import type { CorGrafico } from '@/components/charts'
 import { useParametroLocal } from '@/features/filtros'
-import { fmtInteiro, fmtMes, fmtPct } from '@/lib/formatar'
+import { fmtInteiro, fmtMes, fmtPct, plural } from '@/lib/formatar'
 import type { CartaoMetricaProps } from '@/components/ui'
 import { LeiaJunto } from '@/features/complementares/LeiaJunto'
 
@@ -12,7 +12,11 @@ interface Motivo {
   motivo: string
   n: number
   pct: number | null
+  /** Regra 4a: de 1 a 19 chamados o percentual vem aqui (o `pct` segue null); `n` é a base do percentual. */
+  pctAmostraPequena?: { n: number; valor: number } | undefined
 }
+/** Valor mostrado: o `pct` publicado ou, de 1 a 19 chamados, o do irmão `AmostraPequena`; o front não calcula. */
+const pctDe = (m: Motivo) => m.pct ?? m.pctAmostraPequena?.valor ?? null
 interface Mes {
   mes: string
   emAndamento: boolean
@@ -59,6 +63,8 @@ export function CartaoMotivos({
 }) {
   const [visao, setVisao] = useParametroLocal(chave, VISOES, 'distribuicao')
   const sufixo = chave.toUpperCase()
+  const temIrmao = motivos.some((m) => m.pctAmostraPequena)
+  const mesesPequenos = evolucao.filter((e) => e.motivos.some((m) => m.pctAmostraPequena))
   return (
     <CartaoMetrica
       {...estadoProps}
@@ -101,7 +107,7 @@ export function CartaoMotivos({
             <TabelaDados
               unidade="motivos"
               codigo={`${sufixo}-detalhe`}
-              legenda={`Motivos (${sufixo}): contagem e percentual; o percentual some com menos de 20 chamados e nunca é publicado para "Não informado"`}
+              legenda={`Motivos (${sufixo}): contagem e percentual; de 1 a 19 chamados o percentual vem com o aviso de amostra pequena e nunca é publicado para "Não informado"`}
               colunas={[
                 { chave: 'm', titulo: 'Motivo', ordenar: 'texto' },
                 {
@@ -117,7 +123,7 @@ export function CartaoMotivos({
                 ...motivos.map((m) => ({
                   m: m.motivo === foco ? `${m.motivo} (Foco da meta)` : m.motivo,
                   n: celula(fmtInteiro(m.n), m.n),
-                  p: celula(m.pct === null ? '—' : fmtPct(m.pct, 0), m.pct),
+                  p: celula(pctDe(m) === null ? '—' : fmtPct(pctDe(m) as number, 0), pctDe(m)),
                 })),
                 ...(naoInformado !== undefined
                   ? [
@@ -130,7 +136,7 @@ export function CartaoMotivos({
                   : []),
               ]}
             />
-            {total < 20 && (
+            {total < 20 && !temIrmao && (
               <p className="text-sm text-atencao" data-testid={`${chave}-sem-percentual`}>
                 Percentuais não publicados: amostra pequena; as contagens permanecem.
               </p>
@@ -145,6 +151,11 @@ export function CartaoMotivos({
                 não mostra tendência.
               </p>
             )}
+            {mesesPequenos.length > 0 && (
+              <SeloAmostraPequena
+                texto={`Amostra pequena em ${mesesPequenos.map((e) => `${fmtMes(e.mes)} (${fmtInteiro(e.n)} ${plural(e.n, 'chamado', 'chamados')})`).join(', ')}.`}
+              />
+            )}
             <Barras
               descricao={`Evolução mensal dos motivos (${sufixo}), 100% empilhado`}
               unidade="%"
@@ -154,7 +165,7 @@ export function CartaoMotivos({
               categorias={evolucao.map((e) => ({
                 rotulo: fmtMes(e.mes),
                 emAndamento: e.emAndamento,
-                valores: Object.fromEntries(e.motivos.map((m) => [m.motivo, m.pct])),
+                valores: Object.fromEntries(e.motivos.map((m) => [m.motivo, pctDe(m)])),
               }))}
               series={motivos.map((m) => ({
                 chave: m.motivo,
