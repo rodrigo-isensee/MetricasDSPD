@@ -1,4 +1,8 @@
-import { CATEGORIAS_SEM_HORAS_BUSINESSMAP, type RespostaCapacidade } from '@metricas-dspd/contratos'
+import {
+  CATEGORIAS_SEM_HORAS_BUSINESSMAP,
+  LINHA_DO_INDICADOR_CRUZAMENTO,
+  type RespostaCapacidade,
+} from '@metricas-dspd/contratos'
 import { EstadoVazio, Secao } from '@/components/ui'
 import { IndicadorPlacar } from './IndicadorPlacar'
 import { Esforco } from './Placar'
@@ -9,6 +13,10 @@ type Cruzamento = NonNullable<RespostaCapacidade['cruzamentos']>[number]
 
 const semHoras = (id: string) =>
   (CATEGORIAS_SEM_HORAS_BUSINESSMAP as readonly string[]).includes(id)
+
+/** A linha do placar onde o indicador BusinessMap do cruzamento mora (C4 e C5; o C6 só testa horas). */
+const linhaDoIndicador = (id: string): string | undefined =>
+  (LINHA_DO_INDICADOR_CRUZAMENTO as Record<string, string>)[id]
 
 /**
  * Cartão de um cruzamento: o estado vem do servidor (os limiares são dele); o front só escolhe o texto do selo. Em categoria sem horas
@@ -25,8 +33,8 @@ function Cartao({ c, dados }: { c: Cruzamento; dados: RespostaCapacidade }) {
       : c.indicador.bloco === 'acelerato'
         ? dados.acelerato.indicadores.find((i) => i.id === c.indicador?.id)
         : dados.businessmap.placar.linhas
-            .flatMap((l) => l.indicadores)
-            .find((i) => i.id === c.indicador?.id)
+            .find((l) => l.categoria === linhaDoIndicador(c.id))
+            ?.indicadores.find((i) => i.id === c.indicador?.id)
   return (
     <li
       data-testid="cruzamento"
