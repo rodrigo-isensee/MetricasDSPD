@@ -8,6 +8,9 @@ import { fmtInteiro, fmtPct, fmtTrimestre } from '@/lib/formatar'
 import { NOTAS_ESTRATEGICO } from '../notas'
 import { useMetricaDoCartao } from '@/features/painel/useMetricaDoCartao'
 
+// Meta única do KPI: o rótulo e a leitura do semáforo leem a mesma constante.
+const META_EVOLUCAO_PCT = 60
+
 export function CartaoE2({ filtros }: { filtros: FiltrosFluxo }) {
   const q = useMetricaDoCartao('E2', filtros)
   const d = q.dados
@@ -26,18 +29,20 @@ export function CartaoE2({ filtros }: { filtros: FiltrosFluxo }) {
     .find((t) => t.segmentos.some((s) => s.tipo === 'fora-de-objetivo' && s.pct !== null))
   const fora = ultimo?.segmentos.find((s) => s.tipo === 'fora-de-objetivo')
   // Com o irmão de amostra pequena nos segmentos, a lista mostra os percentuais: a leitura não pode negá-los.
-  const comIrmao = ocultos.some((t) => t.segmentos.some((s) => s.pctAmostraPequena))
+  const nIrmao = ocultos.flatMap((t) => t.segmentos).find((s) => s.pctAmostraPequena)
+    ?.pctAmostraPequena?.n
+  const comIrmao = nIrmao !== undefined
   const leituraBase = ev
     ? ev.status === 'ok'
       ? `${fmtPct(ev.pct)} da capacidade de evolução está ligada a um objetivo${fora?.pct != null ? `; ${fmtPct(fora.pct)} está fora de qualquer objetivo` : ''}.`
       : comIrmao
-        ? `Percentuais de amostra pequena, ${contagemDaAmostra(ev.n, d.base.unidade)}: leia como indício.`
+        ? `Percentuais de amostra pequena, ${contagemDaAmostra(nIrmao, d.base.unidade)}: leia como indício.`
         : `Percentuais indisponíveis: amostra pequena, ${contagemDaAmostra(ev.n, d.base.unidade)}.`
     : undefined
   // O semáforo de amostra pequena aparece ao lado do "—": a leitura diz a que meta ele se refere.
   const leitura =
     leituraBase && pequena
-      ? `${leituraBase} O semáforo é de amostra pequena, sobre a meta de 60%.`
+      ? `${leituraBase} O semáforo é de amostra pequena, sobre a meta de ${META_EVOLUCAO_PCT}%.`
       : leituraBase
   return (
     <CartaoMetrica
@@ -53,7 +58,7 @@ export function CartaoE2({ filtros }: { filtros: FiltrosFluxo }) {
           <NumeroGrande
             data-testid="e2-kpi"
             valor={ev.status === 'ok' ? fmtPct(ev.pct) : '—'}
-            rotulo="evolução vinculada a objetivo (meta ≥ 60%)"
+            rotulo={`evolução vinculada a objetivo (meta ≥ ${META_EVOLUCAO_PCT}%)`}
             textoCompleto={
               ev.status === 'ok'
                 ? `Evolução vinculada a objetivo: ${fmtPct(ev.pct)}`
@@ -82,7 +87,7 @@ export function CartaoE2({ filtros }: { filtros: FiltrosFluxo }) {
           )}
           {publicados.length > 0 && plano.agrupados.length > 0 && (
             <p className="text-sm" data-testid="e2-outros-objetivos">
-              {OUTROS_OBJETIVOS} reúne{' '}
+              {OUTROS_OBJETIVOS} reúne, em todos os trimestres publicados,{' '}
               {plano.agrupados.length === 1 ? 'o objetivo' : 'os objetivos'}:{' '}
               {plano.agrupados
                 .map((a) => `${a.nome} (${fmtInteiro(a.n)} ${a.n === 1 ? 'item' : 'itens'})`)

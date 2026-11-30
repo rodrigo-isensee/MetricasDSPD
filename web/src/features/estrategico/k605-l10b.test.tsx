@@ -86,7 +86,9 @@ describe('K-605 L10b: cartão E2', () => {
     renderizarApp('/estrategico', new FonteFixa({ E2: e2() }))
     const el = await screen.findByTestId('metrica-E2')
     const nota = await within(el).findByTestId('e2-outros-objetivos')
-    expect(nota).toHaveTextContent('Outros objetivos reúne os objetivos: Obj D (6 itens); Obj E')
+    expect(nota).toHaveTextContent(
+      'Outros objetivos reúne, em todos os trimestres publicados, os objetivos: Obj D (6 itens); Obj E',
+    )
     expect(nota).toHaveTextContent('Obj F (1 item)')
     await userEvent.click(within(el).getByRole('button', { name: /Ver como tabela/ }))
     const cabecalhos = within(el)
