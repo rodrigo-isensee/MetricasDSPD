@@ -673,7 +673,7 @@ describe('O25 Descarte', () => {
     expect(el).toHaveTextContent('Nesta fase não há divisão por motivo.')
     expect(el).toHaveTextContent('Descartar cedo é saudável')
     expect(within(el).getByTestId('o25-meses-sem-taxa')).toHaveTextContent(
-      'Meses com menos de 20 encerrados não mostram a taxa.',
+      'Meses sem nenhum item encerrado não mostram a taxa. Com 1 a 19 encerrados, a taxa aparece com o selo de amostra pequena.',
     )
   })
 

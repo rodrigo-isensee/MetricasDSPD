@@ -308,6 +308,26 @@ describe('O12 acordos e vencidos (D1 a D4)', () => {
     expect(el).toHaveTextContent('Vencidos por causa interna: sem dado real')
     expect(el).toHaveTextContent('4 de 12 acordos venceram')
   })
+  it('K-963 (A1): sem o campo de responsabilidade, "Acordos sem vencer" é neutra e "Vencidos" é alerta na legenda', async () => {
+    const base = dto(0, 12)
+    const semParte = {
+      ...base,
+      meses: [{ ...base.meses[0], porResponsabilidade: null }],
+      totais: { ...base.totais, porResponsabilidade: null },
+      vencidosCausaInterna: null,
+      statusMeta: 'sem-referencia',
+    }
+    renderizarApp(URL, new FonteFixa({ O12: semParte }))
+    const el = await cartao('O12')
+    const itens = [...el.querySelectorAll('ul[aria-label="Legenda"] li')]
+    const cor = (rotulo: string) =>
+      itens
+        .find((li) => li.textContent === rotulo)
+        ?.querySelector('rect[rx]')
+        ?.getAttribute('fill')
+    expect(cor('Acordos sem vencer')).toBe('var(--serie-neutra)')
+    expect(cor('Vencidos')).toBe('var(--serie-alerta)')
+  })
   it('D2/D3: zero internos = Dentro da meta; k de n quando o mês tem menos de 20 acordos', async () => {
     renderizarApp(URL, new FonteFixa({ O12: dto(0, 12) }))
     const el = await cartao('O12')

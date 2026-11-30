@@ -856,7 +856,8 @@ export function CartaoO25({ filtros }: P) {
             />
             {r.meses.some((m) => m.taxa.status !== 'ok' && m.taxa.pct === undefined) && (
               <p className="text-sm text-texto-2" data-testid="o25-meses-sem-taxa">
-                Meses com menos de 20 encerrados não mostram a taxa.
+                Meses sem nenhum item encerrado não mostram a taxa. Com 1 a 19 encerrados, a taxa
+                aparece com o selo de amostra pequena.
               </p>
             )}
             <Marcacoes itens={r.marcacoes} />
