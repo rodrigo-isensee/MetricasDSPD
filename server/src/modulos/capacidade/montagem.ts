@@ -4,10 +4,10 @@ import {
 } from '@metricas-dspd/contratos';
 import { calcularCapacidadeAC, indicadoresPlacarAC } from '@metricas-dspd/metricas/acelerato';
 import {
-  calcularCapacidadeTatico, calcularCruzamentos, calcularCusto, calcularGrupos, calcularIndicadoresCategoria, calcularInvestimento, calcularPlacar, calcularRetrabalho, calcularSerieCapacidade,
+  calcularCapacidadeTatico, calcularCruzamentos, calcularCusto, calcularGovernanca, calcularGrupos, calcularIndicadoresCategoria, calcularInvestimento, calcularPlacar, calcularRetrabalho, calcularSerieCapacidade,
   indicadoresParaPlacar, itensEntregues, mesAnterior,
   type CategoriaDeCard, type DimCard, type ExtrasDoPlacar, type IndicadorDoCruzamento, type IndicadorEntrada, type IndicadorPlacar, type IndicadoresCategoria, type LinhaInvestimento,
-  type ResultadoCapacidadeTatico, type ResultadoCruzamento, type ResultadoCusto, type ResultadoGrupos, type RetrabalhoRecorte,
+  type ResultadoCapacidadeTatico, type ResultadoGovernanca, type ResultadoCruzamento, type ResultadoCusto, type ResultadoGrupos, type RetrabalhoRecorte,
 } from '@metricas-dspd/metricas/businessmap';
 import {
   CALENDARIO_PADRAO, criarCalendario, dataIso, isoLocal, ordenarNeutro, PARAMETROS_CAPACIDADE_APONTAMENTO, PARAMETROS_COBERTURA_APONTAMENTO, PARAMETROS_PLACAR_V1, PARAMETROS_PLACAR_V2, seloFrescor, slug, VALOR_HORA_PADRAO_REAIS, VERSAO_CRITERIO_CAPACIDADE_CUSTO, VERSOES_DA_CAPACIDADE,
@@ -19,7 +19,7 @@ import { CATEGORIAS, CATEGORIA_NAO_CLASSIFICADO, carregarRegrasCategoria, classi
 import type { ContextosDaCapacidade } from '../metricas/index.js';
 import { lerCalendarioVigente } from '../referencia/index.js';
 import {
-  lerDiasDasPessoas, lerHorasPorMes, lerLinhasParaRetrabalho, lerNomes, lerNomesDeEquipe, lerPessoasDaLista, lerUltimasColetas, lerVigenciasRh,
+  lerDiasDasPessoas, lerHorasDaGovernanca, lerHorasPorMes, lerLinhasParaRetrabalho, lerNomes, lerNomesDeEquipe, lerPessoasDaLista, lerUltimasColetas, lerVigenciasRh,
   type ColetaLida, type LinhaHoraBruta,
 } from './repositorio.js';
 import type { ConsultaCapacidade } from './schemas.js';
@@ -211,7 +211,7 @@ const gruposDoMes = (g: ResultadoGrupos, mes: string): ResultadoGrupos['grupos']
   return ponto.grupos;
 };
 
-const semHoras = (r: ReturnType<typeof calcularInvestimento>, g: ResultadoGrupos): RespostaCapacidade['businessmap']['investimento'] => ({
+const semHoras = (r: ReturnType<typeof calcularInvestimento>, g: ResultadoGrupos, governanca: ResultadoGovernanca): RespostaCapacidade['businessmap']['investimento'] => ({
   ...r,
   total: { segundos: r.total.segundos, apontamentos: r.total.apontamentos },
   categorias: r.categorias.map((c) => ({
@@ -219,6 +219,8 @@ const semHoras = (r: ReturnType<typeof calcularInvestimento>, g: ResultadoGrupos
     basePct: c.basePct, variacaoPp: c.variacaoPp, movimento: c.movimento,
   })),
   grupos: g.grupos,
+  // o contrato exige que toda linha tenha a mesma categoria na distribuição; categoria sem regra (e sem hora) não está lá e a linha dela seria de 0 s: fica de fora, sem mexer em nenhum total
+  governanca: { ...governanca, linhas: governanca.linhas.filter((l) => r.categorias.some((c) => c.categoria === l.categoria)).map((l) => ({ ...l, categoria: categoriaDoContrato(l.categoria) })) },
   serie: r.serie.map((p) => ({
     mes: p.mes, parcial: p.parcial, segundos: p.segundos, apontamentos: p.apontamentos, amostraPequena: p.amostraPequena,
     grupos: gruposDoMes(g, p.mes),
@@ -290,6 +292,9 @@ export async function montarCapacidade(d: DepsMontagem, c: ConsultaCapacidade): 
     investimento, indicadores: entradasDoPlacar, linhasSemHoras: CATEGORIAS_SEM_HORAS_BUSINESSMAP, parametros: PARAMETROS_PLACAR_V2,
   });
   const grupos = calcularGrupos(investimento);
+  // B-GOV2: Governança do mês escolhido, mesma equipe e mesma classificação das horas; a conta é toda da biblioteca (GV-B1), sem conta própria na rota
+  const horasDoMes = await lerHorasDaGovernanca(db, S, `${mes}-01`, fimMes, equipes);
+  const governanca = calcularGovernanca(classificarLinhas(horasDoMes, regras).map((l, k) => ({ categoria: l.categoria, segundos: l.segundos, iniciativaCardId: horasDoMes[k]!.iniciativaCardId })));
 
   // capacidade por pessoa (L2, decisão H): lista do RH com vigência no período, ligada à equipe (ou toda a lista, sem equipe), mesmo sem hora (zero); as horas da pessoa são todas as dela
   const calRef = await lerCalendarioVigente(db, S, 'businessmap', 'apontamento');
@@ -359,7 +364,7 @@ export async function montarCapacidade(d: DepsMontagem, c: ConsultaCapacidade): 
     criterios,
     businessmap: {
       frescor: { selo: seloFrescor(ultimaOk === null ? null : eventoDe(ultimaOk), ultima === null ? null : eventoDe(ultima), agora.getTime()), ultimaColetaOk: fimOk === null ? null : isoLocal(fimOk) },
-      investimento: semHoras(investimento, grupos),
+      investimento: semHoras(investimento, grupos, governanca),
       placar: { mes: placar.mes, mesesBase: placar.mesesBase, baseIncompleta: placar.baseIncompleta, linhas: placar.linhas.map((l) => ({ categoria: categoriaDoContrato(l.categoria), pct: l.pct, variacaoPp: l.variacaoPp, movimento: l.movimento, indicadores: l.indicadores.filter(soBusinessMap) })) },
       indicadores: indicadoresDoContrato(indAtual),
       capacidade: {
@@ -374,7 +379,7 @@ export async function montarCapacidade(d: DepsMontagem, c: ConsultaCapacidade): 
       custo: { valorHoraReais: valorHora.reais, vigenteDesde: valorHora.vigenteDesde },
     },
     acelerato: { frescor: ctx.frescorAC, escopo: 'departamento', ...ac, indicadores: indicadoresAc },
-    // Q-B = b: leitura e cruzamentos são os dois únicos campos que citam as duas fontes (por id, nunca o valor); a frase é a do Placar do BusinessMap, com os indicadores do Acelerato que entraram nela
+    // Q-B = b: leitura e cruzamentos são os dois únicos campos que citam as duas fontes (por id, nunca o valor); a frase é a do Placar do BusinessMap e `indicadoresAcelerato` sai vazio até a decisão do dono (P-R2)
     leitura: { linhas: leitura },
     cruzamentos: cruzamentosDoContrato(cruzamentos),
   };

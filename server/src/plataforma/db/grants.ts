@@ -49,7 +49,8 @@ export const PAPEL_CAPACIDADE = 'dspd_api_capacidade';
  * e `ref_capacidade_categoria` para as regras de categoria de investimento (L4); `finalidade_principal` e `tamanho_declarado` entram quando o lote que os lê vier.
  */
 export const COLUNAS_API_CAPACIDADE: Readonly<Record<string, readonly string[]>> = {
-  'bm.fato_apontamento': ['card_id', 'parent_card_id', 'subtask_id', 'data_apontamento', 'segundos', 'pessoa_ref', 'type_id', 'excluido_em'],
+  // B-GOV1 (119): `iniciativa_card_id` (raiz-projeto da hora, sem pessoa) entra para a Governança; o `dspd_api` não ganha nada
+  'bm.fato_apontamento': ['card_id', 'parent_card_id', 'subtask_id', 'iniciativa_card_id', 'data_apontamento', 'segundos', 'pessoa_ref', 'type_id', 'excluido_em'],
   'bm.dim_card': ['card_id', 'tipo', 'equipe', 'objetivo_estrategico'],
   'bm.dim_responsavel': ['pessoa_ref', 'responsavel_nome'],
   'bm.ref_pessoa_setor': ['pessoa_ref', 'vigente_de', 'vigente_ate'],

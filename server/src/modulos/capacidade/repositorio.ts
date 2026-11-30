@@ -49,6 +49,30 @@ export async function lerHorasPorMes(db: Consultavel, S: Esquemas, de: string, a
   return r.rows.map((l) => ({ mes: l.mes, tipo: l.tipo, tipoNome: l.tipo_nome, objetivo: l.objetivo, categoriaTipo: l.categoria_tipo, apontamentos: l.apontamentos, segundos: Number(l.segundos) }));
 }
 
+/** Hora do mês escolhido com a raiz-projeto dela (`iniciativa_card_id`, B-GOV1): a entrada da Governança. Sem pessoa. */
+export interface LinhaHoraDaGovernanca extends LinhaHoraBruta { iniciativaCardId: string | null }
+
+/**
+ * B-GOV2: as mesmas horas e o mesmo filtro de `lerHorasPorMes`, só do mês escolhido (`de` e `ate` são o primeiro e o último dia), com `iniciativa_card_id` no agrupamento.
+ * Leitura separada de propósito: `lerHorasPorMes` alimenta o investimento e não muda; o `total` da Governança é conferido contra a distribuição.
+ */
+export async function lerHorasDaGovernanca(db: Consultavel, S: Esquemas, de: string, ate: string, equipes: readonly string[] | null): Promise<LinhaHoraDaGovernanca[]> {
+  if (equipes !== null && equipes.length === 0) return [];
+  const r = await db.query<{ mes: string; tipo: string | null; tipo_nome: string | null; objetivo: string | null; categoria_tipo: string | null; iniciativa: string | null; apontamentos: number; segundos: string }>(
+    `SELECT to_char(f.data_apontamento, 'YYYY-MM') AS mes, a.tipo, t.nome AS tipo_nome, a.objetivo_estrategico AS objetivo, t.categoria AS categoria_tipo, f.iniciativa_card_id::text AS iniciativa,
+            COUNT(*)::int AS apontamentos, COALESCE(SUM(f.segundos), 0)::bigint AS segundos
+     FROM ${S.bm}.fato_apontamento f
+     LEFT JOIN ${S.bm}.dim_card c ON c.card_id = f.card_id
+     LEFT JOIN ${S.bm}.dim_card p ON p.card_id = f.parent_card_id
+     LEFT JOIN ${S.bm}.dim_card a ON a.card_id = COALESCE(CASE WHEN f.subtask_id IS NOT NULL THEN p.card_id END, c.card_id, p.card_id)
+     LEFT JOIN ${S.bm}.ref_tipo_card t ON t.tipo_id = f.type_id AND t.vigente_ate IS NULL
+     WHERE f.excluido_em IS NULL AND f.data_apontamento BETWEEN $1::date AND $2::date AND ($3::text[] IS NULL OR a.equipe = ANY($3::text[]))
+     GROUP BY 1, 2, 3, 4, 5, 6
+     ORDER BY 1, 2, 3, 4, 5, 6`,
+    [de, ate, equipes === null ? null : [...equipes]]);
+  return r.rows.map((l) => ({ mes: l.mes, tipo: l.tipo, tipoNome: l.tipo_nome, objetivo: l.objetivo, categoriaTipo: l.categoria_tipo, iniciativaCardId: l.iniciativa, apontamentos: l.apontamentos, segundos: Number(l.segundos) }));
+}
+
 /** Apontamento a apontamento, sem pessoa: só a data, os segundos e a categoria do tipo do card (a entrada do retrabalho da biblioteca, L3, que conta apontamentos para o piso de 20). */
 export interface LinhaRetrabalhoBruta {
   /** AAAA-MM-DD. */
