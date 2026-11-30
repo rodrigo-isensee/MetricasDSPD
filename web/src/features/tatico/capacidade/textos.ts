@@ -18,7 +18,11 @@ export const TIPOS_ADMINISTRATIVO = ['Gestão', 'Status report', 'Sprint'] as co
 
 const listaTipos = TIPOS_ADMINISTRATIVO.join(', ').replace(/, ([^,]*)$/, ' e $1')
 
-export const LEGENDA_ADMINISTRATIVO = `Horas apontadas em cards dos tipos ${listaTipos}.`
+/** FK3 (decisão do dono de 08:30): lido pelo tipo do card, sem coleta nova. */
+const REGRA_POR_TIPO =
+  'Template Gestão / Administrativa, lido pelo tipo Gestão (e Status report); card do ciclo, lido pelo tipo Sprint.'
+
+export const LEGENDA_ADMINISTRATIVO = `Horas apontadas em cards dos tipos ${listaTipos}. ${REGRA_POR_TIPO}`
 
 export const COMO_LER = {
   titulo: 'Como ler esta aba',
@@ -28,7 +32,9 @@ export const COMO_LER = {
     'Esta aba fica fora da exportação do painel.',
     'Administrativo reúne as horas apontadas em cards dos tipos ' +
       listaTipos +
-      '. A regra é por tipo de card, não por pessoa.',
+      '. ' +
+      REGRA_POR_TIPO +
+      ' A regra é por tipo de card, não por pessoa.',
   ],
 } as const
 
