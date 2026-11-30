@@ -6,6 +6,8 @@ import {
   CATEGORIA_NAO_CLASSIFICADO,
   CATEGORIAS_SEM_HORAS_BUSINESSMAP,
   CATEGORIA_SUSTENTACAO,
+  CATEGORIAS_CAPACIDADE,
+  categoriaCapacidadeSchema,
   VERSAO_CONTRATO_CAPACIDADE,
   indicadorPlacarSchema,
   respostaApontamentoSchema,
@@ -1239,5 +1241,18 @@ describe('contrato capacidade v1 (119 CT-031): semProjetoSegundos e leitura tole
         delete (r.businessmap.investimento.governanca as Obj).semProjetoSegundos
       }, respostaCapacidadeLeitura),
     ).toBe(false)
+  })
+})
+
+describe('contrato capacidade v1 (F-ID1): categoriaCapacidadeSchema só aceita id da lista', () => {
+  it('rejeita id fora da lista e aceita cada id de CATEGORIAS_CAPACIDADE', () => {
+    for (const id of CATEGORIAS_CAPACIDADE) {
+      expect(categoriaCapacidadeSchema.safeParse(id).success).toBe(true)
+    }
+    for (const fora of ['consultoria-x', 'Discovery', '', ' ', 'qualquer-coisa']) {
+      expect(categoriaCapacidadeSchema.safeParse(fora).success).toBe(false)
+    }
+    expect(categoriaCapacidadeSchema.safeParse(undefined).success).toBe(false)
+    expect(categoriaCapacidadeSchema.safeParse(1).success).toBe(false)
   })
 })
