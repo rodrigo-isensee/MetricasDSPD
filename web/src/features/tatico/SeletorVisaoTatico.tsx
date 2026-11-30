@@ -3,7 +3,7 @@ import { SeletorCadencia } from '@/components/ui'
 import { ROTA_DA_VISAO_TATICO, ROTULO_VISAO_TATICO, VISOES_TATICO, type VisaoTatico } from './visao'
 
 /** Pré-carga do chunk da aba Capacidade: o seletor a chama na intenção (ponteiro ou foco), antes do clique. */
-export const carregarCapacidade = () => import('./capacidade/CapacidadePage')
+export const carregarCapacidade = () => import('./capacidade/CapacidadeRota')
 
 /**
  * Seletor de visões do Tático, no mesmo padrão do seletor do Operacional (grupo de rádio "Visão"). Cada visão é uma

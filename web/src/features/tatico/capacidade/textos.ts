@@ -180,6 +180,8 @@ export const PLACAR = {
   semLeitura: 'sem leitura automática',
   base: 'base',
   janelaCiclo: 'janela de 12 semanas',
+  fonteAcelerato: 'Acelerato · todas as equipes',
+  listaAcelerato: 'Indicadores do Acelerato',
   notas: [
     '* Indicadores sugeridos, a validar.',
     'Contexto = volume sem julgamento.',
@@ -214,3 +216,46 @@ export const COR_CATEGORIA: Record<string, string> = {
   capacitacao: '#0d9488',
   administrativo: '#64748b',
 }
+
+/** F2d: Evolução histórica (gráficos de linhas com tabela equivalente). Os percentuais vêm prontos do DTO. */
+export const EVOLUCAO = {
+  titulo: 'Evolução histórica',
+  legenda: 'Mês a mês, a partir do primeiro mês com horas apontadas. O mês parcial vem marcado.',
+  semDado: 'sem dado ainda',
+  parcial: 'mês parcial',
+  mes: 'Mês',
+  criterioNoMes: (descricao: string) => `Mudança de critério neste mês: ${descricao}`,
+  graficoGrupos: {
+    titulo: 'Participação dos grupos de categorias nas horas apontadas',
+    tabela: 'Participação por grupo, equivalente ao gráfico',
+  },
+  graficoCapacidade: {
+    titulo: 'Disponibilidade e cobertura do apontamento',
+    tabela: 'Disponibilidade e cobertura por mês, equivalente ao gráfico',
+    eixo: 'Eixo de 80% a 100%',
+  },
+  disponibilidade: 'Disponibilidade',
+  cobertura: 'Cobertura',
+} as const
+
+/** Grupos da série do investimento, com rótulo e cor fixos (cor e traço distinguem as linhas). */
+export const GRUPOS_SERIE = [
+  { id: 'evolucao-adequacao', rotulo: 'Evolução e adequação', cor: '#4f46e5' },
+  { id: 'sustentacao', rotulo: 'Sustentação', cor: '#ea580c' },
+  { id: 'consultoria-discovery', rotulo: 'Consultoria e Discovery', cor: '#059669' },
+  { id: 'capacitacao-administrativo', rotulo: 'Capacitação e Administrativo', cor: '#64748b' },
+] as const
+
+export const COR_DISPONIBILIDADE = '#4f46e5'
+export const COR_COBERTURA = '#ea580c'
+
+/** GV-F: Governança × finalidade (G5, G11 = A). Sem conta no front: tudo vem do DTO; "x h sem projeto" é `semProjetoSegundos`. */
+export const GOVERNANCA = {
+  titulo: 'Governança × finalidade',
+  tabela: 'Horas por categoria, em projeto do quadro 35, na categoria própria e no total',
+  colunas: ['Categoria', 'Projeto (quadro 35)', 'Categoria própria', 'Unidesk', 'Total'],
+  semDado: 'sem dado ainda',
+  traco: '—',
+  sustentacao: { categoria: 'Sustentação', valor: 'vem do Acelerato' },
+  semProjeto: (horas: string) => `${horas} sem projeto no quadro 35`,
+} as const

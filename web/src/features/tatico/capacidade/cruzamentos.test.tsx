@@ -1,0 +1,129 @@
+import { render, screen, within } from '@testing-library/react'
+import { MemoryRouter } from 'react-router'
+import { describe, expect, it } from 'vitest'
+import { gerarCapacidadeMock, gerarCapacidadeMockSemOpcionais } from '@metricas-dspd/mock'
+import { Provedores } from '@/app/App'
+import { fonteDeTeste } from '@/test/helpers'
+import CapacidadePage from './CapacidadePage'
+import { Cruzamentos } from './Cruzamentos'
+import { SEM_HORAS_SUSTENTACAO } from './textos'
+
+const dto = gerarCapacidadeMock({ hoje: '2026-11-15T12:00:00-03:00' })
+
+type Estado = 'presente' | 'nao-observado' | 'sem-base' | 'amostra-pequena' | 'sem-dado'
+const comEstados = (estados: Record<string, Estado>) => ({
+  ...dto,
+  cruzamentos: dto.cruzamentos!.map((c) => ({ ...c, estado: estados[c.id] ?? c.estado })),
+})
+const cartao = (id: string) =>
+  screen.getAllByTestId('cruzamento').find((c) => c.getAttribute('data-id') === id)!
+
+describe('Cruzamentos (F3b)', () => {
+  it('mostra os sete cartões na ordem do DTO, com selo em texto, Hipótese e Como investigar', () => {
+    render(<Cruzamentos dados={dto} />)
+    const cartoes = screen.getAllByTestId('cruzamento')
+    expect(cartoes.map((c) => c.getAttribute('data-id'))).toEqual(dto.cruzamentos!.map((c) => c.id))
+    expect(cartoes).toHaveLength(7)
+    const c = cartao('consultoria-alta')
+    expect(within(c).getByRole('heading', { name: 'Consultoria ↑' })).toBeInTheDocument()
+    expect(within(c).getByText('Hipótese')).toBeInTheDocument()
+    expect(within(c).getByText('Como investigar')).toBeInTheDocument()
+    expect(within(c).getByTestId('indicador-cruzamento')).toHaveTextContent(
+      'testa só as horas da categoria',
+    )
+  })
+
+  it('o destaque do padrão presente tem o texto além da cor', () => {
+    render(<Cruzamentos dados={comEstados({ 'consultoria-alta': 'presente' })} />)
+    expect(within(cartao('consultoria-alta')).getByTestId('selo-cruzamento')).toHaveTextContent(
+      'Padrão presente',
+    )
+    expect(within(cartao('discovery-alta')).getByTestId('selo-cruzamento')).toHaveTextContent(
+      'Não observado',
+    )
+  })
+
+  it('amostra-pequena nunca mostra "Padrão presente" (G7)', () => {
+    render(<Cruzamentos dados={comEstados({ 'saude-incidentes-queda': 'amostra-pequena' })} />)
+    const selo = within(cartao('saude-incidentes-queda')).getByTestId('selo-cruzamento')
+    expect(selo).toHaveTextContent('Amostra pequena')
+    expect(selo).not.toHaveTextContent('Padrão presente')
+    // A1: só o estado presente recebe o destaque de padrão presente.
+    expect(cartao('saude-incidentes-queda').className).not.toContain('bg-alerta-fundo')
+    expect(cartao('saude-incidentes-queda').className).not.toContain('border-alerta')
+  })
+
+  it('só o estado presente recebe o destaque de padrão presente', () => {
+    render(<Cruzamentos dados={comEstados({ 'consultoria-alta': 'presente' })} />)
+    expect(cartao('consultoria-alta').className).toContain('bg-alerta-fundo')
+    expect(cartao('discovery-alta').className).not.toContain('bg-alerta-fundo')
+  })
+
+  it('C1 e C2 em sem-dado mostram o selo Sem dado e a frase da fonte, nunca Padrão presente', () => {
+    render(
+      <Cruzamentos
+        dados={comEstados({
+          'sustentacao-incidentes-alta': 'sem-dado',
+          'sustentacao-incidentes-estaveis': 'sem-dado',
+        })}
+      />,
+    )
+    for (const id of ['sustentacao-incidentes-alta', 'sustentacao-incidentes-estaveis']) {
+      const c = cartao(id)
+      expect(within(c).getByTestId('selo-cruzamento')).toHaveTextContent('Sem dado')
+      expect(within(c).getByTestId('selo-cruzamento')).not.toHaveTextContent('Padrão presente')
+      expect(within(c).getByTestId('horas-cruzamento')).toHaveTextContent(SEM_HORAS_SUSTENTACAO)
+      expect(within(c).getByTestId('horas-cruzamento')).not.toHaveTextContent('0%')
+      // A2: o texto "sem dado ainda" do vazio não aparece em C1 e C2.
+      expect(within(c).queryByTestId('sem-dado-cruzamento')).toBeNull()
+      expect(c).not.toHaveTextContent('sem dado ainda')
+    }
+  })
+
+  it('um sem-dado com horas mostra o texto "sem dado ainda"', () => {
+    render(<Cruzamentos dados={comEstados({ 'consultoria-alta': 'sem-dado' })} />)
+    expect(within(cartao('consultoria-alta')).getByTestId('sem-dado-cruzamento')).toHaveTextContent(
+      'sem dado ainda',
+    )
+  })
+
+  it('sem cruzamentos no DTO, a aba mostra "sem dado ainda" e ainda traz os seis passos', () => {
+    render(
+      <Cruzamentos
+        dados={gerarCapacidadeMockSemOpcionais({ hoje: '2026-11-15T12:00:00-03:00' })}
+      />,
+    )
+    expect(screen.queryAllByTestId('cruzamento')).toHaveLength(0)
+    expect(screen.getByTestId('sem-cruzamentos')).toHaveTextContent('sem dado ainda')
+    expect(screen.getByTestId('passos-analise')).toBeInTheDocument()
+  })
+
+  it('os seis passos têm o texto do HTML (G8: "antes de definir metas" fica)', () => {
+    render(<Cruzamentos dados={dto} />)
+    const passos = within(screen.getByTestId('passos-analise')).getAllByRole('listitem')
+    expect(passos).toHaveLength(6)
+    expect(passos[1]).toHaveTextContent('antes de definir metas')
+  })
+})
+
+describe('Cruzamentos na página (F3b, G8)', () => {
+  const montar = (url: string) =>
+    render(
+      <Provedores fonte={fonteDeTeste}>
+        <MemoryRouter initialEntries={[url]}>
+          <CapacidadePage estado="vazio" dados={dto} />
+        </MemoryRouter>
+      </Provedores>,
+    )
+
+  it('os passos ficam na aba Cruzamentos e a tabela por pessoa só na Visão executiva', () => {
+    const { unmount } = montar('/tatico/capacidade?visao=cruzamentos')
+    expect(screen.getByTestId('cruzamentos-capacidade')).toBeInTheDocument()
+    expect(screen.getByTestId('passos-analise')).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Por pessoa' })).toBeNull()
+    unmount()
+    montar('/tatico/capacidade')
+    expect(screen.queryByTestId('passos-analise')).toBeNull()
+    expect(screen.getByRole('heading', { name: 'Por pessoa' })).toBeInTheDocument()
+  })
+})

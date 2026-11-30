@@ -8,7 +8,10 @@ import { NotaLinhaDeBase } from './NotaLinhaDeBase'
 import './impressao.css'
 import { BlocoCapacidade } from './BlocoCapacidade'
 import { CartoesTopo } from './CartoesTopo'
+import { Cruzamentos } from './Cruzamentos'
 import { Distribuicao } from './Distribuicao'
+import { EvolucaoHistorica } from './EvolucaoHistorica'
+import { Governanca } from './Governanca'
 import { Placar } from './Placar'
 import { TabelaPessoas } from './TabelaPessoas'
 import { Transversais } from './Transversais'
@@ -78,7 +81,9 @@ function Corpo({
         <CartoesTopo dados={dados} />
         <BlocoCapacidade dados={dados} />
         <Distribuicao investimento={dados.businessmap.investimento} />
+        <Governanca governanca={dados.businessmap.investimento.governanca} />
         <Transversais totais={dados.businessmap.capacidade.total} />
+        <EvolucaoHistorica dados={dados} />
         <TabelaPessoas
           pessoas={dados.businessmap.capacidade.pessoas}
           nomesReais={dados.businessmap.capacidade.nomesReais}
@@ -88,6 +93,7 @@ function Corpo({
   if (aba === 'executiva')
     return <EstadoVazio codigo="CAP" titulo={VAZIO.titulo} texto={VAZIO.texto} />
   if (aba === 'placar' && dados) return <Placar dados={dados} />
+  if (aba === 'cruzamentos' && dados) return <Cruzamentos dados={dados} />
   return (
     <EstadoVazio
       codigo={`CAP-${aba}`}
@@ -107,14 +113,17 @@ export default function CapacidadePage({
   onTentarDeNovo = () => undefined,
   meses = [],
   equipes = [],
+  mes: mesDaRota,
 }: {
   estado?: EstadoCapacidade
   /** Resposta do contrato v1 (a busca é do lote da rota do L9); com ela, a Visão executiva mostra os blocos e o padrão do filtro de mês é o `mes` dela. */
-  dados?: RespostaCapacidade
+  dados?: RespostaCapacidade | undefined
   onTentarDeNovo?: () => void
   /** Meses `AAAA-MM` do filtro (do mais novo ao mais antigo) e equipes além de "Todas"; a rota do L9 os entrega. */
   meses?: readonly string[]
   equipes?: readonly EquipeCapacidade[]
+  /** Mês já resolvido pela rota (o da URL, se está na lista); sem ele, a página lê `?mes=` da URL. */
+  mes?: string | undefined
 }) {
   const [params, setParams] = useSearchParams()
   const pedida = params.get('visao')
@@ -130,7 +139,7 @@ export default function CapacidadePage({
     )
   const mudarAba = (v: string) =>
     alterar((q) => (v === 'executiva' ? q.delete('visao') : q.set('visao', v)))
-  const mes = params.get('mes') ?? dados?.mes ?? meses[0] ?? ''
+  const mes = mesDaRota ?? params.get('mes') ?? dados?.mes ?? meses[0] ?? ''
   const opcoesMes = mes && !meses.includes(mes) ? [mes, ...meses] : meses
   const restaurar = () =>
     alterar((q) => {
