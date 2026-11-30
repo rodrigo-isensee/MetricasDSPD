@@ -20,16 +20,18 @@ async function cartao(
   n: number,
   comValor: boolean,
   serie: ResultadoEI['segmentos'][number]['serie'] = [],
+  valor: typeof VALOR = VALOR,
+  status: 'insuficiente' | 'ok' = 'insuficiente',
 ) {
   const d = await base()
   const seg = d.segmentos[0]!
   const estatistica = {
-    status: 'insuficiente' as const,
+    status,
     n,
     minimo: 20 as const,
     janela: d.segmentos.find((s) => s.estatistica.status === 'ok')!.estatistica.janela,
-    ...(comValor ? { valor: VALOR } : {}),
-  }
+    ...(comValor ? { valor } : {}),
+  } as ResultadoEI['segmentos'][number]['estatistica']
   renderizarCartao(
     <CartaoEI
       nivel="FL3"
@@ -66,6 +68,37 @@ describe.each([1, 19])('K-658 L13, segmento com n = %i', (n) => {
     const el = await cartao(n, false)
     expect(within(el).queryByTestId('ei-cliente-fl3-todos')).toBeNull()
     expect(selos(el)).toHaveLength(0)
+    expect(document.body.textContent).toMatch(/o servidor ainda não trouxe o valor desta amostra/)
+    expect(document.body.textContent).not.toMatch(/mínimos|nenhuma das duas visões é publicada/)
+  })
+})
+
+describe('K-658 L13, selo do segmento por status', () => {
+  it('n = 25 (ok) com valor: as duas visões e nenhum selo de amostra pequena', async () => {
+    const el = await cartao(25, true, [], VALOR, 'ok')
+    expect(within(el).getByTestId('ei-cliente-fl3-todos')).toHaveTextContent('12')
+    expect(selos(el)).toHaveLength(0)
+  })
+  it('n = 1: o selo usa o singular e não o plural', async () => {
+    const el = await cartao(1, true)
+    expect(selos(el)).toHaveLength(1)
+    expect(selos(el)[0]).toHaveTextContent(/Amostra pequena: 1 (?!itens|projetos|chamados)\S+\./)
+  })
+})
+
+describe('K-658 L13, frase-resumo com amostra pequena', () => {
+  const FORTE = { ...VALOR, indicePct: 70, acimaDe50: true }
+  it('n = 5 e acima de 50%: ressalva de indício e sem a frase "Acima de 50%"', async () => {
+    await cartao(5, true, [], FORTE)
+    const leitura = await screen.findByTestId('leitura-EI-FL3')
+    expect(leitura).toHaveTextContent('Com poucos projetos, leia como indício.')
+    expect(leitura).not.toHaveTextContent(/Acima de 50%/)
+  })
+  it('n = 25 (ok) e acima de 50%: mantém a frase de fila, sem a ressalva', async () => {
+    await cartao(25, true, [], FORTE, 'ok')
+    const leitura = await screen.findByTestId('leitura-EI-FL3')
+    expect(leitura).toHaveTextContent(/Acima de 50% a discussão é de fila/)
+    expect(leitura).not.toHaveTextContent(/leia como indício/)
   })
 })
 
@@ -86,6 +119,16 @@ describe('K-658 L13, série mensal', () => {
     const selo = selos(evolucao)[0]!
     expect(selo).toHaveTextContent(/Amostra pequena na série mensal/)
     expect(selo).toHaveTextContent(/5 /)
+    expect(selo).toHaveTextContent(/set\/2026 \(1 \S+\)/)
+  })
+
+  it('mês normal (cliente preenchido) sem mês pequeno: gráfico aberto e sem o selo da série', async () => {
+    const normal = { mes: '2026-08', n: 30, cliente: 10, time: 6, indicePct: 40 }
+    const el = await cartao(5, true, [normal])
+    await userEvent.click(screen.getByRole('button', { name: /Ver evolução mensal/ }))
+    const evolucao = await within(el).findByTestId('ei-evolucao-fl3-todos')
+    expect(selos(evolucao)).toHaveLength(0)
+    expect(within(evolucao).queryByText(/Amostra pequena na série mensal/)).toBeNull()
   })
 
   it('mês sem as medianas: sem botão de evolução', async () => {

@@ -4,7 +4,15 @@ import { describe, expect, it } from 'vitest'
 import { CartaoEI } from './components/CartaoEI'
 import { renderizarCartao } from '@/test/helpers'
 
-function dados(cliente: number, time: number, indicePct: number, acimaDe50 = false, nivel = 'FL1') {
+function dados(
+  cliente: number,
+  time: number,
+  indicePct: number,
+  acimaDe50 = false,
+  nivel = 'FL1',
+  status = 'ok',
+  n = 30,
+) {
   return {
     estado: 'ok',
     erro: null,
@@ -13,11 +21,12 @@ function dados(cliente: number, time: number, indicePct: number, acimaDe50 = fal
     dados: {
       nivel,
       segmentoPor: 'todos',
+      base: { unidade: 'itens' },
       segmentos: [
         {
           chave: '',
           rotulo: '',
-          estatistica: { status: 'ok', n: 30, valor: { cliente, time, indicePct, acimaDe50 } },
+          estatistica: { status, n, valor: { cliente, time, indicePct, acimaDe50 } },
           serie: [],
         },
       ],
@@ -25,9 +34,21 @@ function dados(cliente: number, time: number, indicePct: number, acimaDe50 = fal
     },
   } as never
 }
-async function texto(c: number, t: number, z: number, a = false, nivel = 'FL1') {
+async function texto(
+  c: number,
+  t: number,
+  z: number,
+  a = false,
+  nivel = 'FL1',
+  status = 'ok',
+  n = 30,
+) {
   renderizarCartao(
-    <CartaoEI nivel={nivel as never} q={dados(c, t, z, a, nivel)} periodo={{} as never} />,
+    <CartaoEI
+      nivel={nivel as never}
+      q={dados(c, t, z, a, nivel, status, n)}
+      periodo={{} as never}
+    />,
   )
   return (await screen.findByTestId(`leitura-EI-${nivel}`)).textContent
 }
@@ -103,6 +124,16 @@ describe('QA 113 EI-FL1: frase-resumo (CA-2, CA-3, CA-4, CA-7)', () => {
   })
   it('sem acima', async () => {
     expect(await texto(10, 3, 70, false)).not.toContain('Acima de 50%')
+  })
+  it('FL1 com amostra pequena: ressalva de indício e sem "Acima de 50%" (UX A1)', async () => {
+    const s = await texto(10, 3, 70, true, 'FL1', 'insuficiente', 5)
+    expect(s).toContain('Com poucas demandas, leia como indício.')
+    expect(s).not.toContain('Acima de 50%')
+  })
+  it('FL1 com amostra ok e acima de 50%: mantém o trecho e sem ressalva', async () => {
+    const s = await texto(10, 3, 70, true, 'FL1', 'ok', 25)
+    expect(s).toContain('Acima de 50%')
+    expect(s).not.toContain('leia como indício')
   })
   it('FL2 igual', async () => {
     const s = await texto(10, 3, 30, false, 'FL2')

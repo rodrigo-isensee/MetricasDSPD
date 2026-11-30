@@ -183,7 +183,7 @@ describe('Espera invisível por nível, segmentada', () => {
     expect(within(fl3).getByTestId('amostra-insuficiente-EI-FL3')).toBeInTheDocument()
     expect(within(fl3).getByTestId('leitura-EI-FL3')).not.toHaveTextContent(/Todos os projetos:/)
     expect(within(fl3).getByTestId('leitura-EI-FL3')).toHaveTextContent(
-      /de 20 projetos mínimos: nenhuma das duas visões é publicada/,
+      /\d+ projetos: o servidor ainda não trouxe o valor desta amostra; nada a mostrar ainda/,
     )
     expect(within(fl3).getByTestId('leitura-EI-FL3')).not.toHaveTextContent(/de 20 itens/)
     expect(within(fl3).queryByText(/·\s*Todos os projetos/)).toBeNull()
