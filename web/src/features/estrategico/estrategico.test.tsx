@@ -186,6 +186,11 @@ describe('E3 entrega x resultado', () => {
     )
     expect(el).toHaveTextContent('Fora da meta')
     const linhas = within(within(el).getByTestId('tabela-E3')).getAllByRole('row')
+    expect(
+      within(within(el).getByTestId('tabela-E3')).getByRole('table', {
+        name: 'Entrega × resultado por iniciativa',
+      }),
+    ).toBeInTheDocument()
     expect(linhas[1]).toHaveTextContent('Zeta sem ficha')
     expect(linhas[1]).toHaveTextContent('Sem resultado declarado')
     expect(linhas[3]).toHaveTextContent('Fechamento mensal')
