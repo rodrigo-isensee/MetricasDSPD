@@ -108,6 +108,16 @@ describe('K-658 L7a: E2 com 1 a 19 itens', () => {
     for (const selo of selos) expect(selo).toHaveTextContent('Amostra pequena: 9 itens entregues.')
   })
 
+  it('a leitura usa o n do irmão, o mesmo do selo (CA-K986-3)', async () => {
+    const el = await abrir(e2(12, true, {}, 9))
+    expect(await within(el).findByTestId('selo-amostra-pequena')).toHaveTextContent(
+      'Amostra pequena: 9 itens entregues.',
+    )
+    const leitura = within(el).getByTestId('leitura-E2')
+    expect(leitura).toHaveTextContent('Percentuais de amostra pequena, 9 itens entregues')
+    expect(leitura).not.toHaveTextContent('12 itens')
+  })
+
   it('sem o irmão, só o aviso: sem percentual, sem selo e sem semáforo', async () => {
     const el = await abrir(e2(12, false))
     expect(await within(el).findByTestId('e2-sem-percentual')).toHaveTextContent(
