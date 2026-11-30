@@ -40,18 +40,18 @@ export function CartaoO12({ filtros }: { filtros: FiltrosFluxo }) {
   const semResponsabilidade = d?.vencidosCausaInterna === null
   useMarcarSemDadoReal('O12', semResponsabilidade)
   const series: SerieBarra[] = [
-    { chave: 'semVencer', rotulo: 'Acordos sem vencer', cor: 7, padrao: 'liso' },
+    { chave: 'semVencer', rotulo: 'Acordos sem vencer', papel: 'neutra' },
     ...(semResponsabilidade
-      ? [{ chave: 'vencidos', rotulo: 'Vencidos', cor: 2, padrao: 'hachura' } as const]
+      ? [{ chave: 'vencidos', rotulo: 'Vencidos', papel: 'alerta' } as const]
       : ([
-          { chave: 'interno', rotulo: 'Vencido: Interno', cor: 2, padrao: 'hachura' },
-          { chave: 'solicitante', rotulo: 'Vencido: Solicitante', cor: 3, padrao: 'listras' },
-          { chave: 'terceiro', rotulo: 'Vencido: Terceiro', cor: 4, padrao: 'pontos' },
+          { chave: 'interno', rotulo: 'Vencido: Interno', cor: 2, padrao: 'liso' },
+          { chave: 'solicitante', rotulo: 'Vencido: Solicitante', cor: 3, padrao: 'liso' },
+          { chave: 'terceiro', rotulo: 'Vencido: Terceiro', cor: 4, padrao: 'liso' },
           {
             chave: 'naoClassificado',
             rotulo: 'Vencido: Não classificado',
             cor: 5,
-            padrao: 'cruzado',
+            padrao: 'liso',
           },
         ] as const)),
   ]

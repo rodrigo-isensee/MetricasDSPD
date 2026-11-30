@@ -426,7 +426,7 @@ export function CartaoO11({ filtros }: P) {
               valores: { definicao: m.definicao, prontos: m.prontos },
             }))}
             series={[
-              { chave: 'definicao', rotulo: 'Em definição', cor: 2, padrao: 'hachura' },
+              { chave: 'definicao', rotulo: 'Em definição', cor: 2, padrao: 'liso' },
               { chave: 'prontos', rotulo: 'Prontos', cor: 1, padrao: 'liso' },
             ]}
           />
@@ -561,7 +561,7 @@ export function CartaoO16({ filtros }: P) {
               valores: { entrada: m.entrada, correcao: m.correcao, estoque: m.estoqueFim },
             }))}
             series={[
-              { chave: 'entrada', rotulo: 'Entrada', cor: 2, padrao: 'hachura' },
+              { chave: 'entrada', rotulo: 'Entrada', papel: 'alerta' },
               { chave: 'correcao', rotulo: 'Correção', cor: 1, padrao: 'liso' },
             ]}
             linha={{
