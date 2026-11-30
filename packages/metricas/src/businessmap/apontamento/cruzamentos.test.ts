@@ -259,4 +259,92 @@ describe('calcularCruzamentos (L5c e BK3)', () => {
     )
     expect(estado(r, 'consultoria-alta')).toBe('nao-observado')
   })
+
+  describe('bordas das guardas do indicador (E1.250)', () => {
+    const ind = (atual: number | null, base: number | null) => ({
+      id: 'incidentes-mes',
+      atual,
+      base,
+    })
+
+    it('base 0 nos cruzamentos de variação relativa dá sem-base, nunca presente (C1, C2, C3)', () => {
+      const casos = [
+        ['sustentacao-incidentes-alta', 'sustentacao', ind(10, 0)],
+        ['sustentacao-incidentes-estaveis', 'sustentacao', ind(0, 0)],
+        ['saude-incidentes-queda', 'saude-tecnologica', ind(0, 0)],
+        ['saude-incidentes-queda', 'saude-tecnologica', ind(10, 0)],
+      ] as const
+      for (const [id, categoria, indicador] of casos) {
+        const r = calcularCruzamentos(
+          entrada({ horas: { [categoria]: 2 }, indicadores: { [id]: indicador } }),
+        )
+        expect(estado(r, id)).toBe('sem-base')
+      }
+    })
+
+    it('base 0 não vale como sem-base nos testes de alta sem melhora (C4, C5): comparam valores, não variação', () => {
+      const r = calcularCruzamentos(
+        entrada({
+          horas: { capacitacao: 2, administrativo: 2 },
+          indicadores: {
+            'capacitacao-sem-evolucao': ind(0, 0),
+            'administrativo-sem-melhora': ind(0, 0),
+          },
+        }),
+      )
+      expect(estado(r, 'capacitacao-sem-evolucao')).toBe('presente')
+      expect(estado(r, 'administrativo-sem-melhora')).toBe('presente')
+    })
+
+    it('atual nulo, isolado (base presente), dá sem-base em todos os testes de indicador', () => {
+      const casos = [
+        ['sustentacao-incidentes-alta', 'sustentacao'],
+        ['sustentacao-incidentes-estaveis', 'sustentacao'],
+        ['saude-incidentes-queda', 'saude-tecnologica'],
+        ['capacitacao-sem-evolucao', 'capacitacao'],
+        ['administrativo-sem-melhora', 'administrativo'],
+      ] as const
+      for (const [id, categoria] of casos) {
+        const r = calcularCruzamentos(
+          entrada({ horas: { [categoria]: 2 }, indicadores: { [id]: ind(null, 100) } }),
+        )
+        expect(estado(r, id)).toBe('sem-base')
+      }
+    })
+
+    it('base nula, isolada (atual presente), dá sem-base também em C4 e C5, que não passam pela guarda de base 0', () => {
+      const r = calcularCruzamentos(
+        entrada({
+          horas: { capacitacao: 2, administrativo: 2 },
+          indicadores: {
+            'capacitacao-sem-evolucao': ind(5, null),
+            'administrativo-sem-melhora': ind(5, null),
+          },
+        }),
+      )
+      expect(estado(r, 'capacitacao-sem-evolucao')).toBe('sem-base')
+      expect(estado(r, 'administrativo-sem-melhora')).toBe('sem-base')
+    })
+
+    it('atual ou base não finitos (NaN, Infinity) dão sem-base', () => {
+      for (const [atual, base] of [
+        [Number.NaN, 100],
+        [100, Number.NaN],
+        [Number.POSITIVE_INFINITY, 100],
+        [100, Number.POSITIVE_INFINITY],
+      ] as const) {
+        const r = calcularCruzamentos(
+          entrada({
+            horas: { sustentacao: 2, capacitacao: 2 },
+            indicadores: {
+              'sustentacao-incidentes-alta': ind(atual, base),
+              'capacitacao-sem-evolucao': ind(atual, base),
+            },
+          }),
+        )
+        expect(estado(r, 'sustentacao-incidentes-alta')).toBe('sem-base')
+        expect(estado(r, 'capacitacao-sem-evolucao')).toBe('sem-base')
+      }
+    })
+  })
 })
