@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react'
 import { Barras } from '@/components/charts'
 import { CartaoMetrica, SeloAmostraPequena, TabelaDados, celula } from '@/components/ui'
-import type { BaseAmostral } from '@metricas-dspd/contratos'
+import { MOTIVO_OUTRO, type BaseAmostral } from '@metricas-dspd/contratos'
+import type { CorGrafico } from '@/components/charts'
 import { useParametroLocal } from '@/features/filtros'
 import { fmtInteiro, fmtMes, fmtPct } from '@/lib/formatar'
 import type { CartaoMetricaProps } from '@/components/ui'
@@ -21,25 +22,37 @@ interface Mes {
 
 const VISOES = ['distribuicao', 'evolucao'] as const
 
+/** Cor fixa do motivo (K-605 L11b-e): posição na lista do contrato (cores 1 a 5), "Outro" no cinza 7; nunca a do ranking. */
+export function corDoMotivo(dominio: readonly string[], motivo: string): CorGrafico {
+  const i = dominio.indexOf(motivo)
+  return motivo === MOTIVO_OUTRO || i < 0 || i > 4 ? 7 : ((i + 1) as CorGrafico)
+}
+
 /** Distribuição e evolução mensal de um domínio fechado (S5 e S6): percentuais somem com menos de 20. */
 export function CartaoMotivos({
   chave,
+  dominio,
   motivos,
   evolucao,
   estadoProps,
   base,
   total,
+  tituloEixo,
   foco,
   extra,
   naoInformado,
 }: {
   chave: 's5' | 's6'
+  /** Lista fechada do contrato (MOTIVOS_*_PUBLICADOS): a posição fixa a cor; não é copiada aqui. */
+  dominio: readonly string[]
   motivos: readonly Motivo[]
   evolucao: readonly Mes[]
   estadoProps: Omit<CartaoMetricaProps, 'children' | 'acoes'>
   base: BaseAmostral | undefined
   total: number
-  /** Motivo destacado com contorno e rótulo "Foco da meta". */
+  /** Título do eixo da evolução (base do percentual). */
+  tituloEixo: string
+  /** Motivo destacado com o rótulo "Foco da meta". */
   foco?: string
   extra?: ReactNode
   naoInformado?: number
@@ -135,6 +148,7 @@ export function CartaoMotivos({
             <Barras
               descricao={`Evolução mensal dos motivos (${sufixo}), 100% empilhado`}
               unidade="%"
+              tituloY={tituloEixo}
               modo="empilhado"
               formatar={(v) => fmtPct(v, 0)}
               categorias={evolucao.map((e) => ({
@@ -142,7 +156,11 @@ export function CartaoMotivos({
                 emAndamento: e.emAndamento,
                 valores: Object.fromEntries(e.motivos.map((m) => [m.motivo, m.pct])),
               }))}
-              series={motivos.map((m) => ({ chave: m.motivo, rotulo: m.motivo }))}
+              series={motivos.map((m) => ({
+                chave: m.motivo,
+                cor: corDoMotivo(dominio, m.motivo),
+                rotulo: m.motivo === foco ? `${m.motivo} (Foco da meta)` : m.motivo,
+              }))}
             />
           </>
         )}

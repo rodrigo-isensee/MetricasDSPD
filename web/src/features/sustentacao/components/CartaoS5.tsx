@@ -1,4 +1,4 @@
-import type { FiltrosSustentacao } from '@metricas-dspd/contratos'
+import { MOTIVOS_ESCALACAO_PUBLICADOS, type FiltrosSustentacao } from '@metricas-dspd/contratos'
 import { entradaDoCatalogo } from '@/content/catalogo-metricas'
 import { fmtInteiro, fmtPct } from '@/lib/formatar'
 import { NOTAS_SUSTENTACAO } from '../notas'
@@ -15,17 +15,19 @@ export function CartaoS5({ filtros }: { filtros: FiltrosSustentacao }) {
   const dois = d?.motivos.slice(0, 2)
   const leitura = d
     ? d.base.n >= 20 && dois && dois.length === 2 && dois[0]?.pct != null && dois[1]?.pct != null
-      ? `Os dois primeiros motivos (${dois[0].motivo} e ${dois[1].motivo}) somam ${fmtPct(dois[0].pct + dois[1].pct, 0)} das ${fmtInteiro(d.base.n)} escalações.`
+      ? `Os dois motivos mais frequentes (${dois[0].motivo} e ${dois[1].motivo}) somam ${fmtPct(dois[0].pct + dois[1].pct, 0)} dos ${fmtInteiro(d.base.n)} chamados escalados.`
       : `${fmtInteiro(d.base.n)} chamados escalados; abaixo de 20 só as contagens são publicadas.`
     : undefined
   return (
     <CartaoMotivos
       chave="s5"
+      dominio={MOTIVOS_ESCALACAO_PUBLICADOS}
       motivos={d?.motivos ?? []}
       evolucao={d?.evolucao ?? []}
       base={d?.base}
       total={d?.base.n ?? 0}
       {...(d ? { naoInformado: d.naoInformado } : {})}
+      tituloEixo="% dos chamados escalados"
       foco={FOCO}
       extra={d && <NotaForaDoFluxo n={d.foraDoFluxo} testid="s5-fora-do-fluxo" />}
       estadoProps={{
