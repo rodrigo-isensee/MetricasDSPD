@@ -1,3 +1,7 @@
+import type { RespostaCapacidade } from '@metricas-dspd/contratos'
+
+type Cruzamento = NonNullable<RespostaCapacidade['cruzamentos']>[number]
+
 /**
  * F3b: textos da aba Cruzamentos (119, HTML do dono; G7, G8). O estado de cada cruzamento vem do servidor; aqui só há texto fixo, por id.
  * Hipótese e "Como investigar" sugerem, não provam causa. Nenhum texto liga meta a pessoa ou compara equipes.
@@ -6,19 +10,19 @@
 export const CRUZAMENTOS = {
   titulo: 'Cruzamentos e análise',
   legenda:
-    'Cada cartão põe lado a lado as horas de uma categoria e um indicador de resultado, para leitura em conjunto. Um cruzamento sugere, mas não prova a causa.',
+    'Cada cartão põe lado a lado as horas de uma categoria e um indicador de resultado, para leitura em conjunto. Um cruzamento sugere, mas não prova a causa. "p.p." quer dizer pontos percentuais.',
+  legendaSelos:
+    'Amostra pequena: poucos itens para afirmar o padrão. Sem base: ainda não há meses de referência.',
   lista: 'Cruzamentos de esforço e resultado',
   horas: 'Horas da categoria',
-  vsBase: 'vs. base',
   hipotese: 'Hipótese',
   comoInvestigar: 'Como investigar',
   semIndicador: 'Este cruzamento testa só as horas da categoria.',
   semDado: 'sem dado ainda',
-  fonteAcelerato: 'Acelerato · todas as equipes',
 } as const
 
 /** Selo do estado, sempre em texto; o símbolo é apoio (G7: amostra pequena nunca vira "Padrão presente"). */
-export const SELO_CRUZAMENTO: Record<string, { texto: string; simbolo: string }> = {
+export const SELO_CRUZAMENTO: Record<Cruzamento['estado'], { texto: string; simbolo: string }> = {
   presente: { texto: 'Padrão presente', simbolo: '◆' },
   'nao-observado': { texto: 'Não observado', simbolo: '○' },
   'sem-base': { texto: 'Sem base', simbolo: '○' },
@@ -27,20 +31,20 @@ export const SELO_CRUZAMENTO: Record<string, { texto: string; simbolo: string }>
 }
 
 export const TEXTO_CRUZAMENTO: Record<
-  string,
+  Cruzamento['id'],
   { titulo: string; hipotese: string; comoInvestigar: string }
 > = {
   'sustentacao-incidentes-alta': {
     titulo: 'Sustentação ↑ e incidentes ↑',
     hipotese: 'A qualidade piorou ou a exposição operacional aumentou.',
     comoInvestigar:
-      'Verifique reincidência e MTTR, quais sistemas concentram os incidentes e se houve entregas ou aumento de uso recentes.',
+      'Verifique a reincidência (incidentes que voltam), o MTTR (tempo médio para restaurar o serviço), quais sistemas concentram os incidentes e se houve entregas ou aumento de uso recentes.',
   },
   'sustentacao-incidentes-estaveis': {
     titulo: 'Sustentação ↑ e incidentes estáveis',
     hipotese: 'Os incidentes ficaram mais complexos ou há ineficiência operacional.',
     comoInvestigar:
-      'Compare horas por incidente e MTTR com a linha de base; procure retrabalho, falta de automação ou de documentação.',
+      'Compare horas por incidente e o MTTR (tempo médio para restaurar o serviço) com a linha de base; procure retrabalho, falta de automação ou de documentação.',
   },
   'saude-incidentes-queda': {
     titulo: 'Saúde tecnológica ↑ e incidentes ↓',
