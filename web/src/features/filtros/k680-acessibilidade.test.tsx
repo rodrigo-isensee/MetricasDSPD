@@ -213,4 +213,12 @@ describe('K-680: filtros acessíveis', () => {
       expect(screen.getByRole('button', { name: 'Fora' })).toHaveFocus()
     })
   })
+
+  it('MOB-CA-23: o rodapé da folha de Filtros fica fora da área que rola', async () => {
+    renderizarBarra('/operacional?cadencia=diaria&tipo=habilitador')
+    await userEvent.click(await screen.findByTestId('abrir-filtros'))
+    const ver = await screen.findByRole('button', { name: 'Ver resultados' })
+    expect(screen.getByTestId('filtros-corpo')).not.toContainElement(ver)
+    expect(screen.getByTestId('filtros-rodape')).toContainElement(ver)
+  })
 })

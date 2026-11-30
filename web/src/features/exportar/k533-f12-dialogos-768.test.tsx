@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react'
+import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { renderizarApp } from '@/test/helpers'
@@ -26,5 +26,17 @@ describe('Exportar e Métricas viram diálogo a partir de 768 px (K-533 F12)', (
     const c = await screen.findByTestId('popover-metricas')
     expect(c.className).toContain('md:right-6')
     expect(c.className).not.toMatch(/(^|\s)lg:right-6/)
+  })
+
+  it('MOB-CA-23: o rodapé de Métricas fica fora da área que rola', async () => {
+    renderizarApp('/tatico')
+    await userEvent.click(
+      await screen.findByTestId('botao-metricas', undefined, { timeout: limiteEspera(8000) }),
+    )
+    const dlg = await screen.findByTestId('popover-metricas')
+    const fechar = within(dlg).getByRole('button', { name: 'Fechar' })
+    expect(within(dlg).getByTestId('metricas-corpo')).not.toContainElement(fechar)
+    expect(within(dlg).getByTestId('metricas-rodape')).toContainElement(fechar)
+    expect(dlg.className).toContain('overflow-hidden')
   })
 })

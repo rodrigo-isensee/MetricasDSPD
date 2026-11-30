@@ -310,7 +310,7 @@ export function BarraFiltros({
             <Dialog.Portal>
               <Dialog.Overlay className="fixed inset-0 z-40 bg-black/50" />
               <Dialog.Content
-                className="fixed inset-x-0 bottom-0 z-50 max-h-[90dvh] overflow-auto rounded-t-xl border border-borda-controle bg-superficie p-4 shadow-xl"
+                className="fixed inset-x-0 bottom-0 z-50 flex max-h-[90dvh] flex-col overflow-hidden rounded-t-xl border border-borda-controle bg-superficie shadow-xl"
                 aria-describedby={undefined}
                 ref={conteudoFolha}
                 tabIndex={-1}
@@ -324,14 +324,19 @@ export function BarraFiltros({
                   if (escLimpaBuscaFocada(e.target)) e.preventDefault()
                 }}
               >
-                <Dialog.Title className="mb-3 text-lg font-bold">
-                  {legenda ?? 'Filtros'}
-                </Dialog.Title>
-                <div className="flex flex-col gap-4">
-                  <Controles uso={usoFolha} variante="lista" />
-                  {estrategico && <p className="text-sm text-texto-2">{TEXTO_ESTRATEGICO}</p>}
+                <div className="min-h-0 flex-1 overflow-y-auto p-4" data-testid="filtros-corpo">
+                  <Dialog.Title className="mb-3 text-lg font-bold">
+                    {legenda ?? 'Filtros'}
+                  </Dialog.Title>
+                  <div className="flex flex-col gap-4">
+                    <Controles uso={usoFolha} variante="lista" />
+                    {estrategico && <p className="text-sm text-texto-2">{TEXTO_ESTRATEGICO}</p>}
+                  </div>
                 </div>
-                <div className="mt-4 flex flex-wrap justify-between gap-2">
+                <div
+                  className="flex shrink-0 flex-wrap justify-between gap-2 border-t border-borda bg-superficie p-4"
+                  data-testid="filtros-rodape"
+                >
                   {uso.foraDoPadrao && (
                     <Botao onClick={usoA.limpar} data-testid="limpar-filtros-folha">
                       Limpar filtros
