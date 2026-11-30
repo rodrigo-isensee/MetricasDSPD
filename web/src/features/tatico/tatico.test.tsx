@@ -321,10 +321,10 @@ describe('T3 alocação', () => {
     expect(within(el).queryByText(/Desvio acima/)).not.toBeInTheDocument()
     expect(within(el).getByRole('radio', { name: 'Itens' })).toBeChecked()
   })
-  it('fatia com menos de 20 entregas mostra a contagem e "menos de 20 entregas", sem percentual', async () => {
+  it('fatia sem percentual da fonte mostra a contagem e "amostra pequena"', async () => {
     renderizarApp('/tatico', new FonteFixa({ T3: t3('ok') }))
     const el = await cartao('T3')
-    expect(await within(el).findByText(/^4 itens · menos de 20 entregas$/)).toBeInTheDocument()
+    expect(await within(el).findByText(/^4 itens · amostra pequena$/)).toBeInTheDocument()
     expect(within(el).getByTestId('leitura-T3')).toHaveTextContent('abaixo de 100%')
   })
   it('alternador Tempo de ciclo troca a unidade; sem 20 itens no total, a fatia não cita "menos de 20 entregas" quando não está abaixo', async () => {
@@ -339,7 +339,7 @@ describe('T3 alocação', () => {
     renderizarApp('/tatico', new FonteFixa({ T3: { ...base, naturezas } }))
     const el = await cartao('T3')
     await within(el).findAllByText(/^realizado 25/)
-    expect(within(el).getByTestId('leitura-T3')).not.toHaveTextContent('menos de 20 entregas')
+    expect(within(el).getByTestId('leitura-T3')).not.toHaveTextContent('amostra pequena')
   })
   it('total >= 20 com todas as fatias abaixo de 20: uma frase no lugar do gráfico vazio', async () => {
     const base = t3('ok')
@@ -347,7 +347,7 @@ describe('T3 alocação', () => {
     renderizarApp('/tatico', new FonteFixa({ T3: { ...base, naturezas } }))
     const el = await cartao('T3')
     expect(await within(el).findByTestId('t3-sem-fatia')).toHaveTextContent(
-      'Nenhuma fatia chegou a 20 entregas',
+      'Nenhuma fatia tem percentual publicado',
     )
     expect(within(el).queryByRole('img')).not.toBeInTheDocument()
   })
@@ -399,7 +399,7 @@ describe('T3 alocação', () => {
     const el = await cartao('T3')
     expect(await within(el).findByTestId('amostra-insuficiente-T3')).toBeInTheDocument()
     expect(el).not.toHaveTextContent('realizado')
-    expect(within(el).getAllByText(/^3 itens · menos de 20 entregas$/).length).toBe(4)
+    expect(within(el).getAllByText(/^3 itens · amostra pequena$/).length).toBe(4)
   })
 })
 

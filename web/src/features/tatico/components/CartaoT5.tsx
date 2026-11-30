@@ -5,6 +5,7 @@ import {
   SeletorLocal,
   TabelaDados,
   celula,
+  SeloAmostraPequena,
   contagemDaAmostra,
 } from '@/components/ui'
 import { useParametroLocal } from '@/features/filtros/useParametroLocal'
@@ -24,14 +25,19 @@ export function CartaoT5({ filtros }: { filtros: FiltrosFluxo }) {
   const grupos = d ? (aba === 'sistema' ? d.porSistema : d.porArea) : []
   // Ordem neutra: volume total (maior primeiro), desempate alfabético. Nunca pela parcela de falha.
   const ordenados = [...grupos].sort((a, b) => b.n - a.n || a.nome.localeCompare(b.nome, 'pt-BR'))
-  const publicados = ordenados.flatMap((g) =>
-    g.estatistica.status === 'ok' ? [{ g, e: g.estatistica }] : [],
+  // K-658 L4a (4a/11a): o grupo de 1 a 19 itens chega com o valor no envelope `insuficiente`; entra com o selo e o n.
+  const publicados = ordenados.flatMap((g) => {
+    const e = g.estatistica
+    if (e.status === 'ok') return [{ g, valor: e.valor, pequena: false }]
+    return e.valor ? [{ g, valor: e.valor, pequena: true }] : []
+  })
+  const faltam = ordenados.filter(
+    (g) => g.estatistica.status === 'insuficiente' && !g.estatistica.valor,
   )
-  const faltam = ordenados.filter((g) => g.estatistica.status === 'insuficiente')
   const foco = new Set(d?.variacaoSemestre.map((v) => v.sistema) ?? [])
   const primeiro = publicados[0]
   const leitura = primeiro
-    ? `${primeiro.g.nome}, de maior volume: ${fmtPct(primeiro.e.valor.pctFalha)} dos pedidos existem porque algo antes falhou${primeiro.e.valor.origemMaior ? `; a maior origem é "${primeiro.e.valor.origemMaior}"` : ''}.`
+    ? `${primeiro.g.nome}, de maior volume: ${fmtPct(primeiro.valor.pctFalha)} dos pedidos existem porque algo antes falhou${primeiro.valor.origemMaior ? `; a maior origem é "${primeiro.valor.origemMaior}"` : ''}${primeiro.pequena ? ` (amostra pequena, ${contagemDaAmostra(primeiro.g.n, d?.base.unidade)})` : ''}.`
     : d
       ? 'Nenhum grupo tem amostra suficiente para publicar a parcela de falha.'
       : undefined
@@ -71,10 +77,10 @@ export function CartaoT5({ filtros }: { filtros: FiltrosFluxo }) {
                     substantivo: aba === 'sistema' ? 'sistemas' : 'áreas',
                     unidade: 'itens',
                   }}
-                  categorias={publicados.map(({ g, e }) => ({
-                    rotulo: g.nome,
+                  categorias={publicados.map(({ g, valor, pequena }) => ({
+                    rotulo: pequena ? `${g.nome} (amostra pequena)` : g.nome,
                     valores: Object.fromEntries(
-                      SERIES.map((s) => [s, e.valor.origens.find((o) => o.origem === s)?.n ?? 0]),
+                      SERIES.map((s) => [s, valor.origens.find((o) => o.origem === s)?.n ?? 0]),
                     ),
                   }))}
                   series={SERIES.map((s) => ({ chave: s, rotulo: s }))}
@@ -99,10 +105,14 @@ export function CartaoT5({ filtros }: { filtros: FiltrosFluxo }) {
                   },
                   ...(aba === 'sistema' ? [{ chave: 'foco', titulo: 'Meta' }] : []),
                 ]}
-                linhas={publicados.map(({ g, e }) => ({
+                amostraInsuficiente={(i) => publicados[i]?.pequena === true}
+                linhas={publicados.map(({ g, valor, pequena }) => ({
                   nome: g.nome,
                   n: celula(fmtInteiro(g.n), g.n),
-                  falha: celula(fmtPct(e.valor.pctFalha), e.valor.pctFalha),
+                  falha: celula(
+                    `${fmtPct(valor.pctFalha)}${pequena ? ' (amostra pequena)' : ''}`,
+                    valor.pctFalha,
+                  ),
                   foco: foco.has(g.nome) ? 'Foco da meta' : '',
                 }))}
               />
@@ -114,11 +124,39 @@ export function CartaoT5({ filtros }: { filtros: FiltrosFluxo }) {
                   {d.variacaoSemestre.map((v) => (
                     <li key={v.sistema}>
                       <strong>{v.sistema}:</strong>{' '}
-                      {v.variacaoPct === null
-                        ? 'Comparação indisponível: amostra insuficiente em uma das janelas.'
-                        : `${v.variacaoPct > 0 ? '+' : ''}${fmtPct(v.variacaoPct)} contra o mesmo período, seis meses antes (meta −15%).`}
+                      {(() => {
+                        const pequena =
+                          v.variacaoPct === null ? v.variacaoPctAmostraPequena : undefined
+                        const pct = v.variacaoPct ?? pequena?.valor ?? null
+                        if (pct === null)
+                          return 'Comparação indisponível: amostra insuficiente em uma das janelas.'
+                        return `${pct > 0 ? '+' : ''}${fmtPct(pct)} contra o mesmo período, seis meses antes (meta −15%).`
+                      })()}
+                      {v.variacaoPct === null && v.variacaoPctAmostraPequena && (
+                        <SeloAmostraPequena
+                          n={v.variacaoPctAmostraPequena.n}
+                          unidade={d.base.unidade}
+                          efeito="A variação pode mudar muito com poucos pedidos."
+                        />
+                      )}
                     </li>
                   ))}
+                </ul>
+              )}
+              {publicados.some((p) => p.pequena) && (
+                <ul className="text-sm" aria-label="Grupos com amostra pequena">
+                  {publicados
+                    .filter((p) => p.pequena)
+                    .map(({ g }) => (
+                      <li key={g.id} className="flex flex-wrap items-center gap-2">
+                        <strong>{g.nome}:</strong>
+                        <SeloAmostraPequena
+                          n={g.n}
+                          unidade={d.base.unidade}
+                          efeito="A parcela de falha pode mudar muito com poucos pedidos."
+                        />
+                      </li>
+                    ))}
                 </ul>
               )}
               {faltam.length > 0 && (
