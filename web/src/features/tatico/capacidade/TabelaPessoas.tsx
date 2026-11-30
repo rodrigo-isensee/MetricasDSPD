@@ -1,11 +1,9 @@
 import type { PessoaCapacidade } from '@metricas-dspd/contratos'
 import { fmtPct } from '@/lib/formatar'
 import { RegiaoRolavel, Secao } from '@/components/ui'
+import { formatarHoras } from './formatarUnidade'
 import { PESSOAS } from './textos'
 
-/** Segundos em "h min". Só formata o que veio do DTO. */
-const horas = (s: number) =>
-  `${Math.floor(s / 3600)} h ${String(Math.floor((s % 3600) / 60)).padStart(2, '0')} min`
 const pct = (n: number | null) => (n === null ? PESSOAS.semDado : fmtPct(n, 1))
 
 /**
@@ -53,7 +51,7 @@ export function TabelaPessoas({
                   </th>
                   {[t.nominal, t.apontadas, t.extras, t.ausencia, t.disponivel].map((s, i) => (
                     <td key={i} className="px-2 py-2">
-                      {horas(s)}
+                      {formatarHoras(s)}
                     </td>
                   ))}
                   <td className="px-2 py-2">{pct(t.disponibilidadePct)}</td>
