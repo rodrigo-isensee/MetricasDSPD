@@ -125,3 +125,89 @@ describe('formatarValor (F3)', () => {
     expect(formatarValor('horas', 3.5)).toBe('3,5 h')
   })
 })
+
+describe('Indicadores do Acelerato no Placar (F3ac)', () => {
+  const doAcelerato = (linha: HTMLElement) => within(linha).queryByTestId('indicadores-acelerato')
+
+  it('põe cada indicador do bloco acelerato na linha de linhaPlacar, com o rótulo da fonte', () => {
+    render(<Placar dados={dto} />)
+    const sust = doAcelerato(linhaDe('Sustentação'))!
+    const ids = within(sust)
+      .getAllByTestId('indicador-placar')
+      .map((i) => i.dataset.id)
+    expect(ids).toEqual(
+      dto.acelerato.indicadores.filter((i) => i.linhaPlacar === 'sustentacao').map((i) => i.id),
+    )
+    const saude = doAcelerato(linhaDe('Saúde tecnológica'))!
+    expect(within(saude).getByText('Incidentes do mês')).toBeInTheDocument()
+    expect(doAcelerato(linhaDe('Evolução de negócio'))).toBeNull()
+    const todos = screen
+      .getAllByTestId('indicador-placar')
+      .filter((i) => i.dataset.origem === 'acelerato')
+    expect(todos).toHaveLength(dto.acelerato.indicadores.length)
+    for (const i of todos)
+      expect(within(i).getByTestId('fonte-indicador')).toHaveTextContent(
+        'Acelerato · todas as equipes',
+      )
+  })
+
+  it('o indicador do BusinessMap não leva o rótulo do Acelerato e as listas ficam separadas', () => {
+    render(<Placar dados={dto} />)
+    const bm = screen
+      .getAllByTestId('indicador-placar')
+      .filter((i) => i.dataset.origem === 'businessmap')
+    expect(bm.length).toBeGreaterThan(0)
+    for (const i of bm) expect(within(i).queryByTestId('fonte-indicador')).toBeNull()
+    expect(within(doAcelerato(linhaDe('Sustentação'))!).queryAllByText(/hipóteses/i)).toHaveLength(
+      0,
+    )
+  })
+
+  it('mostra o valor, a situação em texto e o aviso de amostra pequena do DTO; o MTTR vem por prioridade, nunca agregado', () => {
+    render(<Placar dados={dto} />)
+    const sust = doAcelerato(linhaDe('Sustentação'))!
+    const p1 = within(sust).getByText('MTTR P1 (horas)').closest('li')!
+    expect(p1).toHaveTextContent('3,5 h')
+    expect(p1).toHaveTextContent('Melhor')
+    const p2 = within(sust).getByText('MTTR P2 (horas)').closest('li')!
+    expect(p2).toHaveTextContent('Amostra pequena: 9 itens (menos de 20)')
+    const mttr = within(sust)
+      .getAllByTestId('indicador-placar')
+      .filter((i) => i.dataset.id?.startsWith('mttr'))
+    expect(mttr.map((i) => i.dataset.id)).toEqual(['mttr-p1', 'mttr-p2'])
+  })
+
+  it('indicador do Acelerato sem dado mostra "sem dado ainda", sem número, e ainda leva o rótulo da fonte', () => {
+    const alterado = {
+      ...dto,
+      acelerato: {
+        ...dto.acelerato,
+        indicadores: dto.acelerato.indicadores.map((i) =>
+          i.id === 'reincidencia'
+            ? {
+                ...i,
+                semDado: true as const,
+                atual: null,
+                base: null,
+                situacao: null,
+                amostraPequena: false as const,
+                aviso: null,
+              }
+            : i,
+        ),
+      },
+    }
+    render(<Placar dados={alterado} />)
+    const item = within(doAcelerato(linhaDe('Sustentação'))!)
+      .getByText('Reincidência')
+      .closest('li')!
+    expect(item).toHaveTextContent('sem dado ainda')
+    expect(item).not.toHaveTextContent(/\d/)
+    expect(within(item).getByTestId('fonte-indicador')).toBeInTheDocument()
+  })
+
+  it('sem indicadores do Acelerato, nenhuma lista do Acelerato aparece', () => {
+    render(<Placar dados={{ ...dto, acelerato: { ...dto.acelerato, indicadores: [] } }} />)
+    expect(screen.queryByTestId('indicadores-acelerato')).toBeNull()
+  })
+})

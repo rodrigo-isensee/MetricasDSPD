@@ -1,0 +1,83 @@
+import { render, screen, within } from '@testing-library/react'
+import { describe, expect, it } from 'vitest'
+import { GraficoLinhas } from './GraficoLinhas'
+
+const meses = [
+  { mes: '2026-09', parcial: false },
+  { mes: '2026-10', parcial: false, criterio: 'Nova regra de ausência' },
+  { mes: '2026-11', parcial: true },
+]
+const series = [{ id: 'a', rotulo: 'Disponibilidade', cor: '#4f46e5', valores: [90, null, 95] }]
+
+const montar = () =>
+  render(
+    <GraficoLinhas
+      titulo="Gráfico de teste"
+      tabela="Tabela de teste"
+      meses={meses}
+      series={series}
+      eixo={{ min: 80, max: 100 }}
+      testid="g"
+    />,
+  )
+
+describe('GraficoLinhas (F2d)', () => {
+  it('desenha o gráfico com nome e a tabela equivalente com uma linha por mês', () => {
+    montar()
+    expect(screen.getByRole('img', { name: 'Gráfico de teste' })).toBeInTheDocument()
+    expect(screen.getAllByTestId('linha-mes')).toHaveLength(3)
+  })
+
+  it('marca a mudança de critério só no mês da versão, no gráfico e na tabela', () => {
+    montar()
+    expect(screen.getAllByTestId('marca-criterio')).toHaveLength(1)
+    const linhas = screen.getAllByTestId('linha-mes')
+    expect(linhas[1]).toHaveTextContent('Nova regra de ausência')
+    expect(linhas[0]).not.toHaveTextContent('Mudança de critério')
+  })
+
+  it('marca o mês parcial e mostra sem dado ainda onde o valor é nulo', () => {
+    montar()
+    const linhas = screen.getAllByTestId('linha-mes')
+    expect(linhas[2]).toHaveTextContent('mês parcial')
+    expect(within(linhas[1]!).getAllByRole('cell')[0]).toHaveTextContent('sem dado ainda')
+  })
+
+  it('põe o asterisco só no rótulo do mês parcial dentro do SVG', () => {
+    montar()
+    const rotulos = screen.getByRole('img', { name: 'Gráfico de teste' }).querySelectorAll('text')
+    const comAsterisco = Array.from(rotulos).filter((t) => t.textContent.endsWith('*'))
+    expect(comAsterisco).toHaveLength(1)
+    expect(comAsterisco[0]).toHaveTextContent(/2026\*$/)
+  })
+
+  it('com um mês só, desenha o gráfico e a tabela com uma linha', () => {
+    render(
+      <GraficoLinhas
+        titulo="Um mês"
+        tabela="Tabela de um mês"
+        meses={[{ mes: '2026-11', parcial: false }]}
+        series={[{ id: 'a', rotulo: 'Disponibilidade', cor: '#4f46e5', valores: [90] }]}
+        eixo={{ min: 80, max: 100 }}
+        testid="g1"
+      />,
+    )
+    expect(screen.getByRole('img', { name: 'Um mês' })).toBeInTheDocument()
+    expect(screen.getAllByTestId('linha-mes')).toHaveLength(1)
+  })
+
+  it('liga com traço contínuo dois meses seguidos com valor e deixa o mês sem dado fora', () => {
+    const { container } = render(
+      <GraficoLinhas
+        titulo="Dois meses"
+        tabela="Tabela de dois meses"
+        meses={meses}
+        series={[{ id: 'a', rotulo: 'Disponibilidade', cor: '#4f46e5', valores: [90, 92, null] }]}
+        eixo={{ min: 80, max: 100 }}
+        testid="g2"
+      />,
+    )
+    const d = container.querySelector('path')?.getAttribute('d') ?? ''
+    expect(d).toMatch(/^M[\d.]+,[\d.]+ L[\d.]+,[\d.]+$/)
+  })
+})

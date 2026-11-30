@@ -93,7 +93,7 @@ describe('119 F1: rota /tatico/capacidade', () => {
   })
 
   it('sem dado ainda: estado vazio com orientação, sem botão de exportar', async () => {
-    renderizarApp('/tatico/capacidade')
+    montar('vazio')
     expect(await screen.findByTestId('estado-vazio-CAP')).toHaveTextContent(
       'Ainda não há dado de capacidade',
     )

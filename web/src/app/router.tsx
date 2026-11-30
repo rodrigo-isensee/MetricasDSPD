@@ -34,7 +34,7 @@ export const ROTAS: RouteObject[] = [
           { path: 'tatico', lazy: lazy(() => import('@/features/tatico/TaticoPage')) },
           {
             path: 'tatico/capacidade',
-            lazy: lazy(() => import('@/features/tatico/capacidade/CapacidadePage')),
+            lazy: lazy(() => import('@/features/tatico/capacidade/CapacidadeRota')),
           },
           {
             path: 'estrategico',

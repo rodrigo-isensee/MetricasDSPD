@@ -19,25 +19,25 @@ describe('119 F1 correção: três abas internas da Capacidade', () => {
       'true',
     )
     expect(screen.getByRole('tabpanel')).toHaveAccessibleName('Visão executiva')
-    expect(await screen.findByTestId('estado-vazio-CAP')).toBeInTheDocument()
+    // No modo mock a rota busca a fixture: a Visão executiva mostra os cartões, não o vazio.
+    expect(await screen.findByTestId('cartoes-topo')).toBeInTheDocument()
+    expect(screen.queryByTestId('estado-vazio-CAP')).not.toBeInTheDocument()
   })
 
-  it('as três abas trocam por seta do teclado, com vazio honesto nas outras duas', async () => {
+  it('as três abas trocam por seta do teclado: o Placar mostra a fixture e os Cruzamentos mostram a fixture', async () => {
     const u = userEvent.setup()
     const { roteador } = renderizarApp('/tatico/capacidade')
     const primeira = await screen.findByRole('tab', { name: 'Visão executiva' })
     primeira.focus()
     await u.keyboard('{ArrowRight}')
     expect(screen.getByRole('tab', { name: 'Placar esforço × resultado' })).toHaveFocus()
-    expect(await screen.findByTestId('estado-vazio-CAP-placar')).toHaveTextContent(
-      'Placar ainda sem dado',
-    )
+    expect(await screen.findByTestId('placar-capacidade')).toBeInTheDocument()
     expect(roteador.state.location.search).toBe('?visao=placar')
     await u.keyboard('{ArrowRight}')
     expect(screen.getByRole('tab', { name: 'Cruzamentos e análise' })).toHaveFocus()
-    expect(await screen.findByTestId('estado-vazio-CAP-cruzamentos')).toHaveTextContent(
-      'Cruzamentos ainda sem dado',
-    )
+    // Com o grupo 0.34.0 a fixture do mock traz os cruzamentos: a aba mostra os cartões, não o vazio.
+    expect(await screen.findByTestId('cruzamentos-capacidade')).toBeInTheDocument()
+    expect(screen.queryByTestId('estado-vazio-CAP-cruzamentos')).not.toBeInTheDocument()
     await u.keyboard('{ArrowRight}')
     expect(screen.getByRole('tab', { name: 'Visão executiva' })).toHaveAttribute(
       'aria-selected',
@@ -52,7 +52,7 @@ describe('119 F1 correção: três abas internas da Capacidade', () => {
       'aria-selected',
       'true',
     )
-    expect(await screen.findByTestId('estado-vazio-CAP-placar')).toBeInTheDocument()
+    expect(await screen.findByTestId('placar-capacidade')).toBeInTheDocument()
     unmount()
     renderizarApp('/tatico/capacidade?visao=xyz')
     expect(await screen.findByRole('tab', { name: 'Visão executiva' })).toHaveAttribute(
