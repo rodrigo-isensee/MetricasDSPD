@@ -25,11 +25,20 @@ export function CartaoE2({ filtros }: { filtros: FiltrosFluxo }) {
     .reverse()
     .find((t) => t.segmentos.some((s) => s.tipo === 'fora-de-objetivo' && s.pct !== null))
   const fora = ultimo?.segmentos.find((s) => s.tipo === 'fora-de-objetivo')
-  const leitura = ev
+  // Com o irmão de amostra pequena nos segmentos, a lista mostra os percentuais: a leitura não pode negá-los.
+  const comIrmao = ocultos.some((t) => t.segmentos.some((s) => s.pctAmostraPequena))
+  const leituraBase = ev
     ? ev.status === 'ok'
       ? `${fmtPct(ev.pct)} da capacidade de evolução está ligada a um objetivo${fora?.pct != null ? `; ${fmtPct(fora.pct)} está fora de qualquer objetivo` : ''}.`
-      : `Percentuais indisponíveis: amostra pequena, ${contagemDaAmostra(ev.n, d.base.unidade)}.`
+      : comIrmao
+        ? `Percentuais de amostra pequena, ${contagemDaAmostra(ev.n, d.base.unidade)}: leia como indício.`
+        : `Percentuais indisponíveis: amostra pequena, ${contagemDaAmostra(ev.n, d.base.unidade)}.`
     : undefined
+  // O semáforo de amostra pequena aparece ao lado do "—": a leitura diz a que meta ele se refere.
+  const leitura =
+    leituraBase && pequena
+      ? `${leituraBase} O semáforo é de amostra pequena, sobre a meta de 60%.`
+      : leituraBase
   return (
     <CartaoMetrica
       {...propsCartao('E2', q, NOTAS_ESTRATEGICO.E2)}
@@ -60,13 +69,14 @@ export function CartaoE2({ filtros }: { filtros: FiltrosFluxo }) {
               unidade="% da capacidade"
               unidadeTabela="itens"
               larguraRotulos={110}
-              categorias={publicados.map((t) => ({
-                rotulo: fmtTrimestre(t.trimestre),
-                emAndamento: t.emAndamento,
-                valores: Object.fromEntries(
-                  plano.series.map((x) => [x.chave, plano.valores(t)[x.chave] ?? 0]),
-                ),
-              }))}
+              categorias={publicados.map((t) => {
+                const v = plano.valores(t)
+                return {
+                  rotulo: fmtTrimestre(t.trimestre),
+                  emAndamento: t.emAndamento,
+                  valores: Object.fromEntries(plano.series.map((x) => [x.chave, v[x.chave] ?? 0])),
+                }
+              })}
               series={plano.series}
             />
           )}
