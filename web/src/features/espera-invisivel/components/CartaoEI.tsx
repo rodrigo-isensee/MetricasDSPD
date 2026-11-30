@@ -154,6 +154,7 @@ export function ComposicaoSust({ c }: { c: Composicao }) {
 function leituraFL1(
   nome: string,
   v: { cliente: number; time: number; indicePct: number; acimaDe50?: boolean },
+  pequena = false,
 ): LeituraParte[] {
   const z = Math.round(v.indicePct)
   const cada100 = z === 0 ? 'menos de 1' : fmtInteiro(z)
@@ -171,7 +172,7 @@ function leituraFL1(
       ),
     },
     {
-      texto: ` leva ${fmtDiasUteis(v.cliente, 1)} da criação até a entrega. Depois de o time assumi-la (entrar na coluna de compromisso, aquela em que o time se compromete a fazer a demanda), leva ${fmtDiasUteis(v.time, 1)}. A diferença, cerca de ${fmtDiasUteis(d, 1)}, é espera antes de o time assumir: de cada 100 dias úteis da demanda, cerca de ${cada100} ${foram} de espera.${v.acimaDe50 ? ' Acima de 50%, a conversa é sobre fila, não sobre produtividade da equipe.' : ''}`,
+      texto: ` leva ${fmtDiasUteis(v.cliente, 1)} da criação até a entrega. Depois de o time assumi-la (entrar na coluna de compromisso, aquela em que o time se compromete a fazer a demanda), leva ${fmtDiasUteis(v.time, 1)}. A diferença, cerca de ${fmtDiasUteis(d, 1)}, é espera antes de o time assumir: de cada 100 dias úteis da demanda, cerca de ${cada100} ${foram} de espera.${pequena ? ' Com poucas demandas, leia como indício.' : v.acimaDe50 ? ' Acima de 50%, a conversa é sobre fila, não sobre produtividade da equipe.' : ''}`,
     },
   ]
 }
@@ -200,12 +201,12 @@ export function CartaoEI({ nivel, q, aplicaveis, periodo, className }: Props) {
   let leitura: ReactNode
   let partes: LeituraParte[] | undefined
   if (d && seg && est) {
-    if (valor && nivel === 'FL1') partes = leituraFL1(nome, valor)
+    if (valor && nivel === 'FL1') partes = leituraFL1(nome, valor, est.status === 'insuficiente')
     leitura = valor
       ? nivel === 'FL1'
         ? undefined
-        : `${nome}${nome ? 'o' : 'O'} cliente espera ${fmt(valor.cliente)} (mediana); o time tem o pedido por ${fmt(valor.time)}. ${nivel === 'SUST' ? `O índice de espera é de ${fmtPct(valor.indicePct, 0)} do tempo do solicitante.` : `${fmtPct(valor.indicePct, 0)} do tempo do solicitante acontece fora da nossa gestão.${valor.acimaDe50 ? ' Acima de 50% a discussão é de fila, não de produtividade da equipe.' : ''}`}${unico ? ' Todos os tipos de projeto estão juntos.' : ''}`
-      : `${nome}${fmtInteiro(est.n)} de 20 ${unico ? 'projetos' : 'itens'} mínimos: nenhuma das duas visões é publicada.`
+        : `${nome}${nome ? 'o' : 'O'} cliente espera ${fmt(valor.cliente)} (mediana); o time tem o pedido por ${fmt(valor.time)}. ${nivel === 'SUST' ? `O índice de espera é de ${fmtPct(valor.indicePct, 0)} do tempo do solicitante.` : `${fmtPct(valor.indicePct, 0)} do tempo do solicitante acontece fora da nossa gestão.${est.status === 'insuficiente' ? ` Com poucos ${unico ? 'projetos' : 'itens'}, leia como indício.` : valor.acimaDe50 ? ' Acima de 50% a discussão é de fila, não de produtividade da equipe.' : ''}`}${unico ? ' Todos os tipos de projeto estão juntos.' : ''}`
+      : `${nome}${fmtInteiro(est.n)} ${unico ? 'projetos' : 'itens'}: o servidor ainda não trouxe o valor desta amostra; nada a mostrar ainda.`
   }
   const valorDoMes = (p: NonNullable<typeof seg>['serie'][number]) =>
     p.cliente === null ? p.medianasAmostraPequena?.valor : undefined
