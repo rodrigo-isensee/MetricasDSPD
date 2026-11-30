@@ -29,6 +29,14 @@ export function mesesDoHistorico(historico: { inicio: string; fim: string }): st
   return lista
 }
 
+/** Equipe do filtro: a pedida, se está na lista; senão `todas` (regra única da rota e da página). */
+export function equipeDoFiltro(
+  pedida: string | null,
+  equipes: readonly { equipe: string }[],
+): string {
+  return pedida !== null && equipes.some((e) => e.equipe === pedida) ? pedida : 'todas'
+}
+
 /** Último dia civil do mês `AAAA-MM`. */
 function ultimoDia(mes: string): string {
   const ano = Number(mes.slice(0, 4))

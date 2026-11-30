@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import { useSearchParams } from 'react-router'
 import CapacidadePage, { handle as handleDaAba, type EstadoCapacidade } from './CapacidadePage'
 import { fonteHttpCapacidade, fonteMockCapacidade } from './api'
-import { consultaDoMes, mesesDoHistorico } from './meses'
+import { consultaDoMes, equipeDoFiltro, mesesDoHistorico } from './meses'
 import { useCapacidade, useOpcoesDoFluxo } from './useCapacidade'
 
 /**
@@ -29,7 +29,7 @@ export default function CapacidadeRota() {
   const mesPedido = params.get('mes')
   const mes = mesPedido && meses.includes(mesPedido) ? mesPedido : meses[0]
   const equipePedida = params.get('equipe')
-  const equipe = equipes.some((e) => e.equipe === equipePedida) ? (equipePedida as string) : 'todas'
+  const equipe = equipeDoFiltro(equipePedida, equipes)
   const consulta = opcoes && mes ? consultaDoMes(mes, equipe, opcoes.historico.fim) : undefined
   const { resposta, carregando, erro, atualizando, tentarDeNovo } = useCapacidade(fonte, consulta)
 
@@ -54,6 +54,7 @@ export default function CapacidadeRota() {
         meses={meses}
         equipes={equipes}
         mes={mes}
+        equipe={equipe}
       />
     </div>
   )
