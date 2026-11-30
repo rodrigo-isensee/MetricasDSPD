@@ -1,4 +1,3 @@
-import { Link } from 'react-router'
 import { REGUA } from '@/components/charts/regua'
 import { unidadeEmPalavras } from '@/components/charts/unidades'
 import {
@@ -7,7 +6,8 @@ import {
   type PercentilPublicado,
   type TextoCada100,
 } from '@/content/termos-base'
-import { fmtNumero, textoJanela } from '@/lib/formatar'
+import { fmtNumero } from '@/lib/formatar'
+import { RodapeJanelaPercentis } from './RodapeJanelaPercentis'
 
 export interface ValorRegua {
   nivel: PercentilPublicado
@@ -87,18 +87,7 @@ export function ReguaPercentis({
           )
         })}
       </ul>
-      {janela && (
-        <p className="mt-1 text-xs text-texto-2" data-testid="regua-janela">
-          {janela.unidade === 'meses' ? 'Últimos' : 'Últimas'} {textoJanela(janela)} · só itens
-          entregues ·{' '}
-          <Link
-            to={'/ajuda#percentis'}
-            className="alvo inline-flex items-center text-acento underline"
-          >
-            O que é percentil?
-          </Link>
-        </p>
-      )}
+      {janela && <RodapeJanelaPercentis janela={janela} className="mt-2" testId="regua-janela" />}
     </>
   )
 }
