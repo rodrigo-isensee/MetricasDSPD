@@ -54,6 +54,25 @@ describe('faixa de leitura ao tocar (F12c)', () => {
     expect(faixa).toHaveTextContent(/Concluído: \d+ itens/)
   })
 
+  it('A2 do QA: com rotuloNoTopo, a faixa de leitura traz o valor dele formatado', async () => {
+    const { container } = render(
+      <Barras
+        categorias={[
+          { rotulo: 'set', valores: { a: 3, pct: 20 } },
+          { rotulo: 'out', valores: { a: 4, pct: 30 } },
+        ]}
+        series={[{ chave: 'a', rotulo: 'Entrada' }]}
+        rotuloNoTopo={{ chave: 'pct', rotulo: 'Vencidos', formatar: (v) => String(v) + '%' }}
+        unidade="itens"
+        descricao="Barras"
+      />,
+    )
+    await tocar(container)
+    const faixa = screen.getByRole('status')
+    expect(faixa).toHaveTextContent(/Entrada: \d+ itens/)
+    expect(faixa).toHaveTextContent(/Vencidos: (20|30)%/)
+  })
+
   it('CA-3: a série em eixo próprio leva a unidade dela, não a do gráfico', async () => {
     const { container } = render(
       <Barras

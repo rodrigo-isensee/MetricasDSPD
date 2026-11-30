@@ -17,6 +17,9 @@ const LEITURA_PERCENTIL: Record<PercentilPublicado, string> = {
 export const leituraPercentil = (p: PercentilPublicado, valorComUnidade: string): string =>
   `${LEITURA_PERCENTIL[p]} ${valorComUnidade}`
 
+/** Texto do link do rodapé dos percentis para a Ajuda (régua e legenda leem daqui). */
+export const TEXTO_LINK_PERCENTIL = 'O que é percentil?'
+
 /** Âncora do termo na Ajuda (`/ajuda#termo-p85`). */
 export const ancoraTermo = (id: string): string => `/ajuda#termo-${id}`
 

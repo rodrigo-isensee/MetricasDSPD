@@ -334,27 +334,33 @@ describe.each([20, 35])('K-658 L4a, T3 e T5 com n = %i (limite de 20)', (n) => {
 
 // UX K-652 L5a A1: a célula Frentes do T9 é só barra; o leitor de tela precisa das quatro contagens em texto.
 describe('K-652 L5a, T9 coluna Frentes', () => {
-  it('a linha traz em texto as quatro contagens', async () => {
-    renderizarCartao(<CartaoT9 filtros={FILTROS_FLUXO} />, {
-      fonte: new FonteAjustada({
-        T9: (x: {
-          projetos: {
-            concluidas: number
-            emAndamento: number
-            aFazer: number
-            adicionadas: number
-          }[]
-        }) => {
-          const p = x.projetos[0]!
-          p.concluidas = 3
-          p.emAndamento = 2
-          p.aFazer = 4
-          p.adicionadas = 1
-        },
-      }),
-    })
-    const el = await pronto('T9')
-    const textos = [...el.querySelectorAll('.sr-only')].map((n) => n.textContent)
-    expect(textos).toContain('3 concluídas, 2 em andamento, 4 a fazer, 1 adicionadas')
-  })
+  it.each([
+    [1, 1, '1 concluída, 2 em andamento, 4 a fazer, 1 adicionada'],
+    [3, 5, '3 concluídas, 2 em andamento, 4 a fazer, 5 adicionadas'],
+  ])(
+    'a linha traz em texto as quatro contagens (%i concluídas)',
+    async (concluidas, adicionadas, esperado) => {
+      renderizarCartao(<CartaoT9 filtros={FILTROS_FLUXO} />, {
+        fonte: new FonteAjustada({
+          T9: (x: {
+            projetos: {
+              concluidas: number
+              emAndamento: number
+              aFazer: number
+              adicionadas: number
+            }[]
+          }) => {
+            const p = x.projetos[0]!
+            p.concluidas = concluidas
+            p.emAndamento = 2
+            p.aFazer = 4
+            p.adicionadas = adicionadas
+          },
+        }),
+      })
+      const el = await pronto('T9')
+      const textos = [...el.querySelectorAll('.sr-only')].map((n) => n.textContent)
+      expect(textos).toContain(esperado)
+    },
+  )
 })

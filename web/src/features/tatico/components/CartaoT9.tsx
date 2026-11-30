@@ -1,6 +1,6 @@
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { CartaoMetrica, TabelaDados } from '@/components/ui'
-import { fmtInteiro, fmtPct } from '@/lib/formatar'
+import { fmtInteiro, fmtPct, plural } from '@/lib/formatar'
 import { NOTAS_TATICO } from '../notas'
 import { rotulosDeProjetos } from '../rotuloProjeto'
 import { propsCartao } from '@/features/painel/propsCartao'
@@ -95,8 +95,9 @@ export function CartaoT9({ filtros }: { filtros: FiltrosFluxo }) {
                     })}
                   </div>
                   <span className="sr-only">
-                    {fmtInteiro(p.concluidas)} concluídas, {fmtInteiro(p.emAndamento)} em andamento,{' '}
-                    {fmtInteiro(p.aFazer)} a fazer, {fmtInteiro(p.adicionadas)} adicionadas
+                    {fmtInteiro(p.concluidas)} {plural(p.concluidas, 'concluída', 'concluídas')},{' '}
+                    {fmtInteiro(p.emAndamento)} em andamento, {fmtInteiro(p.aFazer)} a fazer,{' '}
+                    {fmtInteiro(p.adicionadas)} {plural(p.adicionadas, 'adicionada', 'adicionadas')}
                   </span>
                 </>
               ),

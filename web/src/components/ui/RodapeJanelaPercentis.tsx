@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import { TEXTO_LINK_PERCENTIL } from '@/content/termos-base'
 import { textoJanela } from '@/lib/formatar'
 
 /**
@@ -19,7 +20,7 @@ export function RodapeJanelaPercentis({
       {janela.unidade === 'meses' ? 'Últimos' : 'Últimas'} {textoJanela(janela)} · só itens
       entregues ·{' '}
       <Link to={'/ajuda#percentis'} className="alvo inline-flex items-center text-acento underline">
-        O que é percentil?
+        {TEXTO_LINK_PERCENTIL}
       </Link>
     </p>
   )

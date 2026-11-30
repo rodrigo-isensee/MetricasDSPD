@@ -166,6 +166,21 @@ describe('ReguaPercentis com janela (CA-25)', () => {
     expect(screen.getByRole('link', { name: 'O que é percentil?' })).toBeInTheDocument()
   })
 
+  it('A1 do QA: o rodapé da régua fica a mt-2 da lista (UX L8a A3)', () => {
+    render(
+      <MemoryRouter>
+        <ReguaPercentis
+          valores={valores}
+          unidade="dias úteis"
+          janela={{ unidade: 'semanas', quantidade: 12 }}
+        />
+      </MemoryRouter>,
+    )
+    const rodape = screen.getByTestId('regua-janela')
+    expect(rodape).toHaveClass('mt-2')
+    expect(rodape).not.toHaveClass('mt-1')
+  })
+
   it('sem janela não escreve rodapé', () => {
     render(<ReguaPercentis valores={valores} unidade="dias úteis" />)
     expect(screen.queryByTestId('regua-janela')).toBeNull()

@@ -1,5 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { gerarCapacidadeMock } from '@metricas-dspd/mock'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -30,6 +29,7 @@ afterEach(() => {
   vi.restoreAllMocks()
   URL.createObjectURL = createObjectURL
   URL.revokeObjectURL = revokeObjectURL
+  vi.useRealTimers()
 })
 
 describe('119 F5b: botões de CSV da aba Capacidade (E1.91)', () => {
@@ -48,7 +48,7 @@ describe('119 F5b: botões de CSV da aba Capacidade (E1.91)', () => {
   })
 
   it('cada botão baixa o seu arquivo, com mês e recorte no nome', async () => {
-    const u = userEvent.setup()
+    vi.useFakeTimers({ toFake: ['setTimeout'] })
     const blobs: Blob[] = []
     URL.createObjectURL = vi.fn((b: Blob | MediaSource) => (blobs.push(b as Blob), 'blob:x'))
     const revogar = vi.fn()
@@ -60,14 +60,18 @@ describe('119 F5b: botões de CSV da aba Capacidade (E1.91)', () => {
       nomes.push(this.download)
     })
     montar(true, '/tatico/capacidade?mes=2026-10')
-    await u.click(screen.getByRole('button', { name: 'Baixar indicadores (CSV)' }))
-    await u.click(screen.getByRole('button', { name: 'Baixar lista por pessoa (CSV)' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Baixar indicadores (CSV)' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Baixar lista por pessoa (CSV)' }))
     expect(nomes).toEqual(['indicadores_2026-10_todas.csv', 'pessoas_2026-10_todas.csv'])
+    expect(revogar).not.toHaveBeenCalled()
+    act(() => {
+      vi.advanceTimersByTime(1000)
+    })
+    expect(revogar).toHaveBeenCalledTimes(2)
+    vi.useRealTimers()
     const [indicadores, pessoas] = await Promise.all(blobs.map((b) => b.text()))
     expect(indicadores).toContain('Indicador')
     expect(pessoas).toContain('Aviso de amostra')
-    expect(revogar).not.toHaveBeenCalled()
-    await waitFor(() => expect(revogar).toHaveBeenCalledTimes(2), { timeout: 3000 })
   })
 
   it('o recorte no nome do arquivo não carrega espaço nem barra', () => {
