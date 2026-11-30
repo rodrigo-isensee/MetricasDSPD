@@ -2,11 +2,13 @@ import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { ParEspera, SerieLinhas } from '@/components/charts'
 import {
   AmostraInsuficiente,
+  contagemDaAmostra,
   CartaoMetrica,
   ModoTabelaContext,
   useModoTabela,
   NumeroGrande,
   SeletorLocal,
+  SeloAmostraPequena,
   TermoDica,
   type TextoNota,
 } from '@/components/ui'
@@ -190,22 +192,25 @@ export function CartaoEI({ nivel, q, aplicaveis, periodo, className }: Props) {
   const rotuloSeg = seg?.rotulo && !unico ? maiusculo(seg.rotulo) : null
   const idSeg = seg?.chave ? `${sufixo}-${seg.chave}` : sufixo
   const est = seg?.estatistica
+  // Envelope (regra 4a): com 1 a 19 itens o valor pode vir em `insuficiente`; ausente = só o aviso.
+  const valor = est?.valor
   const fmt = (v: number) =>
     nivel === 'SUST' ? `${fmtNumero(v, 2)} h úteis` : `${fmtNumero(v, 1)} dias úteis`
   const nome = rotuloSeg ? `${rotuloSeg}: ` : ''
   let leitura: ReactNode
   let partes: LeituraParte[] | undefined
   if (d && seg && est) {
-    if (est.status === 'ok' && nivel === 'FL1') partes = leituraFL1(nome, est.valor)
-    leitura =
-      est.status === 'ok'
-        ? nivel === 'FL1'
-          ? undefined
-          : `${nome}${nome ? 'o' : 'O'} cliente espera ${fmt(est.valor.cliente)} (mediana); o time tem o pedido por ${fmt(est.valor.time)}. ${nivel === 'SUST' ? `O índice de espera é de ${fmtPct(est.valor.indicePct, 0)} do tempo do solicitante.` : `${fmtPct(est.valor.indicePct, 0)} do tempo do solicitante acontece fora da nossa gestão.${est.valor.acimaDe50 ? ' Acima de 50% a discussão é de fila, não de produtividade da equipe.' : ''}`}${unico ? ' Todos os tipos de projeto estão juntos.' : ''}`
-        : `${nome}${fmtInteiro(est.n)} de 20 ${unico ? 'projetos' : 'itens'} mínimos: nenhuma das duas visões é publicada.`
+    if (valor && nivel === 'FL1') partes = leituraFL1(nome, valor)
+    leitura = valor
+      ? nivel === 'FL1'
+        ? undefined
+        : `${nome}${nome ? 'o' : 'O'} cliente espera ${fmt(valor.cliente)} (mediana); o time tem o pedido por ${fmt(valor.time)}. ${nivel === 'SUST' ? `O índice de espera é de ${fmtPct(valor.indicePct, 0)} do tempo do solicitante.` : `${fmtPct(valor.indicePct, 0)} do tempo do solicitante acontece fora da nossa gestão.${valor.acimaDe50 ? ' Acima de 50% a discussão é de fila, não de produtividade da equipe.' : ''}`}${unico ? ' Todos os tipos de projeto estão juntos.' : ''}`
+      : `${nome}${fmtInteiro(est.n)} de 20 ${unico ? 'projetos' : 'itens'} mínimos: nenhuma das duas visões é publicada.`
   }
-  const temSerie =
-    !!seg && seg.estatistica.status === 'ok' && seg.serie.some((p) => p.cliente !== null)
+  const valorDoMes = (p: NonNullable<typeof seg>['serie'][number]) =>
+    p.cliente === null ? p.medianasAmostraPequena?.valor : undefined
+  const mesesPequenos = (seg?.serie ?? []).filter((p) => valorDoMes(p))
+  const temSerie = !!seg && seg.serie.some((p) => p.cliente !== null || valorDoMes(p))
   const idEvolucao = `evolucao-${useId()}`
   const [aberta, setAberta] = useState(false)
   const botaoRef = useRef<HTMLButtonElement>(null)
@@ -225,12 +230,12 @@ export function CartaoEI({ nivel, q, aplicaveis, periodo, className }: Props) {
   const corpo =
     seg && est ? (
       <div className="flex flex-col gap-3" data-testid={`ei-segmento-${idSeg}`}>
-        {est.status === 'ok' ? (
+        {valor ? (
           <>
             <div className="grid grid-cols-[repeat(auto-fit,minmax(6rem,1fr))] gap-2">
               <NumeroGrande
                 data-testid={`ei-cliente-${idSeg}`}
-                valor={fmtNumero(est.valor.cliente, nivel === 'SUST' ? 2 : 1)}
+                valor={fmtNumero(valor.cliente, nivel === 'SUST' ? 2 : 1)}
                 rotulo={
                   nivel === 'FL1'
                     ? `Visão do cliente: criação até a entrega (${cfg.unidade})`
@@ -238,13 +243,13 @@ export function CartaoEI({ nivel, q, aplicaveis, periodo, className }: Props) {
                 }
                 textoCompleto={
                   nivel === 'FL1'
-                    ? `Visão do cliente, da criação até a entrega: ${fmt(est.valor.cliente)}`
-                    : `Visão do cliente: ${fmt(est.valor.cliente)}`
+                    ? `Visão do cliente, da criação até a entrega: ${fmt(valor.cliente)}`
+                    : `Visão do cliente: ${fmt(valor.cliente)}`
                 }
               />
               <NumeroGrande
                 data-testid={`ei-time-${idSeg}`}
-                valor={fmtNumero(est.valor.time, nivel === 'SUST' ? 2 : 1)}
+                valor={fmtNumero(valor.time, nivel === 'SUST' ? 2 : 1)}
                 rotulo={
                   nivel === 'FL1'
                     ? `Visão do time: compromisso até a entrega (${cfg.unidade})`
@@ -252,13 +257,13 @@ export function CartaoEI({ nivel, q, aplicaveis, periodo, className }: Props) {
                 }
                 textoCompleto={
                   nivel === 'FL1'
-                    ? `Visão do time, do compromisso até a entrega: ${fmt(est.valor.time)}`
-                    : `Visão do time: ${fmt(est.valor.time)}`
+                    ? `Visão do time, do compromisso até a entrega: ${fmt(valor.time)}`
+                    : `Visão do time: ${fmt(valor.time)}`
                 }
               />
               <NumeroGrande
                 data-testid={`ei-indice-${idSeg}`}
-                valor={fmtPct(est.valor.indicePct, 0)}
+                valor={fmtPct(valor.indicePct, 0)}
                 rotulo={
                   nivel === 'FL1'
                     ? 'Espera invisível: parte do tempo total da demanda'
@@ -266,19 +271,22 @@ export function CartaoEI({ nivel, q, aplicaveis, periodo, className }: Props) {
                 }
                 textoCompleto={
                   nivel === 'FL1'
-                    ? `Espera invisível, parte do tempo total que foi espera antes do compromisso: ${fmtPct(est.valor.indicePct, 0)}`
-                    : `Espera invisível: ${fmtPct(est.valor.indicePct, 0)}`
+                    ? `Espera invisível, parte do tempo total que foi espera antes do compromisso: ${fmtPct(valor.indicePct, 0)}`
+                    : `Espera invisível: ${fmtPct(valor.indicePct, 0)}`
                 }
               />
             </div>
             <ParEspera
-              cliente={est.valor.cliente}
-              time={est.valor.time}
-              indicePct={est.valor.indicePct}
+              cliente={valor.cliente}
+              time={valor.time}
+              indicePct={valor.indicePct}
               unidade={cfg.unidade}
               descricao={`Espera invisível, ${cfg.rotulo}`}
               segmento={rotuloSeg}
             />
+            {est.status === 'insuficiente' && (
+              <SeloAmostraPequena n={est.n} unidade={d.base.unidade} />
+            )}
           </>
         ) : (
           <AmostraInsuficiente
@@ -308,7 +316,10 @@ export function CartaoEI({ nivel, q, aplicaveis, periodo, className }: Props) {
                 marcacoes={d.criterios.serie}
                 pontos={seg.serie.map((p) => ({
                   x: p.mes,
-                  valores: { cliente: p.cliente, time: p.time },
+                  valores: {
+                    cliente: p.cliente ?? valorDoMes(p)?.cliente ?? null,
+                    time: p.time ?? valorDoMes(p)?.time ?? null,
+                  },
                 }))}
                 series={[
                   {
@@ -329,6 +340,11 @@ export function CartaoEI({ nivel, q, aplicaveis, periodo, className }: Props) {
                 faixas={[{ de: 'cliente', ate: 'time', rotulo: 'Espera invisível' }]}
               />
             </ComTabelaPropria>
+            {mesesPequenos.length > 0 && (
+              <SeloAmostraPequena
+                texto={`Amostra pequena na série mensal: ${mesesPequenos.map((p) => `${fmtMes(p.mes)} (${contagemDaAmostra(p.medianasAmostraPequena?.n ?? 0, d.base.unidade)})`).join(', ')}.`}
+              />
+            )}
           </div>
         )}
         {temSerie && (
