@@ -3,12 +3,17 @@ import type { Esquemas } from '../../plataforma/db/esquemas.js';
 import type { Consultavel } from '../../plataforma/db/pool.js';
 import { hojeEmBrasilia } from '../../plataforma/data.js';
 import { CAMPO_CUSTOMIZADO, PREFIXO_VALOR_ID, colunasDosCampos, type LinhaRefDominio } from './dominio-businessmap.js';
-import { COLUNAS_LISTA } from './allow-list.js';
+import { CAMPOS_NUMERICOS_CARD, COLUNAS_LISTA } from './allow-list.js';
 
 // K-234, Lote 2 (§3.2 do desenho 073-e9): controle de mudança da coleta do BusinessMap, no molde do CA-8 do Acelerato. Só hashes; nunca o valor.
 export const CHAVES_COMPARADAS = ['host_sha256', 'quadros_sha256', 'dominio_sha256'] as const;
 export type ChaveComparada = (typeof CHAVES_COMPARADAS)[number];
-export type HashesColeta = Record<ChaveComparada, string>;
+/**
+ * K916-C1 (A1 da segurança): `numericos_sha256` é a constante `CAMPOS_NUMERICOS_CARD`, fora de `CHAVES_COMPARADAS` e fora de `dominio_sha256` (o hash da lista
+ * continua o da versão anterior, e a base antiga não muda). Só o coletor compara (`numericoMudou`); a varredura e o toque não a têm.
+ */
+export const CHAVE_NUMERICOS = 'numericos_sha256';
+export type HashesColeta = Record<ChaveComparada, string> & { numericos_sha256?: string };
 /**
  * Tarefas de `ctl_coleta` cuja última linha de sucesso com a chave é a base dela (por chave, não a última linha).
  * K-234, Lote 2b (§3.5 do desenho): a varredura e a carga do toque também gravam o endereço (e a varredura, os quadros); `dominio_sha256` só existe na coleta.
@@ -24,10 +29,11 @@ const sha256 = (t: string): string => createHash('sha256').update(t).digest('hex
 /** Quadros ordenados e sem repetição: só a troca de ordem em `BUSINESSMAP_QUADROS_IDS` não para a coleta. */
 export const quadrosSha256 = (quadros: readonly number[]): string => sha256([...new Set(quadros)].sort((a, b) => a - b).join(','));
 /** Linhas brutas de `ref_dominio` que decidem a coleta: `campo|codigo|rotulo` ordenadas (a `ordem` fica fora; lista vazia é estável). */
-export const dominioSha256 = (linhas: readonly LinhaRefDominio[]): string =>
-  sha256(linhas.map((l) => `${l.campo}|${l.codigo}|${l.rotulo}`).sort().join('\n'));
+export const dominioSha256 = (linhas: readonly LinhaRefDominio[]): string => sha256(linhas.map((l) => `${l.campo}|${l.codigo}|${l.rotulo}`).sort().join('\n'));
+/** K916-C1: hash próprio do mapa de campos numéricos (campo numérico novo = mapa mudou = releitura L4, só GET, sem conferir `ref_dominio`). */
+export const numericosSha256 = (): string => sha256(Object.entries(CAMPOS_NUMERICOS_CARD).map(([id, nome]) => `numerico|${id}|${nome}`).sort().join('\n'));
 export const hashesDaColeta = (hostBase: string, quadros: readonly number[], linhas: readonly LinhaRefDominio[]): HashesColeta =>
-  ({ host_sha256: sha256(hostBase), quadros_sha256: quadrosSha256(quadros), dominio_sha256: dominioSha256(linhas) });
+  ({ host_sha256: sha256(hostBase), quadros_sha256: quadrosSha256(quadros), dominio_sha256: dominioSha256(linhas), numericos_sha256: numericosSha256() });
 
 /** Nomes (nunca valores) das chaves que diferem da base; chave sem nenhuma linha de sucesso na base não é comparada. */
 // Decisão (QA A3 do K-234 L2): a base é a última linha de SUCESSO com a chave. Coleta com `--reconhecer-mudanca` que termina `parcial`
@@ -55,7 +61,20 @@ async function compararComBase(db: Consultavel, S: Esquemas, atual: Partial<Hash
   return { mudadas, finalizadoEm };
 }
 
-export type RecusaDeParametros = { codigo: 'parametros-mudaram' | 'reconhecimento-sem-versao' | 'lista-sobrescrita'; chaves: ChaveComparada[] };
+export type RecusaDeParametros = { codigo: 'parametros-mudaram' | 'reconhecimento-sem-versao' | 'lista-sobrescrita'; chaves: (ChaveComparada | typeof CHAVE_NUMERICOS)[] };
+
+/**
+ * K916-C1: o hash dos numéricos mudou? A base é a última linha de sucesso da coleta que o tem. Sem ele em nenhuma linha, mas com a base da lista
+ * (`dominio_sha256`) já gravada, é a base da versão anterior: mudou (é o deploy do campo 45). Sem nenhuma base, não é comparado (primeira carga).
+ */
+async function numericoMudou(db: Consultavel, S: Esquemas, atual: string | undefined): Promise<boolean> {
+  if (atual === undefined) return false;
+  const consulta = async (k: string): Promise<string | undefined> => (await db.query<{ valor: string }>(
+    `SELECT finalizado_em, parametros ->> $2 AS valor FROM ${S.bm}.ctl_coleta WHERE status = 'sucesso' AND tarefa = ANY($1::text[]) AND parametros ->> $2 IS NOT NULL ORDER BY coleta_id DESC LIMIT 1`,
+    [TAREFAS_DA_BASE.dominio_sha256, k])).rows[0]?.valor;
+  const base = await consulta(CHAVE_NUMERICOS);
+  return base === undefined ? (await consulta('dominio_sha256')) !== undefined : base !== atual;
+}
 /** `releitura`: com a opção e campo novo no mapa, a execução vira a releitura dos cards antigos (§3.4); nunca junto com uma recusa. */
 export interface ConferenciaParametros { recusa: RecusaDeParametros | null; releitura: boolean }
 
@@ -101,16 +120,19 @@ async function haCampoNovo(db: Consultavel, S: Esquemas, dia: string, linhas: re
 export async function conferirParametros(
   db: Consultavel, S: Esquemas, atual: HashesColeta, reconhecer: boolean, linhas: readonly LinhaRefDominio[],
 ): Promise<ConferenciaParametros> {
-  const { mudadas: chaves, finalizadoEm } = await compararComBase(db, S, atual);
+  const { mudadas, finalizadoEm } = await compararComBase(db, S, atual);
+  const numerico = await numericoMudou(db, S, atual.numericos_sha256);
+  const chaves: RecusaDeParametros['chaves'] = numerico ? [...mudadas, CHAVE_NUMERICOS] : mudadas;
   if (chaves.length === 0) return { recusa: null, releitura: false };
   if (!reconhecer) return { recusa: { codigo: 'parametros-mudaram', chaves }, releitura: false };
-  if (!chaves.includes('dominio_sha256')) return { recusa: null, releitura: false };
+  // numérico novo: reconhecer basta para pedir a releitura, sem a vigência de `ref_dominio` (o campo 45 não está lá); a lista mudada junto ainda é conferida
+  if (!chaves.includes('dominio_sha256')) return { recusa: null, releitura: numerico };
   // a chave mudou, logo tem linha-base: o dia civil (Brasília) do último sucesso que a deu (sem `finalizado_em`, `1970-01-01`: o mais rígido)
   const fim = finalizadoEm.dominio_sha256;
   const dia = fim === null || fim === undefined ? '1970-01-01' : hojeEmBrasilia(fim);
   const versao = await recusaDeVersaoDaLista(db, S, dia);
   if (versao !== null) return { recusa: { codigo: versao, chaves: ['dominio_sha256'] }, releitura: false };
-  return { recusa: null, releitura: await haCampoNovo(db, S, dia, linhas) };
+  return { recusa: null, releitura: numerico || await haCampoNovo(db, S, dia, linhas) };
 }
 
 /** K-234 L4 (§3.4, A6): o menor `inicio_carga` entre as cargas iniciais com sucesso; `null` sem nenhuma. Só data, dos `parametros` que a própria coleta gravou. */
