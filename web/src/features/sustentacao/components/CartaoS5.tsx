@@ -2,7 +2,7 @@ import { MOTIVOS_ESCALACAO_PUBLICADOS, type FiltrosSustentacao } from '@metricas
 import { entradaDoCatalogo } from '@/content/catalogo-metricas'
 import { fmtInteiro, fmtPct } from '@/lib/formatar'
 import { NOTAS_SUSTENTACAO } from '../notas'
-import { CartaoMotivos } from './CartaoMotivos'
+import { CartaoMotivos, semPercentual } from './CartaoMotivos'
 import { NotaForaDoFluxo } from './comuns'
 import { useMetricaDoCartao } from '@/features/painel/useMetricaDoCartao'
 
@@ -17,7 +17,7 @@ export function CartaoS5({ filtros }: { filtros: FiltrosSustentacao }) {
     ? d.base.n >= 20 && dois && dois.length === 2 && dois[0]?.pct != null && dois[1]?.pct != null
       ? `Os dois motivos mais frequentes (${dois[0].motivo} e ${dois[1].motivo}) somam ${fmtPct(dois[0].pct + dois[1].pct, 0)} dos ${fmtInteiro(d.base.n)} chamados escalados.`
       : `${fmtInteiro(d.base.n)} ${d.base.n === 1 ? 'chamado escalado' : 'chamados escalados'}; ${
-          d.base.n < 20 && d.motivos.every((x) => x.pct == null && !x.pctAmostraPequena)
+          semPercentual(d.base.n, d.motivos)
             ? 'as contagens aparecem; o percentual não foi enviado.'
             : 'abaixo de 20 os percentuais vêm com o aviso de amostra pequena.'
         }`

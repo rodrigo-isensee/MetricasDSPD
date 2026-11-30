@@ -78,7 +78,7 @@ export default defineConfig(({ command }) => ({
     testTimeout: 90000,
     hookTimeout: 90000,
     // E7.541: espera das buscas assíncronas (findBy/waitFor), lida em `src/test/setup.ts`. Fica em 15 s também na estação, igual ao CI:
-    // com a máquina saturada 5 s derrubava o portão do lote por carga, não por defeito (123, A2 do lote-0304 e A1 do lote-0613). O job de cobertura do CI e do homolog define METRICAS_DSPD_ESPERA_ASYNC_MS,
+    // com a máquina saturada 5 s derrubava o portão do lote por carga, não por defeito (123, A2 do lote-0304 e A1 do lote-0613). O CI pode sobrescrever METRICAS_DSPD_ESPERA_ASYNC_MS,
     // porque no runner os arquivos do web levam de 100 a 110 s e 7 buscas passaram de 5 s (5,2 a 8,5 s) sem erro de valor.
     env: { METRICAS_DSPD_ESPERA_ASYNC_MS: process.env.METRICAS_DSPD_ESPERA_ASYNC_MS ?? '15000' },
     // K-054: render pesado (jsdom + Recharts) é CPU-bound; com todos os núcleos o tempo por teste

@@ -51,6 +51,17 @@ describe('T8 com dado real: sprints fora da conta e mínimo de sprints', () => {
     ).toBeInTheDocument()
   })
 
+  it('K-963 (A2): na legenda do T8, "Entrada não planejada" é alerta e "Entregue do comprometido" segue a série 1', async () => {
+    const el = await cartao(() => {})
+    const cor = (rotulo: string) =>
+      [...el.querySelectorAll('ul[aria-label="Legenda"] li')]
+        .find((li) => li.textContent === rotulo)
+        ?.querySelector('rect[rx]')
+        ?.getAttribute('fill')
+    expect(cor('Entrada não planejada')).toBe('var(--serie-alerta)')
+    expect(cor('Entregue do comprometido')).toBe('var(--serie-1)')
+  })
+
   it('sem sprint fora da conta (ou dado fictício, sem a contagem) não mostra a nota', async () => {
     const el = await cartao((x) => {
       x.foraDaConta = { semDatas: 0, acimaDoTeto: 0, tetoDiasUteis: 30 }
