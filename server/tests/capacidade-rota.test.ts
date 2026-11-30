@@ -335,6 +335,23 @@ describe('GET /api/v1/tatico/capacidade: resposta', () => {
     expect(JSON.stringify(bm.capacidade)).not.toMatch(/custo|valorHora/i);
   });
 
+  it('PE-1: a ligação pessoa-equipe é o apontamento ativo no card-alvo da equipe até o fim do período, só entre a lista do RH; sem equipe, toda a lista vigente; a versão do critério sai', async () => {
+    const { app, db } = await montar({ pessoas: ['2'] });
+    const r = await get(app, URL_OK);
+    const q = db.chamadas.find((c) => c.texto.includes('SELECT DISTINCT r.pessoa_ref'))!;
+    expect(q.valores).toEqual(['2026-10-01', '2026-10-31', ['Time Alfa']]);
+    expect(q.texto).toContain('FROM dspd_bm.ref_pessoa_setor r'); // (3) quem está fora da lista do RH nunca é candidato
+    expect(q.texto).toContain('f.excluido_em IS NULL AND f.data_apontamento <= $2::date'); // (1) sem limite inferior: hora de meses antes vale
+    expect(q.texto).not.toMatch(/data_apontamento\s*(>=|BETWEEN)/);
+    expect(q.texto).toContain('COALESCE(CASE WHEN f.subtask_id IS NOT NULL THEN p.card_id END, c.card_id, p.card_id)'); // card-alvo
+    expect(q.texto).toContain('f.pessoa_ref = r.pessoa_ref'); // (2) sem apontamento na equipe, a pessoa não entra
+    expect(q.texto).toContain('$3::text[] IS NULL OR EXISTS'); // (4) sem equipe, o filtro some
+    expect(respostaCapacidadeSchema.parse(r.json()).criterios.map((c) => c.id)).toContain('capacidade-criterio-2026-11-30-capacidade-pessoa-equipe');
+    const sem = await montar({ pessoas: ['2'] });
+    await get(sem.app, '/api/v1/tatico/capacidade?de=2026-10-01&ate=2026-10-31');
+    expect(sem.db.chamadas.find((c) => c.texto.includes('SELECT DISTINCT r.pessoa_ref'))!.valores).toEqual(['2026-10-01', '2026-10-31', null]);
+  });
+
   it('A1 e G3: sem equipe é o total do departamento (sem filtro de equipe, nada de lista de equipes) e `todas` dá a mesma resposta', async () => {
     const sem = await montar();
     const base = '/api/v1/tatico/capacidade?de=2026-10-01&ate=2026-10-31';

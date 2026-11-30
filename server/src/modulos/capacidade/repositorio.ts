@@ -104,8 +104,10 @@ export async function lerLinhasParaRetrabalho(db: Consultavel, S: Esquemas, de: 
 /**
  * `pessoa_ref` (int8 como texto) das pessoas candidatas à tabela por pessoa (decisão H do dono, 2026-11-29 07:40): quem está na lista do RH com vigência que toca o período e
  * está ligado à equipe, mesmo sem hora no período. Sem equipe (`null`, total do departamento): toda a lista do RH com vigência no período. Com equipe: a mesma lista, só de quem
- * apontou hora ativa em card da equipe em qualquer data até o fim do período. A LIGAÇÃO pessoa-equipe é regra provisória (o dono ainda não disse o que liga uma pessoa à
- * equipe; a lista do RH só tem centro de custo): pergunta aberta em `docs/api/capacidade.md`. Só a chave opaca sai; nunca nome, vínculo nem total.
+ * apontou hora ativa em card da equipe em qualquer data até o fim do período (sem limite inferior: hora de meses antes vale).
+ * LIGAÇÃO pessoa-equipe (PE-1, P-PE1 = 1a, decisão provisória do time a rever com o dono; critério `criterio-2026-11-30-capacidade-pessoa-equipe`): é o apontamento em card da equipe, e o
+ * card da equipe é o card-alvo, como no investimento (o pai, se a hora é de subtarefa). Difere do Apontamento, que usa `COALESCE(c.equipe, p.equipe)` e olha só as linhas lidas na janela.
+ * Só a chave opaca sai; nunca nome, vínculo nem total.
  */
 export async function lerPessoasDaLista(db: Consultavel, S: Esquemas, de: string, ate: string, equipes: readonly string[] | null): Promise<string[]> {
   if (equipes !== null && equipes.length === 0) return [];
