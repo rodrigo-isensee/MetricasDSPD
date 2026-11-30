@@ -374,9 +374,12 @@ describe('T1, T2, T3, T4, T5, E1: divisões por zero e dados ausentes', () => {
     expect(curto.classes.every((c) => c.estatistica.status === 'insuficiente')).toBe(true)
   })
 
-  it('T5: sem sistema com 20 demandas, não há variação semestral', () => {
+  it('T5: sem sistema com 20 demandas, a variação semestral leva o sistema pequeno só nos irmãos (L10, ADR 0039)', () => {
     const base = umaBase(varios(5, (i) => entregue(`D${i}`, i, i + 1)))
-    expect(calcularT5(ctxDe(base), F).variacaoSemestre).toEqual([])
+    const v = calcularT5(ctxDe(base), F).variacaoSemestre
+    expect(v).toHaveLength(1)
+    expect(v[0]?.atualPct).toBeNull()
+    expect(v[0]?.atualPctAmostraPequena?.n).toBe(5)
   })
 
   it('E1: sem 20 projetos concluídos na janela e no período anterior a variação fica indisponível', () => {

@@ -4375,6 +4375,29 @@
                                   "sem-referencia"
                                 ]
                               },
+                              "situacaoAmostraPequena": {
+                                "type": "object",
+                                "properties": {
+                                  "n": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "maximum": 19
+                                  },
+                                  "valor": {
+                                    "type": "string",
+                                    "enum": [
+                                      "acima-p95",
+                                      "entre-p85-p95",
+                                      "dentro"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "n",
+                                  "valor"
+                                ],
+                                "additionalProperties": false
+                              },
                               "bloqueioMotivo": {
                                 "anyOf": [
                                   {
@@ -4423,6 +4446,28 @@
                             "fora",
                             "sem-referencia"
                           ]
+                        },
+                        "statusMetaAmostraPequena": {
+                          "type": "object",
+                          "properties": {
+                            "n": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 19
+                            },
+                            "valor": {
+                              "type": "string",
+                              "enum": [
+                                "dentro",
+                                "fora"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "n",
+                            "valor"
+                          ],
+                          "additionalProperties": false
                         },
                         "parados": {
                           "type": "object",
@@ -25663,6 +25708,24 @@
                                   "null"
                                 ]
                               },
+                              "atualPctAmostraPequena": {
+                                "type": "object",
+                                "properties": {
+                                  "n": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "maximum": 19
+                                  },
+                                  "valor": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "n",
+                                  "valor"
+                                ],
+                                "additionalProperties": false
+                              },
                               "anteriorPct": {
                                 "type": [
                                   "number",
@@ -26233,6 +26296,29 @@
                                   "dentro",
                                   "sem-referencia"
                                 ]
+                              },
+                              "situacaoAmostraPequena": {
+                                "type": "object",
+                                "properties": {
+                                  "n": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "maximum": 19
+                                  },
+                                  "valor": {
+                                    "type": "string",
+                                    "enum": [
+                                      "acima-p95",
+                                      "entre-p85-p95",
+                                      "dentro"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "n",
+                                  "valor"
+                                ],
+                                "additionalProperties": false
                               }
                             },
                             "required": [
@@ -39415,6 +39501,42 @@
                                       "null"
                                     ]
                                   },
+                                  "razaoMedianaAmostraPequena": {
+                                    "type": "object",
+                                    "properties": {
+                                      "n": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 19
+                                      },
+                                      "valor": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "n",
+                                      "valor"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "razaoP85AmostraPequena": {
+                                    "type": "object",
+                                    "properties": {
+                                      "n": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 19
+                                      },
+                                      "valor": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "n",
+                                      "valor"
+                                    ],
+                                    "additionalProperties": false
+                                  },
                                   "statusMeta": {
                                     "type": "string",
                                     "enum": [
@@ -39656,6 +39778,42 @@
                                       "number",
                                       "null"
                                     ]
+                                  },
+                                  "razaoMedianaAmostraPequena": {
+                                    "type": "object",
+                                    "properties": {
+                                      "n": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 19
+                                      },
+                                      "valor": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "n",
+                                      "valor"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "razaoP85AmostraPequena": {
+                                    "type": "object",
+                                    "properties": {
+                                      "n": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 19
+                                      },
+                                      "valor": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "n",
+                                      "valor"
+                                    ],
+                                    "additionalProperties": false
                                   },
                                   "statusMeta": {
                                     "type": "string",
@@ -58186,6 +58344,42 @@
                                           "number",
                                           "null"
                                         ]
+                                      },
+                                      "razaoMedianaAmostraPequena": {
+                                        "type": "object",
+                                        "properties": {
+                                          "n": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 19
+                                          },
+                                          "valor": {
+                                            "type": "number"
+                                          }
+                                        },
+                                        "required": [
+                                          "n",
+                                          "valor"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      "razaoP85AmostraPequena": {
+                                        "type": "object",
+                                        "properties": {
+                                          "n": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 19
+                                          },
+                                          "valor": {
+                                            "type": "number"
+                                          }
+                                        },
+                                        "required": [
+                                          "n",
+                                          "valor"
+                                        ],
+                                        "additionalProperties": false
                                       },
                                       "statusMeta": {
                                         "type": "string",

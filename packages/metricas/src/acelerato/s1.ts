@@ -71,6 +71,13 @@ export function calcularS1(ctx: ContextoAC, f: FiltrosSustentacao): ResultadoS1 
       estatistica: est,
       razaoMediana: p50 === null ? null : r2(p50 / alvoHoras),
       razaoP85: est.status === 'ok' ? r2(est.valor.p85 / alvoHoras) : null,
+      // De 1 a 19 chamados (ADR 0039, 11a): os campos velhos seguem null e a razão do `valor` sai nos irmãos, com o n da classe.
+      ...(est.status === 'insuficiente' && est.valor
+        ? {
+            razaoMedianaAmostraPequena: { n: est.n, valor: r2(est.valor.p50 / alvoHoras) },
+            razaoP85AmostraPequena: { n: est.n, valor: r2(est.valor.p85 / alvoHoras) },
+          }
+        : {}),
       statusMeta:
         p50 === null
           ? ('sem-referencia' as const)

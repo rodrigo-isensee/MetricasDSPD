@@ -181,11 +181,13 @@ describe('SIS-INV: regras invioláveis nas respostas da API', () => {
     expect([...new Set(achados.map((a) => a.replace(/\?[^ ]* /, ' ').replace(/\.\d+(?=\.|:|$)/g, '.*').replace(/=[\d.]+ com n=\d+/, '=x com n<20')))].slice(0, 40)).toEqual([]);
   });
 
-  // Campo velho sem número: null, 0 ou lista vazia (o O14 usa itens: []). Qualquer outro valor solto é achado.
-  const campoSemNumero = (v: unknown): boolean => v === null || v === 0 || (Array.isArray(v) && v.length === 0);
+  // Campo velho sem número: null, 0, lista vazia (o O14 usa itens: []) ou o rótulo 'sem-referencia' (situacao e statusMeta do O2 e da T7, ADR 0039 L6 e K-592 L10:
+  // o rótulo não carrega número). Qualquer outro valor solto é achado.
+  const campoSemNumero = (v: unknown): boolean => v === null || v === 0 || v === 'sem-referencia' || (Array.isArray(v) && v.length === 0);
 
   it('irmãos: o campo velho sem número aceita null, 0 e lista vazia; valor solto continua achado', () => {
     expect([null, 0, []].every(campoSemNumero)).toBe(true);
+    expect(['sem-referencia'].every(campoSemNumero)).toBe(true);
     expect([5, 12.5, 'x', [1], [{ nome: 'a' }], {}, { n: 1 }].some(campoSemNumero)).toBe(false);
   });
 

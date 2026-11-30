@@ -132,6 +132,10 @@ export const resultadoBloqueados = z.object({
 })
 
 export const situacaoItem = z.enum(['acima-p95', 'entre-p85-p95', 'dentro', 'sem-referencia'])
+/** K-592 L10 (ADR 0039): a situação do item contra uma referência de amostra pequena (sem `sem-referencia`). */
+const situacaoItemAmostraPequena = amostraPequenaSchema(
+  z.enum(['acima-p95', 'entre-p85-p95', 'dentro']),
+)
 export const resultadoO2 = z.object({
   ...comum,
   janelaPercentis: janelaSchema,
@@ -158,11 +162,15 @@ export const resultadoO2 = z.object({
       idadeDiasUteis: z.number(),
       semMoverHaDiasUteis: z.number(),
       situacao: situacaoItem,
+      /** K-592 L10: com a referência do tipo de 1 a 19 itens concluídos (`n`), `situacao` segue `sem-referencia` e a situação contra ela sai aqui. Ausente com 20 ou mais e com 0. */
+      situacaoAmostraPequena: situacaoItemAmostraPequena.optional(),
       bloqueioMotivo: z.enum(MOTIVOS_BLOQUEIO_PUBLICADOS).nullable(),
     }),
   ),
   acimaP95: z.number(),
   statusMeta: statusMetaSchema,
+  /** K-592 L10 (ADR 0039, L6): com `statusMeta` `sem-referencia` por referência de 1 a 19 itens (`n` = a menor entre as usadas), o veredito que a mesma regra daria. Ausente com 20 ou mais e com 0. */
+  statusMetaAmostraPequena: amostraPequenaSchema(z.enum(['dentro', 'fora'])).optional(),
   /** O23 (pedido 011, B2): bloco do O2; obrigatório desde que o cálculo o devolve. */
   parados: paradosSchema,
   /** Notas do cartão (H-15 e H-24). Pedido 075, lote 9b: a nota de bloqueio sem dado real saiu do enum. */
@@ -619,6 +627,8 @@ export const resultadoT5 = z.object({
     z.object({
       sistema: z.string(),
       atualPct: z.number().nullable(),
+      /** K-592 L10: com 1 a 19 itens no semestre atual (`n`), `atualPct` segue null e sai aqui. Ausente com 20 ou mais. */
+      atualPctAmostraPequena: amostraPequenaSchema(z.number()).optional(),
       anteriorPct: z.number().nullable(),
       variacaoPct: z.number().nullable(),
       /** K-592 L3b: com 1 a 19 itens no semestre anterior (`n`), os dois campos de cima seguem null e saem aqui. Ausentes com 20 ou mais. */
@@ -651,6 +661,8 @@ export const resultadoT7 = z.object({
       projetoId: z.string().optional(),
       idadeDiasUteis: z.number(),
       situacao: situacaoItem,
+      /** K-592 L10: com a referência de 1 a 19 frentes concluídas (`n`), `situacao` segue `sem-referencia` e a situação contra ela sai aqui. Ausente com 20 ou mais e com 0. */
+      situacaoAmostraPequena: situacaoItemAmostraPequena.optional(),
     }),
   ),
   referencia: estatisticaSchema(percentisSchema),
@@ -789,6 +801,9 @@ const classeS1 = z.object({
   /** mediana / alvo (1 = no alvo). null com amostra insuficiente. */
   razaoMediana: z.number().nullable(),
   razaoP85: z.number().nullable(),
+  /** K-592 L10 (ADR 0039): com 1 a 19 chamados (`n`), `razaoMediana` e `razaoP85` seguem null e saem aqui. Ausentes com 20 ou mais e com 0. */
+  razaoMedianaAmostraPequena: amostraPequenaSchema(z.number()).optional(),
+  razaoP85AmostraPequena: amostraPequenaSchema(z.number()).optional(),
   statusMeta: statusMetaSchema,
   statusMetaAmostraPequena: statusMetaAmostraPequenaSchema.optional(),
 })

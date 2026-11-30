@@ -385,6 +385,42 @@
                   "null"
                 ]
               },
+              "razaoMedianaAmostraPequena": {
+                "type": "object",
+                "properties": {
+                  "n": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 19
+                  },
+                  "valor": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "n",
+                  "valor"
+                ],
+                "additionalProperties": false
+              },
+              "razaoP85AmostraPequena": {
+                "type": "object",
+                "properties": {
+                  "n": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 19
+                  },
+                  "valor": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "n",
+                  "valor"
+                ],
+                "additionalProperties": false
+              },
               "statusMeta": {
                 "type": "string",
                 "enum": [
@@ -620,6 +656,42 @@
                   "number",
                   "null"
                 ]
+              },
+              "razaoMedianaAmostraPequena": {
+                "type": "object",
+                "properties": {
+                  "n": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 19
+                  },
+                  "valor": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "n",
+                  "valor"
+                ],
+                "additionalProperties": false
+              },
+              "razaoP85AmostraPequena": {
+                "type": "object",
+                "properties": {
+                  "n": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 19
+                  },
+                  "valor": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "n",
+                  "valor"
+                ],
+                "additionalProperties": false
               },
               "statusMeta": {
                 "type": "string",

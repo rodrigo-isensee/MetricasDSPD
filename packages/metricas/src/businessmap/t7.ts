@@ -17,6 +17,7 @@ import {
 } from './comum'
 import { estadoEm, idadeHUEm } from './estado'
 import type { ContextoBM } from './indice'
+import { situacaoDoItem } from './situacao-idade'
 import type { DimCard } from './modelo'
 import { ordenarNeutro } from '../core/ordenar'
 
@@ -78,14 +79,6 @@ export function calcularT7(ctx: ContextoBM, f: FiltrosFluxo): ResultadoT7 {
     idades: ordenarNeutro(
       abertas.map((m) => {
         const idade = du(ctx, idadeHUEm(ctx, m, t))
-        const situacao: 'acima-p95' | 'entre-p85-p95' | 'dentro' | 'sem-referencia' =
-          referencia.status !== 'ok'
-            ? 'sem-referencia'
-            : idade > referencia.valor.p95
-              ? 'acima-p95'
-              : idade > referencia.valor.p85
-                ? 'entre-p85-p95'
-                : 'dentro'
         return {
           cardId: m.card.card_id,
           titulo: m.card.titulo,
@@ -93,7 +86,7 @@ export function calcularT7(ctx: ContextoBM, f: FiltrosFluxo): ResultadoT7 {
           // K-674: o id do projeto da frente (mesmo valor de `porProjeto.projetoId`, '-' = Sem projeto): o front agrupa por ele, não pelo título.
           projetoId: m.projetoId ?? SEM_PROJETO,
           idadeDiasUteis: r2(idade),
-          situacao,
+          ...situacaoDoItem(idade, referencia),
         }
       }),
       (x) => [-x.idadeDiasUteis, x.cardId],

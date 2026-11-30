@@ -232,6 +232,29 @@
               "dentro",
               "sem-referencia"
             ]
+          },
+          "situacaoAmostraPequena": {
+            "type": "object",
+            "properties": {
+              "n": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 19
+              },
+              "valor": {
+                "type": "string",
+                "enum": [
+                  "acima-p95",
+                  "entre-p85-p95",
+                  "dentro"
+                ]
+              }
+            },
+            "required": [
+              "n",
+              "valor"
+            ],
+            "additionalProperties": false
           }
         },
         "required": [
