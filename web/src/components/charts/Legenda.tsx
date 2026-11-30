@@ -18,6 +18,10 @@ export interface ItemLegenda {
   papel?: PapelSerie
   /** Linhas: tracejado ajuda a distinguir (P50 sólido, P85 tracejado...). */
   traco?: 'solido' | 'tracejado' | 'pontilhado'
+  /** Item só de texto, sem amostra de cor (ex.: "Número sobre a coluna: ..."). */
+  soTexto?: boolean
+  /** Cor CSS direta (régua de percentis); vale no lugar do índice `cor` na amostra. */
+  corCss?: string
 }
 
 /** Amostra da faixa (cor sólida ou traço; textura só `listras` e `cruzado`): compartilhada pela legenda e pela legenda marcável. */
@@ -25,7 +29,7 @@ export function Amostra({ item: i }: { item: ItemLegenda }) {
   const uid = uidSvg(useId())
   // Qualquer outro padrão (inclusive `pontos` e `hachura`, que saem na L5b) desenha amostra sólida.
   const textura = i.padrao === 'listras' || i.padrao === 'cruzado' ? i.padrao : null
-  const cor = i.papel ? corDoPapel(i.papel) : corSerie(i.cor)
+  const cor = i.papel ? corDoPapel(i.papel) : (i.corCss ?? corSerie(i.cor))
   return (
     <svg width={22} height={12} aria-hidden="true" focusable="false">
       {i.traco ? (
@@ -88,7 +92,7 @@ export function Legenda({ itens }: { itens: readonly ItemLegenda[] }) {
     <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-texto-2" aria-label="Legenda">
       {itens.map((i) => (
         <li key={i.rotulo} className="inline-flex items-center gap-1.5">
-          <Amostra item={i} />
+          {!i.soTexto && <Amostra item={i} />}
           {i.rotulo}
         </li>
       ))}

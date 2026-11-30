@@ -94,7 +94,9 @@ export interface MarcaNaCategoria {
   /** Rótulo da categoria onde a linha cai, como em `CategoriaBarra.rotulo` (indicado pelo servidor). */
   categoria: string
   rotulo: string
-  traco: 'tracejado' | 'solido'
+  traco: 'tracejado' | 'pontilhado' | 'solido'
+  /** Cor CSS da linha (régua de percentis, CA-24); o rótulo segue em `--texto`. Sem ela, `--texto`. */
+  cor?: string
 }
 
 export interface ReferenciaBarra {
@@ -164,6 +166,19 @@ export interface BarrasProps {
   faixa?: { min: number; max: number; rotulo: string }
   /** Série sobreposta como linha, em eixo à direita (ex.: "% vencidos"). */
   linha?: { chave: string; rotulo: string; unidade?: string; formatar?: (v: number) => string }
+  /**
+   * Número escrito acima do topo da pilha (ou da série `sobre`), no lugar da linha em eixo duplo (K-605 L6a).
+   * Valor nulo não escreve rótulo. `soNaTabela` mantém só a coluna da tabela e da dica. `amostraPequena` lista
+   * categorias cujo número sai entre parênteses.
+   */
+  rotuloNoTopo?: {
+    chave: string
+    rotulo: string
+    formatar?: (v: number) => string
+    sobre?: string
+    soNaTabela?: boolean
+    amostraPequena?: readonly string[]
+  }
   /** Legenda e caption da tabela equivalente. */
   descricao: string
   /** Sem `altura`, a barra horizontal calcula: linhas x 32 + 56 px, no mínimo 200 e no máximo 480 se agrupar; sem agrupar, acima de 720 a área rola por dentro (CA-9); altura explícita nunca rola. */
@@ -174,6 +189,16 @@ export interface BarrasProps {
   /** Esconde a legenda HTML (série única). */
   semLegenda?: boolean
   extra?: ReactNode
+}
+
+/** Série que carrega o rótulo: a última com valor na pilha, ou a maior barra quando não empilha. */
+const serieDoTopo = (c: CategoriaBarra, cfg: readonly { chave: string }[], empilha: boolean) => {
+  const com = cfg.filter((s) => c.valores[s.chave] != null)
+  if (empilha) return com.at(-1)?.chave
+  return com.reduce<string | undefined>(
+    (m, s) => (m === undefined || (c.valores[s.chave] ?? 0) > (c.valores[m] ?? 0) ? s.chave : m),
+    undefined,
+  )
 }
 
 const traco = (t?: 'tracejado' | 'pontilhado') =>
@@ -344,6 +369,7 @@ export function Barras({
   todosRotulos,
   faixa,
   linha,
+  rotuloNoTopo,
   descricao,
   altura: alturaInformada,
   agrupar,
@@ -460,10 +486,15 @@ export function Barras({
           },
         ]
       : []),
+    ...(rotuloNoTopo
+      ? [{ chave: '__topo', titulo: rotuloNoTopo.rotulo, alinhar: 'direita' as const }]
+      : []),
     ...(agrupou ? [{ chave: '__no', titulo: 'No gráfico' }] : []),
     ...(comObservacao ? [{ chave: '__obs', titulo: 'Marcas e cauda' }] : []),
   ]
   const naTabela = plano ? plano.todas : categorias
+  const textoTopo = (v: number | null | undefined) =>
+    v == null || !rotuloNoTopo ? undefined : (rotuloNoTopo.formatar ?? formatar)(v)
   const linhasCategorias = naTabela.map((c) => ({
     __cat: c.emAndamento ? `${c.rotulo} (em andamento)` : c.rotulo,
     ...(plano && agrupou
@@ -495,6 +526,7 @@ export function Barras({
               : (linha.formatar ?? formatar)(c.valores[linha.chave] as number),
         }
       : {}),
+    ...(rotuloNoTopo ? { __topo: textoTopo(c.valores[rotuloNoTopo.chave]) ?? '—' } : {}),
   }))
   // Total da tabela agrupada: a soma das linhas fecha com o total do cartão (CA-8). Só quando a medida soma
   // (UX A1) e, no percentual, só quando os valores são contagens (T5); com percentuais (E7) a soma não fecha (UX A6).
@@ -535,10 +567,45 @@ export function Barras({
   const marcas = horizontal
     ? []
     : marcasNaCategoria.filter((m) => noGrafico.some((c) => c.rotulo === m.categoria))
-  for (const m of marcas) legenda.push({ rotulo: m.rotulo, cor: 7, traco: m.traco })
+  for (const m of marcas)
+    legenda.push({ rotulo: m.rotulo, cor: 7, traco: m.traco, ...(m.cor ? { corCss: m.cor } : {}) })
   if (rotuloCauda && noGrafico.some((c) => c.cauda))
     legenda.push({ rotulo: rotuloCauda, cor: 7, padrao: 'listras' })
   if (linha) legenda.push({ rotulo: linha.rotulo, cor: 7, traco: 'solido' })
+  const legendaTopo: ItemLegenda[] =
+    rotuloNoTopo && !rotuloNoTopo.soNaTabela && !horizontal
+      ? [
+          { rotulo: `Número sobre a coluna: ${rotuloNoTopo.rotulo}`, cor: 7, soTexto: true },
+          ...(rotuloNoTopo.amostraPequena?.length
+            ? [{ rotulo: 'Entre parênteses: amostra pequena', cor: 7 as const, soTexto: true }]
+            : []),
+        ]
+      : []
+  const porColuna = (larguraGrafico ?? 640) / Math.max(1, noGrafico.length)
+  const rotuloDoTopo = (
+    props: { x?: unknown; y?: unknown; width?: unknown; index?: number },
+    chave: string,
+  ) => {
+    const c = props.index === undefined ? undefined : noGrafico[props.index]
+    if (!c || !rotuloNoTopo) return null
+    const topo = rotuloNoTopo.sobre ?? serieDoTopo(c, cfg, empilha)
+    const texto = textoTopo(c.valores[rotuloNoTopo.chave])
+    // Colunas estreitas (< 32 px): só as alternadas, a começar pela última categoria (CA-4).
+    const pula = porColuna < 32 && (noGrafico.length - 1 - (props.index ?? 0)) % 2 !== 0
+    if (topo !== chave || texto === undefined || pula) return null
+    return (
+      <text
+        x={Number(props.x) + Number(props.width) / 2}
+        y={Number(props.y) - 5}
+        textAnchor="middle"
+        fill="var(--texto)"
+        fontSize={12}
+        data-testid="barras-rotulo-topo"
+      >
+        {rotuloNoTopo.amostraPequena?.includes(c.rotulo) ? `(${texto})` : texto}
+      </text>
+    )
+  }
   if (categorias.some((c) => c.emAndamento))
     legenda.push({ rotulo: 'Em andamento (fora das estatísticas)', cor: 7, padrao: 'listras' })
 
@@ -601,7 +668,7 @@ export function Barras({
       altura={altura}
       faixa={
         <FaixaLeitura
-          linhas={cfg.length + (linha ? 1 : 0)}
+          linhas={cfg.length + (linha || rotuloNoTopo ? 1 : 0)}
           leitura={
             tocado === null
               ? null
@@ -619,7 +686,15 @@ export function Barras({
                             ...(linha.formatar ? { formatar: linha.formatar } : {}),
                           },
                         ]
-                      : []),
+                      : rotuloNoTopo
+                        ? [
+                            {
+                              chave: rotuloNoTopo.chave,
+                              rotulo: rotuloNoTopo.rotulo,
+                              ...(rotuloNoTopo.formatar ? { formatar: rotuloNoTopo.formatar } : {}),
+                            },
+                          ]
+                        : []),
                   ],
                   formatar,
                   unidade,
@@ -638,7 +713,11 @@ export function Barras({
       tabela={{ legenda: descricao, colunas, linhas }}
       legenda={
         <>
-          {!semLegenda && <Legenda itens={legenda} />}
+          {semLegenda ? (
+            legendaTopo.length > 0 && <Legenda itens={legendaTopo} />
+          ) : (
+            <Legenda itens={[...legenda, ...legendaTopo]} />
+          )}
           {notas}
           {extra}
         </>
@@ -656,7 +735,7 @@ export function Barras({
           {...(modo === 'percentual' ? { stackOffset: 'expand' as const } : {})}
           {...(espaco !== undefined ? { barCategoryGap: espaco } : {})}
           margin={{
-            top: 8,
+            top: rotuloNoTopo && !rotuloNoTopo.soNaTabela ? 22 : 8,
             right: margemDireita,
             bottom: 4,
             left: 4,
@@ -766,6 +845,19 @@ export function Barras({
                       cores: Object.fromEntries(cfg.map((s) => [s.chave, corDaSerie(s)])),
                     }
                   : {})}
+                {...(rotuloNoTopo
+                  ? {
+                      depois: (rotulo: string | number) => {
+                        const c = noGrafico.find(
+                          (x) =>
+                            (x.emAndamento ? `${x.rotulo} (em andamento)` : x.rotulo) ===
+                            String(rotulo),
+                        )
+                        const t = c && textoTopo(c.valores[rotuloNoTopo.chave])
+                        return t ? `${rotuloNoTopo.rotulo}: ${t}` : undefined
+                      },
+                    }
+                  : {})}
                 {...(plano?.outros || notaDaCategoria
                   ? {
                       nota: (rotulo: string | number) =>
@@ -806,9 +898,11 @@ export function Barras({
                 key={`${m.rotulo}-${m.categoria}`}
                 x={x}
                 yAxisId="esq"
-                stroke="var(--texto)"
+                stroke={m.cor ?? 'var(--texto)'}
                 strokeWidth={2}
-                strokeDasharray={m.traco === 'tracejado' ? '6 4' : undefined}
+                strokeDasharray={
+                  m.traco === 'tracejado' ? '6 4' : m.traco === 'pontilhado' ? '2 4' : undefined
+                }
                 label={{
                   content: (props) => (
                     <RotuloMarca
@@ -884,6 +978,9 @@ export function Barras({
                   />
                 )
               })}
+              {rotuloNoTopo && !rotuloNoTopo.soNaTabela && !horizontal && (
+                <LabelList content={(p) => rotuloDoTopo(p, s.chave)} />
+              )}
               {unico && horizontal && plano && (
                 <LabelList
                   dataKey={s.chave}
