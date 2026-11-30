@@ -81,8 +81,13 @@ function Corpo({
     return (
       <div className="flex flex-col gap-6">
         <CartoesTopo dados={dados} />
-        <BlocoCapacidade dados={dados} />
-        <Distribuicao investimento={dados.businessmap.investimento} />
+        <div
+          className="grid grid-cols-1 items-stretch gap-4 min-[851px]:grid-cols-2 [&>*]:min-w-0"
+          data-testid="par-distribuicao-capacidade"
+        >
+          <Distribuicao investimento={dados.businessmap.investimento} />
+          <BlocoCapacidade dados={dados} />
+        </div>
         <Governanca governanca={dados.businessmap.investimento.governanca} />
         <Transversais totais={dados.businessmap.capacidade.total} />
         <EvolucaoHistorica dados={dados} />
