@@ -182,6 +182,39 @@ const gruposSchema = z.exactOptional(
  * `categoriaPropria` só nas demais (`null` onde o HTML mostra "—"); `total` é o mesmo número da distribuição. A coluna do
  * Unidesk é `semDado: true` até existir fonte (depois entra outra variante, aditiva). Opcional (GV-B, depende do G11); `semProjetoSegundos` é obrigatório dentro dele (GV-0a).
  */
+export const provaRealSchema = z
+  .object({
+    /** Limite de horas do projeto (100 h, em segundos), parâmetro de versão datado (T2.6). */
+    limiteSegundos: segundos,
+    /** Projetos do quadro 35 com horas no mês, em ordem neutra por id do card (nunca por horas). `titulo` só com a P-GV-T = 1a. */
+    projetos: z.array(
+      z
+        .object({
+          cardId: z.string().min(1),
+          titulo: z.exactOptional(rotulo),
+          segundosMes: segundos,
+          segundosAcumulados: segundos,
+          /** `segundosAcumulados` menor que `limiteSegundos`, estritamente. */
+          abaixoDoLimite: z.boolean(),
+        })
+        .strict(),
+    ),
+  })
+  .strict()
+  .superRefine((p, ctx) => {
+    p.projetos.forEach((x, k) => {
+      if (x.abaixoDoLimite !== x.segundosAcumulados < p.limiteSegundos)
+        ctx.addIssue({
+          code: 'custom',
+          path: ['projetos', k, 'abaixoDoLimite'],
+          message: 'abaixoDoLimite é segundosAcumulados menor que limiteSegundos',
+        })
+    })
+    const ids = p.projetos.map((x) => x.cardId)
+    if (new Set(ids).size !== ids.length)
+      ctx.addIssue({ code: 'custom', path: ['projetos'], message: 'projeto repetido na prova' })
+  })
+
 export const governancaSchema = z
   .object({
     colunaUnidesk: z.object({ semDado: z.literal(true) }).strict(),
@@ -200,6 +233,8 @@ export const governancaSchema = z
           message: 'projeto + categoria própria não passam do total da linha',
         }),
     ),
+    /** Prova real, tabela abaixo da Governança: fora do total e de qualquer conta, só comparação (GV-0b). Opcional. */
+    provaReal: z.exactOptional(provaRealSchema),
   })
   .strict()
 
