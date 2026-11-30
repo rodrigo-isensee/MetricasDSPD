@@ -4,9 +4,9 @@ import {
 } from '@metricas-dspd/contratos';
 import { calcularCapacidadeAC, indicadoresPlacarAC } from '@metricas-dspd/metricas/acelerato';
 import {
-  calcularCapacidadeTatico, calcularCruzamentos, calcularCusto, calcularGovernanca, calcularGrupos, calcularProvaReal, calcularIndicadoresCategoria, calcularInvestimento, calcularPlacar, calcularRetrabalho, calcularSerieCapacidade,
+  calcularCapacidadeTatico, juntarContasDaPessoa, calcularCruzamentos, calcularCusto, calcularGovernanca, calcularGrupos, calcularProvaReal, calcularIndicadoresCategoria, calcularInvestimento, calcularPlacar, calcularRetrabalho, calcularSerieCapacidade,
   entregasDoMes, indicadoresParaPlacar, itensEntregues, mesAnterior,
-  type CategoriaDeCard, type DimCard, type ExtrasDoPlacar, type IndicadorDoCruzamento, type IndicadorEntrada, type IndicadorPlacar, type IndicadoresCategoria, type LinhaInvestimento,
+  type CategoriaDeCard, type DimCard, type PessoaCapacidadeEntrada, type ExtrasDoPlacar, type IndicadorDoCruzamento, type IndicadorEntrada, type IndicadorPlacar, type IndicadoresCategoria, type LinhaInvestimento,
   type ResultadoCapacidadeTatico, type ResultadoGovernanca, type ResultadoProvaReal, type ResultadoCruzamento, type ResultadoCusto, type ResultadoGrupos, type RetrabalhoRecorte,
 } from '@metricas-dspd/metricas/businessmap';
 import {
@@ -19,8 +19,8 @@ import { CATEGORIAS, CATEGORIA_NAO_CLASSIFICADO, carregarRegrasCategoria, classi
 import type { ContextosDaCapacidade } from '../metricas/index.js';
 import { lerCalendarioVigente } from '../referencia/index.js';
 import {
-  lerDiasDasPessoas, lerHorasDaGovernanca, lerHorasDasEntregas, lerHorasPorMes, lerLinhasParaRetrabalho, lerNomes, lerNomesDeEquipe, lerPessoasDaLista, lerProvaReal, lerUltimasColetas, lerVigenciasRh,
-  type ColetaLida, type LinhaHoraBruta,
+  lerContasDaMesmaPessoa, lerDiasDasPessoas, lerHorasDaGovernanca, lerHorasDasEntregas, lerHorasPorMes, lerLinhasParaRetrabalho, lerNomes, lerNomesDeEquipe, lerPessoasDaLista, lerProvaReal, lerUltimasColetas, lerVigenciasRh,
+  type ColetaLida, type LinhaHoraBruta, type VigenciaRhLida,
 } from './repositorio.js';
 import type { ConsultaCapacidade } from './schemas.js';
 
@@ -146,6 +146,26 @@ export function indicadoresDoContrato(i: IndicadoresCategoria): RespostaCapacida
 /* ---------- capacidade por pessoa (L2) ---------- */
 
 const refDe = (ref: string): PessoaRef => `p${ref}` as PessoaRef;
+
+/**
+ * Contas da mesma pessoa juntas (pedido 123, B3b): uma entrada por pessoa, a junção é da biblioteca (`juntarContasDaPessoa`). `contas` é a lista mais as contas dos grupos; `mes` (AAAA-MM) corta os dias
+ * para a série mensal. Sem grupo (`grupos` vazio), cada conta segue como está.
+ */
+export function entradasPorPessoa(
+  contas: readonly string[], grupos: ReadonlyMap<string, string>, vigencias: ReadonlyMap<string, VigenciaRhLida[]>, dias: ReadonlyMap<string, { data: string; segundos: number }[]>, mes?: string,
+): PessoaCapacidadeEntrada[] {
+  const principalDe = new Map([...grupos].map(([c, p]) => [refDe(c), refDe(p)]));
+  return juntarContasDaPessoa(
+    contas.map((ref) => ({ pessoaRef: refDe(ref), dias: (dias.get(ref) ?? []).filter((x) => mes === undefined || x.data.startsWith(mes)), vigencias: vigencias.get(ref) ?? [] })),
+    principalDe,
+  );
+}
+
+/** Contas da lista mais as dos grupos, e as principais (uma por pessoa), nesta ordem. */
+export function contasEPrincipais(refs: readonly string[], grupos: ReadonlyMap<string, string>): { contas: string[]; principais: string[] } {
+  const contas = [...new Set([...refs, ...grupos.keys()])];
+  return { contas, principais: [...new Set(contas.map((c) => grupos.get(c) ?? c))] };
+}
 
 type TotaisBm = ResultadoCapacidadeTatico['time'];
 type PessoaDoContrato = RespostaCapacidade['businessmap']['capacidade']['pessoas'][number];
@@ -320,26 +340,31 @@ export async function montarCapacidade(d: DepsMontagem, c: ConsultaCapacidade): 
   // capacidade por pessoa (L2, decisão H): lista do RH com vigência no período, ligada à equipe (ou toda a lista, sem equipe), mesmo sem hora (zero); as horas da pessoa são todas as dela
   const calRef = await lerCalendarioVigente(db, S, 'businessmap', 'apontamento');
   const calendario = calRef === null ? criarCalendario({ feriados: new Set<string>() }) : criarCalendario({ feriados: new Set(calRef.feriados), offsetMinutos: calRef.offsetMinutos });
-  const refs = await lerPessoasDaLista(db, S, periodo.de, periodo.ate, equipes);
-  const vigencias = await lerVigenciasRh(db, S, refs);
-  const dias = await lerDiasDasPessoas(db, S, refs, periodo.de, periodo.ate);
+  const refsLista = await lerPessoasDaLista(db, S, periodo.de, periodo.ate, equipes);
+  const contasDoGrupo = await lerContasDaMesmaPessoa(db, S, refsLista, periodo.de, periodo.ate);
+  const { contas, principais: refs } = contasEPrincipais(refsLista, contasDoGrupo);
+  const vigencias = await lerVigenciasRh(db, S, contas);
+  const dias = await lerDiasDasPessoas(db, S, contas, periodo.de, periodo.ate);
   // teto de 8 h 48 por dia útil (decisão 4, K-920): parâmetro da versão do critério, aplicado pela biblioteca
   const teto = PARAMETROS_COBERTURA_APONTAMENTO.tetoApontadasPorDiaSegundos;
   const calculo = calcularCapacidadeTatico({
-    pessoas: refs.map((ref) => ({ pessoaRef: refDe(ref), dias: dias.get(ref) ?? [], vigencias: vigencias.get(ref) ?? [] })),
+    pessoas: entradasPorPessoa(contas, contasDoGrupo, vigencias, dias),
     calendario, periodo, parametros: { tetoApontadasPorDiaSegundos: teto },
   });
+  // um nome só por pessoa: o da conta principal (regra do plano, provisória até a P-RHC2)
   const nomes = d.nomesReais ? await lerNomes(db, S, refs) : new Map<string, string>();
   const pessoas = pessoasDoContrato(refs, nomes, d.nomesReais, calculo);
 
   // série mensal e linha de base da capacidade (L2c, P1 e P2): a mesma janela de meses do investimento, a partir de `mes` (não de `de`); o total do time de cada mês sai do mesmo
   // `calcularCapacidadeTatico`, sobre a lista do RH com vigência na janela; mês ainda em curso termina em hoje (dia não vivido não é ausência) e sai marcado como parcial
   const janelaSerie = { de: inicioBase, ate: menor(fimMes, hoje) };
-  const refsSerie = await lerPessoasDaLista(db, S, janelaSerie.de, janelaSerie.ate, equipes);
-  const vigenciasSerie = await lerVigenciasRh(db, S, refsSerie);
-  const diasSerie = await lerDiasDasPessoas(db, S, refsSerie, janelaSerie.de, janelaSerie.ate);
+  const refsListaSerie = await lerPessoasDaLista(db, S, janelaSerie.de, janelaSerie.ate, equipes);
+  const gruposSerie = await lerContasDaMesmaPessoa(db, S, refsListaSerie, janelaSerie.de, janelaSerie.ate);
+  const contasSerie = contasEPrincipais(refsListaSerie, gruposSerie).contas;
+  const vigenciasSerie = await lerVigenciasRh(db, S, contasSerie);
+  const diasSerie = await lerDiasDasPessoas(db, S, contasSerie, janelaSerie.de, janelaSerie.ate);
   const totaisDoMes = (m: string): ResultadoCapacidadeTatico['time'] => calcularCapacidadeTatico({
-    pessoas: refsSerie.map((ref) => ({ pessoaRef: refDe(ref), dias: (diasSerie.get(ref) ?? []).filter((x) => x.data.startsWith(m)), vigencias: vigenciasSerie.get(ref) ?? [] })),
+    pessoas: entradasPorPessoa(contasSerie, gruposSerie, vigenciasSerie, diasSerie, m),
     calendario, periodo: { de: `${m}-01`, ate: menor(ultimoDiaDoMes(m), hoje) }, parametros: { tetoApontadasPorDiaSegundos: teto },
   }).time;
   const serieCapacidade = calcularSerieCapacidade({

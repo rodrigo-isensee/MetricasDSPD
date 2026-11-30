@@ -53,6 +53,8 @@ interface Opcoes {
   /** `pessoa_ref` da lista do RH com vigência no período e ligada à equipe (decisão H); o filtro em si é do SQL, o banco falso devolve esta lista. */
   pessoas?: string[];
   vigencias?: Record<string, { de: string; ate: string | null }[]>;
+  /** Grupos de contas da mesma pessoa (`conta -> principal`) que a leitura de `ref_pessoa_grupo` devolve; ausente = nenhum grupo carregado. */
+  grupos?: Record<string, string>;
   /** Pessoas sem nenhum dia apontado no período. */
   semDias?: string[];
   nomes?: Record<string, string>;
@@ -96,6 +98,7 @@ function banco(op: Opcoes = {}) {
     if (t.includes("to_char(f.data_apontamento, 'YYYY-MM') AS mes")) return op.horas ?? HORAS;
     if (t.includes("to_char(f.data_apontamento, 'YYYY-MM-DD') AS data")) return op.linhasRetrabalho ?? [];
     if (t.includes('SELECT DISTINCT r.pessoa_ref')) return (op.pessoas ?? ['10', '2', '9']).map((pessoa_ref) => ({ pessoa_ref }));
+    if (t.includes('dspd_bm.ref_pessoa_grupo')) return Object.entries(op.grupos ?? {}).map(([pessoa_ref, pessoa_ref_principal]) => ({ pessoa_ref, pessoa_ref_principal }));
     // lista do RH: por padrão vigência aberta desde janeiro; `vigencias` troca a de uma pessoa (lista vazia = fora da lista do RH)
     if (t.includes('FROM dspd_bm.ref_pessoa_setor')) return (c.valores[0] as string[]).flatMap((pessoa_ref) => (op.vigencias?.[pessoa_ref] ?? [{ de: '2026-01-01', ate: null }]).map((v) => ({ pessoa_ref, ...v })));
     if (t.includes('GROUP BY pessoa_ref, data_apontamento')) return (c.valores[0] as string[]).filter((pessoa_ref) => !(op.semDias ?? []).includes(pessoa_ref)).flatMap((pessoa_ref) => (op.dias ?? [{ data: '2026-10-05', segundos: String(1000 * Number(pessoa_ref)) }]).map((dia) => ({ pessoa_ref, ...dia })));
@@ -212,6 +215,13 @@ describe('GET /api/v1/tatico/capacidade: resposta', () => {
     expect(lista.map((c) => c.valores)).toEqual([['2026-10-01', '2026-10-31', ['Time Alfa']], ['2026-07-01', '2026-10-31', ['Time Alfa']]]);
     // o total do mês escolhido da capacidade (período da consulta) segue o de sempre
     expect(cap.total.diasNominais).toBeGreaterThan(0);
+  });
+
+  it('E1.341 (A1 do QA): a série mensal do time junta as contas do grupo; sem a junção a pessoa contaria 2 vezes em diasNominais', async () => {
+    const { app } = await montar({ pessoas: ['2'], grupos: { 2: '2', 3: '2' } });
+    const cap = respostaCapacidadeSchema.parse((await get(app, URL_OK)).json()).businessmap.capacidade;
+    expect(cap.pessoas).toHaveLength(1);
+    expect(cap.serie?.find((p) => p.mes === '2026-10')?.diasNominais).toBe(22);
   });
 
   it('L9b-1: mês com hora só fora da lista do RH não entra na base da capacidade; a base não sai com meses diferentes da do investimento (P1), a série sai', async () => {

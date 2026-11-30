@@ -1,8 +1,8 @@
 import type pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { lerCategorias, type RegraCategoria } from '../src/modulos/businessmap/apontamento/categorias.js';
-import { classificarLinhas } from '../src/modulos/capacidade/montagem.js';
-import { lerHorasDaGovernanca, lerHorasDasEntregas, lerHorasPorMes, lerPessoasDaLista } from '../src/modulos/capacidade/repositorio.js';
+import { classificarLinhas, contasEPrincipais } from '../src/modulos/capacidade/montagem.js';
+import { lerContasDaMesmaPessoa, lerHorasDaGovernanca, lerHorasDasEntregas, lerHorasPorMes, lerPessoasDaLista } from '../src/modulos/capacidade/repositorio.js';
 import { novaColeta, poolDe, S, unico, url } from './pg/ctx.js';
 
 // Pedido 119, E1.184 (volta da BK1b, A1 e A2): a leitura da capacidade com o papel real `dspd_api_capacidade` e o dado como a coleta o grava, passando pela montagem com as regras
@@ -374,5 +374,96 @@ d('123 E1.302: pessoas da lista do RH ligadas à equipe (PE-1) contra o PostgreS
     expect(r).toEqual(expect.arrayContaining([refs.mesesAntes, refs.outraEquipe, refs.excluida]));
     expect(r).not.toContain(refs.foraDoRh);
     expect(r).not.toContain(refs.vigenciaEncerrada);
+  });
+});
+
+// Pedido 123, RH-CONTAS, B3b (E1.326, O-B3c): a leitura do grupo devolve as contas, e o filtro de equipe com só a conta antiga ligada traz a pessoa uma vez.
+describe('lerContasDaMesmaPessoa (B3b)', () => {
+  let dono: pg.Pool, cap: pg.Pool;
+  const eq = unico('grp');
+  const ids = ['9790000011', '9790000012', '9790000013'];
+  const ref: string[] = [];
+  const card = String(9_790_000_001);
+  const lid = String(9_790_000_002);
+  beforeAll(async () => {
+    dono = poolDe();
+    cap = poolDe('dspd_api_capacidade');
+    const coleta = await novaColeta(dono, S.bm);
+    for (const id of ids) {
+      ref.push((await dono.query<{ pessoa_ref: string }>(`INSERT INTO ${S.bm}.dim_responsavel (responsavel_id, responsavel_nome, atualizado_em) VALUES ($1, 'PESSOA-FICTICIA-B3B', now()) RETURNING pessoa_ref`, [id])).rows[0]!.pessoa_ref);
+    }
+    await dono.query(`INSERT INTO ${S.bm}.ref_pessoa_setor (pessoa_ref, centro_custo, vigente_de, incluido_por_versao_id) SELECT unnest($1::bigint[]), '1234', '2020-01-01', 1`, [ref]);
+    // ref[0] principal, ref[1] antiga, ref[2] outra; só a antiga apontou em card da equipe
+    for (const r of ref) await dono.query(`INSERT INTO ${S.bm}.ref_pessoa_grupo (pessoa_ref, pessoa_ref_principal, vigente_de, incluido_por_versao_id) VALUES ($1, $2, '2031-05-01', 1)`, [r, ref[0]]);
+    await dono.query(`INSERT INTO ${S.bm}.dim_card (card_id, eh_subtarefa, equipe, coletado_em, atualizado_por_coleta_id) VALUES ($1, false, $2, now(), $3)`, [card, eq, coleta]);
+    await dono.query(
+      `INSERT INTO ${S.bm}.fato_apontamento (logged_time_id, card_id, data_apontamento, segundos, subgrupo_codigo, flags_qualidade, qtd_palavras, versao_dicionario, registro_sha256, pessoa_ref, versoes, atualizado_em, atualizado_por_coleta_id)
+       VALUES ($1, $2, '2031-05-05', 600, 'desenvolvimento', 0, 5, 'dic-teste', decode($3, 'hex'), $4, 1, now(), $5)`,
+      [lid, card, 'e'.repeat(64), ref[1], coleta]);
+  });
+  afterAll(async () => {
+    await dono.query(`DELETE FROM ${S.bm}.fato_apontamento WHERE logged_time_id = $1`, [lid]);
+    await dono.query(`DELETE FROM ${S.bm}.dim_card WHERE card_id = $1`, [card]);
+    await dono.query(`DELETE FROM ${S.bm}.ref_pessoa_grupo WHERE pessoa_ref = ANY($1::bigint[])`, [ref]);
+    await dono.query(`DELETE FROM ${S.bm}.ref_pessoa_setor WHERE pessoa_ref = ANY($1::bigint[])`, [ref]);
+    await dono.query(`DELETE FROM ${S.bm}.dim_responsavel WHERE responsavel_id = ANY($1::text[])`, [ids]);
+    await dono.query(`UPDATE ${S.bm}.ctl_coleta SET tarefa = 'reconciliacao' WHERE tarefa = 'apontamento' AND versao_coletor = 'teste'`);
+    await Promise.all([dono, cap].map((p) => p.end()));
+  });
+
+  it('a leitura do grupo devolve as contas, a principal para ela mesma; fora da vigência ou sem pedido, vazio', async () => {
+    const m = await lerContasDaMesmaPessoa(cap, S, [ref[1]!], '2031-05-01', '2031-05-31');
+    expect(new Map([...m].filter(([c]) => ref.includes(c)))).toEqual(new Map(ref.map((r) => [r, ref[0]!])));
+    expect((await lerContasDaMesmaPessoa(cap, S, [ref[1]!], '2031-04-01', '2031-04-30')).size).toBe(0);
+    expect((await lerContasDaMesmaPessoa(cap, S, [], '2031-05-01', '2031-05-31')).size).toBe(0);
+  });
+  it('o filtro de equipe com só a conta antiga ligada traz a pessoa uma vez', async () => {
+    const lista = await lerPessoasDaLista(cap, S, '2031-05-01', '2031-05-31', [eq]);
+    expect(lista).toEqual([ref[1]]);
+    const { principais } = contasEPrincipais(lista, await lerContasDaMesmaPessoa(cap, S, lista, '2031-05-01', '2031-05-31'));
+    expect(principais).toEqual([ref[0]]);
+  });
+});
+
+// Pedido 123, RH-CONTAS, B3b (E1.341, A2 do QA e A1 do review): conta em dois grupos vigentes na janela vale o de `vigente_de` maior, mesmo com só o grupo antigo pedido;
+// principal que é conta de grupo mais novo segue a principal do grupo novo.
+describe('lerContasDaMesmaPessoa: conta em dois grupos (E1.341)', () => {
+  let dono: pg.Pool, cap: pg.Pool;
+  const ids = ['9790000021', '9790000022', '9790000023', '9790000024'];
+  const ref: string[] = [];
+  const grupo = (conta: string, principal: string, de: string, ate: string | null) =>
+    dono.query(`INSERT INTO ${S.bm}.ref_pessoa_grupo (pessoa_ref, pessoa_ref_principal, vigente_de, vigente_ate, incluido_por_versao_id) VALUES ($1, $2, $3, $4, 1)`, [conta, principal, de, ate]);
+  beforeAll(async () => {
+    dono = poolDe();
+    cap = poolDe('dspd_api_capacidade');
+    for (const id of ids) {
+      ref.push((await dono.query<{ pessoa_ref: string }>(`INSERT INTO ${S.bm}.dim_responsavel (responsavel_id, responsavel_nome, atualizado_em) VALUES ($1, 'PESSOA-FICTICIA-E1341', now()) RETURNING pessoa_ref`, [id])).rows[0]!.pessoa_ref);
+    }
+    const [p, x, q, c] = ref as [string, string, string, string];
+    // junho: grupo antigo (principal p: p, x, c) até 09/06 e grupo novo (principal q: q, c) desde 10/06; a conta c está nos dois na janela
+    for (const [conta, principal] of [[p, p], [x, p], [c, p]] as const) await grupo(conta, principal, '2031-06-01', '2031-06-09');
+    for (const [conta, principal] of [[q, q], [c, q]] as const) await grupo(conta, principal, '2031-06-10', '2031-06-30');
+    // agosto: a principal p do grupo antigo (p, x) vira conta do grupo novo de q
+    for (const [conta, principal] of [[p, p], [x, p]] as const) await grupo(conta, principal, '2031-08-01', '2031-08-09');
+    for (const [conta, principal] of [[q, q], [p, q]] as const) await grupo(conta, principal, '2031-08-10', null);
+  });
+  afterAll(async () => {
+    await dono.query(`DELETE FROM ${S.bm}.ref_pessoa_grupo WHERE pessoa_ref = ANY($1::bigint[])`, [ref]);
+    await dono.query(`DELETE FROM ${S.bm}.dim_responsavel WHERE responsavel_id = ANY($1::text[])`, [ids]);
+    await Promise.all([dono, cap].map((x) => x.end()));
+  });
+  const so = (m: Map<string, string>): Map<string, string> => new Map([...m].filter(([c]) => ref.includes(c)));
+
+  it('a conta nos dois grupos vale a principal do vigente_de maior (a do grupo novo), e o grupo novo vem inteiro', async () => {
+    const [, , q, c] = ref as [string, string, string, string];
+    expect(so(await lerContasDaMesmaPessoa(cap, S, [c], '2031-06-01', '2031-06-30'))).toEqual(new Map([[c, q], [q, q]]));
+  });
+  it('com só o grupo antigo pedido, a conta que já está no grupo novo não volta para o antigo', async () => {
+    const [p, x] = ref as [string, string];
+    expect(so(await lerContasDaMesmaPessoa(cap, S, [p], '2031-06-01', '2031-06-30'))).toEqual(new Map([[p, p], [x, p]]));
+  });
+  it('a principal que virou conta de grupo mais novo leva as contas do grupo antigo para a principal do grupo novo', async () => {
+    const [p, x, q] = ref as [string, string, string, string];
+    expect(so(await lerContasDaMesmaPessoa(cap, S, [x], '2031-08-01', '2031-08-31'))).toEqual(new Map([[x, q], [p, q], [q, q]]));
   });
 });

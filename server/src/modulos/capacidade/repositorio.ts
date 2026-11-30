@@ -221,6 +221,30 @@ export async function lerVigenciasRh(db: Consultavel, S: Esquemas, refs: readonl
   return porPessoa;
 }
 
+/**
+ * Contas do BusinessMap da mesma pessoa (pedido 123, RH-CONTAS, B3b): `conta -> conta principal`, de todo grupo de `ref_pessoa_grupo` com vigência que toca `[de, ate]` e que contém alguma
+ * `ref` pedida (como conta ou como principal). A principal entra mapeada para ela mesma. Conta em dois grupos na janela vale o de `vigente_de` maior, escolhido antes de filtrar pelo grupo pedido (E1.341, A1 do review); principal que é conta de grupo mais novo segue a principal do grupo novo (um passo).
+ * Só chave opaca; sem grupo, mapa vazio.
+ */
+export async function lerContasDaMesmaPessoa(db: Consultavel, S: Esquemas, refs: readonly string[], de: string, ate: string): Promise<Map<string, string>> {
+  const mapa = new Map<string, string>();
+  if (refs.length === 0) return mapa;
+  const r = await db.query<{ pessoa_ref: string; pessoa_ref_principal: string }>(
+    `WITH g0 AS (
+       SELECT DISTINCT ON (pessoa_ref) pessoa_ref, pessoa_ref_principal FROM ${S.bm}.ref_pessoa_grupo
+       WHERE vigente_de <= $3::date AND (vigente_ate IS NULL OR vigente_ate >= $2::date)
+       ORDER BY pessoa_ref, vigente_de DESC, pessoa_ref_principal),
+     g AS (
+       SELECT a.pessoa_ref, COALESCE(h.pessoa_ref_principal, a.pessoa_ref_principal) AS pessoa_ref_principal
+       FROM g0 a LEFT JOIN g0 h ON h.pessoa_ref = a.pessoa_ref_principal AND h.pessoa_ref_principal <> h.pessoa_ref)
+     SELECT pessoa_ref, pessoa_ref_principal FROM g
+     WHERE pessoa_ref_principal IN (SELECT pessoa_ref_principal FROM g WHERE pessoa_ref = ANY($1::bigint[]) OR pessoa_ref_principal = ANY($1::bigint[]))
+     ORDER BY pessoa_ref`,
+    [[...refs], de, ate]);
+  for (const l of r.rows) { mapa.set(l.pessoa_ref, l.pessoa_ref_principal); if (!mapa.has(l.pessoa_ref_principal)) mapa.set(l.pessoa_ref_principal, l.pessoa_ref_principal); }
+  return mapa;
+}
+
 /** Soma do dia de cada pessoa (todos os cards, qualquer equipe): é o que ela apontou, base da capacidade dela. */
 export async function lerDiasDasPessoas(db: Consultavel, S: Esquemas, refs: readonly string[], de: string, ate: string): Promise<Map<string, { data: string; segundos: number }[]>> {
   const porPessoa = new Map<string, { data: string; segundos: number }[]>();

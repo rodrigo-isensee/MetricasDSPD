@@ -42,6 +42,7 @@ export {
   type TotaisCapacidade,
   type VigenciaRh,
 } from './capacidade-tatico'
+export { juntarContasDaPessoa } from './juntar-contas'
 export {
   calcularSerieCapacidade,
   type BaseCapacidadeTatico,
