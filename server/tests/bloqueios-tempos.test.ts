@@ -104,10 +104,27 @@ describe('derivarBloqueiosPorTempos (via B)', () => {
   });
 });
 
-describe('lerBloqueios até o L4', () => {
-  it('lê só a fonte comparacao, nunca as duas somadas', async () => {
-    const textos: string[] = [];
-    await lerBloqueios({ query: async (t: string) => { textos.push(t); return { rows: [] }; } } as never, { bm: 'x' } as never);
-    expect(textos[0]).toContain(`fonte = 'comparacao'`);
+describe('lerBloqueios, troca por base (L4, ADR 0041 item 6)', () => {
+  const lerCom = async (cargas: unknown[]) => {
+    const chamadas: Array<[string, unknown[] | undefined]> = [];
+    const db = { query: async (t: string, a?: unknown[]) => { chamadas.push([t, a]); return { rows: t.includes('ctl_coleta') ? cargas.map((parametros) => ({ parametros })) : [] }; } };
+    await lerBloqueios(db as never, 'bm-f3/2', { bm: 'x' } as never);
+    return chamadas;
+  };
+  it('base com carga bm-f3/2 desde o início dos dados lê só tempos; a consulta filtra a versão do coletor', async () => {
+    const c = await lerCom([{ inicio_carga: '2025-01-01' }]);
+    expect(c[0]![0]).toContain(`versao_coletor = $1`);
+    expect(c[0]![1]).toEqual(['bm-f3/2']);
+    expect(c[1]![1]).toEqual(['tempos']);
+    expect(c[1]![0]).not.toContain('inicio >=');
+  });
+  it('base sem a carga, ou com carga que começa depois de 01/01/2025, segue na comparacao', async () => {
+    expect((await lerCom([]))[1]![1]).toEqual(['comparacao']);
+    expect((await lerCom([{ inicio_carga: '2025-06-01' }]))[1]![1]).toEqual(['comparacao']);
+    expect((await lerCom([{ inicio_carga: 'lixo' }]))[1]![1]).toEqual(['comparacao']);
+  });
+  it('lê uma fonte só, nunca as duas somadas', async () => {
+    const c = await lerCom([{ inicio_carga: '2025-01-01' }]);
+    expect(c[1]![0]).toContain('fonte = $1');
   });
 });

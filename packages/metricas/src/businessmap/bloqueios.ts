@@ -1,6 +1,7 @@
 import type { FatoBloqueio } from './modelo'
 import type { Intervalo } from '@metricas-dspd/contratos'
-import { diaDeIso, fimDoExpediente } from '../core/calendario'
+import { diaDeIso, fimDoExpediente, horasUteisEntre, type Calendario } from '../core/calendario'
+import { DATA_BLOQUEIO_COM_DADO_REAL } from '../core/criterios'
 import { dentro } from './comum'
 import type { ContextoBM, MarcosCard } from './indice'
 
@@ -32,4 +33,32 @@ export function bloqueiosDoPeriodo(
     }
   }
   return { encerrados, abertos }
+}
+
+/** Instante do corte de 01/11/2026 (ADR 0041 item 5): meia-noite de Brasília (-03:00) da data da versão de critério. */
+export const INSTANTE_CORTE_BLOQUEIO = Date.parse(`${DATA_BLOQUEIO_COM_DADO_REAL}T00:00:00-03:00`)
+
+/**
+ * K-757 L4 (review A1; decisão provisória do time, E1.629): a fonte `tempos` traz bloqueios desde 2025, mas o dado só vale a partir do corte. O bloqueio que começou antes
+ * entra com início no corte e conta só o tempo depois dele (horas úteis do corte ao fim; aberto segue sem duração); o que terminou até o corte sai da leitura (segue gravado).
+ * Fica na biblioteca (T2.5), nunca no SQL. Quem decide quando aplicar é o chamador (só a fonte `tempos`).
+ */
+export function cortarBloqueiosNoCorte(
+  bloqueios: readonly FatoBloqueio[],
+  cal: Calendario,
+  corte: number = INSTANTE_CORTE_BLOQUEIO,
+): FatoBloqueio[] {
+  const saida: FatoBloqueio[] = []
+  for (const b of bloqueios) {
+    if (b.inicio >= corte) saida.push(b)
+    else if (b.fim === null) saida.push({ ...b, inicio: corte })
+    else if (b.fim > corte)
+      saida.push({
+        ...b,
+        inicio: corte,
+        duracao_horas_uteis:
+          b.duracao_horas_uteis === null ? null : horasUteisEntre(corte, b.fim, cal),
+      })
+  }
+  return saida
 }

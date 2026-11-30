@@ -6,6 +6,7 @@
 import { gerarBaseMock } from '@metricas-dspd/mock';
 import { buildApp } from '../../src/app.js';
 import * as R from '../../src/modulos/metricas/repositorio.js';
+import { VERSAO_COLETOR } from '../../src/modulos/businessmap/index.js';
 import { ServicoMetricas } from '../../src/modulos/metricas/index.js';
 import { montarEsquemas, prefixoDeTeste } from '../../src/plataforma/db/esquemas.js';
 import { migrar } from '../../src/plataforma/db/migrar.js';
@@ -37,7 +38,7 @@ const api = criarPool(urlDoPapel(url, 'dspd_api', process.env.DSPD_PWD_API ?? 'a
 try {
   console.log('\n== consultas que montam as amostras (dspd_api) ==');
   const consultas: [string, () => Promise<unknown>][] = [
-    ['dim_card', () => R.lerCards(api, E)], ['fato_transicao', () => R.lerTransicoes(api, E)], ['fato_bloqueio', () => R.lerBloqueios(api, E)],
+    ['dim_card', () => R.lerCards(api, E)], ['fato_transicao', () => R.lerTransicoes(api, E)], ['fato_bloqueio', () => R.lerBloqueios(api, VERSAO_COLETOR, E)],
     ['ref_coluna', () => R.lerColunas(api, E)], ['dim_chamado', () => R.lerChamados(api, E)], ['fato_etapa_chamado', () => R.lerEtapas(api, E)],
   ];
   for (const [n, f] of consultas) linha(n, await med(f, 10));

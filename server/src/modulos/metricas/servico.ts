@@ -5,11 +5,11 @@ import {
   acelerato, businessmap, calcularMetrica, CALENDARIO_PADRAO, criarCalendario, dataIso, isoLocal, pesquisa, type Calendario, type ContextosMetricas, type ExtensoesMetricas,
 } from '@metricas-dspd/metricas';
 import { EXTENSAO_AC_VAZIA, type BaseAC, type ContextoAC, type ExtensaoAC } from '@metricas-dspd/metricas/acelerato';
-import { EXTENSAO_BM_VAZIA, EXTENSAO_TAMBEM_BM_VAZIA, entradasSazonaisDeCards, type ContextoBM, type ExtensaoBM, type ExtensaoTambemBM } from '@metricas-dspd/metricas/businessmap';
+import { EXTENSAO_BM_VAZIA, EXTENSAO_TAMBEM_BM_VAZIA, cortarBloqueiosNoCorte, entradasSazonaisDeCards, type ContextoBM, type ExtensaoBM, type ExtensaoTambemBM } from '@metricas-dspd/metricas/businessmap';
 import { AppError } from '../../plataforma/erros.js';
 import type { Esquemas } from '../../plataforma/db/esquemas.js';
 import type { Consultavel } from '../../plataforma/db/pool.js';
-import { resolverTipoDasTransicoes } from '../businessmap/index.js';
+import { resolverTipoDasTransicoes, VERSAO_COLETOR } from '../businessmap/index.js';
 import { estadoColeta, lerVersoes, marcaDagua } from '../operacao/index.js';
 import { dataCivil, lerCalendarioVigente, lerEquipesBM, lerSetoresAC, lerSetoresBM, lerTurnosVigentes, lerSistemasBM, lerTimesAtivos, lerVersaoCriterioVigente } from '../referencia/index.js';
 import {
@@ -179,7 +179,8 @@ export class ServicoMetricas {
   private async carregarBM({ versao, finalizadoEm }: Marca): Promise<Carga<ReturnType<typeof montarBaseBM>>> {
     const { db, S } = this.deps;
     const real = this.real;
-    const [cards, bloqueios] = [await lerCards(db, S), await lerBloqueios(db, S)];
+    const [cards, bloqueiosLidos] = [await lerCards(db, S), await lerBloqueios(db, VERSAO_COLETOR, S)];
+    const bloqueios = bloqueiosLidos.linhas;
     // Base real (A4 da E2.67): o tipo da coluna de cada transição é o da versão vigente no dia, resolvido aqui na leitura (o fato não é reescrito).
     const transicoes = real
       ? resolverTipoDasTransicoes(await lerTransicoes(db, S, { tipoResolvidoNaLeitura: true }), await lerVersoesColuna(db, S), new Map(cards.map((c) => [c.card_id, c.quadro_id ?? ''])))
@@ -195,10 +196,12 @@ export class ServicoMetricas {
       // 118 (K-621 e K-670, decisões 12a e 20a): pessoas por time nas últimas 4 semanas, só a contagem (view agregada); só na base real, a semeada não tem apontamento.
       ...(real ? { pessoasPorTime: await lerPessoasPorTime(db, S) } : {}),
     };
-    const base = montarBaseBM({ cards, transicoes, bloqueios, colunas, ref, real }, {
+    const montada = montarBaseBM({ cards, transicoes, bloqueios, colunas, ref, real }, {
       aoDescartarTipo: (quantos) => this.deps.log?.({ cardsForaDoContrato: quantos }, 'cards sem tipo ficaram fora do contexto'),
     });
     const cal = await calendarioDaReferencia(db, S, 'businessmap', 'fluxo');
+    // K-757 L4 (A1, E1.629): o corte de 01/11/2026 é da biblioteca (T2.5) e só vale na fonte `tempos`, que traz bloqueios desde 2025.
+    const base = bloqueiosLidos.fonte === 'tempos' ? { ...montada, bloqueios: cortarBloqueiosNoCorte(montada.bloqueios, cal) } : montada;
     const primeiro = cards.reduce<number | null>((a, c) => (a === null || c.criado_em.getTime() < a ? c.criado_em.getTime() : a), null);
     const { desde, ignoradas } = await lerHistoricoDesdeBM(db, S);
     if (ignoradas > 0) this.deps.log?.({ cargasIgnoradas: ignoradas }, 'carga inicial com parâmetros inválidos ficou fora do início do histórico');
