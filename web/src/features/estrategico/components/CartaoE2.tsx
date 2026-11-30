@@ -1,6 +1,6 @@
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { Barras } from '@/components/charts'
-import { CartaoMetrica, NumeroGrande, contagemDaAmostra } from '@/components/ui'
+import { CartaoMetrica, NumeroGrande, SeloAmostraPequena, contagemDaAmostra } from '@/components/ui'
 import { LeiaJunto } from '@/features/complementares/LeiaJunto'
 import { propsCartao } from '@/features/painel/propsCartao'
 import { fmtInteiro, fmtPct, fmtTrimestre } from '@/lib/formatar'
@@ -19,6 +19,8 @@ export function CartaoE2({ filtros }: { filtros: FiltrosFluxo }) {
   const nomes = [...new Set(tri.flatMap((t) => t.segmentos.map((s) => s.categoria)))]
   const tipoDe = (c: string) => tri.flatMap((t) => t.segmentos).find((s) => s.categoria === c)?.tipo
   const ev = d?.evolucaoVinculada
+  // Regra 4a: com 1 a 19 itens o veredito da meta vem no irmão; a tela o mostra com o selo e o n do servidor.
+  const pequena = d?.statusMeta === 'sem-referencia' ? d.statusMetaAmostraPequena : undefined
   const ultimo = [...publicados]
     .reverse()
     .find((t) => t.segmentos.some((s) => s.tipo === 'fora-de-objetivo' && s.pct !== null))
@@ -33,11 +35,12 @@ export function CartaoE2({ filtros }: { filtros: FiltrosFluxo }) {
       {...propsCartao('E2', q, NOTAS_ESTRATEGICO.E2)}
       {...(d && ev?.status === 'insuficiente' ? { baseVariante: 'insuficiente' as const } : {})}
       {...(leitura ? { leitura } : {})}
-      {...(d ? { statusMeta: d.statusMeta } : {})}
+      {...(d ? { statusMeta: pequena ? pequena.valor : d.statusMeta } : {})}
       className="lg:col-span-6"
     >
       {d && ev && (
         <div className="flex flex-col gap-3">
+          {pequena && <SeloAmostraPequena n={pequena.n} unidade={d.base.unidade} />}
           <NumeroGrande
             data-testid="e2-kpi"
             valor={ev.status === 'ok' ? fmtPct(ev.pct) : '—'}
@@ -77,12 +80,39 @@ export function CartaoE2({ filtros }: { filtros: FiltrosFluxo }) {
           )}
           {ocultos.length > 0 && (
             <ul className="text-sm" data-testid="e2-sem-percentual">
-              {ocultos.map((t) => (
-                <li key={t.trimestre}>
-                  {fmtTrimestre(t.trimestre)}: percentuais indisponíveis: amostra pequena,{' '}
-                  {contagemDaAmostra(t.n, d.base.unidade)}.
-                </li>
-              ))}
+              {ocultos.map((t) => {
+                const pcts = t.segmentos.filter(
+                  (
+                    s,
+                  ): s is typeof s & {
+                    pctAmostraPequena: NonNullable<typeof s.pctAmostraPequena>
+                  } => Boolean(s.pctAmostraPequena),
+                )
+                return (
+                  <li key={t.trimestre} className="flex flex-col items-start gap-1">
+                    {pcts.length > 0 ? (
+                      <>
+                        <span>
+                          {fmtTrimestre(t.trimestre)}:{' '}
+                          {pcts
+                            .map((s) => `${s.categoria} ${fmtPct(s.pctAmostraPequena.valor)}`)
+                            .join('; ')}
+                          .
+                        </span>
+                        <SeloAmostraPequena
+                          n={pcts[0]?.pctAmostraPequena.n ?? t.n}
+                          unidade={d.base.unidade}
+                        />
+                      </>
+                    ) : (
+                      <span>
+                        {fmtTrimestre(t.trimestre)}: percentuais indisponíveis: amostra pequena,{' '}
+                        {contagemDaAmostra(t.n, d.base.unidade)}.
+                      </span>
+                    )}
+                  </li>
+                )
+              })}
             </ul>
           )}
           <LeiaJunto id="e2" />
