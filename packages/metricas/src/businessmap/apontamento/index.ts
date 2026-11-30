@@ -55,11 +55,15 @@ export { calcularDiario, faixaDoDia } from './diario'
 export { calcularDistribuicao } from './distribuicao'
 export {
   calcularGovernanca,
+  calcularProvaReal,
   CATEGORIAS_PROPRIAS_GOVERNANCA,
   FINALIDADES_GOVERNANCA,
   type LinhaDaGovernanca,
+  type ItemProvaReal,
   type LinhaGovernanca,
+  type LinhaProvaReal,
   type ResultadoGovernanca,
+  type ResultadoProvaReal,
 } from './governanca'
 export { diasAtipicos, ehAtipico, filtrar, flagsEfetivas } from './filtros'
 export { entregasDoMes, type EntregaDoMes } from './entregas'
