@@ -49,6 +49,29 @@ export async function lerHorasPorMes(db: Consultavel, S: Esquemas, de: string, a
   return r.rows.map((l) => ({ mes: l.mes, tipo: l.tipo, tipoNome: l.tipo_nome, objetivo: l.objetivo, categoriaTipo: l.categoria_tipo, apontamentos: l.apontamentos, segundos: Number(l.segundos) }));
 }
 
+/** Entrega a somar: o card (story) e o dia (AAAA-MM-DD, local) até o qual as horas dele e das subtarefas contam. */
+export interface EntregaParaHoras { cardId: string; ate: string }
+
+/**
+ * CPE-2: horas apontadas ativas de cada story entregue, de todo o tempo até o dia da entrega (decisão do dono de 30/11 06:33), numa consulta só para o mês e os meses da base (`unnest`
+ * de card e data-limite). O card-alvo é o mesmo de `lerHorasPorMes` (a subtarefa segue o card dela). Devolve segundos por card; story sem nenhuma hora não aparece (P-CPE1 = 1a, provisório:
+ * sem hora é falta de dado, não custo zero). Só colunas que o papel já lê, sem `pessoa_ref` e sem texto.
+ */
+export async function lerHorasDasEntregas(db: Consultavel, S: Esquemas, entregas: readonly EntregaParaHoras[]): Promise<Map<string, number>> {
+  if (entregas.length === 0) return new Map();
+  const r = await db.query<{ card_id: string; segundos: string }>(
+    `SELECT e.card_id, SUM(f.segundos)::bigint AS segundos
+     FROM unnest($1::text[], $2::date[]) AS e(card_id, ate)
+     JOIN ${S.bm}.fato_apontamento f ON f.excluido_em IS NULL AND f.data_apontamento <= e.ate
+     LEFT JOIN ${S.bm}.dim_card c ON c.card_id = f.card_id
+     LEFT JOIN ${S.bm}.dim_card p ON p.card_id = f.parent_card_id
+     JOIN ${S.bm}.dim_card a ON a.card_id = COALESCE(CASE WHEN f.subtask_id IS NOT NULL THEN p.card_id END, c.card_id, p.card_id) AND a.card_id::text = e.card_id
+     GROUP BY e.card_id
+     HAVING SUM(f.segundos) > 0`,
+    [entregas.map((e) => e.cardId), entregas.map((e) => e.ate)]);
+  return new Map(r.rows.map((l) => [l.card_id, Number(l.segundos)]));
+}
+
 /** Hora do mês escolhido com a raiz-projeto dela (`iniciativa_card_id`, B-GOV1): a entrada da Governança. Sem pessoa. */
 export interface LinhaHoraDaGovernanca extends LinhaHoraBruta { iniciativaCardId: string | null }
 
