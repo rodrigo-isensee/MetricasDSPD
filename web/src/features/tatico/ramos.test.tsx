@@ -113,7 +113,7 @@ describe('T3: divisão das entregas por fatia', () => {
     })
     const el = await pronto('T3')
     expect(within(el).getAllByText(/realizado 10/).length).toBeGreaterThan(0)
-    expect(within(el).getByText(/7 itens · menos de 20 entregas/)).toBeInTheDocument()
+    expect(within(el).getByText(/7 itens · amostra pequena/)).toBeInTheDocument()
     expect(within(el).queryByText(/desvio [+\d-]/)).not.toBeInTheDocument()
     expect(within(el).queryByText(/acordado/i)).not.toBeInTheDocument()
     expect(within(el).getByTestId('leitura-T3')).toHaveTextContent('como as entregas se dividiram')

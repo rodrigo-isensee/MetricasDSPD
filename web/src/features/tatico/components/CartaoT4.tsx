@@ -6,6 +6,7 @@ import {
   contagemDaAmostra,
   SemPrioridade,
   SeletorLocal,
+  SeloAmostraPequena,
   StatusMeta,
   TabelaDados,
   celula,
@@ -60,6 +61,17 @@ function celulaZerar(situacao: SituacaoFila, semanas: number | null): string {
   return semanas === null ? '—' : fmtNumero(semanas)
 }
 
+type ClasseT4 = ResultadoT4['classes'][number]
+
+/** K-658 L4a (4a/11a): o valor de 1 a 19 chega no envelope `insuficiente`; vale com o selo e o n. */
+const valorDe = (c: ClasseT4) => c.estatistica.valor
+const pequenaDe = (c: ClasseT4) => c.estatistica.status === 'insuficiente' && !!c.estatistica.valor
+/** O semáforo de 1 a 19 vem no irmão `statusMetaAmostraPequena`; sem ele, fica "sem referência". */
+const statusDe = (c: ClasseT4) =>
+  c.statusMeta === 'sem-referencia' && c.statusMetaAmostraPequena
+    ? c.statusMetaAmostraPequena.valor
+    : c.statusMeta
+
 export function CartaoT4({ filtros }: { filtros: FiltrosFluxo }) {
   const q = useMetricaDoCartao('T4', filtros)
   const d = q.dados
@@ -67,14 +79,14 @@ export function CartaoT4({ filtros }: { filtros: FiltrosFluxo }) {
   const classes = d?.classes ?? []
   const sel = classes.find((c) => slug(c.classe) === aba)
   const e = sel?.estatistica
-  const mediaChegada = e?.status === 'ok' ? e.valor.chegada.media : undefined
-  const mediaVazao = e?.status === 'ok' ? e.valor.vazao.media : undefined
+  const v = sel ? valorDe(sel) : undefined
+  const selPequena = sel ? pequenaDe(sel) : false
+  const mediaChegada = v?.chegada.media
+  const mediaVazao = v?.vazao.media
   const temMedia = Number.isFinite(mediaChegada) && Number.isFinite(mediaVazao)
   const leitura =
-    sel && e?.status === 'ok'
-      ? temMedia
-        ? `${sel.classe}: ${verboChegar(mediaChegada as number)} ${fmtNumero(mediaChegada as number)} ${fmtNumero(mediaChegada as number) === '1' ? 'item' : 'itens'} por semana e ${verboSair(mediaVazao as number)} ${fmtNumero(mediaVazao as number)} (média das semanas completas). ${fraseLeituraFila(e.valor.situacaoFila, e.valor.semanasParaZerar)}`
-        : `${sel.classe}: média semanal de chegada e saída indisponível. ${fraseLeituraFila(e.valor.situacaoFila, e.valor.semanasParaZerar)}`
+    sel && e && v
+      ? `${temMedia ? `${sel.classe}: ${verboChegar(mediaChegada as number)} ${fmtNumero(mediaChegada as number)} ${fmtNumero(mediaChegada as number) === '1' ? 'item' : 'itens'} por semana e ${verboSair(mediaVazao as number)} ${fmtNumero(mediaVazao as number)} (média das semanas completas).` : `${sel.classe}: média semanal de chegada e saída indisponível.`} ${fraseLeituraFila(v.situacaoFila, v.semanasParaZerar)}${selPequena ? ` Amostra pequena, ${contagemDaAmostra(e.n, d?.base.unidade)}: leia como indício.` : ''}`
       : sel && e
         ? `${sel.classe}: razão, faixas e semanas para zerar indisponíveis: amostra pequena, ${contagemDaAmostra(e.n, d?.base.unidade)}.`
         : undefined
@@ -107,28 +119,39 @@ export function CartaoT4({ filtros }: { filtros: FiltrosFluxo }) {
             ]}
             amostraInsuficiente={(i) => classes[i]?.estatistica.status === 'insuficiente'}
             linhas={classes.map((c) => {
-              const v = c.estatistica
-              if (v.status === 'insuficiente')
+              const v = valorDe(c)
+              if (!v)
                 return {
                   classe: c.classe,
                   chegada: `Chegadas: ${fmtInteiro(c.totais.chegadas)}`,
                   vazao: `Saídas: ${fmtInteiro(c.totais.saidas)}`,
                   razao: celula('—', null),
                   backlog: celula('—', null),
-                  zerar: `amostra pequena, ${contagemDaAmostra(v.n, d.base.unidade)}`,
+                  zerar: `amostra pequena, ${contagemDaAmostra(c.estatistica.n, d.base.unidade)}`,
                   status: '—',
                 }
               return {
-                classe: c.classe,
-                chegada: faixa(v.valor.chegada),
-                vazao: faixa(v.valor.vazao),
+                classe: pequenaDe(c) ? (
+                  <span className="flex flex-col items-start gap-1">
+                    {c.classe}
+                    <SeloAmostraPequena
+                      n={c.estatistica.n}
+                      unidade={d.base.unidade}
+                      efeito="A razão e as faixas podem mudar muito com poucos itens."
+                    />
+                  </span>
+                ) : (
+                  c.classe
+                ),
+                chegada: faixa(v.chegada),
+                vazao: faixa(v.vazao),
                 razao:
-                  v.valor.razao === null
+                  v.razao === null
                     ? celula('Indefinida (sem chegadas)', null)
-                    : celula(textoRazao(v.valor.razao, v.valor.situacaoFila), v.valor.razao),
-                backlog: celula(fmtInteiro(v.valor.backlog), v.valor.backlog),
-                zerar: celulaZerar(v.valor.situacaoFila, v.valor.semanasParaZerar),
-                status: <StatusMeta status={c.statusMeta} />,
+                    : celula(textoRazao(v.razao, v.situacaoFila), v.razao),
+                backlog: celula(fmtInteiro(v.backlog), v.backlog),
+                zerar: celulaZerar(v.situacaoFila, v.semanasParaZerar),
+                status: <StatusMeta status={statusDe(c)} />,
               }
             })}
           />
@@ -150,7 +173,7 @@ export function CartaoT4({ filtros }: { filtros: FiltrosFluxo }) {
               insuficiente: c.estatistica.status === 'insuficiente',
             }))}
           >
-            {sel && sel.estatistica.status === 'ok' ? (
+            {sel && v ? (
               <SerieLinhas
                 descricao={`Chegada e vazão por semana, prioridade ${sel.classe}`}
                 unidade="itens por semana"

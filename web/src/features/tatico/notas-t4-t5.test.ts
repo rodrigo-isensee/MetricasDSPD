@@ -43,7 +43,10 @@ describe('E1.158: textos do T4 e do T5', () => {
     )
     expect(c).toContain('um pouco mais')
     expect(c).not.toContain('Razão 1,0 ')
-    expect(c).toContain('menos de 20 itens concluídos no período')
+    expect(c).toContain(
+      'poucos itens concluídos no período mostra razão, faixas e semanas para zerar com o selo de amostra pequena',
+    )
+    expect(c).not.toMatch(/menos de 20|mínimo/)
     expect(c).not.toContain('contando chegadas e entregas')
     expect(NOTAS_TATICO.T4.comoLer).not.toContain('eventos')
   })
