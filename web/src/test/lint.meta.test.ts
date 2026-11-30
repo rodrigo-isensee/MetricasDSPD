@@ -157,6 +157,18 @@ const DEVE_FALHAR: [string, string, string, RegExp][] = [
     /não calculam/,
   ],
   [
+    'CA-L2: painel importa classificarApontamento do coletor',
+    'web/src/features/x/X.tsx',
+    "import { classificarApontamento } from '@metricas-dspd/metricas/coletor'\nexport const a = classificarApontamento",
+    /não calculam/,
+  ],
+  [
+    'CA-L2: data/ (fora de data/mock) importa o coletor',
+    'web/src/data/http/x.ts',
+    "import { classificarApontamento } from '@metricas-dspd/metricas/coletor'\nexport const a = classificarApontamento",
+    /Fora de data\/mock/,
+  ],
+  [
     'contratos importa outro pacote',
     'packages/contratos/src/x.ts',
     "import { calcularMetrica } from '@metricas-dspd/metricas'\nexport const a = calcularMetrica",
