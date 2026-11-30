@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { montarEsquemas, S_PADRAO } from '../src/plataforma/db/esquemas.js';
-import { COLUNAS_API_APONTAMENTO, gerarGrants, TABELAS_FORA_DA_API, type Catalogo } from '../src/plataforma/db/grants.js';
+import { COLUNAS_API_APONTAMENTO, COLUNAS_API_CAPACIDADE, gerarGrants, TABELAS_FORA_DA_API, type Catalogo } from '../src/plataforma/db/grants.js';
 import { COLUNAS_PESSOA, violaLgpd } from '../src/plataforma/db/lgpd.js';
 import { MIGRACOES } from './migracoes.js';
 
@@ -104,5 +104,77 @@ describe('espelho em deploy/sql (K-439)', () => {
     expect(t).toContain('ON DELETE RESTRICT');
     expect(t).toContain('guardar_vigencia_pessoa_setor');
     expect(t).not.toContain('proibir_alteracao_vigencia');
+  });
+});
+
+// Pedido 123 (RHC-B1, E1.322; O-B1a): análise estática da tabela `ref_pessoa_grupo` (0063), dos GRANTs e da lista LGPD, sem banco. FK, gatilho e privilégio de verdade: `grants-api-colunas.pg.test.ts`
+// e `apontamento-eliminacao.pg.test.ts`. Só dados sintéticos.
+describe('0063: tabela ref_pessoa_grupo (pedido 123, RHC-B1)', () => {
+  const NOME_G = '0063_bm_ref_pessoa_grupo';
+  const ddlG = MIGRACOES[NOME_G]!.ddl(S);
+  const sqlG = ddlG.up.join('\n');
+  const tabelaG = ddlG.up.find((x) => x.startsWith(`CREATE TABLE ${S.bm}.ref_pessoa_grupo `))!;
+  const COLUNAS_G = ['pessoa_ref', 'pessoa_ref_principal', 'vigente_de', 'vigente_ate', 'incluido_por_versao_id'];
+  const catalogoG: Catalogo = { bm: { ref_pessoa_grupo: nomesDeColuna(tabelaG), dim_responsavel: ['responsavel_id', 'responsavel_nome', 'atualizado_em', 'pessoa_ref'] }, ac: {}, core: {} };
+  const grantsG = gerarGrants(S, catalogoG, { papelCapacidade: true });
+  const doPapelG = (papel: string): string[] => grantsG.filter((g) => g.endsWith(` TO ${papel}`) && g.includes('.ref_pessoa_grupo '));
+
+  it('só 5 colunas: o par de chaves opacas, a vigência e a versão de critério; nunca nome, cadastro, hash, centro, contagem nem data de apontamento', () => {
+    expect(nomesDeColuna(tabelaG)).toEqual(COLUNAS_G);
+    for (const proibida of ['nome', 'cadastro', 'hash', 'sha256', 'centro', 'contagem', 'data_apontamento', 'segundos', 'responsavel_id', 'usuario_bm', 'setor'])
+      expect(nomesDeColuna(tabelaG).join(' '), proibida).not.toContain(proibida);
+    expect(tabelaG).toContain('pessoa_ref bigint NOT NULL, pessoa_ref_principal bigint NOT NULL, vigente_de date NOT NULL, vigente_ate date NULL');
+    expect(tabelaG).toContain('incluido_por_versao_id bigint NOT NULL');
+    expect(tabelaG).not.toMatch(/REFERENCES \S*versao/);
+  });
+  it('PK (pessoa_ref, vigente_de), uma conta em um grupo vigente só, índice da principal e vigência coerente', () => {
+    expect(tabelaG).toContain('PRIMARY KEY (pessoa_ref, vigente_de)');
+    expect(ddlG.up).toContain(`CREATE UNIQUE INDEX uq_ref_pessoa_grupo_vigente ON ${S.bm}.ref_pessoa_grupo (pessoa_ref) WHERE vigente_ate IS NULL`);
+    expect(ddlG.up).toContain(`CREATE INDEX ix_ref_pessoa_grupo_principal ON ${S.bm}.ref_pessoa_grupo (pessoa_ref_principal)`);
+    expect(tabelaG).toContain('CHECK (vigente_ate IS NULL OR vigente_ate >= vigente_de)');
+  });
+  it('as duas pontas são FK de dim_responsavel(pessoa_ref) com ON DELETE RESTRICT (A3)', () => {
+    expect(tabelaG).toContain(`FOREIGN KEY (pessoa_ref) REFERENCES ${S.bm}.dim_responsavel (pessoa_ref) ON DELETE RESTRICT`);
+    expect(tabelaG).toContain(`FOREIGN KEY (pessoa_ref_principal) REFERENCES ${S.bm}.dim_responsavel (pessoa_ref) ON DELETE RESTRICT`);
+    expect(tabelaG).not.toMatch(/ON DELETE (CASCADE|SET NULL|SET DEFAULT)/);
+  });
+  it('gatilhos da 0048 com a mesma função genérica (sem função nova nem proibir_alteracao_vigencia), em UPDATE/DELETE por linha e TRUNCATE por instrução', () => {
+    expect(sqlG).not.toContain('proibir_alteracao_vigencia');
+    expect(ddlG.up.filter((x) => x.startsWith('CREATE FUNCTION'))).toEqual([]);
+    expect(ddlG.up).toContain(`CREATE TRIGGER tg_ref_pessoa_grupo_vigencia BEFORE UPDATE OR DELETE ON ${S.bm}.ref_pessoa_grupo FOR EACH ROW EXECUTE FUNCTION ${S.core}.guardar_vigencia_pessoa_setor()`);
+    expect(ddlG.up).toContain(`CREATE TRIGGER tg_ref_pessoa_grupo_sem_truncate BEFORE TRUNCATE ON ${S.bm}.ref_pessoa_grupo FOR EACH STATEMENT EXECUTE FUNCTION ${S.core}.guardar_vigencia_pessoa_setor()`);
+  });
+  it('o down remove só a tabela (a função é da 0048); a migração não insere, não trunca nem lê com SELECT * (ADR 0014) e não cria tabela ctl_ (M2.5)', () => {
+    expect(ddlG.down).toEqual([`DROP TABLE IF EXISTS ${S.bm}.ref_pessoa_grupo`]);
+    expect(sqlG).not.toMatch(/INSERT\s+INTO|TRUNCATE\s+TABLE|ON\s+CONFLICT|SELECT\s+\*|DROP FUNCTION/i);
+    expect(ddlG.up.filter((x) => /^CREATE TABLE \S+\.ctl_/.test(x))).toEqual([]);
+  });
+  it('LGPD: as duas colunas de pessoa entram em COLUNAS_PESSOA e a tabela passa a regra (nenhuma outra coluna de pessoa)', () => {
+    expect(COLUNAS_PESSOA.filter((c) => c.startsWith('dspd_bm.ref_pessoa_grupo.'))).toEqual(['dspd_bm.ref_pessoa_grupo.pessoa_ref', 'dspd_bm.ref_pessoa_grupo.pessoa_ref_principal']);
+    expect(COLUNAS_G.filter((c) => violaLgpd('dspd_bm.ref_pessoa_grupo', c))).toEqual([]);
+  });
+  it('A5: está em TABELAS_FORA_DA_API; o dspd_api e o dspd_api_apontamento não recebem nada nela, nem de tabela nem de coluna', () => {
+    expect(TABELAS_FORA_DA_API).toContain('dspd_bm.ref_pessoa_grupo');
+    expect(doPapelG('dspd_api')).toEqual([]);
+    expect(doPapelG('dspd_api_apontamento')).toEqual([]);
+    expect(Object.keys(COLUNAS_API_APONTAMENTO)).not.toContain('bm.ref_pessoa_grupo');
+    expect(grantsG.filter((g) => g.endsWith(' TO dspd_api') || g.endsWith(' TO dspd_api_apontamento')).join('\n')).not.toContain('ref_pessoa_grupo');
+  });
+  it('A5: o papel da aba lê só as 4 colunas (nunca a versão de critério) e coletor e dspd_ref seguem a regra de ref_ (leitura; insere e fecha a vigência), sem DELETE', () => {
+    expect(COLUNAS_API_CAPACIDADE['bm.ref_pessoa_grupo']).toEqual(['pessoa_ref', 'pessoa_ref_principal', 'vigente_de', 'vigente_ate']);
+    expect(doPapelG('dspd_api_capacidade')).toEqual([`GRANT SELECT (pessoa_ref, pessoa_ref_principal, vigente_de, vigente_ate) ON ${S.bm}.ref_pessoa_grupo TO dspd_api_capacidade`]);
+    expect(doPapelG('dspd_coletor')).toEqual([`GRANT SELECT ON ${S.bm}.ref_pessoa_grupo TO dspd_coletor`]);
+    expect(doPapelG('dspd_ref')).toEqual([`GRANT SELECT, INSERT ON ${S.bm}.ref_pessoa_grupo TO dspd_ref`, `GRANT UPDATE (vigente_ate) ON ${S.bm}.ref_pessoa_grupo TO dspd_ref`]);
+    for (const papel of ['dspd_webhook', 'dspd_automacao', 'dspd_pesquisa']) expect(doPapelG(papel), papel).toEqual([]);
+    expect(grantsG.filter((g) => g.includes('.ref_pessoa_grupo') && /DELETE|TRUNCATE/.test(g))).toEqual([]);
+    expect(grantsG.filter((g) => g.includes('incluido_por_versao_id') && g.includes('ref_pessoa_grupo') && g.endsWith(' TO dspd_api_capacidade'))).toEqual([]);
+  });
+  it('o espelho em deploy/sql cria a tabela, as duas FKs RESTRICT e os gatilhos da 0048, sem função nova nem nome de pessoa', () => {
+    const t = readFileSync(fileURLToPath(new URL(`../../deploy/sql/${NOME_G}.sql`, import.meta.url)), 'utf8');
+    expect(t).toContain('CREATE TABLE dspd_bm.ref_pessoa_grupo');
+    expect(t.match(/ON DELETE RESTRICT/g)).toHaveLength(2);
+    expect(t).toContain('EXECUTE FUNCTION dspd_core.guardar_vigencia_pessoa_setor()');
+    expect(t).not.toContain('CREATE FUNCTION');
+    expect(t).toContain(`INSERT INTO dspd_core.pgmigrations (name, run_on) VALUES ('${NOME_G}', now());`);
   });
 });

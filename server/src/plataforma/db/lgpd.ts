@@ -23,6 +23,10 @@ export const COLUNAS_PESSOA: readonly string[] = [
   'dspd_bm.cfg_pessoa_eliminada.hash_usuario',
   // Pedido 113 (K-600 L2, M2.2): chave opaca da pessoa no setor pela lista do RH (0048); tabela fora do `dspd_api`; o papel da aba lê só pessoa_ref, centro_custo e a vigência.
   'dspd_bm.ref_pessoa_setor.pessoa_ref',
+  // Pedido 123 (RHC-B1, E1.322; ADR 0020 R12-2 alterada em 2026-11-30, data-model §13.4): par de chaves opacas "estas contas são a mesma pessoa" (0063); tabela fora do `dspd_api`;
+  // o papel da aba lê só estas duas e a vigência. Nunca nome, cadastro, hash nem centro.
+  'dspd_bm.ref_pessoa_grupo.pessoa_ref',
+  'dspd_bm.ref_pessoa_grupo.pessoa_ref_principal',
 ];
 
 /** Exceções por `schema.tabela.coluna`, com justificativa. Sem curinga nem prefixo. Nova exceção exige mudar o data-model §9. */

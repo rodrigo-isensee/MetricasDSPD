@@ -57,7 +57,7 @@ describe('papel dspd_api_capacidade (R12-2)', () => {
     const selects = doPapel.filter((g) => !g.startsWith('GRANT USAGE'));
     for (const g of selects) expect(g, g).toMatch(/^GRANT SELECT \([a-z_, ]+\) ON \w+\.\w+ TO dspd_api_capacidade$/);
     expect(selects.map((g) => /ON \w+\.(\w+) TO/.exec(g)![1]).sort()).toEqual([
-      'ctl_coleta', 'dim_card', 'dim_responsavel', 'fato_apontamento', 'ref_calendario', 'ref_calendario_aplicacao', 'ref_capacidade_categoria', 'ref_feriado', 'ref_pessoa_setor', 'ref_tipo_card',
+      'ctl_coleta', 'dim_card', 'dim_responsavel', 'fato_apontamento', 'ref_calendario', 'ref_calendario_aplicacao', 'ref_capacidade_categoria', 'ref_feriado', 'ref_pessoa_grupo', 'ref_pessoa_setor', 'ref_tipo_card',
     ]);
     expect(doPapel.join('\n')).not.toMatch(/INSERT|UPDATE|DELETE|TRUNCATE|stg_|evt_|_versao|ctl_coleta_falha|cfg_/);
   });
@@ -71,7 +71,7 @@ describe('papel dspd_api_capacidade (R12-2)', () => {
       const tabela = /ON \w+\.(\w+) TO/.exec(g)![1]!;
       return /\(([^)]+)\)/.exec(g)![1]!.split(', ').map((c) => `${tabela}.${c}`).filter((id) => COLUNAS_PESSOA.some((p) => p.endsWith(`.${id}`)));
     });
-    expect(pessoa.sort()).toEqual(['dim_responsavel.pessoa_ref', 'dim_responsavel.responsavel_nome', 'fato_apontamento.pessoa_ref', 'ref_pessoa_setor.pessoa_ref']);
+    expect(pessoa.sort()).toEqual(['dim_responsavel.pessoa_ref', 'dim_responsavel.responsavel_nome', 'fato_apontamento.pessoa_ref', 'ref_pessoa_grupo.pessoa_ref', 'ref_pessoa_grupo.pessoa_ref_principal', 'ref_pessoa_setor.pessoa_ref']);
   });
   it('E1.174: ref_tipo_card.nome entra no GRANT por coluna do papel da capacidade; o dspd_api fica com o GRANT de tabela de antes, sem GRANT por coluna novo', () => {
     expect(doPapel).toContain(`GRANT SELECT (tipo_id, nome, categoria, vigente_ate) ON ${S_PADRAO.bm}.ref_tipo_card TO dspd_api_capacidade`);
@@ -120,7 +120,7 @@ describe('papel dspd_api_capacidade (R12-2)', () => {
   });
   it('o dspd_api segue sem coluna de pessoa e a lista da aba Apontamento fica como era (R12-10)', () => {
     const api = grants.filter((g) => g.endsWith(' TO dspd_api'));
-    expect(api.join('\n')).not.toMatch(/responsavel_nome|pessoa_ref|ref_pessoa_setor|ref_capacidade_categoria/);
+    expect(api.join('\n')).not.toMatch(/responsavel_nome|pessoa_ref|ref_pessoa_setor|ref_pessoa_grupo|ref_capacidade_categoria/);
     expect(Object.keys(COLUNAS_API_APONTAMENTO)).toEqual([
       'bm.fato_apontamento', 'bm.dim_card_raiz', 'bm.dim_card', 'bm.ref_dominio', 'bm.dim_responsavel', 'bm.ref_pessoa_setor', 'bm.apt_pessoa_time', 'bm.ref_apontamento_subgrupo',
       'bm.ref_apontamento_termo', 'bm.ref_apontamento_regra_tipo', 'bm.ctl_coleta', 'bm.ctl_apontamento_cobertura', 'core.ref_calendario', 'core.ref_calendario_aplicacao', 'core.ref_feriado',

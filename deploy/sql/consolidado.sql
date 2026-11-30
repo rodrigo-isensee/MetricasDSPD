@@ -1862,6 +1862,25 @@ ALTER TABLE dspd_bm.fato_apontamento ADD COLUMN type_id_alvo text NULL CHECK (ty
 
 INSERT INTO dspd_core.pgmigrations (name, run_on) VALUES ('0062_bm_fato_apontamento_tipo_alvo', now());
 
+CREATE TABLE dspd_bm.ref_pessoa_grupo (
+  pessoa_ref bigint NOT NULL, pessoa_ref_principal bigint NOT NULL, vigente_de date NOT NULL, vigente_ate date NULL,
+  incluido_por_versao_id bigint NOT NULL,
+  CONSTRAINT ck_ref_pessoa_grupo_vigencia CHECK (vigente_ate IS NULL OR vigente_ate >= vigente_de),
+  CONSTRAINT fk_ref_pessoa_grupo_pessoa FOREIGN KEY (pessoa_ref) REFERENCES dspd_bm.dim_responsavel (pessoa_ref) ON DELETE RESTRICT,
+  CONSTRAINT fk_ref_pessoa_grupo_principal FOREIGN KEY (pessoa_ref_principal) REFERENCES dspd_bm.dim_responsavel (pessoa_ref) ON DELETE RESTRICT,
+  PRIMARY KEY (pessoa_ref, vigente_de)
+);
+
+CREATE UNIQUE INDEX uq_ref_pessoa_grupo_vigente ON dspd_bm.ref_pessoa_grupo (pessoa_ref) WHERE vigente_ate IS NULL;
+
+CREATE INDEX ix_ref_pessoa_grupo_principal ON dspd_bm.ref_pessoa_grupo (pessoa_ref_principal);
+
+CREATE TRIGGER tg_ref_pessoa_grupo_vigencia BEFORE UPDATE OR DELETE ON dspd_bm.ref_pessoa_grupo FOR EACH ROW EXECUTE FUNCTION dspd_core.guardar_vigencia_pessoa_setor();
+
+CREATE TRIGGER tg_ref_pessoa_grupo_sem_truncate BEFORE TRUNCATE ON dspd_bm.ref_pessoa_grupo FOR EACH STATEMENT EXECUTE FUNCTION dspd_core.guardar_vigencia_pessoa_setor();
+
+INSERT INTO dspd_core.pgmigrations (name, run_on) VALUES ('0063_bm_ref_pessoa_grupo', now());
+
 REVOKE ALL ON SCHEMA dspd_bm FROM PUBLIC, dspd_coletor, dspd_api, dspd_ref, dspd_webhook, dspd_automacao, dspd_pesquisa, dspd_api_apontamento;
 
 REVOKE ALL ON ALL TABLES IN SCHEMA dspd_bm FROM PUBLIC, dspd_coletor, dspd_api, dspd_ref, dspd_webhook, dspd_automacao, dspd_pesquisa, dspd_api_apontamento;
@@ -1978,6 +1997,8 @@ GRANT SELECT ON dspd_bm.ref_limite_frentes TO dspd_coletor;
 
 GRANT SELECT ON dspd_bm.ref_limite_wip_fluxo TO dspd_coletor;
 
+GRANT SELECT ON dspd_bm.ref_pessoa_grupo TO dspd_coletor;
+
 GRANT SELECT ON dspd_bm.ref_pessoa_setor TO dspd_coletor;
 
 GRANT SELECT ON dspd_bm.ref_quadro TO dspd_coletor;
@@ -2068,6 +2089,8 @@ GRANT SELECT, INSERT ON dspd_bm.ref_limite_frentes TO dspd_ref;
 
 GRANT SELECT, INSERT ON dspd_bm.ref_limite_wip_fluxo TO dspd_ref;
 
+GRANT SELECT, INSERT ON dspd_bm.ref_pessoa_grupo TO dspd_ref;
+
 GRANT SELECT, INSERT ON dspd_bm.ref_pessoa_setor TO dspd_ref;
 
 GRANT SELECT, INSERT ON dspd_bm.ref_quadro TO dspd_ref;
@@ -2101,6 +2124,8 @@ GRANT UPDATE (vigente_ate) ON dspd_bm.ref_ficha_resultado TO dspd_ref;
 GRANT UPDATE (vigente_ate) ON dspd_bm.ref_limite_frentes TO dspd_ref;
 
 GRANT UPDATE (vigente_ate) ON dspd_bm.ref_limite_wip_fluxo TO dspd_ref;
+
+GRANT UPDATE (vigente_ate) ON dspd_bm.ref_pessoa_grupo TO dspd_ref;
 
 GRANT UPDATE (vigente_ate) ON dspd_bm.ref_pessoa_setor TO dspd_ref;
 
@@ -2347,6 +2372,8 @@ GRANT SELECT (card_id, tipo, equipe, objetivo_estrategico, card_pai, finalidade_
 GRANT SELECT (pessoa_ref, responsavel_nome) ON dspd_bm.dim_responsavel TO dspd_api_capacidade;
 
 GRANT SELECT (pessoa_ref, vigente_de, vigente_ate) ON dspd_bm.ref_pessoa_setor TO dspd_api_capacidade;
+
+GRANT SELECT (pessoa_ref, pessoa_ref_principal, vigente_de, vigente_ate) ON dspd_bm.ref_pessoa_grupo TO dspd_api_capacidade;
 
 GRANT SELECT (tipo_id, nome, categoria, vigente_ate) ON dspd_bm.ref_tipo_card TO dspd_api_capacidade;
 

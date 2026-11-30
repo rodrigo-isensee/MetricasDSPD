@@ -67,6 +67,8 @@ export interface ResultadoEliminacao {
   linhaDePessoa: boolean;
   /** Apontamentos do fato que ligavam horas à pessoa; passam a ficar sem vínculo (as horas permanecem no agregado do time). */
   apontamentosDesvinculados: number;
+  /** Pedido 123 (RHC-B1, A3): quantas OUTRAS contas do mesmo grupo (vínculo vigente ou fechado) a pessoa tinha. Só a contagem: nenhum id, nome nem `pessoa_ref`. */
+  contasEquivalentes: number;
 }
 
 export async function eliminarPessoa(d: DepsEliminacao, args: ArgsEliminacao): Promise<ResultadoEliminacao> {
@@ -78,8 +80,12 @@ export async function eliminarPessoa(d: DepsEliminacao, args: ArgsEliminacao): P
     const ref = pessoa.rows[0]?.pessoa_ref ?? null;
     const lista = await db.query(`SELECT 1 FROM ${S.bm}.cfg_pessoa_eliminada WHERE hash_usuario = decode($1, 'hex')`, [hash]);
     const horas = ref === null ? { rows: [{ n: '0' }] } : await db.query<{ n: string }>(`SELECT count(*) AS n FROM ${S.bm}.fato_apontamento WHERE pessoa_ref = $1`, [ref]);
+    // Pedido 123 (RHC-B1, A3): outras contas dos grupos em que esta é conta ou principal; lido antes de apagar o vínculo, informado só como contagem.
+    const contas = ref === null ? { rows: [{ n: '0' }] } : await db.query<{ n: string }>(
+      `SELECT count(DISTINCT pessoa_ref) AS n FROM ${S.bm}.ref_pessoa_grupo WHERE pessoa_ref <> $1::bigint AND pessoa_ref_principal IN (SELECT pessoa_ref_principal FROM ${S.bm}.ref_pessoa_grupo WHERE pessoa_ref = $1::bigint UNION SELECT $1::bigint)`, [ref]);
     const feito: ResultadoEliminacao = {
       confirmado: args.confirmar, jaSuprimida: lista.rows.length > 0, linhaDePessoa: ref !== null, apontamentosDesvinculados: Number(horas.rows[0]!.n),
+      contasEquivalentes: Number(contas.rows[0]!.n),
     };
     if (!args.confirmar) return feito;
     await db.query(
@@ -88,6 +94,8 @@ export async function eliminarPessoa(d: DepsEliminacao, args: ArgsEliminacao): P
     if (ref !== null) {
       // Pedido 113 (K-600 L2, M2.4): o setor da pessoa cai antes da linha de `dim_responsavel`; a FK `ON DELETE RESTRICT` recusa a ordem inversa. Única remoção permitida do gatilho da tabela (dono = migrador).
       await db.query(`DELETE FROM ${S.bm}.ref_pessoa_setor WHERE pessoa_ref = $1`, [ref]);
+      // Pedido 123 (RHC-B1, A3): o vínculo cai nas duas pontas (conta ou principal), antes de `dim_responsavel` (duas FKs `RESTRICT`); mesma transação, mesmo gatilho (dono = migrador).
+      await db.query(`DELETE FROM ${S.bm}.ref_pessoa_grupo WHERE pessoa_ref = $1 OR pessoa_ref_principal = $1`, [ref]);
       await db.query(`DELETE FROM ${S.bm}.dim_responsavel WHERE responsavel_id = $1`, [args.usuarioId]);
       await db.query(`UPDATE ${S.bm}.fato_apontamento SET pessoa_ref = NULL WHERE pessoa_ref = $1`, [ref]);
     }

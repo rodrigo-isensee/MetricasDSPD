@@ -60,6 +60,7 @@ import * as m0059 from '../migrations/0059_bm_dim_card_passagens.js';
 import * as m0060 from '../migrations/0060_ac_dim_chamado_urgencia_variante.js';
 import * as m0061 from '../migrations/0061_bm_dim_card_esforco_declarado.js';
 import * as m0062 from '../migrations/0062_bm_fato_apontamento_tipo_alvo.js';
+import * as m0063 from '../migrations/0063_bm_ref_pessoa_grupo.js';
 import type { Ddl } from '../src/plataforma/db/ddl.js';
 import type { Esquemas } from '../src/plataforma/db/esquemas.js';
 
@@ -105,6 +106,7 @@ export const MIGRACOES: Record<string, Modulo> = {
   '0060_ac_dim_chamado_urgencia_variante': m0060,
   '0061_bm_dim_card_esforco_declarado': m0061,
   '0062_bm_fato_apontamento_tipo_alvo': m0062,
+  '0063_bm_ref_pessoa_grupo': m0063,
 };
 
 export const arquivosDeMigracao = (): string[] =>
