@@ -271,7 +271,7 @@ test.describe('lacuna de valor: fluxos a 1280 px', () => {
       cartao.getByText('Base insuficiente: 4 respostas. Mínimo 5 para publicar.').first(),
     ).toBeVisible()
     const distribuicao = cartao.getByRole('region', {
-      name: /Distribuição das respostas por pergunta/,
+      name: /Como as pessoas responderam a cada pergunta/,
     })
     await expect(distribuicao.getByText('Concordo totalmente')).toHaveCount(0)
     await expect(distribuicao.getByText('%')).toHaveCount(0)

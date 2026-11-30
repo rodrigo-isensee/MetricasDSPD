@@ -42,6 +42,7 @@ export function LegendaFaixas() {
         </li>
       ))}
       <li>Os números são quantidade de respostas.</li>
+      <li>Trechos pequenos podem aparecer maiores que a proporção; vale o número.</li>
     </ul>
   )
 }
@@ -114,33 +115,43 @@ export function Distribuicao({
     <ul className="m-0 flex list-none flex-col gap-3 p-0" data-testid={`distribuicao-${codigo}`}>
       {linhas.map(({ pergunta, faixas }) => {
         const descricao = `${pergunta.texto}: ${faixas
-          .map((f) => `${f.contagem.k} ${FAIXAS_ESCALA[f.faixa - 1]}`)
+          .map((f) => `${FAIXAS_ESCALA[f.faixa - 1]} ${textoContagem(f.contagem)}`)
           .join(', ')}. Total de ${fmtInteiro(bloco.n)} respostas.`
+        const maior = faixas.reduce((m, f) => (f.contagem.k > m ? f.contagem.k : m), 0)
+        const escolhidas = maior > 0 ? faixas.filter((f) => f.contagem.k === maior) : []
         return (
           <li
             key={pergunta.codigo}
             className="grid grid-cols-1 items-center gap-1 sm:grid-cols-[minmax(0,16rem)_1fr] sm:gap-3"
           >
             <span className="text-sm">{pergunta.texto}</span>
-            <div
-              role="img"
-              aria-label={descricao}
-              className="flex h-7 overflow-hidden rounded border border-borda-controle text-xs font-semibold"
-            >
-              {faixas.map((f) => (
-                <span
-                  key={f.faixa}
-                  data-faixa={f.faixa}
-                  style={{ flexGrow: f.contagem.k, flexBasis: 0 }}
-                  className={clsx(
-                    'flex items-center justify-center border border-acento',
-                    CLASSE_FAIXA[f.faixa - 1],
-                    f.contagem.k >= 100 ? 'min-w-8' : f.contagem.k > 0 ? 'min-w-5' : 'hidden',
-                  )}
-                >
-                  {f.contagem.k}
+            <div className="flex flex-col gap-1">
+              <div
+                role="img"
+                aria-label={descricao}
+                className="flex h-7 overflow-hidden rounded border border-borda-controle text-xs font-semibold"
+              >
+                {faixas.map((f) => (
+                  <span
+                    key={f.faixa}
+                    data-faixa={f.faixa}
+                    style={{ flexGrow: f.contagem.k, flexBasis: 0 }}
+                    className={clsx(
+                      'flex items-center justify-center border border-acento',
+                      CLASSE_FAIXA[f.faixa - 1],
+                      f.contagem.k >= 100 ? 'min-w-8' : f.contagem.k > 0 ? 'min-w-5' : 'hidden',
+                    )}
+                  >
+                    {f.faixa} · {f.contagem.k}
+                  </span>
+                ))}
+              </div>
+              {escolhidas.length > 0 && (
+                <span className="text-xs text-texto-2" data-testid="faixa-mais-escolhida">
+                  Faixa mais escolhida: {escolhidas.map((f) => nomeDaFaixa(f.faixa)).join(', ')} (
+                  {fmtInteiro(maior)} de {fmtInteiro(bloco.n)})
                 </span>
-              ))}
+              )}
             </div>
           </li>
         )

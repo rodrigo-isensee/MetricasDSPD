@@ -166,11 +166,18 @@ describe('CartaoPV1: publicado (n = 24, com percentual)', () => {
     const barras = within(within(el).getByTestId('distribuicao-consolidado')).getAllByRole('img')
     expect(barras).toHaveLength(5)
     expect(barras[0]).toHaveAccessibleName(
-      'Resolve o que a minha área precisa: 0 Discordo totalmente, 1 Discordo, 1 Neutro, 11 Concordo, 11 Concordo totalmente. Total de 24 respostas.',
+      `Resolve o que a minha área precisa: Discordo totalmente ${textoContagem(taxa(0, 24))}, Discordo ${textoContagem(taxa(1, 24))}, Neutro ${textoContagem(taxa(1, 24))}, Concordo ${textoContagem(taxa(11, 24))}, Concordo totalmente ${textoContagem(taxa(11, 24))}. Total de 24 respostas.`,
     )
+    expect(barras[0]?.getAttribute('aria-label')).toMatch(/Concordo 11 de 24 \(\d/)
     // faixa com 0 respostas não ocupa espaço; as demais trazem o número.
     const faixas = barras[0]?.querySelectorAll('[data-faixa]') ?? []
-    expect([...faixas].map((f) => f.textContent)).toEqual(['0', '1', '1', '11', '11'])
+    expect([...faixas].map((f) => f.textContent)).toEqual([
+      '1 · 0',
+      '2 · 1',
+      '3 · 1',
+      '4 · 11',
+      '5 · 11',
+    ])
     // contraste não textual (1.4.11): cada trecho e cada amostra da legenda têm borda do token `acento`.
     for (const f of faixas) expect(f).toHaveClass('border', 'border-acento')
     expect(legenda.querySelectorAll('span.border-acento')).toHaveLength(5)
@@ -435,6 +442,38 @@ describe('CartaoPV1: tendência e versão do questionário', () => {
   it('a tendência diz que mostra só o lado que concorda (L-4)', async () => {
     const { el } = await cartao(resultado())
     expect(within(el).getByTestId('tendencia-PV1')).toHaveTextContent('Só o lado que concorda')
+  })
+
+  it('título sem "consolidado", com N respostas, legenda do trecho pequeno e faixa mais escolhida (CA-L11c-3 a 6)', async () => {
+    const { el } = await cartao(resultado())
+    const h = within(el).getByRole('heading', {
+      name: /Como as pessoas responderam a cada pergunta \(todas as áreas juntas\)/,
+    })
+    expect(h.textContent).not.toMatch(/consolidado/i)
+    expect(within(h).getByTestId('n-consolidado')).toHaveTextContent('24 respostas')
+    expect(within(el).getAllByTestId('legenda-faixas')[0]).toHaveTextContent(
+      'Trechos pequenos podem aparecer maiores que a proporção; vale o número.',
+    )
+    const linhas = within(within(el).getByTestId('distribuicao-consolidado')).getAllByTestId(
+      'faixa-mais-escolhida',
+    )
+    expect(linhas).toHaveLength(5)
+    // empate entre as faixas 4 e 5: as duas aparecem; nenhuma soma de faixas.
+    expect(linhas[0]).toHaveTextContent(
+      'Faixa mais escolhida: 4 Concordo, 5 Concordo totalmente (11 de 24)',
+    )
+  })
+
+  it('faixa mais escolhida sem empate; abaixo de 20 o aria-label traz só "k de n"', async () => {
+    const { el } = await cartao(resultado({ consolidado: publicado(9) }))
+    const barra = within(within(el).getByTestId('distribuicao-consolidado')).getAllByRole('img')[0]
+    expect(barra?.getAttribute('aria-label')).not.toMatch(/%/)
+    expect(barra?.getAttribute('aria-label')).toMatch(/Concordo 4 de 9,/)
+    expect(
+      within(within(el).getByTestId('distribuicao-consolidado')).getAllByTestId(
+        'faixa-mais-escolhida',
+      )[0],
+    ).toHaveTextContent('Faixa mais escolhida: 4 Concordo (4 de 9)')
   })
 
   it('a distribuição usa uma rampa de um só matiz, sem vermelho (L-6), e abre espaço a 3 dígitos (L-5)', async () => {
