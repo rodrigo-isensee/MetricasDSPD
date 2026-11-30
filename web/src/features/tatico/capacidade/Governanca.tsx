@@ -5,6 +5,42 @@ import { GOVERNANCA as T, ROTULO_CATEGORIA } from './textos'
 
 const horas = (segundos: number | null) => (segundos === null ? T.traco : fmtHoras(segundos))
 
+type Prova = NonNullable<NonNullable<InvestimentoCapacidade['governanca']>['provaReal']>
+
+/** Prova real (GV-F2): só comparação, fora de qualquer soma; a marca "menos de 100 h" é texto. Sem `provaReal`, nada aparece. */
+function ProvaReal({ prova }: { prova: Prova }) {
+  const P = T.prova
+  return (
+    <section className="flex flex-col gap-2" data-testid="prova-real" aria-label={P.rotulo}>
+      <h3 className="text-sm font-semibold">{P.rotulo}</h3>
+      <table className="w-full text-sm" aria-label={P.tabela}>
+        <thead>
+          <tr>
+            {P.colunas.map((h) => (
+              <th key={h} scope="col" className="text-left font-semibold">
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {prova.projetos.map((p) => (
+            <tr key={p.cardId} data-testid="linha-prova-real">
+              <th scope="row" className="text-left font-normal">
+                {p.titulo ?? P.projeto(p.cardId)}
+              </th>
+              <td>{fmtHoras(p.segundosMes)}</td>
+              <td>{fmtHoras(p.segundosAcumulados)}</td>
+              <td>{p.abaixoDoLimite ? P.abaixo : P.naoAbaixo}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="text-sm text-texto-2">{P.nota}</p>
+    </section>
+  )
+}
+
 /** Bloco Governança × finalidade: valores prontos do DTO; a coluna do Unidesk nunca mostra número; Sustentação vem do Acelerato. */
 export function Governanca({ governanca }: { governanca: InvestimentoCapacidade['governanca'] }) {
   return (
@@ -45,6 +81,7 @@ export function Governanca({ governanca }: { governanca: InvestimentoCapacidade[
                 </tr>
               </tbody>
             </table>
+            {governanca.provaReal && <ProvaReal prova={governanca.provaReal} />}
             {governanca.semProjetoSegundos > 0 && (
               <p className="text-sm text-texto-2" data-testid="governanca-sem-projeto">
                 {T.semProjeto(fmtHoras(governanca.semProjetoSegundos))}

@@ -20,7 +20,8 @@ describe('119 GV-F: Governança × finalidade (E1.257)', () => {
 
   it('mostra traço onde o dado é nulo e tem cabeçalhos de coluna e de linha', () => {
     render(<Governanca governanca={gov()} />)
-    expect(screen.getAllByRole('columnheader')).toHaveLength(5)
+    const tabela = screen.getAllByRole('table')[0]!
+    expect(within(tabela).getAllByRole('columnheader')).toHaveLength(5)
     expect(screen.getAllByText('—').length).toBeGreaterThan(0)
     expect(screen.getAllByRole('rowheader').length).toBeGreaterThan(1)
   })
@@ -33,6 +34,54 @@ describe('119 GV-F: Governança × finalidade (E1.257)', () => {
     )
     rerender(<Governanca governanca={{ ...g, semProjetoSegundos: 0 }} />)
     expect(screen.queryByTestId('governanca-sem-projeto')).toBeNull()
+  })
+
+  it('GV-F2 (E1.351): a prova real aparece rotulada, com título, marca em texto e fora do Total', () => {
+    const g = gov()!
+    render(
+      <Governanca
+        governanca={{
+          ...g,
+          provaReal: {
+            limiteSegundos: 360000,
+            projetos: [
+              {
+                cardId: '1001',
+                titulo: 'Projeto Aurora',
+                segundosMes: 7200,
+                segundosAcumulados: 288000,
+                abaixoDoLimite: true,
+              },
+              {
+                cardId: '1002',
+                segundosMes: 3600,
+                segundosAcumulados: 360000,
+                abaixoDoLimite: false,
+              },
+            ],
+          },
+        }}
+      />,
+    )
+    const prova = screen.getByTestId('prova-real')
+    expect(within(prova).getByText('Prova, só comparação')).toBeInTheDocument()
+    const linhas = within(prova).getAllByTestId('linha-prova-real')
+    expect(linhas).toHaveLength(2)
+    expect(
+      within(linhas[0]!).getByRole('rowheader', { name: 'Projeto Aurora' }),
+    ).toBeInTheDocument()
+    expect(linhas[0]).toHaveTextContent('menos de 100 h')
+    expect(linhas[1]).toHaveTextContent('Projeto 1002')
+    expect(linhas[1]).not.toHaveTextContent('menos de 100 h')
+    for (const l of screen.getAllByTestId('linha-governanca')) {
+      expect(l).not.toHaveTextContent('menos de 100 h')
+    }
+  })
+
+  it('GV-F2: sem provaReal, nenhuma prova aparece', () => {
+    const { provaReal: _fora, ...semProva } = gov()!
+    render(<Governanca governanca={semProva} />)
+    expect(screen.queryByTestId('prova-real')).toBeNull()
   })
 
   it('sem governanca, o bloco mostra sem dado ainda e nenhuma tabela', () => {

@@ -276,6 +276,16 @@ export const GOVERNANCA = {
   traco: '—',
   sustentacao: { categoria: 'Sustentação', valor: 'vem do Acelerato' },
   semProjeto: (horas: string) => `${horas} sem projeto no quadro 35`,
+  /** GV-F2: prova real (G11b = 1a, P-GV-T). Fora do Total e de qualquer conta; a marca é texto, não só cor. */
+  prova: {
+    rotulo: 'Prova, só comparação',
+    tabela: 'Prova real: horas apontadas por projeto do quadro 35, só para comparação',
+    nota: 'Não entra no Total nem em nenhuma outra conta. O acumulado é o do projeto inteiro, em todo o histórico até o fim do mês.',
+    colunas: ['Projeto', 'Horas no mês', 'Horas acumuladas', 'Situação'],
+    projeto: (cardId: string) => `Projeto ${cardId}`,
+    abaixo: 'menos de 100 h',
+    naoAbaixo: '100 h ou mais',
+  },
 } as const
 
 /** F5b: botões de CSV da aba. Só aparecem com dados; o arquivo 2 tem nome de pessoa, por isso o aviso. */
