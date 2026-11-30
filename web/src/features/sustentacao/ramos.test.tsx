@@ -40,7 +40,9 @@ describe('S1: tempo por prioridade', () => {
     expect(within(el).getByTestId('s1-excecoes')).toHaveTextContent(
       /^1 chamado registrado depois do atendimento ficou de fora do cálculo/,
     )
-    expect(within(el).getAllByText('Tempo típico acima do alvo').length).toBeGreaterThan(0)
+    expect(within(el).getAllByText('Tempo típico acima do prazo combinado').length).toBeGreaterThan(
+      0,
+    )
   })
 })
 
@@ -72,7 +74,7 @@ describe('S1: dia útil da Sustentação (D3b)', () => {
     })
     const el = await pronto('S1')
     expect(within(el).getByTestId('s1-dia-util')).toHaveTextContent(
-      'Dia útil da Sustentação: 8,8 h.',
+      'Dia útil da Sustentação: 8,8 horas.',
     )
     expect(el.textContent).toContain('0,45 dia útil')
     expect(el.textContent).toContain('10 dias úteis')

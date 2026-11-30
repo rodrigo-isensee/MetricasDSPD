@@ -11,6 +11,7 @@ import {
 import type { FiltrosSustentacao, ResultadoS1 } from '@metricas-dspd/contratos'
 import { entradaDoCatalogo } from '@/content/catalogo-metricas'
 import { fmtInteiro, fmtNumero, fmtPct, plural } from '@/lib/formatar'
+import { rotuloDoNivel } from '@/content/termos-base'
 import { fmtPrazoNaUnidade } from '../formatar'
 import { NOTAS_SUSTENTACAO } from '../notas'
 import { TextoInsuficiente } from './comuns'
@@ -76,15 +77,15 @@ function Bloco({
         </h4>
         <Barras
           orientacao="horizontal"
-          descricao={`${medida.titulo}: tempo como proporção do alvo de cada prioridade`}
-          unidade={emVezes ? 'vezes o alvo' : '% do alvo'}
+          descricao={`${medida.titulo}: tempo como proporção do prazo combinado de cada prioridade`}
+          unidade={emVezes ? 'vezes o prazo combinado' : '% do prazo combinado'}
           formatar={(v) => (emVezes ? `${fmtNumero(v, v < 10 ? 1 : 0)}×` : fmtPct(v, 0))}
           larguraRotulos={170}
           altura={230}
           categorias={linhas.map((l) => {
             const c = l[medida.chave]
             return {
-              rotulo: `${l.prioridade} · alvo ${prazo(c, c.alvoHoras, horasPorDiaUtil)}`,
+              rotulo: `${l.prioridade} · prazo ${prazo(c, c.alvoHoras, horasPorDiaUtil)}`,
               valores: {
                 p50: c.razaoMediana === null ? null : c.razaoMediana * escala,
                 p85: c.razaoP85 === null ? null : c.razaoP85 * escala,
@@ -92,10 +93,12 @@ function Bloco({
             }
           })}
           series={[
-            { chave: 'p50', rotulo: 'Tempo típico' },
-            { chave: 'p85', rotulo: 'P85' },
+            { chave: 'p50', rotulo: rotuloDoNivel('p50'), cor: 1, padrao: 'liso' },
+            { chave: 'p85', rotulo: rotuloDoNivel('p85'), cor: 2, padrao: 'liso' },
           ]}
-          referencias={[{ valor: escala, rotulo: emVezes ? 'Alvo (1×)' : 'Alvo (100%)' }]}
+          referencias={[
+            { valor: escala, rotulo: emVezes ? 'Prazo combinado (1×)' : 'Prazo combinado (100%)' },
+          ]}
         />
         {modo === 'grafico' && (
           <ul className="mt-1 text-sm">
@@ -114,24 +117,36 @@ function Bloco({
           </ul>
         )}
         <p className="mt-2 text-sm text-texto-2" data-testid={`s1-unidade-${k.toLowerCase()}`}>
-          Cada prioridade usa a unidade do seu alvo.
+          Cada prioridade usa a unidade do seu prazo combinado.
         </p>
         <div className="mt-2">
           <TabelaDados
             codigo={`S1-${k}-detalhe`}
-            legenda={`${medida.titulo}: alvo, tempo típico, P85, P95 e média por prioridade (a média nunca aparece sozinha)`}
+            legenda={`${medida.titulo}: prazo combinado, ${rotuloDoNivel('p50')}, ${rotuloDoNivel('p85')}, ${rotuloDoNivel('p95')} e média por prioridade (a média nunca aparece sozinha)`}
             colunas={[
               { chave: 'p', titulo: 'Prioridade', ordenar: 'texto' },
-              { chave: 'alvo', titulo: 'Alvo', alinhar: 'direita', ordenar: 'numero' },
+              { chave: 'alvo', titulo: 'Prazo combinado', alinhar: 'direita', ordenar: 'numero' },
               {
                 chave: 'p50',
-                titulo: 'Tempo típico',
+                titulo: rotuloDoNivel('p50'),
                 termo: 'p50',
                 alinhar: 'direita',
                 ordenar: 'numero',
               },
-              { chave: 'p85', titulo: 'P85', termo: 'p85', alinhar: 'direita', ordenar: 'numero' },
-              { chave: 'p95', titulo: 'P95', termo: 'p95', alinhar: 'direita', ordenar: 'numero' },
+              {
+                chave: 'p85',
+                titulo: rotuloDoNivel('p85'),
+                termo: 'p85',
+                alinhar: 'direita',
+                ordenar: 'numero',
+              },
+              {
+                chave: 'p95',
+                titulo: rotuloDoNivel('p95'),
+                termo: 'p95',
+                alinhar: 'direita',
+                ordenar: 'numero',
+              },
               {
                 chave: 'media',
                 titulo: 'Média (referência)',
@@ -173,7 +188,11 @@ function StatusDaLinha({ c }: { c: Classe }) {
       {status && (
         <StatusMeta
           status={status}
-          texto={status === 'dentro' ? 'Tempo típico dentro do alvo' : 'Tempo típico acima do alvo'}
+          texto={
+            status === 'dentro'
+              ? 'Tempo típico dentro do prazo combinado'
+              : 'Tempo típico acima do prazo combinado'
+          }
         />
       )}
       {pequena && <SeloAmostraPequena n={c.estatistica.n} unidade="chamado" />}
@@ -205,7 +224,7 @@ export function CartaoS1({ filtros }: { filtros: FiltrosSustentacao }) {
   const leitura =
     d &&
     (primeira && e?.status === 'ok'
-      ? `${primeira.prioridade}: 50 de cada 100 chamados restauram em até ${prazo(primeira.restauracao, e.valor.p50, d.horasPorDiaUtil)} (alvo: ${prazo(primeira.restauracao, primeira.restauracao.alvoHoras, d.horasPorDiaUtil)}); 85 de cada 100, em até ${prazo(primeira.restauracao, e.valor.p85, d.horasPorDiaUtil)}.`
+      ? `${primeira.prioridade}: 50 de cada 100 chamados restauram em até ${prazo(primeira.restauracao, e.valor.p50, d.horasPorDiaUtil)} (prazo combinado: ${prazo(primeira.restauracao, primeira.restauracao.alvoHoras, d.horasPorDiaUtil)}); 85 de cada 100, em até ${prazo(primeira.restauracao, e.valor.p85, d.horasPorDiaUtil)}.`
       : d.prioridades.some(
             (l) =>
               l.restauracao.estatistica.status === 'insuficiente' &&
@@ -257,7 +276,7 @@ export function CartaoS1({ filtros }: { filtros: FiltrosSustentacao }) {
           </p>
           {notaForaDaMatriz(d.foraDaMatriz)}
           <p className="text-sm text-texto-2" data-testid="s1-dia-util">
-            Dia útil da Sustentação: {fmtNumero(d.horasPorDiaUtil, 2)} h.
+            Dia útil da Sustentação: {fmtNumero(d.horasPorDiaUtil, 2)} horas.
           </p>
           {MEDIDAS.map((medida) => (
             <Bloco

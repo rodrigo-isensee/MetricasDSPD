@@ -249,7 +249,7 @@ describe('painel Sustentação', () => {
     )
     const tabela = within(mttr).getByTestId('tabela-S1-MTTR-detalhe')
     expect(within(tabela).getByRole('row', { name: /^P2/ })).toHaveTextContent(
-      'Tempo típico dentro do alvo',
+      'Tempo típico dentro do prazo combinado',
     )
     expect(within(tabela).getByRole('row', { name: /^P4/ })).toHaveTextContent(/dias? úteis/)
     expect(within(tabela).getByRole('row', { name: /^P1/ })).toHaveTextContent('Amostra pequena')
@@ -257,7 +257,20 @@ describe('painel Sustentação', () => {
     expect(
       within(tabela).getByRole('columnheader', { name: 'Média (referência)' }),
     ).toBeInTheDocument()
-    expect(within(tabela).getByRole('columnheader', { name: 'Tempo típico' })).toBeInTheDocument()
+    expect(
+      within(tabela).getByRole('columnheader', { name: 'Tempo típico (P50)' }),
+    ).toBeInTheDocument()
+    // L10d (CA-L10-12/13): nomes da régua, "prazo combinado" no lugar de "alvo", dia útil em horas
+    for (const nome of ['Prazo combinado', 'Prazo seguro (P85)', 'Limite do normal (P95)'])
+      expect(within(tabela).getByRole('columnheader', { name: nome })).toBeInTheDocument()
+    expect(within(mttr).getAllByText('Tempo típico (P50)').length).toBeGreaterThan(0)
+    expect(within(mttr).getAllByText('Prazo seguro (P85)').length).toBeGreaterThan(0)
+    expect(within(el).getByTestId('s1-dia-util')).toHaveTextContent(/\d(,\d+)? horas\./)
+    expect(within(mttr).queryByText(/\balvo\b/i)).toBeNull()
+    // A1 do review: o Como ler do S1 também não fala em alvo
+    await userEvent.click(within(el).getByRole('button', { name: 'Como ler e como é calculado' }))
+    expect(el.textContent).toContain('prazo combinado da sua prioridade')
+    expect(el.textContent).not.toMatch(/\balvo\b/i)
   })
 
   it('S2: primeiro atendimento e restauração separados, com "k de n" e status por célula', async () => {
@@ -564,7 +577,7 @@ describe('K-709: S1 com valor medido em unidade legível e eixo sem milhares de 
     expect(linhaP2).toHaveTextContent('14.400 min corridos')
     expect(linhaP2).not.toHaveTextContent(/\d (h|dias?) /)
     expect(within(mtta).getByTestId('s1-unidade-mtta')).toHaveTextContent(
-      'Cada prioridade usa a unidade do seu alvo.',
+      'Cada prioridade usa a unidade do seu prazo combinado.',
     )
     expect(mtta).not.toHaveTextContent(/\d\.\d{3}%/)
   })
@@ -604,14 +617,14 @@ describe('K-709: fronteira de 1.000% e eixo em vezes o alvo', () => {
 
   it('999% do alvo (9,99 vezes) ainda fica no eixo em percentual', async () => {
     const mtta = await eixo(9.99)
-    expect(mtta).toHaveTextContent('Alvo (100%)')
-    expect(mtta).not.toHaveTextContent('Alvo (1×)')
+    expect(mtta).toHaveTextContent('Prazo combinado (100%)')
+    expect(mtta).not.toHaveTextContent('Prazo combinado (1×)')
   })
 
   it('1.000% do alvo (10 vezes) passa ao eixo em vezes o alvo, com a referência em 1×', async () => {
     const mtta = await eixo(10)
-    expect(mtta).toHaveTextContent('Alvo (1×)')
-    expect(mtta).not.toHaveTextContent('Alvo (100%)')
+    expect(mtta).toHaveTextContent('Prazo combinado (1×)')
+    expect(mtta).not.toHaveTextContent('Prazo combinado (100%)')
   })
 })
 

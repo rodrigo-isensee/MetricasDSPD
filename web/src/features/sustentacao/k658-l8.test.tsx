@@ -104,9 +104,13 @@ const temSelo = (t: string) => t.includes('Amostra pequena')
 
 describe('K-658 L8: S1 de 1 a 19 chamados', () => {
   it('(a) com valor e irmão do servidor: mostra os tempos, o veredito e o selo com o n', async () => {
-    const linha = await linhaS1(5, 'valor', (t) => t.includes('dentro do alvo') && temSelo(t))
+    const linha = await linhaS1(
+      5,
+      'valor',
+      (t) => t.includes('dentro do prazo combinado') && temSelo(t),
+    )
     expect(linha).not.toHaveTextContent('—')
-    expect(linha).toHaveTextContent('Tempo típico dentro do alvo')
+    expect(linha).toHaveTextContent('Tempo típico dentro do prazo combinado')
     expect(within(linha).getByTestId('selo-amostra-pequena')).toHaveTextContent(
       'Amostra pequena: 5 chamados',
     )
@@ -115,7 +119,11 @@ describe('K-658 L8: S1 de 1 a 19 chamados', () => {
   })
 
   it('(b) sem o valor do servidor: só o aviso, sem número nem selo de valor', async () => {
-    const linha = await linhaS1(5, 'sem-valor', (t) => temSelo(t) && !t.includes('dentro do alvo'))
+    const linha = await linhaS1(
+      5,
+      'sem-valor',
+      (t) => temSelo(t) && !t.includes('dentro do prazo combinado'),
+    )
     expect(within(linha).queryByTestId('selo-amostra-pequena')).toBeNull()
     expect(linha).toHaveTextContent('Amostra pequena: 5 chamados')
     expect(linha.textContent.match(/—/g)).toHaveLength(4)
@@ -125,10 +133,14 @@ describe('K-658 L8: S1 de 1 a 19 chamados', () => {
   })
 
   it('(c) com 20 ou mais: sem aviso', async () => {
-    const linha = await linhaS1(25, 'valor', (t) => t.includes('dentro do alvo') && !temSelo(t))
+    const linha = await linhaS1(
+      25,
+      'valor',
+      (t) => t.includes('dentro do prazo combinado') && !temSelo(t),
+    )
     expect(within(linha).queryByTestId('selo-amostra-pequena')).toBeNull()
     expect(linha).not.toHaveTextContent('Amostra pequena')
-    expect(linha).toHaveTextContent('Tempo típico dentro do alvo')
+    expect(linha).toHaveTextContent('Tempo típico dentro do prazo combinado')
   })
 
   it('(d) com 1 chamado o selo e a base ficam no singular', async () => {
@@ -145,8 +157,8 @@ describe('K-658 L8: S1 de 1 a 19 chamados', () => {
       'Amostra pequena: 5 chamados',
     )
     expect(linha.textContent.match(/Amostra pequena/g)).toHaveLength(1)
-    expect(linha).not.toHaveTextContent('dentro do alvo')
-    expect(linha).not.toHaveTextContent('acima do alvo')
+    expect(linha).not.toHaveTextContent('dentro do prazo combinado')
+    expect(linha).not.toHaveTextContent('acima do prazo combinado')
     expect(linha).not.toHaveTextContent('—')
   })
 
