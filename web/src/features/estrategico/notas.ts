@@ -19,7 +19,7 @@ const NOTAS_ESTRATEGICO_BASE = {
     comoSeCalcula:
       'Conta as demandas entregues no trimestre e as agrupa pelo objetivo estratégico do projeto de origem. Só entra a evolução (Melhoria, Iniciativa e Dívida técnica); manutenção e obrigação legal ficam fora desta conta. Percentual = entregas ligadas a objetivo ÷ entregas de evolução. A barra de cada trimestre é a divisão por objetivo; "Fora de objetivo" é o que não está ligado a nenhum.',
     comoLer:
-      'É o teste de coerência entre o que a empresa diz que prioriza e o que de fato foi entregue. "Fora de objetivo" é o que precisa de explicação. Manutenção e obrigação legal são legítimas e não precisam ser forçadas dentro de um objetivo.',
+      'É o teste de coerência entre o que a empresa diz que prioriza e o que de fato foi entregue. "Fora de objetivo" é o que precisa de explicação. Manutenção e obrigação legal são legítimas e não precisam ser forçadas dentro de um objetivo. Trimestre com poucas entregas mostra os percentuais com o aviso de amostra pequena e a quantidade de itens: use com cuidado.',
     meta: '≥ 60% da evolução vinculada a objetivos declarados.',
     cuidados:
       'Manutenção e obrigação legal são categorias legítimas; forçar tudo em um objetivo gera classificação decorativa.',
