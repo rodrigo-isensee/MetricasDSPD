@@ -4,13 +4,13 @@ import {
 } from '@metricas-dspd/contratos';
 import { calcularCapacidadeAC, indicadoresPlacarAC } from '@metricas-dspd/metricas/acelerato';
 import {
-  calcularCapacidadeTatico, calcularCruzamentos, calcularCusto, calcularGovernanca, calcularGrupos, calcularIndicadoresCategoria, calcularInvestimento, calcularPlacar, calcularRetrabalho, calcularSerieCapacidade,
+  calcularCapacidadeTatico, calcularCruzamentos, calcularCusto, calcularGovernanca, calcularGrupos, calcularProvaReal, calcularIndicadoresCategoria, calcularInvestimento, calcularPlacar, calcularRetrabalho, calcularSerieCapacidade,
   entregasDoMes, indicadoresParaPlacar, itensEntregues, mesAnterior,
   type CategoriaDeCard, type DimCard, type ExtrasDoPlacar, type IndicadorDoCruzamento, type IndicadorEntrada, type IndicadorPlacar, type IndicadoresCategoria, type LinhaInvestimento,
-  type ResultadoCapacidadeTatico, type ResultadoGovernanca, type ResultadoCruzamento, type ResultadoCusto, type ResultadoGrupos, type RetrabalhoRecorte,
+  type ResultadoCapacidadeTatico, type ResultadoGovernanca, type ResultadoProvaReal, type ResultadoCruzamento, type ResultadoCusto, type ResultadoGrupos, type RetrabalhoRecorte,
 } from '@metricas-dspd/metricas/businessmap';
 import {
-  CALENDARIO_PADRAO, criarCalendario, dataIso, isoDeDia, isoLocal, ordenarNeutro, PARAMETROS_CAPACIDADE_APONTAMENTO, PARAMETROS_COBERTURA_APONTAMENTO, PARAMETROS_PLACAR_V1, PARAMETROS_PLACAR_V2, seloFrescor, slug, VALOR_HORA_PADRAO_REAIS, VERSAO_CRITERIO_CAPACIDADE_CUSTO, VERSOES_DA_CAPACIDADE,
+  CALENDARIO_PADRAO, criarCalendario, dataIso, isoDeDia, isoLocal, LIMITE_PROVA_REAL_SEGUNDOS, ordenarNeutro, PARAMETROS_CAPACIDADE_APONTAMENTO, PARAMETROS_COBERTURA_APONTAMENTO, PARAMETROS_PLACAR_V1, PARAMETROS_PLACAR_V2, seloFrescor, slug, VALOR_HORA_PADRAO_REAIS, VERSAO_CRITERIO_CAPACIDADE_CUSTO, VERSOES_DA_CAPACIDADE,
 } from '@metricas-dspd/metricas/core';
 import { AppError } from '../../plataforma/erros.js';
 import type { Esquemas } from '../../plataforma/db/esquemas.js';
@@ -19,7 +19,7 @@ import { CATEGORIAS, CATEGORIA_NAO_CLASSIFICADO, carregarRegrasCategoria, classi
 import type { ContextosDaCapacidade } from '../metricas/index.js';
 import { lerCalendarioVigente } from '../referencia/index.js';
 import {
-  lerDiasDasPessoas, lerHorasDaGovernanca, lerHorasDasEntregas, lerHorasPorMes, lerLinhasParaRetrabalho, lerNomes, lerNomesDeEquipe, lerPessoasDaLista, lerUltimasColetas, lerVigenciasRh,
+  lerDiasDasPessoas, lerHorasDaGovernanca, lerHorasDasEntregas, lerHorasPorMes, lerLinhasParaRetrabalho, lerNomes, lerNomesDeEquipe, lerPessoasDaLista, lerProvaReal, lerUltimasColetas, lerVigenciasRh,
   type ColetaLida, type LinhaHoraBruta,
 } from './repositorio.js';
 import type { ConsultaCapacidade } from './schemas.js';
@@ -211,7 +211,15 @@ const gruposDoMes = (g: ResultadoGrupos, mes: string): ResultadoGrupos['grupos']
   return ponto.grupos;
 };
 
-const semHoras = (r: ReturnType<typeof calcularInvestimento>, g: ResultadoGrupos, governanca: ResultadoGovernanca): RespostaCapacidade['businessmap']['investimento'] => ({
+/** Prova real no contrato: `cardId` em texto (A2 da GV-0b) e o título só quando existe, cortado ao máximo do rótulo; a ordem (neutra, por id) e o limite são da biblioteca. */
+const provaRealDoContrato = (r: ResultadoProvaReal): NonNullable<NonNullable<RespostaCapacidade['businessmap']['investimento']['governanca']>['provaReal']> => ({
+  limiteSegundos: r.limiteSegundos,
+  projetos: r.projetos.map((p) => ({
+    cardId: String(p.cardId), ...(p.titulo === undefined ? {} : { titulo: cortar(p.titulo) }), segundosMes: p.segundosMes, segundosAcumulados: p.segundosAcumulados, abaixoDoLimite: p.abaixoDoLimite,
+  })),
+});
+
+const semHoras = (r: ReturnType<typeof calcularInvestimento>, g: ResultadoGrupos, governanca: ResultadoGovernanca, provaReal: ResultadoProvaReal): RespostaCapacidade['businessmap']['investimento'] => ({
   ...r,
   total: { segundos: r.total.segundos, apontamentos: r.total.apontamentos },
   categorias: r.categorias.map((c) => ({
@@ -220,7 +228,7 @@ const semHoras = (r: ReturnType<typeof calcularInvestimento>, g: ResultadoGrupos
   })),
   grupos: g.grupos,
   // o contrato exige que toda linha tenha a mesma categoria na distribuição; categoria sem regra (e sem hora) não está lá e a linha dela seria de 0 s: fica de fora, sem mexer em nenhum total
-  governanca: { ...governanca, linhas: governanca.linhas.filter((l) => r.categorias.some((c) => c.categoria === l.categoria)).map((l) => ({ ...l, categoria: categoriaDoContrato(l.categoria) })) },
+  governanca: { ...governanca, linhas: governanca.linhas.filter((l) => r.categorias.some((c) => c.categoria === l.categoria)).map((l) => ({ ...l, categoria: categoriaDoContrato(l.categoria) })), provaReal: provaRealDoContrato(provaReal) },
   serie: r.serie.map((p) => ({
     mes: p.mes, parcial: p.parcial, segundos: p.segundos, apontamentos: p.apontamentos, amostraPequena: p.amostraPequena,
     grupos: gruposDoMes(g, p.mes),
@@ -303,6 +311,11 @@ export async function montarCapacidade(d: DepsMontagem, c: ConsultaCapacidade): 
   // B-GOV2: Governança do mês escolhido, mesma equipe e mesma classificação das horas; a conta é toda da biblioteca (GV-B1), sem conta própria na rota
   const horasDoMes = await lerHorasDaGovernanca(db, S, `${mes}-01`, fimMes, equipes);
   const governanca = calcularGovernanca(classificarLinhas(horasDoMes, regras).map((l, k) => ({ categoria: l.categoria, segundos: l.segundos, iniciativaCardId: horasDoMes[k]!.iniciativaCardId })));
+  // GV-B3b (P-GV-E e P-GV-T): prova real, só comparação; projetos com hora da equipe no mês, acumulado do projeto inteiro. Fora do `total` e do `projetoPpm`; id numérico só para a ordem neutra
+  const provaReal = calcularProvaReal(
+    (await lerProvaReal(db, S, fimMes, equipes)).map((l) => ({ cardId: Number(l.cardId), ...(l.titulo === null || l.titulo.trim() === '' ? {} : { titulo: l.titulo }), segundosMes: l.segundosMes, segundosAcumulados: l.segundosAcumulados })),
+    LIMITE_PROVA_REAL_SEGUNDOS,
+  );
 
   // capacidade por pessoa (L2, decisão H): lista do RH com vigência no período, ligada à equipe (ou toda a lista, sem equipe), mesmo sem hora (zero); as horas da pessoa são todas as dela
   const calRef = await lerCalendarioVigente(db, S, 'businessmap', 'apontamento');
@@ -372,7 +385,7 @@ export async function montarCapacidade(d: DepsMontagem, c: ConsultaCapacidade): 
     criterios,
     businessmap: {
       frescor: { selo: seloFrescor(ultimaOk === null ? null : eventoDe(ultimaOk), ultima === null ? null : eventoDe(ultima), agora.getTime()), ultimaColetaOk: fimOk === null ? null : isoLocal(fimOk) },
-      investimento: semHoras(investimento, grupos, governanca),
+      investimento: semHoras(investimento, grupos, governanca, provaReal),
       placar: { mes: placar.mes, mesesBase: placar.mesesBase, baseIncompleta: placar.baseIncompleta, linhas: placar.linhas.map((l) => ({ categoria: categoriaDoContrato(l.categoria), pct: l.pct, variacaoPp: l.variacaoPp, movimento: l.movimento, indicadores: l.indicadores.filter(soBusinessMap) })) },
       indicadores: indicadoresDoContrato(indAtual),
       capacidade: {

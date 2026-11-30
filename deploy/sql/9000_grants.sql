@@ -482,7 +482,7 @@ GRANT USAGE ON SCHEMA dspd_bm, dspd_core TO dspd_api_capacidade;
 
 GRANT SELECT (card_id, parent_card_id, subtask_id, iniciativa_card_id, data_apontamento, segundos, pessoa_ref, type_id, type_id_alvo, excluido_em) ON dspd_bm.fato_apontamento TO dspd_api_capacidade;
 
-GRANT SELECT (card_id, tipo, equipe, objetivo_estrategico, card_pai, finalidade_principal, esforco_declarado) ON dspd_bm.dim_card TO dspd_api_capacidade;
+GRANT SELECT (card_id, tipo, equipe, objetivo_estrategico, card_pai, finalidade_principal, esforco_declarado, titulo) ON dspd_bm.dim_card TO dspd_api_capacidade;
 
 GRANT SELECT (pessoa_ref, responsavel_nome) ON dspd_bm.dim_responsavel TO dspd_api_capacidade;
 

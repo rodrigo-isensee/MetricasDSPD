@@ -53,7 +53,8 @@ export const COLUNAS_API_CAPACIDADE: Readonly<Record<string, readonly string[]>>
   'bm.fato_apontamento': ['card_id', 'parent_card_id', 'subtask_id', 'iniciativa_card_id', 'data_apontamento', 'segundos', 'pessoa_ref', 'type_id', 'type_id_alvo', 'excluido_em'],
   // E1.190 (119): `card_pai` e `finalidade_principal` (rótulo de lista fechada, sem pessoa) entram para a Finalidade herdada dos cards acima
   // K916-B1 (119): `esforco_declarado` (número do campo 45, em horas, sem pessoa) entra para a faixa de esforço da Capacidade
-  'bm.dim_card': ['card_id', 'tipo', 'equipe', 'objetivo_estrategico', 'card_pai', 'finalidade_principal', 'esforco_declarado'],
+  // GV-B3b (123, P-GV-T = 1a): `titulo` do card do projeto, só para a prova real da Governança (texto do BusinessMap, sem coluna de pessoa)
+  'bm.dim_card': ['card_id', 'tipo', 'equipe', 'objetivo_estrategico', 'card_pai', 'finalidade_principal', 'esforco_declarado', 'titulo'],
   'bm.dim_responsavel': ['pessoa_ref', 'responsavel_nome'],
   'bm.ref_pessoa_setor': ['pessoa_ref', 'vigente_de', 'vigente_ate'],
   'bm.ref_tipo_card': ['tipo_id', 'nome', 'categoria', 'vigente_ate'],

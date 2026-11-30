@@ -64,7 +64,7 @@ describe('papel dspd_api_capacidade (R12-2)', () => {
   it('de dim_responsavel só `pessoa_ref` e o nome; nunca `responsavel_id`, `responsaveis`, hash, comentário ou categoria do apontamento', () => {
     expect(doPapel).toContain(`GRANT SELECT (pessoa_ref, responsavel_nome) ON ${S_PADRAO.bm}.dim_responsavel TO dspd_api_capacidade`);
     const colunas = doPapel.filter((g) => g.startsWith('GRANT SELECT')).flatMap((g) => /\(([^)]+)\)/.exec(g)![1]!.split(', '));
-    for (const proibida of ['responsavel_id', 'responsaveis', 'logged_time_id', 'registro_sha256', 'user_id', 'comment', 'comentario', 'category_id', 'qtd_palavras', 'versao_dicionario', 'hash_usuario', 'subgrupo_codigo', 'centro_custo', 'titulo'])
+    for (const proibida of ['responsavel_id', 'responsaveis', 'logged_time_id', 'registro_sha256', 'user_id', 'comment', 'comentario', 'category_id', 'qtd_palavras', 'versao_dicionario', 'hash_usuario', 'subgrupo_codigo', 'centro_custo'])
       expect(colunas, proibida).not.toContain(proibida);
     // as únicas colunas de pessoa que o papel lê: a chave opaca e o nome (o nome só é lido com o interruptor ligado, R12-3)
     const pessoa = doPapel.filter((g) => g.startsWith('GRANT SELECT')).flatMap((g) => {
@@ -93,8 +93,12 @@ describe('papel dspd_api_capacidade (R12-2)', () => {
     expect(grants.filter((g) => g.includes('dim_card_versao') && g.includes('esforco_declarado'))).toEqual([]);
   });
   it('E1.190: o papel lê card_pai e finalidade_principal de dim_card (rótulo e elo, sem pessoa); o dspd_api não muda', () => {
-    expect(doPapel).toContain(`GRANT SELECT (card_id, tipo, equipe, objetivo_estrategico, card_pai, finalidade_principal, esforco_declarado) ON ${S_PADRAO.bm}.dim_card TO dspd_api_capacidade`);
-    for (const c of ['card_pai', 'finalidade_principal']) expect(COLUNAS_PESSOA.some((p) => p.endsWith(`.dim_card.${c}`))).toBe(false);
+    expect(doPapel).toContain(`GRANT SELECT (card_id, tipo, equipe, objetivo_estrategico, card_pai, finalidade_principal, esforco_declarado, titulo) ON ${S_PADRAO.bm}.dim_card TO dspd_api_capacidade`);
+    // GV-B3b: o título do card do projeto entra só para a prova real; coluna de texto do card, fora do catálogo de pessoa
+    for (const c of ['card_pai', 'finalidade_principal', 'titulo']) expect(COLUNAS_PESSOA.some((p) => p.endsWith(`.dim_card.${c}`))).toBe(false);
+    // `titulo` (antes vedado ao papel) só em dim_card, só no papel da capacidade; nenhum outro GRANT por coluna do papel o traz
+    const comTitulo = doPapel.filter((g) => g.startsWith('GRANT SELECT') && /\(([^)]*\b)?titulo[,)]/.test(g));
+    expect(comTitulo).toEqual([expect.stringContaining(`ON ${S_PADRAO.bm}.dim_card TO dspd_api_capacidade`)]);
   });
   it('toda coluna concedida existe no catálogo das migrações (nome errado não pode ser descartado em silêncio)', () => {
     const cat = catalogo();
