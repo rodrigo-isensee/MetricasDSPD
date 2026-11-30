@@ -7,7 +7,7 @@ import {
 
 // Pedido 121, E1.651: K-757 L4 e K-549 F2 convivem na lista, em ordem de data.
 describe('versões de critério: bloqueio por tempos e O26 por coleta', () => {
-  it('as duas estão na biblioteca, o bloqueio (2026-11-29) antes do O26 (2027-02-01)', () => {
+  it('as duas estão na biblioteca, o bloqueio (2026-11-29) antes do O26 (2027-02-10)', () => {
     const i = VERSOES_DA_BIBLIOTECA.indexOf(VERSAO_CRITERIO_BLOQUEIO_POR_TEMPOS)
     const j = VERSOES_DA_BIBLIOTECA.indexOf(VERSAO_CRITERIO_O26_PASSAGENS_POR_COLETA)
     expect(i).toBeGreaterThanOrEqual(0)

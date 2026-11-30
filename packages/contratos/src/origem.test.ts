@@ -162,7 +162,7 @@ describe('origemDaMetrica (H-13)', () => {
     expect(origemDaMetrica('O26')).toBe('sem-dado')
     expect(motivoDaOrigemSemDado('O26')).toBe(MOTIVO_O26_HISTORICO_RESPONSAVEIS)
     expect(motivoSemDadoReal('O26')).toBe(
-      'A base guarda as passagens de mão das demandas desde 09/11/2026; a métrica precisa de 12 semanas de histórico e passa a ter dado real a partir de 01/02/2027.',
+      'A base guarda as passagens de mão das demandas desde 18/11/2026; a métrica precisa de 12 semanas de histórico e passa a ter dado real a partir de 10/02/2027.',
     )
     // K-773: a demanda é o sujeito; nada de gente (regra inviolável de nada individual).
     expect(motivoSemDadoReal('O26')).not.toMatch(/respons[aá]ve|pessoa|quem |agente/i)
@@ -171,21 +171,21 @@ describe('origemDaMetrica (H-13)', () => {
   })
 
   it('K-549 F1e: constante única do início (ISO com fuso); virada = início + 84 dias; motivo derivado', () => {
-    expect(O26_INICIO_HISTORICO_PASSAGENS_ISO).toBe('2026-11-09T00:00:00-03:00')
-    expect(O26_VIRADA_ISO).toBe('2027-02-01T03:00:00.000Z')
-    expect(O26_INICIO_HISTORICO_PASSAGENS).toBe('09/11/2026')
-    expect(O26_DATA_DADO_REAL).toBe('01/02/2027')
+    expect(O26_INICIO_HISTORICO_PASSAGENS_ISO).toBe('2026-11-18T00:00:00-03:00')
+    expect(O26_VIRADA_ISO).toBe('2027-02-10T03:00:00.000Z')
+    expect(O26_INICIO_HISTORICO_PASSAGENS).toBe('18/11/2026')
+    expect(O26_DATA_DADO_REAL).toBe('10/02/2027')
     expect(motivoSemDadoReal('O26')).toContain(`desde ${O26_INICIO_HISTORICO_PASSAGENS}`)
     expect(motivoSemDadoReal('O26')).toContain(`a partir de ${O26_DATA_DADO_REAL}`)
   })
 
-  it('K-549 F1e: origemDaMetrica do O26 com o corte injetado vira na data (corte 31/01 sem dado, 01/02 real)', () => {
-    expect(origemDaMetrica('O26', '2027-01-31')).toBe('sem-dado')
-    expect(origemDaMetrica('O26', '2027-02-01')).toBe('real')
-    expect(origemDaMetrica('O26', '2027-01-31T23:59:59-03:00')).toBe('sem-dado')
-    expect(origemDaMetrica('O26', '2027-02-01T00:00:00-03:00')).toBe('real')
-    expect(origemDaMetrica('O26', new Date('2027-02-01T02:59:59.999Z'))).toBe('sem-dado')
-    expect(origemDaMetrica('O26', new Date('2027-02-01T03:00:00.000Z'))).toBe('real')
+  it('K-549 F1e: origemDaMetrica do O26 com o corte injetado vira na data (corte 09/02 sem dado, 10/02 real)', () => {
+    expect(origemDaMetrica('O26', '2027-02-09')).toBe('sem-dado')
+    expect(origemDaMetrica('O26', '2027-02-10')).toBe('real')
+    expect(origemDaMetrica('O26', '2027-02-09T23:59:59-03:00')).toBe('sem-dado')
+    expect(origemDaMetrica('O26', '2027-02-10T00:00:00-03:00')).toBe('real')
+    expect(origemDaMetrica('O26', new Date('2027-02-10T02:59:59.999Z'))).toBe('sem-dado')
+    expect(origemDaMetrica('O26', new Date('2027-02-10T03:00:00.000Z'))).toBe('real')
     expect(origemDaMetrica('O26', 'lixo')).toBe('sem-dado')
     // o corte só vale para o O26; as demais seguem o mapa
     expect(origemDaMetrica('O1', '2020-01-01')).toBe('real')

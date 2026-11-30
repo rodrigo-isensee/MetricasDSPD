@@ -202,18 +202,18 @@ export const SLE_BM_PROVISORIO: {
  * K-549 F1e (D-1): constante ÚNICA do início do histórico de passagens de mão das demandas na base, como instante ISO com fuso.
  * A virada, o motivo e as datas exibidas saem dela; nenhum outro lugar repete a data.
  */
-export const O26_INICIO_HISTORICO_PASSAGENS_ISO = '2026-11-09T00:00:00-03:00'
+export const O26_INICIO_HISTORICO_PASSAGENS_ISO = '2026-11-18T00:00:00-03:00'
 /** K-549 F1e: a janela da métrica, 12 semanas (84 dias). */
 export const O26_JANELA_DIAS = 84
 
 const MS_POR_DIA = 86_400_000
 
-/** Instante da virada do O26: início do histórico + 84 dias (2027-02-01T00:00:00-03:00), em milissegundos. */
+/** Instante da virada do O26: início do histórico + 84 dias (2027-02-10T00:00:00-03:00), em milissegundos. */
 export function o26ViradaMs(): number {
   return Date.parse(O26_INICIO_HISTORICO_PASSAGENS_ISO) + O26_JANELA_DIAS * MS_POR_DIA
 }
 
-/** Virada como instante ISO em UTC (2027-02-01T03:00:00.000Z). */
+/** Virada como instante ISO em UTC (2027-02-10T03:00:00.000Z). */
 export const O26_VIRADA_ISO = new Date(o26ViradaMs()).toISOString()
 
 /** Data pura (aaaa-mm-dd) vale a meia-noite no fuso da constante; texto com hora e fuso passa como está. */
@@ -232,11 +232,11 @@ function diaLocal(ms: number): string {
   return `${dd}/${mm}/${d.getUTCFullYear()}`
 }
 
-/** Pedido 105 (E7.55): início do histórico de passagens de mão das demandas na base, exibido como 09/11/2026 (derivado da constante ISO). */
+/** Pedido 105 (E7.55): início do histórico de passagens de mão das demandas na base, exibido como 18/11/2026 (derivado da constante ISO). */
 export const O26_INICIO_HISTORICO_PASSAGENS = diaLocal(
   Date.parse(O26_INICIO_HISTORICO_PASSAGENS_ISO),
 )
-/** Pedido 105 (E7.55): início do histórico mais 12 semanas, a janela da métrica, exibido como 01/02/2027 (derivado da constante ISO). */
+/** Pedido 105 (E7.55): início do histórico mais 12 semanas, a janela da métrica, exibido como 10/02/2027 (derivado da constante ISO). */
 export const O26_DATA_DADO_REAL = diaLocal(o26ViradaMs())
 /**
  * Pedido 105 (E7.55, decisão 2 do dono de 16/11): o O26 (passagens de mão) segue sem dado real até juntar 12 semanas de histórico de
