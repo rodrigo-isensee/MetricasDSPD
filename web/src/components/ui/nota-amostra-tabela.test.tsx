@@ -57,7 +57,7 @@ describe('CelulaInsuficiente: travessão e nota', () => {
   })
 })
 
-describe('MOB-CA-26: nota escrita sob a tabela no lugar do title', () => {
+describe('MOB-CA-20: nota escrita sob a tabela no lugar do title', () => {
   it('com célula de amostra insuficiente, escreve a nota sob a tabela, ligada a ela, e a célula não tem title', async () => {
     const { container } = render(
       <TabelaDados
