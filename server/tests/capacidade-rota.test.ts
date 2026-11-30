@@ -232,7 +232,11 @@ describe('GET /api/v1/tatico/capacidade: resposta', () => {
     expect(g?.linhas.some((l) => l.categoria === 'sustentacao')).toBe(false);
     expect(g?.linhas.find((l) => l.categoria === 'regulatorio')).toMatchObject({ projetoPpm: 60000, categoriaPropria: null, total: 100000 });
     expect(g?.semProjetoSegundos).toBe(40000);
-    for (const l of g?.linhas ?? []) expect(l.total).toBe(inv.categorias.find((c) => c.categoria === l.categoria)?.segundos ?? 0);
+    for (const l of g?.linhas ?? []) {
+      const dist = inv.categorias.find((c) => c.categoria === l.categoria);
+      expect(dist, `categoria ${l.categoria} da governanca fora da distribuicao`).toBeDefined();
+      expect(l.total).toBe(dist!.segundos);
+    }
     expect(db.chamadas.filter((c) => c.texto.includes('f.iniciativa_card_id::text AS iniciativa'))).toHaveLength(1);
     expect(db.chamadas.find((c) => c.texto.includes('f.iniciativa_card_id::text AS iniciativa'))!.valores[0]).toBe('2026-10-01');
   });

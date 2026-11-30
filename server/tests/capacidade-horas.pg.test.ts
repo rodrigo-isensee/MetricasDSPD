@@ -2,7 +2,7 @@ import type pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { lerCategorias, type RegraCategoria } from '../src/modulos/businessmap/apontamento/categorias.js';
 import { classificarLinhas } from '../src/modulos/capacidade/montagem.js';
-import { lerHorasDaGovernanca, lerHorasPorMes } from '../src/modulos/capacidade/repositorio.js';
+import { lerHorasDaGovernanca, lerHorasDasEntregas, lerHorasPorMes, lerPessoasDaLista } from '../src/modulos/capacidade/repositorio.js';
 import { novaColeta, poolDe, S, unico, url } from './pg/ctx.js';
 
 // Pedido 119, E1.184 (volta da BK1b, A1 e A2): a leitura da capacidade com o papel real `dspd_api_capacidade` e o dado como a coleta o grava, passando pela montagem com as regras
@@ -221,5 +221,158 @@ d('123 E1.212: Finalidade herdada na leitura de horas e na Governança contra o 
     expect(soma).toEqual(somaEsperada());
     expect(apontamentos).toBe(Object.keys(horaDe).length);
     expect(linhas.every((l) => l.iniciativaCardId === INICIATIVA)).toBe(true);
+  });
+});
+
+// Pedido 123, E1.302 (A1 do review do CPE-2): a soma de `lerHorasDasEntregas` contra o PostgreSQL com o papel real. Horas em dois meses, hora depois do dia da entrega (fora),
+// hora de subtarefa (soma no card da story), hora excluída (fora) e story sem hora (não aparece, P-CPE1 = 1a).
+const FAIXA3 = 9_750_000_000;
+
+d('123 E1.302: horas das entregas (custo por entrega) contra o PostgreSQL', () => {
+  let dono: pg.Pool, cap: pg.Pool;
+  const eq = unico('cpe');
+  const cardsIds: string[] = [];
+  const logged: string[] = [];
+  let seq = 0;
+  const novoId = (): string => String(FAIXA3 + ++seq);
+  const st: Record<string, string> = {};
+
+  beforeAll(async () => {
+    dono = poolDe();
+    cap = poolDe('dspd_api_capacidade');
+    const coleta = await novaColeta(dono, S.bm);
+    const card = async (pai: string | null, ehSubtarefa: boolean): Promise<string> => {
+      const cid = novoId();
+      cardsIds.push(cid);
+      await dono.query(
+        `INSERT INTO ${S.bm}.dim_card (card_id, card_pai, eh_subtarefa, equipe, coletado_em, atualizado_por_coleta_id) VALUES ($1, $2, $3, $4, now(), $5)`,
+        [cid, pai, ehSubtarefa, eq, coleta]);
+      return cid;
+    };
+    const hora = async (cardId: string, pai: string | null, subtarefa: boolean, data: string, segundos: number, excluida = false): Promise<void> => {
+      const lid = novoId();
+      logged.push(lid);
+      await dono.query(
+        `INSERT INTO ${S.bm}.fato_apontamento (logged_time_id, card_id, parent_card_id, subtask_id, data_apontamento, segundos, subgrupo_codigo, flags_qualidade, qtd_palavras,
+           versao_dicionario, registro_sha256, iniciativa_card_id, pessoa_ref, type_id, excluido_em, versoes, atualizado_em, atualizado_por_coleta_id)
+         VALUES ($1, $2, $3, $4, $5, $6, 'desenvolvimento', 0, 5, 'dic-teste', decode($7, 'hex'), NULL, NULL, NULL, $8, 1, now(), $9)`,
+        [lid, cardId, pai, subtarefa ? novoId() : null, data, segundos, SHA('f'), excluida ? new Date() : null, coleta]);
+    };
+    st.completa = await card(null, false);
+    const subtarefa = await card(st.completa, true);
+    st.depois = await card(null, false);
+    st.excluida = await card(null, false);
+    st.semHora = await card(null, false);
+    await hora(st.completa, null, false, '2031-05-10', 3600); // mês antes do da entrega
+    await hora(st.completa, null, false, '2031-06-05', 1800); // mês da entrega
+    await hora(subtarefa, st.completa, true, '2031-06-10', 600); // a subtarefa segue o card dela
+    await hora(st.completa, null, false, '2031-07-02', 9999); // depois do dia da entrega: fora
+    await hora(st.completa, null, false, '2031-06-12', 7777, true); // excluída: fora
+    await hora(st.depois, null, false, '2031-06-10', 1000);
+    await hora(st.depois, null, false, '2031-06-20', 5000); // depois da entrega (15/06): fora
+    await hora(st.excluida, null, false, '2031-06-10', 4000, true);
+  });
+
+  afterAll(async () => {
+    await dono.query(`DELETE FROM ${S.bm}.fato_apontamento WHERE logged_time_id = ANY($1::text[])`, [logged]);
+    await dono.query(`DELETE FROM ${S.bm}.dim_card WHERE card_id = ANY($1::text[])`, [[...cardsIds].reverse()]);
+    await dono.query(`UPDATE ${S.bm}.ctl_coleta SET tarefa = 'reconciliacao' WHERE tarefa = 'apontamento' AND versao_coletor = 'teste'`);
+    await Promise.all([dono, cap].map((p) => p.end()));
+  });
+
+  it('soma todas as horas ativas do card e das subtarefas até o dia da entrega; excluída, posterior e story sem hora ficam de fora', async () => {
+    const r = await lerHorasDasEntregas(cap, S, [
+      { cardId: st.completa!, ate: '2031-06-30' },
+      { cardId: st.depois!, ate: '2031-06-15' },
+      { cardId: st.excluida!, ate: '2031-06-30' },
+      { cardId: st.semHora!, ate: '2031-06-30' },
+    ]);
+    expect(r.get(st.completa!)).toBe(3600 + 1800 + 600);
+    expect(r.get(st.depois!)).toBe(1000);
+    expect(r.has(st.excluida!)).toBe(false);
+    expect(r.has(st.semHora!)).toBe(false);
+  });
+});
+
+// Pedido 123, E1.302 (A2 do review e A1 do QA do CPE1-PE1): a ligação pessoa-equipe da PE-1 contra o PostgreSQL com o papel real. Pessoa da lista do RH com hora só meses antes
+// aparece (a rota a mostra com zero); quem está fora da lista do RH, quem só apontou em outra equipe, quem só tem hora excluída e quem tem vigência fora do período não aparecem.
+const FAIXA4 = 9_760_000_000;
+
+d('123 E1.302: pessoas da lista do RH ligadas à equipe (PE-1) contra o PostgreSQL', () => {
+  let dono: pg.Pool, cap: pg.Pool;
+  const eq = unico('pe1');
+  const outra = unico('pe1o');
+  const cardsIds: string[] = [];
+  const logged: string[] = [];
+  const respIds: string[] = [];
+  const refs: Record<string, string> = {};
+  let seq = 0;
+  const novoId = (): string => String(FAIXA4 + ++seq);
+
+  beforeAll(async () => {
+    dono = poolDe();
+    cap = poolDe('dspd_api_capacidade');
+    const coleta = await novaColeta(dono, S.bm);
+    const card = async (equipe: string): Promise<string> => {
+      const cid = novoId();
+      cardsIds.push(cid);
+      await dono.query(
+        `INSERT INTO ${S.bm}.dim_card (card_id, card_pai, eh_subtarefa, equipe, coletado_em, atualizado_por_coleta_id) VALUES ($1, NULL, false, $2, now(), $3)`,
+        [cid, equipe, coleta]);
+      return cid;
+    };
+    const pessoa = async (nome: string, rh: { de: string; ate: string | null } | null): Promise<void> => {
+      const rid = novoId();
+      respIds.push(rid);
+      refs[nome] = (await dono.query<{ pessoa_ref: string }>(
+        `INSERT INTO ${S.bm}.dim_responsavel (responsavel_id, responsavel_nome, atualizado_em) VALUES ($1, 'Pessoa Ficticia', now()) RETURNING pessoa_ref`, [rid])).rows[0]!.pessoa_ref;
+      if (rh !== null) {
+        await dono.query(
+          `INSERT INTO ${S.bm}.ref_pessoa_setor (pessoa_ref, centro_custo, vigente_de, vigente_ate, incluido_por_versao_id) VALUES ($1, '1234', $2, $3, 1)`,
+          [refs[nome], rh.de, rh.ate]);
+      }
+    };
+    const hora = async (nome: string, cardId: string, data: string, excluida = false): Promise<void> => {
+      const lid = novoId();
+      logged.push(lid);
+      await dono.query(
+        `INSERT INTO ${S.bm}.fato_apontamento (logged_time_id, card_id, parent_card_id, subtask_id, data_apontamento, segundos, subgrupo_codigo, flags_qualidade, qtd_palavras,
+           versao_dicionario, registro_sha256, iniciativa_card_id, pessoa_ref, type_id, excluido_em, versoes, atualizado_em, atualizado_por_coleta_id)
+         VALUES ($1, $2, NULL, NULL, $3, 3600, 'desenvolvimento', 0, 5, 'dic-teste', decode($4, 'hex'), NULL, $5, NULL, $6, 1, now(), $7)`,
+        [lid, cardId, data, SHA('a'), refs[nome], excluida ? new Date() : null, coleta]);
+    };
+    const cardEq = await card(eq);
+    const cardOutra = await card(outra);
+    await pessoa('mesesAntes', { de: '2020-01-01', ate: null });
+    await pessoa('foraDoRh', null);
+    await pessoa('outraEquipe', { de: '2020-01-01', ate: null });
+    await pessoa('excluida', { de: '2020-01-01', ate: null });
+    await pessoa('vigenciaEncerrada', { de: '2020-01-01', ate: '2031-01-31' });
+    await hora('mesesAntes', cardEq, '2031-02-10'); // meses antes do período, sem hora no período
+    await hora('foraDoRh', cardEq, '2031-07-10'); // apontou na equipe, mas não está na lista do RH
+    await hora('outraEquipe', cardOutra, '2031-07-10');
+    await hora('excluida', cardEq, '2031-07-10', true);
+    await hora('vigenciaEncerrada', cardEq, '2031-01-10');
+  });
+
+  afterAll(async () => {
+    const todas = Object.values(refs);
+    await dono.query(`DELETE FROM ${S.bm}.fato_apontamento WHERE logged_time_id = ANY($1::text[])`, [logged]);
+    await dono.query(`DELETE FROM ${S.bm}.ref_pessoa_setor WHERE pessoa_ref = ANY($1::bigint[])`, [todas]);
+    await dono.query(`DELETE FROM ${S.bm}.dim_responsavel WHERE responsavel_id = ANY($1::text[])`, [respIds]);
+    await dono.query(`DELETE FROM ${S.bm}.dim_card WHERE card_id = ANY($1::text[])`, [cardsIds]);
+    await dono.query(`UPDATE ${S.bm}.ctl_coleta SET tarefa = 'reconciliacao' WHERE tarefa = 'apontamento' AND versao_coletor = 'teste'`);
+    await Promise.all([dono, cap].map((p) => p.end()));
+  });
+
+  it('com equipe: só a pessoa da lista do RH com hora ativa na equipe, mesmo meses antes do período; fora da lista, outra equipe, hora excluída e vigência encerrada não entram', async () => {
+    expect(await lerPessoasDaLista(cap, S, '2031-07-01', '2031-07-31', [eq])).toEqual([refs.mesesAntes]);
+  });
+
+  it('sem equipe: toda a lista do RH com vigência no período, sem quem está fora da lista nem quem encerrou a vigência', async () => {
+    const r = await lerPessoasDaLista(cap, S, '2031-07-01', '2031-07-31', null);
+    expect(r).toEqual(expect.arrayContaining([refs.mesesAntes, refs.outraEquipe, refs.excluida]));
+    expect(r).not.toContain(refs.foraDoRh);
+    expect(r).not.toContain(refs.vigenciaEncerrada);
   });
 });
