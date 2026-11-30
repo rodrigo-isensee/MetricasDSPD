@@ -119,7 +119,7 @@ export function CartaoO27({ filtros }: { filtros: FiltrosFluxo }) {
             </div>
             <p className="text-sm text-texto-2">Por sistema: {r.motivoPorSistema}.</p>
             <Leia>
-              O O15 é cartão do núcleo, no mesmo painel: <LinkO15 />.
+              Cartão do núcleo, no mesmo painel: <LinkO15 />.
             </Leia>
             <LeiaJunto id="o27" />
             {marca && marcasCriterioLigadas() && (

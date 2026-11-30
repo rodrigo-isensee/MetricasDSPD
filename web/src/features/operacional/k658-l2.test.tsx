@@ -111,8 +111,8 @@ describe('K-658 L2, O4: faixa e mediana', () => {
     expect(selos(el)[0]).toHaveTextContent('Amostra pequena: 5 itens concluídos')
     expect(within(el).queryByTestId('amostra-insuficiente-O4')).toBeNull()
     // A faixa e a linha da mediana do servidor são desenhadas (legenda do gráfico) mesmo com n de 1 a 19.
-    expect(within(el).getByText('Faixa (mín a máx)')).toBeInTheDocument()
-    expect(within(el).getByText('Mediana')).toBeInTheDocument()
+    expect(within(el).getByText('Faixa de vazão (mínimo a máximo)')).toBeInTheDocument()
+    expect(within(el).getByText('Mediana das semanas')).toBeInTheDocument()
   })
   it('(b) sem valor: só o aviso, sem faixa nem mediana', async () => {
     const el = await montar('O4', <CartaoO4 filtros={FILTROS_FLUXO} />, o4(5, false))
@@ -122,8 +122,8 @@ describe('K-658 L2, O4: faixa e mediana', () => {
       'Faixa e mediana indisponíveis: amostra pequena, 5 itens concluídos.',
     )
     expect(within(el).getByTestId('leitura-O4')).not.toHaveTextContent(/mediana é/)
-    expect(within(el).queryByText('Faixa (mín a máx)')).toBeNull()
-    expect(within(el).queryByText('Mediana')).toBeNull()
+    expect(within(el).queryByText('Faixa de vazão (mínimo a máximo)')).toBeNull()
+    expect(within(el).queryByText('Mediana das semanas')).toBeNull()
   })
   it('(c) n = 20: sem selo', async () => {
     const el = await montar('O4', <CartaoO4 filtros={FILTROS_FLUXO} />, o4(20, true))
