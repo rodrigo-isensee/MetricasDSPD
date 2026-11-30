@@ -50,11 +50,16 @@ export function CartaoT2({ filtros }: { filtros: FiltrosFluxo }) {
   })
   const comSle = classes.filter((c) => c.sle)
   const leitura = publicadas.length
-    ? publicadas.map(({ c, t }) => `${c.classe}: ${fmtPct(t.pct, 1)} dentro do SLE.`).join(' ')
+    ? publicadas
+        .map(
+          ({ c, t }) =>
+            `${c.classe}: ${fmtPct(t.pct, 1)} das entregas ficaram dentro do prazo combinado (SLE).`,
+        )
+        .join(' ')
     : d
       ? maioriaSemPrioridade(d.semPrioridade)
-        ? 'A maior parte dos cartões deste recorte está sem prioridade; nenhuma prioridade tem amostra suficiente para publicar a aderência ao SLE.'
-        : 'Nenhuma prioridade tem amostra suficiente para publicar a aderência ao SLE.'
+        ? 'A maior parte dos cartões deste recorte está sem prioridade; nenhuma prioridade tem amostra suficiente para publicar a aderência ao prazo combinado (SLE).'
+        : 'Nenhuma prioridade tem amostra suficiente para publicar a aderência ao prazo combinado (SLE).'
       : undefined
   return (
     <CartaoMetrica
@@ -69,7 +74,7 @@ export function CartaoT2({ filtros }: { filtros: FiltrosFluxo }) {
         <div className="flex flex-col gap-3">
           {publicadas.length > 0 && (
             <Barras
-              descricao="Percentual dentro do SLE por prioridade"
+              descricao="Percentual dentro do prazo combinado (SLE) por prioridade"
               orientacao="horizontal"
               unidade="%"
               formatar={(v) => fmtPct(v, 1)}
@@ -77,7 +82,7 @@ export function CartaoT2({ filtros }: { filtros: FiltrosFluxo }) {
                 rotulo: c.classe,
                 valores: { pct: t.pct },
               }))}
-              series={[{ chave: 'pct', rotulo: 'Dentro do SLE', cor: 1 }]}
+              series={[{ chave: 'pct', rotulo: 'Dentro do prazo combinado (SLE)', cor: 1 }]}
               referencias={[
                 { valor: META_ADERENCIA_SLE_PCT, rotulo: `Meta ${META_ADERENCIA_SLE_PCT}%` },
               ]}
@@ -98,7 +103,8 @@ export function CartaoT2({ filtros }: { filtros: FiltrosFluxo }) {
                   {v ? (
                     <>
                       <span>
-                        {fmtInteiro(v.k)} de {fmtInteiro(v.n)} entregues dentro do SLE
+                        {fmtInteiro(v.k)} de {fmtInteiro(v.n)} entregues dentro do prazo combinado
+                        (SLE)
                         {sle
                           ? ` de ${fmtDiasUteis(sle.diasUteis, 0)} (publicado em ${fmtData(sle.publicadoEm)})`
                           : ''}
@@ -117,7 +123,7 @@ export function CartaoT2({ filtros }: { filtros: FiltrosFluxo }) {
                     <span>
                       {c.n >= 1 ? (
                         <>
-                          SLE não definido para esta prioridade (
+                          Prazo combinado (SLE) não definido para esta prioridade (
                           {contagemDaAmostra(c.n, d.base.unidade)}).
                         </>
                       ) : (
@@ -133,7 +139,7 @@ export function CartaoT2({ filtros }: { filtros: FiltrosFluxo }) {
           <SemPrioridade {...d.semPrioridade} universo="entregues" codigo="T2" />
           {comSle.length > 0 && (
             <MapaCalor
-              descricao="Estouros do SLE por etapa de maior duração (contagem de itens)"
+              descricao="Nos itens que passaram do prazo, qual etapa durou mais? (contagem de itens)"
               rotuloLinhas="Prioridade"
               separada={{ coluna: 'Fila', frase: 'antes de o relógio começar' }}
               linhas={comSle.map((c) => c.classe)}

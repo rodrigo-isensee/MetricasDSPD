@@ -51,7 +51,9 @@ describe('K-778/K-779: o resto dos cartões diz a unidade da base', () => {
     renderizarCartao(<CartaoT2 filtros={FILTROS_FLUXO} />, { fonte })
     const c = await pronto('T2')
     for (const li of within(c).getAllByTestId(/^t2-/)) {
-      expect(li).toHaveTextContent('SLE não definido para esta prioridade (3 cards).')
+      expect(li).toHaveTextContent(
+        'Prazo combinado (SLE) não definido para esta prioridade (3 cards).',
+      )
       expect(li.textContent).not.toMatch(/itens/)
     }
   })

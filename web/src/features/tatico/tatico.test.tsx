@@ -65,14 +65,17 @@ describe('T1 lead time por prioridade', () => {
     )
     expect(within(el).getByTestId('amostra-insuficiente-T1-baixa')).toBeInTheDocument()
     expect(within(el).getByTestId('leitura-T1')).toHaveTextContent(
-      'mediana do lead time é 38 dias úteis',
+      'o pedido leva 38 dias úteis do pedido à entrega (tempo típico, o lead time)',
     )
     expect(within(el).getByRole('tab', { name: /Alta/ })).toBeInTheDocument()
     expect(within(el).getByText('Validação do negócio')).toBeInTheDocument()
     // a soma das medianas (38) só aparece como mediana do total quando for o P50 real; nunca como "soma"
     await userEvent.click(within(el).getByRole('button', { name: 'Ver como tabela' }))
     const tab = within(el).getByTestId('tabela-T1')
-    expect(within(tab).getByText(/Média \(P85 do total: 60 dias úteis\)/)).toBeInTheDocument()
+    expect(within(tab).getByText('Média')).toBeInTheDocument()
+    expect(within(tab).queryByText(/P85 do total/)).not.toBeInTheDocument()
+    expect(within(el).getByTestId('regua-niveis')).toHaveTextContent('Prazo seguro (P85)')
+    expect(el).toHaveTextContent('não é igual ao tempo típico total')
     expect(within(tab).queryByText(/Crítica/)).not.toBeInTheDocument()
     // K-604: o T1 empilha medianas por bloco; somar seria número de tempo novo, então não há coluna Total
     expect(within(tab).queryByRole('columnheader', { name: /^Total/ })).toBeNull()
@@ -171,7 +174,7 @@ describe('T2 aderência ao SLE', () => {
   it('K-756: com 5 itens o SLE aparece, com o aviso de amostra pequena e quantos entraram', async () => {
     renderizarApp('/tatico', new FonteFixa({ T2: comAmostra(5, 4) }))
     const linha = await within(await cartao('T2')).findByTestId('t2-Crítica')
-    expect(linha).toHaveTextContent('4 de 5 entregues dentro do SLE: 80%')
+    expect(linha).toHaveTextContent('4 de 5 entregues dentro do prazo combinado (SLE): 80%')
     expect(within(linha).getByTestId('selo-amostra-pequena')).toHaveTextContent(
       'Amostra pequena: 5 itens',
     )
@@ -180,7 +183,9 @@ describe('T2 aderência ao SLE', () => {
     )
     // K-808 A2: o aviso fica só no selo; a leitura não o repete
     const leitura = within(await cartao('T2')).getByTestId('leitura-T2')
-    expect(leitura).toHaveTextContent('Crítica: 80% dentro do SLE.')
+    expect(leitura).toHaveTextContent(
+      'Crítica: 80% das entregas ficaram dentro do prazo combinado (SLE).',
+    )
     expect(leitura).not.toHaveTextContent('amostra pequena')
   })
 
@@ -192,7 +197,9 @@ describe('T2 aderência ao SLE', () => {
     })
     renderizarApp('/tatico', new FonteFixa({ T2: dto }))
     const linha = await within(await cartao('T2')).findByTestId('t2-Crítica')
-    expect(linha).toHaveTextContent('4 de 5 entregues dentro do SLE de 7 dias úteis')
+    expect(linha).toHaveTextContent(
+      '4 de 5 entregues dentro do prazo combinado (SLE) de 7 dias úteis',
+    )
     expect(linha).toHaveTextContent('publicado em 02/03/2026')
     expect(linha.querySelector('[data-status="dentro"]')).not.toBeNull()
     expect(linha.querySelector('[data-status="sem-referencia"]')).toBeNull()
@@ -204,7 +211,7 @@ describe('T2 aderência ao SLE', () => {
   it('K-756: com 1 item o valor aparece com o selo no singular', async () => {
     renderizarApp('/tatico', new FonteFixa({ T2: comAmostra(1, 1) }))
     const linha = await within(await cartao('T2')).findByTestId('t2-Crítica')
-    expect(linha).toHaveTextContent('1 de 1 entregues dentro do SLE: 100%')
+    expect(linha).toHaveTextContent('1 de 1 entregues dentro do prazo combinado (SLE): 100%')
     expect(within(linha).getByTestId('selo-amostra-pequena')).toHaveTextContent(
       'Amostra pequena: 1 item',
     )
@@ -213,7 +220,7 @@ describe('T2 aderência ao SLE', () => {
   it('K-756: com 19 itens e valor da API o valor aparece com o selo', async () => {
     renderizarApp('/tatico', new FonteFixa({ T2: comAmostra(19, 15) }))
     const linha = await within(await cartao('T2')).findByTestId('t2-Crítica')
-    expect(linha).toHaveTextContent('15 de 19 entregues dentro do SLE')
+    expect(linha).toHaveTextContent('15 de 19 entregues dentro do prazo combinado (SLE)')
     expect(within(linha).getByTestId('selo-amostra-pequena')).toHaveTextContent(
       'Amostra pequena: 19 itens',
     )
@@ -225,7 +232,9 @@ describe('T2 aderência ao SLE', () => {
     renderizarApp('/tatico', new FonteFixa({ T2: dto }))
     const linha = await within(await cartao('T2')).findByTestId('t2-Crítica')
     expect(linha).not.toHaveTextContent('%')
-    expect(linha).toHaveTextContent('SLE não definido para esta prioridade (7 itens).')
+    expect(linha).toHaveTextContent(
+      'Prazo combinado (SLE) não definido para esta prioridade (7 itens).',
+    )
     expect(within(linha).queryByTestId('selo-amostra-pequena')).toBeNull()
   })
 
@@ -269,17 +278,19 @@ describe('T2 aderência ao SLE', () => {
     expect(padrao).toHaveTextContent('Fora da meta')
     expect(within(el).getByTestId('t2-Alta')).toHaveTextContent('Dentro da meta')
     expect(within(el).getByTestId('t2-Baixa')).toHaveTextContent(
-      'SLE não definido para esta prioridade (30 itens).',
+      'Prazo combinado (SLE) não definido para esta prioridade (30 itens).',
     )
     const critica = within(el).getByTestId('t2-Crítica')
-    expect(critica).toHaveTextContent('8 de 10 entregues dentro do SLE: 80%')
+    expect(critica).toHaveTextContent('8 de 10 entregues dentro do prazo combinado (SLE): 80%')
     expect(within(critica).getByTestId('selo-amostra-pequena')).toHaveTextContent(
       'Amostra pequena: 10 itens',
     )
-    expect(within(el).getByTestId('leitura-T2')).toHaveTextContent('Crítica: 80% dentro do SLE.')
+    expect(within(el).getByTestId('leitura-T2')).toHaveTextContent(
+      'Crítica: 80% das entregas ficaram dentro do prazo combinado (SLE).',
+    )
     expect(within(el).getByTestId('leitura-T2')).not.toHaveTextContent('amostra pequena')
     expect(padrao).toHaveTextContent('publicado em 02/03/2026')
-    const mapa = within(el).getByRole('region', { name: /Estouros do SLE/ })
+    const mapa = within(el).getByRole('region', { name: /qual etapa durou mais/ })
     expect(within(mapa).getByRole('row', { name: /Média/ })).toHaveTextContent('10')
     const faixa = within(el).getByTestId('sem-prioridade-T2')
     expect(faixa).toHaveTextContent('Sem prioridade (BusinessMap): 1 de 120 entregues (1%).')
