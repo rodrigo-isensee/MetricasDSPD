@@ -40,7 +40,7 @@ export type DepsApp = {
    * Escrita da marcação de exibição (pedidos 117 e 122, B3b-2; ADR 0040): pool da conexão da API (`dspd_api`, INSERT só de `conteudo` e `revisao_base`), sem papel nem
    * código de edição novos (decisão do dono de 10:26). Sem isto `PUT /api/v1/exibicao` não existe (404).
    */
-  exibicao?: { pool: PoolLike };
+  exibicao?: { pool: PoolLike; redeLocal?: string; hosts?: readonly string[] };
   nivelLog?: string;
   /**
    * Modo mock (pedido 060, P2): só por ativação explícita, na homologação (`DSPD_MODO_MOCK=homologacao`) e nos testes e E2E (injeção). Liga o
@@ -135,7 +135,7 @@ export async function buildApp(deps: DepsApp): Promise<FastifyInstance> {
   await app.register(async (i) => {
     await rotasReferencia(i, { db: deps.db, S: deps.S, agora: deps.agora, times: !modoMock });
     await rotasOperacao(i, { db: deps.db, S: deps.S, agora: deps.agora });
-    await rotasExibicao(i, { db: deps.db, S: deps.S, agora: deps.agora, escrita: deps.exibicao });
+    await rotasExibicao(i, { db: deps.db, S: deps.S, agora: deps.agora, escrita: deps.exibicao, redeLocal: deps.exibicao?.redeLocal, hosts: deps.exibicao?.hosts });
     await rotasMetricas(i, { servico, agora: deps.agora });
   }, { prefix: '/api/v1' });
   if (deps.apontamento) await rotasApontamento(app, { db: deps.apontamento.pool, S: deps.S, agora: deps.agora, nomesReais: deps.apontamento.nomesReais, regularidade: deps.apontamento.regularidade ?? false, redeLocal: deps.apontamento.redeLocal, hosts: deps.apontamento.hosts, rede: deps.apontamento.rede });
