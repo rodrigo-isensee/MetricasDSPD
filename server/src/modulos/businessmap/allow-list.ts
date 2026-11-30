@@ -108,6 +108,39 @@ function reduzirVinculos(v: unknown): { card_id: unknown; link_type: unknown }[]
 export const CAMPOS_CUSTOMIZADOS_FORA = ['36', '42'] as const;
 
 /**
+ * K916-C1 (pedido 119, ADR 0020 item 4j): campos numericos do card, fora do `ref_dominio`. UM campo so: 45 (Esforco, numero) -> chave do registro.
+ * Qualquer outro `field_id` numerico (inclusive o 44) nao entra. Valor: numero finito de 0 a 9999 com ate 2 casas, ou texto na mesma forma; o resto
+ * e descartado e contado (`FALHA_ESFORCO_INVALIDO`), e o valor nunca vai ao log nem ao controle.
+ */
+export const CAMPOS_NUMERICOS_CARD = { '45': 'esforco' } as const;
+export const FALHA_ESFORCO_INVALIDO = 'esforco_invalido';
+const LIMITE_ESFORCO = 9999;
+const RE_NUMERO_CAMPO = /^\d{1,4}(\.\d{1,2})?$/;
+/** A2 do review: o mesmo teto (9999) para texto e número; o texto "9999.50" passava pela forma e agora cai como o número 9999.5. */
+function numeroDoCampo(v: unknown): number | null {
+  if (typeof v === 'number') return Number.isFinite(v) && v >= 0 && v <= LIMITE_ESFORCO && Math.round(v * 100) / 100 === v ? v : null;
+  if (typeof v !== 'string' || !RE_NUMERO_CAMPO.test(v)) return null;
+  const n = Number(v);
+  return n <= LIMITE_ESFORCO ? n : null;
+}
+
+export interface CamposNumericosReduzidos { valores: Partial<Record<(typeof CAMPOS_NUMERICOS_CARD)[keyof typeof CAMPOS_NUMERICOS_CARD], number>>; invalidos: string[] }
+/** Campo sem valor (ausente, nulo ou vazio) nao e invalido: so nao entra. `undefined` = `custom_fields` nao e lista. */
+export function reduzirCamposNumericos(campos: unknown): CamposNumericosReduzidos | undefined {
+  if (!Array.isArray(campos)) return undefined;
+  const valores: CamposNumericosReduzidos['valores'] = {};
+  const invalidos: string[] = [];
+  for (const c of campos) {
+    if (!ehObjeto(c) || (typeof c.field_id !== 'string' && typeof c.field_id !== 'number')) continue;
+    const nome = (CAMPOS_NUMERICOS_CARD as Record<string, string | undefined>)[String(c.field_id)];
+    if (nome === undefined || vazio(c.value)) continue;
+    const n = numeroDoCampo(c.value);
+    if (n === null) { if (!invalidos.includes(nome)) invalidos.push(nome); } else (valores as Record<string, number>)[nome] = n;
+  }
+  return { valores, invalidos };
+}
+
+/**
  * Colunas de lista de `dim_card` que um campo customizado pode alimentar (enum fechado, pedido 069 L2-a). `finalidade_principal` (pedido 119, C1, E1.83): campo 52 "Finalidade principal" (dropdown, 4 opções: value_id 140, 141, 142 e 143 Regulatório); coluna nova pela migração 0056. `causa_raiz` (pedido 105, E7.86): causa raiz do bug do fluxo, campo 48 "Causa Raiz" (dropdown) do BusinessMap; a coluna já existe em `dim_card` e `dim_card_versao`.
  * Pedido 105 (E7.3): `classe_servico` saiu daqui; a classe vem só das etiquetas do card (ADR 0020 4i), uma fonte por coluna.
  * `fase_deteccao` saiu em 105 (E7.5): vem só da projeção pela coluna do pai do bug, para não haver duas fontes.
@@ -269,6 +302,7 @@ export function registroCard(card: unknown, dominios: DominiosCamposCustomizados
   if (vinculos) r.linked_cards = vinculos;
   const campos = reduzirCamposCustomizados(entrada.custom_fields, dominios);
   if (campos) r.custom_fields = campos;
+  Object.assign(r, reduzirCamposNumericos(entrada.custom_fields)?.valores);
   // ADR 0041: lista reduzida de bloqueios; sem lista na resposta a chave não entra
   const tempos = reduzirTemposBloqueio(entrada.block_times);
   if (tempos) r.block_times = tempos.itens;
@@ -290,6 +324,7 @@ export function registroRevisao(
   if (vinculos) r.linked_cards = vinculos;
   const campos = reduzirCamposCustomizados(entrada.custom_fields, dominios);
   if (campos) r.custom_fields = campos;
+  Object.assign(r, reduzirCamposNumericos(entrada.custom_fields)?.valores);
   return r;
 }
 

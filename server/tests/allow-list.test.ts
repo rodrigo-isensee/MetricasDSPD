@@ -4,7 +4,7 @@ import {
   CAMPOS_CARD, CAMPOS_REVISAO, CAMPOS_WEBHOOK, extrairResponsaveis, gravarResponsaveis, gravarStgCard, gravarStgRevision,
   registroCard, registroRevisao, registroWebhook, rotasWebhook,
 } from '../src/modulos/businessmap/index.js';
-import { CAMPOS_TEMPO_BLOQUEIO, reduzirCamposCustomizados, reduzirTemposBloqueio, serializar, tipoParaLog } from '../src/modulos/businessmap/allow-list.js';
+import { CAMPOS_NUMERICOS_CARD, CAMPOS_TEMPO_BLOQUEIO, reduzirCamposCustomizados, reduzirCamposNumericos, reduzirTemposBloqueio, serializar, tipoParaLog, type DominiosCamposCustomizados } from '../src/modulos/businessmap/allow-list.js';
 import { montarEsquemas } from '../src/plataforma/db/esquemas.js';
 import { criarDublePg } from './duble-pg.js';
 
@@ -365,5 +365,34 @@ describe('119 C1 (E1.83): Finalidade principal (field 52, dropdown) na fronteira
     expect(reduzirCamposCustomizados([{ field_id: 52, values: [{ value_id: 143, value: 'Regulatório' }] }], D)).toEqual([{ field_id: '52', valor: 'desconhecido' }]);
     expect(JSON.stringify(reduzirCamposCustomizados([{ field_id: 52, values: [{ value_id: 143, value: 'Regulatório' }] }], D))).not.toContain('Regulat');
     expect(reduzirCamposCustomizados([{ field_id: 52, values: [] }], D)).toEqual([{ field_id: '52', valor: null }]);
+  });
+});
+
+describe('119 K916-C1 (E1.141): Esforço (field 45, número) na fronteira', () => {
+  const D: DominiosCamposCustomizados = new Map();
+  const cf = (value: unknown, id: number | string = 45): { custom_fields: unknown[] } => ({ custom_fields: [{ field_id: id, value }] });
+  it('só o 45 entra e vira esforco; 44, 36, 42 e id desconhecido ficam de fora', () => {
+    expect(registroCard({ card_id: 1, custom_fields: [{ field_id: 45, value: 8.8 }, { field_id: 44, value: 5 }, { field_id: 36, value: 7 }, { field_id: 42, value: 9 }, { field_id: 999, value: 1 }] }, D).esforco).toBe(8.8);
+    for (const id of [44, 36, 42, 999]) expect(registroCard({ card_id: 1, ...cf(5, id) }, D)).not.toHaveProperty('esforco');
+    expect(CAMPOS_NUMERICOS_CARD).toEqual({ '45': 'esforco' });
+  });
+  it('forma válida: 0 a 9999 com até 2 casas, número ou texto; revisão leva esforco também', () => {
+    expect(reduzirCamposNumericos(cf('1.50').custom_fields)).toEqual({ valores: { esforco: 1.5 }, invalidos: [] });
+    expect(reduzirCamposNumericos(cf(0).custom_fields)?.valores).toEqual({ esforco: 0 });
+    expect(reduzirCamposNumericos(cf(9999).custom_fields)?.valores).toEqual({ esforco: 9999 });
+    expect(registroRevisao({ card_id: 1, revision: 2, ...cf(4.4) }, undefined, D).esforco).toBe(4.4);
+  });
+  it('forma inválida é descartada e contada; o valor nunca aparece no resultado', () => {
+    for (const v of ['MARCADOR-PESSOA-777', { x: 'MARCADOR-PESSOA-777' }, -1, 1e9, NaN, Infinity, 10000, 9999.5, '9999.50', '9999.99', 1.234, '1e9', '-3', ' 5', '5,5', [5], true]) {
+      const r = reduzirCamposNumericos(cf(v).custom_fields);
+      expect(r).toEqual({ valores: {}, invalidos: ['esforco'] });
+      const reg = registroCard({ card_id: 1, ...cf(v) }, D);
+      expect(reg).not.toHaveProperty('esforco');
+      expect(JSON.stringify(reg)).not.toContain('MARCADOR');
+    }
+  });
+  it('sem valor (nulo, vazio, ausente) não é inválido; custom_fields que não é lista = não lido', () => {
+    for (const v of [null, '', undefined]) expect(reduzirCamposNumericos(cf(v).custom_fields)).toEqual({ valores: {}, invalidos: [] });
+    expect(reduzirCamposNumericos(undefined)).toBeUndefined();
   });
 });

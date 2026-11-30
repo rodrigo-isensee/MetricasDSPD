@@ -1,9 +1,10 @@
+import { createHash } from 'node:crypto';
 import { afterEach, describe, expect, it } from 'vitest';
 import {
   CAMPOS_CUSTOMIZADOS_FORA, CAMPOS_PEDIDO_CARDS, EXPAND_COLETA, ErroColetaBm, coletarCards, codigoDe, dominiosDaColeta, inicioDaCarga,
   filtroDeData, type DepsColeta, type ModoColeta,
 } from '../src/modulos/businessmap/coleta.js';
-import { dominioSha256, hashesDaColeta, quadrosSha256 } from '../src/modulos/businessmap/controle-coleta.js';
+import { dominioSha256, hashesDaColeta, numericosSha256, quadrosSha256 } from '../src/modulos/businessmap/controle-coleta.js';
 import { ErroReferencia } from '../src/modulos/businessmap/referencia.js';
 import { montarEsquemas } from '../src/plataforma/db/esquemas.js';
 import { EXPAND_CARDS, ErroBusinessMap, criarClienteHttp, type EventoHttp } from '../src/plataforma/http.js';
@@ -584,6 +585,49 @@ describe('K-234 L2: controle de mudança da coleta (hashes de endereço, quadros
     expect(dominioSha256([L('s', 'a')])).not.toBe(dominioSha256([L('s', 'a'), L('s', 'b')]));
     expect(dominioSha256([L('s', 'a', 'A')])).not.toBe(dominioSha256([L('s', 'a', 'B')]));
     expect(dominioSha256([])).toBe(dominioSha256([]));
+    // K916-C1 (A1 da segurança): a lista não carrega a constante (o hash da base antiga continua valendo); os numéricos têm hash próprio
+    expect(dominioSha256([])).toBe(createHash('sha256').update('').digest('hex'));
+    expect(numericosSha256()).toMatch(/^[0-9a-f]{64}$/);
+    expect(numericosSha256()).not.toBe(dominioSha256([]));
+    expect(hashesDaColeta('h', [1], [])).toMatchObject({ dominio_sha256: dominioSha256([]), numericos_sha256: numericosSha256() });
+  });
+
+  describe('K916-C1 (A1 da segurança): campo numérico novo, base no hash da versão anterior (sem numericos_sha256)', () => {
+    // a última coleta de sucesso antes do deploy: host, quadros e lista, nada de numéricos
+    const anterior = Object.fromEntries(Object.entries(base()).filter(([k]) => k !== 'numericos_sha256'));
+    const marca = new Date('2026-11-01T12:00:00Z');
+
+    it('sem a opção, recusa sem GET pelo nome numericos_sha256; a lista (dominio_sha256) não mudou', async () => {
+      const m = await seca({ refDominio: lista, base: anterior, marca });
+      await expect(coletarCards(m.deps, carga)).rejects.toMatchObject({ codigo: 'parametros-mudaram' });
+      recusada(m, 'parametros-mudaram (numericos_sha256)', 'parametros-mudaram');
+    });
+
+    it('com --reconhecer-mudanca, sem vigência nova em ref_dominio e sem versão datada: relê os cards antigos só com GET e grava o hash novo', async () => {
+      const m = await seca({ refDominio: lista, base: anterior, marca, menorInicio: '2025-03-01', historico: [], versoes: [] }, { reconhecerMudanca: true });
+      expect(await coletarCards(m.deps, carga)).toMatchObject({ estado: 'sucesso', releitura: true, modo: 'carga_inicial', inicioCarga: '2025-03-01' });
+      expect(m.servidor.pedidos.every((p) => p.metodo === 'GET')).toBe(true);
+      expect(m.banco.estado.aberta!.parametros).toMatchObject({ releitura: true, numericos_sha256: numericosSha256(), dominio_sha256: dominioSha256(doBanco) });
+      expect(m.banco.estado.falhas).toEqual([]);
+    });
+
+    it('base já com o hash dos numéricos: nada a reler; sem nenhuma base (primeira carga): não compara', async () => {
+      const igual = await seca({ refDominio: lista, base: base(), marca }, { reconhecerMudanca: true });
+      expect(await coletarCards(igual.deps, carga)).toMatchObject({ estado: 'sucesso' });
+      expect(igual.banco.estado.aberta!.parametros).not.toHaveProperty('releitura');
+      const primeira = await seca({ refDominio: lista, base: {} });
+      expect(await coletarCards(primeira.deps, carga)).toMatchObject({ estado: 'sucesso' });
+      expect(primeira.banco.estado.aberta!.parametros).not.toHaveProperty('releitura');
+    });
+  });
+
+  it('K916-C1 (A1 do QA e do review): esforço inválido pelo caminho da coleta grava só esforco_invalido (entidade e id); o valor não vai a falha, fechamento, resultado, log nem SQL', async () => {
+    const MARCA = 'MARCADOR-ESFORCO-777';
+    const m = await montar({ cards: { '35|active': [card(1, { custom_fields: [{ field_id: 45, value: MARCA }] })] }, porPagina: 100, users: USUARIOS, status: {}, corpos: {} });
+    const r = await coletarCards(m.deps, carga);
+    expect(m.banco.estado.falhas).toEqual([{ entidade: 'card_35_active', idOrigem: '1', erro: 'esforco_invalido' }]);
+    expect(m.logs.length).toBeGreaterThan(0);
+    for (const saida of [JSON.stringify(m.logs), JSON.stringify(m.banco.estado.falhas), JSON.stringify(m.banco.estado.fechamentos), JSON.stringify(r), textoDoBanco(m)]) expect(saida).not.toContain(MARCA);
   });
 
   it('endereco-quadros: host mudado recusa sem GET, com a linha falha só com nomes de chave', async () => {

@@ -4,7 +4,7 @@ import { contarColetasDoSeed, descreverColetasDoSeed, tomarTravaDoSeed } from '.
 import { emTransacao, type Consultavel, type PoolLike } from '../../plataforma/db/pool.js';
 import { ErroBusinessMap, falhaGravada, type ClienteHttp } from '../../plataforma/http.js';
 import { fecharColeta, type StatusFinal } from '../operacao/index.js';
-import { CAMPOS_CARD, cardTemEtiqueta, CAMPOS_CUSTOMIZADOS_FORA, COLUNAS_LISTA, extrairResponsaveis, FALHA_TEMPO_BLOQUEIO_FORMA, reduzirTemposBloqueio, revisionIdDaTransicao, transicoesDoCard, type DominiosCamposCustomizados, type MapaTagsDeClasse } from './allow-list.js';
+import { CAMPOS_CARD, cardTemEtiqueta, CAMPOS_CUSTOMIZADOS_FORA, COLUNAS_LISTA, extrairResponsaveis, FALHA_ESFORCO_INVALIDO, FALHA_TEMPO_BLOQUEIO_FORMA, reduzirCamposNumericos, reduzirTemposBloqueio, revisionIdDaTransicao, transicoesDoCard, type DominiosCamposCustomizados, type MapaTagsDeClasse } from './allow-list.js';
 import { conferirParametros, hashesDaColeta, menorInicioCarga } from './controle-coleta.js';
 import { CAMPO_CUSTOMIZADO, PREFIXO_VALOR_ID, dominiosDeLinhas, type LinhaRefDominio } from './dominio-businessmap.js';
 import { ErroReferencia } from './referencia.js';
@@ -293,6 +293,8 @@ async function lerStream(x: Execucao, quadro: number, estado: EstadoCard, primei
         // ADR 0041: chave de `block_times` fora da forma vira uma linha de controle (id do card e nome da chave, nunca o valor); não torna a coleta parcial
         const formaInvalida = reduzirTemposBloqueio((card as Record<string, unknown>).block_times)?.chavesInvalidas ?? [];
         if (formaInvalida.length > 0) await registrarFalha(db, x.S, x.coletaId, entidade, id, `${FALHA_TEMPO_BLOQUEIO_FORMA} (${formaInvalida.join(', ')})`);
+        // K916-C1: esforço fora da forma vira uma linha de controle (id do card e código, nunca o valor)
+        if ((reduzirCamposNumericos((card as Record<string, unknown>).custom_fields)?.invalidos.length ?? 0) > 0) await registrarFalha(db, x.S, x.coletaId, entidade, id, FALHA_ESFORCO_INVALIDO);
         for (const t of transicoesDoCard(card) ?? []) {
           c.transicoes.lidas += 1;
           const revisionId = revisionIdDaTransicao(t);
