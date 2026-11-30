@@ -85,8 +85,15 @@ describe('papel dspd_api_capacidade (R12-2)', () => {
     expect(COLUNAS_PESSOA.some((p) => p.endsWith('.iniciativa_card_id'))).toBe(false);
     expect(grants.filter((g) => g.endsWith(' TO dspd_api') && g.includes('fato_apontamento') && g.includes('iniciativa_card_id'))).toEqual([]);
   });
+  it('K916-B1: o papel lê esforco_declarado de dim_card (número em horas, sem pessoa) e só ele; o dspd_api e as versões não o leem', () => {
+    expect(COLUNAS_API_CAPACIDADE['bm.dim_card']).toContain('esforco_declarado');
+    expect(COLUNAS_PESSOA.some((p) => p.endsWith('.esforco_declarado'))).toBe(false);
+    expect(grants.filter((g) => g.includes('esforco_declarado') && g.endsWith(' TO dspd_api'))).toEqual([]);
+    expect(grants.filter((g) => g.includes('esforco_declarado')).every((g) => g.includes(`ON ${S_PADRAO.bm}.dim_card TO dspd_api_capacidade`))).toBe(true);
+    expect(grants.filter((g) => g.includes('dim_card_versao') && g.includes('esforco_declarado'))).toEqual([]);
+  });
   it('E1.190: o papel lê card_pai e finalidade_principal de dim_card (rótulo e elo, sem pessoa); o dspd_api não muda', () => {
-    expect(doPapel).toContain(`GRANT SELECT (card_id, tipo, equipe, objetivo_estrategico, card_pai, finalidade_principal) ON ${S_PADRAO.bm}.dim_card TO dspd_api_capacidade`);
+    expect(doPapel).toContain(`GRANT SELECT (card_id, tipo, equipe, objetivo_estrategico, card_pai, finalidade_principal, esforco_declarado) ON ${S_PADRAO.bm}.dim_card TO dspd_api_capacidade`);
     for (const c of ['card_pai', 'finalidade_principal']) expect(COLUNAS_PESSOA.some((p) => p.endsWith(`.dim_card.${c}`))).toBe(false);
   });
   it('toda coluna concedida existe no catálogo das migrações (nome errado não pode ser descartado em silêncio)', () => {

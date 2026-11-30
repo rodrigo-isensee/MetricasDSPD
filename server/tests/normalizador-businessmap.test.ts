@@ -483,6 +483,16 @@ describe('L2-b: colunas de lista a partir de custom_fields e do mapa field_id ->
     expect(proj(cf({ field_id: '52', valor: 'saude_tecnologica' }), [], {}, REF).dim.finalidade_principal).toBeNull();
   });
 
+  it('K916-B1 (119): a chave esforco do staging vira dim.esforco_declarado (número bruto, zero fica zero); ausente, texto, negativo, acima de 9999 ou 3 casas ficam nulos, sem nota', () => {
+    for (const v of [0, 2.2, 8.8, 70.4, 9999]) expect(proj(card({ esforco: v })).dim.esforco_declarado).toBe(v);
+    for (const v of [undefined, null, '8.8', -1, 10000, 1.234, Number.NaN, {}, [8]]) {
+      const p = proj(card({ esforco: v }));
+      expect(p.dim.esforco_declarado, String(v)).toBeNull();
+      expect(p.notas).toEqual(proj(card()).notas);
+    }
+    expect(proj(card()).dim.esforco_declarado).toBeNull();
+  });
+
   it('105: fase_deteccao deixou de ser coluna de lista; campo mapeado a ela é ignorado e o dim traz nulo (a fase vem da projeção pela coluna do pai)', () => {
     const p = proj(cf({ field_id: '501', valor: 'Produção' }), [], {}, { ...REF, camposLista: new Map([['501', 'fase_deteccao']]) });
     expect(p.dim.fase_deteccao).toBeNull();
@@ -517,7 +527,7 @@ describe('L2-b: colunas de lista a partir de custom_fields e do mapa field_id ->
     for (const c of LISTA) expect(sem.dim[c]).toBeNull();
     const antes = Object.fromEntries(Object.entries(sem.dim).filter(([k]) => !(LISTA as readonly string[]).includes(k)));
     expect(Object.keys(antes)).toEqual(['card_id', 'tipo', 'card_pai', 'criado_em', 'comprometido_em', 'iniciado_em', 'saiu_backlog_em', 'concluido_em', 'arquivado_em',
-      'motivo_descarte', 'titulo', 'granularidade', 'equipe', 'quadro_id', 'coluna_atual_id', 'excluido_em', 'fora_do_recorte', 'data_acordada', 'origem_bug', 'classe_servico', 'etapa_deteccao', 'severidade']);
+      'motivo_descarte', 'titulo', 'granularidade', 'equipe', 'quadro_id', 'coluna_atual_id', 'excluido_em', 'fora_do_recorte', 'data_acordada', 'origem_bug', 'classe_servico', 'etapa_deteccao', 'esforco_declarado', 'severidade']);
     expect(sem.dim.classe_servico).toBeNull();
   });
 });

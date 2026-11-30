@@ -314,6 +314,8 @@ async function projetarLote(
     p.dim.fase_deteccao = typeof atual?.fase_deteccao === 'string' ? atual.fase_deteccao : null;
     // 113 (K-623b L2b): a etapa é projetada na mesma passada da fase e preservada do mesmo jeito
     p.dim.etapa_deteccao = typeof atual?.etapa_deteccao === 'string' ? atual.etapa_deteccao : null;
+    // K916-B1 (119): `numeric` volta do pg como texto ("8.80"); o número do card é 8.8. Compara como número, senão toda projeção abriria versão nova
+    if (atual !== undefined && atual.esforco_declarado !== null && atual.esforco_declarado !== undefined) atual.esforco_declarado = Number(atual.esforco_declarado);
     if (atual !== undefined && COLUNAS_VERSAO.every((c) => IGUAIS(atual[c], dim[c]))) continue;
     // vigente_de é o instante da coleta que viu a versão; nunca anterior nem igual à versão que ela substitui (a chave é card e vigente_de)
     const minimo = atual === undefined ? 0 : new Date(atual.vigente_de).getTime() + 1;
@@ -326,7 +328,7 @@ async function projetarLote(
   // dim_card: projeção, refeita por card (a história fica no staging e em dim_card_versao); `responsaveis` nunca vem do staging
   await db.query(`DELETE FROM ${S.bm}.dim_card WHERE card_id = ANY($1::text[])`, [ok]);
   const COLUNAS_DIM = ['card_id', 'tipo', 'card_pai', 'criado_em', 'comprometido_em', 'iniciado_em', 'saiu_backlog_em', 'concluido_em', 'arquivado_em', 'motivo_descarte', 'titulo',
-    'granularidade', 'equipe', 'quadro_id', 'coluna_atual_id', 'excluido_em', 'fora_do_recorte', 'data_acordada', 'classe_servico', 'fase_deteccao', 'etapa_deteccao', 'origem_bug', 'severidade', 'tamanho_declarado', ...COLUNAS_LISTA] as const;
+    'granularidade', 'equipe', 'quadro_id', 'coluna_atual_id', 'excluido_em', 'fora_do_recorte', 'data_acordada', 'classe_servico', 'fase_deteccao', 'etapa_deteccao', 'origem_bug', 'severidade', 'tamanho_declarado', 'esforco_declarado', ...COLUNAS_LISTA] as const;
   await inserir(db, `${S.bm}.dim_card`, [...COLUNAS_DIM, 'responsaveis', 'coletado_em', 'atualizado_por_coleta_id'],
     projetados.map(({ p }) => [...COLUNAS_DIM.map((c) => (p.dim as unknown as Record<string, Valor>)[c] ?? null), respDe(p.dim.card_id), inicio, coletaId]), '');
   // 105 (O22, B7b, R6-6): o DELETE + INSERT acima zera o primeiro toque; ele se refaz da staging e do controle do toque, sem chamar a API

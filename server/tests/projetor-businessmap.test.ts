@@ -241,6 +241,33 @@ describe('projetarBusinessMap (F4)', () => {
     expect(com(d, 'DELETE FROM dspd_bm.dim_card_versao')).toHaveLength(0);
   });
 
+  it('K916-B1 (119): o esforco do staging vai a dim_card e à versão nova; valor novo abre versão (SCD2), valor igual (numeric volta como texto 8.80) e card sem o campo não; nada é sobrescrito', async () => {
+    const vigente = (id: string, esforco: string | null) => ({
+      card_id: id, vigente_de: new Date('2026-10-01T00:00:00Z'), responsaveis: ['7'], titulo: 'T', tipo: 'Bug interno', granularidade: 'story', equipe: 'Time A', quadro_id: 'Q', coluna_atual_id: '3', card_pai: null,
+      motivo_descarte: null, fora_do_recorte: false, esforco_declarado: esforco,
+    });
+    const d = montar({
+      stg: [stg('71', { esforco: 17.6 }), stg('72', { esforco: 8.8 }), stg('73', {}), stg('74', { esforco: 4.4 })],
+      versoes: [vigente('71', '8.80'), vigente('72', '8.80'), vigente('73', null), vigente('74', null)],
+      dimCard: [{ card_id: '71', responsaveis: ['7'] }, { card_id: '72', responsaveis: ['7'] }, { card_id: '73', responsaveis: ['7'] }, { card_id: '74', responsaveis: ['7'] }],
+    });
+    const r = await proj(d);
+    expect(r.versoes).toBe(2);
+    const v = com(d, 'INSERT INTO dspd_bm.dim_card_versao')[0]!;
+    expect(v.texto).toContain('esforco_declarado');
+    expect(v.valores).toContain('71');
+    expect(v.valores).toContain('74');
+    expect(v.valores).toContain(17.6);
+    expect(v.valores).toContain(4.4);
+    expect(v.valores).not.toContain('72');
+    expect(v.valores).not.toContain('73');
+    const dim = com(d, 'INSERT INTO dspd_bm.dim_card ')[0]!;
+    expect(dim.texto).toContain('esforco_declarado');
+    expect(dim.valores).toEqual(expect.arrayContaining([17.6, 8.8, 4.4]));
+    expect(com(d, 'DELETE FROM dspd_bm.dim_card_versao')).toHaveLength(0);
+    expect(com(d, 'UPDATE dspd_bm.dim_card_versao')).toHaveLength(0);
+  });
+
   it('I-2: o conjunto lido pela coleta da mesma execução entra por gravarResponsaveis; null e card sem entrada não mudam nada', async () => {
     const d = montar({ stg: [stg('1'), stg('2'), stg('3')], versaoDoResponsavel: { vigente_de: new Date('2026-10-01T00:00:00Z'), responsaveis: ['5'] } });
     const r = await proj(d, { responsaveis: new Map<string, readonly string[] | null>([['1', ['5', '6']], ['2', null]]) });
