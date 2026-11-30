@@ -1,5 +1,6 @@
 export * from './modelo'
 export * from './indice'
+export * from './prioridade-matriz'
 export * from './totalizadores'
 export { calcularS1 } from './s1'
 export { calcularS2 } from './s2'
