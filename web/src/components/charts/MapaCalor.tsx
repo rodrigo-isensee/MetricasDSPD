@@ -20,7 +20,7 @@ export function MapaCalor({ linhas, colunas, valores, descricao, rotuloLinhas, s
   return (
     <div
       role="region"
-      aria-label={`Tabela de ${descricao}, role para os lados`}
+      aria-label={`Mapa de calor: ${descricao}, role para os lados`}
       tabIndex={0}
       className="max-w-full overflow-x-auto rounded-md border border-borda"
     >

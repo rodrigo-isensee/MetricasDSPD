@@ -67,6 +67,9 @@ describe('T1 lead time por prioridade', () => {
     expect(within(el).getByTestId('leitura-T1')).toHaveTextContent(
       'o pedido leva 38 dias úteis do pedido à entrega (tempo típico, o lead time)',
     )
+    expect(within(el).getByTestId('leitura-T1')).toHaveTextContent(
+      'A fila leva 22 dias úteis (tempo típico da etapa) e 58% do tempo passa antes de a equipe assumir o pedido',
+    )
     expect(within(el).getByRole('tab', { name: /Alta/ })).toBeInTheDocument()
     expect(within(el).getByText('Validação do negócio')).toBeInTheDocument()
     // a soma das medianas (38) só aparece como mediana do total quando for o P50 real; nunca como "soma"
@@ -74,7 +77,11 @@ describe('T1 lead time por prioridade', () => {
     const tab = within(el).getByTestId('tabela-T1')
     expect(within(tab).getByText('Média')).toBeInTheDocument()
     expect(within(tab).queryByText(/P85 do total/)).not.toBeInTheDocument()
-    expect(within(el).getByTestId('regua-niveis')).toHaveTextContent('Prazo seguro (P85)')
+    const regua = within(el).getByTestId('regua-niveis')
+    expect(regua).toHaveTextContent('Prazo seguro (P85)')
+    expect(regua).toHaveTextContent(/Tempo típico \(P50\).*38 dias úteis/)
+    expect(regua).toHaveTextContent(/Prazo seguro \(P85\).*60 dias úteis/)
+    expect(within(el).getByRole('columnheader', { name: 'Tempo típico (P50)' })).toBeInTheDocument()
     expect(el).toHaveTextContent('não é igual ao tempo típico total')
     expect(within(tab).queryByText(/Crítica/)).not.toBeInTheDocument()
     // K-604: o T1 empilha medianas por bloco; somar seria número de tempo novo, então não há coluna Total
@@ -253,6 +260,9 @@ describe('T2 aderência ao SLE', () => {
     const tab = within(el).getByTestId('tabela-T2')
     // n = 10 (< 20): o rótulo da barra não repete o aviso do selo
     expect(within(tab).getByRole('rowheader', { name: 'Crítica' })).toBeInTheDocument()
+    expect(
+      within(tab).getByRole('columnheader', { name: 'Dentro do prazo combinado (SLE) (%)' }),
+    ).toBeInTheDocument()
     expect(within(tab).queryByText(/Crítica.*amostra pequena/)).toBeNull()
     // n = 64 (>= 20): rótulo limpo, sem aviso
     expect(within(tab).getByRole('rowheader', { name: 'Média' })).toBeInTheDocument()
@@ -291,6 +301,7 @@ describe('T2 aderência ao SLE', () => {
     expect(within(el).getByTestId('leitura-T2')).not.toHaveTextContent('amostra pequena')
     expect(padrao).toHaveTextContent('publicado em 02/03/2026')
     const mapa = within(el).getByRole('region', { name: /qual etapa durou mais/ })
+    expect(mapa).toHaveAccessibleName(/^Mapa de calor: Nos itens que passaram do prazo/)
     expect(within(mapa).getByRole('row', { name: /Média/ })).toHaveTextContent('10')
     const faixa = within(el).getByTestId('sem-prioridade-T2')
     expect(faixa).toHaveTextContent('Sem prioridade (BusinessMap): 1 de 120 entregues (1%).')
