@@ -233,7 +233,9 @@ describe('O4: empilhar por tipo', () => {
     const caixa = within(el).getByRole('checkbox', { name: 'Empilhar por tipo' })
     expect(caixa).toBeChecked()
     expect(within(el).getByRole('list', { name: 'Legenda' })).toHaveTextContent(/Melhoria/)
-    expect(within(el).getByRole('list', { name: 'Legenda' })).toHaveTextContent(/Mediana/)
+    expect(within(el).getByRole('list', { name: 'Legenda' })).toHaveTextContent(
+      /Mediana das semanas/,
+    )
     await userEvent.click(caixa)
     expect(within(el).queryByRole('list', { name: 'Legenda' })?.textContent ?? '').not.toContain(
       'Melhoria',

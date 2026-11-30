@@ -149,6 +149,15 @@ describe('O27 Causa raiz dos bugs', () => {
     expect(screen.queryByTestId('o27-maior')).not.toBeInTheDocument()
   })
 
+  it('o texto visível não usa o id interno "O O15"; chama-o de cartão do núcleo', async () => {
+    const cartao = await abrir([
+      coluna('Bug interno', INTERNO, 7),
+      coluna('Defeito em produção', PRODUCAO, 0),
+    ])
+    expect(cartao.textContent).not.toMatch(/O O15/)
+    expect(within(cartao).getByText(/Cartão do núcleo, no mesmo painel/)).toBeInTheDocument()
+  })
+
   it('leia junto pelo catálogo: links para O15, O16 e O17 dentro do cartão', async () => {
     const cartao = await abrir([
       coluna('Bug interno', INTERNO, 7),

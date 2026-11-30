@@ -364,7 +364,24 @@ describe('O15 bugs por fase (E1 a E3)', () => {
       cor('Contido pela equipe'),
       cor('Chegou ao negócio'),
       cor('Escapou para produção'),
-    ]).toEqual(['var(--serie-1)', 'var(--serie-2)', 'var(--serie-3)'])
+    ]).toEqual(['var(--serie-1)', 'var(--serie-5)', 'var(--serie-alerta)'])
+  })
+  it('O15: a linha mensal nomeia as séries "Contidos pela equipe (%)" e "Escaparam para produção (%)"', async () => {
+    renderizarApp(
+      URL,
+      new FonteFixa({
+        O15: {
+          ...dto(20),
+          serieMensal: [
+            { mes: '2026-08', contencao: taxaOk(12, 20), escape: taxaOk(1, 20) },
+            { mes: '2026-09', contencao: taxaOk(13, 20), escape: taxaOk(2, 20) },
+          ],
+        },
+      }),
+    )
+    const el = await cartao('O15')
+    expect(within(el).getAllByText('Contidos pela equipe (%)').length).toBeGreaterThan(0)
+    expect(within(el).getAllByText('Escaparam para produção (%)').length).toBeGreaterThan(0)
   })
   it('E1: com 19 bugs só contagens', async () => {
     renderizarApp(URL, new FonteFixa({ O15: dto(19) }))
@@ -406,7 +423,7 @@ describe('O15 fase de detecção com dado real (CA-1 a CA-11)', () => {
   it('CA-1 e CA-2: nota com N e M, plural e singular', async () => {
     const el = await abrir(mk([20, 5, 5, 5, 5], 40, 3))
     expect(within(el).getByTestId('o15-fora')).toHaveTextContent(
-      '3 de 43 bugs do período ficaram fora desta conta: não têm fase de detecção na base. O O15 conta só bugs ligados a um card da demanda; bug sem card da demanda, ligado a Sprint ou a item em backlog não entra.',
+      '3 de 43 bugs do período ficaram fora desta conta: não têm fase de detecção na base. Este cartão conta só bugs ligados a um card da demanda; bug sem card da demanda, ligado a Sprint ou a item em backlog não entra.',
     )
   })
   it('CA-2: singular', async () => {
@@ -432,7 +449,7 @@ describe('O15 fase de detecção com dado real (CA-1 a CA-11)', () => {
     const el = await abrir(mk([null, null, null, null, null], 0, 1))
     expect(within(el).queryByTestId('estado-vazio-O15')).toBeNull()
     expect(within(el).getByTestId('o15-fora')).toHaveTextContent(
-      '1 de 1 bug do período ficou fora desta conta: não tem fase de detecção na base. O O15 conta só bugs ligados a um card da demanda;',
+      '1 de 1 bug do período ficou fora desta conta: não tem fase de detecção na base. Este cartão conta só bugs ligados a um card da demanda;',
     )
     expect(el).toHaveTextContent(
       'Percentuais indisponíveis: amostra pequena, 0 bugs. Nenhum bug com fase de detecção no período.',

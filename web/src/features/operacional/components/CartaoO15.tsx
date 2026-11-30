@@ -10,8 +10,8 @@ import { useMetricaDoCartao } from '@/features/painel/useMetricaDoCartao'
 
 const GRUPOS = [
   { chave: 'contido', rotulo: 'Contido pela equipe', cor: 1, padrao: 'liso' },
-  { chave: 'negocio', rotulo: 'Chegou ao negócio', cor: 2, padrao: 'liso' },
-  { chave: 'producao', rotulo: 'Escapou para produção', cor: 3, padrao: 'liso' },
+  { chave: 'negocio', rotulo: 'Chegou ao negócio', cor: 5, padrao: 'liso' },
+  { chave: 'producao', rotulo: 'Escapou para produção', cor: 4, padrao: 'liso', papel: 'alerta' },
 ] as const
 
 type DadosO15 = NonNullable<ReturnType<typeof useMetricaDoCartao<'O15'>>['dados']>
@@ -125,9 +125,9 @@ export function CartaoO15({ filtros }: { filtros: FiltrosFluxo }) {
           </p>
           {d.bugsSemFase > 0 && (
             <p className="text-sm" data-testid="o15-fora">
-              {textoFora(d.bugsSemFase, d.base.n + d.bugsSemFase)} O O15 conta só bugs ligados a um
-              card da demanda; bug sem card da demanda, ligado a Sprint ou a item em backlog não
-              entra.
+              {textoFora(d.bugsSemFase, d.base.n + d.bugsSemFase)} Este cartão conta só bugs ligados
+              a um card da demanda; bug sem card da demanda, ligado a Sprint ou a item em backlog
+              não entra.
             </p>
           )}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -187,6 +187,7 @@ export function CartaoO15({ filtros }: { filtros: FiltrosFluxo }) {
                 rotulo: g.rotulo,
                 cor: g.cor,
                 padrao: g.padrao,
+                ...('papel' in g ? { papel: g.papel } : {}),
               }))}
             />
           )}
@@ -220,8 +221,13 @@ export function CartaoO15({ filtros }: { filtros: FiltrosFluxo }) {
                 },
               }))}
               series={[
-                { chave: 'contencao', rotulo: 'Contenção', cor: 1, traco: 'solido' },
-                { chave: 'escape', rotulo: 'Escape', cor: 2, traco: 'tracejado' },
+                { chave: 'contencao', rotulo: 'Contidos pela equipe (%)', cor: 1, traco: 'solido' },
+                {
+                  chave: 'escape',
+                  rotulo: 'Escaparam para produção (%)',
+                  cor: 2,
+                  traco: 'tracejado',
+                },
               ]}
               marcacoes={d.criterios.serie}
               altura={200}

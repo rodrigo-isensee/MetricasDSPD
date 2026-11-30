@@ -131,10 +131,14 @@ export function CartaoO4({ filtros }: { filtros: FiltrosFluxo }) {
                   faixa: {
                     min: valor.min,
                     max: valor.max,
-                    rotulo: 'Faixa (mín a máx)',
+                    rotulo: 'Faixa de vazão (mínimo a máximo)',
                   },
                   referencias: [
-                    { valor: valor.mediana, rotulo: 'Mediana', traco: 'tracejado' as const },
+                    {
+                      valor: valor.mediana,
+                      rotulo: 'Mediana das semanas',
+                      traco: 'tracejado' as const,
+                    },
                   ],
                 }
               : {})}
