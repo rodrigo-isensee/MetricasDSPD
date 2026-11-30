@@ -871,6 +871,13 @@ const rotuloPassagens = (faixa: string): string =>
         ? '4 ou mais passagens de mão'
         : `${faixa} passagens de mão`
 
+/** Textos da F3a (docs/ux/121-k549-f3-texto.md), iguais ao documento. */
+const TEXTO_O26_DEMANDAS_SEM_DADO = 'Demandas sem dado'
+const TEXTO_O26_ESTADO_VAZIO =
+  'Sem dado para mostrar: nenhuma demanda entregue na janela tem histórico de atendimento que cubra o compromisso até a entrega. As demandas sem dado não são contadas como 0 passagens.'
+const NOME_O26_ESTADO_VAZIO =
+  'Sem dado: nenhuma demanda entregue na janela tem histórico de atendimento que cubra o compromisso.'
+
 function leituraO26(d: ResultadoO26, tipo: string | null): string | undefined {
   const b = d.porTipo.find((x) => x.tipo === tipo)
   if (!b || b.entregas === 0) return undefined
@@ -900,6 +907,20 @@ export function CartaoO26({ filtros }: P) {
       {(r) => {
         const b = r.porTipo.find((x) => x.tipo === atual)
         if (!b || !atual) return null
+        // F3a: com todas as demandas sem dado o card inteiro mostra o estado vazio; o estado antes da virada
+        // (sem dado real, tratado no cartão) tem precedência e nunca aparece junto.
+        if (r.porTipo.every((t) => t.entregas === 0) && r.porTipo.some((t) => t.semDado > 0)) {
+          return (
+            <div
+              role="status"
+              aria-label={NOME_O26_ESTADO_VAZIO}
+              data-testid="o26-estado-vazio"
+              className="rounded-md border border-dashed border-borda-controle p-4 text-sm text-texto-2"
+            >
+              {TEXTO_O26_ESTADO_VAZIO}
+            </div>
+          )
+        }
         return (
           <PorTipo codigo="O26" tipos={tipos} atual={atual} aoEscolher={setTipo}>
             <div className="flex flex-col gap-3">
@@ -942,13 +963,7 @@ export function CartaoO26({ filtros }: P) {
               />
               {b.semDado > 0 && (
                 <AvisoInfo testid="o26-sem-dado">
-                  {fmtInteiro(b.semDado)}{' '}
-                  {plural(
-                    b.semDado,
-                    'entrega sem a contagem de passagens fica à parte',
-                    'entregas sem a contagem de passagens ficam à parte',
-                  )}
-                  ; não contam como "zero passagens".
+                  {TEXTO_O26_DEMANDAS_SEM_DADO}: {fmtInteiro(b.semDado)}
                 </AvisoInfo>
               )}
               <Leia>

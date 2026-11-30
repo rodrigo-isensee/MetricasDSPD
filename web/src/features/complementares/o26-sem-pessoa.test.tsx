@@ -34,11 +34,11 @@ describe('O26 renderizado: nenhuma palavra de pessoa em nenhum texto da tela', (
     expect(texto).not.toMatch(PALAVRAS_PROIBIDAS_O26)
   })
 
-  it('sem dado real: o motivo mostrado também fala da demanda, sem palavra de pessoa', async () => {
+  it('sem dado real: o motivo mostrado fala do histórico de atendimento, sem palavra de pessoa', async () => {
     renderizarCartao(<CartaoO26 filtros={FILTROS_FLUXO} />, { fonte: new FonteSemDado() })
     const el = await screen.findByTestId('metrica-O26')
     const motivo = await within(el).findByTestId('motivo-sem-dado-real-O26')
-    expect(motivo).toHaveTextContent(/passagens de mão de cada demanda desde 09\/11\/2026/)
+    expect(motivo).toHaveTextContent(/o histórico de atendimento começou em 09\/11\/2026/)
     expect(el.textContent).toMatch(/Sem dado real/)
     expect(el.textContent).not.toMatch(PALAVRAS_PROIBIDAS_O26)
   })

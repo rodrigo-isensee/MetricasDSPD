@@ -60,8 +60,8 @@ const FRASE_DO_MOTIVO: ReadonlyMap<string, string> = new Map([
   [MOTIVO_O17_CAUSA_RAIZ_SEM_DADO_REAL, MOTIVO_O17_CAUSA_RAIZ_SEM_DADO_REAL],
   [
     MOTIVO_O26_HISTORICO_RESPONSAVEIS,
-    // K-583: frase do front com a demanda como sujeito; o texto do contrato fala de pessoa e só as datas são usadas.
-    `A base guarda as passagens de mão de cada demanda desde ${dataEmDiaMesAno(O26_INICIO_HISTORICO_PASSAGENS)}; a métrica precisa de 12 semanas de histórico e passa a ter dado real a partir de ${dataEmDiaMesAno(O26_DATA_DADO_REAL)}.`,
+    // K-549 F3b: texto aprovado da F3a para o estado antes da virada; as datas vêm das constantes do contrato.
+    `Ainda sem dado real: o histórico de atendimento começou em ${dataEmDiaMesAno(O26_INICIO_HISTORICO_PASSAGENS)} e precisa de 12 semanas para a janela ficar completa. A métrica passa a mostrar dado real em ${dataEmDiaMesAno(O26_DATA_DADO_REAL)}.`,
   ],
   [MOTIVO_S11_CONVERSAO_SEM_DADO_REAL, MOTIVO_S11_CONVERSAO_SEM_DADO_REAL],
 ])
