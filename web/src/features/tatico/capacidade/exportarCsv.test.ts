@@ -1,6 +1,8 @@
 import type { PessoaCapacidade, RespostaCapacidade } from '@metricas-dspd/contratos'
+import { gerarCapacidadeMock } from '@metricas-dspd/mock'
 import { describe, expect, it } from 'vitest'
 import { montarCsvIndicadores, montarCsvPessoas } from './exportarCsv'
+import { PLACAR } from './textos'
 
 type Linhas = RespostaCapacidade['businessmap']['placar']['linhas']
 type Totais = RespostaCapacidade['businessmap']['capacidade']['total']
@@ -76,5 +78,31 @@ describe('119 F5a: montagem dos CSV da aba Capacidade', () => {
     expect(l[3]).toMatch(/^"'-3,2";.*"Amostra pequena, 5 dias úteis"$/)
     expect(l[4]).toMatch(/^"Ana ""A""";.*;100%;"sem dado";""$/)
     expect(csv).not.toMatch(/R\$|custo/i)
+  })
+
+  it('arquivo 1 com indicadores das duas fontes: cada linha tem uma fonte só', () => {
+    const dto = gerarCapacidadeMock({ hoje: '2026-11-15T12:00:00-03:00' })
+    const bm = dto.businessmap
+    const csv = montarCsvIndicadores(
+      bm.placar.linhas,
+      dto.acelerato.indicadores,
+      bm.capacidade.total,
+    )
+    const dados = csv.split('\r\n').slice(1).filter(Boolean)
+    const doAcelerato = dados.filter((l) => l.startsWith(`"${PLACAR.fonteAcelerato}";`))
+    expect(dto.acelerato.indicadores.length).toBeGreaterThan(0)
+    expect(doAcelerato).toHaveLength(dto.acelerato.indicadores.length)
+    expect(dados.filter((l) => l.startsWith('"BusinessMap";'))).toHaveLength(
+      dados.length - doAcelerato.length,
+    )
+  })
+
+  it('arquivo 2: cabeçalho de 8 colunas mais o aviso de amostra, sem coluna de custo', () => {
+    const cabecalho = montarCsvPessoas([pessoa('Ana')])
+      .split('\r\n')[1]!
+      .split(';')
+    expect(cabecalho).toHaveLength(9)
+    expect(cabecalho.at(-1)).toBe('"Aviso de amostra"')
+    expect(cabecalho.join(';')).not.toMatch(/custo|R\$/i)
   })
 })

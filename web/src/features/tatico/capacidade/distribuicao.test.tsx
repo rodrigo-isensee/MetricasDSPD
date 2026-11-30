@@ -60,11 +60,11 @@ describe('Distribuicao (F2c)', () => {
       expect(texto).not.toMatch(/meta/i)
     }
     expect(screen.getByTestId('legenda-administrativo').textContent).toBe(
-      'Horas apontadas em cards dos tipos Gestão, Status report e Sprint. Template Gestão / Administrativa, lido pelo tipo Gestão (e Status report); card do ciclo, lido pelo tipo Sprint.',
+      'Horas apontadas em cards dos tipos Gestão, Status report e Sprint. Entram os cards do template Gestão / Administrativa (lidos pelo tipo Gestão ou Status report) e os cards do ciclo (lidos pelo tipo Sprint).',
     )
     expect(LEGENDA_ADMINISTRATIVO).toBe(screen.getByTestId('legenda-administrativo').textContent)
     expect(comoLer).toBe(
-      'Administrativo reúne as horas apontadas em cards dos tipos Gestão, Status report e Sprint. Template Gestão / Administrativa, lido pelo tipo Gestão (e Status report); card do ciclo, lido pelo tipo Sprint. A regra é por tipo de card, não por pessoa.',
+      'Administrativo reúne as horas apontadas em cards dos tipos Gestão, Status report e Sprint. Entram os cards do template Gestão / Administrativa (lidos pelo tipo Gestão ou Status report) e os cards do ciclo (lidos pelo tipo Sprint). Exceção: card desses tipos com objetivo Obrigação legal vai para o Regulatório. A regra é por tipo de card, não por pessoa.',
     )
     expect([...TIPOS_ADMINISTRATIVO]).toEqual(TIPOS_DA_BK1B)
   })

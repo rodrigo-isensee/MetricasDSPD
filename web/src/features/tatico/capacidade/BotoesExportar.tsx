@@ -3,9 +3,14 @@ import { Botao } from '@/components/ui'
 import { montarCsvIndicadores, montarCsvPessoas } from './exportarCsv'
 import { EXPORTAR } from './textos'
 
-/** Nome do arquivo: prefixo, mês e recorte (a equipe escolhida; "todas" quando não há), ligados por `_`. */
+const sanear = (texto: string) => texto.replace(/[^\p{L}\p{N}-]+/gu, '-')
+
+/** Nome do arquivo: prefixo, mês e recorte (a equipe escolhida; "todas" quando não há), ligados por `_`. Mês e equipe vêm da URL e são saneados. */
 export const nomeDoCsv = (prefixo: string, mes: string, equipe: string) =>
-  [prefixo, mes, equipe.replace(/[^\p{L}\p{N}-]+/gu, '-')].join('_') + '.csv'
+  [prefixo, sanear(mes), sanear(equipe)].join('_') + '.csv'
+
+/** Prazo para o navegador iniciar o download antes de soltar a URL do arquivo. */
+const REVOGAR_APOS_MS = 1000
 
 function baixar(nome: string, texto: string) {
   const url = URL.createObjectURL(new Blob([texto], { type: 'text/csv;charset=utf-8' }))
@@ -13,7 +18,7 @@ function baixar(nome: string, texto: string) {
   a.href = url
   a.download = nome
   a.click()
-  URL.revokeObjectURL(url)
+  setTimeout(() => URL.revokeObjectURL(url), REVOGAR_APOS_MS)
 }
 
 /** 119 F5b (G9): os dois CSV da aba Capacidade, montados no navegador a partir do DTO já carregado. Só nesta aba e só com dados. */
