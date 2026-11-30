@@ -85,7 +85,7 @@ describe('fonte única dos termos', () => {
 const CITAM_O_TERMO_HOJE = new Set([
   'components/ui/AmostraInsuficiente.tsx',
   'components/ui/LegendaPercentis.tsx',
-  'components/ui/ReguaPercentis.tsx',
+  'components/ui/RodapeJanelaPercentis.tsx',
   'components/ui/SeloJanela.tsx',
   'content/catalogo-metricas.ts',
   'features/ajuda/AjudaPage.tsx',

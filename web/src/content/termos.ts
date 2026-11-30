@@ -20,6 +20,7 @@ export {
   ancoraTermo,
   leituraPercentil,
   PERCENTIS_PUBLICADOS,
+  TEXTO_LINK_PERCENTIL,
   type PercentilPublicado,
 } from './termos-base'
 
