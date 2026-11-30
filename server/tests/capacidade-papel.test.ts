@@ -73,6 +73,13 @@ describe('papel dspd_api_capacidade (R12-2)', () => {
     });
     expect(pessoa.sort()).toEqual(['dim_responsavel.pessoa_ref', 'dim_responsavel.responsavel_nome', 'fato_apontamento.pessoa_ref', 'ref_pessoa_setor.pessoa_ref']);
   });
+  it('E1.174: ref_tipo_card.nome entra no GRANT por coluna do papel da capacidade; o dspd_api fica com o GRANT de tabela de antes, sem GRANT por coluna novo', () => {
+    expect(doPapel).toContain(`GRANT SELECT (tipo_id, nome, categoria, vigente_ate) ON ${S_PADRAO.bm}.ref_tipo_card TO dspd_api_capacidade`);
+    expect(COLUNAS_API_CAPACIDADE['bm.ref_tipo_card']).toEqual(['tipo_id', 'nome', 'categoria', 'vigente_ate']);
+    const todos = gerarGrants(S_PADRAO, catalogo(), { papelCapacidade: true });
+    expect(todos).toContain(`GRANT SELECT ON ${S_PADRAO.bm}.ref_tipo_card TO dspd_api`);
+    expect(todos.filter((g) => g.includes('ref_tipo_card') && g.endsWith(' TO dspd_api') && g.includes('('))).toEqual([]);
+  });
   it('toda coluna concedida existe no catálogo das migrações (nome errado não pode ser descartado em silêncio)', () => {
     const cat = catalogo();
     for (const [chave, colunas] of Object.entries(COLUNAS_API_CAPACIDADE)) {

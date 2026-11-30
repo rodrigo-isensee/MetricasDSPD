@@ -129,13 +129,19 @@ interface Execucao {
   r: Pick<ResultadoApontamento, 'lidos' | 'inseridos' | 'jaExistentes' | 'invalidos' | 'excluidos' | 'reaparecidos' | 'usuarios'>;
 }
 
-/** Tipo do card do apontamento; apontamento de subtarefa vale o tipo do card pai. Só `type_id` (dígitos), nunca texto. */
-const tipoDoApontamento = (x: Execucao, l: { card_id: string; parent_card_id: string | null }): string | null =>
-  idDoBm(x.tipos.get(l.card_id) ?? x.tipos.get(l.parent_card_id ?? '') ?? null);
+/**
+ * Tipo do card do apontamento; apontamento de subtarefa (`subtask_id`) vale o tipo do card pai (o card-alvo da hora, P5), com o da própria subtarefa só se o pai não tem tipo.
+ * Fora de subtarefa, o do próprio card e, sem ele, o do pai. Só `type_id` (dígitos), nunca texto.
+ */
+const tipoDoApontamento = (x: Execucao, l: { card_id: string; parent_card_id: string | null; subtask_id: string | null }): string | null => {
+  const proprio = x.tipos.get(l.card_id);
+  const pai = x.tipos.get(l.parent_card_id ?? '');
+  return idDoBm((l.subtask_id !== null ? (pai ?? proprio) : (proprio ?? pai)) ?? null);
+};
 
 /** Classifica em memória (o comentário é descartado aqui). Função que lança ou devolve fora da lista fechada vira `null` (falha só com código). */
 function classificarComSeguranca(
-  x: Execucao, l: { linha: { card_id: string; parent_card_id: string | null; category_id: string | null }; comentario: string | null },
+  x: Execucao, l: { linha: { card_id: string; parent_card_id: string | null; subtask_id: string | null; category_id: string | null }; comentario: string | null },
 ): SaidaClassificacao | null {
   try {
     return conferirClassificacao(x.d.classificar({ comentario: l.comentario, typeId: tipoDoApontamento(x, l.linha), categoriaId: l.linha.category_id }));

@@ -95,6 +95,7 @@ export const lerCategorias = (caminho: URL | string = ARQUIVO_CATEGORIAS): Categ
 export interface CardParaCategoria {
   objetivo?: string | null;
   finalidade?: string | null;
+  /** Nome do tipo no BusinessMap (`ref_tipo_card.nome`; a regra `tipo` compara o slug dele). Nunca o `dim_card.tipo`. */
   tipo?: string | null;
   template?: string | null;
   coluna?: string | null;

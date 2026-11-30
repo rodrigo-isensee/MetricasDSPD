@@ -28,15 +28,39 @@ const recusa = (f: () => unknown): ErroCategorias => {
 describe('arquivo versionado das regras de categoria', () => {
   it('o arquivo do repositório é válido: Regulatório pelo objetivo Obrigação legal primeiro (P5) e as 4 finalidades do campo 52 (C2)', () => {
     const { sha256 } = lerCategorias();
-    expect(DO_REPO.versao).toBe('2026-11-29-v2');
+    expect(DO_REPO.versao).toBe('2026-11-29-v3');
     expect(DO_REPO.regras.map((r) => [r.ordem, r.tipoRegra, r.valor, r.categoria])).toEqual([
       [10, 'objetivo', 'obrigacao-legal', 'regulatorio'],
+      [11, 'tipo', 'gestao', 'administrativo'],
+      [12, 'tipo', 'status-report', 'administrativo'],
+      [13, 'tipo', 'sprint', 'administrativo'],
       [20, 'finalidade', 'evolucao_negocio', 'evolucao-negocio'],
       [30, 'finalidade', 'saude_tecnologica', 'saude-tecnologica'],
       [40, 'finalidade', 'eficiencia_engenharia', 'eficiencia-engenharia'],
       [50, 'finalidade', 'regulatorio', 'regulatorio'],
     ]);
     expect(sha256).toMatch(/^[0-9a-f]{64}$/);
+  });
+  it('Administrativo pelo nome do tipo (BK1b, E1.176): Gestão, Status Report e a Sprint; o resto não', () => {
+    const adm = (c: CardParaCategoria) => classificarCategoria(c, DO_REPO.regras).categoria;
+    // (1) Gestão sob projeto com finalidade evolucao_negocio: o tipo (ordem 11) vem antes da finalidade (ordem 20)
+    const projeto: CardParaCategoria = { finalidade: 'evolucao_negocio' };
+    expect(adm({ tipo: 'Gestão', pai: projeto })).toBe('administrativo');
+    // (2) hora em subtarefa de card Gestão: a subtarefa segue o card dela
+    expect(adm({ ehSubtarefa: true, tipo: 'Subtarefa', pai: { tipo: 'Gestão', pai: projeto } })).toBe('administrativo');
+    // (3) direto no card Sprint é administrativo; em story filha da Sprint, não: segue a finalidade herdada
+    expect(adm({ tipo: 'Sprint' })).toBe('administrativo');
+    expect(adm({ tipo: 'Story', pai: { tipo: 'Sprint', pai: projeto } })).toBe('evolucao-negocio');
+    expect(adm({ tipo: 'Story', pai: { tipo: 'Sprint' } })).toBe('nao-classificado');
+    // (4) Status Report
+    expect(adm({ tipo: 'Status Report' })).toBe('administrativo');
+    // (5) Acompanhamento Atividades, Processos, Risco e Dependência ficam fora
+    for (const tipo of ['Acompanhamento Atividades', 'Processos', 'Risco', 'Dependência', 'Discovery']) expect(adm({ tipo })).toBe('nao-classificado');
+    expect(adm({ tipo: 'Risco', pai: projeto })).toBe('evolucao-negocio'); // herda a finalidade (Q-E = a)
+    // (6) Gestão com objetivo Obrigação legal: o objetivo (ordem 10) vale antes do tipo
+    expect(adm({ tipo: 'Gestão', objetivo: 'obrigacao-legal' })).toBe('regulatorio');
+    // o nome sem acento e em outra caixa também casa (slug)
+    expect(adm({ tipo: 'GESTAO' })).toBe('administrativo');
   });
   it('as regras de finalidade usam os códigos do campo 52 em businessmap-dominio.json (value_id 140 a 143, Regulatório incluído)', () => {
     const dominio = JSON.parse(readFileSync(new URL('../../docs/architecture/fontes/businessmap-dominio.json', import.meta.url), 'utf8')) as {

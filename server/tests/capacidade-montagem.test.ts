@@ -14,22 +14,30 @@ const REGRAS: RegraCategoria[] = [
 ];
 
 describe('classificarLinhas (P5, nota E1.69)', () => {
-  const bruta = (o: Partial<Parameters<typeof classificarLinhas>[0][number]> = {}) => ({ mes: '2026-10', tipo: 'Melhoria', objetivo: null, categoriaTipo: null, apontamentos: 3, segundos: 3600, ...o });
+  const bruta = (o: Partial<Parameters<typeof classificarLinhas>[0][number]> = {}) => ({ mes: '2026-10', tipo: 'Melhoria', tipoNome: null, objetivo: null, categoriaTipo: null, apontamentos: 3, segundos: 3600, ...o });
   it('a hora num card de um tipo do mapa_tipos sai com a categoria que o mapa dá a esse tipo', () => {
     const [l] = classificarLinhas([bruta({ tipo: 'Bug', categoriaTipo: 'bug_interno' })], REGRAS);
     expect(l).toMatchObject({ categoriaTipo: 'bug_interno', categoria: 'nao-classificado', mes: '2026-10', segundos: 3600, apontamentos: 3 });
   });
   it('a categoria de investimento vem da primeira regra que casa: objetivo antes do tipo; sem regra, nao-classificado', () => {
     const r = classificarLinhas([
-      bruta({ objetivo: 'obrigacao_legal', tipo: 'Chamado' }), // objetivo (ordem 10) vence o tipo (ordem 20)
-      bruta({ tipo: 'Chamado', categoriaTipo: 'requisicao' }),
-      bruta({ tipo: 'Melhoria' }),
-      bruta({ tipo: null }),
+      bruta({ objetivo: 'obrigacao_legal', tipoNome: 'Chamado' }), // objetivo (ordem 10) vence o tipo (ordem 20)
+      bruta({ tipoNome: 'Chamado', categoriaTipo: 'requisicao' }),
+      bruta({ tipoNome: 'Melhoria' }),
+      bruta({ tipoNome: null }),
     ], REGRAS);
     expect(r.map((l) => l.categoria)).toEqual(['regulatorio', 'sustentacao', 'nao-classificado', 'nao-classificado']);
   });
+  it('a regra de tipo compara o nome do tipo (tipoNome), nunca dim_card.tipo (BK1b, E1.176, aceite 7)', () => {
+    const r = classificarLinhas([
+      bruta({ tipo: 'produto', tipoNome: 'Chamado' }), // dim_card.tipo é 'produto', o nome do tipo casa chamado
+      bruta({ tipo: 'Chamado', tipoNome: 'Story' }), // dim_card.tipo diz Chamado, mas o nome do tipo não casa
+      bruta({ tipo: 'Chamado', tipoNome: null }),
+    ], REGRAS);
+    expect(r.map((l) => l.categoria)).toEqual(['sustentacao', 'nao-classificado', 'nao-classificado']);
+  });
   it('sem regra carregada tudo cai em nao-classificado, nunca em chute; não muda a lista recebida', () => {
-    const entrada = [bruta({ tipo: 'Chamado' })];
+    const entrada = [bruta({ tipoNome: 'Chamado' })];
     const copia = JSON.stringify(entrada);
     expect(classificarLinhas(entrada, []).map((l) => l.categoria)).toEqual(['nao-classificado']);
     expect(JSON.stringify(entrada)).toBe(copia);
