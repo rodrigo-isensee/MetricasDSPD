@@ -255,7 +255,7 @@ const NOTAS_COMPLEMENTARES_BASE: Record<Id, TextoNota> = {
   O19: {
     oQueE: 'Quantos dias úteis de bloqueio cada causa somou e quantas vezes ela travou o trabalho.',
     comoSeCalcula:
-      'Somamos, por motivo (a lista fechada de 7 motivos possíveis), os dias úteis dos bloqueios já encerrados no período e contamos quantas vezes cada motivo travou o trabalho. O percentual é sobre o total de dias bloqueados. Quando um motivo tem 20 bloqueios ou mais, mostramos também o tempo típico (P50) e o prazo seguro (P85) da duração. Bloqueios ainda abertos ficam fora desta soma: estão em "Bloqueados agora".',
+      'Somamos, por motivo (a lista fechada de 7 motivos possíveis), os dias úteis dos bloqueios já encerrados no período e contamos quantas vezes cada motivo travou o trabalho. O percentual é sobre o total de dias bloqueados. Mostramos também o tempo típico (P50) e o prazo seguro (P85) da duração; com menos de 20 bloqueios no motivo, o percentual e a duração saem com o selo de amostra pequena e o número de bloqueios. Bloqueios ainda abertos ficam fora desta soma: estão em "Bloqueados agora".',
     comoLer:
       'A lista vai do motivo que mais somou dias ao que menos somou. Mostra onde o fluxo trava; o motivo é uma causa, não uma pessoa. Leia junto com "Bloqueados agora" e com a eficiência de fluxo (O5).',
     meta: 'Sem meta numérica.',
@@ -275,16 +275,17 @@ const NOTAS_COMPLEMENTARES_BASE: Record<Id, TextoNota> = {
   O21: {
     oQueE: 'Quanto das entregas voltou para uma etapa anterior e por onde essa volta acontece.',
     comoSeCalcula:
-      'Das entregas do período, vemos quantas voltaram pelo menos uma vez para uma etapa anterior antes de ficarem prontas. A tabela mostra de qual etapa para qual etapa os itens voltaram (voltar de "Entregue" é uma reabertura). Comparamos o prazo seguro (P85) e o tempo típico (P50) das entregas com retorno e sem retorno, por tipo, só quando cada grupo tem 20 entregas ou mais. O percentual também só aparece com 20 entregas ou mais.',
+      'Das entregas do período, vemos quantas voltaram pelo menos uma vez para uma etapa anterior antes de ficarem prontas. A tabela mostra de qual etapa para qual etapa os itens voltaram (voltar de "Entregue" é uma reabertura). Comparamos o prazo seguro (P85) e o tempo típico (P50) das entregas com retorno e sem retorno, por tipo, e o selo de amostra pequena aparece quando algum grupo tem menos de 20 entregas. O percentual de 1 a 19 entregas também sai com o selo e o n.',
     comoLer:
       'Mostra o quanto o retrabalho aumenta o prazo, não quem errou. Com "Todas" as equipes, a tabela usa o tipo da coluna. Leia junto com a vazão de defeitos (O13) e a eficiência de fluxo (O5).',
     meta: 'Sem meta numérica.',
-    cuidados: 'Abaixo de 20 entregas, só "k de n". Não compara times.',
+    cuidados:
+      'Abaixo de 20 entregas, o valor sai com o selo de amostra pequena e o n; sem nenhuma entrega, só "0 de 0". Não compara times.',
   },
   O22: {
     oQueE: 'Quanto tempo um pedido espera até alguém reagir a ele.',
     comoSeCalcula:
-      'Contamos os dias úteis entre a criação do pedido e o primeiro comentário humano nele. Mudar de coluna, atribuir ou comentário de automação não contam como reação. Mostramos o tempo típico (P50), o prazo seguro (P85) e o limite do normal (P95) por tipo, nas últimas 12 semanas, só com 20 pedidos com reação no tipo. Só o momento da reação é guardado, nunca quem comentou nem o texto.',
+      'Contamos os dias úteis entre a criação do pedido e o primeiro comentário humano nele. Mudar de coluna, atribuir ou comentário de automação não contam como reação. Mostramos o tempo típico (P50), o prazo seguro (P85) e o limite do normal (P95) por tipo, nas últimas 12 semanas; com menos de 20 pedidos com reação no tipo, a faixa sai com o selo de amostra pequena e o n. Só o momento da reação é guardado, nunca quem comentou nem o texto.',
     comoLer:
       'Veja um tipo por vez. Por exemplo: prazo seguro de 3 dias úteis quer dizer que, em 85 de cada 100 pedidos, houve uma reação em até 3 dias úteis. O bloco "Ainda sem toque" é a foto de hoje: os pedidos abertos sem nenhuma reação e a idade do mais antigo. Leia junto com os três relógios (O9) e o envelhecimento do backlog (O10).',
     meta: 'Sem meta numérica.',
