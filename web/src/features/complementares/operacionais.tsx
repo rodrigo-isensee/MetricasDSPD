@@ -28,7 +28,7 @@ import { useMetrica } from '@/data'
 import { fmtData, fmtDataCurta, fmtInteiro, fmtMes, fmtNumero, plural } from '@/lib/formatar'
 import { textoTaxa } from '@/features/painel/propsCartao'
 import { CartaoComplementar } from './CartaoComplementar'
-import { Leia } from './comuns'
+import { Leia, ListaInsuficientes } from './comuns'
 import { LeiaJunto } from './LeiaJunto'
 
 /**
@@ -717,10 +717,13 @@ export function CartaoO24({ filtros }: P) {
         return (
           <div className="flex flex-col gap-3">
             <p className="text-base font-semibold" data-testid="o24-destaque">
-              {r.inicios.status === 'ok'
-                ? `${fmtInteiro(r.inicios.k)} de ${fmtInteiro(r.inicios.n)} inícios (${fmtNumero(r.inicios.pct, 0)}%) passaram na frente de um pedido mais antigo`
-                : `${fmtInteiro(r.inicios.k)} de ${fmtInteiro(r.inicios.n)} inícios passaram na frente de um pedido mais antigo (percentual não publicado, menos de 20)`}
+              {destaqueK(
+                r.inicios,
+                `${fmtInteiro(r.inicios.k)} de ${fmtInteiro(r.inicios.n)} inícios`,
+                'passaram na frente de um pedido mais antigo',
+              )}
             </p>
+            <SeloTaxa t={r.inicios} unidade={r.base.unidade} />
             <Barras
               descricao="Inícios por mês: em ordem de chegada e fora de ordem"
               modo="empilhado"
@@ -739,13 +742,18 @@ export function CartaoO24({ filtros }: P) {
             <Marcacoes itens={r.marcacoes} />
             {c ? (
               <PorTipo codigo="O24-tipo" tipos={tipos} atual={c.tipo} aoEscolher={setTipo}>
-                {c.estatistica.status === 'ok' ? (
-                  <p className="text-sm" data-testid="o24-custo">
-                    Em {c.tipo}, {fmtInteiro(c.ultrapassados)}{' '}
-                    {plural(c.ultrapassados, 'ultrapassado esperou', 'ultrapassados esperaram')},
-                    depois de ultrapassados, P50 {num(c.estatistica.valor.p50)} e P85{' '}
-                    {num(c.estatistica.valor.p85)} dias úteis até começar.
-                  </p>
+                {c.estatistica.valor ? (
+                  <>
+                    <p className="text-sm" data-testid="o24-custo">
+                      Em {c.tipo}, {fmtInteiro(c.ultrapassados)}{' '}
+                      {plural(c.ultrapassados, 'ultrapassado esperou', 'ultrapassados esperaram')},
+                      depois de ultrapassados, P50 {num(c.estatistica.valor.p50)} e P85{' '}
+                      {num(c.estatistica.valor.p85)} dias úteis até começar.
+                    </p>
+                    {c.estatistica.status === 'insuficiente' && (
+                      <SeloAmostraPequena n={c.estatistica.n} unidade={r.base.unidade} />
+                    )}
+                  </>
                 ) : (
                   <AmostraInsuficiente
                     n={c.estatistica.n}
@@ -818,10 +826,14 @@ export function CartaoO25({ filtros }: P) {
         return (
           <div className="flex flex-col gap-3">
             <p className="text-base font-semibold" data-testid="o25-destaque">
-              {r.encerrados.status === 'ok'
-                ? `${fmtInteiro(r.encerrados.k)} descartados de ${fmtInteiro(r.encerrados.n)} encerrados (${fmtNumero(r.encerrados.pct, 1)}%)`
-                : `${fmtInteiro(r.encerrados.k)} descartados de ${fmtInteiro(r.encerrados.n)} encerrados (percentual não publicado, menos de 20)`}
+              {destaqueK(
+                r.encerrados,
+                `${fmtInteiro(r.encerrados.k)} descartados de ${fmtInteiro(r.encerrados.n)} encerrados`,
+                '',
+                1,
+              )}
             </p>
+            <SeloTaxa t={r.encerrados} unidade={r.base.unidade} />
             <Barras
               descricao="Taxa de descarte por mês (descartados ÷ encerrados)"
               unidade="% dos encerrados"
@@ -830,11 +842,19 @@ export function CartaoO25({ filtros }: P) {
               categorias={r.meses.map((m) => ({
                 rotulo: fmtMes(m.mes),
                 emAndamento: m.emAndamento,
-                valores: { taxa: m.taxa.status === 'ok' ? m.taxa.pct : null },
+                valores: { taxa: m.taxa.pct ?? null },
               }))}
               series={[{ chave: 'taxa', rotulo: 'Taxa de descarte' }]}
             />
-            {r.meses.some((m) => m.taxa.status !== 'ok') && (
+            <ListaInsuficientes
+              unidade={r.base.unidade}
+              itens={r.meses.flatMap((m) =>
+                m.taxa.status === 'insuficiente' && m.taxa.pct !== undefined && m.taxa.n > 0
+                  ? [{ rotulo: fmtMes(m.mes), n: m.taxa.n, valor: `${fmtNumero(m.taxa.pct, 1)}%` }]
+                  : [],
+              )}
+            />
+            {r.meses.some((m) => m.taxa.status !== 'ok' && m.taxa.pct === undefined) && (
               <p className="text-sm text-texto-2" data-testid="o25-meses-sem-taxa">
                 Meses com menos de 20 encerrados não mostram a taxa.
               </p>
@@ -858,10 +878,13 @@ export function CartaoO25({ filtros }: P) {
               {c && (
                 <div className="mt-2">
                   <PorTipo codigo="O25-tipo" tipos={tipos} atual={c.tipo} aoEscolher={setTipo}>
-                    {c.estatistica.status === 'ok' ? (
+                    {c.estatistica.valor ? (
                       <p data-testid="o25-percentis">
                         Em {c.tipo}: P50 {num(c.estatistica.valor.p50)} e P85{' '}
                         {num(c.estatistica.valor.p85)} dias úteis consumidos depois do início.
+                        {c.estatistica.status === 'insuficiente' && (
+                          <SeloAmostraPequena n={c.estatistica.n} unidade={r.base.unidade} />
+                        )}
                       </p>
                     ) : (
                       <p data-testid="o25-percentis">

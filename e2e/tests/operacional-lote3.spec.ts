@@ -172,16 +172,18 @@ test('L3-07 O23 no O2: erro do O2 não deixa o bloco órfão', async ({ page, pa
   await expect(page.getByTestId('o23-parados')).toHaveCount(0)
 })
 
-test('L3-08 amostra abaixo de 20 (Dívida técnica, Plataforma 5G): O25 e O21 sem percentual nem percentil; O19, O22 e O24 vazios', async ({
+test('L3-08 amostra abaixo de 20 (Dívida técnica, Plataforma 5G): O25 e O21 com o percentual do servidor e o selo de amostra pequena, sem percentil; O19, O22 e O24 vazios', async ({
   page,
 }) => {
   await abrir(page, '/operacional?cadencia=semanal&tipo=divida-tecnica&equipe=plataforma-5g')
   await expect(page.locator('[data-testid^="metrica-"][aria-busy="true"]')).toHaveCount(0)
   const o25 = page.getByTestId('metrica-O25')
   await expect(o25).toContainText(/Amostra pequena: \d+ itens?/)
-  await expect(o25).toContainText('percentual não publicado, menos de 20')
-  await expect(o25).not.toContainText(/\d%/)
+  await expect(o25).toContainText(/descartados de \d+ encerrados \(\d+(,\d)?%\)/)
+  await expect(o25).not.toContainText('percentual não publicado')
+  await expect(o25.getByTestId('selo-amostra-pequena').first()).toBeVisible()
   const o21 = page.getByTestId('metrica-O21')
+  await expect(o21).toContainText(/\d+ de \d+ entregas \(\d+%\)/)
   await expect(o21).toContainText(/Amostra pequena: \d+ itens?/)
   await expect(o21).not.toContainText(/P50 \d|P85 \d|P95 \d/)
   for (const id of ['O19', 'O22', 'O24'] as const) {

@@ -295,7 +295,7 @@ const NOTAS_COMPLEMENTARES_BASE: Record<Id, TextoNota> = {
     oQueE:
       'Quantos pedidos começaram antes de outros mais antigos e quanto esperaram os que foram ultrapassados.',
     comoSeCalcula:
-      'Olhamos só a prioridade Média, no mesmo tipo, na fila de cada equipe. Um item começou "fora de ordem" quando havia um pedido mais antigo que ainda não tinha começado. A espera é o número de dias úteis entre o início do item que passou na frente e o início do pedido mais antigo que foi ultrapassado. O percentual só aparece com 20 inícios; o tempo típico (P50) e o prazo seguro (P85) da espera, só com 20 pedidos ultrapassados no tipo. A prioridade é a do card no BusinessMap; card sem prioridade fica de fora e é contado à parte.',
+      'Olhamos só a prioridade Média, no mesmo tipo, na fila de cada equipe. Um item começou "fora de ordem" quando havia um pedido mais antigo que ainda não tinha começado. A espera é o número de dias úteis entre o início do item que passou na frente e o início do pedido mais antigo que foi ultrapassado. O percentual e o tempo típico (P50) e o prazo seguro (P85) da espera saem também com menos de 20 inícios, ou menos de 20 pedidos ultrapassados no tipo, com o selo de amostra pequena e o n. A prioridade é a do card no BusinessMap; card sem prioridade fica de fora e é contado à parte.',
     comoLer:
       'O cartão mostra o custo de passar na frente, não um erro: às vezes há motivo para isso. Valem só os pedidos de prioridade Média; Crítica, Alta e Baixa têm regra própria. Leia junto com o envelhecimento do backlog (O10) e a aderência ao prazo esperado (T2).',
     meta: 'Sem meta numérica.',
@@ -304,7 +304,7 @@ const NOTAS_COMPLEMENTARES_BASE: Record<Id, TextoNota> = {
   O25: {
     oQueE: 'Quanto do que encerrou foi descartado e quanto esforço já tinha sido consumido.',
     comoSeCalcula:
-      'Descartado é o item cancelado sem ser entregue (inclui o card excluído sem entrega). A taxa de descarte é descartados ÷ encerrados (entregues mais descartados) no período, só com 20 encerrados ou mais. Mostramos também quantos dias úteis de trabalho já tinham sido gastos até o descarte, separando o descarte antes e depois do início do trabalho. O mês atual é parcial. Motivo preenchido sem descarte vira aviso de preenchimento e fica fora da taxa.',
+      'Descartado é o item cancelado sem ser entregue (inclui o card excluído sem entrega). A taxa de descarte é descartados ÷ encerrados (entregues mais descartados) no período; com menos de 20 encerrados, o percentual sai com o selo de amostra pequena e o n. Mostramos também quantos dias úteis de trabalho já tinham sido gastos até o descarte, separando o descarte antes e depois do início do trabalho. O mês atual é parcial. Motivo preenchido sem descarte vira aviso de preenchimento e fica fora da taxa.',
     comoLer:
       'Descartar cedo é saudável; o que custa caro é descartar depois de começar. Leia junto com a vazão (O4) e com entrada × saída (O7).',
     meta: 'Sem meta numérica.',

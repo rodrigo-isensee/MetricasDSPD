@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 import type { MockFonteMetricas } from '@/data/mock/MockFonteMetricas'
 import { FILTROS_FLUXO, FonteAjustada } from '@/features/painel/testes/fonteFixa'
 import { renderizarCartao } from '@/test/helpers'
-import { CartaoO19, CartaoO21, CartaoO22 } from './operacionais'
+import { CartaoO19, CartaoO21, CartaoO22, CartaoO24, CartaoO25 } from './operacionais'
 
 vi.setConfig({ testTimeout: 60000 })
 
@@ -153,5 +153,114 @@ describe('K-658 L12b: O19, O21 e O22 com 1 a 19', () => {
       new FonteAjustada({ O22: o22(grupo('insuficiente', 1)) }),
     )
     expect(within(c).getByTestId('selo-amostra-pequena')).toHaveTextContent('1 pedido')
+  })
+})
+
+describe('K-658 L12b: O24 e O25 com 1 a 19', () => {
+  const taxa = (status: 'ok' | 'insuficiente', k: number, n: number, pct: number) => ({
+    status,
+    k,
+    n,
+    minimo: 20,
+    pct,
+  })
+  const o24 = (inicios: unknown, estatistica: unknown) => (r: never) => {
+    const d = r as { inicios: unknown; custo: { porTipo: { estatistica: unknown }[] } }
+    d.inicios = inicios
+    for (const c of d.custo.porTipo) c.estatistica = estatistica
+  }
+
+  it('O24: o destaque e o custo por tipo de 1 a 19 levam cada um o selo e o n', async () => {
+    const fonte = new FonteAjustada({
+      O24: o24(taxa('insuficiente', 2, 8, 25), grupo('insuficiente', 6)),
+    })
+    const c = await abrir('O24', <CartaoO24 filtros={FILTROS_FLUXO} />, fonte)
+    expect(within(c).getByTestId('o24-destaque')).toHaveTextContent('2 de 8 inícios (25%) passaram')
+    expect(within(c).getByTestId('o24-custo')).toHaveTextContent('P50 3 e P85 6')
+    const selos = within(c).getAllByTestId('selo-amostra-pequena')
+    expect(selos).toHaveLength(2)
+    expect(selos[0]).toHaveTextContent(/Amostra pequena: 8 /)
+    expect(selos[1]).toHaveTextContent(/Amostra pequena: 6 /)
+  })
+
+  it('O24: com 20 inícios e 20 ultrapassados o valor sai sem selo', async () => {
+    const c = await abrir(
+      'O24',
+      <CartaoO24 filtros={FILTROS_FLUXO} />,
+      new FonteAjustada({ O24: o24(taxa('ok', 5, 20, 25), grupo('ok', 20)) }),
+    )
+    expect(within(c).getByTestId('o24-destaque')).toHaveTextContent('5 de 20 inícios (25%)')
+    expect(within(c).getByTestId('o24-custo')).toBeInTheDocument()
+    expect(within(c).queryByTestId('selo-amostra-pequena')).toBeNull()
+  })
+
+  it('O24: com 1 início o selo diz 1', async () => {
+    const c = await abrir(
+      'O24',
+      <CartaoO24 filtros={FILTROS_FLUXO} />,
+      new FonteAjustada({ O24: o24(taxa('insuficiente', 1, 1, 100), grupo('ok', 20)) }),
+    )
+    expect(within(c).getByTestId('o24-destaque')).toHaveTextContent('1 de 1 inícios (100%)')
+    expect(within(c).getByTestId('selo-amostra-pequena')).toHaveTextContent(/Amostra pequena: 1 /)
+  })
+
+  const o25 = (encerrados: unknown, meses: unknown, estatistica: unknown) => (r: never) => {
+    const d = r as {
+      encerrados: unknown
+      meses: { taxa: unknown }[]
+      consumido: { depoisDoInicio: { porTipo: { estatistica: unknown }[] } }
+    }
+    d.encerrados = encerrados
+    for (const m of d.meses) m.taxa = meses
+    for (const t of d.consumido.depoisDoInicio.porTipo) t.estatistica = estatistica
+  }
+
+  it('O25: o destaque, o mês e os percentis por tipo de 1 a 19 levam o selo e o n', async () => {
+    const fonte = new FonteAjustada({
+      O25: o25(
+        taxa('insuficiente', 1, 5, 20),
+        taxa('insuficiente', 1, 5, 20),
+        grupo('insuficiente', 6),
+      ),
+    })
+    const c = await abrir('O25', <CartaoO25 filtros={FILTROS_FLUXO} />, fonte)
+    expect(within(c).getByTestId('o25-destaque')).toHaveTextContent(
+      '1 descartados de 5 encerrados (20%)',
+    )
+    expect(within(c).getAllByTestId('lista-insuficientes')[0]).toHaveTextContent(
+      /20%, amostra pequena \(5/,
+    )
+    expect(within(c).getByTestId('o25-percentis')).toHaveTextContent('P50 3 e P85 6')
+    const selos = within(c).getAllByTestId('selo-amostra-pequena')
+    expect(selos).toHaveLength(2)
+    expect(selos[0]).toHaveTextContent(/Amostra pequena: 5 /)
+    expect(selos[1]).toHaveTextContent(/Amostra pequena: 6 /)
+  })
+
+  it('O25: com 20 encerrados em cada mês o valor sai sem selo e sem lista de meses pequenos', async () => {
+    const c = await abrir(
+      'O25',
+      <CartaoO25 filtros={FILTROS_FLUXO} />,
+      new FonteAjustada({
+        O25: o25(taxa('ok', 4, 20, 20), taxa('ok', 4, 20, 20), grupo('ok', 20)),
+      }),
+    )
+    expect(within(c).getByTestId('o25-destaque')).toHaveTextContent(
+      '4 descartados de 20 encerrados (20%)',
+    )
+    expect(within(c).getByTestId('o25-percentis')).toBeInTheDocument()
+    expect(within(c).queryByTestId('selo-amostra-pequena')).toBeNull()
+    expect(within(c).queryByTestId('lista-insuficientes')).toBeNull()
+  })
+
+  it('O25: com 1 encerrado o selo diz 1', async () => {
+    const c = await abrir(
+      'O25',
+      <CartaoO25 filtros={FILTROS_FLUXO} />,
+      new FonteAjustada({
+        O25: o25(taxa('insuficiente', 1, 1, 100), taxa('ok', 4, 20, 20), grupo('ok', 20)),
+      }),
+    )
+    expect(within(c).getByTestId('selo-amostra-pequena')).toHaveTextContent(/Amostra pequena: 1 /)
   })
 })
