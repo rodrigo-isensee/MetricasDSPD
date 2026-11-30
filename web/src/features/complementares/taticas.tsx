@@ -8,7 +8,14 @@ import {
   type ResultadoT13,
   type ResultadoT14,
 } from '@metricas-dspd/contratos'
-import { Icone, SeletorLocal, TabelaDados, celula } from '@/components/ui'
+import {
+  contagemDaAmostra,
+  Icone,
+  SeletorLocal,
+  SeloAmostraPequena,
+  TabelaDados,
+  celula,
+} from '@/components/ui'
 import { useMetrica, useOpcoesFiltro, type MetricaQuery } from '@/data'
 import { fmtInteiro, fmtNumero, plural } from '@/lib/formatar'
 import { textoTaxa } from '@/features/painel/propsCartao'
@@ -21,7 +28,10 @@ interface P {
 
 const num = (n: number) => fmtNumero(n, n % 1 === 0 ? 0 : 1)
 const dias = (n: number) => `${num(n)} ${plural(n, 'dia útil', 'dias úteis')}`
-const SEM_AMOSTRA = '— menos de 20 bloqueios na janela de 12 semanas'
+/** O valor que o servidor mandou, com a amostra grande ou pequena (nada é calculado aqui). */
+const valorDe = <V,>(e: { status: string; valor?: V }): V | undefined => e.valor
+const textoPerc = (v: { p50: number; p85: number; p95: number }) =>
+  `P50 ${fmtNumero(v.p50)} · P85 ${fmtNumero(v.p85)} · P95 ${fmtNumero(v.p95)} dias úteis`
 const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']
 
 /** Estado "sem itens" com texto próprio do cartão: o cartão segue em `ok` e o corpo diz o que falta. */
@@ -45,10 +55,11 @@ function AvisoInfo({ children, testid }: { children: React.ReactNode; testid: st
 function leituraT10(d: ResultadoT10): string | undefined {
   const e = d.esperaFornecedores
   if (!e) return undefined
-  const resposta =
-    e.duracao.status === 'ok'
-      ? ` Nas últimas 12 semanas, em 85% dos casos a espera durou até ${dias(e.duracao.valor.p85)}.`
-      : ' Ainda sem percentis: menos de 20 bloqueios na janela de 12 semanas.'
+  const v = valorDe(e.duracao)
+  const pequena = e.duracao.status === 'insuficiente' ? ', amostra pequena' : ''
+  const resposta = v
+    ? ` Nas últimas 12 semanas, em 85% dos casos a espera durou até ${dias(v.p85)}${pequena}.`
+    : ' Ainda sem percentis na janela de 12 semanas.'
   return `Os bloqueios encerrados com os motivos Dependência Externa e Aguardando fornecedor somaram ${dias(e.diasUteis)} no período, em ${fmtInteiro(e.bloqueios)} ${plural(e.bloqueios, 'bloqueio', 'bloqueios')}.${resposta} Prazo contratado não informado.`
 }
 
@@ -84,6 +95,7 @@ export function CartaoT10({ filtros }: P) {
               <Leia>Prazo contratado não informado.</Leia>
             </div>
           )
+        const vDur = valorDe(e.duracao)
         return (
           <div className="flex flex-col gap-3">
             <TabelaDados
@@ -101,13 +113,13 @@ export function CartaoT10({ filtros }: P) {
                   f: 'Esperando fornecedores',
                   b: fmtInteiro(e.bloqueios),
                   d: fmtNumero(e.diasUteis, e.diasUteis % 1 === 0 ? 0 : 1),
-                  p:
-                    e.duracao.status === 'ok'
-                      ? `P50 ${fmtNumero(e.duracao.valor.p50)} · P85 ${fmtNumero(e.duracao.valor.p85)} · P95 ${fmtNumero(e.duracao.valor.p95)} dias úteis`
-                      : SEM_AMOSTRA,
+                  p: vDur ? textoPerc(vDur) : '— sem duração calculada na janela de 12 semanas',
                 },
               ]}
             />
+            {e.duracao.status === 'insuficiente' && e.duracao.n > 0 && (
+              <SeloAmostraPequena n={e.duracao.n} unidade="bloqueios" />
+            )}
             {r.motivoSemFornecedores && (
               <p className="text-sm text-texto-2" data-testid="t10-motivo">
                 {r.motivoSemFornecedores}
@@ -142,6 +154,8 @@ export function CartaoT11({ filtros }: P) {
   const q = comoOk(q0, tipo !== '')
   const d = q.dados
   const filtroDeTipo = filtros.tipo.length > 0
+  // De 1 a 19 pedidos o servidor manda a média e os anos nos irmãos; `mediaMensal` e `anos` seguem nulo e vazio.
+  const media = d ? (d.mediaMensal ?? d.mediaMensalAmostraPequena?.valor ?? null) : null
   return (
     <CartaoComplementar
       id="T11"
@@ -151,17 +165,22 @@ export function CartaoT11({ filtros }: P) {
       aplicaveis={['setor', 'equipe', 'tipo', 'sistema']}
       className="lg:col-span-12"
       leitura={
-        d && d.mediaMensal !== null
-          ? `Média mensal de referência: ${fmtNumero(d.mediaMensal)} pedidos por mês, em ${fmtInteiro(d.mesesComDado)} ${plural(d.mesesComDado, 'mês fechado', 'meses fechados')}. O mapa mostra todos os meses.`
+        d && media !== null
+          ? `Média mensal de referência: ${fmtNumero(media)} pedidos por mês${d.mediaMensal === null ? ' (amostra pequena)' : ''}, em ${fmtInteiro(d.mesesComDado)} ${plural(d.mesesComDado, 'mês fechado', 'meses fechados')}. O mapa mostra todos os meses.`
           : undefined
       }
     >
       {(r) => {
-        const todos = r.anos.flatMap((a) => a.meses.flatMap((m) => m.entradas ?? 0))
+        const pequena = r.anosAmostraPequena
+        const anos = pequena && r.anos.length === 0 ? pequena.valor : r.anos
+        const todos = anos.flatMap((a) => a.meses.flatMap((m) => m.entradas ?? 0))
         const max = todos.reduce((m, v) => Math.max(m, v), 1)
         const nivel = (v: number) => (v === 0 ? 0 : (Math.ceil((v / max) * 5) as 1 | 2 | 3 | 4 | 5))
         const mapa = (
           <div className="flex flex-col gap-3">
+            {pequena && r.anos.length === 0 && (
+              <SeloAmostraPequena n={pequena.n} unidade="pedidos" />
+            )}
             {r.historicoCurto && (
               <AvisoInfo testid="t11-historico-curto">
                 Com menos de dois anos, ainda não dá para separar padrão de acaso.
@@ -191,7 +210,7 @@ export function CartaoT11({ filtros }: P) {
                   </tr>
                 </thead>
                 <tbody>
-                  {r.anos.map((a) => (
+                  {anos.map((a) => (
                     <tr key={a.ano} className="border-t border-borda">
                       <th scope="row" className="px-3 py-2 text-left font-medium">
                         {a.ano}
@@ -292,7 +311,9 @@ function leituraT12(d: ResultadoT12): string | undefined {
   const geral =
     d.total.status === 'ok'
       ? `${fmtNumero(d.total.pct, 0)}% das demandas do período precisaram de ida e volta antes de começar.`
-      : `${fmtInteiro(d.total.k)} de ${fmtInteiro(d.total.n)} demandas do período precisaram de ida e volta antes de começar.`
+      : d.total.pct !== undefined
+        ? `${textoTaxa(d.total)} das demandas do período precisaram de ida e volta antes de começar.`
+        : `${fmtInteiro(d.total.k)} de ${fmtInteiro(d.total.n)} demandas do período precisaram de ida e volta antes de começar.`
   const a = d.areas[0]
   return a
     ? `${geral} Na área ${a.area}, ${fmtInteiro(a.taxa.k)} de ${fmtInteiro(a.taxa.n)}.`
@@ -322,26 +343,18 @@ export function CartaoT12({ filtros }: P) {
             {r.areas.map((a) => (
               <li key={a.area} className="flex flex-col gap-1">
                 <span className="text-sm font-medium">{a.area}</span>
-                {a.taxa.status === 'ok' ? (
-                  <>
-                    <span
-                      aria-hidden="true"
-                      className="flex h-4 w-full max-w-md gap-px overflow-hidden rounded"
-                    >
-                      <span style={{ ...COR_SEM, flexGrow: a.taxa.n - a.taxa.k }} />
-                      <span style={{ ...COR_COM, flexGrow: a.taxa.k }} />
-                    </span>
-                    <span className="text-sm text-texto-2">
-                      {fmtInteiro(a.taxa.k)} de {fmtInteiro(a.taxa.n)} com ida e volta (
-                      {textoTaxa(a.taxa)})
-                    </span>
-                  </>
-                ) : (
-                  <span className="text-sm text-texto-2">
-                    {fmtInteiro(a.taxa.k)} de {fmtInteiro(a.taxa.n)} com ida e volta (percentual não
-                    publicado, menos de 20)
-                  </span>
-                )}
+                <span
+                  aria-hidden="true"
+                  className="flex h-4 w-full max-w-md gap-px overflow-hidden rounded"
+                >
+                  <span style={{ ...COR_SEM, flexGrow: a.taxa.n - a.taxa.k }} />
+                  <span style={{ ...COR_COM, flexGrow: a.taxa.k }} />
+                </span>
+                <span className="text-sm text-texto-2">
+                  {a.taxa.status === 'ok'
+                    ? `${fmtInteiro(a.taxa.k)} de ${fmtInteiro(a.taxa.n)} com ida e volta (${textoTaxa(a.taxa)})`
+                    : `${textoTaxa(a.taxa)} com ida e volta`}
+                </span>
               </li>
             ))}
           </ul>
@@ -366,7 +379,7 @@ export function CartaoT12({ filtros }: P) {
               a: a.area,
               k: celula(fmtInteiro(a.taxa.k), a.taxa.k),
               n: celula(fmtInteiro(a.taxa.n), a.taxa.n),
-              p: celula(textoTaxa(a.taxa), a.taxa.status === 'ok' ? a.taxa.pct : null),
+              p: celula(textoTaxa(a.taxa), a.taxa.pct ?? null),
             }))}
           />
           <Leia>
@@ -387,9 +400,9 @@ const ROTULO_GRAN: Record<Gran, string> = { story: 'Demandas', frente: 'Frentes'
 const SUBSTANTIVO_GRAN: Record<Gran, string> = { story: 'demandas', frente: 'frentes' }
 
 const GRUPO_ABAIXO: Record<'com' | 'sem' | 'ambos', string> = {
-  com: 'o grupo com dependência tem',
-  sem: 'o grupo sem dependência tem',
-  ambos: 'os dois grupos, com e sem dependência, têm',
+  com: 'o grupo com dependência está sem',
+  sem: 'o grupo sem dependência está sem',
+  ambos: 'os dois grupos, com e sem dependência, estão sem',
 }
 
 function leituraT13(d: ResultadoT13, g: Gran): string | undefined {
@@ -399,7 +412,9 @@ function leituraT13(d: ResultadoT13, g: Gran): string | undefined {
   const parte1 =
     b.entregas.status === 'ok'
       ? `${fmtNumero(b.entregas.pct, 0)}% das ${nome} entregues dependeram de trabalho de outro quadro.`
-      : `${fmtInteiro(b.entregas.k)} de ${fmtInteiro(b.entregas.n)} ${nome} entregues dependeram de trabalho de outro quadro.`
+      : b.entregas.pct !== undefined
+        ? `${textoTaxa(b.entregas)} das ${nome} entregues dependeram de trabalho de outro quadro.`
+        : `${fmtInteiro(b.entregas.k)} de ${fmtInteiro(b.entregas.n)} ${nome} entregues dependeram de trabalho de outro quadro.`
   const c = b.comparacoes.find((x) => x.com.status === 'ok' && x.sem.status === 'ok')
   const parte2 =
     c && c.com.status === 'ok' && c.sem.status === 'ok'
@@ -438,9 +453,11 @@ export function CartaoT13({ filtros }: P) {
         const tiposC = b?.comparacoes.map((c) => c.tipo) ?? []
         const atual = tipo && tiposC.includes(tipo) ? tipo : (tiposC[0] ?? null)
         const comp = b?.comparacoes.find((c) => c.tipo === atual)
+        const vCom = comp && valorDe(comp.com)
+        const vSem = comp && valorDe(comp.sem)
         const par = comp ? (
           <div className="flex flex-col gap-2" data-testid="t13-par">
-            {comp.com.status === 'ok' && comp.sem.status === 'ok' ? (
+            {vCom && vSem ? (
               <TabelaDados
                 codigo="T13"
                 ordemFixa
@@ -455,23 +472,34 @@ export function CartaoT13({ filtros }: P) {
                   {
                     g: 'Com dependência',
                     n: fmtInteiro(comp.com.n),
-                    p50: fmtNumero(comp.com.valor.p50),
-                    p85: fmtNumero(comp.com.valor.p85),
+                    p50: fmtNumero(vCom.p50),
+                    p85: fmtNumero(vCom.p85),
                   },
                   {
                     g: 'Sem dependência',
                     n: fmtInteiro(comp.sem.n),
-                    p50: fmtNumero(comp.sem.valor.p50),
-                    p85: fmtNumero(comp.sem.valor.p85),
+                    p50: fmtNumero(vSem.p50),
+                    p85: fmtNumero(vSem.p85),
                   },
                 ]}
               />
             ) : (
               <AvisoInfo testid="t13-par-insuficiente">
                 Comparação não exibida em {comp.tipo}:{' '}
-                {GRUPO_ABAIXO[comp.grupoAbaixoDoMinimo ?? 'ambos']} menos de 20 itens no tipo.
+                {GRUPO_ABAIXO[vCom ? 'sem' : vSem ? 'com' : 'ambos']} valor calculado neste tipo.
               </AvisoInfo>
             )}
+            {vCom &&
+              vSem &&
+              (['com', 'sem'] as const).map(
+                (g) =>
+                  comp[g].status === 'insuficiente' && (
+                    <SeloAmostraPequena
+                      key={g}
+                      texto={`Amostra pequena, grupo ${g} dependência: ${contagemDaAmostra(comp[g].n, 'entregas')}.`}
+                    />
+                  ),
+              )}
           </div>
         ) : (
           <AvisoInfo testid="t13-sem-par">
@@ -483,7 +511,7 @@ export function CartaoT13({ filtros }: P) {
             <p className="text-base font-semibold" data-testid="t13-destaque">
               {b.entregas.status === 'ok'
                 ? `${fmtInteiro(b.entregas.k)} de ${fmtInteiro(b.entregas.n)} entregas (${fmtNumero(b.entregas.pct, 0)}%) dependeram de outro quadro`
-                : `${fmtInteiro(b.entregas.k)} de ${fmtInteiro(b.entregas.n)} entregas dependeram de outro quadro (percentual não publicado, menos de 20)`}
+                : `${textoTaxa(b.entregas)} entregas dependeram de outro quadro`}
             </p>
             {b.semDado > 0 && (
               <AvisoInfo testid="t13-sem-dado">
@@ -673,7 +701,7 @@ export function CartaoT14({ filtros }: P) {
                         <span className="text-sm text-texto-2">
                           {p.meuTime.status === 'ok'
                             ? `${fmtInteiro(p.meuTime.k)} de ${fmtInteiro(p.meuTime.n)} (${textoTaxa(p.meuTime)}) meu time`
-                            : `${fmtInteiro(p.meuTime.k)} de ${fmtInteiro(p.meuTime.n)} meu time (percentual não publicado, menos de 20)`}
+                            : `${textoTaxa(p.meuTime)} meu time`}
                           {p.semTime > 0 && ` · ${fmtInteiro(p.semTime)} sem time informado`}
                         </span>
                       </>
@@ -721,10 +749,7 @@ export function CartaoT14({ filtros }: P) {
                       x:
                         p.meuTime.status === 'ok'
                           ? celula(textoTaxa(p.meuTime), p.meuTime.pct)
-                          : celula(
-                              `${fmtInteiro(p.meuTime.k)} de ${fmtInteiro(p.meuTime.n)} (percentual não publicado, menos de 20)`,
-                              null,
-                            ),
+                          : celula(textoTaxa(p.meuTime), p.meuTime.pct ?? null),
                     },
               )}
             />

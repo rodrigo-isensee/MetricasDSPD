@@ -122,11 +122,11 @@ describe('T10 Tempo de terceiros', () => {
     })
     const el = await abrir('T10', <CartaoT10 filtros={FILTROS_FLUXO} />, fonte)
     expect(within(el).getByTestId('leitura-T10')).toHaveTextContent(
-      'Os bloqueios encerrados com os motivos Dependência Externa e Aguardando fornecedor somaram 1,5 dias úteis no período, em 1 bloqueio. Ainda sem percentis: menos de 20 bloqueios na janela de 12 semanas. Prazo contratado não informado.',
+      'Os bloqueios encerrados com os motivos Dependência Externa e Aguardando fornecedor somaram 1,5 dias úteis no período, em 1 bloqueio. Ainda sem percentis na janela de 12 semanas. Prazo contratado não informado.',
     )
     const linha = within(within(el).getByTestId('tabela-T10')).getAllByRole('row')[1]!
     expect(linha).toHaveTextContent(
-      /Esperando fornecedores\s*1\s*1,5\s*— menos de 20 bloqueios na janela de 12 semanas/,
+      /Esperando fornecedores\s*1\s*1,5\s*— sem duração calculada na janela de 12 semanas/,
     )
     expect(linha.textContent).not.toMatch(/P50|P85|P95/)
   })
@@ -141,7 +141,7 @@ describe('T10 Tempo de terceiros', () => {
     const el = await abrir('T10', <CartaoT10 filtros={FILTROS_FLUXO} />, fonte)
     expect(within(el).queryByTestId('t10-motivo')).toBeNull()
     expect(within(within(el).getByTestId('tabela-T10')).getAllByRole('row')[1]).toHaveTextContent(
-      /Esperando fornecedores\s*0\s*0\s*— menos de 20 bloqueios na janela de 12 semanas/,
+      /Esperando fornecedores\s*0\s*0\s*— sem duração calculada na janela de 12 semanas/,
     )
   })
 
@@ -478,9 +478,7 @@ describe('T12 Qualidade da entrada por área', () => {
       'Jurídico',
     ])
     expect(itens[0]).toHaveTextContent('11 de 34 com ida e volta (32,4%)')
-    expect(itens[2]).toHaveTextContent(
-      '3 de 9 com ida e volta (percentual não publicado, menos de 20)',
-    )
+    expect(itens[2]).toHaveTextContent('3 de 9 (amostra pequena, sem percentual) com ida e volta')
     expect(itens[2]!.textContent).not.toMatch(/\d%/)
     expect(el).toHaveTextContent('Não é nota da área')
     expect(within(el).getByTestId('tabela-T12')).toHaveTextContent(
@@ -581,7 +579,7 @@ describe('T13 Dependências entre quadros', () => {
     const el = await abrir('T13', <CartaoT13 filtros={FILTROS_FLUXO} />, fonte)
     await userEvent.setup().click(within(el).getByRole('tab', { name: 'Incidente' }))
     expect(within(el).getByTestId('t13-par-insuficiente')).toHaveTextContent(
-      'Comparação não exibida em Incidente: o grupo com dependência tem menos de 20 itens no tipo.',
+      'Comparação não exibida em Incidente: o grupo com dependência está sem valor calculado neste tipo.',
     )
     expect(within(el).queryByTestId('tabela-T13')).not.toBeInTheDocument()
   })
@@ -591,7 +589,7 @@ describe('T13 Dependências entre quadros', () => {
     const el = await abrir('T13', <CartaoT13 filtros={FILTROS_FLUXO} />, fonte)
     await userEvent.setup().click(within(el).getByRole('tab', { name: 'Frentes' }))
     expect(within(el).getByTestId('t13-destaque')).toHaveTextContent(
-      '4 de 11 entregas dependeram de outro quadro (percentual não publicado, menos de 20)',
+      '4 de 11 (amostra pequena, sem percentual) entregas dependeram de outro quadro',
     )
     expect(within(el).queryByText(/31 de 88/)).not.toBeInTheDocument()
     // L2T-001: o selo usa o n das frentes (11), nunca o das demandas (88).
@@ -611,7 +609,7 @@ describe('T13 Dependências entre quadros', () => {
     expect(within(el).getByTestId('leitura-T13')).toHaveTextContent('contra 9,5 das que não')
     await userEvent.setup().click(within(el).getByRole('tab', { name: 'Defeito' }))
     expect(within(el).getByTestId('t13-par-insuficiente')).toHaveTextContent(
-      'os dois grupos, com e sem dependência, têm menos de 20 itens no tipo.',
+      'os dois grupos, com e sem dependência, estão sem valor calculado neste tipo.',
     )
   })
 
@@ -718,9 +716,7 @@ describe('T14 Participação do meu time no projeto', () => {
       'PRJ-044 Projeto PRJ-044',
     ])
     expect(projetos[0]).toHaveTextContent('57 de 112 (50,9%) meu time · 8 sem time informado')
-    expect(projetos[2]).toHaveTextContent(
-      '5 de 12 meu time (percentual não publicado, menos de 20)',
-    )
+    expect(projetos[2]).toHaveTextContent('5 de 12 (amostra pequena, sem percentual) meu time')
     expect(within(el).queryByTestId('t14-oculto')).not.toBeInTheDocument()
     expect(within(el).getByTestId('base-T14')).toBeInTheDocument()
   })
