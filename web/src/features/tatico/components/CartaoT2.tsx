@@ -106,7 +106,7 @@ export function CartaoT2({ filtros }: { filtros: FiltrosFluxo }) {
                         {fmtInteiro(v.k)} de {fmtInteiro(v.n)} entregues dentro do prazo combinado
                         (SLE)
                         {sle
-                          ? ` de ${fmtDiasUteis(sle.diasUteis, 0)} (publicado em ${fmtData(sle.publicadoEm)})`
+                          ? ` de ${fmtDiasUteis(sle.diasUteis, 0)} (publicado em ${fmtData(sle.publicadoEm)}, provisório)`
                           : ''}
                         : <strong>{fmtPct(v.pct, 1)}</strong>
                       </span>
