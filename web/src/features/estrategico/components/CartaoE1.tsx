@@ -1,8 +1,7 @@
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
-import { Barras, Dispersao } from '@/components/charts'
-import { AmostraInsuficiente, CartaoMetrica, NumeroGrande } from '@/components/ui'
-import { LegendaPercentis } from '@/components/ui/LegendaPercentis'
-import { leituraPercentil } from '@/content/termos-base'
+import { Dispersao } from '@/components/charts'
+import { AmostraInsuficiente, CartaoMetrica, NumeroGrande, ReguaPercentis } from '@/components/ui'
+import { leituraPercentil, rotuloDoNivel } from '@/content/termos-base'
 import { propsCartao } from '@/features/painel/propsCartao'
 import { fmtDiasUteis, fmtInteiro, fmtPct, fmtTrimestre, textoJanela } from '@/lib/formatar'
 import { NOTAS_ESTRATEGICO } from '../notas'
@@ -65,12 +64,12 @@ export function CartaoE1({ filtros }: { filtros: FiltrosFluxo }) {
                         referencias: [
                           {
                             valor: e.valor.total.p50,
-                            rotulo: 'P50 (mediana)',
+                            rotulo: rotuloDoNivel('p50'),
                             traco: 'pontilhado' as const,
                           },
                           {
                             valor: e.valor.total.p85,
-                            rotulo: 'P85',
+                            rotulo: rotuloDoNivel('p85'),
                             traco: 'tracejado' as const,
                           },
                         ],
@@ -79,20 +78,28 @@ export function CartaoE1({ filtros }: { filtros: FiltrosFluxo }) {
                 />
               )}
               {seg.pontos.length > 0 && e.status === 'ok' && (
-                <LegendaPercentis percentis={['p50', 'p85']} janela={d.janelaPercentis} />
+                <ReguaPercentis
+                  unidade="dias úteis"
+                  formatar={fmtInteiro}
+                  texto={{ substantivo: 'projetos' }}
+                  valores={[
+                    { nivel: 'p50', valor: e.valor.total.p50 },
+                    { nivel: 'p85', valor: e.valor.total.p85 },
+                  ]}
+                />
               )}
               {e.status === 'ok' ? (
                 <>
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                     <NumeroGrande
                       valor={fmtInteiro(e.valor.total.p50)}
-                      rotulo="mediana, dias úteis"
+                      rotulo={`${rotuloDoNivel('p50')}, dias úteis`}
                       termo="mediana"
-                      textoCompleto={`Mediana: ${fmtDiasUteis(e.valor.total.p50, 0)}`}
+                      textoCompleto={leituraPercentil('p50', fmtDiasUteis(e.valor.total.p50, 0))}
                     />
                     <NumeroGrande
                       valor={fmtInteiro(e.valor.total.p85)}
-                      rotulo="P85, dias úteis"
+                      rotulo={`${rotuloDoNivel('p85')}, dias úteis`}
                       termo="p85"
                       textoCompleto={leituraPercentil('p85', fmtDiasUteis(e.valor.total.p85, 0))}
                     />
@@ -102,25 +109,11 @@ export function CartaoE1({ filtros }: { filtros: FiltrosFluxo }) {
                       textoCompleto={`Fração antes do início: ${fmtPct(e.valor.fracaoAntesPct)}`}
                     />
                   </div>
-                  <Barras
-                    descricao="Mediana do tempo antes do início e na execução"
-                    orientacao="horizontal"
-                    unidade="dias úteis"
-                    categorias={[
-                      {
-                        rotulo: 'Todos os projetos',
-                        valores: {
-                          antes: e.valor.medianaAntesDoInicio,
-                          exec: e.valor.medianaExecucao,
-                        },
-                      },
-                    ]}
-                    series={[
-                      { chave: 'antes', rotulo: 'Antes do início' },
-                      { chave: 'exec', rotulo: 'Execução' },
-                    ]}
-                    altura={140}
-                  />
+                  <p className="text-sm" data-testid="e1-dois-numeros">
+                    Da aprovação ao início do trabalho:{' '}
+                    {fmtDiasUteis(e.valor.medianaAntesDoInicio, 0)} (tempo típico). Do início à
+                    entrega: {fmtInteiro(e.valor.medianaExecucao)}.
+                  </p>
                 </>
               ) : (
                 <AmostraInsuficiente

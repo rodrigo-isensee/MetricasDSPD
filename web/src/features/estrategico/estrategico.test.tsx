@@ -88,6 +88,41 @@ describe('E1 lead time de projetos', () => {
     // Sem número novo: o texto não crava percentual.
     expect(secao.textContent).not.toMatch(/\d+\s?%/)
   })
+  it('L10a: nomes do tempo típico e do prazo seguro, régua em frases e dois números no lugar da barra', async () => {
+    renderizarApp('/estrategico', new FonteFixa({ E1: e1(true) }))
+    const el = await cartao('E1')
+    const regua = await within(el).findByTestId('regua-niveis')
+    expect(regua).toHaveTextContent('projetos terminaram em até 98 dias úteis')
+    expect(regua).toHaveTextContent('Prazo seguro (P85)')
+    expect(within(el).getByText('Tempo típico (P50), dias úteis')).toBeInTheDocument()
+    expect(within(el).getByText('Prazo seguro (P85), dias úteis')).toBeInTheDocument()
+    expect(within(el).getByText('fração antes do início')).toBeInTheDocument()
+    expect(within(el).getByTestId('e1-dois-numeros')).toHaveTextContent(
+      'Da aprovação ao início do trabalho: 40 dias úteis (tempo típico). Do início à entrega: 58.',
+    )
+    expect(within(el).queryByRole('img', { name: /antes do início e na execução/ })).toBeNull()
+    const secao = (await within(el).findByRole('heading', { name: 'Como ler', hidden: true }))
+      .parentElement as HTMLElement
+    expect(secao).toHaveTextContent('Veja os dois números')
+    expect(secao).not.toHaveTextContent('barra dividida')
+    expect(secao).not.toHaveTextContent('Antes do início')
+    expect(secao).toHaveTextContent('entre a aprovação e o início do trabalho')
+    expect(
+      within(el).getByText(/P50, 50 de cada 100 itens terminaram em até 98 dias úteis/),
+    ).toBeInTheDocument()
+    expect(within(el).queryByText(/Mediana:/)).toBeNull()
+  })
+  it('L10a: a legenda da Dispersao nomeia as linhas de referência (Tempo típico e Prazo seguro)', async () => {
+    renderizarApp('/estrategico', new FonteFixa({ E1: e1(true) }))
+    const el = await cartao('E1')
+    const regua = await within(el).findByTestId('regua-niveis')
+    const itens = within(el)
+      .getAllByRole('listitem')
+      .filter((li) => !regua.contains(li))
+      .map((li) => li.textContent)
+    expect(itens).toContain('Tempo típico (P50)')
+    expect(itens).toContain('Prazo seguro (P85)')
+  })
 })
 
 const tri = (t: string, n: number, pct: number | null, fora = 14) => ({
