@@ -28,12 +28,14 @@ const recusa = (f: () => unknown): ErroCategorias => {
 describe('arquivo versionado das regras de categoria', () => {
   it('o arquivo do repositório é válido: Regulatório pelo objetivo Obrigação legal primeiro (P5) e as 4 finalidades do campo 52 (C2)', () => {
     const { sha256 } = lerCategorias();
-    expect(DO_REPO.versao).toBe('2026-11-29-v3');
+    expect(DO_REPO.versao).toBe('2026-11-30-v1');
     expect(DO_REPO.regras.map((r) => [r.ordem, r.tipoRegra, r.valor, r.categoria])).toEqual([
       [10, 'objetivo', 'obrigacao-legal', 'regulatorio'],
       [11, 'tipo', 'gestao', 'administrativo'],
       [12, 'tipo', 'status-report', 'administrativo'],
       [13, 'tipo', 'sprint', 'administrativo'],
+      [14, 'tipo', 'capacitacao', 'capacitacao'],
+      [15, 'tipo', 'consultoria', 'consultoria'],
       [20, 'finalidade', 'evolucao_negocio', 'evolucao-negocio'],
       [30, 'finalidade', 'saude_tecnologica', 'saude-tecnologica'],
       [40, 'finalidade', 'eficiencia_engenharia', 'eficiencia-engenharia'],
@@ -61,6 +63,17 @@ describe('arquivo versionado das regras de categoria', () => {
     expect(adm({ tipo: 'Gestão', objetivo: 'obrigacao-legal' })).toBe('regulatorio');
     // o nome sem acento e em outra caixa também casa (slug)
     expect(adm({ tipo: 'GESTAO' })).toBe('administrativo');
+  });
+  it('Capacitação e Consultoria pelo nome do tipo (K-913, E1.229): o objetivo vale antes, o tipo vale antes da finalidade; outros tipos não entram', () => {
+    const cat = (c: CardParaCategoria) => classificarCategoria(c, DO_REPO.regras).categoria;
+    expect(cat({ tipo: 'Capacitação' })).toBe('capacitacao');
+    expect(cat({ tipo: 'Consultoria' })).toBe('consultoria');
+    expect(cat({ ehSubtarefa: true, tipo: 'Subtarefa', pai: { tipo: 'Capacitação' } })).toBe('capacitacao');
+    expect(cat({ tipo: 'Capacitação', objetivo: 'obrigacao-legal' })).toBe('regulatorio');
+    expect(cat({ tipo: 'Consultoria', finalidade: 'saude_tecnologica' })).toBe('consultoria');
+    expect(cat({ tipo: 'Capacitação', pai: { finalidade: 'evolucao_negocio' } })).toBe('capacitacao');
+    expect(cat({ tipo: 'Capacitacao' })).toBe('capacitacao');
+    expect(cat({ tipo: 'Treinamento' })).toBe('nao-classificado');
   });
   it('as regras de finalidade usam os códigos do campo 52 em businessmap-dominio.json (value_id 140 a 143, Regulatório incluído)', () => {
     const dominio = JSON.parse(readFileSync(new URL('../../docs/architecture/fontes/businessmap-dominio.json', import.meta.url), 'utf8')) as {

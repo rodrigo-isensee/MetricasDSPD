@@ -1,10 +1,12 @@
 {
-  "versao": "2026-11-29-v3",
+  "versao": "2026-11-30-v1",
   "regras": [
     { "id": "regulatorio-objetivo-obrigacao-legal", "ordem": 10, "tipoRegra": "objetivo", "valor": "obrigacao-legal", "categoria": "regulatorio" },
     { "id": "administrativo-tipo-gestao", "ordem": 11, "tipoRegra": "tipo", "valor": "gestao", "categoria": "administrativo" },
     { "id": "administrativo-tipo-status-report", "ordem": 12, "tipoRegra": "tipo", "valor": "status-report", "categoria": "administrativo" },
     { "id": "administrativo-tipo-sprint", "ordem": 13, "tipoRegra": "tipo", "valor": "sprint", "categoria": "administrativo" },
+    { "id": "capacitacao-tipo-capacitacao", "ordem": 14, "tipoRegra": "tipo", "valor": "capacitacao", "categoria": "capacitacao" },
+    { "id": "consultoria-tipo-consultoria", "ordem": 15, "tipoRegra": "tipo", "valor": "consultoria", "categoria": "consultoria" },
     { "id": "evolucao-negocio-finalidade-evolucao-negocio", "ordem": 20, "tipoRegra": "finalidade", "valor": "evolucao_negocio", "categoria": "evolucao-negocio" },
     { "id": "saude-tecnologica-finalidade-saude-tecnologica", "ordem": 30, "tipoRegra": "finalidade", "valor": "saude_tecnologica", "categoria": "saude-tecnologica" },
     { "id": "eficiencia-engenharia-finalidade-eficiencia-engenharia", "ordem": 40, "tipoRegra": "finalidade", "valor": "eficiencia_engenharia", "categoria": "eficiencia-engenharia" },
