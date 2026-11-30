@@ -245,7 +245,7 @@ export function CartaoT8({ filtros }: P) {
             })}
             series={[
               { chave: 'entregue', rotulo: 'Entregue do comprometido', cor: 1, padrao: 'liso' },
-              { chave: 'naoPlanejado', rotulo: 'Entrada não planejada', cor: 2, padrao: 'hachura' },
+              { chave: 'naoPlanejado', rotulo: 'Entrada não planejada', papel: 'alerta' },
             ]}
           />
           <TabelaDados
@@ -380,7 +380,7 @@ export function CartaoE4({ filtros }: P) {
               },
             }))}
             series={[
-              { chave: 'iniciados', rotulo: 'Iniciados', cor: 2, padrao: 'hachura' },
+              { chave: 'iniciados', rotulo: 'Iniciados', cor: 2, padrao: 'liso' },
               { chave: 'concluidos', rotulo: 'Concluídos', cor: 1, padrao: 'liso' },
             ]}
             linha={{

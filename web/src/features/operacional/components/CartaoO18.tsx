@@ -134,8 +134,8 @@ export function CartaoO18({ filtros }: { filtros: FiltrosFluxo }) {
               },
             }))}
             series={[
-              { chave: 'semBug', rotulo: 'Entregas sem bug', cor: 1, padrao: 'liso' },
-              { chave: 'comBug', rotulo: 'Entregas com bug', cor: 2, padrao: 'hachura' },
+              { chave: 'semBug', rotulo: 'Entregas sem bug', papel: 'neutra' },
+              { chave: 'comBug', rotulo: 'Entregas com bug', papel: 'alerta' },
             ]}
             linha={{
               chave: 'densidade',

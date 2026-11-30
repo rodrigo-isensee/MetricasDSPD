@@ -144,7 +144,7 @@ export function CartaoO1({ filtros }: { filtros: FiltrosFluxo }) {
                       ate: 'wip',
                       rotulo: 'Itens acima do limite',
                       cor: 2 as const,
-                      padrao: 'hachura' as const,
+                      padrao: 'cruzado' as const,
                       somenteAcima: true,
                     },
                   ]
