@@ -24,7 +24,7 @@ d('K-549 F1c: projetarPassagens no fim do lote do projetor', () => {
   const prefixo = prefixoDeTeste();
   const E = montarEsquemas(prefixo);
   let dono: pg.Pool, coletor: pg.Pool, falso: ServidorBm;
-  let relogio = DIA(12);
+  let relogio = DIA(20);
   let coletaDeTeste = 0;
   let seq = 0;
 
@@ -48,8 +48,8 @@ d('K-549 F1c: projetarPassagens no fim do lote do projetor', () => {
     for (const x of transicoes) await gravarStgRevision(coletor, { cardId: id, revisionId: revisionIdDaTransicao(x)!, revisao: x, tipo: 'transicao', coletaId: coletaDeTeste, agora: relogio }, E);
     return id;
   }
-  /** Entregue entre 10/11 e 20/11 (instantes UTC), a menos que se diga outra coisa. */
-  const entregue = (compromisso = '2026-11-10 10:00:00', entrega: string | null = '2026-11-20 10:00:00') =>
+  /** Entregue entre 19/11 e 27/11 (instantes UTC), a menos que se diga outra coisa. */
+  const entregue = (compromisso = '2026-11-19 10:00:00', entrega: string | null = '2026-11-27 10:00:00') =>
     staging(card(), [tr(COL.C, compromisso), ...(entrega === null ? [] : [tr(COL.E, entrega)])]);
   /** Cliente que conta, por tipo, as consultas do passo (a leitura das versões e a gravação de `passagens`). */
   const contador = (base: Consultavel) => {
@@ -93,7 +93,7 @@ d('K-549 F1c: projetarPassagens no fim do lote do projetor', () => {
     await dono.end();
   });
 
-  // Estes cenários dividem o mesmo banco; o grupo de cards abaixo é projetado em três coletas (12/11, 15/11 e 25/11).
+  // Estes cenários dividem o mesmo banco; o grupo de cards abaixo é projetado em três coletas (20/11, 23/11 e 29/11).
   const cenario: Record<string, string> = {};
   const MARCADOR = 'PESSOA';
 
@@ -103,30 +103,30 @@ d('K-549 F1c: projetarPassagens no fim do lote do projetor', () => {
     cenario.acrescimo = await entregue();
     cenario.depoisDaEntrega = await entregue();
     cenario.semResponsavel = await entregue();
-    cenario.naoEntregue = await entregue('2026-11-10 10:00:00', null);
-    cenario.antesDoHistorico = await entregue('2026-11-08 10:00:00');
-    // fronteira (R9-3): comprometido exatamente no início do histórico (09/11 00:00 em -03:00 = 03:00 UTC) conta; um segundo antes não
-    cenario.naFronteira = await entregue('2026-11-09 03:00:00', '2026-11-20 10:00:00');
-    cenario.umSegundoAntes = await entregue('2026-11-09 02:59:59', '2026-11-20 10:00:00');
+    cenario.naoEntregue = await entregue('2026-11-19 10:00:00', null);
+    cenario.antesDoHistorico = await entregue('2026-11-17 10:00:00');
+    // fronteira (R9-3, fonte única no contratos): comprometido exatamente no início do histórico (18/11 00:00 em -03:00 = 03:00 UTC) conta; um segundo antes não; comprometido em 17/11 fica nulo
+    cenario.naFronteira = await entregue('2026-11-18 03:00:00');
+    cenario.umSegundoAntes = await entregue('2026-11-18 02:59:59');
     const ids = Object.values(cenario);
-    // coleta 1 (12/11): primeira versão de cada card, com o conjunto lido naquela coleta
-    await projetar(DIA(12), { responsaveis: mapa({
+    // coleta 1 (20/11): primeira versão de cada card, com o conjunto lido naquela coleta
+    await projetar(DIA(20), { responsaveis: mapa({
       [cenario.aParaB!]: [`${MARCADOR}-A`], [cenario.conjuntos!]: [`${MARCADOR}-A`, `${MARCADOR}-B`], [cenario.acrescimo!]: [`${MARCADOR}-A`],
       [cenario.depoisDaEntrega!]: [`${MARCADOR}-A`], [cenario.semResponsavel!]: [], [cenario.naoEntregue!]: [`${MARCADOR}-A`],
       [cenario.antesDoHistorico!]: [`${MARCADOR}-A`], [cenario.naFronteira!]: [`${MARCADOR}-A`], [cenario.umSegundoAntes!]: [`${MARCADOR}-A`],
     }) });
-    // coleta 2 (15/11): o conjunto muda
-    await projetar(DIA(15), { responsaveis: mapa({
+    // coleta 2 (23/11): o conjunto muda
+    await projetar(DIA(23), { responsaveis: mapa({
       [cenario.aParaB!]: [`${MARCADOR}-B`], [cenario.conjuntos!]: [`${MARCADOR}-C`, `${MARCADOR}-D`], [cenario.acrescimo!]: [`${MARCADOR}-A`, `${MARCADOR}-B`],
       [cenario.naoEntregue!]: [`${MARCADOR}-B`], [cenario.antesDoHistorico!]: [`${MARCADOR}-B`], [cenario.naFronteira!]: [`${MARCADOR}-B`], [cenario.umSegundoAntes!]: [`${MARCADOR}-B`],
     }) });
-    // coleta 3 (25/11): a troca vem depois de `concluido_em` (20/11)
-    await projetar(DIA(25), { responsaveis: mapa({ [cenario.depoisDaEntrega!]: [`${MARCADOR}-B`] }) });
+    // coleta 3 (29/11): a troca vem depois de `concluido_em` (27/11)
+    await projetar(DIA(29), { responsaveis: mapa({ [cenario.depoisDaEntrega!]: [`${MARCADOR}-B`] }) });
     expect(await passagens(ids)).toEqual({
       [cenario.aParaB!]: 1, [cenario.conjuntos!]: 1, [cenario.acrescimo!]: 0, [cenario.depoisDaEntrega!]: 0,
       [cenario.semResponsavel!]: null, [cenario.naoEntregue!]: null, [cenario.antesDoHistorico!]: null, [cenario.naFronteira!]: 1, [cenario.umSegundoAntes!]: null,
     });
-    expect(ATE((await dim(cenario.naFronteira!)).comprometido_em)).toBe('2026-11-09T03:00:00.000Z');
+    expect(ATE((await dim(cenario.naFronteira!)).comprometido_em)).toBe('2026-11-18T03:00:00.000Z');
   });
 
   it('resultado independe do TimeZone da sessão do banco (a fronteira é entre instantes)', async () => {
@@ -144,10 +144,10 @@ d('K-549 F1c: projetarPassagens no fim do lote do projetor', () => {
   it('a mesma quantidade de consultas com 1 card ou com 50: uma leitura e uma gravação por lote', async () => {
     const cinquenta: string[] = [];
     const donos: Record<string, string[]> = {};
-    relogio = DIA(12); // a primeira versão nasce antes da entrega (20/11)
+    relogio = DIA(20); // a primeira versão nasce antes da entrega (27/11)
     for (let i = 0; i < 50; i++) { const id = await entregue(); cinquenta.push(id); donos[id] = [`${MARCADOR}-X${i}`]; }
-    await projetar(DIA(13), { responsaveis: mapa(donos) });
-    await projetar(DIA(16), { responsaveis: mapa(Object.fromEntries(cinquenta.map((id, i) => [id, [`${MARCADOR}-Y${i}`]]))) });
+    await projetar(DIA(21), { responsaveis: mapa(donos) });
+    await projetar(DIA(24), { responsaveis: mapa(Object.fromEntries(cinquenta.map((id, i) => [id, [`${MARCADOR}-Y${i}`]]))) });
     const um = contador(coletor);
     const todos = contador(coletor);
     await projetarPassagens(um.db, E, [cinquenta[0]!]);
@@ -171,7 +171,7 @@ d('K-549 F1c: projetarPassagens no fim do lote do projetor', () => {
     const contado: PoolLike = { query: (t, v) => coletor.query(t, v), end: async () => undefined, connect: async () => cliente(await coletor.connect()) };
     const total = Number((await dono.query<{ n: string }>(`SELECT count(DISTINCT id_origem) AS n FROM ${E.bm}.stg_card`)).rows[0]!.n);
     expect(total).toBeLessThanOrEqual(500); // um lote só
-    const r = await projetar(DIA(28), {}, contado);
+    const r = await projetar(DIA(30, 10), {}, contado);
     expect(conta).toEqual({ leituras: 1, gravacoes: 1 });
     expect(r.passagens.comDado + r.passagens.semDado).toBe(r.cards - r.semCriacao);
     const linhas = (await dono.query<{ entidade: string; lidos: unknown; inseridos: unknown; ja_existentes: unknown; falhas: unknown }>(
@@ -190,10 +190,10 @@ d('K-549 F1c: projetarPassagens no fim do lote do projetor', () => {
     const antes = { p: await passagens(ids), v: await versoes() };
     expect(Object.values(antes.p).some((v) => v === 1)).toBe(true);
     const pedidos = falso.pedidos.length;
-    await projetar(DIA(29));
+    await projetar(DIA(30, 11));
     expect(await passagens(ids)).toEqual(antes.p);
     // reconstrução: `dim_card` é apagada e regravada; a coluna volta do banco, não da API
-    const r = await projetar(DIA(29, 13), { reconstruir: true });
+    const r = await projetar(DIA(30, 13), { reconstruir: true });
     expect(await passagens(ids)).toEqual(antes.p);
     expect(await versoes()).toEqual(antes.v);
     expect(r.versoes).toBe(0);

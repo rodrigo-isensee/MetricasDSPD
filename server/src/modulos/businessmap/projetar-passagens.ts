@@ -1,3 +1,4 @@
+import { O26_INICIO_HISTORICO_PASSAGENS_ISO } from '@metricas-dspd/contratos';
 import type { Esquemas } from '../../plataforma/db/esquemas.js';
 import type { Consultavel } from '../../plataforma/db/pool.js';
 import { passagensDoCard, type VersaoResponsaveis } from './passagens.js';
@@ -9,11 +10,10 @@ import { passagensDoCard, type VersaoResponsaveis } from './passagens.js';
 // sai um inteiro ou nulo, e o retorno é só contagem (nada de id, nada de log).
 
 /**
- * Início real do histórico de responsáveis (P3, dono, 2026-11-09), instante com fuso (-03:00, calendário vigente, ADR 0001; R9-3). A comparação é entre
- * instantes, não entre datas. Valor idêntico ao de `O26_INICIO_HISTORICO_PASSAGENS` em `packages/contratos` (exibido como 09/11/2026); a F1e (constante ISO
- * única no `contratos`) passa a ser a fonte e este valor passa a vir de lá, sem mudar o número.
+ * Início real do histórico de responsáveis: fonte única é `O26_INICIO_HISTORICO_PASSAGENS_ISO` em `packages/contratos` (instante com fuso -03:00, ADR 0001; R9-3).
+ * A comparação é entre instantes, não entre datas. Nenhum valor próprio aqui (F1e, D-1).
  */
-export const INICIO_HISTORICO_PASSAGENS = '2026-11-09T00:00:00-03:00';
+export const INICIO_HISTORICO_PASSAGENS = O26_INICIO_HISTORICO_PASSAGENS_ISO;
 
 export interface ResultadoPassagens {
   /** Cards do lote com um inteiro (zero incluído). */

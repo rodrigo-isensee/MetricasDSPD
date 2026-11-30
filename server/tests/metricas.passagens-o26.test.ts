@@ -8,10 +8,10 @@ import { montarEsquemas } from '../src/plataforma/db/esquemas.js';
 import { criarDublePg, type Chamada, type Respondedor } from './duble-pg.js';
 
 // K-549 F1d (plano 112 §8; ADR 0020 rev. 9): a API lê `dim_card.passagens` (não nulas) e entrega ao O26 da base real como `ext.passagens`.
-// A origem vem de `origemDaMetrica('O26', corte)`: com o corte na virada (2027-02-01) é dado real; um dia antes, `sem-dado-real` com o motivo.
+// A origem vem de `origemDaMetrica('O26', corte)`: com o corte na virada (2027-02-10) é dado real; um dia antes, `sem-dado-real` com o motivo.
 const REAL = montarEsquemas('r_');
-const VIRADA = new Date('2027-02-01T12:00:00-03:00');
-const ANTES = new Date('2027-01-31T12:00:00-03:00');
+const VIRADA = new Date('2027-02-10T12:00:00-03:00');
+const ANTES = new Date('2027-02-09T12:00:00-03:00');
 const t = (iso: string): number => Date.parse(iso);
 
 const story = (id: string): LinhaCard => ({
@@ -80,7 +80,7 @@ describe('O26 na base real, pela origem com corte (K-549 F1d)', () => {
     expect(origemDaMetrica('O26', ANTES)).toBe('sem-dado');
   });
 
-  it('com relógio e última coleta em 2027-02-01 (corte na virada) a resposta passa pelo schema: D1 na faixa 2 e D2 (nulo) em semDado, nunca "0 passagens"', async () => {
+  it('com relógio e última coleta em 2027-02-10 (corte na virada) a resposta passa pelo schema: D1 na faixa 2 e D2 (nulo) em semDado, nunca "0 passagens"', async () => {
     const { dub, app } = await subir(VIRADA, [{ card_id: 'D1', passagens: 2 }]);
     const r = await app.inject('/api/v1/metricas/O26?periodo=12m');
     expect(r.statusCode).toBe(200);
@@ -93,11 +93,11 @@ describe('O26 na base real, pela origem com corte (K-549 F1d)', () => {
     expect(dub.chamadas.filter((c) => c.texto.includes('passagens IS NOT NULL'))).toHaveLength(1);
   });
 
-  it('com relógio em 2027-01-31 responde sem-dado-real com o motivo e não lê nada da base', async () => {
+  it('com relógio em 2027-02-09 responde sem-dado-real com o motivo e não lê nada da base', async () => {
     const { dub, app } = await subir(ANTES, [{ card_id: 'D1', passagens: 2 }]);
     const r = await app.inject('/api/v1/metricas/O26?periodo=12m');
     expect(r.statusCode).toBe(200);
-    expect(r.json()).toMatchObject({ estado: 'sem-dado-real', metrica: 'O26', motivo: expect.stringContaining('01/02/2027') as string });
+    expect(r.json()).toMatchObject({ estado: 'sem-dado-real', metrica: 'O26', motivo: expect.stringContaining('10/02/2027') as string });
     expect(dub.chamadas).toHaveLength(0);
   });
 
@@ -106,11 +106,11 @@ describe('O26 na base real, pela origem com corte (K-549 F1d)', () => {
     const { app } = await subir(new Date('2027-03-01T12:00:00-03:00'), [{ card_id: 'D1', passagens: 2 }], new Date('2027-03-01T11:00:00-03:00'));
     const r = await app.inject('/api/v1/metricas/O26?periodo=12m&dataReferencia=2027-01-15');
     expect(r.statusCode).toBe(200);
-    expect(r.json()).toMatchObject({ estado: 'sem-dado-real', metrica: 'O26', motivo: expect.stringContaining('01/02/2027') as string });
+    expect(r.json()).toMatchObject({ estado: 'sem-dado-real', metrica: 'O26', motivo: expect.stringContaining('10/02/2027') as string });
   });
 
-  it('S2: relógio em 2027-02-01 e última coleta em 2027-01-31 (corte antes da virada) responde sem-dado-real', async () => {
-    const { app } = await subir(VIRADA, [{ card_id: 'D1', passagens: 2 }], new Date('2027-01-31T12:00:00-03:00'));
+  it('S2: relógio em 2027-02-10 e última coleta em 2027-02-09 (corte antes da virada) responde sem-dado-real', async () => {
+    const { app } = await subir(VIRADA, [{ card_id: 'D1', passagens: 2 }], new Date('2027-02-09T12:00:00-03:00'));
     const r = await app.inject('/api/v1/metricas/O26?periodo=12m');
     expect(r.statusCode).toBe(200);
     expect(r.json()).toMatchObject({ estado: 'sem-dado-real', metrica: 'O26' });
