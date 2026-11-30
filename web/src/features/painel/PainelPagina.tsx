@@ -17,6 +17,7 @@ import { BotaoExportar } from '@/features/exportar'
 import type { NivelExportacao } from '@/features/exportar/selecao'
 import { BarraFiltros, useFiltros, type PainelId, type UseFiltros } from '@/features/filtros'
 import {
+  AvisoDestinoDesabilitada,
   BotaoMetricas,
   DesfazerMostrarTodas,
   FaixaOcultas,
@@ -124,6 +125,7 @@ function Casca({
                   />
                   {base.depoisDosFiltros}
                   <FaixaOcultas />
+                  <AvisoDestinoDesabilitada />
                   <PainelOcultoVazio />
                   <DesfazerMostrarTodas />
                   <RestaurarRecolhidos />

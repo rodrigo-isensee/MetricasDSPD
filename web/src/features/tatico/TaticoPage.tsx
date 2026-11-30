@@ -5,8 +5,9 @@ import { PainelFluxo } from '@/features/painel/PainelPagina'
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { SeletorVisaoTatico } from './SeletorVisaoTatico'
 import { REGISTRO_TATICO } from '@/features/painel/registro/tatico'
+import { ComplementaresNoPainel } from '@/features/complementares/ComplementaresNoPainel'
 import { MaisMetricas } from '@/features/complementares/MaisMetricas'
-import { cartaoDeFluxo } from '@/features/complementares/registro'
+import { cartaoDoRegistro } from '@/features/complementares/registro'
 
 /** F3 do 122: as seções montam pelo registro do painel (lugar e habilitada); o Pede atenção e a exportação seguem pelo catálogo. */
 const pelo = (filtros: FiltrosFluxo) => ({
@@ -92,7 +93,11 @@ export default function TaticoPage() {
             titulo="Quanto do tempo do solicitante fica fora da nossa gestão?"
             {...pelo(filtros)}
           />
-          <MaisMetricas fonte="BusinessMap" renderizar={(id) => cartaoDeFluxo(id, filtros)} />
+          <ComplementaresNoPainel painel="tatico" registro={REGISTRO_TATICO} filtros={filtros} />
+          <MaisMetricas
+            fonte="BusinessMap"
+            renderizar={(id) => cartaoDoRegistro(REGISTRO_TATICO, id, filtros)}
+          />
         </>
       )}
     </PainelFluxo>

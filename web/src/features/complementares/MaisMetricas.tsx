@@ -1,6 +1,8 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { useLocation } from 'react-router'
 import { Secao, usePreferenciasPainel, type PreferenciasPainel } from '@/components/ui'
+import { useLugarOuPadrao } from '@/features/exibicao'
+import { MarcadorDesabilitada } from '@/features/preferencias/MarcadorDesabilitada'
 import { fmtInteiro, plural } from '@/lib/formatar'
 
 /**
@@ -32,6 +34,7 @@ function Conteudo({
   fonte: 'BusinessMap' | 'Acelerato'
   renderizar: (id: string) => ReactNode
 }) {
+  const l = useLugarOuPadrao(p.painel)
   const alvo = p.alvoComplementar
   const { secaoAberta: aberta, alvoAtendido } = p
   const { hash } = useLocation()
@@ -52,18 +55,30 @@ function Conteudo({
     alvoAtendido()
   }, [aberta, alvo, alvoAtendido])
 
-  const visiveis = p.cartoes.filter((c) => c.grupo === 'complementar' && !p.estaOculto(c.id))
-  if (visiveis.length === 0) {
-    // Nunca some sem aviso: a pessoa ocultou tudo e precisa saber que a seção existe (o painel sempre tem complementares).
-    const total = p.cartoes.filter((c) => c.grupo === 'complementar').length
+  // O lugar efetivo decide (P4 = 4a, nos dois sentidos): o núcleo posto aqui entra, a complementar posta no painel sai.
+  // Enquanto a marcação não resolve, nada é decidido nem montado. A percepção tem seção própria, fora daqui.
+  const noLugar = p.cartoes.filter(
+    (c) => c.grupo !== 'percepcao' && l.lugar(c.id) === 'complementares',
+  )
+  if (!l.resolvida || noLugar.length === 0) return null
+  const doPainel = noLugar.filter((c) => !p.estaOculto(c.id))
+  const visiveis = doPainel.filter((c) => l.habilitada(c.id))
+  const desabilitadas =
+    p.marcadoresVisiveis === false ? [] : doPainel.filter((c) => !l.habilitada(c.id))
+  if (visiveis.length === 0 && desabilitadas.length === 0) {
+    // Nunca some sem aviso: a pessoa ocultou tudo e precisa saber que a seção existe.
+    const todas = noLugar.filter((c) => !l.habilitada(c.id))
+    const pessoa = noLugar.length - todas.length
     return (
       <p className="text-sm text-texto-2" data-testid="mais-metricas-ocultas">
-        {fmtInteiro(total)} {plural(total, 'complementar oculta', 'complementares ocultas')} pelas
-        suas preferências.
+        {pessoa > 0 &&
+          `${fmtInteiro(pessoa)} ${plural(pessoa, 'complementar oculta', 'complementares ocultas')} pelas suas preferências. `}
+        {todas.length > 0 &&
+          `${fmtInteiro(todas.length)} ${plural(todas.length, 'desabilitada', 'desabilitadas')} para todos.`}
       </p>
     )
   }
-  const secoes = [...new Map(visiveis.map((c) => [c.secao, c.secaoTitulo]))]
+  const secoes = [...new Map([...visiveis, ...desabilitadas].map((c) => [c.secao, c.secaoTitulo]))]
   return (
     <details
       open={aberta}
@@ -84,7 +99,20 @@ function Conteudo({
           </p>
           {secoes.map(([id, titulo]) => (
             <Secao key={id} id={`compl-${id}`} titulo={titulo}>
-              {visiveis.filter((c) => c.secao === id).map((c) => renderizar(c.id))}
+              {doPainel
+                .filter((c) => c.secao === id)
+                .map((c) =>
+                  l.habilitada(c.id) ? (
+                    renderizar(c.id)
+                  ) : p.marcadoresVisiveis === false ? null : (
+                    <MarcadorDesabilitada
+                      key={c.id}
+                      codigo={c.codigo}
+                      rotulo={c.rotulo}
+                      onMostrar={() => l.mostrarNestaVisita(c.id)}
+                    />
+                  ),
+                )}
             </Secao>
           ))}
         </div>

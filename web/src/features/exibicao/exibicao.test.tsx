@@ -41,7 +41,11 @@ function fonteControlada() {
     resolver = res
     rejeitar = rej
   })
-  const fonte: FonteExibicao = { tipo: 'mock', obter: () => promessa }
+  const fonte: FonteExibicao = {
+    tipo: 'mock',
+    obter: () => promessa,
+    gravar: () => promessa,
+  }
   return { fonte, resolver, rejeitar }
 }
 

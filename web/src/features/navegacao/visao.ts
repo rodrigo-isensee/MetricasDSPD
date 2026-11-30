@@ -1,4 +1,4 @@
-import { cartoesDoPainel } from '@metricas-dspd/contratos'
+import { cartoesDoPainel, type CartaoId, type Lugar } from '@metricas-dspd/contratos'
 import { textoBusca } from '@/features/filtros/codec'
 
 /**
@@ -74,16 +74,18 @@ export function entradasDaTabela(): [string, Visao][] {
       CARTOES_DA_DIARIA.includes(c.id) ? 'diaria' : 'semanal',
     ]),
     ...secoes(doNucleoFluxo).map((s): [string, Visao] => [s, 'semanal']),
-    ...secoes(operacional.filter((c) => c.grupo === 'complementar')).map((s): [string, Visao] => [
+    // F7b do 122: o lugar efetivo vem da marcação em execução e muda com ela, então a tabela não lê o grupo: toda seção
+    // de cartão do painel (núcleo ou complementar, menos a pesquisa de percepção) pode aparecer em "Mais métricas"
+    // como `compl-<seção>`, sempre na visão que renderiza o painel.
+    ...secoes(operacional.filter((c) => c.grupo !== 'percepcao')).map((s): [string, Visao] => [
       `compl-${s}`,
       'semanal',
     ]),
     ...sustentacao.map((c): [string, Visao] => [c.id, 'sustentacao']),
-    ...secoes(sustentacao.filter((c) => c.grupo !== 'complementar')).map((s): [string, Visao] => [
-      s,
-      'sustentacao',
-    ]),
-    ...secoes(sustentacao.filter((c) => c.grupo === 'complementar')).map((s): [string, Visao] => [
+    ...secoes(sustentacao.filter((c) => c.grupo === 'nucleo' || c.grupo === 'percepcao')).map(
+      (s): [string, Visao] => [s, 'sustentacao'],
+    ),
+    ...secoes(sustentacao.filter((c) => c.grupo !== 'percepcao')).map((s): [string, Visao] => [
       `compl-${s}`,
       'sustentacao',
     ]),
@@ -93,10 +95,16 @@ export function entradasDaTabela(): [string, Visao][] {
 
 export const TABELA_HASH: ReadonlyMap<string, Visao> = new Map(entradasDaTabela())
 
-/** Visão dona do hash (sem diferenciar maiúsculas); `null` para vazio, `#mais-metricas` ou desconhecido. */
-export function visaoDoHash(hash: string): Visao | null {
+/**
+ * Visão dona do hash (sem diferenciar maiúsculas); `null` para vazio, `#mais-metricas` ou desconhecido. Com `lugar` (o
+ * lugar efetivo da marcação em execução, F7b do 122), um cartão da diária posto em "Mais métricas" vai à Semanal, a única
+ * visão que desenha essa seção; sem `lugar`, vale a tabela estática.
+ */
+export function visaoDoHash(hash: string, lugar?: (id: CartaoId) => Lugar): Visao | null {
   const id = hash.replace(/^#/, '').toLowerCase()
-  return TABELA_HASH.get(id) ?? null
+  const visao = TABELA_HASH.get(id) ?? null
+  if (visao === 'diaria' && lugar?.(id) === 'complementares') return 'semanal'
+  return visao
 }
 
 export interface VisaoResolvida {
@@ -109,9 +117,13 @@ export interface VisaoResolvida {
 }
 
 /** Decide a visão (hash vence `cadencia`) e a URL canônica dela. */
-export function resolverVisao(params: URLSearchParams, hash: string): VisaoResolvida {
+export function resolverVisao(
+  params: URLSearchParams,
+  hash: string,
+  lugar?: (id: CartaoId) => Lugar,
+): VisaoResolvida {
   const { visao: doParametro, invalido } = lerVisao(params)
-  const visao = visaoDoHash(hash) ?? doParametro
+  const visao = visaoDoHash(hash, lugar) ?? doParametro
   const busca = comVisao(params, visao)
   return { visao, busca, corrigir: textoBusca(busca) !== textoBusca(params), invalido }
 }

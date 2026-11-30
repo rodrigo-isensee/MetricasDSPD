@@ -608,7 +608,11 @@ describe('Preferências com a PV1', () => {
     expect(
       within(grupo).getByRole('group', { name: 'Percepção de valor (pesquisa)' }),
     ).toBeVisible()
-    expect(screen.getAllByRole('checkbox')).toHaveLength(CATALOGO_CARTOES.length)
+    // Só as escolhas pessoais: um checkbox por cartão. "Exibição para todos" (F8b) tem dois por métrica editável.
+    const pessoais = Array.from(document.querySelectorAll('[data-testid^="grupo-"]')).flatMap((g) =>
+      within(g as HTMLElement).queryAllByRole('checkbox'),
+    )
+    expect(pessoais).toHaveLength(CATALOGO_CARTOES.length)
     expect(screen.getByTestId('grupo-operacional').textContent).not.toMatch(/pesquisa de percepção/)
     expect(within(grupo).getByTestId('contador-sustentacao')).toHaveTextContent(
       '1 de 1 da pesquisa de percepção',

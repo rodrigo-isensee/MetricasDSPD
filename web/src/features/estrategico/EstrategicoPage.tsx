@@ -4,8 +4,9 @@ import { useMetrica } from '@/data'
 import { PainelFluxo } from '@/features/painel/PainelPagina'
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { REGISTRO_ESTRATEGICO } from '@/features/painel/registro/estrategico'
+import { ComplementaresNoPainel } from '@/features/complementares/ComplementaresNoPainel'
 import { MaisMetricas } from '@/features/complementares/MaisMetricas'
-import { cartaoDeFluxo } from '@/features/complementares/registro'
+import { cartaoDoRegistro } from '@/features/complementares/registro'
 
 /** F4 do 122: as seções montam pelo registro do painel (lugar e habilitada); o Pede atenção e a exportação seguem pelo catálogo. */
 const pelo = (filtros: FiltrosFluxo) => ({
@@ -70,7 +71,15 @@ export default function EstrategicoPage() {
             titulo="Quanto do tempo do solicitante fica fora da nossa gestão?"
             {...pelo(filtros)}
           />
-          <MaisMetricas fonte="BusinessMap" renderizar={(id) => cartaoDeFluxo(id, filtros)} />
+          <ComplementaresNoPainel
+            painel="estrategico"
+            registro={REGISTRO_ESTRATEGICO}
+            filtros={filtros}
+          />
+          <MaisMetricas
+            fonte="BusinessMap"
+            renderizar={(id) => cartaoDoRegistro(REGISTRO_ESTRATEGICO, id, filtros)}
+          />
         </>
       )}
     </PainelFluxo>
