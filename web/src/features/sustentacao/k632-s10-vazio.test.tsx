@@ -34,7 +34,7 @@ describe('K-632: S10 com todas as prioridades vazias', () => {
     const abas = within(cartao).getAllByRole('tab')
     expect(abas[0]).toHaveAttribute('aria-selected', 'true')
     expect(within(cartao).getByTestId('resumo-S10')).toHaveTextContent(/P1 0 · P2 0 · P3 0/)
-    expect(within(cartao).queryByTestId('percentis-S10')).toBeNull()
+    expect(within(cartao).queryByTestId('regua-niveis')).toBeNull()
     for (const aba of abas) expect(aba).toHaveTextContent('(amostra pequena)')
   })
 
@@ -59,6 +59,6 @@ describe('K-632: S10 com todas as prioridades vazias', () => {
     expect(abas[0]).toHaveAttribute('aria-selected', 'true')
     await u.keyboard('{End}')
     expect(abas[ultima]).toHaveAttribute('aria-selected', 'true')
-    expect(within(cartao).queryByTestId('percentis-S10')).toBeNull()
+    expect(within(cartao).queryByTestId('regua-niveis')).toBeNull()
   })
 })

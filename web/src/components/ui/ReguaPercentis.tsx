@@ -17,7 +17,7 @@ export interface ValorRegua {
 
 interface Props {
   valores: readonly ValorRegua[]
-  /** "dias úteis", "horas" ("h" vira "horas"). */
+  /** "dias úteis", "horas" ("h" vira "horas"). Vazio: `formatar` já escreve a unidade (singular incluso). */
   unidade: string
   formatar?: (v: number) => string
   className?: string
@@ -81,7 +81,7 @@ export function ReguaPercentis({
               </svg>
               <span>
                 <strong className="text-texto">{rotuloDoNivel(d.nivel)}:</strong>{' '}
-                {fraseDeCada100(d.nivel, `${formatar(v)} ${un}`, texto)}
+                {fraseDeCada100(d.nivel, un ? `${formatar(v)} ${un}` : formatar(v), texto)}
               </span>
             </li>
           )

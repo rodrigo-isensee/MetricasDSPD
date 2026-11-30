@@ -54,10 +54,10 @@ describe('formatação do prazo do S1 (K-314, Q-099-11)', () => {
     expect(fmtPrazo(8.8, null, 'util', 8.8)).toBe('8,8 h úteis')
   })
 
-  it('fmtHU segue em h úteis (S4, S9, S10), com singular em 1', () => {
-    expect(fmtHU(1)).toBe('1 h útil')
-    expect(fmtHU(0.25)).toBe('0,25 h úteis')
-    expect(fmtHU(26.4)).toBe('26,4 h úteis')
+  it('fmtHU escreve horas úteis (S4, S9, S10), com singular em 1', () => {
+    expect(fmtHU(1)).toBe('1 hora útil')
+    expect(fmtHU(0.25)).toBe('0,25 horas úteis')
+    expect(fmtHU(26.4)).toBe('26,4 horas úteis')
   })
 })
 
@@ -348,10 +348,10 @@ describe('painel Sustentação', () => {
     const t2 = within(el).getByTestId('tabela-S4-detalhe')
     const n1p2 = within(t2).getByRole('row', { name: /^N1/ })
     expect(n1p2).toHaveTextContent('Amostra pequena: 13 chamados')
-    expect(n1p2).not.toHaveTextContent(/h úteis/)
+    expect(n1p2).not.toHaveTextContent(/horas úteis/)
     await userEvent.click(within(el).getByRole('tab', { name: /^P3/ }))
     const t = within(el).getByTestId('tabela-S4-detalhe')
-    expect(within(t).getByRole('row', { name: /^N1/ })).toHaveTextContent(/h úteis/)
+    expect(within(t).getByRole('row', { name: /^N1/ })).toHaveTextContent(/horas úteis/)
     expect(within(t).getByRole('row', { name: /^N3/ })).toHaveTextContent('Amostra pequena')
     expect(within(t).getByRole('row', { name: /^Fornecedor/ })).toHaveTextContent('não se aplica')
     expect(

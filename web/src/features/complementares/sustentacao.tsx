@@ -11,9 +11,11 @@ import {
   EstadoSemDadoReal,
   SeletorLocal,
   StatusMeta,
+  ReguaPercentis,
   TabelaDados,
   celula as ord,
 } from '@/components/ui'
+import { rotuloDoNivel } from '@/content/termos-base'
 import { useMetrica } from '@/data'
 import { fraseDoMotivo } from '@/lib/fraseDoMotivo'
 import { fmtInteiro, fmtMes, fmtPct, textoJanela } from '@/lib/formatar'
@@ -256,40 +258,65 @@ export function CartaoS9({ filtros }: P) {
       }
     >
       {(r) => (
-        <TabelaDados
-          codigo="S9"
-          legenda="Horas úteis em Pendente, por motivo: P50, P85 e P95"
-          colunas={[
-            { chave: 'm', titulo: 'Motivo', ordenar: 'texto' },
-            {
-              chave: 'n',
-              titulo: 'Pendências',
-              alinhar: 'direita',
-              ordenar: 'numero',
-              barra: true,
-            },
-            { chave: 'p50', titulo: 'P50', termo: 'p50', alinhar: 'direita', ordenar: 'numero' },
-            { chave: 'p85', titulo: 'P85', termo: 'p85', alinhar: 'direita', ordenar: 'numero' },
-            { chave: 'p95', titulo: 'P95', termo: 'p95', alinhar: 'direita', ordenar: 'numero' },
-          ]}
-          amostraInsuficiente={(i) => r.porMotivo[i]?.estatistica.status !== 'ok'}
-          linhas={r.porMotivo.map((m) => {
-            const v = m.estatistica.status === 'ok' ? m.estatistica.valor : undefined
-            const c = (k: 'p50' | 'p85' | 'p95') =>
-              ord(v ? fmtHU(v[k]) : <CelulaInsuficiente />, v ? v[k] : null)
-            return {
-              m: m.motivo,
-              n: ord(fmtInteiro(m.n), m.n),
-              p50: c('p50'),
-              p85: c('p85'),
-              p95: c('p95'),
-            }
-          })}
-        />
+        <div className="flex flex-col gap-3">
+          <h4 className="text-sm font-semibold text-texto">
+            Quanto tempo o chamado fica parado esperando alguém de fora, por motivo
+          </h4>
+          <TabelaDados
+            codigo="S9"
+            legenda="Horas úteis em Pendente, por motivo: P50, P85 e P95"
+            colunas={[
+              { chave: 'm', titulo: 'Motivo', ordenar: 'texto' },
+              {
+                chave: 'n',
+                titulo: 'Pendências',
+                alinhar: 'direita',
+                ordenar: 'numero',
+                barra: true,
+              },
+              {
+                chave: 'p50',
+                titulo: rotuloDoNivel('p50'),
+                termo: 'p50',
+                alinhar: 'direita',
+                ordenar: 'numero',
+              },
+              {
+                chave: 'p85',
+                titulo: rotuloDoNivel('p85'),
+                termo: 'p85',
+                alinhar: 'direita',
+                ordenar: 'numero',
+              },
+              {
+                chave: 'p95',
+                titulo: rotuloDoNivel('p95'),
+                termo: 'p95',
+                alinhar: 'direita',
+                ordenar: 'numero',
+              },
+            ]}
+            amostraInsuficiente={(i) => r.porMotivo[i]?.estatistica.status !== 'ok'}
+            linhas={r.porMotivo.map((m) => {
+              const v = m.estatistica.status === 'ok' ? m.estatistica.valor : undefined
+              const c = (k: 'p50' | 'p85' | 'p95') =>
+                ord(v ? fmtHU(v[k]) : <CelulaInsuficiente />, v ? v[k] : null)
+              return {
+                m: m.motivo,
+                n: ord(fmtInteiro(m.n), m.n),
+                p50: c('p50'),
+                p85: c('p85'),
+                p95: c('p95'),
+              }
+            })}
+          />
+        </div>
       )}
     </CartaoComplementar>
   )
 }
+
+const NIVEIS = ['p50', 'p85', 'p95'] as const
 
 /** S10: fila de atribuição por prioridade (percentis, histograma e % aceito em até 15 min). */
 export function CartaoS10({ filtros }: P) {
@@ -301,6 +328,10 @@ export function CartaoS10({ filtros }: P) {
     d?.prioridades.find((p) => p.n > 0) ??
     d?.prioridades[0]
   const algumaOk = !!d?.prioridades.some((p) => p.estatistica.status === 'ok')
+  const valorOk = atual?.estatistica.status === 'ok' ? atual.estatistica.valor : null
+  const aceitos = atual && (
+    <p className="text-sm">Aceitos em até 15 minutos: {textoTaxa(atual.aceitosEm15min)}.</p>
+  )
   return (
     <CartaoComplementar
       id="S10"
@@ -329,13 +360,20 @@ export function CartaoS10({ filtros }: P) {
               }))}
             >
               <div className="mt-3 flex flex-col gap-3">
-                {atual.estatistica.status === 'ok' ? (
+                {valorOk ? (
                   <>
-                    <p className="text-sm font-medium" data-testid="percentis-S10">
-                      P50 {fmtHU(atual.estatistica.valor.p50)} · P85{' '}
-                      {fmtHU(atual.estatistica.valor.p85)} · P95{' '}
-                      {fmtHU(atual.estatistica.valor.p95)}
+                    <p className="text-sm" data-testid="frase-S10">
+                      Em {atual.prioridade}, o chamado típico espera {fmtHU(valorOk.p50)} na fila de
+                      atribuição antes de alguém aceitar; 85 de cada 100 esperam até{' '}
+                      {fmtHU(valorOk.p85)}.
                     </p>
+                    {aceitos}
+                    <ReguaPercentis
+                      unidade=""
+                      formatar={fmtHU}
+                      texto={{ substantivo: 'chamados', verbo: 'ficaram' }}
+                      valores={NIVEIS.map((nivel) => ({ nivel, valor: valorOk[nivel] }))}
+                    />
                     {atual.histograma && (
                       <Histograma
                         faixas={atual.histograma}
@@ -346,16 +384,16 @@ export function CartaoS10({ filtros }: P) {
                     )}
                   </>
                 ) : (
-                  <AmostraInsuficiente
-                    n={atual.n}
-                    unidade="chamados"
-                    codigo="S10"
-                    oQue="Percentis e histograma"
-                  />
+                  <>
+                    <AmostraInsuficiente
+                      n={atual.n}
+                      unidade="chamados"
+                      codigo="S10"
+                      oQue="Percentis e histograma"
+                    />
+                    {aceitos}
+                  </>
                 )}
-                <p className="text-sm">
-                  Aceitos em até 15 minutos: {textoTaxa(atual.aceitosEm15min)}.
-                </p>
               </div>
             </SeletorLocal>
           </>
