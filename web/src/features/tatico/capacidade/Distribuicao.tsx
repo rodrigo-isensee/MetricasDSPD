@@ -1,5 +1,6 @@
 import {
   CATEGORIAS_SEM_HORAS_BUSINESSMAP,
+  type CategoriaCapacidade,
   type InvestimentoCapacidade,
 } from '@metricas-dspd/contratos'
 import { Secao } from '@/components/ui'
@@ -35,14 +36,14 @@ const ordenar = (cs: Categoria[]): Categoria[] => {
   ]
 }
 
-const rotulo = (c: Categoria) => ROTULO_CATEGORIA[c.categoria] ?? c.categoria
+const rotulo = (c: Categoria) => ROTULO_CATEGORIA[c.categoria]
 
 /** Linha sem horas (Sustentação): sempre presente, sem barra, sem % e sem horas, só o texto da fonte. */
-function LinhaSemHoras({ id }: { id: string }) {
+function LinhaSemHoras({ id }: { id: CategoriaCapacidade }) {
   return (
     <tr data-testid="linha-sem-horas">
       <th scope="row" className="text-left font-normal">
-        {ROTULO_CATEGORIA[id] ?? id}
+        {ROTULO_CATEGORIA[id]}
         <span className="block text-xs text-texto-2">{SEM_HORAS_SUSTENTACAO}</span>
       </th>
       <td>—</td>

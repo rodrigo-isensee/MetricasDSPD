@@ -75,9 +75,9 @@ export function Placar({ dados }: { dados: RespostaCapacidade }) {
                     <span
                       aria-hidden="true"
                       className="mr-2 inline-block size-3 rounded-sm"
-                      style={{ background: COR_CATEGORIA[l.categoria] ?? '#94a3b8' }}
+                      style={{ background: COR_CATEGORIA[l.categoria] }}
                     />
-                    {ROTULO_CATEGORIA[l.categoria] ?? l.categoria}
+                    {ROTULO_CATEGORIA[l.categoria]}
                   </th>
                   <td data-testid="esforco-placar">
                     <Esforco linha={l} />

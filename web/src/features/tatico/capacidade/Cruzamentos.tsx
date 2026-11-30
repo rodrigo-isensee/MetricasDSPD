@@ -45,7 +45,7 @@ function Cartao({ c, dados }: { c: Cruzamento; dados: RespostaCapacidade }) {
       </div>
       <div>
         <p className="text-xs text-texto-2">
-          {T.horas}: {ROTULO_CATEGORIA[c.categoria] ?? c.categoria}
+          {T.horas}: {ROTULO_CATEGORIA[c.categoria]}
         </p>
         <div data-testid="horas-cruzamento">
           {linha ? <Esforco linha={linha} /> : <span>—</span>}

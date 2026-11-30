@@ -26,7 +26,7 @@ export function Governanca({ governanca }: { governanca: InvestimentoCapacidade[
                 {governanca.linhas.map((l) => (
                   <tr key={l.categoria} data-testid="linha-governanca">
                     <th scope="row" className="text-left font-normal">
-                      {ROTULO_CATEGORIA[l.categoria] ?? l.categoria}
+                      {ROTULO_CATEGORIA[l.categoria]}
                     </th>
                     <td>{horas(l.projetoPpm)}</td>
                     <td>{horas(l.categoriaPropria)}</td>

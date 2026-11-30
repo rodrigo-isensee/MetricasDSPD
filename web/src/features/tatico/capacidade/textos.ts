@@ -1,6 +1,7 @@
 /**
  * Textos da aba Capacidade (119, F1). Sem número escrito à mão: esta fatia ainda não tem dado. Estrutura do HTML do dono com um cabeçalho só (G2).
  */
+import type { CategoriaCapacidade } from '@metricas-dspd/contratos'
 
 export const TITULO = 'Capacidade'
 
@@ -111,10 +112,10 @@ export const avisoForaDaVigencia = (horas: string) =>
   ' apontadas em dias em que a pessoa não estava ativa na lista do RH. Contam como apontadas, mas não como hora extra nem na cobertura.'
 
 /** F2c: distribuição nas 9 categorias e indicadores transversais. */
-export const ROTULO_CATEGORIA: Record<string, string> = {
-  'evolucao-de-negocio': 'Evolução de negócio',
+export const ROTULO_CATEGORIA: Record<CategoriaCapacidade, string> = {
+  'evolucao-negocio': 'Evolução de negócio',
   'saude-tecnologica': 'Saúde tecnológica',
-  'eficiencia-de-engenharia': 'Eficiência de engenharia',
+  'eficiencia-engenharia': 'Eficiência de engenharia',
   regulatorio: 'Regulatório',
   sustentacao: 'Sustentação',
   consultoria: 'Consultoria',
@@ -205,16 +206,17 @@ export const MOVIMENTO_ESFORCO: Record<string, { texto: string; simbolo: string 
 }
 
 /** Cor de identificação da categoria (apoio visual; o nome vem sempre em texto). */
-export const COR_CATEGORIA: Record<string, string> = {
-  'evolucao-de-negocio': '#4f46e5',
+export const COR_CATEGORIA: Record<CategoriaCapacidade, string> = {
+  'evolucao-negocio': '#4f46e5',
   'saude-tecnologica': '#0891b2',
-  'eficiencia-de-engenharia': '#059669',
+  'eficiencia-engenharia': '#059669',
   regulatorio: '#ca8a04',
   sustentacao: '#ea580c',
   consultoria: '#db2777',
   discovery: '#7c3aed',
   capacitacao: '#0d9488',
   administrativo: '#64748b',
+  'nao-classificado': '#94a3b8',
 }
 
 /** F2d: Evolução histórica (gráficos de linhas com tabela equivalente). Os percentuais vêm prontos do DTO. */
