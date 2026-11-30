@@ -15,7 +15,7 @@ describe('ids de categoria do servidor (119, F-ID2)', () => {
     expect(ids).toContain('evolucao-negocio')
     expect(ids).toContain('eficiencia-engenharia')
     render(<Distribuicao investimento={dto.businessmap.investimento} />)
-    const cabecalhos = screen.getAllByRole('rowheader').map((h) => h.textContent)
+    const cabecalhos = screen.getAllByTestId('linha-barra').map((h) => h.textContent)
     expect(cabecalhos.some((t) => t.startsWith('Evolução de negócio'))).toBe(true)
     expect(cabecalhos.some((t) => t.startsWith('Eficiência de engenharia'))).toBe(true)
     expect(screen.queryByText(/evolucao-negocio|eficiencia-engenharia/)).toBeNull()
