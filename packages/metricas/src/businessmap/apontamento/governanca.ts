@@ -101,3 +101,44 @@ export function calcularGovernanca(linhas: readonly LinhaGovernanca[]): Resultad
 
   return { colunaUnidesk: { semDado: true }, semProjetoSegundos, linhas: linhasSaida }
 }
+
+/** Projeto da prova real (GV-B3a): só id, título do projeto (P-GV-T) e segundos; nenhum dado de pessoa. `segundosAcumulados` é o do projeto inteiro (P-GV-E). */
+export interface LinhaProvaReal {
+  cardId: number | string
+  titulo?: string
+  segundosMes: number
+  segundosAcumulados: number
+}
+
+export interface ItemProvaReal extends LinhaProvaReal {
+  /** Menos que o limite, estritamente: exatamente o limite não é abaixo. */
+  abaixoDoLimite: boolean
+}
+
+export interface ResultadoProvaReal {
+  limiteSegundos: number
+  projetos: ItemProvaReal[]
+}
+
+/**
+ * Prova real da Governança (GV-B3a): pura, só comparação; não toca `total` nem `projetoPpm`. Projeto sem horas no mês fica fora; a ordem é neutra (id).
+ * O limite vem da versão datada em `core/criterios` (T2.6).
+ */
+export function calcularProvaReal(
+  linhas: readonly LinhaProvaReal[],
+  limiteSegundos: number,
+): ResultadoProvaReal {
+  const projetos = linhas
+    .filter((l) => l.segundosMes > 0)
+    .map((l) => ({
+      cardId: l.cardId,
+      ...(l.titulo === undefined ? {} : { titulo: l.titulo }),
+      segundosMes: l.segundosMes,
+      segundosAcumulados: l.segundosAcumulados,
+      abaixoDoLimite: l.segundosAcumulados < limiteSegundos,
+    }))
+  return {
+    limiteSegundos,
+    projetos: ordenarNeutro(projetos, (p) => [p.cardId]),
+  }
+}

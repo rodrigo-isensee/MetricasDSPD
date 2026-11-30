@@ -1077,6 +1077,22 @@ export const VERSAO_CRITERIO_CAPACIDADE_FAIXA: VersaoCriterioApontamento = {
 }
 
 /**
+ * Pedido 119 (GV-B3a, prova real da Governança, T2.6): o projeto fica "abaixo do limite" quando as horas acumuladas do projeto inteiro (sem corte inicial,
+ * P-GV-E) somam menos de 100 h, e só entra na prova o projeto com horas no mês. A prova é só comparação: não muda o Total nem o Projeto da Governança.
+ */
+export const LIMITE_PROVA_REAL_SEGUNDOS = 100 * 3600
+
+export const VERSAO_CRITERIO_CAPACIDADE_PROVA_REAL: VersaoCriterioApontamento = {
+  id: 'criterio-2026-11-30-capacidade-prova-real-governanca',
+  data: '2026-11-30',
+  descricao:
+    'Prova real da Governança: lista os projetos com horas no mês e marca os que têm menos de 100 h acumuladas no projeto inteiro (sem corte inicial); só comparação, fora de qualquer soma; o Total e o Projeto da Governança não mudam',
+  afeta: [],
+  ocultaNaHomologacao: true,
+  familia: 'capacidade',
+}
+
+/**
  * Pedido 119 (K916-L1b, E1.246, T2.6): custo médio por faixa de tamanho = horas até a entrega (card e subtarefas, gravado no pedido 119 às 06:33) x valor médio
  * da hora, dividido pelas stories da faixa; esforço em horas (P-K916-1); só stories, janela de 12 semanas, faixa com menos de 20 itens sem número.
  * Data provisória (a do PR): o dono confirma a da release.
@@ -1115,6 +1131,7 @@ export const VERSOES_DA_CAPACIDADE: readonly VersaoCriterioApontamento[] = [
   VERSAO_CRITERIO_CAPACIDADE_CRUZAMENTOS_REGRA_PLACAR,
   VERSAO_CRITERIO_CAPACIDADE_FAIXA,
   VERSAO_CRITERIO_CAPACIDADE_FAIXA_CUSTO,
+  VERSAO_CRITERIO_CAPACIDADE_PROVA_REAL,
 ]
 
 /** Versões do apontamento, à parte das métricas. */
