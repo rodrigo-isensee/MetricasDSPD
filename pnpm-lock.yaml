@@ -70,8 +70,8 @@ importers:
   web:
     dependencies:
       '@metricas-dspd/contratos':
-        specifier: 0.35.0
-        version: 0.35.0
+        specifier: 0.38.0
+        version: 0.38.0
       '@tanstack/react-query':
         specifier: ^5.107.1
         version: 5.108.0(@types/react@19.3.0)(react@19.3.1)
@@ -368,6 +368,9 @@ packages:
 
   '@metricas-dspd/contratos@0.35.0':
     resolution: {integrity: sha1-YB+yJMBRuyAvmdYKKb0Sc3OW118=, tarball: https://gitdev02.redeunifique.com.br/api/v4/projects/893/packages/npm/@metricas-dspd/contratos/-/@metricas-dspd/contratos-0.35.0.tgz}
+
+  '@metricas-dspd/contratos@0.38.0':
+    resolution: {integrity: sha1-FIWcaL8SomkiN0x+Nhp9NrueX9A=, tarball: https://gitdev02.redeunifique.com.br/api/v4/projects/893/packages/npm/@metricas-dspd/contratos/-/@metricas-dspd/contratos-0.38.0.tgz}
 
   '@metricas-dspd/metricas@0.35.0':
     resolution: {integrity: sha1-XgOXU2z875IaEoQ0KzFz81EMcyo=, tarball: https://gitdev02.redeunifique.com.br/api/v4/projects/893/packages/npm/@metricas-dspd/metricas/-/@metricas-dspd/metricas-0.35.0.tgz}
@@ -4542,6 +4545,10 @@ snapshots:
       - yauzl
 
   '@metricas-dspd/contratos@0.35.0':
+    dependencies:
+      zod: 4.6.7
+
+  '@metricas-dspd/contratos@0.38.0':
     dependencies:
       zod: 4.6.7
 
