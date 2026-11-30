@@ -1,5 +1,6 @@
 import { useCallback, useEffect } from 'react'
 import { useLocation, useNavigate, useSearchParams, type Location } from 'react-router'
+import { useLugarOuPadrao } from '@/features/exibicao'
 import { buscaVigente, registrarBusca } from '@/features/filtros/buscaPendente'
 import { textoBusca } from '@/features/filtros/codec'
 import { comVisao, resolverVisao, type Visao } from '@/features/navegacao/visao'
@@ -22,7 +23,9 @@ export function useVisaoOperacional(): UsoVisao {
   const [params] = useSearchParams()
   const navigate = useNavigate()
   const { pathname, search, hash, state } = useLocation() as Location<EstadoNav | null>
-  const resolvida = resolverVisao(params, hash)
+  // O hash de um cartão da diária posto em "Mais métricas" leva à Semanal (o lugar vem da marcação em execução).
+  const { lugar } = useLugarOuPadrao('operacional')
+  const resolvida = resolverVisao(params, hash, lugar)
   const { corrigir, invalido } = resolvida
   const canonica = textoBusca(resolvida.busca)
   useEffect(() => {

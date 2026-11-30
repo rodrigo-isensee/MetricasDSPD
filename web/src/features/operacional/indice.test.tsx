@@ -97,6 +97,8 @@ describe('IndiceDeSecoes com resumo por seção (F8, U3)', () => {
   it('atencao nulo (faixa ainda não sabe): nenhum resumo, nem de ocultas', () => {
     const prefs = {
       cartoes: [],
+      lugar: () => 'painel',
+      habilitada: () => true,
       estaOculto: (id: string) => id === 'o10',
     } as unknown as PreferenciasPainel
     render(
@@ -115,6 +117,8 @@ describe('IndiceDeSecoes com resumo por seção (F8, U3)', () => {
     const ocultos = new Set(['o10', 'o4'])
     const prefs = {
       cartoes: [],
+      lugar: () => 'painel',
+      habilitada: () => true,
       estaOculto: (id: string) => ocultos.has(id),
     } as unknown as PreferenciasPainel
     render(
@@ -129,6 +133,64 @@ describe('IndiceDeSecoes com resumo por seção (F8, U3)', () => {
     ).toBeInTheDocument()
     // Um cartão que pede atenção e está oculto: o resumo diz "métrica" nas duas partes (A5 da UX).
     expect(screen.queryByRole('link', { name: /Fluxo/ })).not.toBeInTheDocument()
+  })
+})
+
+describe('F7b do 122: o índice segue o lugar efetivo e a habilitada, não o grupo do catálogo', () => {
+  const SECOES = [
+    ['tempo', 'Tempo', ['o3', 'o9']],
+    ['fluxo', 'Fluxo', ['o4']],
+    SECAO_MAIS_METRICAS,
+  ] as const
+  const comMarcacao = (
+    desabilitadas: string[],
+    noLugarComplementares: string[],
+    marcadoresVisiveis = true,
+  ) =>
+    ({
+      cartoes: [
+        { id: 'o3', grupo: 'nucleo' },
+        { id: 'o9', grupo: 'nucleo' },
+        { id: 'o5', grupo: 'complementar' },
+        { id: 'o4', grupo: 'nucleo' },
+      ],
+      marcadoresVisiveis,
+      estaOculto: () => false,
+      lugar: (id: string) => (noLugarComplementares.includes(id) ? 'complementares' : 'painel'),
+      habilitada: (id: string) => !desabilitadas.includes(id),
+    }) as unknown as PreferenciasPainel
+  const nomes = (prefs: PreferenciasPainel) => {
+    render(
+      <ContextoPreferenciasPainel.Provider value={prefs}>
+        <IndiceDeSecoes secoes={SECOES} atencao={null} />
+      </ContextoPreferenciasPainel.Provider>,
+    )
+    return screen.getAllByRole('link').map((l) => l.textContent)
+  }
+
+  it('"Mais métricas" some quando nada está no lugar complementares, mesmo com complementar no catálogo', () => {
+    // o5 é complementar no catálogo, mas foi posta no painel: não há nada em "Mais métricas".
+    expect(nomes(comMarcacao([], []))).not.toContain('Mais métricas')
+  })
+
+  it('"Mais métricas" aparece quando um núcleo foi posto nos complementares', () => {
+    expect(nomes(comMarcacao([], ['o4']))).toContain('Mais métricas')
+  })
+
+  it('a seção cujos cartões foram todos para os complementares sai do índice do painel', () => {
+    expect(nomes(comMarcacao([], ['o4']))).not.toContain('Fluxo')
+  })
+
+  it('seção toda desabilitada: com marcadores o link fica (leva ao marcador); escondidos, sai', () => {
+    expect(nomes(comMarcacao(['o4'], []))).toContain('Fluxo')
+  })
+
+  it('seção toda desabilitada com os marcadores escondidos não deixa link para o vazio', () => {
+    expect(nomes(comMarcacao(['o4'], [], false))).not.toContain('Fluxo')
+  })
+
+  it('só desabilitada nos complementares e marcadores escondidos: sem âncora de "Mais métricas"', () => {
+    expect(nomes(comMarcacao(['o5'], ['o5'], false))).not.toContain('Mais métricas')
   })
 })
 

@@ -1,4 +1,5 @@
-import { render, screen, waitFor } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { RouterProvider } from 'react-router'
 import { describe, expect, it } from 'vitest'
 import type { FiltrosDe, MetricaId, ResultadoDe } from '@metricas-dspd/contratos'
@@ -88,12 +89,17 @@ describe('Tático pelo registro (F3 do 122)', () => {
     expect(itensDoNivel('tatico', []).some((i) => i.chave === 'tatico:t4')).toBe(true)
   })
 
-  it('mudou de lugar para os complementares: sai do painel; seção sem nenhum cartão no painel some', async () => {
+  it('mudou de lugar para os complementares: sai do painel e aparece em Métricas complementares (F7a); seção sem nenhum cartão no painel some', async () => {
     const fonte = new FonteContadora()
     montar(fonte, marcacao({ lugar: { 'ei-fl2': 'complementares', t5: 'complementares' } }))
     await screen.findByTestId('metrica-T2')
     expect(idsNaTela()).toEqual(['T2', 'T1', 'T4', 'T3', 'T9', 'T7'])
+    // Fechada, a seção não consulta: a métrica só pede dados quando a pessoa abre (carga sob demanda).
     expect(fonte.chamadas).not.toContain('T5')
     expect(screen.queryByText(/Quanto do tempo do solicitante/)).not.toBeInTheDocument()
+    await userEvent.click(within(screen.getByTestId('mais-metricas')).getByText(/Mais métricas/))
+    expect(await screen.findByTestId('metrica-T5')).toBeInTheDocument()
+    expect(idsNaTela()).toContain('EI-FL2')
+    expect(fonte.chamadas).toContain('T5')
   })
 })

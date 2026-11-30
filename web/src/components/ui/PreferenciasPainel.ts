@@ -1,15 +1,34 @@
 import { createContext, useContext } from 'react'
-import type { CartaoCatalogo, CartaoId, PainelComCartoes } from '@metricas-dspd/contratos'
+import type { CartaoCatalogo, CartaoId, Lugar, PainelComCartoes } from '@metricas-dspd/contratos'
 
 export interface PreferenciasPainel {
   painel: PainelComCartoes
   cartoes: readonly CartaoCatalogo[]
   ocultos: ReadonlySet<CartaoId>
-  /** Quantos cartões do NÚCLEO estão visíveis (N) e o total do núcleo (M); os complementares contam à parte. */
+  /**
+   * F7b do 122: os contadores seguem o LUGAR efetivo e a habilitada, não o grupo do catálogo. `visiveis` de `total` conta
+   * o que está no painel (lugar `painel`); `complementaresVisiveis` de `complementaresTotal`, o que está em "Mais
+   * métricas" (lugar `complementares`). Visível = nem oculta pela pessoa nem desabilitada para todos (a aberta nesta
+   * visita conta). A pesquisa de percepção fica fora dos dois.
+   */
   visiveis: number
   total: number
   complementaresVisiveis: number
   complementaresTotal: number
+  /** Lugar efetivo do cartão (marcação; sem ela, o catálogo). */
+  lugar: (id: CartaoId) => Lugar
+  /** Habilitada efetiva: a marcação para todos, mais o que a pessoa abriu nesta visita (P6 = 6a). */
+  habilitada: (id: CartaoId) => boolean
+  /** Desabilitada para todos na marcação, sem olhar a visita: é o que a faixa, o marcador e os contadores leem. */
+  desabilitadaParaTodos: (id: CartaoId) => boolean
+  /** Cartões do painel desabilitados para todos (P-122-S1 = a: a faixa do topo diz quantas e desde quando). */
+  desabilitadas: readonly CartaoCatalogo[]
+  /** Quantas das desabilitadas são do NÚCLEO (P3 = 3a): o contador do aviso. */
+  desabilitadasNucleo: number
+  /** "Mostrar nesta visita" de uma desabilitada para todos (P6 = 6a): só em memória, vale até recarregar. */
+  mostrarDesabilitada: (id: CartaoId) => void
+  /** Quando a marcação foi gravada pela última vez (`atualizadoEm`); `null` = sem registro (padrão ou migração). */
+  desabilitadasDesde: string | null
   /** Seção "Mais métricas deste painel": aberta nesta visita (disclosure por visita, nunca preferência). */
   secaoAberta: boolean
   definirSecaoAberta: (aberta: boolean) => void

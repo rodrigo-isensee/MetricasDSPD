@@ -72,7 +72,7 @@ describe('B-122-2: a faixa do topo conta e diz o mesmo para núcleo e complement
     const faixa = await screen.findByTestId('faixa-ocultas')
     expect(faixa).toHaveTextContent('1 métrica oculta')
     expect(within(faixa).getByTestId('faixa-visiveis')).toHaveTextContent(
-      '12 de 12 do núcleo e 14 de 15 complementares visíveis',
+      '12 de 12 no painel e 14 de 15 em Mais métricas visíveis',
     )
     expect(faixa).not.toHaveTextContent('12 de 12 métricas visíveis')
   })
@@ -83,7 +83,7 @@ describe('B-122-2: a faixa do topo conta e diz o mesmo para núcleo e complement
     const faixa = await screen.findByTestId('faixa-ocultas')
     expect(faixa).toHaveTextContent('2 métricas ocultas')
     expect(within(faixa).getByTestId('faixa-visiveis')).toHaveTextContent(
-      '11 de 12 do núcleo e 14 de 15 complementares visíveis',
+      '11 de 12 no painel e 14 de 15 em Mais métricas visíveis',
     )
   })
 
@@ -92,7 +92,7 @@ describe('B-122-2: a faixa do topo conta e diz o mesmo para núcleo e complement
     await ocultarNaSessao({ operacional: ['o3'] })
     const faixa = await screen.findByTestId('faixa-ocultas')
     expect(within(faixa).getByTestId('faixa-visiveis')).toHaveTextContent(
-      '11 de 12 do núcleo visíveis',
+      '11 de 12 no painel visíveis',
     )
   })
 })

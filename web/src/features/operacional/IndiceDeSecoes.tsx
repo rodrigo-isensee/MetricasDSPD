@@ -64,9 +64,16 @@ export function IndiceDeSecoes({
   useSecaoAoGirar() // F12e: Operacional, Sustentação e Apontamento montam este índice
   const visiveis = secoes.filter(([id, , ids]) => {
     if (!prefs) return true
+    // F7b do 122: o lugar efetivo e a habilitada decidem, não o grupo do catálogo. Uma desabilitada para todos só
+    // deixa a âncora quando há marcador para onde ir (com os marcadores escondidos, a seção não existe na tela).
+    const alcancavel = (c: string) =>
+      !prefs.estaOculto(c) && (prefs.habilitada(c) || prefs.marcadoresVisiveis !== false)
     if (id === SECAO_MAIS_METRICAS[0])
-      return prefs.cartoes.some((c) => c.grupo === 'complementar' && !prefs.estaOculto(c.id))
-    return ids.some((c) => !prefs.estaOculto(c))
+      return prefs.cartoes.some(
+        (c) =>
+          c.grupo !== 'percepcao' && prefs.lugar(c.id) === 'complementares' && alcancavel(c.id),
+      )
+    return ids.some((c) => prefs.lugar(c) === 'painel' && alcancavel(c))
   })
   return (
     // K-416 (medido; só com `fixo`, usado no Apontamento; Operacional e Sustentação seguem o fluxo): só o cabeçalho é fixo em md+ (a barra de filtros rola com o conteúdo, 048-03); sem isto o índice rola para baixo dele e os

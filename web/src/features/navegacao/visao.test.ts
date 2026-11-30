@@ -86,10 +86,36 @@ describe('tabela hash -> visão (4.2)', () => {
     expect(TABELA_HASH.size).toBe(ancoras.length)
   })
 
+  it('F7b do 122: a seção de núcleo que a marcação põe nos complementares também tem visão (não depende do grupo)', () => {
+    // `compl-<seção>` existe para toda seção de cartão do painel, porque o lugar efetivo vem da marcação, em execução.
+    for (const c of cartoesDoPainel('operacional').filter((x) => x.grupo === 'nucleo'))
+      expect(visaoDoHash(`#compl-${c.secao}`), c.secao).toBe('semanal')
+    for (const c of cartoesDoPainel('sustentacao').filter((x) => x.grupo === 'nucleo'))
+      expect(visaoDoHash(`#compl-${c.secao}`), c.secao).toBe('sustentacao')
+  })
+
   it('os ids de seção complementar da sustentação não colidem com os do fluxo', () => {
     const doFluxo = new Set(cartoesDoPainel('operacional').map((c) => c.secao))
     for (const c of cartoesDoPainel('sustentacao').filter((x) => x.grupo === 'complementar'))
       expect(doFluxo.has(c.secao), c.secao).toBe(false)
+  })
+})
+
+describe('hash pelo lugar efetivo (F7b do 122, review A3)', () => {
+  const emMais = () => 'complementares' as const
+  const noPainel = () => 'painel' as const
+  it('um cartão da diária posto em "Mais métricas" leva à Semanal, a única visão que desenha essa seção', () => {
+    expect(visaoDoHash('#o2', emMais)).toBe('semanal')
+    expect(resolverVisao(P(''), '#o2', emMais).visao).toBe('semanal')
+  })
+  it('no painel, ou sem lugar, vale a tabela estática', () => {
+    expect(visaoDoHash('#o2', noPainel)).toBe('diaria')
+    expect(visaoDoHash('#o2')).toBe('diaria')
+  })
+  it('o lugar não mexe nas outras visões nem em hash desconhecido', () => {
+    expect(visaoDoHash('#o3', emMais)).toBe('semanal')
+    expect(visaoDoHash('#o17', emMais)).toBe('sustentacao')
+    expect(visaoDoHash('#nao-existe', emMais)).toBeNull()
   })
 })
 

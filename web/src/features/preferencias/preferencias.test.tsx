@@ -17,6 +17,9 @@ import type { FontePreferencias } from './fonte'
 /** O que a v1 guardada no navegador tem hoje: a tela não grava mais nela (F1b). */
 const guardado = (): PreferenciasMetricas =>
   JSON.parse(window.localStorage.getItem(CHAVE_PREFERENCIAS) ?? 'null') as PreferenciasMetricas
+/** As caixas pessoais de hoje; as da seção "para todos" (F8a, só leitura) ficam de fora. */
+const pessoais = () =>
+  screen.getAllByRole('checkbox').filter((c) => !c.closest('[data-testid="exibicao-para-todos"]'))
 const todos = (p: PainelComCartoes) => cartoesDoPainel(p).map((c) => c.id)
 
 afterEach(() => {
@@ -32,8 +35,11 @@ describe('perfil /preferencias', () => {
     ).toBeInTheDocument()
     expect(
       screen.getByText(
-        'O que você oculta vale só nesta visita. Na próxima, tudo aparece de novo. Ninguém vê o que você oculta e isso não entra em nenhum cálculo.',
+        /O que você oculta vale só nesta visita\. Na próxima, tudo aparece de novo\. Ninguém vê o que você oculta e isso não entra em nenhum cálculo\./,
       ),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText(/está logo abaixo e você pode mudar; ao salvar, vale para todos/),
     ).toBeInTheDocument()
     expect(screen.queryByText(/ficam salvas neste navegador/)).not.toBeInTheDocument()
     for (const nome of ['Operacional', 'Operacional · Sustentação', 'Tático', 'Estratégico'])
@@ -45,10 +51,10 @@ describe('perfil /preferencias', () => {
       'grupo-tatico',
       'grupo-estrategico',
     ])
-    expect(screen.getAllByRole('checkbox')).toHaveLength(CATALOGO_CARTOES.length)
-    for (const c of screen.getAllByRole('checkbox')) expect(c).toBeChecked()
+    expect(pessoais()).toHaveLength(CATALOGO_CARTOES.length)
+    for (const c of pessoais()) expect(c).toBeChecked()
     expect(screen.getByTestId('contador-operacional')).toHaveTextContent(
-      '12 de 12 do núcleo e 15 de 15 complementares visíveis',
+      '12 de 12 no painel e 15 de 15 em Mais métricas visíveis',
     )
     expect(screen.getByRole('button', { name: 'Restaurar padrão' })).toBeDisabled()
   })
@@ -62,7 +68,7 @@ describe('perfil /preferencias', () => {
     )
     await waitFor(() =>
       expect(screen.getByTestId('contador-operacional')).toHaveTextContent(
-        '11 de 12 do núcleo e 15 de 15 complementares visíveis',
+        '11 de 12 no painel e 15 de 15 em Mais métricas visíveis',
       ),
     )
     expect(screen.queryByText(/Salvo neste navegador/)).not.toBeInTheDocument()
@@ -71,7 +77,7 @@ describe('perfil /preferencias', () => {
       within(grupo).getByRole('checkbox', { name: /Os três relógios do pedido \(O9\)/ }),
     )
     expect(screen.getByTestId('contador-operacional')).toHaveTextContent(
-      '12 de 12 do núcleo e 15 de 15 complementares visíveis',
+      '12 de 12 no painel e 15 de 15 em Mais métricas visíveis',
     )
     expect(screen.queryByText(/Salvo neste navegador/)).not.toBeInTheDocument()
   })
@@ -81,7 +87,7 @@ describe('perfil /preferencias', () => {
     await screen.findByTestId('grupo-operacional')
     expect(screen.queryByRole('button', { name: /sugestão|papel/i })).not.toBeInTheDocument()
     expect(screen.queryByText(/sugestão do meu papel/i)).not.toBeInTheDocument()
-    for (const c of screen.getAllByRole('checkbox')) expect(c).toBeChecked()
+    for (const c of pessoais()) expect(c).toBeChecked()
     expect(guardado()).toBeNull()
   })
 
@@ -105,7 +111,7 @@ describe('perfil /preferencias', () => {
     expect(desfazer).toBeInTheDocument()
     await u.click(desfazer)
     expect(screen.getByTestId('contador-operacional')).toHaveTextContent(
-      '11 de 12 do núcleo e 15 de 15 complementares visíveis',
+      '11 de 12 no painel e 15 de 15 em Mais métricas visíveis',
     )
     expect(screen.queryByRole('button', { name: /Desfazer/ })).not.toBeInTheDocument()
   })
@@ -134,12 +140,12 @@ describe('perfil /preferencias', () => {
     )
     await u.click(within(dlg).getByRole('button', { name: 'Cancelar' }))
     expect(screen.getByTestId('contador-operacional')).toHaveTextContent(
-      '11 de 12 do núcleo e 15 de 15 complementares visíveis',
+      '11 de 12 no painel e 15 de 15 em Mais métricas visíveis',
     )
     await u.click(screen.getByRole('button', { name: 'Restaurar padrão' }))
     await u.click(await screen.findByRole('button', { name: 'Restaurar' }))
     expect(screen.getByTestId('contador-operacional')).toHaveTextContent(
-      '12 de 12 do núcleo e 15 de 15 complementares visíveis',
+      '12 de 12 no painel e 15 de 15 em Mais métricas visíveis',
     )
   })
 
@@ -281,7 +287,7 @@ describe('painel: botão "Métricas: N de M", ocultar e mostrar', () => {
     )
     expect(screen.getByTestId('anuncio-preferencias')).not.toHaveTextContent('próximas visitas')
     expect(screen.getByTestId('faixa-ocultas')).toHaveTextContent(
-      '1 métrica oculta: Tempo de ciclo (O3)',
+      '1 métrica oculta por você: Tempo de ciclo (O3)',
     )
     expect(
       screen.getByRole('button', { name: 'Métricas: 11 de 12 (+15 complementares)' }),
@@ -403,7 +409,7 @@ describe('painel: botão "Métricas: N de M", ocultar e mostrar', () => {
     await ocultarNaSessao({ operacional: ['o9', 'o3'] })
     const faixa = await screen.findByTestId('faixa-ocultas')
     expect(faixa).toHaveTextContent(
-      '2 métricas ocultas: Tempo de ciclo (O3), Os três relógios do pedido (O9)',
+      '2 métricas ocultas por você: Tempo de ciclo (O3), Os três relógios do pedido (O9)',
     )
     await u.click(within(faixa).getByRole('button', { name: 'Mostrar todas' }))
     const conf = await screen.findByRole('dialog', { name: 'Mostrar todas as métricas?' })
@@ -786,7 +792,7 @@ describe('K-445 marcadores de métricas ocultas (U2)', () => {
     await ocultarNaSessao({ operacional: ['o3'] })
     expect(await screen.findByTestId('marcador-oculta-O3')).toBeInTheDocument()
     expect(screen.getByTestId('faixa-ocultas')).toHaveTextContent(
-      '1 métrica oculta: Tempo de ciclo (O3)',
+      '1 métrica oculta por você: Tempo de ciclo (O3)',
     )
   })
 
@@ -804,7 +810,7 @@ describe('K-445 marcadores de métricas ocultas (U2)', () => {
     renderizarApp('/operacional?cadencia=semanal')
     await ocultarNaSessao({ operacional: ['o3'] })
     expect(await screen.findByTestId('faixa-ocultas')).toHaveTextContent(
-      '1 métrica oculta: Tempo de ciclo (O3)',
+      '1 métrica oculta por você: Tempo de ciclo (O3)',
     )
     expect(screen.queryByTestId('marcador-oculta-O3')).not.toBeInTheDocument()
     expect(screen.queryByTestId('metrica-O3')).not.toBeInTheDocument()
@@ -826,7 +832,7 @@ describe('K-445 marcadores de métricas ocultas (U2)', () => {
       'Use a faixa de métricas ocultas no topo do painel para voltar.',
     )
     expect(screen.getByTestId('faixa-ocultas')).toHaveTextContent(
-      '1 métrica oculta: Tempo de ciclo (O3)',
+      '1 métrica oculta por você: Tempo de ciclo (O3)',
     )
   })
 
@@ -886,7 +892,7 @@ describe('K-445 marcadores de métricas ocultas (U2)', () => {
     await ocultarNaSessao({ operacional: ['o3', 'o9'] })
     const faixa = await screen.findByTestId('faixa-ocultas')
     expect(faixa).toHaveTextContent(
-      '2 métricas ocultas: Tempo de ciclo (O3), Os três relógios do pedido (O9)',
+      '2 métricas ocultas por você: Tempo de ciclo (O3), Os três relógios do pedido (O9)',
     )
     expect(faixa).toHaveTextContent('Os marcadores estão escondidos nas Preferências.')
   })
@@ -895,7 +901,7 @@ describe('K-445 marcadores de métricas ocultas (U2)', () => {
     renderizarApp('/operacional?cadencia=semanal')
     await ocultarNaSessao({ operacional: ['o3'] })
     const faixa = await screen.findByTestId('faixa-ocultas')
-    expect(faixa).toHaveTextContent('1 métrica oculta: Tempo de ciclo (O3)')
+    expect(faixa).toHaveTextContent('1 métrica oculta por você: Tempo de ciclo (O3)')
     expect(faixa).not.toHaveTextContent('escondidos')
   })
 

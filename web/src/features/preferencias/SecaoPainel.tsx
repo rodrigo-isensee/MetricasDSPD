@@ -1,9 +1,15 @@
 import { useRef, type ComponentType, type ReactNode } from 'react'
-import type { FiltrosFluxo, FiltrosSustentacao, PainelComCartoes } from '@metricas-dspd/contratos'
+import {
+  cartaoPorId,
+  type FiltrosFluxo,
+  type FiltrosSustentacao,
+  type PainelComCartoes,
+} from '@metricas-dspd/contratos'
 import { useLugarOuPadrao } from '@/features/exibicao'
 import { Botao } from '@/components/ui/Botao'
 import { Secao } from '@/components/ui/Secao'
 import { usePreferenciasPainel } from '@/components/ui/PreferenciasPainel'
+import { MarcadorDesabilitada } from './MarcadorDesabilitada'
 import { useGradeSemVazios } from '@/components/ui/useGradeSemVazios'
 
 /**
@@ -47,17 +53,34 @@ function SecaoPeloRegistro({
   ...resto
 }: Omit<PropsSecaoPainel, 'registro'> & { registro: NonNullable<PropsSecaoPainel['registro']> }) {
   const l = useLugarOuPadrao(painel ?? 'tatico')
+  const p = usePreferenciasPainel()
   if (!painel || !filtros) throw new Error('SecaoPainel com registro exige painel e filtros')
   if (!l.resolvida) return null
-  const ids = cartoes.filter((id) => registro[id] && l.lugar(id) === 'painel' && l.habilitada(id))
-  if (ids.length === 0) return null
-  const montados = ids.flatMap((id) => {
-    // Cada painel passa o registro e os filtros do seu fluxo; a união só existe na fronteira deste componente.
-    const Cartao = registro[id] as ComponentType<{ filtros: FiltrosDoPainel }> | undefined
-    return Cartao ? [<Cartao key={id} filtros={filtros} />] : []
+  const doLugar = cartoes.filter((id) => registro[id] && l.lugar(id) === 'painel')
+  const ids = doLugar.filter((id) => l.habilitada(id))
+  // P-122-G (6a): a desabilitada para todos não monta nem consulta; o marcador deixa a pessoa vê-la só nesta visita.
+  const marcadores =
+    p?.marcadoresVisiveis === false ? [] : doLugar.filter((id) => !l.habilitada(id))
+  if (ids.length === 0 && marcadores.length === 0) return null
+  const montados = doLugar.flatMap((id) => {
+    if (ids.includes(id)) {
+      // Cada painel passa o registro e os filtros do seu fluxo; a união só existe na fronteira deste componente.
+      const Cartao = registro[id] as ComponentType<{ filtros: FiltrosDoPainel }> | undefined
+      return Cartao ? [<Cartao key={id} filtros={filtros} />] : []
+    }
+    const c = marcadores.includes(id) ? cartaoPorId(painel, id) : undefined
+    if (!c) return []
+    return [
+      <MarcadorDesabilitada
+        key={id}
+        codigo={c.codigo}
+        rotulo={c.rotulo}
+        onMostrar={() => l.mostrarNestaVisita(id)}
+      />,
+    ]
   })
   return (
-    <SecaoBase cartoes={ids} {...resto}>
+    <SecaoBase cartoes={ids.length > 0 ? ids : doLugar} {...resto}>
       {montados}
     </SecaoBase>
   )

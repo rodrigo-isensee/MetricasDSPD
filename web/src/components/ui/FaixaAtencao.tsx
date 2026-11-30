@@ -38,6 +38,19 @@ function SeloItem({ id }: { id: string }) {
   )
 }
 
+/** Etiqueta do item cujo cartão está desabilitado para todos (P2 = 2b): o alerta fica, o cartão não aparece na tela. */
+function TagDesabilitada({ id }: { id: string }) {
+  return (
+    <span
+      className="rounded border border-borda-controle px-1.5 text-xs font-semibold"
+      data-testid={`atencao-desabilitada-${id}`}
+    >
+      desabilitada para todos
+      <span className="sr-only">: o cartão não aparece no painel</span>
+    </span>
+  )
+}
+
 /** Nome e código do item para os rótulos: o nome vem antes do código (K-533). */
 function nomeDoItem(i: ItemAtencao): string {
   const codigo = i.codigo ?? i.id.toUpperCase()
@@ -212,6 +225,9 @@ export function FaixaAtencao({
       ) : (
         <ul id={idLista} className="mt-2 flex flex-wrap gap-2">
           {lista.map((i) => {
+            // F7b do 122 (P2 = 2b): o alerta de métrica desabilitada para todos continua aqui; a etiqueta avisa que o
+            // destino do link não mostra o cartão, sem depender da preferência de marcadores.
+            const desabilitada = prefs?.desabilitadaParaTodos(i.id) === true
             // Alerta de métrica oculta continua aqui (nunca é filtrado), com selo e volta pontual (CA-8).
             if (prefs?.estaOculto(i.id)) {
               const nomeCod = nomeDoItem(i)
@@ -228,6 +244,7 @@ export function FaixaAtencao({
                     <span className="rounded border border-borda-controle px-1.5 text-xs font-semibold">
                       métrica oculta
                     </span>
+                    {desabilitada && <TagDesabilitada id={i.id} />}
                     <button
                       type="button"
                       onClick={() => prefs.mostrar(i.id, 'faixa')}
@@ -268,6 +285,7 @@ export function FaixaAtencao({
                   </Link>
                 )}
                 {i.termo && <TermoDica id={i.termo} />}
+                {desabilitada && <TagDesabilitada id={i.id} />}
               </li>
             )
           })}

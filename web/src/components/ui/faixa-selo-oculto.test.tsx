@@ -9,6 +9,7 @@ const prefs = (ocultos: string[]) =>
     painel: 'tatico',
     cartoes: [],
     estaOculto: (id: string) => ocultos.includes(id),
+    desabilitadaParaTodos: () => false,
     mostrar: () => undefined,
   }) as unknown as PreferenciasPainel
 

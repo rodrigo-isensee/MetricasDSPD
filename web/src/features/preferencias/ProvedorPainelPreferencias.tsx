@@ -11,6 +11,7 @@ import {
   type PreferenciasPainel,
 } from '@/components/ui/PreferenciasPainel'
 import { nomeComCodigo } from '@/content/termos'
+import { useLugarOuPadrao } from '@/features/exibicao'
 import { usePreferencias } from './ProvedorPreferencias'
 
 type Foco =
@@ -79,6 +80,7 @@ export function ProvedorPainelPreferencias({
   children: ReactNode
 }) {
   const prefs = usePreferencias()
+  const l = useLugarOuPadrao(painel)
   const cartoes = useMemo(() => cartoesDoPainel(painel), [painel])
   const lista = prefs.ocultosNaVisita(painel)
   const ocultos = useMemo(() => new Set(lista), [lista])
@@ -150,33 +152,43 @@ export function ProvedorPainelPreferencias({
   useEffect(() => {
     const id = hash.slice(1).toLowerCase()
     const c = cartaoPorId(painel, id)
+    // F7b: quem decide é o lugar efetivo (marcação), não o grupo do catálogo. A percepção tem seção própria.
+    const emMaisMetricas = (x: { grupo: string; id: string }) =>
+      x.grupo !== 'percepcao' && l.lugar(x.id) === 'complementares'
     const secaoDeComplementares = cartoes.some(
-      (x) => x.grupo === 'complementar' && `compl-${x.secao}` === id,
+      (x) => emMaisMetricas(x) && `compl-${x.secao}` === id,
     )
     // Sincroniza com a URL (sistema externo): abrir a seção é a reação ao hash.
     if (id === 'mais-metricas') definirSecaoAberta(painel, true)
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    else if (c?.grupo === 'complementar') irParaComplementar(id)
+    else if (c && emMaisMetricas(c)) irParaComplementar(id)
     else if (secaoDeComplementares) {
       definirSecaoAberta(painel, true)
       setAlvo(id)
     }
-    // Só o hash dispara; `irParaComplementar` muda a cada recorte e reabriria a seção à toa.
+    // Só o hash dispara (e a marcação resolver, que pode mudar o lugar); `irParaComplementar` muda a cada recorte
+    // e reabriria a seção à toa.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [hash, painel])
+  }, [hash, painel, l.resolvida])
 
   const valor = useMemo<PreferenciasPainel>(() => {
-    const nucleo = cartoes.filter((c) => c.grupo === 'nucleo')
-    const compl = cartoes.filter((c) => c.grupo === 'complementar')
-    const total = nucleo.length
+    // F7b: os contadores seguem o lugar efetivo e a habilitada (nunca o grupo do catálogo). A pesquisa de percepção é
+    // um cartão à parte: não entra em nenhum dos dois contadores.
+    const noPainel = cartoes.filter((c) => c.grupo !== 'percepcao' && l.lugar(c.id) === 'painel')
+    const emMais = cartoes.filter(
+      (c) => c.grupo !== 'percepcao' && l.lugar(c.id) === 'complementares',
+    )
+    const visivel = (id: CartaoId) => !ocultos.has(id) && l.habilitada(id)
+    const total = noPainel.length
+    const desabilitadas = cartoes.filter((c) => l.desabilitadaParaTodos(c.id))
     const ocultar = (id: CartaoId) => {
       const c = cartaoPorId(painel, id)
       if (!c || ocultos.has(id)) return
-      // O contador é do grupo do cartão: núcleo e complementares nunca se somam.
-      // A pesquisa de percepção é um cartão à parte: não entra em nenhum dos dois contadores.
-      const doGrupo = c.grupo === 'nucleo' ? nucleo : compl
-      const restantes = doGrupo.filter((n) => !ocultos.has(n.id) && n.id !== id).length
-      const qual = c.grupo === 'nucleo' ? 'métricas' : 'complementares'
+      // O contador é do lugar do cartão: o do painel e o de "Mais métricas" nunca se somam.
+      const doGrupo = l.lugar(id) === 'painel' ? noPainel : emMais
+      const restantes = doGrupo.filter((n) => visivel(n.id) && n.id !== id).length
+      // Os dois rótulos do lote (no painel, em Mais métricas): nunca "complementares" para um núcleo posto em Mais métricas.
+      const qual = l.lugar(id) === 'painel' ? 'métricas' : 'em Mais métricas'
       const resumo =
         c.grupo === 'percepcao'
           ? `${nomeComCodigo(c.rotulo, c.codigo)} oculta.`
@@ -211,10 +223,17 @@ export function ProvedorPainelPreferencias({
       cartoes,
       ocultos,
       marcadoresVisiveis: prefs.marcadoresOcultas !== 'esconder',
-      visiveis: nucleo.filter((c) => !ocultos.has(c.id)).length,
+      visiveis: noPainel.filter((c) => visivel(c.id)).length,
       total,
-      complementaresVisiveis: compl.filter((c) => !ocultos.has(c.id)).length,
-      complementaresTotal: compl.length,
+      complementaresVisiveis: emMais.filter((c) => visivel(c.id)).length,
+      complementaresTotal: emMais.length,
+      lugar: l.lugar,
+      habilitada: l.habilitada,
+      desabilitadaParaTodos: l.desabilitadaParaTodos,
+      desabilitadas,
+      mostrarDesabilitada: l.mostrarNestaVisita,
+      desabilitadasNucleo: desabilitadas.filter((c) => c.grupo === 'nucleo').length,
+      desabilitadasDesde: l.marcacao.atualizadoEm,
       tudoOculto: ocultos.size === cartoes.length,
       secaoAberta: prefs.secaoAberta(painel),
       definirSecaoAberta: (aberta) => definirSecaoAberta(painel, aberta),
@@ -263,6 +282,7 @@ export function ProvedorPainelPreferencias({
   }, [
     painel,
     cartoes,
+    l,
     ocultos,
     lista,
     salvos,

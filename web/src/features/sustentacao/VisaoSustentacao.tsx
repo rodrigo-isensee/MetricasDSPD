@@ -12,8 +12,9 @@ import { textoPeriodoCurto } from '@/features/filtros/paineis'
 import { itensSustentacao } from '@/features/operacional/atencao'
 import { AvisoForaDoRecorte } from './components/AvisoForaDoRecorte'
 import { REGISTRO_SUSTENTACAO } from '@/features/painel/registro/sustentacao'
+import { ComplementaresNoPainel } from '@/features/complementares/ComplementaresNoPainel'
 import { MaisMetricas } from '@/features/complementares/MaisMetricas'
-import { cartaoDeSustentacao } from '@/features/complementares/registro'
+import { cartaoDoRegistro } from '@/features/complementares/registro'
 
 /** F6 do 122: as seções montam pelo registro do painel (lugar e habilitada); o Pede atenção e a exportação seguem pelo catálogo. */
 const pelo = (filtros: FiltrosSustentacao) => ({
@@ -128,7 +129,15 @@ export default function VisaoSustentacao({ filtros }: { filtros: FiltrosSustenta
         titulo="Quanto do tempo do chamado fica parado em espera?"
         {...pelo(filtros)}
       />
-      <MaisMetricas fonte="Acelerato" renderizar={(id) => cartaoDeSustentacao(id, filtros)} />
+      <ComplementaresNoPainel
+        painel="sustentacao"
+        registro={REGISTRO_SUSTENTACAO}
+        filtros={filtros}
+      />
+      <MaisMetricas
+        fonte="Acelerato"
+        renderizar={(id) => cartaoDoRegistro(REGISTRO_SUSTENTACAO, id, filtros)}
+      />
       <SecaoPainel
         cartoes={['pv1']}
         id="percepcao"

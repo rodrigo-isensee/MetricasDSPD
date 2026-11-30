@@ -1,5 +1,6 @@
 import {
   createContext,
+  useCallback,
   useContext,
   useEffect,
   useMemo,
@@ -12,6 +13,7 @@ import {
   habilitadaEfetiva,
   lugarEfetivo,
   type CartaoId,
+  type CorpoMarcacaoExibicao,
   type Lugar,
   type MarcacaoExibicao,
   type PainelComCartoes,
@@ -24,7 +26,23 @@ export interface ExibicaoValor {
   /** `aguardando` até a cópia, o servidor, a falha ou o prazo decidirem; depois `resolvida`, sem voltar atrás na carga. */
   estado: EstadoExibicao
   marcacao: MarcacaoExibicao
+  /** "Mostrar nesta visita" (P6 = 6a): `painel:id` das desabilitadas para todos que a pessoa abriu, só em memória. */
+  visita: ReadonlySet<string>
+  mostrarNestaVisita: (painel: PainelComCartoes, id: CartaoId) => void
+  /**
+   * F8b do 122: grava os dois controles para todos (`PUT /exibicao`) e relê o `GET /exibicao` (se a releitura falhar,
+   * vale a marcação devolvida pelo `PUT`). Rejeita com o erro da fonte; a tela aberta só muda quando a gravação passa.
+   */
+  gravar: (corpo: CorpoMarcacaoExibicao) => Promise<void>
+  /**
+   * Relê o `GET /exibicao` e troca a marcação da tela, com a revisão nova (usado depois de um 409).
+   * Devolve `true` se a releitura passou; falha da leitura não lança e devolve `false` (a tela fica como estava).
+   */
+  recarregar: () => Promise<boolean>
 }
+
+const SEM_VISITA: ReadonlySet<string> = new Set()
+const chaveVisita = (painel: PainelComCartoes, id: CartaoId) => `${painel}:${id}`
 
 const Ctx = createContext<ExibicaoValor | null>(null)
 
@@ -39,7 +57,16 @@ export function useExibicao(): ExibicaoValor {
  * esperam o provedor continuam como hoje.
  */
 export function useExibicaoOuPadrao(): ExibicaoValor {
-  return useContext(Ctx) ?? { estado: 'resolvida', marcacao: MARCACAO_PADRAO }
+  return (
+    useContext(Ctx) ?? {
+      estado: 'resolvida',
+      marcacao: MARCACAO_PADRAO,
+      visita: SEM_VISITA,
+      mostrarNestaVisita: () => undefined,
+      gravar: () => Promise.reject(new Error('gravar fora do ProvedorExibicao')),
+      recarregar: () => Promise.resolve(false),
+    }
+  )
 }
 
 export interface LugarDoPainel {
@@ -47,8 +74,12 @@ export interface LugarDoPainel {
   marcacao: MarcacaoExibicao
   /** Lugar efetivo: a marcação; sem ela, o catálogo (única fonte do lugar). */
   lugar: (id: CartaoId) => Lugar
-  /** Habilitada efetiva, para todos (P1): sem marcação, tudo habilitado (P5). */
+  /** Habilitada efetiva, para todos (P1): sem marcação, tudo habilitado (P5); vale também o que a pessoa abriu nesta visita. */
   habilitada: (id: CartaoId) => boolean
+  /** Desabilitada para todos na marcação (sem olhar a visita): é o que o marcador e os contadores leem. */
+  desabilitadaParaTodos: (id: CartaoId) => boolean
+  /** "Mostrar nesta visita" (P6 = 6a): só em memória, vale até recarregar. */
+  mostrarNestaVisita: (id: CartaoId) => void
 }
 
 export function useLugar(painel: PainelComCartoes): LugarDoPainel {
@@ -60,15 +91,21 @@ export function useLugarOuPadrao(painel: PainelComCartoes): LugarDoPainel {
   return useLugarDe(painel, useExibicaoOuPadrao())
 }
 
-function useLugarDe(painel: PainelComCartoes, { estado, marcacao }: ExibicaoValor): LugarDoPainel {
+function useLugarDe(
+  painel: PainelComCartoes,
+  { estado, marcacao, visita, mostrarNestaVisita }: ExibicaoValor,
+): LugarDoPainel {
   return useMemo(
     () => ({
       resolvida: estado === 'resolvida',
       marcacao,
       lugar: (id) => lugarEfetivo(painel, id, marcacao),
-      habilitada: (id) => habilitadaEfetiva(painel, id, marcacao),
+      habilitada: (id) =>
+        habilitadaEfetiva(painel, id, marcacao) || visita.has(chaveVisita(painel, id)),
+      desabilitadaParaTodos: (id) => !habilitadaEfetiva(painel, id, marcacao),
+      mostrarNestaVisita: (id) => mostrarNestaVisita(painel, id),
     }),
-    [painel, estado, marcacao],
+    [painel, estado, marcacao, visita, mostrarNestaVisita],
   )
 }
 
@@ -91,13 +128,17 @@ export function ProvedorExibicao({
   children: ReactNode
 }) {
   const [guarda] = useState(() => armazenamento ?? window.localStorage)
-  const [valor, setValor] = useState<ExibicaoValor>(() => {
+  const [visita, setVisita] = useState<ReadonlySet<string>>(SEM_VISITA)
+  const mostrarNestaVisita = useCallback((painel: PainelComCartoes, id: CartaoId) => {
+    setVisita((v) => new Set(v).add(chaveVisita(painel, id)))
+  }, [])
+  const [base, setValor] = useState<Pick<ExibicaoValor, 'estado' | 'marcacao'>>(() => {
     const copia = lerCopiaLocal(guarda)
     return copia
       ? { estado: 'resolvida', marcacao: copia }
       : { estado: 'aguardando', marcacao: MARCACAO_PADRAO }
   })
-  const decidida = useRef(valor.estado === 'resolvida')
+  const decidida = useRef(base.estado === 'resolvida')
 
   useEffect(() => {
     const ctrl = new AbortController()
@@ -130,5 +171,39 @@ export function ProvedorExibicao({
     }
   }, [fonte, guarda, prazoMs])
 
+  /** Troca a marcação da tela e a cópia local pela que o servidor acabou de confirmar. */
+  const aplicar = useCallback(
+    (m: MarcacaoExibicao) => {
+      gravarCopiaLocal(guarda, m)
+      decidida.current = true
+      setValor({ estado: 'resolvida', marcacao: m })
+    },
+    [guarda],
+  )
+  const recarregar = useCallback(async () => {
+    try {
+      aplicar(await fonte.obter())
+      return true
+    } catch {
+      /* sem leitura nova: fica a marcação que a tela já tem */
+      return false
+    }
+  }, [fonte, aplicar])
+  const gravar = useCallback(
+    async (corpo: CorpoMarcacaoExibicao) => {
+      const gravada = await fonte.gravar(corpo)
+      try {
+        aplicar(await fonte.obter())
+      } catch {
+        aplicar(gravada)
+      }
+    },
+    [fonte, aplicar],
+  )
+
+  const valor = useMemo<ExibicaoValor>(
+    () => ({ ...base, visita, mostrarNestaVisita, gravar, recarregar }),
+    [base, visita, mostrarNestaVisita, gravar, recarregar],
+  )
   return <Ctx.Provider value={valor}>{children}</Ctx.Provider>
 }

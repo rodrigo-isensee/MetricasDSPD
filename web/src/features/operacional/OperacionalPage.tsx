@@ -7,8 +7,9 @@ import { textoBusca } from '@/features/filtros/codec'
 import { SecaoPainel } from '@/features/preferencias'
 import { PainelFluxo, PainelSustentacao } from '@/features/painel/PainelPagina'
 import { REGISTRO_OPERACIONAL } from '@/features/painel/registro/operacional'
+import { ComplementaresNoPainel } from '@/features/complementares/ComplementaresNoPainel'
 import { MaisMetricas } from '@/features/complementares/MaisMetricas'
-import { cartaoDeFluxo } from '@/features/complementares/registro'
+import { cartaoDoRegistro } from '@/features/complementares/registro'
 import { AtencaoDiaria, AtencaoSemanal, IndiceSemanal } from './AtencaoFluxo'
 import { SECAO_MAIS_METRICAS, type SecaoDoIndice } from './IndiceDeSecoes'
 import { VisaoResumo } from './resumo/VisaoResumo'
@@ -82,7 +83,15 @@ function ConteudoFluxo({ filtros, visao }: { filtros: FiltrosFluxo; visao: 'diar
         titulo="Quanto tempo uma demanda espera até o time assumi-la?"
         {...pelo(filtros)}
       />
-      <MaisMetricas fonte="BusinessMap" renderizar={(id) => cartaoDeFluxo(id, filtros)} />
+      <ComplementaresNoPainel
+        painel="operacional"
+        registro={REGISTRO_OPERACIONAL}
+        filtros={filtros}
+      />
+      <MaisMetricas
+        fonte="BusinessMap"
+        renderizar={(id) => cartaoDoRegistro(REGISTRO_OPERACIONAL, id, filtros)}
+      />
     </>
   )
 }

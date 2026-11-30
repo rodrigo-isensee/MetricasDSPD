@@ -2,9 +2,13 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { useEffect, useMemo, useState } from 'react'
 import { RouterProvider, type DataRouter } from 'react-router'
 import { FonteMetricasProvider, HttpFonteMetricas, type FonteMetricas } from '@/data'
-import { ProvedorMemoriaFiltros } from '@/features/filtros/memoria'
-import { LocalStoragePreferencias, type FontePreferencias } from '@/features/preferencias/fonte'
-import { ProvedorPreferencias } from '@/features/preferencias/ProvedorPreferencias'
+import { HttpFonteExibicao, ProvedorExibicao, type FonteExibicao } from '@/features/exibicao'
+import { ProvedorMemoriaFiltros } from '@/features/filtros'
+import {
+  LocalStoragePreferencias,
+  ProvedorPreferencias,
+  type FontePreferencias,
+} from '@/features/preferencias'
 import { criarRoteador } from './router'
 import { ProvedorTema } from './tema'
 
@@ -53,6 +57,13 @@ export function criarFontePadrao(): FonteMetricas | Promise<FonteMetricas> {
   return new HttpFonteMetricas({ base: baseDaApi(env.VITE_API_BASE) })
 }
 
+/** Fonte da marcação de exibição, pelo mesmo critério da de métricas (ADR 0030, G1/G2): o mock só no ramo `mock`, por `import()`. */
+export function criarFonteExibicaoPadrao(): FonteExibicao | Promise<FonteExibicao> {
+  if (import.meta.env.VITE_FONTE === 'mock')
+    return import('@/features/exibicao/MockFonteExibicao').then((m) => new m.MockFonteExibicao())
+  return new HttpFonteExibicao({ base: baseDaApi(env.VITE_API_BASE) })
+}
+
 export function Provedores({
   fonte,
   fontePreferencias,
@@ -82,15 +93,15 @@ export function Provedores({
 }
 
 /** A fonte da API chega na hora; a do mock, depois da carga sob demanda (`null` enquanto carrega). */
-function useFontePadrao(): FonteMetricas | null {
-  const inicial = useMemo(() => criarFontePadrao(), [])
-  const [carregada, setCarregada] = useState<FonteMetricas | null>(null)
+function useResolvida<T>(criar: () => T | Promise<T>): T | null {
+  const inicial = useMemo(() => criar(), [criar])
+  const [carregada, setCarregada] = useState<T | null>(null)
   const [falha, setFalha] = useState<Error | null>(null)
   useEffect(() => {
     if (!(inicial instanceof Promise)) return
     let vivo = true
     inicial.then(
-      (f) => vivo && setCarregada(f),
+      (f: T) => vivo && setCarregada(f),
       (e: unknown) => vivo && setFalha(e as Error),
     )
     return () => {
@@ -102,9 +113,10 @@ function useFontePadrao(): FonteMetricas | null {
 }
 
 export function App() {
-  const fonte = useFontePadrao()
+  const fonte = useResolvida(criarFontePadrao)
+  const fonteExibicao = useResolvida(criarFonteExibicaoPadrao)
   const roteador: DataRouter = useMemo(() => criarRoteador(), [])
-  if (!fonte)
+  if (!fonte || !fonteExibicao)
     return (
       <p role="status" className="p-6 text-sm">
         Carregando…
@@ -112,7 +124,9 @@ export function App() {
     )
   return (
     <Provedores fonte={fonte}>
-      <RouterProvider router={roteador} />
+      <ProvedorExibicao fonte={fonteExibicao}>
+        <RouterProvider router={roteador} />
+      </ProvedorExibicao>
     </Provedores>
   )
 }

@@ -9,7 +9,10 @@ import {
 import { nomeComCodigo } from '@/content/termos'
 import { Botao } from '@/components/ui/Botao'
 import { Icone } from '@/components/ui/Icone'
+import { useLugarOuPadrao } from '@/features/exibicao'
+import { plural } from '@/lib/formatar'
 import { usePreferencias } from './ProvedorPreferencias'
+import { ExibicaoParaTodos } from './ExibicaoParaTodos'
 import { rotuloDesfazer } from './rotuloDesfazer'
 
 function GrupoPainel({ painel }: { painel: PainelComCartoes }) {
@@ -19,6 +22,12 @@ function GrupoPainel({ painel }: { painel: PainelComCartoes }) {
   const complementares = todos.filter((c) => c.grupo === 'complementar')
   const ocultos = prefs.ocultosSalvos(painel)
   const percepcao = todos.filter((c) => c.grupo === 'percepcao')
+  // F7b do 122: os contadores seguem o lugar efetivo e a habilitada (a marcação para todos), não o grupo do catálogo.
+  const l = useLugarOuPadrao(painel)
+  const noPainel = todos.filter((c) => c.grupo !== 'percepcao' && l.lugar(c.id) === 'painel')
+  const emMais = todos.filter((c) => c.grupo !== 'percepcao' && l.lugar(c.id) === 'complementares')
+  const desabilitadas = todos.filter((c) => l.desabilitadaParaTodos(c.id))
+  const aparece = (c: { id: string }) => !ocultos.includes(c.id) && !l.desabilitadaParaTodos(c.id)
   const secoes = [...new Set(cartoes.map((c) => c.secao))]
   const grupos = [
     ...secoes.map((s) => {
@@ -37,11 +46,12 @@ function GrupoPainel({ painel }: { painel: PainelComCartoes }) {
     >
       <legend className="px-1 text-lg font-bold">{ROTULO_PAINEL[painel]}</legend>
       <p className="text-sm text-texto-2" data-testid={`contador-${painel}`}>
-        {cartoes.filter((c) => !ocultos.includes(c.id)).length} de {cartoes.length} do núcleo e{' '}
-        {complementares.filter((c) => !ocultos.includes(c.id)).length} de {complementares.length}{' '}
-        complementares visíveis
+        {noPainel.filter(aparece).length} de {noPainel.length} no painel e{' '}
+        {emMais.filter(aparece).length} de {emMais.length} em Mais métricas visíveis
         {percepcao.length > 0 &&
           ` · ${percepcao.filter((c) => !ocultos.includes(c.id)).length} de ${percepcao.length} da pesquisa de percepção`}
+        {desabilitadas.length > 0 &&
+          ` · ${desabilitadas.length} ${plural(desabilitadas.length, 'desabilitada', 'desabilitadas')} para todos (${desabilitadas.filter((c) => c.grupo === 'nucleo').length} de ${cartoes.length} métricas principais)`}
       </p>
       <div className="mt-2 grid grid-cols-1 gap-4 md:grid-cols-2">
         {grupos.map((g) => {
@@ -223,8 +233,13 @@ export default function PreferenciasPage() {
         Preferências de métricas
       </h1>
       <p className="text-sm text-texto-2">
-        O que você oculta vale só nesta visita. Na próxima, tudo aparece de novo. Ninguém vê o que
-        você oculta e isso não entra em nenhum cálculo.
+        Duas coisas valem nesta tela. Como as métricas aparecem para todos está logo abaixo e você
+        pode mudar; ao salvar, vale para todos. O que você oculta vale só nesta visita. Na próxima,
+        tudo aparece de novo. Ninguém vê o que você oculta e isso não entra em nenhum cálculo.
+      </p>
+      <p className="text-sm text-texto-2" data-testid="ajuda-oculta-x-desabilitada">
+        Oculta por você: só você deixou de ver, e volta quando quiser. Desabilitada para todos:
+        ninguém vê no painel; você pode mostrar só nesta visita, até recarregar a página.
       </p>
       {!prefs.pronto ? (
         <div role="status" aria-busy="true" data-testid="preferencias-carregando">
@@ -235,6 +250,8 @@ export default function PreferenciasPage() {
         <>
           {/* Antes dos grupos: numa página longa (um grupo por painel) o item ficava no fim, difícil de achar (UX A1 do K-445). */}
           <MarcadoresOcultas />
+          <ExibicaoParaTodos paineis={ORDEM_NA_TELA} />
+          <h2 className="text-lg font-bold">Suas escolhas pessoais (provisórias)</h2>
           {ORDEM_NA_TELA.map((p) => (
             <GrupoPainel key={p} painel={p} />
           ))}
