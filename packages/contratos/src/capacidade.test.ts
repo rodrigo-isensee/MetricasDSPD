@@ -7,6 +7,7 @@ import {
   CATEGORIAS_SEM_HORAS_BUSINESSMAP,
   CATEGORIA_SUSTENTACAO,
   CATEGORIAS_CAPACIDADE,
+  LINHA_DO_INDICADOR_CRUZAMENTO,
   categoriaCapacidadeSchema,
   VERSAO_CONTRATO_CAPACIDADE,
   indicadorPlacarSchema,
@@ -192,7 +193,7 @@ function exemplo(): RespostaCapacidade {
         baseIncompleta: true,
         linhas: [
           {
-            categoria: 'saude-tecnologica',
+            categoria: 'evolucao-negocio',
             pct: 25,
             variacaoPp: 5,
             movimento: 'alta',
@@ -209,6 +210,22 @@ function exemplo(): RespostaCapacidade {
                 amostraPequena: true,
                 aviso: 'Amostra pequena: 4 itens (menos de 20)',
               },
+            ],
+          },
+          // Sustentação vem só do Acelerato: sem horas, sem esforço e sem indicador do BusinessMap (K-919)
+          {
+            categoria: CATEGORIA_SUSTENTACAO,
+            pct: null,
+            variacaoPp: null,
+            movimento: 'sem-base',
+            indicadores: [],
+          },
+          {
+            categoria: 'capacitacao',
+            pct: null,
+            variacaoPp: null,
+            movimento: 'sem-base',
+            indicadores: [
               {
                 id: 'satisfacao',
                 rotulo: 'Satisfação',
@@ -222,14 +239,6 @@ function exemplo(): RespostaCapacidade {
                 aviso: null,
               },
             ],
-          },
-          // Sustentação vem só do Acelerato: sem horas, sem esforço e sem indicador do BusinessMap (K-919)
-          {
-            categoria: CATEGORIA_SUSTENTACAO,
-            pct: null,
-            variacaoPp: null,
-            movimento: 'sem-base',
-            indicadores: [],
           },
         ],
       },
@@ -1043,6 +1052,18 @@ describe('contrato capacidade v1 (L8v): recorte, obrigatórios novos e opcionais
     // G7: indicador em amostra pequena ou sem dado nunca dá presente
     expect(quebra((r) => (c(r, 'administrativo-sem-melhora').estado = 'presente'))).toBe(false)
     expect(quebra((r) => (c(r, 'capacitacao-sem-evolucao').estado = 'presente'))).toBe(false)
+    // CRZ-2: o C5 procura o indicador só na linha da Evolução de negócio; o mesmo id em outra linha não vale
+    expect(LINHA_DO_INDICADOR_CRUZAMENTO['administrativo-sem-melhora']).toBe('evolucao-negocio')
+    expect(
+      quebra((r) => {
+        const evo = r.businessmap.placar.linhas.find((l) => l.categoria === 'evolucao-negocio')!
+        const [primeiro] = evo.indicadores
+        r.businessmap.placar.linhas
+          .find((l) => l.categoria === 'capacitacao')!
+          .indicadores.push({ ...primeiro!, id: 'so-na-capacitacao' })
+        c(r, 'administrativo-sem-melhora').indicador!.id = 'so-na-capacitacao'
+      }),
+    ).toBe(false)
     // consultoria e discovery testam só as horas, como no HTML
     expect(
       quebra(

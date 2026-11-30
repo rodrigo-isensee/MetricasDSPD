@@ -344,6 +344,48 @@ describe('GET /api/v1/tatico/capacidade: resposta', () => {
     expect(JSON.stringify(corpo.cruzamentos)).not.toMatch(/"(atual|base|valor)"/);
   });
 
+  describe('CRZ-2: o C5 lê Prazos cumpridos da linha Evolução de negócio (E1.257)', () => {
+    const REGRAS_C5 = [
+      ...REGRAS,
+      { regra_id: 'evolucao-objetivo-x', ordem: 11, tipo_regra: 'objetivo', valor: 'x', categoria: 'evolucao-negocio' },
+      { regra_id: 'administrativo-tipo-gestao', ordem: 12, tipo_regra: 'tipo', valor: 'gestao', categoria: 'administrativo' },
+    ];
+    type Totais = Record<string, { acordos: number; vencidos: number }>;
+    /** Põe os acordos e vencidos dados no O12 de cada linha, no mês escolhido e nos da base; o resto é a biblioteca de verdade. */
+    const comPrazos = async (totais: Totais) => {
+      const real = vi.mocked(bm.calcularIndicadoresCategoria).getMockImplementation()!;
+      vi.mocked(bm.calcularIndicadoresCategoria).mockImplementation((...args) => {
+        const r = real(...args);
+        return { ...r, categorias: r.categorias.map((c) => (totais[c.categoria] === undefined ? c : { ...c, prazos: { ...c.prazos, totais: { ...c.prazos.totais, ...totais[c.categoria] } } })) };
+      });
+      try {
+        const { app } = await montar({ regras: REGRAS_C5 });
+        const corpo = respostaCapacidadeSchema.parse((await get(app, URL_OK)).json());
+        return { c5: corpo.cruzamentos!.find((x) => x.id === 'administrativo-sem-melhora')!, linhas: corpo.businessmap.placar.linhas };
+      } finally {
+        vi.mocked(bm.calcularIndicadoresCategoria).mockImplementation(real);
+      }
+    };
+
+    it('com Prazos cumpridos na Evolução, o C5 cita prazos-cumpridos do businessmap e a linha da Evolução traz o indicador', async () => {
+      const { c5, linhas } = await comPrazos({ 'evolucao-negocio': { acordos: 25, vencidos: 5 } });
+      expect(linhas.find((l) => l.categoria === 'evolucao-negocio')?.indicadores.find((i) => i.id === 'prazos-cumpridos')).toMatchObject({ unidade: 'pct', atual: 80 });
+      expect(c5).toMatchObject({ id: 'administrativo-sem-melhora', categoria: 'administrativo', indicador: { bloco: 'businessmap', id: 'prazos-cumpridos' } });
+      expect(c5.estado).not.toBe('sem-dado');
+    });
+
+    it('sem Prazos cumpridos na Evolução (o Administrativo tem, a Evolução não), o C5 é sem-dado e não cita indicador: a linha errada não vale', async () => {
+      const { c5, linhas } = await comPrazos({ administrativo: { acordos: 30, vencidos: 3 } });
+      expect(linhas.find((l) => l.categoria === 'evolucao-negocio')?.indicadores.some((i) => i.id === 'prazos-cumpridos')).toBe(false);
+      expect(c5).toEqual({ id: 'administrativo-sem-melhora', categoria: 'administrativo', indicador: null, estado: 'sem-dado' });
+    });
+
+    it('A2, G7: amostra pequena na Evolução (5 acordos) e não no Administrativo (30): o C5 é amostra-pequena, a leitura é a da Evolução', async () => {
+      const { c5 } = await comPrazos({ 'evolucao-negocio': { acordos: 5, vencidos: 1 }, administrativo: { acordos: 30, vencidos: 3 } });
+      expect(c5).toEqual({ id: 'administrativo-sem-melhora', categoria: 'administrativo', indicador: { bloco: 'businessmap', id: 'prazos-cumpridos' }, estado: 'amostra-pequena' });
+    });
+  });
+
   it('L9b-2, fronteira das fontes: o bloco acelerato ignora o filtro de equipe e não traz hora nem categoria; o businessmap não traz indicador do Acelerato; só leitura e cruzamentos citam os dois', async () => {
     const regras = [...REGRAS, { regra_id: 'saude-objetivo-x', ordem: 11, tipo_regra: 'objetivo', valor: 'x', categoria: 'saude-tecnologica' }];
     // chamados de duas equipes (7 do Time Alfa e 4 do Time Beta): se o filtro de equipe valesse para o bloco, `time-alfa` contaria 7 e `todas` 11

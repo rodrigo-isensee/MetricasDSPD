@@ -771,6 +771,14 @@ export const IDS_CRUZAMENTO = [
   'consultoria-alta',
   'discovery-alta',
 ] as const
+/**
+ * Linha do Placar onde cada cruzamento do BusinessMap procura o indicador (CRZ-2): o C5 lê "Prazos cumpridos" da Evolução de negócio, o C4 lê
+ * "Avaliações com evolução" da Capacitação. O `superRefine` procura o indicador só nessa linha, nunca em todas.
+ */
+export const LINHA_DO_INDICADOR_CRUZAMENTO = {
+  'administrativo-sem-melhora': CATEGORIA_CAPACIDADE.evolucaoNegocio,
+  'capacitacao-sem-evolucao': CATEGORIA_CAPACIDADE.capacitacao,
+} as const
 export const ESTADOS_CRUZAMENTO = [
   'presente',
   'nao-observado',
@@ -919,10 +927,27 @@ export const respostaCapacidadeSchema = z
     }
     // P4: o indicador citado existe no bloco citado; G7: amostra pequena e sem dado nunca viram "presente"
     const doBm = new Map(bm.placar.linhas.flatMap((l) => l.indicadores).map((x) => [x.id, x]))
+    const linhaDoBm = (cat: string) =>
+      new Map(
+        bm.placar.linhas
+          .filter((l) => l.categoria === cat)
+          .flatMap((l) => l.indicadores)
+          .map((x) => [x.id, x]),
+      )
     const doAc = new Map(r.acelerato.indicadores.map((x) => [x.id, x]))
     r.cruzamentos?.forEach((c, i) => {
       if (c.indicador === null) return
-      const ind = (c.indicador.bloco === BLOCO_BUSINESSMAP ? doBm : doAc).get(c.indicador.id)
+      const linhaFixa =
+        c.indicador.bloco === BLOCO_BUSINESSMAP
+          ? (LINHA_DO_INDICADOR_CRUZAMENTO as Record<string, string | undefined>)[c.id]
+          : undefined
+      const ind = (
+        c.indicador.bloco === BLOCO_BUSINESSMAP
+          ? linhaFixa === undefined
+            ? doBm
+            : linhaDoBm(linhaFixa)
+          : doAc
+      ).get(c.indicador.id)
       if (ind === undefined) {
         ctx.addIssue({
           code: 'custom',
