@@ -250,13 +250,13 @@ export function CartaoT8({ filtros }: P) {
           />
           <TabelaDados
             codigo="T8-detalhe"
-            legenda="Sprints: comprometido, entregue, carry-over e entrada não planejada, por sprint; com poucas sprints no recorte a taxa leva o aviso de amostra pequena"
+            legenda="Sprints: comprometido, entregue, passou para a próxima sprint e entrada não planejada, por sprint; com poucas sprints no recorte a taxa leva o aviso de amostra pequena"
             colunas={[
               { chave: 'n', titulo: 'Sprint' },
               { chave: 's', titulo: 'Fim' },
               { chave: 'c', titulo: 'Comprometidos', alinhar: 'direita' },
               { chave: 'e', titulo: 'Entregues', alinhar: 'direita' },
-              { chave: 'co', titulo: 'Carry-over', alinhar: 'direita' },
+              { chave: 'co', titulo: 'Passou para a próxima sprint', alinhar: 'direita' },
               { chave: 'a', titulo: 'Entrada não planejada', alinhar: 'direita' },
               { chave: 'pe', titulo: 'Entregue', alinhar: 'direita' },
               { chave: 'np', titulo: 'Não planejada', alinhar: 'direita' },

@@ -100,6 +100,62 @@ export function CartaoT4({ filtros }: { filtros: FiltrosFluxo }) {
     >
       {d && (
         <div className="flex flex-col gap-3">
+          <SeletorLocal
+            codigo="t4"
+            rotulo="Prioridade (uma por vez)"
+            valor={sel ? aba : 'media'}
+            onChange={setAba}
+            itens={classes.map((c) => ({
+              valor: slug(c.classe),
+              rotulo: c.classe,
+              contagem: c.estatistica.n,
+              insuficiente: c.estatistica.status === 'insuficiente',
+            }))}
+          >
+            {sel && v ? (
+              <SerieLinhas
+                descricao={`Chegada e vazão por semana, prioridade ${sel.classe}`}
+                unidade="itens por semana"
+                periodo="semana"
+                formatarX={fmtDataCurta}
+                pontos={sel.semanas.map((w) => ({
+                  x: w.semana,
+                  emAndamento: w.emAndamento,
+                  valores: { chegada: w.chegada, vazao: w.vazao },
+                }))}
+                series={[
+                  {
+                    chave: 'chegada',
+                    rotulo: 'Chegada (pedidos novos por semana)',
+                    cor: 2,
+                    traco: 'tracejado',
+                  },
+                  {
+                    chave: 'vazao',
+                    rotulo: 'Vazão (entregas por semana)',
+                    cor: 1,
+                    traco: 'solido',
+                  },
+                ]}
+                faixas={[
+                  {
+                    de: 'vazao',
+                    ate: 'chegada',
+                    rotulo: 'A fila cresce (chegada acima da vazão)',
+                    papel: 'alerta',
+                    somenteAcima: true,
+                  },
+                ]}
+              />
+            ) : sel ? (
+              <AmostraInsuficiente
+                n={sel.estatistica.n}
+                unidade={d.base.unidade}
+                codigo="T4"
+                oQue="Razão e faixas"
+              />
+            ) : null}
+          </SeletorLocal>
           <TabelaDados
             codigo="T4-classes"
             legenda="Demanda × capacidade por prioridade (itens por semana)"
@@ -161,46 +217,6 @@ export function CartaoT4({ filtros }: { filtros: FiltrosFluxo }) {
             codigo="T4"
             complemento="A base conta os itens concluídos no período; as chegadas seguem na tabela e na razão, mas não entram no número da base."
           />
-          <SeletorLocal
-            codigo="t4"
-            rotulo="Prioridade (uma por vez)"
-            valor={sel ? aba : 'media'}
-            onChange={setAba}
-            itens={classes.map((c) => ({
-              valor: slug(c.classe),
-              rotulo: c.classe,
-              contagem: c.estatistica.n,
-              insuficiente: c.estatistica.status === 'insuficiente',
-            }))}
-          >
-            {sel && v ? (
-              <SerieLinhas
-                descricao={`Chegada e vazão por semana, prioridade ${sel.classe}`}
-                unidade="itens por semana"
-                periodo="semana"
-                formatarX={fmtDataCurta}
-                pontos={sel.semanas.map((w) => ({
-                  x: w.semana,
-                  emAndamento: w.emAndamento,
-                  valores: { chegada: w.chegada, vazao: w.vazao },
-                }))}
-                series={[
-                  { chave: 'chegada', rotulo: 'Chegada', cor: 2, traco: 'tracejado' },
-                  { chave: 'vazao', rotulo: 'Vazão', cor: 1, traco: 'solido' },
-                ]}
-                faixas={[
-                  { de: 'chegada', ate: 'vazao', rotulo: 'Diferença entre chegada e vazão' },
-                ]}
-              />
-            ) : sel ? (
-              <AmostraInsuficiente
-                n={sel.estatistica.n}
-                unidade={d.base.unidade}
-                codigo="T4"
-                oQue="Razão e faixas"
-              />
-            ) : null}
-          </SeletorLocal>
           <p className="text-sm">
             <a className="alvo inline-flex items-center text-acento underline" href="#t1">
               Veja o lead time (T1)

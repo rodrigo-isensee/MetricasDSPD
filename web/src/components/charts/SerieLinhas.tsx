@@ -21,7 +21,17 @@ import { rotuloDoNivel, type PercentilPublicado } from '@/content/termos-base'
 import { PontoLinha } from './PontoLinha'
 import { REGUA } from './regua'
 import { PadroesSvg } from './PadroesSvg'
-import { EIXO, corNaPosicao, idPadrao, rotuloEixoY, corSerie, uidSvg, type IndiceCor } from './tema'
+import {
+  EIXO,
+  corNaPosicao,
+  idPadrao,
+  rotuloEixoY,
+  corSerie,
+  corDoPapel,
+  uidSvg,
+  type IndiceCor,
+  type PapelSerie,
+} from './tema'
 import { TooltipTema } from './TooltipTema'
 
 export interface SerieLinha {
@@ -41,6 +51,8 @@ export interface FaixaEntre {
   ate: string
   rotulo: string
   cor?: IndiceCor
+  /** Faixa de estado: tinta do papel (neutra ou alerta), nunca cor de tipo. */
+  papel?: PapelSerie
   /** Preenche com padrão (nunca só cor, critério 98) em vez de cor translúcida. */
   padrao?: 'listras' | 'hachura' | 'pontos' | 'cruzado'
   /** Só a parte em que `ate` passa de `de` (ex.: WIP acima do limite). */
@@ -151,6 +163,7 @@ export function SerieLinhas({
       rotulo: f.rotulo,
       cor: f.cor ?? corNaPosicao(cfg.length + i),
       padrao: f.padrao ?? ('listras' as const),
+      ...(f.papel ? { papel: f.papel } : {}),
     })),
   ]
   const direita = cfg.some((s) => s.eixoDireito)
@@ -254,7 +267,9 @@ export function SerieLinhas({
               fill={
                 f.padrao
                   ? `url(#${idPadrao(f.padrao, f.cor ?? corNaPosicao(cfg.length + i), uid)})`
-                  : corSerie(f.cor ?? corNaPosicao(cfg.length + i))
+                  : f.papel
+                    ? corDoPapel(f.papel)
+                    : corSerie(f.cor ?? corNaPosicao(cfg.length + i))
               }
               fillOpacity={f.padrao ? 0.9 : 0.18}
               isAnimationActive={false}
