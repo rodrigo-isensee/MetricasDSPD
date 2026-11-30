@@ -283,8 +283,8 @@ export const GOVERNANCA = {
     nota: 'Não entra no Total nem em nenhuma outra conta. O acumulado é o do projeto inteiro, em todo o histórico até o fim do mês.',
     colunas: ['Projeto', 'Horas no mês', 'Horas acumuladas', 'Situação'],
     projeto: (cardId: string) => `Projeto ${cardId}`,
-    abaixo: 'menos de 100 h',
-    naoAbaixo: '100 h ou mais',
+    abaixo: (limite: string) => 'menos de ' + limite + ' acumuladas',
+    naoAbaixo: (limite: string) => limite + ' acumuladas ou mais',
   },
 } as const
 

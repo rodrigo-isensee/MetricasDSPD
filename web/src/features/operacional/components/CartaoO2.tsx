@@ -33,7 +33,7 @@ import {
   semanasDoIntervalo,
 } from '@/lib/formatar'
 import { NOTAS_OPERACIONAL } from '../notas'
-import { situacaoDoItem, textoReferenciaPequena } from '../o2'
+import { TEXTO_SITUACAO, situacaoDoItem, textoReferenciaPequena } from '../o2'
 import { propsCartao, slug } from '@/features/painel/propsCartao'
 import { useMetricaDoCartao } from '@/features/painel/useMetricaDoCartao'
 
@@ -51,12 +51,6 @@ const SITUACAO: Record<string, ReactNode> = {
   ),
   dentro: 'Dentro do esperado',
   'sem-referencia': 'Sem referência: amostra insuficiente',
-}
-const TEXTO_SITUACAO: Record<string, string> = {
-  'acima-p95': 'Acima do P95',
-  'entre-p85-p95': 'Entre P85 e P95',
-  dentro: 'Dentro do esperado',
-  'sem-referencia': 'Sem referência',
 }
 type Ordem = 'idade' | 'parado'
 type ItemO2 = ResultadoDe<'O2'>['itens'][number]
@@ -90,10 +84,20 @@ export function CartaoO2({ filtros }: { filtros: FiltrosFluxo }) {
   const pequena = d?.statusMeta === 'sem-referencia' ? d.statusMetaAmostraPequena : undefined
   const pcts = ref?.valor
   const naoClass = lista.some((i) => i.bloqueioMotivo === MOTIVO_NAO_CLASSIFICADO)
+  // Há item com a situação do irmão (referência de 1 a 19): `acimaP95` só conta os de referência de 20 ou mais.
+  const temIrmao = itens.some((i) => situacaoDoItem(i).n !== undefined)
+  const qualificacao = temIrmao
+    ? ', entre os tipos com referência de 20 ou mais itens entregues'
+    : ''
+  // A leitura abre com o aviso quando há item de referência pequena e não afirma "nenhum item" sem a qualificação (UX A3).
+  const aviso = temIrmao ? 'Referência com amostra pequena: leia como indício. ' : ''
+  const nenhum = temIrmao
+    ? 'Entre os tipos com referência de 20 ou mais itens entregues, nenhum item está acima do P95 do seu tipo'
+    : 'Nenhum item está acima do P95 do seu tipo'
   const leitura = d
     ? d.acimaP95 > 0 && maisAcima
-      ? `${fmtInteiro(d.acimaP95)} ${plural(d.acimaP95, 'item está', 'itens estão')} acima do P95 do seu tipo (limite que 95 de cada 100 itens já entregues respeitaram). O mais velho entre eles tem ${fmtDiasUteis(maisAcima.idadeDiasUteis, 0)} e está em "${maisAcima.etapa}".`
-      : `Nenhum item está acima do P95 do seu tipo${itens.some((i) => situacaoDoItem(i).n !== undefined) ? ', entre os tipos com referência de 20 ou mais itens entregues' : ''} (limite que 95 de cada 100 itens já entregues respeitaram).${mais ? ` O mais velho tem ${fmtDiasUteis(mais.idadeDiasUteis, 0)} e está em "${mais.etapa}".` : ''}`
+      ? `${aviso}${fmtInteiro(d.acimaP95)} ${plural(d.acimaP95, 'item está', 'itens estão')} acima do P95 do seu tipo${qualificacao} (limite que 95 de cada 100 itens já entregues respeitaram). O mais velho entre eles tem ${fmtDiasUteis(maisAcima.idadeDiasUteis, 0)} e está em "${maisAcima.etapa}".`
+      : `${aviso}${nenhum} (limite que 95 de cada 100 itens já entregues respeitaram).${mais ? ` O mais velho tem ${fmtDiasUteis(mais.idadeDiasUteis, 0)} e está em "${mais.etapa}".` : ''}`
     : undefined
   const forma = (s: (typeof itens)[number]): FormaPonto =>
     situacaoDoItem(s).situacao === 'acima-p95'
@@ -294,12 +298,9 @@ export function CartaoO2({ filtros }: { filtros: FiltrosFluxo }) {
 /** Situação do item; com a referência pequena, o texto do irmão do servidor e o selo com o n dele. */
 function celulaSituacao(i: ItemO2) {
   const { situacao, n } = situacaoDoItem(i)
-  if (n === undefined) return celula(SITUACAO[situacao], TEXTO_SITUACAO[situacao] ?? null)
+  if (n === undefined) return celula(SITUACAO[situacao], TEXTO_SITUACAO[situacao])
   return celula(
-    <>
-      {SITUACAO[situacao]}
-      <SeloAmostraPequena texto={textoReferenciaPequena(n)} efeito="" className="mt-1 w-fit" />
-    </>,
+    <>{SITUACAO[situacao]} (amostra pequena)</>,
     `${TEXTO_SITUACAO[situacao]}, amostra pequena`,
   )
 }

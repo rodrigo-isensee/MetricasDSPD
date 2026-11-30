@@ -17,3 +17,11 @@ export function situacaoDoItem(i: {
 /** O n do irmão é o de itens entregues do tipo (a referência), não o de itens abertos da base do cartão. */
 export const textoReferenciaPequena = (n: number) =>
   `Amostra pequena: ${fmtInteiro(n)} ${plural(n, 'item entregue', 'itens entregues')} do tipo.`
+
+/** Texto curto da situação do item, um só para o O2 e o T7 (leitor de tela e linha da tabela). */
+export const TEXTO_SITUACAO: Record<SituacaoO2, string> = {
+  'acima-p95': 'Acima do P95',
+  'entre-p85-p95': 'Entre P85 e P95',
+  dentro: 'Dentro do esperado',
+  'sem-referencia': 'Sem referência',
+}
