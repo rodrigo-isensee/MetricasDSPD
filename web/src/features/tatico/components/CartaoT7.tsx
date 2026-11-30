@@ -4,6 +4,7 @@ import {
   AmostraInsuficiente,
   CartaoMetrica,
   NumeroGrande,
+  SeloAmostraPequena,
   TabelaDados,
   TermoDica,
   celula,
@@ -26,7 +27,16 @@ export function CartaoT7({ filtros }: { filtros: FiltrosFluxo }) {
   const d = q.dados
   const ref = d?.referencia
   const hist = d?.histograma
-  const sem = ref?.status === 'insuficiente' || hist?.status === 'insuficiente'
+  // K-658 L4b (4b/11a): de 1 a 19 frentes o servidor manda o valor no envelope `insuficiente`; aparece com selo e n.
+  // Sem o valor (sem irmão), só o aviso. Nada é calculado aqui.
+  // A frase "N acima do P85" só com status ok: de 1 a 19 `situacao` vem 'sem-referencia' e contaria 0 (review A1, até o L15).
+  const semRef = ref?.status === 'insuficiente' && !ref.valor
+  const semHist = hist?.status === 'insuficiente' && !hist.valor
+  const sem = semRef || semHist
+  const refValor = ref?.valor
+  const histValor = hist?.valor
+  const refPequena = ref?.status === 'insuficiente' && !!ref.valor
+  const histPequena = hist?.status === 'insuficiente' && !!hist.valor
   const projetos = d
     ? [...d.porProjeto].sort(
         (a, b) => b.abertas - a.abertas || a.projeto.localeCompare(b.projeto, 'pt-BR'),
@@ -40,7 +50,7 @@ export function CartaoT7({ filtros }: { filtros: FiltrosFluxo }) {
   const nProjetos = d?.kpis.projetosComFrentes ?? 0
   const nFrentes = d?.kpis.frentesEmAndamento ?? 0
   const leitura = d
-    ? `${fmtInteiro(nProjetos)} ${plural(nProjetos, 'projeto tem', 'projetos têm')} ${plural(nFrentes, 'frente', 'frentes')} em andamento (${fmtInteiro(nFrentes)} ${plural(nFrentes, 'aberta', 'abertas')}).${ref?.status === 'ok' ? ` ${fmtInteiro(acima)} ${plural(acima, 'está', 'estão')} acima do P85 (limite que 85 de cada 100 entregues respeitaram).` : ''}`
+    ? `${fmtInteiro(nProjetos)} ${plural(nProjetos, 'projeto tem', 'projetos têm')} ${plural(nFrentes, 'frente', 'frentes')} em andamento (${fmtInteiro(nFrentes)} ${plural(nFrentes, 'aberta', 'abertas')}).${refValor && !refPequena ? ` ${fmtInteiro(acima)} ${plural(acima, 'está', 'estão')} acima do P85 (limite que 85 de cada 100 entregues respeitaram).` : ''}${refPequena ? ' Referência com amostra pequena: leia como indício.' : ''}`
     : undefined
   const rotulo = rotulosDeProjetos(projetos)
   // Uma coluna por projeto (não por título): dois projetos de mesmo título ficam em colunas distintas,
@@ -67,7 +77,7 @@ export function CartaoT7({ filtros }: { filtros: FiltrosFluxo }) {
       {...propsCartao('T7', q, NOTAS_TATICO.T7)}
       {...(d
         ? {
-            base: sem && ref ? { ...d.base, n: ref.n } : d.base,
+            base: ref?.status === 'insuficiente' ? { ...d.base, n: ref.n } : d.base,
             baseVariante: sem ? ('insuficiente' as const) : ('ok' as const),
             janelaPercentis: d.janelaPercentis,
             periodo: filtros.periodo,
@@ -117,7 +127,7 @@ export function CartaoT7({ filtros }: { filtros: FiltrosFluxo }) {
             <Dispersao
               descricao="Idade das frentes abertas por projeto, em dias úteis"
               rotuloY="Idade (dias úteis)"
-              {...(ref?.status === 'insuficiente' ? { poucosItens: ref.n } : {})}
+              {...(ref && semRef ? { poucosItens: ref.n } : {})}
               eixoX={{ tipo: 'categorias', categorias: colunasProjetos }}
               pontos={idades.map((i) => ({
                 id: i.cardId,
@@ -143,19 +153,26 @@ export function CartaoT7({ filtros }: { filtros: FiltrosFluxo }) {
                   </>
                 ),
               }}
-              {...(ref?.status === 'ok'
+              {...(refValor
                 ? {
                     referencias: [
-                      { valor: ref.valor.p50, rotulo: 'P50', traco: 'pontilhado' as const },
-                      { valor: ref.valor.p85, rotulo: 'P85', traco: 'tracejado' as const },
-                      { valor: ref.valor.p95, rotulo: 'P95', traco: 'solido' as const },
+                      { valor: refValor.p50, rotulo: 'P50', traco: 'pontilhado' as const },
+                      { valor: refValor.p85, rotulo: 'P85', traco: 'tracejado' as const },
+                      { valor: refValor.p95, rotulo: 'P95', traco: 'solido' as const },
                     ],
                   }
                 : {})}
             />
           )}
-          {idades.length > 0 && ref?.status === 'ok' && (
+          {idades.length > 0 && refValor && (
             <LegendaPercentis percentis={['p50', 'p85', 'p95']} janela={d.janelaPercentis} />
+          )}
+          {refPequena && (
+            <SeloAmostraPequena
+              n={ref.n}
+              unidade="frente"
+              efeito="As linhas de referência podem mudar muito com poucas frentes."
+            />
           )}
           <TabelaDados
             unidade="frentes"
@@ -179,22 +196,29 @@ export function CartaoT7({ filtros }: { filtros: FiltrosFluxo }) {
             }))}
             vazio="Nenhuma frente aberta."
           />
-          {sem && ref && (
+          {sem && (semRef ? ref : hist) && (
             <AmostraInsuficiente
               variante="lenta"
               entidade="frentes"
-              n={ref.n}
+              n={(semRef ? ref : hist)?.n ?? 0}
               unidade={d.base.unidade}
               codigo="T7"
               janela={d.janelaPercentis}
             />
           )}
-          {hist?.status === 'ok' && (
+          {histValor && (
             <Histograma
               descricao="Tempo de ciclo das frentes concluídas"
               unidadeX="dias úteis"
               unidadeY="frentes"
-              faixas={hist.valor.faixas}
+              faixas={histValor.faixas}
+            />
+          )}
+          {histPequena && (
+            <SeloAmostraPequena
+              n={hist.n}
+              unidade="frente"
+              efeito="O histograma pode mudar muito com poucas frentes."
             />
           )}
         </div>
