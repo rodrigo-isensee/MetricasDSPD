@@ -1,6 +1,6 @@
 import { respostaCapacidadeSchema } from '@metricas-dspd/contratos';
 import { acelerato, businessmap, CALENDARIO_PADRAO } from '@metricas-dspd/metricas';
-import { instanteDeIso } from '@metricas-dspd/metricas/core';
+import { diaDeIso, instanteDeIso } from '@metricas-dspd/metricas/core';
 import type { Chamado } from '@metricas-dspd/metricas/acelerato';
 import { ALVOS_PADRAO } from '@metricas-dspd/metricas/acelerato';
 import Fastify from 'fastify';
@@ -22,7 +22,7 @@ import { criarDublePg, type Chamada, type Resposta } from './duble-pg.js';
 
 vi.mock('@metricas-dspd/metricas/businessmap', async (original) => {
   const o = await original<typeof import('@metricas-dspd/metricas/businessmap')>();
-  return { ...o, calcularIndicadoresCategoria: vi.fn(o.calcularIndicadoresCategoria) };
+  return { ...o, calcularIndicadoresCategoria: vi.fn(o.calcularIndicadoresCategoria), entregasDoMes: vi.fn<typeof o.entregasDoMes>(() => []) };
 });
 
 const MARCADOR = 'PESSOA-FICTICIA-MARCADOR-119';
@@ -68,6 +68,8 @@ interface Opcoes {
   horasGov?: { mes: string; tipo: string | null; tipo_nome?: string | null; objetivo: string | null; categoria_tipo: string | null; iniciativa: string | null; apontamentos: number; segundos: string }[];
   /** Apontamentos um a um (data, segundos, categoria do tipo) que alimentam o retrabalho; ausente = nenhum. */
   linhasRetrabalho?: { data: string; segundos: string; categoria_tipo: string | null }[];
+  /** CPE-2: horas até a entrega de cada story entregue (a soma em si é do SQL); ausente = nenhuma. */
+  horasEntregas?: { card_id: string; segundos: string }[];
 }
 const HORAS = [
   { mes: '2026-10', tipo: 'Melhoria', objetivo: 'obrigacao_legal', categoria_tipo: 'melhoria', apontamentos: 30, segundos: '100000' },
@@ -86,6 +88,7 @@ function banco(op: Opcoes = {}) {
     if (t.includes('FROM dspd_bm.ctl_coleta')) return [{ coleta_id: '7', status: 'sucesso', iniciado_em: new Date('2026-11-02T09:00:00Z'), finalizado_em: new Date('2026-11-02T09:10:00Z') }];
     if (t.includes('ref_calendario_aplicacao')) return op.feriados === undefined ? [] : [{ calendario_id: '1', offset_minutos: -180 }];
     if (t.includes('FROM dspd_core.ref_feriado WHERE')) return (op.feriados ?? []).map((data) => ({ data }));
+    if (t.includes('unnest($1::text[], $2::date[])')) return op.horasEntregas ?? [];
     if (t.includes('f.iniciativa_card_id::text AS iniciativa')) return op.horasGov ?? (op.horas ?? HORAS).map((h) => ({ ...h, iniciativa: null })).filter((h) => h.mes === String(c.valores[0]).slice(0, 7));
     if (t.includes("to_char(f.data_apontamento, 'YYYY-MM') AS mes")) return op.horas ?? HORAS;
     if (t.includes("to_char(f.data_apontamento, 'YYYY-MM-DD') AS data")) return op.linhasRetrabalho ?? [];
@@ -112,7 +115,7 @@ const URL_OK = '/api/v1/tatico/capacidade?equipe=time-alfa&de=2026-10-01&ate=202
 const get = (app: Awaited<ReturnType<typeof montar>>['app'], url: string, headers: Record<string, string> = {}) =>
   app.inject({ method: 'GET', url, headers: { host: 'localhost:3000', ...headers } });
 
-afterEach(() => { vi.mocked(bm.calcularIndicadoresCategoria).mockClear(); });
+afterEach(() => { vi.mocked(bm.calcularIndicadoresCategoria).mockClear(); vi.mocked(bm.entregasDoMes).mockReset().mockImplementation(() => []); });
 
 describe('GET /api/v1/tatico/capacidade: resposta', () => {
   it('200 no schema do L8, no-store e sem CORS; só a equipe pedida; a categoria vem do card e a hora de pessoa não vira categoria', async () => {
@@ -234,14 +237,57 @@ describe('GET /api/v1/tatico/capacidade: resposta', () => {
     expect(db.chamadas.find((c) => c.texto.includes('f.iniciativa_card_id::text AS iniciativa'))!.valores[0]).toBe('2026-10-01');
   });
 
-  it('B-CPE: custo-por-entrega sai com atual nulo (nunca 0) enquanto a regra das entregas está aberta', async () => {
+  describe('CPE-2: custo por entrega (todas as horas do card até a entrega; story sem hora fora, P-CPE1 = 1a provisório)', () => {
     const regras = [...REGRAS, { regra_id: 'eficiencia-objetivo-x', ordem: 11, tipo_regra: 'objetivo', valor: 'x', categoria: 'eficiencia-engenharia' }];
     const horas = [{ mes: '2026-10', tipo: 'Melhoria', objetivo: 'x', categoria_tipo: 'melhoria', apontamentos: 30, segundos: '80000' }, ...HORAS];
-    const { app } = await montar({ regras, horas });
-    const linhas = respostaCapacidadeSchema.parse((await get(app, URL_OK)).json()).businessmap.placar.linhas;
-    const custo = linhas.flatMap((l) => l.indicadores).filter((i) => i.id === 'custo-por-entrega');
-    expect(custo.length).toBeGreaterThan(0);
-    for (const i of custo) expect(i.atual).toBeNull();
+    const cards = (n: number) => Array.from({ length: n }, (_, k) => String(100 + k));
+    /** As stories entregues em outubro (o mês da consulta); os meses da base não têm entrega. */
+    const entregueEm = (ids: string[]) => vi.mocked(bm.entregasDoMes).mockImplementation((_c, _f, mes) => (mes === '2026-10' ? ids.map((cardId) => ({ cardId, ateDia: diaDeIso('2026-10-20') })) : []));
+    const custoDoPlacar = async (op: Parameters<typeof montar>[0]) => {
+      const m = await montar({ regras, horas, ...op });
+      const linhas = respostaCapacidadeSchema.parse((await get(m.app, URL_OK)).json()).businessmap.placar.linhas;
+      return { ...m, custo: linhas.flatMap((l) => l.indicadores).filter((i) => i.id === 'custo-por-entrega') };
+    };
+
+    it('(6) 25 entregas de 2 h dão R$ 280 sem aviso (n 25 está no contrato da biblioteca), com uma consulta só e a equipe do filtro na seleção', async () => {
+      const ids = cards(25);
+      entregueEm(ids);
+      const { custo, db } = await custoDoPlacar({ horasEntregas: ids.map((card_id) => ({ card_id, segundos: '7200' })) });
+      expect(custo.length).toBeGreaterThan(0);
+      expect(custo.every((i) => i.atual === 280 && !i.amostraPequena)).toBe(true);
+      const q = db.chamadas.filter((c) => c.texto.includes('unnest($1::text[], $2::date[])'));
+      expect(q).toHaveLength(1);
+      expect(q[0]!.valores[0]).toEqual(ids);
+      expect(q[0]!.valores[1]).toEqual(ids.map(() => '2026-10-20'));
+      expect(vi.mocked(bm.entregasDoMes).mock.calls.map((x) => x[2])).toEqual(['2026-10', '2026-09']);
+      expect(vi.mocked(bm.entregasDoMes).mock.calls[0]![1]).toMatchObject({ equipe: ['time-alfa'], tipo: [], sistema: [] });
+    });
+
+    it('(1 a 4, 7) a consulta soma por card-alvo até a data, ignora hora excluída, segue a subtarefa ao card e não lê pessoa nem coluna fora do GRANT', async () => {
+      entregueEm(cards(1));
+      const { db } = await custoDoPlacar({ horasEntregas: [{ card_id: '100', segundos: '7200' }] });
+      const t = db.chamadas.find((c) => c.texto.includes('unnest($1::text[], $2::date[])'))!.texto;
+      expect(t).toContain('f.excluido_em IS NULL'); // (4)
+      expect(t).toContain('f.data_apontamento <= e.ate'); // (1) e (2): sem piso de data, até o dia da entrega
+      expect(t).not.toMatch(/data_apontamento\s*(>=|BETWEEN)/);
+      expect(t).toContain('CASE WHEN f.subtask_id IS NOT NULL THEN p.card_id END'); // (3)
+      expect(t).not.toMatch(/pessoa_ref|responsavel|logged_time_id|SELECT \*|stg_|evt_|_versao|dspd_ac/); // (7)
+    });
+
+    it('story sem hora não entra: 25 entregas, 24 com hora, a média segue R$ 280 (contada com 0 h daria R$ 268,8)', async () => {
+      const ids = cards(25);
+      entregueEm(ids);
+      const { custo } = await custoDoPlacar({ horasEntregas: ids.slice(1).map((card_id) => ({ card_id, segundos: '7200' })) });
+      expect(custo.every((i) => i.atual === 280 && !i.amostraPequena)).toBe(true);
+    });
+
+    it('(5) com 0 entregas o atual é nulo (nunca 0) e a consulta de horas nem sai', async () => {
+      entregueEm([]);
+      const { custo, db } = await custoDoPlacar({});
+      expect(custo.length).toBeGreaterThan(0);
+      for (const i of custo) expect(i.atual).toBeNull();
+      expect(db.chamadas.some((c) => c.texto.includes('unnest($1::text[], $2::date[])'))).toBe(false);
+    });
   });
 
   it('L9b-1: o retrabalho entra no Placar pela biblioteca (parte das horas em card de correção, com o piso de 20 apontamentos) e o custo administrativo segue as horas da categoria', async () => {

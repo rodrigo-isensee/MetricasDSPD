@@ -5,12 +5,12 @@ import {
 import { calcularCapacidadeAC, indicadoresPlacarAC } from '@metricas-dspd/metricas/acelerato';
 import {
   calcularCapacidadeTatico, calcularCruzamentos, calcularCusto, calcularGovernanca, calcularGrupos, calcularIndicadoresCategoria, calcularInvestimento, calcularPlacar, calcularRetrabalho, calcularSerieCapacidade,
-  indicadoresParaPlacar, itensEntregues, mesAnterior,
+  entregasDoMes, indicadoresParaPlacar, itensEntregues, mesAnterior,
   type CategoriaDeCard, type DimCard, type ExtrasDoPlacar, type IndicadorDoCruzamento, type IndicadorEntrada, type IndicadorPlacar, type IndicadoresCategoria, type LinhaInvestimento,
   type ResultadoCapacidadeTatico, type ResultadoGovernanca, type ResultadoCruzamento, type ResultadoCusto, type ResultadoGrupos, type RetrabalhoRecorte,
 } from '@metricas-dspd/metricas/businessmap';
 import {
-  CALENDARIO_PADRAO, criarCalendario, dataIso, isoLocal, ordenarNeutro, PARAMETROS_CAPACIDADE_APONTAMENTO, PARAMETROS_COBERTURA_APONTAMENTO, PARAMETROS_PLACAR_V1, PARAMETROS_PLACAR_V2, seloFrescor, slug, VALOR_HORA_PADRAO_REAIS, VERSAO_CRITERIO_CAPACIDADE_CUSTO, VERSOES_DA_CAPACIDADE,
+  CALENDARIO_PADRAO, criarCalendario, dataIso, isoDeDia, isoLocal, ordenarNeutro, PARAMETROS_CAPACIDADE_APONTAMENTO, PARAMETROS_COBERTURA_APONTAMENTO, PARAMETROS_PLACAR_V1, PARAMETROS_PLACAR_V2, seloFrescor, slug, VALOR_HORA_PADRAO_REAIS, VERSAO_CRITERIO_CAPACIDADE_CUSTO, VERSOES_DA_CAPACIDADE,
 } from '@metricas-dspd/metricas/core';
 import { AppError } from '../../plataforma/erros.js';
 import type { Esquemas } from '../../plataforma/db/esquemas.js';
@@ -19,7 +19,7 @@ import { CATEGORIAS, CATEGORIA_NAO_CLASSIFICADO, carregarRegrasCategoria, classi
 import type { ContextosDaCapacidade } from '../metricas/index.js';
 import { lerCalendarioVigente } from '../referencia/index.js';
 import {
-  lerDiasDasPessoas, lerHorasDaGovernanca, lerHorasPorMes, lerLinhasParaRetrabalho, lerNomes, lerNomesDeEquipe, lerPessoasDaLista, lerUltimasColetas, lerVigenciasRh,
+  lerDiasDasPessoas, lerHorasDaGovernanca, lerHorasDasEntregas, lerHorasPorMes, lerLinhasParaRetrabalho, lerNomes, lerNomesDeEquipe, lerPessoasDaLista, lerUltimasColetas, lerVigenciasRh,
   type ColetaLida, type LinhaHoraBruta,
 } from './repositorio.js';
 import type { ConsultaCapacidade } from './schemas.js';
@@ -278,10 +278,18 @@ export async function montarCapacidade(d: DepsMontagem, c: ConsultaCapacidade): 
   const retrabalhoDe = (m: string): RetrabalhoRecorte => calcularRetrabalho({ linhas: linhasRetrabalho, periodo: { de: `${m}-01`, ate: ultimoDiaDoMes(m) } }).total;
   // Valor médio da hora (decisão de 28/11 13:33): R$ 140 por hora, um só e vigente desde a data da versão do critério do custo; nunca por pessoa nem por equipe.
   const valorHora = { reais: VALOR_HORA_PADRAO_REAIS, vigenteDesde: VERSAO_CRITERIO_CAPACIDADE_CUSTO.data };
-  // Custo por entrega: a regra de quais cards entregues e quais horas contam em cada entrega ainda não foi decidida (pergunta aberta, docs/api/capacidade.md): sem entrega na entrada o custo por
-  // entrega sai sem valor (nulo, nunca 0); o custo administrativo é das horas da categoria `administrativo` do mês, lidas da série do investimento.
+  // Custo por entrega (CPE-2, decisão do dono de 30/11 06:33): as stories entregues no mês (CPE-1, mesma seleção do O4, equipe do filtro) com todas as horas do card e das subtarefas até o dia da
+  // entrega, lidas numa consulta só para o mês e os meses da base. Story sem hora não entra (P-CPE1 = 1a, provisório); sem entrega com hora o custo por entrega sai nulo, nunca 0. O custo
+  // administrativo é das horas da categoria `administrativo` do mês, lidas da série do investimento.
+  const filtroEntrega: FiltrosFluxo = { equipe: todas || c.equipe === undefined ? [] : [c.equipe], tipo: [], sistema: [], periodo: { tipo: 'custom', de: `${mes}-01`, ate: fimMes } };
+  const entregasDe = new Map([mes, ...investimento.mesesDaBase.map((b) => b.mes)].map((m) => [m, entregasDoMes(ctx.bm, filtroEntrega, m)]));
+  const horasDasEntregas = await lerHorasDasEntregas(db, S, [...entregasDe.values()].flat().map((e) => ({ cardId: e.cardId, ate: isoDeDia(e.ateDia) })));
   const custoDe = (m: string): ResultadoCusto =>
-    calcularCusto({ valorHoraReais: valorHora.reais, entregas: [], administrativoSegundos: segundosDaCategoria(investimento, m, CATEGORIA_CAPACIDADE.administrativo) });
+    calcularCusto({
+      valorHoraReais: valorHora.reais,
+      entregas: (entregasDe.get(m) ?? []).flatMap((e) => { const segundos = horasDasEntregas.get(e.cardId); return segundos === undefined ? [] : [{ cardId: Number(e.cardId), segundos }]; }),
+      administrativoSegundos: segundosDaCategoria(investimento, m, CATEGORIA_CAPACIDADE.administrativo),
+    });
   const extras: ExtrasDoPlacar = {
     retrabalho: { atual: retrabalhoDe(mes), bases: investimento.mesesDaBase.map((b) => retrabalhoDe(b.mes)) },
     custo: { atual: custoDe(mes), bases: investimento.mesesDaBase.map((b) => custoDe(b.mes)) },
