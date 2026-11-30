@@ -32,6 +32,7 @@ const SINGULAR: Record<string, string> = {
 /** Unidades em frase (D3): o singular vem da tabela fechada; quem criar frase nova a inclui aqui. */
 export const SINGULAR_DE_FRASE: Record<string, string> = {
   'itens concluídos': 'item concluído',
+  'itens abertos': 'item aberto',
   'projetos iniciados e não concluídos': 'projeto iniciado e não concluído',
   'bloqueios encerrados esperando fornecedor': 'bloqueio encerrado esperando fornecedor',
   'bugs no estoque': 'bug no estoque',
