@@ -107,6 +107,7 @@ const CITAM_O_TERMO_HOJE = new Set([
   'features/operacional/components/CartaoO3.tsx',
   'features/operacional/components/CartaoO9.tsx',
   'features/operacional/notas.ts',
+  'features/operacional/o2.ts',
   'features/operacional/resumo/BlocoFluxo.tsx',
   'features/operacional/resumo/TendenciaFluxo.tsx',
   'features/operacional/resumo/modelo.ts',

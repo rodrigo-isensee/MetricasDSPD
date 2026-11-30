@@ -62,7 +62,9 @@ describe('K-658 L15', () => {
       fonte: new FonteAjustada({ T7: ajuste }),
     })
     const c = await espera('T7')
-    expect(c).toHaveTextContent('Acima do P95 (amostra pequena, 1 frente entregue)')
+    // a linha diz só "(amostra pequena)"; o n fica no selo da referência, uma vez (UX A5)
+    expect(c).toHaveTextContent('Acima do P95 (amostra pequena)')
+    expect(c).not.toHaveTextContent('amostra pequena, 1 frente')
     expect(within(c).getByTestId('selo-amostra-pequena')).toHaveTextContent('1 frente')
   })
 })

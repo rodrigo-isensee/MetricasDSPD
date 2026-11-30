@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { FILTROS_FLUXO, FonteAjustada, J } from '@/features/painel/testes/fonteFixa'
 import { renderizarCartao } from '@/test/helpers'
 import { CartaoO2 } from './components/CartaoO2'
+import { NOTAS_OPERACIONAL } from './notas'
 
 vi.setConfig({ testTimeout: 45000 })
 
@@ -83,11 +84,35 @@ describe('K-658 L3: O2 com 1 a 19 itens na referência', () => {
     expect(c.querySelector('[data-status="fora"]')).toHaveTextContent('Fora da meta')
     // leitura: o item acima pelo irmão não vira "nenhum item acima do P95" sem qualificação
     expect(c).toHaveTextContent(
-      'Nenhum item está acima do P95 do seu tipo, entre os tipos com referência de 20 ou mais itens entregues',
+      'Referência com amostra pequena: leia como indício. Entre os tipos com referência de 20 ou mais itens entregues, nenhum item está acima do P95 do seu tipo',
     )
+    expect(c).not.toHaveTextContent('Nenhum item está acima')
     const lista = within(c).getByTestId('o2-lista')
     expect(lista).toHaveTextContent('Acima do P95 do tipo')
-    expect(lista).toHaveTextContent('Amostra pequena: 1 item entregue do tipo')
+    // a linha diz só "(amostra pequena)"; o selo com o n aparece uma vez, no gráfico (UX A2)
+    expect(lista).toHaveTextContent('(amostra pequena)')
+    expect(lista).not.toHaveTextContent('Amostra pequena: 1 item entregue do tipo')
+    expect(within(grafico).getAllByTestId('selo-amostra-pequena')).toHaveLength(1)
+  })
+
+  it('A3: com itens acima do P95 e também item acima pelo irmão, a frase de contagem traz a qualificação', async () => {
+    const base = pequena(5, true, true)
+    const c = await abrir((r: never) => {
+      base(r)
+      const o = r as Obj
+      const outro = o.itens.find((i: Obj) => !i.situacaoAmostraPequena)
+      outro.situacao = 'acima-p95'
+      o.acimaP95 = 1
+    })
+    expect(c).toHaveTextContent(
+      'Referência com amostra pequena: leia como indício. 1 item está acima do P95 do seu tipo, entre os tipos com referência de 20 ou mais itens entregues (limite',
+    )
+  })
+
+  it('A4: a nota do O2 diz quantos itens entregues entraram, sem a letra n', () => {
+    const nota = NOTAS_OPERACIONAL.O2.comoSeCalcula
+    expect(nota).toContain('selo de amostra pequena e quantos itens entregues entraram')
+    expect(nota).not.toMatch(/\bo n\b/)
   })
 
   it('sem o valor, mantém só o aviso de amostra insuficiente', async () => {

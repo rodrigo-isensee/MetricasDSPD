@@ -208,7 +208,7 @@ describe('O2: idade do WIP', () => {
     })
     const el = await pronto('O2')
     expect(within(el).getByTestId('leitura-O2')).toHaveTextContent(
-      /^3 itens estão acima do P95 do seu tipo \(limite que 95 de cada 100 itens já entregues respeitaram\)\. O mais velho entre eles/,
+      /^Referência com amostra pequena: leia como indício\. 3 itens estão acima do P95 do seu tipo, entre os tipos com referência de 20 ou mais itens entregues \(limite que 95 de cada 100 itens já entregues respeitaram\)\. O mais velho entre eles/,
     )
   })
 

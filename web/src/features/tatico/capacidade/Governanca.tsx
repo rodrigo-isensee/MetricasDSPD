@@ -7,9 +7,10 @@ const horas = (segundos: number | null) => (segundos === null ? T.traco : fmtHor
 
 type Prova = NonNullable<NonNullable<InvestimentoCapacidade['governanca']>['provaReal']>
 
-/** Prova real (GV-F2): só comparação, fora de qualquer soma; a marca "menos de 100 h" é texto. Sem `provaReal`, nada aparece. */
+/** Prova real (GV-F2): só comparação, fora de qualquer soma; a marca "menos de X h" (X vem de limiteSegundos) é texto. Sem `provaReal` ou sem projetos, nada aparece. */
 function ProvaReal({ prova }: { prova: Prova }) {
   const P = T.prova
+  const limite = fmtHoras(prova.limiteSegundos, 0)
   return (
     <section className="flex flex-col gap-2" data-testid="prova-real" aria-label={P.rotulo}>
       <h3 className="text-sm font-semibold">{P.rotulo}</h3>
@@ -31,7 +32,7 @@ function ProvaReal({ prova }: { prova: Prova }) {
               </th>
               <td>{fmtHoras(p.segundosMes)}</td>
               <td>{fmtHoras(p.segundosAcumulados)}</td>
-              <td>{p.abaixoDoLimite ? P.abaixo : P.naoAbaixo}</td>
+              <td>{p.abaixoDoLimite ? P.abaixo(limite) : P.naoAbaixo(limite)}</td>
             </tr>
           ))}
         </tbody>
@@ -81,7 +82,9 @@ export function Governanca({ governanca }: { governanca: InvestimentoCapacidade[
                 </tr>
               </tbody>
             </table>
-            {governanca.provaReal && <ProvaReal prova={governanca.provaReal} />}
+            {governanca.provaReal && governanca.provaReal.projetos.length > 0 && (
+              <ProvaReal prova={governanca.provaReal} />
+            )}
             {governanca.semProjetoSegundos > 0 && (
               <p className="text-sm text-texto-2" data-testid="governanca-sem-projeto">
                 {T.semProjeto(fmtHoras(governanca.semProjetoSegundos))}

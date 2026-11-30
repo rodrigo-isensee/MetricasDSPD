@@ -70,18 +70,51 @@ describe('119 GV-F: Governança × finalidade (E1.257)', () => {
     expect(
       within(linhas[0]!).getByRole('rowheader', { name: 'Projeto Aurora' }),
     ).toBeInTheDocument()
-    expect(linhas[0]).toHaveTextContent('menos de 100 h')
+    expect(linhas[0]).toHaveTextContent('menos de 100 h acumuladas')
     expect(linhas[1]).toHaveTextContent('Projeto 1002')
+    expect(linhas[1]).toHaveTextContent('100 h acumuladas ou mais')
     expect(linhas[1]).not.toHaveTextContent('menos de 100 h')
     for (const l of screen.getAllByTestId('linha-governanca')) {
       expect(l).not.toHaveTextContent('menos de 100 h')
     }
   })
 
+  it('GV-F2 (A1): o limite da marca vem de limiteSegundos, não de um 100 h fixo', () => {
+    const g = gov()!
+    render(
+      <Governanca
+        governanca={{
+          ...g,
+          provaReal: {
+            limiteSegundos: 72000,
+            projetos: [
+              { cardId: '1', segundosMes: 3600, segundosAcumulados: 3600, abaixoDoLimite: true },
+              { cardId: '2', segundosMes: 3600, segundosAcumulados: 72000, abaixoDoLimite: false },
+            ],
+          },
+        }}
+      />,
+    )
+    const linhas = screen.getAllByTestId('linha-prova-real')
+    expect(linhas[0]).toHaveTextContent('menos de 20 h acumuladas')
+    expect(linhas[1]).toHaveTextContent('20 h acumuladas ou mais')
+    expect(screen.getByTestId('prova-real')).not.toHaveTextContent('100 h')
+  })
+
   it('GV-F2: sem provaReal, nenhuma prova aparece', () => {
     const { provaReal: _fora, ...semProva } = gov()!
     render(<Governanca governanca={semProva} />)
     expect(screen.queryByTestId('prova-real')).toBeNull()
+  })
+
+  it('GV-F2 (A2): com provaReal sem projetos, a seção da prova não aparece', () => {
+    const g = gov()!
+    render(
+      <Governanca governanca={{ ...g, provaReal: { limiteSegundos: 360000, projetos: [] } }} />,
+    )
+    expect(screen.queryByTestId('prova-real')).toBeNull()
+    expect(screen.queryByText('Prova, só comparação')).toBeNull()
+    expect(screen.getAllByRole('table')).toHaveLength(1)
   })
 
   it('sem governanca, o bloco mostra sem dado ainda e nenhuma tabela', () => {
