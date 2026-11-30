@@ -1,5 +1,10 @@
-import { ORIGENS_DEMANDA_CAMPO49 } from '@metricas-dspd/contratos'
+import {
+  O26_DATA_DADO_REAL,
+  O26_INICIO_HISTORICO_PASSAGENS,
+  ORIGENS_DEMANDA_CAMPO49,
+} from '@metricas-dspd/contratos'
 import { comForaDoRecorteEm, type TextoNota } from '@/components/ui'
+import { dataEmDiaMesAno } from '@/lib/fraseDoMotivo'
 
 const N_ORIGENS = ORIGENS_DEMANDA_CAMPO49.length
 
@@ -39,6 +44,20 @@ type Id =
   | 'S10'
   | 'S11'
   | 'S12'
+
+/**
+ * K-549 F3b: "Como ler" do O26, igual ao texto aprovado na F3a (docs/ux/121-k549-f3-texto.md). A demanda é o sujeito;
+ * as duas datas vêm das constantes do contrato, para não divergir do servidor.
+ */
+export const COMO_LER_O26 = [
+  'Mostra quantas vezes a responsabilidade por uma demanda mudou de mãos até ela ser entregue, contadas desde o compromisso. As demandas entregues ficam em faixas: 0, 1, 2, 3 e 4 ou mais passagens.',
+  'Há uma passagem quando o atendimento da demanda é trocado por outro. Acrescentar mais um registro de atendimento, sem retirar nenhum, não conta. Mudar de equipe ou de quadro também não conta. Uma troca de {A, B} para {C, D} conta uma vez.',
+  'A contagem é feita por coleta: a demanda é comparada a cada vez que os dados do BusinessMap são coletados, não a cada alteração. Por isso duas trocas entre duas coletas contam como uma, ou como nenhuma se a demanda voltar ao atendimento de antes. Uma troca feita antes da entrega, mas só vista numa coleta depois dela, não conta. O erro é sempre para menos.',
+  `O histórico de atendimento começa em ${dataEmDiaMesAno(O26_INICIO_HISTORICO_PASSAGENS)}. A demanda que foi comprometida antes dessa data não tem o começo coberto e aparece em "sem dado", nunca como "0 passagens". Esta métrica passa a mostrar dado real em ${dataEmDiaMesAno(O26_DATA_DADO_REAL)}, quando o histórico completa as 12 semanas da janela.`,
+  'A demanda sem dado fica fora das faixas, dos percentuais e do tempo de ciclo, e a tela a mostra como "sem dado", nunca como "0 passagens". Isso vale para a demanda comprometida antes do início do histórico, para a que não teve registro de atendimento em nenhuma versão registrada, para a que ainda não foi entregue e para a que não tem data de compromisso.',
+  'A contagem de cada faixa aparece sempre. O percentual de cada faixa só aparece com 20 ou mais entregas com dado no tipo, e o tempo de ciclo (P85) da faixa, com 20 ou mais entregas na faixa, na janela de 12 semanas. Abaixo disso, o painel diz que não há entregas suficientes.',
+  'Não mostra, não ordena nem filtra por nome, e não compara equipes. Serve para ver o quanto as demandas trocam de mãos, não para avaliar ninguém.',
+].join('\n\n')
 
 const SEM_ALVO = 'Sem meta numérica. Não vale como alvo de volume nem para comparar times.'
 
@@ -295,8 +314,7 @@ const NOTAS_COMPLEMENTARES_BASE: Record<Id, TextoNota> = {
     oQueE: 'Quantas vezes a demanda trocou de mãos até ser entregue.',
     comoSeCalcula:
       'Contamos quantas vezes a demanda troca de mãos até ser entregue. Conta quando ela sai de uma mão e passa a outra, ou quando todo o conjunto de mãos muda; acrescentar uma mão sem tirar nenhuma não conta. Agrupamos os itens em faixas: 0, 1, 2, 3 e 4 ou mais trocas, e mostramos, por tipo, a parte de entregas em cada faixa e o prazo seguro (P85) do tempo de ciclo da faixa. Com menos de 20 entregas na faixa, o percentual e o P85 aparecem com o aviso de amostra pequena e quantas entregas entraram. Entregas sem a contagem ficam à parte.',
-    comoLer:
-      'O cartão conta as trocas; não mostra por onde passaram. Não existe filtro nem abertura além do tipo. Leia junto com a eficiência de fluxo (O5) e o tempo de ciclo (O3).',
+    comoLer: COMO_LER_O26,
     meta: 'Sem meta numérica.',
     cuidados: 'Mede o caminho da demanda; não serve para avaliar ninguém nem time.',
   },

@@ -755,9 +755,48 @@ describe('O26 Passagens de mão', () => {
       <CartaoO26 filtros={FILTROS_FLUXO} />,
       new FonteFixa({ O26: dto(5) }),
     )
-    expect(within(el).getByTestId('o26-sem-dado')).toHaveTextContent(
-      '5 entregas sem a contagem de passagens ficam à parte',
+    expect(within(el).getByTestId('o26-sem-dado')).toHaveTextContent('Demandas sem dado: 5')
+  })
+
+  it('todas as demandas sem dado: estado vazio do card com o texto da F3a, sem faixas', async () => {
+    const vazio = dto(5)
+    vazio.porTipo[0]!.entregas = 0
+    const el = await abrir(
+      'O26',
+      <CartaoO26 filtros={FILTROS_FLUXO} />,
+      new FonteFixa({ O26: vazio }),
     )
+    const estado = within(el).getByRole('status', {
+      name: 'Sem dado: nenhuma demanda entregue na janela tem histórico de atendimento que cubra o compromisso.',
+    })
+    expect(estado).toHaveTextContent(
+      'Sem dado para mostrar: nenhuma demanda entregue na janela tem histórico de atendimento que cubra o compromisso até a entrega. As demandas sem dado não são contadas como 0 passagens.',
+    )
+    expect(within(el).queryByTestId('tabela-O26')).toBeNull()
+    expect(within(el).queryByTestId('o26-sem-dado')).toBeNull()
+  })
+
+  it('o Como ler fala por coleta, com as datas do contrato e a demanda como sujeito', async () => {
+    const u = userEvent.setup()
+    const el = await abrir(
+      'O26',
+      <CartaoO26 filtros={FILTROS_FLUXO} />,
+      new FonteFixa({ O26: dto() }),
+    )
+    await u.click(within(el).getByRole('button', { name: 'Como ler e como é calculado' }))
+    const texto = el.textContent
+    expect(texto).toContain(
+      'A contagem é feita por coleta: a demanda é comparada a cada vez que os dados do BusinessMap são coletados, não a cada alteração.',
+    )
+    expect(texto).toContain('O histórico de atendimento começa em 09/11/2026.')
+    expect(texto).toContain(
+      'Esta métrica passa a mostrar dado real em 01/02/2027, quando o histórico completa as 12 semanas da janela.',
+    )
+    expect(texto).toContain(
+      'A demanda sem dado fica fora das faixas, dos percentuais e do tempo de ciclo',
+    )
+    expect(texto).toContain('Não mostra, não ordena nem filtra por nome, e não compara equipes.')
+    expect(texto).not.toMatch(/respons[aá]ve(l|is)|pessoa|\bquem\b|\bdono\b/i)
   })
 
   it('nenhum controle de filtro ou abertura por pessoa', async () => {
