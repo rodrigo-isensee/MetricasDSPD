@@ -77,6 +77,17 @@ export interface ResultadoPlacar {
   linhas: LinhaPlacar[]
 }
 
+/** Variação pequena (estável): em pct, abaixo de 1 p.p.; nos demais, abaixo de 5% da base com mínimo de 0,5. A regra do Placar, usada também pelos Cruzamentos (CRZ-1). */
+export function variacaoPequena(
+  i: { atual: number; base: number; unidade: UnidadeIndicador },
+  par: ParametrosPlacar = PARAMETROS_PLACAR_V1,
+): boolean {
+  const d = Math.abs(i.atual - i.base)
+  return i.unidade === 'pct'
+    ? d < par.limiarPontosPercentuais
+    : d < Math.max(par.limiarRelativo * Math.abs(i.base), par.limiarMinimoAbsoluto)
+}
+
 /** Situação de um indicador contra a base: estável abaixo do limiar da versão; melhor ou pior pela direção. */
 export function situacaoDoIndicador(
   i: Pick<IndicadorEntrada, 'atual' | 'base' | 'direcao' | 'unidade'>,
@@ -85,12 +96,8 @@ export function situacaoDoIndicador(
   if (i.atual === null || i.base === null || !Number.isFinite(i.base) || !Number.isFinite(i.atual))
     return 'sem-base'
   const d = i.atual - i.base
-  const pequena =
-    i.unidade === 'pct'
-      ? Math.abs(d) < par.limiarPontosPercentuais
-      : Math.abs(d) < Math.max(par.limiarRelativo * Math.abs(i.base), par.limiarMinimoAbsoluto)
   if (i.direcao === 'contexto') return 'contexto'
-  if (pequena) return 'estavel'
+  if (variacaoPequena({ atual: i.atual, base: i.base, unidade: i.unidade }, par)) return 'estavel'
   const bom = i.direcao === 'maior-melhor' ? d > 0 : d < 0
   return bom ? 'melhor' : 'pior'
 }

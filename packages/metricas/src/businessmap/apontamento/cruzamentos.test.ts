@@ -267,19 +267,58 @@ describe('calcularCruzamentos (L5c e BK3)', () => {
       base,
     })
 
-    it('base 0 nos cruzamentos de variação relativa dá sem-base, nunca presente (C1, C2, C3)', () => {
-      const casos = [
-        ['sustentacao-incidentes-alta', 'sustentacao', ind(10, 0)],
-        ['sustentacao-incidentes-estaveis', 'sustentacao', ind(0, 0)],
-        ['saude-incidentes-queda', 'saude-tecnologica', ind(0, 0)],
-        ['saude-incidentes-queda', 'saude-tecnologica', ind(10, 0)],
-      ] as const
-      for (const [id, categoria, indicador] of casos) {
-        const r = calcularCruzamentos(
-          entrada({ horas: { [categoria]: 2 }, indicadores: { [id]: indicador } }),
+    it('base 0 não dá sem-base: a regra do Placar usa o mínimo de 0,5 (CRZ-1)', () => {
+      const alta = (id: IdCruzamento, categoria: string, i: ReturnType<typeof ind>) =>
+        estado(
+          calcularCruzamentos(entrada({ horas: { [categoria]: 2 }, indicadores: { [id]: i } })),
+          id,
         )
-        expect(estado(r, id)).toBe('sem-base')
-      }
+      expect(alta('sustentacao-incidentes-alta', 'sustentacao', ind(10, 0))).toBe('presente')
+      expect(alta('sustentacao-incidentes-alta', 'sustentacao', ind(0.4, 0))).toBe('nao-observado')
+      expect(alta('sustentacao-incidentes-estaveis', 'sustentacao', ind(0.4, 0))).toBe('presente')
+      expect(alta('sustentacao-incidentes-estaveis', 'sustentacao', ind(0, 0))).toBe('presente')
+      expect(alta('saude-incidentes-queda', 'saude-tecnologica', ind(0, 0))).toBe('nao-observado')
+    })
+
+    it('CRZ-1: 10,4 contra 10 em número é estável (0,4 < 0,5) e não sobe; 4% não passa de 5%', () => {
+      const r = (atual: number, id: IdCruzamento) =>
+        estado(
+          calcularCruzamentos(
+            entrada({ horas: { sustentacao: 2 }, indicadores: { [id]: ind(atual, 10) } }),
+          ),
+          id,
+        )
+      expect(r(10.4, 'sustentacao-incidentes-alta')).toBe('nao-observado')
+      expect(r(10.4, 'sustentacao-incidentes-estaveis')).toBe('presente')
+      expect(r(10.5, 'sustentacao-incidentes-alta')).toBe('presente')
+    })
+
+    it('CRZ-1: C4 em pct com +0,5 p.p. é estável e conta como sem melhora; +1,5 p.p. melhora', () => {
+      const c4 = (atual: number) =>
+        estado(
+          calcularCruzamentos(
+            entrada({
+              horas: { capacitacao: 5 },
+              indicadores: {
+                'capacitacao-sem-evolucao': { id: 'x', atual, base: 50, unidade: 'pct' },
+              },
+            }),
+          ),
+          'capacitacao-sem-evolucao',
+        )
+      expect(c4(50.5)).toBe('presente')
+      expect(c4(51.5)).toBe('nao-observado')
+      expect(c4(40)).toBe('presente')
+    })
+
+    it('CRZ-1: amostra pequena segue amostra-pequena (G7)', () => {
+      const r = calcularCruzamentos(
+        entrada({
+          horas: { sustentacao: 2 },
+          indicadores: { 'sustentacao-incidentes-alta': { ...ind(0.4, 0), n: 5 } },
+        }),
+      )
+      expect(estado(r, 'sustentacao-incidentes-alta')).toBe('amostra-pequena')
     })
 
     it('base 0 não vale como sem-base nos testes de alta sem melhora (C4, C5): comparam valores, não variação', () => {
@@ -312,7 +351,7 @@ describe('calcularCruzamentos (L5c e BK3)', () => {
       }
     })
 
-    it('base nula, isolada (atual presente), dá sem-base também em C4 e C5, que não passam pela guarda de base 0', () => {
+    it('base nula, isolada (atual presente), dá sem-base também em C4 e C5', () => {
       const r = calcularCruzamentos(
         entrada({
           horas: { capacitacao: 2, administrativo: 2 },

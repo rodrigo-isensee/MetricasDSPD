@@ -4,7 +4,7 @@
  * já calculados por quem chama): não importa `acelerato` nem recalcula nada. O bloco de cada indicador (BusinessMap ou
  * Acelerato) é rótulo de origem, nunca soma as fontes.
  *
- * Limiares da versão P12 (`ParametrosPlacar`): 0,5 p.p. nas horas e 5% no indicador. Nenhum dado de pessoa.
+ * Limiares da versão P12 (`ParametrosPlacar`): 0,5 p.p. nas horas; no indicador, a regra do Placar (`variacaoPequena`: 5% com mínimo de 0,5; 1 p.p. em `pct`). Nenhum dado de pessoa.
  *
  * Estados, nesta ordem de precedência:
  * - `sem-dado`: C1 e C2 com `sustentacao` entre as linhas sem horas (o lado das horas não tem fonte), ou o indicador que o
@@ -15,6 +15,7 @@
  */
 import { PARAMETROS_PLACAR_V1, type ParametrosPlacar } from '../../core/criterios'
 import { amostraPequena } from '../../core/estatistica'
+import { variacaoPequena, type UnidadeIndicador } from './placar'
 
 /** Ids fixos, na ordem de exibição (o mesmo conjunto de `IDS_CRUZAMENTO` do contrato). */
 export const IDS_CRUZAMENTOS = [
@@ -43,6 +44,8 @@ export interface IndicadorDoCruzamento {
   n?: number
   /** Só para C4 e C5 ("sem evolução", "sem melhora"): `maior-melhor` (padrão) ou `menor-melhor`. */
   direcao?: 'maior-melhor' | 'menor-melhor'
+  /** Unidade do indicador, para a regra do Placar (`pct` compara em p.p.); ausente = `numero`. */
+  unidade?: UnidadeIndicador
 }
 
 export interface EntradaCruzamentos {
@@ -128,21 +131,22 @@ function estadoDe(
   const i = ind as IndicadorDoCruzamento
   if (i.atual === null || i.base === null || !Number.isFinite(i.atual) || !Number.isFinite(i.base))
     return com('sem-base')
-  if (def.teste !== 'alta-sem-melhora' && i.base === 0) return com('sem-base') // variação relativa sem base
   if (i.n !== undefined && amostraPequena(i.n)) return com('amostra-pequena')
 
+  const pequena = variacaoPequena(
+    { atual: i.atual, base: i.base, unidade: i.unidade ?? 'numero' },
+    par,
+  )
   if (def.teste === 'alta-sem-melhora') {
-    const semMelhora = i.direcao === 'menor-melhor' ? i.atual >= i.base : i.atual <= i.base
-    return com(horasAltas && semMelhora ? 'presente' : 'nao-observado')
+    const piorou = i.direcao === 'menor-melhor' ? i.atual > i.base : i.atual < i.base
+    return com(horasAltas && (pequena || piorou) ? 'presente' : 'nao-observado')
   }
-  const rel = (i.atual - i.base) / Math.abs(i.base)
-  const lim = par.limiarRelativo
   const indicadorOk =
     def.teste === 'alta-e-sobe'
-      ? rel >= lim
+      ? !pequena && i.atual > i.base
       : def.teste === 'alta-e-estavel'
-        ? Math.abs(rel) < lim
-        : rel <= -lim
+        ? pequena
+        : !pequena && i.atual < i.base
   return com(horasAltas && indicadorOk ? 'presente' : 'nao-observado')
 }
 
