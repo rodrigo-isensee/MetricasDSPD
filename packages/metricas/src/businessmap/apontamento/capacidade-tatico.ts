@@ -64,6 +64,8 @@ export interface TotaisCapacidade {
   extras: number
   ausencia: number
   disponivel: number
+  /** Fórmula da aba (O2): disponível + extras. */
+  trabalhadas: number
   /** disponível sobre nominal, em %; `null` com nominal 0. */
   disponibilidadePct: number | null
   indisponibilidadePct: number | null
@@ -109,6 +111,7 @@ const totais = (s: Somas): TotaisCapacidade => {
   return {
     ...s,
     disponivel,
+    trabalhadas: disponivel + s.extras,
     disponibilidadePct: pct(disponivel, s.nominal),
     indisponibilidadePct: pct(s.ausencia, s.nominal),
     coberturaPct: pct(s.apontadasParaCobertura, s.nominal),

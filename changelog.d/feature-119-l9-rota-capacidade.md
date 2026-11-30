@@ -1,0 +1,11 @@
+### Adicionado
+
+- Rota `GET /api/v1/tatico/capacidade` (aba Capacidade do Tático, pedido 119, L9, E1.103): `equipe` opcional (ausente ou `todas` = total do departamento, G3), no máximo uma, e período de até 366 dias, resposta no contrato `capacidade` v1 (volta única L8v: percentuais por pessoa, `recorte`, `trabalhadas`, `apontadasForaDaVigencia`, teto de 8 h 48 e `escopo` do Acelerato), `Cache-Control: no-store`, sem log de consulta nem de corpo, 421 para `Host` e `Origin` fora da lista. Só existe com `PG_CAPACIDADE_URL` (papel `dspd_api_capacidade`, ADR 0020 revisão 12, R12-2). O nome da pessoa segue o mesmo `APONTAMENTO_NOMES` e a mesma conferência da rede interna da aba Apontamento; desligado, a consulta nem seleciona o nome e sai `Pessoa n` pela posição na ordem de `pessoa_ref`. Entra em `docs/api/openapi.json`.
+- `COLUNAS_API_CAPACIDADE` em `gerarGrants`: o papel `dspd_api_capacidade` lê só colunas listadas, sem acesso ao schema do Acelerato. O papel fica fora de `PAPEIS` até o DevOps criá-lo em cada ambiente (a migração não falha por ele): `aplicarGrants` só o concede onde ele existe.
+- `@metricas-dspd/metricas/businessmap` passa a exportar `calcularInvestimento`, `calcularPlacar`, `calcularIndicadoresCategoria`, `calcularCapacidadeTatico` e `indicadoresParaPlacar` (e seus tipos); o tempo de ciclo do Placar é só a mediana (`ciclo-mediana`, em dias, G6), sem P85. A capacidade ganha `trabalhadas` (disponível + extras) e as unidades `reais`, `dias` e `horas` entram no indicador do Placar, dentro do grupo 0.28.0.
+- Tabela por pessoa pela decisão H: toda pessoa da lista do RH com vigência no período e ligada à equipe aparece, mesmo sem hora (zero).
+
+### Alterado
+
+- As funções de `Host`, `Origin` e rede interna da aba e o tratamento de erro sem eco saem de `modulos/apontamento/` para `plataforma/` (`aba-hosts`, `aba-rede`, `aba-erros`), sem mudar comportamento: a aba Capacidade as reaproveita (R12-3).
+- Pacotes @metricas-dspd/contratos, @metricas-dspd/metricas e @metricas-dspd/mock sobem para 0.36.0, os três na mesma versão (ADR 0034): o contrato publicado (`docs/api/openapi.json`) mudou desde a 0.35.0 publicada, pela rota de capacidade da L9 (pedido 119, L9, E1.285).

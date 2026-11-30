@@ -29,7 +29,13 @@ export const ROTA_DA_ABA_APONTAMENTO = '/api/apontamento'
 export const ROTA_DA_REGULARIDADE = '/api/apontamento/regularidade'
 
 /**
- * Rotas do perímetro `dspd_api_apontamento` em que pessoa pode aparecer no contrato: conjunto fechado, comparado por
+ * Rota da aba Capacidade do Tático (pedido 119, L9; exceção 2, ADR 0020 R12): perímetro do papel `dspd_api_capacidade`. O NOME da pessoa aparece só no campo `nome` de
+ * `businessmap.capacidade.pessoas[]`, sem chave de pessoa nem id de origem (R12-4); nenhuma outra rota do papel `dspd_api` leva pessoa.
+ */
+export const ROTA_DA_CAPACIDADE = '/api/v1/tatico/capacidade'
+
+/**
+ * Rotas dos perímetros `dspd_api_apontamento` e `dspd_api_capacidade` em que pessoa pode aparecer no contrato: conjunto fechado, comparado por
  * igualdade exata (sem prefixo, sem regex, sem normalizar caixa). Vive no código do teste, nunca na fixture: quem edita a
  * fixture não cria rota com pessoa. Base: exceção 37c do dono, ADR 0020 R10-3 e aceite 7074394d6/b927833bd. A guarda olha a
  * forma do contrato; que o nome real só saia com APONTAMENTO_NOMES=1 é trava dos testes de execução
@@ -38,6 +44,7 @@ export const ROTA_DA_REGULARIDADE = '/api/apontamento/regularidade'
 export const ROTAS_COM_PESSOA: ReadonlySet<string> = new Set([
   ROTA_DA_ABA_APONTAMENTO,
   ROTA_DA_REGULARIDADE,
+  ROTA_DA_CAPACIDADE,
 ])
 
 export interface ListaRevisada {

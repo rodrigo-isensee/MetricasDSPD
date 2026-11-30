@@ -15,8 +15,8 @@ cd "$(dirname "$0")/.." || exit 1
 # Valores fixos de desenvolvimento, só para o Postgres descartável, sem relação com credencial real. Atribuição direta (não
 # :=): nada que venha do ambiente ou de arquivo troca estes valores.
 DSPD_PWD_MIGRADOR=migrador_dev; DSPD_PWD_COLETOR=coletor_dev; DSPD_PWD_API=api_dev; DSPD_PWD_REF=ref_dev
-DSPD_PWD_WEBHOOK=webhook_dev; DSPD_PWD_AUTOMACAO=automacao_dev; DSPD_PWD_PESQUISA=pesquisa_dev; DSPD_PWD_APONTAMENTO=apontamento_dev
-export DSPD_PWD_MIGRADOR DSPD_PWD_COLETOR DSPD_PWD_API DSPD_PWD_REF DSPD_PWD_WEBHOOK DSPD_PWD_AUTOMACAO DSPD_PWD_PESQUISA DSPD_PWD_APONTAMENTO
+DSPD_PWD_WEBHOOK=webhook_dev; DSPD_PWD_AUTOMACAO=automacao_dev; DSPD_PWD_PESQUISA=pesquisa_dev; DSPD_PWD_APONTAMENTO=apontamento_dev; DSPD_PWD_CAPACIDADE=capacidade_dev
+export DSPD_PWD_MIGRADOR DSPD_PWD_COLETOR DSPD_PWD_API DSPD_PWD_REF DSPD_PWD_WEBHOOK DSPD_PWD_AUTOMACAO DSPD_PWD_PESQUISA DSPD_PWD_APONTAMENTO DSPD_PWD_CAPACIDADE
 
 # Compose sem .env: --env-file /dev/null troca o .env da pasta por um arquivo vazio (as variáveis vêm deste ambiente).
 dc() { docker compose --env-file /dev/null "$@"; }

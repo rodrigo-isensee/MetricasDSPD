@@ -191,6 +191,8 @@ Uso local (sob demanda, nunca em rotina; respeite o teto de recursos): `cp .env.
 
 Volume local de homologação criado antes da migração 0013 (papel `dspd_pesquisa`): o `db:migrate` falha com "Papéis ausentes". Defina `DSPD_PWD_PESQUISA` (forte, obrigatória) no `.env.homolog` e rode `docker/postgres/reparar-papeis.sh` como administrador, ou recrie o volume (`homolog:derrubar -- --volume`). Passo descrito em [`carga-da-pesquisa-de-percepcao.md`](carga-da-pesquisa-de-percepcao.md).
 
+Papel dspd_api_capacidade (aba Capacidade do Tático, pedido 119, L9, E1.267): a senha do papel é FIXA e não secreta (`capacidade_homolog`, declarada no compose; nada a definir no `.env.homolog`) e o deploy a acerta sozinho, sem comando à mão. O serviço `papeis` do `docker-compose.homolog.yml` roda `docker/postgres/reparar-papeis.sh` antes da migração (`migrate` depende dele): cria os papéis que faltarem e, com `DSPD_AMBIENTE=homologacao` (variável definida só nesse serviço), faz `ALTER ROLE dspd_api_capacidade LOGIN PASSWORD` com a senha fixa, valendo também para volume que já existe (o init só roda em volume vazio). Idempotente; fora da homologação (dev, produção) o script não troca senha de papel existente. Volume criado antes da migração 0013 (papel `dspd_pesquisa`) também é reparado pelo mesmo passo, sem recriar o volume.
+
 Observações do desenho (alvo do pipeline novo):
 
 - Documentação pura (só `docs/` e `.md` da raiz) roda só `docs:check` no portão (H-2); a noturna classifica pelo diff contra a `main`.

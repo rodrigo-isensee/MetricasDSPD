@@ -1,7 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import { runner } from 'node-pg-migrate';
 import pg from 'pg';
-import { gerarGrants, PAPEIS, type Catalogo } from './grants.js';
+import { gerarGrants, PAPEIS, PAPEL_CAPACIDADE, type Catalogo } from './grants.js';
 import { montarEsquemas, type Esquemas } from './esquemas.js';
 import type { Consultavel } from './pool.js';
 
@@ -56,7 +56,9 @@ export async function aplicarGrants(cliente: Consultavel, S: Esquemas): Promise<
   // Depois de um `down` completo os schemas não existem mais: não há o que conceder.
   const existe = await cliente.query<{ ok: boolean }>('SELECT to_regnamespace($1) IS NOT NULL AS ok', [S.bm]);
   if (!existe.rows[0]!.ok) return 0;
-  const stmts = gerarGrants(S, await lerCatalogo(cliente, S));
+  // Pedido 119 (L9): o papel da aba Capacidade é opcional até o DevOps criá-lo em cada ambiente; só recebe GRANT onde existe (ver `PAPEL_CAPACIDADE`).
+  const papel = await cliente.query<{ ok: boolean }>('SELECT to_regrole($1) IS NOT NULL AS ok', [PAPEL_CAPACIDADE]);
+  const stmts = gerarGrants(S, await lerCatalogo(cliente, S), { papelCapacidade: papel.rows[0]?.ok === true });
   await cliente.query('BEGIN');
   try {
     for (const s of stmts) await cliente.query(s);

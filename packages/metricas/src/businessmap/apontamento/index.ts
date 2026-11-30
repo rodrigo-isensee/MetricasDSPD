@@ -218,6 +218,7 @@ export {
   type IndicadoresCategoria,
   type IndicadoresDaCategoria,
 } from './indicadores-categoria'
+export { indicadoresParaPlacar, itensEntregues } from './indicadores-placar'
 export {
   calcularCusto,
   type CustoAdministrativo,

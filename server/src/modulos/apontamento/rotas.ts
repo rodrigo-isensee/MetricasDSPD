@@ -1,8 +1,8 @@
 import { consultaApontamentoSchema, consultaRegularidadeSchema, respostaApontamentoSchema, respostaRegularidadeSchema } from '@metricas-dspd/contratos';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import type { ZodTypeProvider } from 'fastify-type-provider-zod';
-import { hasZodFastifySchemaValidationErrors } from 'fastify-type-provider-zod';
-import { AppError, erroSchema, tratarErro } from '../../plataforma/erros.js';
+import { tratarErroDaAba, serializadorDaAba } from '../../plataforma/aba-erros.js';
+import { AppError, erroSchema } from '../../plataforma/erros.js';
 import { esquemasDoAmbiente, type Esquemas } from '../../plataforma/db/esquemas.js';
 import type { Consultavel } from '../../plataforma/db/pool.js';
 import { nomesAceitos, origemPermitida } from './hosts.js';
@@ -39,20 +39,7 @@ const consultaDaRota = consultaApontamentoSchema.superRefine((c, ctx) => {
   }
 });
 
-/** 400 só com caminho e código do problema: nunca `message` do schema nem o valor recebido (B-4, CA-AP-6). */
-function tratarErroDaAba(erro: Error, req: FastifyRequest, resposta: FastifyReply): FastifyReply {
-  if (hasZodFastifySchemaValidationErrors(erro)) {
-    const details = erro.validation.map((v) => ({ path: v.instancePath.split('/').filter(Boolean).join('.'), code: v.keyword }));
-    return resposta.status(400).send({ error: { code: 'VALIDATION_ERROR', message: 'Parâmetros inválidos.', details } });
-  }
-  return tratarErro(erro as never, req, resposta);
-}
-
-/**
- * Registro de requisição da aba: só `MÉTODO /caminho`, sem a consulta (que traz filtro de pessoa) e sem o `Host` recebido, para nenhum valor enviado
- * (nem o inválido) ir ao log (CA-AP-3, CA-AP-6). O serializador padrão do Fastify loga `url` inteira e `host`.
- */
-export const serializadorDaAba = { req: (req: { method?: string; url?: string }): string => `${req.method ?? '?'} ${(req.url ?? '').split('?')[0]!}` };
+export { serializadorDaAba };
 
 export async function rotasApontamento(app: FastifyInstance, deps: DepsApontamento): Promise<void> {
   const aceitos = nomesAceitos(deps.redeLocal, deps.hosts);

@@ -2310,6 +2310,40 @@ GRANT SELECT (versao_id, vigente_desde, dominio, descricao) ON dspd_core.ref_ver
 
 GRANT SELECT (versao_id, metrica_id) ON dspd_core.ref_versao_criterio_metrica TO dspd_api_apontamento;
 
+REVOKE ALL ON SCHEMA dspd_bm FROM dspd_api_capacidade;
+
+REVOKE ALL ON ALL TABLES IN SCHEMA dspd_bm FROM dspd_api_capacidade;
+
+REVOKE ALL ON SCHEMA dspd_ac FROM dspd_api_capacidade;
+
+REVOKE ALL ON ALL TABLES IN SCHEMA dspd_ac FROM dspd_api_capacidade;
+
+REVOKE ALL ON SCHEMA dspd_core FROM dspd_api_capacidade;
+
+REVOKE ALL ON ALL TABLES IN SCHEMA dspd_core FROM dspd_api_capacidade;
+
+GRANT USAGE ON SCHEMA dspd_bm, dspd_core TO dspd_api_capacidade;
+
+GRANT SELECT (card_id, parent_card_id, subtask_id, data_apontamento, segundos, pessoa_ref, type_id, excluido_em) ON dspd_bm.fato_apontamento TO dspd_api_capacidade;
+
+GRANT SELECT (card_id, tipo, equipe, objetivo_estrategico) ON dspd_bm.dim_card TO dspd_api_capacidade;
+
+GRANT SELECT (pessoa_ref, responsavel_nome) ON dspd_bm.dim_responsavel TO dspd_api_capacidade;
+
+GRANT SELECT (pessoa_ref, vigente_de, vigente_ate) ON dspd_bm.ref_pessoa_setor TO dspd_api_capacidade;
+
+GRANT SELECT (tipo_id, categoria, vigente_ate) ON dspd_bm.ref_tipo_card TO dspd_api_capacidade;
+
+GRANT SELECT (regra_id, ordem, tipo_regra, valor, categoria, vigente_ate) ON dspd_bm.ref_capacidade_categoria TO dspd_api_capacidade;
+
+GRANT SELECT (coleta_id, tarefa, status, iniciado_em, finalizado_em, parametros) ON dspd_bm.ctl_coleta TO dspd_api_capacidade;
+
+GRANT SELECT (calendario_id, offset_minutos) ON dspd_core.ref_calendario TO dspd_api_capacidade;
+
+GRANT SELECT (dominio, classe, calendario_id, vigente_ate) ON dspd_core.ref_calendario_aplicacao TO dspd_api_capacidade;
+
+GRANT SELECT (calendario_id, data) ON dspd_core.ref_feriado TO dspd_api_capacidade;
+
 GRANT INSERT ON dspd_bm.stg_webhook_evento TO dspd_webhook;
 
 GRANT SELECT (webhook_sk, payload_sha256) ON dspd_bm.stg_webhook_evento TO dspd_webhook;
