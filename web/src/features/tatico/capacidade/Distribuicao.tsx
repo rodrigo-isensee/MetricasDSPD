@@ -7,7 +7,12 @@ import { Secao } from '@/components/ui'
 import { BarraCelula } from '@/components/ui/BarraCelula'
 import { fmtNumero, fmtPct } from '@/lib/formatar'
 import { fmtHoras } from '@/features/apontamento/formatar'
-import { DISTRIBUICAO as T, ROTULO_CATEGORIA, SEM_HORAS_SUSTENTACAO } from './textos'
+import {
+  DISTRIBUICAO as T,
+  LEGENDA_ADMINISTRATIVO,
+  ROTULO_CATEGORIA,
+  SEM_HORAS_SUSTENTACAO,
+} from './textos'
 
 type Categoria = InvestimentoCapacidade['categorias'][number]
 
@@ -66,6 +71,11 @@ export function Distribuicao({ investimento }: { investimento: InvestimentoCapac
     <tr key={c.categoria} data-testid="linha-categoria">
       <th scope="row" className="text-left font-normal">
         {rotulo(c)}
+        {c.categoria === 'administrativo' && (
+          <span className="block text-xs text-texto-2" data-testid="legenda-administrativo">
+            {LEGENDA_ADMINISTRATIVO}
+          </span>
+        )}
         {c.amostraPequena && (
           <span className="block text-xs text-alerta">{T.amostra(c.apontamentos)}</span>
         )}
