@@ -1,9 +1,16 @@
 import { render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { gerarCapacidadeMock } from '@metricas-dspd/mock'
 import { Distribuicao } from './Distribuicao'
 import { Transversais } from './Transversais'
-import { COMO_LER, LEGENDA_ADMINISTRATIVO, TIPOS_ADMINISTRATIVO } from './textos'
+import {
+  COMO_LER,
+  COR_CATEGORIA,
+  LEGENDA_ADMINISTRATIVO,
+  ROTULO_CATEGORIA,
+  TIPOS_ADMINISTRATIVO,
+} from './textos'
 
 // Lista fechada de capacidade-categorias.json (develop do back, versão 2026-11-29-v3): regras com categoria administrativo.
 const TIPOS_DA_BK1B = ['Gestão', 'Status report', 'Sprint']
@@ -13,28 +20,118 @@ const inv = dto.businessmap.investimento
 const totais = dto.businessmap.capacidade.total
 
 describe('Distribuicao (F2c)', () => {
-  it('tabela equivalente tem uma linha por categoria com os números do DTO e Não classificado por último', () => {
+  const verComoTabela = () =>
+    userEvent.click(screen.getByRole('button', { name: 'Ver como tabela' }))
+
+  it('abre no visual (barra de 22 px, uma linha por categoria com trilho de 9 px), sem a tabela', () => {
     render(<Distribuicao investimento={inv} />)
+    expect(
+      screen.getByRole('heading', { name: 'Distribuição nas 9 categorias de investimento' }),
+    ).toBeInTheDocument()
+    const faixas = screen.getAllByTestId('faixa-categoria')
+    expect(faixas).toHaveLength(inv.categorias.length)
+    expect(screen.getAllByTestId('linha-barra')).toHaveLength(inv.categorias.length)
+    expect(screen.getByRole('img', { name: /distribuição proporcional/i })).toHaveClass('h-[22px]')
+    expect(document.querySelector('.h-\\[9px\\]')).not.toBeNull()
+    expect(screen.queryByRole('table')).toBeNull()
+    expect(screen.getByRole('button', { name: 'Ver como tabela' })).toBeInTheDocument()
+  })
+
+  it('paleta única: faixa e trilho usam COR_CATEGORIA, a mesma do Placar', () => {
+    render(<Distribuicao investimento={inv} />)
+    const ordem = inv.categorias.map((c) => c.categoria)
+    const cores = screen.getAllByTestId('faixa-categoria').map((f) => f.style.background)
+    const esperadas = [
+      ...ordem.filter((id) => id !== 'nao-classificado' && id !== 'sustentacao'),
+      ...ordem.filter((id) => id === 'nao-classificado'),
+    ].map((id) => COR_CATEGORIA[id])
+    const hexParaRgb = (h: string) =>
+      `rgb(${[1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)).join(', ')})`
+    expect(cores).toEqual(esperadas.map(hexParaRgb))
+    // Os 10 hex do protótipo, na ordem dos nomes (Evolução ... Não classificado).
+    expect(Object.values(COR_CATEGORIA)).toEqual([
+      '#212492',
+      '#127a70',
+      '#6a4c93',
+      '#8c564b',
+      '#c0392b',
+      '#2b8cc4',
+      '#4f7a16',
+      '#b7791f',
+      '#6b7280',
+      '#c8ccd2',
+    ])
+    const trilhos = screen.getAllByTestId('trilho-preenchimento').map((f) => f.style.background)
+    const ordemLinhas = [
+      ...ordem.filter((id) => id !== 'nao-classificado' && id !== 'sustentacao'),
+      ...ordem.filter((id) => id === 'nao-classificado'),
+    ]
+    expect(trilhos).toEqual(ordemLinhas.map((id) => hexParaRgb(COR_CATEGORIA[id])))
+  })
+
+  it('cada linha traz "x h · seta p.p. vs. base" com a seta do sinal', () => {
+    const alterado = {
+      ...inv,
+      categorias: inv.categorias.map((c, i) => ({
+        ...c,
+        variacaoPp: i === 0 ? 1.5 : i === 1 ? -2 : i === 2 ? 0.3 : i === 3 ? -0.4 : 0,
+      })),
+    }
+    render(<Distribuicao investimento={alterado} />)
+    const linhas = screen.getAllByTestId('linha-barra')
+    const por = (id: string) =>
+      linhas.find((l) =>
+        l.textContent.includes(ROTULO_CATEGORIA[id as keyof typeof ROTULO_CATEGORIA]),
+      )!
+    expect(por(alterado.categorias[0]!.categoria)).toHaveTextContent(
+      /\d+,\d h · ▲ \+1,5 p\.p\. vs\. base/,
+    )
+    expect(por(alterado.categorias[1]!.categoria)).toHaveTextContent(/h · ▼ -2 p\.p\. vs\. base/)
+    expect(por(alterado.categorias[2]!.categoria)).toHaveTextContent(/h · ═ 0,3 p\.p\. vs\. base/)
+    expect(por(alterado.categorias[3]!.categoria)).toHaveTextContent(/h · ═ -0,4 p\.p\. vs\. base/)
+    expect(por(alterado.categorias[4]!.categoria)).toHaveTextContent(/h · ═ 0 p\.p\. vs\. base/)
+  })
+
+  it('trilho na escala do protótipo (50% enche) e nota da Sustentação na 5ª posição', () => {
+    const alterado = {
+      ...inv,
+      categorias: inv.categorias.map((c, i) =>
+        i === 0 ? { ...c, pct: 20 } : i === 1 ? { ...c, pct: 60 } : c,
+      ),
+    }
+    render(<Distribuicao investimento={alterado} />)
+    const trilhos = screen.getAllByTestId('trilho-preenchimento')
+    expect(trilhos[0]!.style.width).toBe('40%')
+    expect(trilhos[1]!.style.width).toBe('100%')
+    const itens = [...screen.getByTestId('nota-sem-horas').parentElement!.children]
+    expect(itens.indexOf(screen.getByTestId('nota-sem-horas'))).toBe(4)
+  })
+
+  it('tabela equivalente fica recolhida e, em Ver como tabela, tem uma linha por categoria com Não classificado por último', async () => {
+    render(<Distribuicao investimento={inv} />)
+    await verComoTabela()
     const linhas = screen.getAllByTestId('linha-categoria')
     expect(linhas).toHaveLength(inv.categorias.length)
-    expect(screen.getAllByTestId('faixa-categoria')).toHaveLength(inv.categorias.length)
+    expect(screen.queryAllByTestId('faixa-categoria')).toHaveLength(0)
     expect(within(linhas[linhas.length - 1]!).getByRole('rowheader')).toHaveTextContent(
       'Não classificado',
     )
     expect(within(linhas[0]!).getAllByRole('cell')[1]).toHaveTextContent(/\d+,\d h/)
-    expect(screen.getByRole('img', { name: /distribuição proporcional/i })).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Ver como gráfico' }))
+    expect(screen.getAllByTestId('faixa-categoria')).toHaveLength(inv.categorias.length)
   })
 
-  it('linha Sustentação sempre presente, sem barra, sem % e com o texto da fonte (FK1, E1.177)', () => {
+  it('Sustentação sempre presente, sem barra, sem % e com o texto da fonte (FK1, E1.177)', async () => {
     render(<Distribuicao investimento={inv} />)
+    expect(screen.getByTestId('nota-sem-horas')).toHaveTextContent(
+      'Sem horas: Sustentação vem do Acelerato',
+    )
+    await verComoTabela()
     const linha = screen.getByTestId('linha-sem-horas')
     expect(within(linha).getByRole('rowheader')).toHaveTextContent('Sustentação')
     expect(linha).toHaveTextContent('Sem horas: Sustentação vem do Acelerato')
     expect(linha).not.toHaveTextContent('%')
     expect(linha.querySelector('[data-testid="barra-celula"], [role="img"]')).toBeNull()
-    expect(screen.getAllByTestId('linha-categoria').length).toBe(
-      screen.getAllByTestId('faixa-categoria').length,
-    )
   })
 
   it('mesmo se a categoria sustentacao vier no DTO, a linha não ganha faixa nem %', () => {
@@ -44,14 +141,15 @@ describe('Distribuicao (F2c)', () => {
       categorias: [...inv.categorias, { ...base, categoria: 'sustentacao' as const, pct: 0 }],
     }
     render(<Distribuicao investimento={alterado} />)
-    expect(screen.getAllByTestId('linha-sem-horas')).toHaveLength(1)
+    expect(screen.getAllByTestId('nota-sem-horas')).toHaveLength(1)
     expect(screen.getAllByTestId('faixa-categoria')).toHaveLength(inv.categorias.length)
+    expect(screen.getAllByTestId('linha-barra')).toHaveLength(inv.categorias.length)
   })
 
   it('legenda do Administrativo e Como ler dizem a regra da BK1b, com tipos da lista e sem pessoa nem meta (FK2)', () => {
     render(<Distribuicao investimento={inv} />)
     const linha = screen
-      .getAllByTestId('linha-categoria')
+      .getAllByTestId('linha-barra')
       .find((l) => within(l).queryByTestId('legenda-administrativo'))!
     expect(linha).toHaveTextContent('Administrativo')
     const comoLer = COMO_LER.itens.find((i) => i.startsWith('Administrativo'))!

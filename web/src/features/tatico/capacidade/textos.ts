@@ -145,8 +145,10 @@ export const ROTULO_CATEGORIA: Record<CategoriaCapacidade, string> = {
 }
 
 export const DISTRIBUICAO = {
-  titulo: 'Distribuição do tempo apontado por categoria',
-  legenda: 'Percentual sobre as horas apontadas; Não classificado é hora apontada sem regra.',
+  titulo: 'Distribuição nas 9 categorias de investimento',
+  legenda:
+    '% sobre as horas apontadas. Mostra composição, não produtividade. Não classificado é hora apontada sem regra.',
+  vsBase: 'vs. base',
   barra: 'Distribuição proporcional das horas apontadas por categoria',
   tabela: 'Distribuição por categoria, equivalente à barra',
   colunas: ['Categoria', '% das horas', 'Horas', 'p.p. contra a base'],
@@ -226,16 +228,16 @@ export const MOVIMENTO_ESFORCO: Record<string, { texto: string; simbolo: string 
 
 /** Cor de identificação da categoria (apoio visual; o nome vem sempre em texto). */
 export const COR_CATEGORIA: Record<CategoriaCapacidade, string> = {
-  'evolucao-negocio': '#4f46e5',
-  'saude-tecnologica': '#0891b2',
-  'eficiencia-engenharia': '#059669',
-  regulatorio: '#ca8a04',
-  sustentacao: '#ea580c',
-  consultoria: '#db2777',
-  discovery: '#7c3aed',
-  capacitacao: '#0d9488',
-  administrativo: '#64748b',
-  'nao-classificado': '#94a3b8',
+  'evolucao-negocio': '#212492',
+  'saude-tecnologica': '#127a70',
+  'eficiencia-engenharia': '#6a4c93',
+  regulatorio: '#8c564b',
+  sustentacao: '#c0392b',
+  consultoria: '#2b8cc4',
+  discovery: '#4f7a16',
+  capacitacao: '#b7791f',
+  administrativo: '#6b7280',
+  'nao-classificado': '#c8ccd2',
 }
 
 /** F2d: Evolução histórica (gráficos de linhas com tabela equivalente). Os percentuais vêm prontos do DTO. */

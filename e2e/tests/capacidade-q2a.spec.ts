@@ -267,13 +267,15 @@ test('Q2a-08 cada gráfico, a barra de distribuição e o placar têm a tabela e
       name: 'Distribuição proporcional das horas apontadas por categoria',
     }),
   ).toBeVisible()
+  const faixas = await distribuicao.getByTestId('faixa-categoria').count()
+  await distribuicao.getByRole('button', { name: 'Ver como tabela' }).click()
   const tabelaDistribuicao = distribuicao.getByRole('table', {
     name: 'Distribuição por categoria, equivalente à barra',
   })
   await expect(tabelaDistribuicao).toBeVisible()
   const categorias = await tabelaDistribuicao.getByTestId('linha-categoria').count()
   expect(categorias).toBeGreaterThanOrEqual(5)
-  expect(await distribuicao.getByTestId('faixa-categoria').count()).toBe(categorias)
+  expect(faixas).toBe(categorias)
 
   // Placar: tabela por categoria, na outra aba.
   await page.getByRole('tab', { name: ABA_PLACAR }).click()
