@@ -31,7 +31,7 @@ async function abrir(
 
 type MeuTimeApi =
   | { status: 'ok'; k: number; n: number; pct: number }
-  | { status: 'insuficiente'; k: number; n: number; minimo: number }
+  | { status: 'insuficiente'; k: number; n: number; minimo: number; pct: number }
 type ProjetoApi =
   | {
       oculto: false
@@ -154,7 +154,7 @@ test.describe('Tático, lote 2 do 011 (T10 a T14)', () => {
     await expect(tabela).not.toContainText('menos de 20 bloqueios')
   })
 
-  test('TT-03c CA-50 (pedido 105, E7.82): com menos de 20 bloqueios, contagem e soma sem percentis e o limite de 20 dito (resposta fixada)', async ({
+  test('TT-03c CA-50 (pedido 105, E7.82): com menos de 20 bloqueios sem valor, contagem e soma sem percentis (resposta fixada)', async ({
     page,
     painel,
   }) => {
@@ -166,7 +166,7 @@ test.describe('Tático, lote 2 do 011 (T10 a T14)', () => {
     await abrir(page, painel, '/tatico')
     const t10 = page.getByTestId('metrica-T10')
     const tabela = t10.getByTestId('tabela-T10')
-    await expect(tabela).toContainText('— menos de 20 bloqueios na janela de 12 semanas')
+    await expect(tabela).toContainText('— sem duração calculada na janela de 12 semanas')
     await expect(tabela).not.toContainText(/P(50|85|95) \d/)
     await expect(t10.getByTestId('leitura-T10')).toContainText('Ainda sem percentis')
   })
@@ -246,15 +246,14 @@ test.describe('Tático, lote 2 do 011 (T10 a T14)', () => {
     expect(linhas.length).toBeGreaterThanOrEqual(5)
     const ns: number[] = []
     for (const l of linhas) {
-      const m = l.match(/(\d+) de (\d+) com ida e volta \((.*)\)/)
-      expect(m, `linha "${l}"`).not.toBeNull()
-      const n = Number(m![2])
+      const grande = l.match(/(\d+) de (\d+) com ida e volta \(([\d,]+%)\)/)
+      const pequena = l.match(/([\d,]+%) \((\d+) de (\d+), amostra pequena\) com ida e volta/)
+      expect(grande ?? pequena, `linha "${l}"`).not.toBeNull()
+      const n = Number(grande ? grande[2] : pequena![3])
       ns.push(n)
-      if (n >= 20) expect(m![3]).toMatch(/^[\d,]+%$/)
-      else {
-        expect(m![3]).toBe('percentual não publicado, menos de 20')
-        expect(l, 'abaixo de 20 não publica o percentual').not.toMatch(/%/)
-      }
+      // De 1 a 19 o servidor manda o percentual (pct) e a tela o mostra com "amostra pequena".
+      if (n >= 20) expect(grande, `n ${n} sem selo`).not.toBeNull()
+      else expect(pequena, `n ${n} com "amostra pequena"`).not.toBeNull()
     }
     expect(ns, 'ordem por volume, do maior para o menor').toEqual([...ns].sort((a, b) => b - a))
     expect(
@@ -278,7 +277,9 @@ test.describe('Tático, lote 2 do 011 (T10 a T14)', () => {
     )
     await expect(t13.getByTestId('anuncio-T13')).toHaveText('Contando demandas.')
     // CA-6: o tipo com um dos grupos abaixo de 20 não mostra a comparação e diz por quê.
-    await expect(t13.getByTestId('t13-par-insuficiente')).toContainText('menos de 20 itens')
+    await expect(t13.getByTestId('t13-par-insuficiente')).toContainText(
+      'sem valor calculado neste tipo',
+    )
     await gran.getByRole('tab', { name: 'Frentes' }).click()
     await expect(gran.getByRole('tab', { selected: true })).toHaveText('Frentes')
     await expect(t13.getByTestId('anuncio-T13')).toHaveText('Contando frentes.')
@@ -355,13 +356,13 @@ test.describe('Tático, lote 2 do 011 (T10 a T14)', () => {
     expect(pcts, 'o mock não tem ordem por participação (senão o teste não distingue)').not.toEqual(
       [...pcts].sort((a, b) => b - a),
     )
-    // CA-31: com menos de 20 demandas com time informado, "k de n" e a nota, sem percentual.
+    // CA-31: de 1 a 19 demandas com time informado, o percentual do servidor com "k de n, amostra pequena".
     const pequeno = t14
       .getByTestId('t14-projetos')
       .getByRole('listitem')
       .filter({ hasText: 'P-0011' })
-    await expect(pequeno).toContainText('1 de 15 meu time (percentual não publicado, menos de 20)')
-    await expect(pequeno).not.toContainText('%')
+    await expect(pequeno).toContainText('6,7% (1 de 15, amostra pequena) meu time')
+    await expect(pequeno).not.toContainText('sem percentual')
     // CA-33: "sem time informado" aparece com a contagem.
     await expect(t14.getByTestId('t14-projetos')).toContainText('6 sem time informado')
   })
@@ -503,7 +504,7 @@ test.describe('Tático, lote 2 do 011 (T10 a T14)', () => {
           const meuTime: MeuTimeApi =
             n >= 20
               ? { status: 'ok', k, n, pct: (100 * k) / n }
-              : { status: 'insuficiente', k, n, minimo: 20 }
+              : { status: 'insuficiente', k, n, minimo: 20, pct: (100 * k) / n }
           return {
             oculto: false,
             projetoId: p.projetoId,

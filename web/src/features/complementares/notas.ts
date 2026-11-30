@@ -332,7 +332,7 @@ const NOTAS_COMPLEMENTARES_BASE: Record<Id, TextoNota> = {
     oQueE:
       'Quanto tempo o trabalho ficou parado esperando algo de fora (fornecedor ou dependência externa) e quantas vezes isso aconteceu. Cada bloqueio conta do dia em que o item foi bloqueado até o dia em que foi liberado, em dias úteis.',
     comoSeCalcula:
-      'Entram os bloqueios já encerrados com os motivos "Dependência Externa" e "Aguardando fornecedor", somados sem separar por fornecedor: o nome do fornecedor fica em texto livre, que não entra na base. O cartão mostra quantas vezes (contagem) e quantos dias úteis ao todo, pelo período do painel. Com 20 bloqueios ou mais nas últimas 12 semanas, mostra também quanto cada bloqueio durou: tempo típico (P50: 50 de cada 100 bloqueios duraram até esse tempo), prazo seguro (P85: 85 de cada 100) e limite do normal (P95: 95 de cada 100). Com menos de 20, só a contagem e o total.',
+      'Entram os bloqueios já encerrados com os motivos "Dependência Externa" e "Aguardando fornecedor", somados sem separar por fornecedor: o nome do fornecedor fica em texto livre, que não entra na base. O cartão mostra quantas vezes (contagem) e quantos dias úteis ao todo, pelo período do painel. Mostra também quanto cada bloqueio durou nas últimas 12 semanas: tempo típico (P50: 50 de cada 100 bloqueios duraram até esse tempo), prazo seguro (P85: 85 de cada 100) e limite do normal (P95: 95 de cada 100). Com menos de 20 bloqueios, os valores aparecem com o aviso de amostra pequena e quantos bloqueios entraram.',
     comoLer:
       'Uma linha só, com o total de tempo esperando terceiros. Serve para saber se essa espera pesa no prazo. Leia junto com os bloqueados agora e os acordos e vencidos (O12). Não há prazo contratado nesta fase, então o cartão não diz se está "dentro" ou "acima" do contrato.',
     meta: 'Sem meta numérica.',
@@ -343,7 +343,7 @@ const NOTAS_COMPLEMENTARES_BASE: Record<Id, TextoNota> = {
     oQueE:
       'Quantos pedidos chegam em cada mês, ano a ano, para ver se há meses que se repetem como mais cheios.',
     comoSeCalcula:
-      'Conta os pedidos criados em cada mês: os 24 meses fechados e o mês corrente (ainda parcial). Não é percentil nem tempo: é só contagem de pedidos, sem mínimo de 20. A média mensal que aparece é uma referência de contagem. O período do painel não muda esta janela.',
+      'Conta os pedidos criados em cada mês: os 24 meses fechados e o mês corrente (ainda parcial). Não é percentil nem tempo: é só contagem de pedidos. A média mensal que aparece é uma referência de contagem; com poucos pedidos, ela e os meses aparecem com o aviso de amostra pequena e quantos pedidos entraram. O período do painel não muda esta janela.',
     comoLer:
       'Cada célula tem o número de pedidos do mês; a cor mais escura só reforça o número maior. Compare o mesmo mês em anos diferentes: se ele é alto todo ano, é sazonal. Um tipo de demanda por vez ou todos. Leia junto com demanda × capacidade (T4) e a previsão (T6).',
     meta: 'Sem meta numérica.',
@@ -364,7 +364,7 @@ const NOTAS_COMPLEMENTARES_BASE: Record<Id, TextoNota> = {
     oQueE:
       'De cada 100 entregas, quantas só puderam terminar depois que um trabalho de outro quadro ficou pronto, e quanto isso aumenta o tempo de espera do solicitante.',
     comoSeCalcula:
-      'Depende de outro quadro a entrega que tem um card de outro quadro ligado como "predecessor" (precisa ficar pronto antes). Ligação do tipo pai/filho ou relacionado não conta; ligação removida antes da entrega conta. Percentual = entregas com dependência ÷ todas as entregas; com menos de 20 entregas, só "k de n". O gráfico compara o lead time (do pedido à entrega) das entregas com e sem dependência: tempo típico (P50: 50 de cada 100 entregas levaram até esse tempo) e prazo seguro (P85: 85 de cada 100). Cada grupo precisa de 20 entregas ou mais, por tipo. Demandas ou frentes, uma por vez.',
+      'Depende de outro quadro a entrega que tem um card de outro quadro ligado como "predecessor" (precisa ficar pronto antes). Ligação do tipo pai/filho ou relacionado não conta; ligação removida antes da entrega conta. Percentual = entregas com dependência ÷ todas as entregas; com menos de 20 entregas, o percentual aparece com o aviso de amostra pequena e o "k de n". O gráfico compara o lead time (do pedido à entrega) das entregas com e sem dependência: tempo típico (P50: 50 de cada 100 entregas levaram até esse tempo) e prazo seguro (P85: 85 de cada 100). Grupo com menos de 20 entregas no tipo aparece com o aviso de amostra pequena e quantas entregas entraram. Demandas ou frentes, uma por vez.',
     comoLer:
       'A diferença entre os dois grupos mostra quanto a dependência pesa no prazo. O outro quadro não é identificado, para não virar comparação entre times. Leia junto com o lead time ponta a ponta (T1).',
     meta: 'Sem meta numérica.',
@@ -375,7 +375,7 @@ const NOTAS_COMPLEMENTARES_BASE: Record<Id, TextoNota> = {
     oQueE:
       'De cada projeto em andamento, quanto das demandas está sob responsabilidade do time escolhido no filtro e quanto está com outros times.',
     comoSeCalcula:
-      'Para cada projeto, conta as demandas (ou as frentes, se escolhido) pelo campo "Time responsável" do card, em três grupos: o time do filtro, outros times (somados) e sem time informado. Percentual = demandas do grupo ÷ demandas com time informado, e só aparece com 20 demandas ou mais com time informado. O time do filtro é a equipe escolhida no filtro; no gráfico, ele aparece como "Meu time". Ordem inicial: do projeto com mais demandas para o com menos (o total não aparece nos projetos com restante não exibido); esses vão ao fim, por código.',
+      'Para cada projeto, conta as demandas (ou as frentes, se escolhido) pelo campo "Time responsável" do card, em três grupos: o time do filtro, outros times (somados) e sem time informado. Percentual = demandas do grupo ÷ demandas com time informado; com menos de 20 demandas com time informado, aparece com o aviso de amostra pequena e o "k de n". O time do filtro é a equipe escolhida no filtro; no gráfico, ele aparece como "Meu time". Ordem inicial: do projeto com mais demandas para o com menos (o total não aparece nos projetos com restante não exibido); esses vão ao fim, por código.',
     comoLer:
       'Ajuda a entender quanto de um projeto passa por este time e quanto passa por outros, para conversar sobre prazos que dependem de várias partes. Nenhum outro time é nomeado ou comparado. Quando os outros times somam poucos integrantes, só a fatia do time do filtro é mostrada, sem o total do projeto.',
     meta: 'Sem meta numérica; não existe participação mínima esperada.',
