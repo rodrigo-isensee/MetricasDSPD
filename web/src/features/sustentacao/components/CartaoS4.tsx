@@ -1,5 +1,11 @@
 import { Barras } from '@/components/charts'
-import { CartaoMetrica, SeletorLocal, SeloAmostraPequena, TabelaDados } from '@/components/ui'
+import {
+  CartaoMetrica,
+  SeletorLocal,
+  SeloAmostraPequena,
+  TabelaDados,
+  celula,
+} from '@/components/ui'
 import { PRIORIDADES, type FiltrosSustentacao } from '@metricas-dspd/contratos'
 import { entradaDoCatalogo } from '@/content/catalogo-metricas'
 import { fmtInteiro, fmtPct, plural } from '@/lib/formatar'
@@ -78,18 +84,41 @@ export function CartaoS4({ filtros }: { filtros: FiltrosSustentacao }) {
               codigo="S4-detalhe"
               legenda={`Chamados ${ativa.prioridade} por nível de resolução: volume, percentual da prioridade e tempo na etapa de atendimento (o tempo usa as últimas 12 semanas, por isso o seu número de chamados pode diferir do da linha)`}
               colunas={[
-                { chave: 'nivel', titulo: 'Nível' },
-                { chave: 'n', titulo: 'Chamados', alinhar: 'direita' },
-                { chave: 'pct', titulo: `% de ${ativa.prioridade}`, alinhar: 'direita' },
-                { chave: 'p50', titulo: 'Etapa: mediana', termo: 'p50', alinhar: 'direita' },
-                { chave: 'p85', titulo: 'Etapa: P85', termo: 'p85', alinhar: 'direita' },
+                { chave: 'nivel', titulo: 'Nível', ordenar: 'texto' },
+                {
+                  chave: 'n',
+                  titulo: 'Chamados',
+                  alinhar: 'direita',
+                  ordenar: 'numero',
+                  barra: true,
+                },
+                {
+                  chave: 'pct',
+                  titulo: `% de ${ativa.prioridade}`,
+                  alinhar: 'direita',
+                  ordenar: 'numero',
+                },
+                {
+                  chave: 'p50',
+                  titulo: 'Etapa: mediana',
+                  termo: 'p50',
+                  alinhar: 'direita',
+                  ordenar: 'numero',
+                },
+                {
+                  chave: 'p85',
+                  titulo: 'Etapa: P85',
+                  termo: 'p85',
+                  alinhar: 'direita',
+                  ordenar: 'numero',
+                },
               ]}
               linhas={ativa.niveis.map((x) => {
                 const t = x.tempoEtapa
                 return {
                   nivel: x.nivel,
-                  n: fmtInteiro(x.n),
-                  pct:
+                  n: celula(fmtInteiro(x.n), x.n),
+                  pct: celula(
                     x.pct !== null ? (
                       fmtPct(x.pct, 0)
                     ) : x.pctAmostraPequena ? (
@@ -104,7 +133,9 @@ export function CartaoS4({ filtros }: { filtros: FiltrosSustentacao }) {
                     ) : (
                       '—'
                     ),
-                  p50:
+                    x.pct ?? x.pctAmostraPequena?.valor ?? null,
+                  ),
+                  p50: celula(
                     t === null ? (
                       'não se aplica'
                     ) : t.status === 'ok' ? (
@@ -112,7 +143,12 @@ export function CartaoS4({ filtros }: { filtros: FiltrosSustentacao }) {
                     ) : (
                       <TextoInsuficiente n={t.n} />
                     ),
-                  p85: t === null ? 'não se aplica' : t.status === 'ok' ? fmtHU(t.valor.p85) : '—',
+                    t?.status === 'ok' ? t.valor.p50 : null,
+                  ),
+                  p85: celula(
+                    t === null ? 'não se aplica' : t.status === 'ok' ? fmtHU(t.valor.p85) : '—',
+                    t?.status === 'ok' ? t.valor.p85 : null,
+                  ),
                 }
               })}
             />

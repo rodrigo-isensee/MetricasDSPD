@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Barras } from '@/components/charts'
-import { CartaoMetrica, SeloAmostraPequena, LIMITE_LINHAS, TabelaDados } from '@/components/ui'
+import { CartaoMetrica, SeloAmostraPequena, TabelaDados, celula } from '@/components/ui'
 import type { BaseAmostral } from '@metricas-dspd/contratos'
 import { useParametroLocal } from '@/features/filtros'
 import { fmtInteiro, fmtMes, fmtPct } from '@/lib/formatar'
@@ -86,23 +86,34 @@ export function CartaoMotivos({
               series={[{ chave: 'n', rotulo: 'Chamados', cor: 1 }]}
             />
             <TabelaDados
-              limite={LIMITE_LINHAS}
               unidade="motivos"
               codigo={`${sufixo}-detalhe`}
               legenda={`Motivos (${sufixo}): contagem e percentual; o percentual some com menos de 20 chamados e nunca é publicado para "Não informado"`}
               colunas={[
-                { chave: 'm', titulo: 'Motivo' },
-                { chave: 'n', titulo: 'Chamados', alinhar: 'direita' },
-                { chave: 'p', titulo: '%', alinhar: 'direita' },
+                { chave: 'm', titulo: 'Motivo', ordenar: 'texto' },
+                {
+                  chave: 'n',
+                  titulo: 'Chamados',
+                  alinhar: 'direita',
+                  ordenar: 'numero',
+                  barra: true,
+                },
+                { chave: 'p', titulo: '%', alinhar: 'direita', ordenar: 'numero' },
               ]}
               linhas={[
                 ...motivos.map((m) => ({
                   m: m.motivo === foco ? `${m.motivo} (Foco da meta)` : m.motivo,
-                  n: fmtInteiro(m.n),
-                  p: m.pct === null ? '—' : fmtPct(m.pct, 0),
+                  n: celula(fmtInteiro(m.n), m.n),
+                  p: celula(m.pct === null ? '—' : fmtPct(m.pct, 0), m.pct),
                 })),
                 ...(naoInformado !== undefined
-                  ? [{ m: 'Não informado', n: fmtInteiro(naoInformado), p: '—' }]
+                  ? [
+                      {
+                        m: 'Não informado',
+                        n: celula(fmtInteiro(naoInformado), naoInformado),
+                        p: celula('—', null),
+                      },
+                    ]
                   : []),
               ]}
             />

@@ -1,5 +1,5 @@
 import { Barras } from '@/components/charts'
-import { CartaoMetrica, SeloAmostraPequena, StatusMeta, TabelaDados } from '@/components/ui'
+import { CartaoMetrica, SeloAmostraPequena, StatusMeta, TabelaDados, celula } from '@/components/ui'
 import type { FiltrosSustentacao, ResultadoS2 } from '@metricas-dspd/contratos'
 import { entradaDoCatalogo } from '@/content/catalogo-metricas'
 import { fmtInteiro, fmtPct } from '@/lib/formatar'
@@ -33,6 +33,9 @@ function Resultado({ c }: { c: Celula }) {
     </div>
   )
 }
+
+// Valor de ordenação: só com status ok; de 1 a 19 chamados o percentual não ordena (CA-8).
+const valorOrd = (c: Celula) => (c.taxa.status === 'ok' ? c.taxa.pct : null)
 
 export function CartaoS2({ filtros }: { filtros: FiltrosSustentacao }) {
   const m = entradaDoCatalogo('S2')
@@ -159,14 +162,19 @@ export function CartaoS2({ filtros }: { filtros: FiltrosSustentacao }) {
             codigo="S2-detalhe"
             legenda="Chamados dentro do prazo (k de n) por prioridade; de 1 a 19 chamados o percentual vem com o aviso de amostra pequena"
             colunas={[
-              { chave: 'p', titulo: 'Prioridade' },
-              { chave: 'pa', titulo: 'Primeiro atendimento', alinhar: 'direita' },
-              { chave: 're', titulo: 'Restauração', alinhar: 'direita' },
+              { chave: 'p', titulo: 'Prioridade', ordenar: 'texto' },
+              {
+                chave: 'pa',
+                titulo: 'Primeiro atendimento',
+                alinhar: 'direita',
+                ordenar: 'numero',
+              },
+              { chave: 're', titulo: 'Restauração', alinhar: 'direita', ordenar: 'numero' },
             ]}
             linhas={d.prioridades.map((p) => ({
               p: p.prioridade,
-              pa: <Resultado c={p.primeiroAtendimento} />,
-              re: <Resultado c={p.restauracao} />,
+              pa: celula(<Resultado c={p.primeiroAtendimento} />, valorOrd(p.primeiroAtendimento)),
+              re: celula(<Resultado c={p.restauracao} />, valorOrd(p.restauracao)),
             }))}
           />
           <LeiaJunto id="s2" />
