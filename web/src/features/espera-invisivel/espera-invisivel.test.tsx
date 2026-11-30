@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { CartaoEI, ComposicaoSust } from './components/CartaoEI'
 import { fonteDeTeste, renderizarApp, renderizarCartao } from '@/test/helpers'
 import { limiteEspera } from '@/test/espera'
+import { FonteAjustada } from '@/features/painel/testes/fonteFixa'
 import { NOTAS_EI } from './notas'
 import { BlocoNota } from '@/components/ui'
 import { entradaDoCatalogo } from '@/content/catalogo-metricas'
@@ -15,8 +16,28 @@ const URL_DO: Record<string, string> = {
   'EI-SUST': '/sustentacao',
 }
 
-async function pronto(codigo: string, url = URL_DO[codigo] as string) {
-  const r = renderizarApp(url)
+/** K-658 L13: o mock já traz o valor do envelope de 1 a 19; estes testes cobrem o ramo sem o valor (só o aviso). */
+const semValorDoEnvelope = (r: {
+  segmentos: {
+    estatistica: { valor?: unknown }
+    serie: { medianasAmostraPequena?: unknown }[]
+  }[]
+}) =>
+  r.segmentos.forEach((s) => {
+    delete s.estatistica.valor
+    s.serie.forEach((p) => delete p.medianasAmostraPequena)
+  })
+const FONTE_SEM_VALOR = new FonteAjustada({
+  EI_FL1: semValorDoEnvelope,
+  EI_FL3: semValorDoEnvelope,
+})
+
+async function pronto(
+  codigo: string,
+  url = URL_DO[codigo] as string,
+  fonte: Parameters<typeof renderizarApp>[1] = fonteDeTeste,
+) {
+  const r = renderizarApp(url, fonte)
   const el = await screen.findByTestId(`metrica-${codigo}`)
   await waitFor(() => expect(el).toHaveAttribute('data-estado', 'ok'), {
     timeout: limiteEspera(8000),
@@ -139,7 +160,7 @@ describe('Espera invisível por nível, segmentada', () => {
   })
 
   it('aba com amostra insuficiente continua selecionável: nenhuma das duas visões é publicada', async () => {
-    const { el } = await pronto('EI-FL1')
+    const { el } = await pronto('EI-FL1', undefined, FONTE_SEM_VALOR)
     const aba = within(el).getByRole('tab', { name: /Dívida técnica/ })
     expect(aba).toHaveTextContent('amostra pequena')
     await userEvent.click(aba)
@@ -156,7 +177,7 @@ describe('Espera invisível por nível, segmentada', () => {
     expect(within(fl2).getByTestId('ei-indice-fl2')).toHaveTextContent('64%')
     expect(within(fl2).getByTestId('leitura-EI-FL2')).toHaveTextContent(/^O cliente espera /)
     unmount()
-    const { el: fl3 } = await pronto('EI-FL3')
+    const { el: fl3 } = await pronto('EI-FL3', undefined, FONTE_SEM_VALOR)
     expect(within(fl3).queryByRole('tablist')).toBeNull()
     expect(within(fl3).queryByRole('tab')).toBeNull()
     expect(within(fl3).getByTestId('amostra-insuficiente-EI-FL3')).toBeInTheDocument()
