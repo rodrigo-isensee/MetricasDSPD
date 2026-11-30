@@ -6,7 +6,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { definirFilaImediata } from '@/components/charts/filaDeGraficos'
 import ApontamentoPage from './ApontamentoPage'
 import { RESPOSTA_FICTICIA } from './fixture'
-import type { FonteApontamento } from './types'
+import type { FonteApontamento, RespostaApontamento } from './types'
 
 // jsdom não mede layout: o contêiner informa uma largura fixa para o eixo existir.
 vi.mock('recharts', async (importar) => {
@@ -24,8 +24,8 @@ vi.mock('recharts', async (importar) => {
 beforeAll(() => definirFilaImediata(true))
 afterAll(() => definirFilaImediata(false))
 
-async function cartaoQualidade() {
-  const fonte: FonteApontamento = { buscar: () => Promise.resolve(RESPOSTA_FICTICIA) }
+async function cartaoQualidade(resposta: RespostaApontamento = RESPOSTA_FICTICIA) {
+  const fonte: FonteApontamento = { buscar: () => Promise.resolve(resposta) }
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
   const roteador = createMemoryRouter([{ path: '*', element: <ApontamentoPage fonte={fonte} /> }], {
     initialEntries: ['/operacional/apontamento'],
@@ -67,5 +67,23 @@ describe('K-605 L10f: gráfico de qualidade do Apontamento', () => {
     expect(frase).toHaveTextContent('Cada apontamento pode ter mais de um problema')
     const grafico = el.querySelector('.recharts-wrapper')!
     expect(frase.compareDocumentPosition(grafico) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+
+  it('review L10f A1: recorte sem nenhum problema mostra o texto no lugar do gráfico vazio', async () => {
+    const base = RESPOSTA_FICTICIA
+    const el = await cartaoQualidade({
+      ...base,
+      qualidade: {
+        ...base.qualidade,
+        geral: {
+          ...base.qualidade.geral,
+          porFlag: base.qualidade.geral.porFlag.map((f) => ({ ...f, apontamentos: 0 })),
+        },
+      },
+    })
+    expect(within(el).getByTestId('qualidade-sem-problema')).toHaveTextContent(
+      'Nenhum problema de qualidade neste recorte.',
+    )
+    expect(el.querySelector('.recharts-wrapper')).toBeNull()
   })
 })

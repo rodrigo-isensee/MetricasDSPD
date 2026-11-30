@@ -93,6 +93,7 @@ function QualidadeGeral({ r }: { r: RespostaApontamento }) {
   const porFlag = qualidade.geral.porFlag.filter((f) => f.flag !== 'sem-iniciativa')
   // O gráfico mostra só os problemas; "Completo" fica na leitura, na tabela e no selo de amostra.
   const categorias = porFlag.map((f) => ({ rotulo: FLAGS[f.flag], valores: { n: f.apontamentos } }))
+  const semProblema = categorias.every((c) => c.valores.n === 0)
   return (
     <div className="flex flex-col gap-3">
       {completos.status === 'insuficiente' && completos.n > 0 && (
@@ -104,17 +105,23 @@ function QualidadeGeral({ r }: { r: RespostaApontamento }) {
         />
       )}
       <p data-testid="qualidade-mais-de-um-problema" className="text-sm text-texto-2">
-        Cada apontamento pode ter mais de um problema.
+        {COMPLETO.maisDeUmProblema}
       </p>
-      <Barras
-        orientacao="horizontal"
-        descricao="Apontamentos por problema de qualidade (um apontamento pode ter mais de um)"
-        unidade="apontamentos"
-        larguraRotulos={190}
-        semLegenda
-        categorias={categorias}
-        series={[{ chave: 'n', rotulo: 'Apontamentos', cor: 2, papel: 'alerta' }]}
-      />
+      {semProblema ? (
+        <p data-testid="qualidade-sem-problema" className="text-sm">
+          {COMPLETO.semProblema}
+        </p>
+      ) : (
+        <Barras
+          orientacao="horizontal"
+          descricao="Apontamentos por problema de qualidade (um apontamento pode ter mais de um)"
+          unidade="apontamentos"
+          larguraRotulos={190}
+          semLegenda
+          categorias={categorias}
+          series={[{ chave: 'n', rotulo: 'Apontamentos', cor: 2, papel: 'alerta' }]}
+        />
+      )}
       <TabelaDados
         codigo="AP-QUALIDADE-detalhe"
         legenda="Qualidade geral: um apontamento pode ter mais de um problema, por isso a soma dos percentuais pode passar de 100%"
