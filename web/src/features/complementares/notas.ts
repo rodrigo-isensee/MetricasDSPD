@@ -98,7 +98,7 @@ const NOTAS_COMPLEMENTARES_BASE: Record<Id, TextoNota> = {
   O11: {
     oQueE: 'O backlog dividido em itens ainda em definição e itens prontos para começar.',
     comoSeCalcula:
-      'Tiramos uma foto no fim de cada mês, por tipo: quantos itens estão ainda em definição (na seção "Requested" do quadro) e quantos já estão prontos para começar (comprometidos, na seção "In Progress"). "Semanas de backlog pronto" é a quantidade de itens prontos dividida pela vazão semanal típica (a mediana das semanas). O backlog é a fila de itens que ainda não começaram.',
+      'Tiramos uma foto no fim de cada mês, por tipo: quantos itens estão ainda em definição (na seção "Requested" do quadro) e quantos já estão prontos para começar (comprometidos, na seção "In Progress"). "Semanas de backlog pronto" é a quantidade de itens prontos dividida pela vazão semanal típica (a mediana das semanas); com poucos itens na vazão, o valor aparece com o aviso de amostra pequena e quantos itens entraram. O backlog é a fila de itens que ainda não começaram.',
     comoLer:
       'Pouco pronto quer dizer que o time pode ficar sem o que fazer. Muito pronto parado quer dizer que os itens envelhecem esperando. Cada mês é uma foto; não é uma série dia a dia.',
     meta: SEM_ALVO,
@@ -107,7 +107,7 @@ const NOTAS_COMPLEMENTARES_BASE: Record<Id, TextoNota> = {
   O13: {
     oQueE: 'Quantos defeitos em produção foram entregues no mês e quanto pesam na vazão total.',
     comoSeCalcula:
-      'Contamos, por mês, as entregas do tipo "Defeito em produção" e o percentual sobre todas as demandas entregues no mês. Abaixo de 20 entregas no mês, mostramos só a contagem, no formato "k de n" (por exemplo, "3 de 14": 3 defeitos em 14 entregas).',
+      'Contamos, por mês, as entregas do tipo "Defeito em produção" e o percentual sobre todas as demandas entregues no mês. Abaixo de 20 entregas no mês, o percentual aparece com o aviso de amostra pequena e o "k de n" (por exemplo, "3 de 14": 3 defeitos em 14 entregas).',
     comoLer:
       'Leia junto com "Onde os bugs são encontrados" (O15). Mais defeitos entregues não significam mais valor: é capacidade gasta em consertar o que já estava em produção.',
     meta: 'Sem alvo de volume.',
@@ -126,7 +126,7 @@ const NOTAS_COMPLEMENTARES_BASE: Record<Id, TextoNota> = {
     oQueE:
       'A entrada e a correção de bugs por mês, o estoque aberto, por severidade, e a idade dos mais antigos.',
     comoSeCalcula:
-      'Bug é "Bug interno" ou "Defeito em produção". Por mês, mostramos quantos bugs entraram, quantos foram corrigidos e quantos seguem abertos (o estoque), por gravidade, e a idade dos mais antigos em dias úteis. A densidade é o número de bugs por entrega concluída no mês, só com 20 entregas ou mais; por exemplo, 1 bug a cada 5 entregas é densidade 0,2.',
+      'Bug é "Bug interno" ou "Defeito em produção". Por mês, mostramos quantos bugs entraram, quantos foram corrigidos e quantos seguem abertos (o estoque), por gravidade, e a idade dos mais antigos em dias úteis. A densidade é o número de bugs por entrega concluída no mês; por exemplo, 1 bug a cada 5 entregas é densidade 0,2. Com menos de 20 entregas no mês, ela aparece com o aviso de amostra pequena e quantas entregas entraram.',
     comoLer:
       'Veja se o estoque aberto cresce: se sim, entram mais bugs do que saem. Leia junto com "Onde os bugs são encontrados" (O15). Os mais antigos aparecem só pelo código do card.',
     meta: 'Sem alvo de volume.',

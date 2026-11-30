@@ -6,6 +6,7 @@ import {
   EstadoSemDadoReal,
   maioriaSemPrioridade,
   SemPrioridade,
+  SeloAmostraPequena,
   TabelaDados,
 } from '@/components/ui'
 import { useMetrica } from '@/data'
@@ -413,30 +414,37 @@ export function CartaoO11({ filtros }: P) {
           : undefined
       }
     >
-      {(r) => (
-        <div className="flex flex-col gap-3">
-          <Barras
-            descricao="Backlog no fim de cada mês: em definição e pronto"
-            modo="empilhado"
-            somaTotal
-            unidade="itens"
-            categorias={r.meses.map((m) => ({
-              rotulo: fmtMes(m.mes),
-              emAndamento: m.emAndamento,
-              valores: { definicao: m.definicao, prontos: m.prontos },
-            }))}
-            series={[
-              { chave: 'definicao', rotulo: 'Em definição', cor: 2, padrao: 'liso' },
-              { chave: 'prontos', rotulo: 'Prontos', cor: 1, padrao: 'liso' },
-            ]}
-          />
-          <p className="text-sm" data-testid="semanas-backlog">
-            {r.semanasDeBacklogPronto === null
-              ? 'Semanas de backlog pronto: sem vazão suficiente para calcular.'
-              : `Semanas de backlog pronto: ${fmtNumero(r.semanasDeBacklogPronto, 1)}.`}
-          </p>
-        </div>
-      )}
+      {(r) => {
+        const pequena = r.semanasDeBacklogProntoAmostraPequena
+        const semanas = r.semanasDeBacklogPronto ?? pequena?.valor ?? null
+        return (
+          <div className="flex flex-col gap-3">
+            <Barras
+              descricao="Backlog no fim de cada mês: em definição e pronto"
+              modo="empilhado"
+              somaTotal
+              unidade="itens"
+              categorias={r.meses.map((m) => ({
+                rotulo: fmtMes(m.mes),
+                emAndamento: m.emAndamento,
+                valores: { definicao: m.definicao, prontos: m.prontos },
+              }))}
+              series={[
+                { chave: 'definicao', rotulo: 'Em definição', cor: 2, padrao: 'liso' },
+                { chave: 'prontos', rotulo: 'Prontos', cor: 1, padrao: 'liso' },
+              ]}
+            />
+            <p className="text-sm" data-testid="semanas-backlog">
+              {semanas === null
+                ? 'Semanas de backlog pronto: sem vazão suficiente para calcular.'
+                : `Semanas de backlog pronto: ${fmtNumero(semanas, 1)}.`}
+            </p>
+            {r.semanasDeBacklogPronto === null && pequena && (
+              <SeloAmostraPequena n={pequena.n} unidade="itens" />
+            )}
+          </div>
+        )
+      }}
     </CartaoComplementar>
   )
 }
@@ -464,7 +472,7 @@ export function CartaoO13({ filtros }: P) {
             categorias={r.meses.map((m) => ({
               rotulo: fmtMes(m.mes),
               emAndamento: m.emAndamento,
-              valores: { defeitos: m.defeitos, pct: m.pct.status === 'ok' ? m.pct.pct : null },
+              valores: { defeitos: m.defeitos, pct: m.pct.pct ?? null },
             }))}
             series={[{ chave: 'defeitos', rotulo: 'Defeitos entregues' }]}
             semLegenda
@@ -474,6 +482,20 @@ export function CartaoO13({ filtros }: P) {
               unidade: '% da vazão',
               formatar: (v) => fmtPct(v, 1),
             }}
+          />
+          <ListaInsuficientes
+            unidade="entregas"
+            itens={r.meses.flatMap((m) =>
+              m.pct.status === 'insuficiente' && m.pct.n > 0
+                ? [
+                    {
+                      rotulo: fmtMes(m.mes),
+                      n: m.pct.n,
+                      ...(m.pct.pct !== undefined ? { valor: fmtPct(m.pct.pct, 1) } : {}),
+                    },
+                  ]
+                : [],
+            )}
           />
           <Leia>
             Sem alvo de volume. Leia junto com <LinkO15 />.
@@ -489,7 +511,9 @@ export function CartaoO14({ filtros }: P) {
   const q = useMetrica('O14', filtros)
   const d = q.dados
   const bloco = d?.porOrigem
-  const linhas = bloco ? bloco.itens : []
+  // De 1 a 19 demandas com origem o ranking vem em `itensAmostraPequena`; `itens` segue vazio.
+  const pequena = bloco && bloco.itens.length === 0 ? bloco.itensAmostraPequena : undefined
+  const linhas = bloco ? (pequena ? pequena.valor : bloco.itens) : []
   const tipos = marcasDosTipos(linhas.flatMap((l) => l.porTipo.map((p) => p.tipo)))
   const semOrigem = bloco && bloco.semCampo > 0 ? bloco.semCampo : 0
   const larguraRotulos = useLarguraRotuloO14()
@@ -505,6 +529,7 @@ export function CartaoO14({ filtros }: P) {
     >
       {() => (
         <div className="mt-3 flex flex-col gap-3">
+          {pequena && <SeloAmostraPequena n={pequena.n} unidade="demandas" />}
           <Barras
             descricao="Itens entregues por origem da demanda, por tipo"
             orientacao="horizontal"
@@ -569,6 +594,28 @@ export function CartaoO16({ filtros }: P) {
               rotulo: 'Estoque no fim do mês',
               unidade: 'bugs no estoque',
             }}
+          />
+          <TabelaDados
+            codigo="O16-densidade"
+            ordemFixa
+            legenda="Bugs por entrega concluída em cada mês (densidade)"
+            vazio="Nenhum mês com densidade calculada."
+            colunas={[
+              { chave: 'm', titulo: 'Mês' },
+              { chave: 'd', titulo: 'Densidade', alinhar: 'direita' },
+            ]}
+            linhas={r.meses.flatMap((m) => {
+              const p = m.densidadeAmostraPequena
+              const v = m.densidade ?? p?.valor
+              if (v === undefined) return []
+              const pequena = m.densidade === null && p
+              return [
+                {
+                  m: fmtMes(m.mes),
+                  d: `${fmtNumero(v, 2)}${pequena ? ` (amostra pequena: ${contagemDaAmostra(p.n, 'entregas')})` : ''}`,
+                },
+              ]
+            })}
           />
           <TabelaDados
             codigo="O16-severidade"
