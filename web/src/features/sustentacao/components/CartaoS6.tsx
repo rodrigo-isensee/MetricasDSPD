@@ -1,5 +1,5 @@
 import { NumeroGrande, contagemDaAmostra } from '@/components/ui'
-import type { FiltrosSustentacao } from '@metricas-dspd/contratos'
+import { MOTIVOS_ENCERRAMENTO_PUBLICADOS, type FiltrosSustentacao } from '@metricas-dspd/contratos'
 import { entradaDoCatalogo } from '@/content/catalogo-metricas'
 import { fmtInteiro, fmtPct } from '@/lib/formatar'
 import { NOTAS_SUSTENTACAO } from '../notas'
@@ -20,11 +20,13 @@ export function CartaoS6({ filtros }: { filtros: FiltrosSustentacao }) {
   return (
     <CartaoMotivos
       chave="s6"
+      dominio={MOTIVOS_ENCERRAMENTO_PUBLICADOS}
       motivos={d?.motivos ?? []}
       evolucao={d?.evolucao ?? []}
       base={d?.base}
       total={d?.base.n ?? 0}
       {...(d ? { naoInformado: d.naoInformado } : {})}
+      tituloEixo="% dos encerramentos"
       extra={
         t && (
           <>
