@@ -1061,6 +1061,21 @@ export const VERSAO_CRITERIO_CAPACIDADE_CRUZAMENTOS_REGRA_PLACAR: VersaoCriterio
   familia: 'capacidade',
 }
 
+/**
+ * Pedido 119 (K916-L1, E1.176, P-K916-1 = 1a e P-K916-2 = 1a, T2.6): faixa de tamanho pelo Esforço em horas (até 2,2 PP; 4,4 P; 8,8 M; 17,6 G; 35,2 GG; 70,4 XG;
+ * acima, quebrar; vazio ou 0, sem esforço), vale o Esforço do dia da entrega (card antigo: o primeiro valor lido). Só stories, janela de 12 semanas,
+ * faixa com menos de 20 itens sem número. Data provisória (a do PR): o dono confirma a da release.
+ */
+export const VERSAO_CRITERIO_CAPACIDADE_FAIXA: VersaoCriterioApontamento = {
+  id: 'criterio-2026-11-30-capacidade-faixa-esforco',
+  data: '2026-11-30',
+  descricao:
+    'Faixa de tamanho pelo Esforço em horas (PP até 2,2; P até 4,4; M até 8,8; G até 17,6; GG até 35,2; XG até 70,4; acima de XG, quebrar; vazio ou 0, sem esforço), com o Esforço do dia da entrega; só stories da janela de 12 semanas; faixa com menos de 20 itens sem número; nunca por pessoa nem como meta',
+  afeta: [],
+  ocultaNaHomologacao: true,
+  familia: 'capacidade',
+}
+
 /** Valor médio da hora (decisão do dono de 2026-11-28 13:33): vigente desde a data da versão; a rota lê o valor da configuração e passa à biblioteca. */
 export const VALOR_HORA_PADRAO_REAIS = 140
 
@@ -1083,6 +1098,7 @@ export const VERSOES_DA_CAPACIDADE: readonly VersaoCriterioApontamento[] = [
   VERSAO_CRITERIO_CAPACIDADE_SUSTENTACAO_ACELERATO,
   VERSAO_CRITERIO_CAPACIDADE_GOVERNANCA,
   VERSAO_CRITERIO_CAPACIDADE_CRUZAMENTOS_REGRA_PLACAR,
+  VERSAO_CRITERIO_CAPACIDADE_FAIXA,
 ]
 
 /** Versões do apontamento, à parte das métricas. */
