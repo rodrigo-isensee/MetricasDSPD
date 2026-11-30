@@ -2,7 +2,7 @@ import { getConfig } from '@testing-library/react'
 
 /**
  * Lê a espera global das buscas assíncronas (findBy/waitFor) da variável que o `test.env` do vite.config.ts
- * define (5 s na estação; maior só no CI, E7.541). Valor vazio, não numérico ou não positivo falha na partida,
+ * define (15 s, igual ao CI e à estação; E7.541). Valor vazio, não numérico ou não positivo falha na partida,
  * em vez de virar `NaN` e esgotar toda busca na hora com um erro enganoso (A1 do review do #546).
  */
 export function lerEsperaAsync(valor: string | undefined): number {

@@ -21,7 +21,7 @@ vi.mock('recharts', async (importar) => {
 })
 
 // A primeira chamada gera a base fictícia (import dinâmico + geração): folga para esperas assíncronas.
-// 5 s na estação; maior só no CI, pela variável que o workflow define (E7.541, `test.env` em vite.config.ts).
+// 15 s, igual ao CI, na estação e no CI; a variável do workflow pode mudá-lo (E7.541, `test.env` em vite.config.ts).
 // Esperas explícitas passam por `limiteEspera(n)` (./espera), que respeita esta global (E7.548).
 configure({ asyncUtilTimeout: lerEsperaAsync(process.env.METRICAS_DSPD_ESPERA_ASYNC_MS) })
 
