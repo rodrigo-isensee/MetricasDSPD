@@ -317,6 +317,14 @@ export function CartaoEI({ nivel, q, aplicaveis, periodo, className }: Props) {
                 marcacoes={d.criterios.serie}
                 pontos={seg.serie.map((p) => ({
                   x: p.mes,
+                  ...(valorDoMes(p)
+                    ? {
+                        amostraPequena: contagemDaAmostra(
+                          p.medianasAmostraPequena?.n ?? 0,
+                          d.base.unidade,
+                        ),
+                      }
+                    : {}),
                   valores: {
                     cliente: p.cliente ?? valorDoMes(p)?.cliente ?? null,
                     time: p.time ?? valorDoMes(p)?.time ?? null,
@@ -343,7 +351,7 @@ export function CartaoEI({ nivel, q, aplicaveis, periodo, className }: Props) {
             </ComTabelaPropria>
             {mesesPequenos.length > 0 && (
               <SeloAmostraPequena
-                texto={`Amostra pequena na série mensal: ${mesesPequenos.map((p) => `${fmtMes(p.mes)} (${contagemDaAmostra(p.medianasAmostraPequena?.n ?? 0, d.base.unidade)})`).join(', ')}.`}
+                texto={`Amostra pequena na série mensal: ${mesesPequenos.map((p) => `${fmtMes(p.mes)} (${contagemDaAmostra(p.medianasAmostraPequena?.n ?? 0, d.base.unidade)})`).join(', ')}. Esses meses aparecem com losango no gráfico e identificados na tabela.`}
               />
             )}
           </div>

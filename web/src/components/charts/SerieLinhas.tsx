@@ -63,7 +63,17 @@ export interface PontoSerie {
   /** AAAA-MM (mês) ou AAAA-MM-DD (semana/dia): também posiciona as marcações de critério. */
   x: string
   emAndamento?: boolean
+  /** Contagem já formatada (ex.: "12 demandas"): mês de amostra pequena vira losango e ganha sufixo na tabela. */
+  amostraPequena?: string
   valores: Record<string, number | null>
+}
+
+function sufixoDoPeriodo(rotulo: string, p: PontoSerie): string {
+  if (p.emAndamento && p.amostraPequena)
+    return `${rotulo} (em andamento; amostra pequena, ${p.amostraPequena})`
+  if (p.emAndamento) return `${rotulo} (em andamento)`
+  if (p.amostraPequena) return `${rotulo} (amostra pequena, ${p.amostraPequena})`
+  return rotulo
 }
 
 export interface SerieLinhasProps {
@@ -121,6 +131,7 @@ export function SerieLinhas({
     }
   })
   const emAndamento = new Set(pontos.flatMap((p, i) => (p.emAndamento ? [i] : [])))
+  const amostraPequena = new Set(pontos.flatMap((p, i) => (p.amostraPequena ? [i] : [])))
   const dados = pontos.map((p) => {
     const linha: Record<string, unknown> = { __x: p.x, ...p.valores }
     faixas.forEach((f, i) => {
@@ -144,7 +155,7 @@ export function SerieLinhas({
     })),
   ]
   const linhas = pontos.map((p) => ({
-    __x: p.emAndamento ? `${formatarX(p.x)} (em andamento)` : formatarX(p.x),
+    __x: sufixoDoPeriodo(formatarX(p.x), p),
     ...Object.fromEntries(
       cfg.map((s) => [
         s.chave,
@@ -310,6 +321,7 @@ export function SerieLinhas({
                   cy={p.cy}
                   cor={s.corCss ?? corSerie(s.cor)}
                   vazado={emAndamento.has(p.index)}
+                  {...(amostraPequena.has(p.index) ? { forma: 'losango' as const } : {})}
                 />
               )}
               connectNulls={false}
