@@ -5,13 +5,18 @@ import {
   CATALOGO_CARTOES,
   CHAVE_PREFERENCIAS,
   PREFERENCIAS_PADRAO,
-  cartoesDoPainel,
   type CartaoCatalogo,
   type PainelComCartoes,
   type PreferenciasMetricas,
 } from '@metricas-dspd/contratos'
 import { destinoDoCartao } from '@/lib/destinoCartao'
-import { fonteDeTeste, ocultarNaSessao, renderizarApp } from '@/test/helpers'
+import {
+  fonteDeTeste,
+  ocultarNaSessao,
+  ocultarPeloPainel,
+  ocultarTudoPeloPopover,
+  renderizarApp,
+} from '@/test/helpers'
 import type { FontePreferencias } from './fonte'
 
 /** O que a v1 guardada no navegador tem hoje: a tela não grava mais nela (F1b). */
@@ -20,7 +25,6 @@ const guardado = (): PreferenciasMetricas =>
 /** As caixas pessoais de hoje; as da seção "para todos" (F8a, só leitura) ficam de fora. */
 const pessoais = () =>
   screen.getAllByRole('checkbox').filter((c) => !c.closest('[data-testid="exibicao-para-todos"]'))
-const todos = (p: PainelComCartoes) => cartoesDoPainel(p).map((c) => c.id)
 
 afterEach(() => {
   vi.useRealTimers()
@@ -28,6 +32,7 @@ afterEach(() => {
 })
 
 describe('perfil /preferencias', () => {
+  // F8a-2b: sai com as caixas pessoais (testa a própria caixa; não apagar antes)
   it('lista um grupo por painel com todas as métricas, por seção, e começa com tudo visível', async () => {
     renderizarApp('/preferencias')
     expect(
@@ -59,6 +64,7 @@ describe('perfil /preferencias', () => {
     expect(screen.getByRole('button', { name: 'Restaurar padrão' })).toBeDisabled()
   })
 
+  // F8a-2b: sai com as caixas pessoais (testa a própria caixa; não apagar antes)
   it('desmarcar aplica na hora, sem gravar nada e sem dizer "Salvo neste navegador" (CA-3)', async () => {
     const u = userEvent.setup()
     renderizarApp('/preferencias')
@@ -82,6 +88,7 @@ describe('perfil /preferencias', () => {
     expect(screen.queryByText(/Salvo neste navegador/)).not.toBeInTheDocument()
   })
 
+  // F8a-2b: sai com as caixas pessoais (testa a própria caixa; não apagar antes)
   it('K-074 F5 / U4: não há "Aplicar sugestão do meu papel"; todos veem tudo e o padrão é tudo visível', async () => {
     renderizarApp('/preferencias')
     await screen.findByTestId('grupo-operacional')
@@ -94,8 +101,8 @@ describe('perfil /preferencias', () => {
   it('K-074 F5 / U4: "Restaurar padrão" tem Desfazer persistente, sem prazo, que nomeia o que volta a ficar oculto', async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true })
     const u = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
-    renderizarApp('/preferencias')
-    await ocultarNaSessao({ operacional: ['o9'], tatico: ['t5'] })
+    const { roteador } = renderizarApp('/operacional?cadencia=semanal')
+    await ocultarPeloPainel(roteador, { operacional: ['o9'], tatico: ['t5'] })
     await screen.findByTestId('grupo-operacional')
     expect(screen.queryByRole('button', { name: /Desfazer/ })).not.toBeInTheDocument()
     await u.click(screen.getByRole('button', { name: 'Restaurar padrão' }))
@@ -116,10 +123,11 @@ describe('perfil /preferencias', () => {
     expect(screen.queryByRole('button', { name: /Desfazer/ })).not.toBeInTheDocument()
   })
 
+  // F8a-2b: sai com as caixas pessoais (testa a própria caixa; não apagar antes)
   it('K-074 F5 / U4: mudar uma caixa depois do "Restaurar padrão" tira o Desfazer (ele apagaria a mudança)', async () => {
     const u = userEvent.setup()
-    renderizarApp('/preferencias')
-    await ocultarNaSessao({ operacional: ['o9'] })
+    const { roteador } = renderizarApp('/operacional?cadencia=semanal')
+    await ocultarPeloPainel(roteador, { operacional: ['o9'] })
     await screen.findByTestId('grupo-operacional')
     await u.click(screen.getByRole('button', { name: 'Restaurar padrão' }))
     await u.click(await screen.findByRole('button', { name: 'Restaurar' }))
@@ -130,8 +138,8 @@ describe('perfil /preferencias', () => {
 
   it('"Restaurar padrão" pede confirmação nomeando as métricas; cancelar não muda nada', async () => {
     const u = userEvent.setup()
-    renderizarApp('/preferencias')
-    await ocultarNaSessao({ operacional: ['o9'], tatico: ['t5'] })
+    const { roteador } = renderizarApp('/operacional?cadencia=semanal')
+    await ocultarPeloPainel(roteador, { operacional: ['o9'], tatico: ['t5'] })
     await screen.findByTestId('grupo-operacional')
     await u.click(screen.getByRole('button', { name: 'Restaurar padrão' }))
     const dlg = await screen.findByRole('dialog', { name: 'Restaurar o padrão?' })
@@ -151,8 +159,8 @@ describe('perfil /preferencias', () => {
 
   it('com uma só métrica oculta, a confirmação fala no singular', async () => {
     const u = userEvent.setup()
-    renderizarApp('/preferencias')
-    await ocultarNaSessao({ operacional: ['o9'] })
+    const { roteador } = renderizarApp('/operacional?cadencia=semanal')
+    await ocultarPeloPainel(roteador, { operacional: ['o9'] })
     await u.click(await screen.findByRole('button', { name: 'Restaurar padrão' }))
     expect(await screen.findByRole('dialog')).toHaveTextContent(
       'A métrica oculta (Os três relógios do pedido (O9)) volta a aparecer',
@@ -540,9 +548,9 @@ describe('painel: o que nunca é recortado', () => {
 
   it('painel todo oculto: estado vazio com "Mostrar todas", faixa "Pede atenção" e filtros continuam', async () => {
     const u = userEvent.setup()
-    // As 12 do núcleo se espalham pela Diária e pela Semanal: oculta tudo nas Preferências e vai para o painel.
-    const { roteador } = renderizarApp('/preferencias')
-    await ocultarNaSessao({ operacional: todos('operacional') })
+    // As 12 do núcleo se espalham pela Diária e pela Semanal: oculta tudo pelo popover do painel (sem as caixas).
+    const { roteador } = renderizarApp('/operacional?cadencia=semanal')
+    await ocultarTudoPeloPopover(roteador, '/operacional?cadencia=semanal')
     await act(() => roteador.navigate('/operacional?cadencia=semanal'))
     const vazio = await screen.findByTestId('painel-oculto-vazio')
     expect(vazio).toHaveTextContent('Você ocultou todas as métricas deste painel.')
@@ -582,9 +590,10 @@ describe('painel: o que nunca é recortado', () => {
 
 describe('outras telas', () => {
   it('a Visão geral nunca é recortada e informa que as preferências valem para os painéis', async () => {
-    // Oculta nas Preferências e só então abre a Visão geral: ela segue inteira.
-    const { roteador } = renderizarApp('/preferencias')
-    await ocultarNaSessao({ operacional: todos('operacional'), tatico: todos('tatico') })
+    // Oculta pelo popover dos painéis e só então abre a Visão geral: ela segue inteira.
+    const { roteador } = renderizarApp('/operacional?cadencia=semanal')
+    await ocultarTudoPeloPopover(roteador, '/operacional?cadencia=semanal')
+    await ocultarTudoPeloPopover(roteador, '/tatico')
     await act(() => roteador.navigate('/'))
     expect(await screen.findByTestId('preferencias-valem')).toHaveTextContent(
       'As preferências de métricas valem para os painéis',
@@ -682,8 +691,8 @@ describe('K-074 F5 (volta): texto, foco e anúncio do Desfazer', () => {
 
   it('"Restaurar padrão": desfazer devolve o foco ao gatilho e anuncia o que voltou a ficar oculto', async () => {
     const u = userEvent.setup()
-    renderizarApp('/preferencias')
-    await ocultarNaSessao({ operacional: ['o9'], tatico: ['t5'] })
+    const { roteador } = renderizarApp('/operacional?cadencia=semanal')
+    await ocultarPeloPainel(roteador, { operacional: ['o9'], tatico: ['t5'] })
     await screen.findByTestId('grupo-operacional')
     await u.click(screen.getByRole('button', { name: 'Restaurar padrão' }))
     await u.click(await screen.findByRole('button', { name: 'Restaurar' }))
@@ -698,10 +707,11 @@ describe('K-074 F5 (volta): texto, foco e anúncio do Desfazer', () => {
     ).toBeInTheDocument()
   })
 
+  // F8a-2b: sai com as caixas pessoais (testa a própria caixa; não apagar antes)
   it('"Restaurar padrão": o novo Restaurar anuncia que o Desfazer segue na tela e o sumiço por edição é anunciado', async () => {
     const u = userEvent.setup()
-    renderizarApp('/preferencias')
-    await ocultarNaSessao({ operacional: ['o9'] })
+    const { roteador } = renderizarApp('/operacional?cadencia=semanal')
+    await ocultarPeloPainel(roteador, { operacional: ['o9'] })
     await screen.findByTestId('grupo-operacional')
     await u.click(screen.getByRole('button', { name: 'Restaurar padrão' }))
     await u.click(await screen.findByRole('button', { name: 'Restaurar' }))
@@ -727,6 +737,7 @@ describe('K-074 F5 (volta): texto, foco e anúncio do Desfazer', () => {
     ).toBeInTheDocument()
   })
 
+  // F8a-2b: sai com as caixas pessoais (testa a própria caixa; não apagar antes)
   it('entrar em /preferencias, ou editar sem Desfazer na tela, não anuncia o sumiço do Desfazer', async () => {
     const u = userEvent.setup()
     renderizarApp('/preferencias')
@@ -1163,8 +1174,8 @@ describe('K-518 Restaurar padrão também volta a mostrar os marcadores (decisã
   it('com marcadores escondidos: a confirmação avisa, o padrão volta a Mostrar, grava e o painel desenha o marcador', async () => {
     const u = userEvent.setup()
     window.localStorage.setItem(CHAVE_MARC, 'esconder')
-    const { unmount } = renderizarApp('/preferencias')
-    await ocultarNaSessao({ operacional: ['o9'] })
+    const { roteador, unmount } = renderizarApp('/operacional?cadencia=semanal')
+    await ocultarPeloPainel(roteador, { operacional: ['o9'] })
     await u.click(await screen.findByRole('button', { name: 'Restaurar padrão' }))
     expect(await screen.findByRole('dialog', { name: 'Restaurar o padrão?' })).toHaveTextContent(
       'Os marcadores das métricas ocultas também voltam a ser mostrados.',
@@ -1181,8 +1192,8 @@ describe('K-518 Restaurar padrão também volta a mostrar os marcadores (decisã
   it('o Desfazer devolve também a escolha Esconder de antes', async () => {
     const u = userEvent.setup()
     window.localStorage.setItem(CHAVE_MARC, 'esconder')
-    renderizarApp('/preferencias')
-    await ocultarNaSessao({ operacional: ['o9'] })
+    const { roteador } = renderizarApp('/operacional?cadencia=semanal')
+    await ocultarPeloPainel(roteador, { operacional: ['o9'] })
     await u.click(await screen.findByRole('button', { name: 'Restaurar padrão' }))
     await u.click(await screen.findByRole('button', { name: 'Restaurar' }))
     await u.click(await screen.findByRole('button', { name: /^Desfazer/ }))
@@ -1192,8 +1203,8 @@ describe('K-518 Restaurar padrão também volta a mostrar os marcadores (decisã
 
   it('com marcadores já mostrados: a confirmação não fala deles e nada é gravado para eles', async () => {
     const u = userEvent.setup()
-    renderizarApp('/preferencias')
-    await ocultarNaSessao({ operacional: ['o9'] })
+    const { roteador } = renderizarApp('/operacional?cadencia=semanal')
+    await ocultarPeloPainel(roteador, { operacional: ['o9'] })
     await u.click(await screen.findByRole('button', { name: 'Restaurar padrão' }))
     expect(await screen.findByRole('dialog')).not.toHaveTextContent('marcadores')
     await u.click(await screen.findByRole('button', { name: 'Restaurar' }))

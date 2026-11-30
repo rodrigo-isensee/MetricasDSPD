@@ -13,7 +13,7 @@ import {
   FonteAjustada,
 } from '@/features/painel/testes/fonteFixa'
 import { fmtDiasUteis } from '@/lib/formatar'
-import { fonteDeTeste, ocultarNaSessao, renderizarApp, renderizarCartao } from '@/test/helpers'
+import { fonteDeTeste, ocultarPeloPainel, renderizarApp, renderizarCartao } from '@/test/helpers'
 import { MemoryRouter } from 'react-router'
 import { PREFERENCIAS_PADRAO } from '@metricas-dspd/contratos'
 import type { FontePreferencias } from '@/features/preferencias/fonte'
@@ -68,7 +68,7 @@ describe('ramos dos componentes complementares', () => {
 
   it('com todas as métricas do painel ocultas, a seção diz quantas complementares estão ocultas', async () => {
     const { roteador } = renderizarApp('/preferencias')
-    await ocultarNaSessao({
+    await ocultarPeloPainel(roteador, {
       estrategico: ['e1', 'e2', 'e3', 'ei-fl3', 'e4', 'e5', 'e6', 'e7', 'e8', 'e9'],
     })
     await act(() => roteador.navigate('/estrategico'))

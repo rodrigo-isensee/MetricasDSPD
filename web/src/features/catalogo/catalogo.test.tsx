@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { origemDaMetrica } from '@metricas-dspd/contratos'
 import { CATALOGO } from '@/content/catalogo-metricas'
-import { ocultarNaSessao, renderizarApp } from '@/test/helpers'
+import { ocultarPeloPainel, renderizarApp } from '@/test/helpers'
 import { linhasDoCatalogo } from './linhas'
 
 const LINHAS = linhasDoCatalogo()
@@ -178,7 +178,7 @@ describe('Catálogo de métricas (seção da Ajuda; /metricas continua abrindo)'
   it('"Restaurar padrão" abre a seção na visita', async () => {
     const u = userEvent.setup()
     const { roteador } = renderizarApp('/preferencias')
-    await ocultarNaSessao({ estrategico: ['e1'] })
+    await ocultarPeloPainel(roteador, { estrategico: ['e1'] })
     await u.click(await screen.findByRole('button', { name: 'Restaurar padrão' }))
     await u.click(await screen.findByRole('button', { name: 'Restaurar' }))
     await roteador.navigate('/estrategico')

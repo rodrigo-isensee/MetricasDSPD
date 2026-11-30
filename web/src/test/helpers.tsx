@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { act, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { cartaoPorId, type PainelComCartoes } from '@metricas-dspd/contratos'
 import { afterEach, beforeAll, expect } from 'vitest'
@@ -7,6 +7,7 @@ import { createMemoryRouter, RouterProvider, useLocation } from 'react-router'
 import { BarraFiltros, useFiltros, type PainelId } from '@/features/filtros'
 import { Provedores } from '@/app/App'
 import { criarRoteadorMemoria } from '@/app/router'
+import { destinoDoCartao } from '@/lib/destinoCartao'
 import { MockFonteMetricas } from '@/data/mock/MockFonteMetricas'
 import type { FontePreferencias } from '@/features/preferencias'
 
@@ -153,5 +154,60 @@ export async function ocultarNaSessao(
       }
     }
   }
+  ;(document.activeElement as HTMLElement | null)?.blur()
+}
+
+/**
+ * Oculta pelo painel (pedido 122, F8a-2a): vai à tela de cada cartão, clica em Ocultar e, no fim, vai a `voltarPara`
+ * (padrão: Preferências) na mesma sessão. Substitui o uso das caixas pessoais antigas para chegar ao estado.
+ * Agrupa os ids pela rota do cartão para navegar uma vez por tela; em cada tela oculta o núcleo por último (sem
+ * núcleo visível o painel mostra só o estado vazio e a seção Mais métricas some). Passe `null` para ficar no último painel.
+ */
+export async function ocultarPeloPainel(
+  roteador: { navigate: (para: string) => Promise<void> },
+  paineis: Partial<Record<PainelComCartoes, readonly string[]>>,
+  voltarPara: string | null = '/preferencias',
+): Promise<void> {
+  const porRota = new Map<string, Partial<Record<PainelComCartoes, string[]>>>()
+  for (const [painel, ids] of Object.entries(paineis) as [PainelComCartoes, readonly string[]][]) {
+    for (const id of ids) {
+      const rota = destinoDoCartao({ painel, id }).split('#')[0] as string
+      const grupo = porRota.get(rota) ?? {}
+      grupo[painel] = [...(grupo[painel] ?? []), id]
+      porRota.set(rota, grupo)
+    }
+  }
+  const ordemNucleoPorUltimo = (painel: PainelComCartoes, ids: string[]) =>
+    [...ids].sort(
+      (a, b) =>
+        Number(cartaoPorId(painel, a)?.grupo === 'nucleo') -
+        Number(cartaoPorId(painel, b)?.grupo === 'nucleo'),
+    )
+  for (const [rota, grupoBruto] of porRota) {
+    const grupo: Partial<Record<PainelComCartoes, string[]>> = {}
+    for (const [painel, ids] of Object.entries(grupoBruto) as [PainelComCartoes, string[]][])
+      grupo[painel] = ordemNucleoPorUltimo(painel, ids)
+    await act(() => roteador.navigate(rota))
+    await ocultarNaSessao(grupo)
+  }
+  if (voltarPara !== null) await act(() => roteador.navigate(voltarPara))
+}
+
+/**
+ * Oculta tudo o que a tela do painel oferece, pelo popover "Métricas: N de M" (sem as caixas pessoais antigas,
+ * pedido 122, F8a-2a): um clique por caixa, sem navegar entre telas. Fecha o popover e devolve o foco ao corpo.
+ */
+export async function ocultarTudoPeloPopover(
+  roteador: { navigate: (para: string) => Promise<void> },
+  rota: string,
+): Promise<void> {
+  const u = userEvent.setup()
+  await act(() => roteador.navigate(rota))
+  await u.click(await screen.findByRole('button', { name: /^Métricas: / }))
+  const dlg = await screen.findByRole('dialog', { name: /^Métricas (desta visão|deste painel)$/ })
+  for (const caixa of within(dlg).getAllByRole('checkbox'))
+    if ((caixa as HTMLInputElement).checked) await u.click(caixa)
+  await u.keyboard('{Escape}')
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
   ;(document.activeElement as HTMLElement | null)?.blur()
 }
