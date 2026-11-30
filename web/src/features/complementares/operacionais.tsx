@@ -20,6 +20,7 @@ import {
   MotivoBloqueio,
   SemPrioridade,
   SeletorLocal,
+  SeloAmostraPequena,
   TabelaDados,
   ordenarMotivos,
 } from '@/components/ui'
@@ -32,8 +33,8 @@ import { LeiaJunto } from './LeiaJunto'
 
 /**
  * Lote 3 do pedido 011 no Operacional (O19 a O22 e O24 a O26; o O23 é um bloco do O2). Fonte única: BusinessMap.
- * Nenhum cartão mostra, filtra ou ordena por pessoa; percentil e percentual só com 20 itens (o contrato já
- * garante pelo tipo e a tela só escreve o que vem pronto); toda distribuição de tempo é por tipo, um por vez.
+ * Nenhum cartão mostra, filtra ou ordena por pessoa; percentil e percentual de 1 a 19 itens saem com o selo de
+ * amostra pequena (o contrato manda o valor e a tela só escreve o que vem pronto); toda distribuição de tempo é por tipo, um por vez.
  */
 interface P {
   filtros: FiltrosFluxo
@@ -54,7 +55,23 @@ const semEtapaNoFim = (xs: readonly string[]) => [
 const num = (n: number) => fmtNumero(n, n % 1 === 0 ? 0 : 1)
 /** pt-BR: abaixo de 2 é singular (0,8 dia útil, 1 dia útil, 2 dias úteis). */
 const dias = (n: number) => `${num(n)} ${n > 0 && n < 2 ? 'dia útil' : 'dias úteis'}`
-const SEM_AMOSTRA = '— amostra insuficiente'
+const SEM_AMOSTRA = '— amostra insuficiente' // sem valor do servidor (O19 sem duração, O26)
+type TaxaK = { status: 'ok' | 'insuficiente'; k: number; n: number; pct?: number }
+/** "k de n ... (x%)": o percentual vem do servidor, também de 1 a 19; sem ele, o aviso de percentual não publicado. */
+const destaqueK = (t: TaxaK, a: string, o: string, casas = 0) =>
+  [
+    a,
+    t.pct === undefined ? '' : `(${fmtNumero(t.pct, casas)}%)`,
+    o,
+    t.pct === undefined ? '(percentual não publicado, menos de 20)' : '',
+  ]
+    .filter(Boolean)
+    .join(' ')
+/** Selo de amostra pequena ao lado do valor de 1 a 19; o n é o do servidor. */
+function SeloTaxa({ t, unidade }: { t: TaxaK; unidade: string }) {
+  if (t.status !== 'insuficiente' || t.pct === undefined || t.n === 0) return null
+  return <SeloAmostraPequena n={t.n} unidade={unidade} />
+}
 const GRUPO_ABAIXO: Record<'com' | 'sem' | 'ambos', string> = {
   com: 'o grupo com retorno tem',
   sem: 'o grupo sem retorno tem',
@@ -140,7 +157,7 @@ function leituraO19(d: ResultadoO19): string | undefined {
   return `${m.motivo} somou ${dias(m.diasUteis)} de bloqueio no período${pct}.${lacuna}`
 }
 
-/** O19: barras por motivo (ordem por dias somados, nunca por pessoa); P50/P85 só com 20 bloqueios na causa. */
+/** O19: barras por motivo (ordem por dias somados, nunca por pessoa); P50/P85 de 1 a 19 bloqueios com selo. */
 /** O19: bloqueios ainda abertos ficam fora da soma; a nota vale no corpo e no estado vazio (K-373). */
 function notaAbertosO19(n: number, vazio = false) {
   if (n <= 0) return null
@@ -219,13 +236,27 @@ export function CartaoO19({ filtros }: P) {
                 b: fmtInteiro(m.bloqueios),
                 d: num(m.diasUteis),
                 p:
-                  m.pctDoTotal.status === 'ok'
-                    ? `${fmtNumero(m.pctDoTotal.pct, 0)}%`
-                    : `— menos de 20 bloqueios`,
-                e:
-                  m.duracao.status === 'ok'
-                    ? `P50 ${fmtNumero(m.duracao.valor.p50)} · P85 ${fmtNumero(m.duracao.valor.p85)} dias úteis`
-                    : SEM_AMOSTRA,
+                  m.pctDoTotal.pct === undefined ? (
+                    '— menos de 20 bloqueios'
+                  ) : (
+                    <>
+                      {fmtNumero(m.pctDoTotal.pct, 0)}%
+                      {m.pctDoTotal.status === 'insuficiente' && (
+                        <SeloAmostraPequena n={m.pctDoTotal.bloqueios} unidade="bloqueios" />
+                      )}
+                    </>
+                  ),
+                e: m.duracao.valor ? (
+                  <>
+                    P50 {fmtNumero(m.duracao.valor.p50)} · P85 {fmtNumero(m.duracao.valor.p85)} dias
+                    úteis
+                    {m.duracao.status === 'insuficiente' && (
+                      <SeloAmostraPequena n={m.duracao.n} unidade="bloqueios" />
+                    )}
+                  </>
+                ) : (
+                  SEM_AMOSTRA
+                ),
               }))}
             />
             {naoClass && (
@@ -235,8 +266,8 @@ export function CartaoO19({ filtros }: P) {
             )}
             {notaAbertosO19(r.abertosForaDaSoma)}
             <Leia>
-              A soma e a contagem valem sempre; o percentual e o P50 e P85 só saem com 20 bloqueios
-              ou mais na causa.
+              A soma e a contagem valem sempre; o percentual e o P50 e P85 com menos de 20 bloqueios
+              na causa saem com o selo de amostra pequena.
             </Leia>
             <LeiaJunto id="o19" />
           </div>
@@ -315,11 +346,6 @@ export function CartaoO20({ filtros }: P) {
 
 /* ---------------------------------------------------------------- O21 */
 
-const destaqueTaxa = (t: ResultadoO21['entregas'], o: string) =>
-  t.status === 'ok'
-    ? `${fmtInteiro(t.k)} de ${fmtInteiro(t.n)} entregas (${fmtNumero(t.pct, 0)}%) ${o}`
-    : `${fmtInteiro(t.k)} de ${fmtInteiro(t.n)} entregas ${o} (percentual não publicado, menos de 20)`
-
 function leituraO21(d: ResultadoO21): string | undefined {
   if (d.entregas.n === 0) return undefined
   // A reabertura (origem "Entregue") tem linha própria e fica fora da "volta mais comum" (decisão do dono, R8).
@@ -367,8 +393,13 @@ export function CartaoO21({ filtros }: P) {
         return (
           <div className="flex flex-col gap-3">
             <p className="text-base font-semibold" data-testid="o21-destaque">
-              {destaqueTaxa(r.entregas, 'voltaram ao menos uma vez')}
+              {destaqueK(
+                r.entregas,
+                `${fmtInteiro(r.entregas.k)} de ${fmtInteiro(r.entregas.n)} entregas`,
+                'voltaram ao menos uma vez',
+              )}
             </p>
+            <SeloTaxa t={r.entregas} unidade={r.base.unidade} />
             {origens.length === 0 ? (
               <AvisoInfo testid="o21-sem-retorno">Nenhum retorno de etapa no período.</AvisoInfo>
             ) : (
@@ -395,7 +426,7 @@ export function CartaoO21({ filtros }: P) {
             )}
             {comp ? (
               <PorTipo codigo="O21-tipo" tipos={tipos} atual={comp.tipo} aoEscolher={setTipo}>
-                {comp.com.status === 'ok' && comp.sem.status === 'ok' ? (
+                {comp.com.valor && comp.sem.valor ? (
                   <TabelaDados
                     codigo="O21"
                     legenda={`Tempo de ciclo (dias úteis) das entregas do tipo ${comp.tipo}, com × sem retorno`}
@@ -434,6 +465,14 @@ export function CartaoO21({ filtros }: P) {
                     />
                   </div>
                 )}
+                {comp.com.valor &&
+                  comp.sem.valor &&
+                  [comp.com, comp.sem].some((g) => g.status === 'insuficiente') && (
+                    <SeloAmostraPequena
+                      n={Math.min(comp.com.n, comp.sem.n)}
+                      unidade={r.base.unidade}
+                    />
+                  )}
               </PorTipo>
             ) : (
               <AvisoInfo testid="o21-sem-par">
@@ -542,9 +581,13 @@ function leituraO22(d: ResultadoO22, tipo: string | null): string | undefined {
             : ''
         }.`
       : ''
-  if (b.distribuicao.status !== 'ok')
+  if (!b.distribuicao.valor)
     return `Em ${b.tipo}, só ${fmtInteiro(b.distribuicao.n)} ${plural(b.distribuicao.n, 'pedido foi tocado', 'pedidos foram tocados')}: o tempo até a primeira reação não é publicado.${t2}`
-  return `50 de cada 100 pedidos de ${b.tipo} recebem a primeira reação em até ${dias(b.distribuicao.valor.p50)}; 85 de cada 100, em até ${num(b.distribuicao.valor.p85)}.${t2}`
+  const pq =
+    b.distribuicao.status === 'insuficiente'
+      ? ` Amostra pequena: ${fmtInteiro(b.distribuicao.n)} pedidos.`
+      : ''
+  return `50 de cada 100 pedidos de ${b.tipo} recebem a primeira reação em até ${dias(b.distribuicao.valor.p50)}; 85 de cada 100, em até ${num(b.distribuicao.valor.p85)}.${pq}${t2}`
 }
 
 /** O22: tempo até a primeira reação humana, por tipo (um por vez), e o retrato dos pedidos ainda sem toque. */
@@ -574,23 +617,28 @@ export function CartaoO22({ filtros }: P) {
             <div className="flex flex-col gap-3">
               <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
                 <div className="flex flex-col gap-3 lg:col-span-8">
-                  {dist.status === 'ok' && b.histograma ? (
+                  {dist.valor ? (
                     <>
                       <p className="text-sm font-semibold" data-testid="o22-faixa">
                         P50 {num(dist.valor.p50)} · P85 {num(dist.valor.p85)} · P95{' '}
                         {num(dist.valor.p95)} dias úteis
                       </p>
-                      <Barras
-                        descricao={`Pedidos de ${atual} por tempo até a primeira reação (faixas em dias úteis)`}
-                        unidade="pedidos"
-                        semLegenda
-                        espaco={2}
-                        categorias={b.histograma.map((f) => ({
-                          rotulo: f.faixa,
-                          valores: { itens: f.itens },
-                        }))}
-                        series={[{ chave: 'itens', rotulo: 'Pedidos' }]}
-                      />
+                      {dist.status === 'insuficiente' && (
+                        <SeloAmostraPequena n={dist.n} unidade={r.base.unidade} />
+                      )}
+                      {b.histograma && (
+                        <Barras
+                          descricao={`Pedidos de ${atual} por tempo até a primeira reação (faixas em dias úteis)`}
+                          unidade="pedidos"
+                          semLegenda
+                          espaco={2}
+                          categorias={b.histograma.map((f) => ({
+                            rotulo: f.faixa,
+                            valores: { itens: f.itens },
+                          }))}
+                          series={[{ chave: 'itens', rotulo: 'Pedidos' }]}
+                        />
+                      )}
                     </>
                   ) : (
                     <AmostraInsuficiente
