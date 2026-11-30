@@ -1858,6 +1858,10 @@ ALTER TABLE dspd_bm.dim_card_versao ADD COLUMN esforco_declarado numeric(7,2) NU
 
 INSERT INTO dspd_core.pgmigrations (name, run_on) VALUES ('0061_bm_dim_card_esforco_declarado', now());
 
+ALTER TABLE dspd_bm.fato_apontamento ADD COLUMN type_id_alvo text NULL CHECK (type_id_alvo ~ '^[0-9]{1,12}$');
+
+INSERT INTO dspd_core.pgmigrations (name, run_on) VALUES ('0062_bm_fato_apontamento_tipo_alvo', now());
+
 REVOKE ALL ON SCHEMA dspd_bm FROM PUBLIC, dspd_coletor, dspd_api, dspd_ref, dspd_webhook, dspd_automacao, dspd_pesquisa, dspd_api_apontamento;
 
 REVOKE ALL ON ALL TABLES IN SCHEMA dspd_bm FROM PUBLIC, dspd_coletor, dspd_api, dspd_ref, dspd_webhook, dspd_automacao, dspd_pesquisa, dspd_api_apontamento;
@@ -2336,7 +2340,7 @@ REVOKE ALL ON ALL TABLES IN SCHEMA dspd_core FROM dspd_api_capacidade;
 
 GRANT USAGE ON SCHEMA dspd_bm, dspd_core TO dspd_api_capacidade;
 
-GRANT SELECT (card_id, parent_card_id, subtask_id, iniciativa_card_id, data_apontamento, segundos, pessoa_ref, type_id, excluido_em) ON dspd_bm.fato_apontamento TO dspd_api_capacidade;
+GRANT SELECT (card_id, parent_card_id, subtask_id, iniciativa_card_id, data_apontamento, segundos, pessoa_ref, type_id, type_id_alvo, excluido_em) ON dspd_bm.fato_apontamento TO dspd_api_capacidade;
 
 GRANT SELECT (card_id, tipo, equipe, objetivo_estrategico, card_pai, finalidade_principal, esforco_declarado) ON dspd_bm.dim_card TO dspd_api_capacidade;
 

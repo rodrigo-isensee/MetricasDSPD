@@ -608,6 +608,9 @@ describe('tipo do card no fato (E2.19, filtro por tipo)', () => {
     // subtarefa com pai tipado: o do pai (22); sem subtask_id: o do próprio card (5); subtarefa com pai sem tipo: cai no da própria subtarefa (5)
     expect([70, 71, 72].map((i) => tipoDe(m, 9_000_000_000 + i))).toEqual(['22', '5', '5']);
     expect(m.chamadasClassificador.map((c) => c.typeId)).toEqual(['22', '5', '5']);
+    // E1.314 (A2): o type_id_alvo do fato é o mesmo tipo (pai na subtarefa; o do próprio card fora dela), nunca nulo (mata M5)
+    const alvoDe = (i: number): string | null | undefined => m.e.fatos.get(String(9_000_000_000 + i))!.type_id_alvo;
+    expect([70, 71, 72].map(alvoDe)).toEqual(['22', '5', '5']);
   });
   it('a releitura preenche o tipo do fato antigo (mesmo hash, sem tipo) e não o apaga quando o card some do escopo', async () => {
     const antigo = fato(1);

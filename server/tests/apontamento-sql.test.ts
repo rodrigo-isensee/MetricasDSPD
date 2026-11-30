@@ -31,7 +31,7 @@ describe('SQL do apontamento: colunas só da constante e ON CONFLICT com alvo ex
     expect(FLAGS.SEM_INICIATIVA).toBe(8);
     expect(FLAGS.VALOR_ATIPICO).toBe(16);
     const banco = criarDublePg();
-    await projetarFatoApontamento(banco.pool, S, [{ ...linha, pessoa_ref: null, type_id: null }], 1, new Date(0));
+    await projetarFatoApontamento(banco.pool, S, [{ ...linha, pessoa_ref: null, type_id: null, type_id_alvo: null }], 1, new Date(0));
     const mascara = /flags_qualidade = v\.flags_qualidade \| \(f\.flags_qualidade & (\d+)\)/.exec(banco.chamadas[0]!.texto)![1]!;
     expect(Number(mascara)).toBe(FLAGS.SEM_INICIATIVA | FLAGS.VALOR_ATIPICO);
     // a hierarquia mexe só no bit 8 (e preserva os demais, o 16 inclusive)
@@ -41,7 +41,7 @@ describe('SQL do apontamento: colunas só da constante e ON CONFLICT com alvo ex
   });
   it('nenhum SQL do módulo usa DO UPDATE, SELECT *, DELETE nem ON CONFLICT sem alvo; o SQL só recebe parâmetros posicionais', async () => {
     const banco = criarDublePg();
-    const comPessoa = { ...linha, pessoa_ref: null, type_id: null };
+    const comPessoa = { ...linha, pessoa_ref: null, type_id: null, type_id_alvo: null };
     await escopoDoWorklog(banco.pool, S);
     await gravarStgApontamento(banco.pool, S, [linha], 1, new Date(0));
     await projetarFatoApontamento(banco.pool, S, [comPessoa], 1, new Date(0));

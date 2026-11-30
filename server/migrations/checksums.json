@@ -58,5 +58,6 @@
   "0058_bm_fonte_bloqueio": "b0c80dee5a3fb295ccb2c1520a1fae57fbc219cab17e4849082e0f9d03c90f68",
   "0059_bm_dim_card_passagens": "c3b0d6c10aa3c49d0ab30f442cb0ecbbe9c3e214c766fa3cf477c11bc93551e5",
   "0060_ac_dim_chamado_urgencia_variante": "bc7774458b2830b914828979ee4254be21307cbbd89def198044a289ed856c9a",
-  "0061_bm_dim_card_esforco_declarado": "fa94e6cbae9485b93033c5ba24d33cd56c8ddc32eb4cb535f3de09999b4469e7"
+  "0061_bm_dim_card_esforco_declarado": "fa94e6cbae9485b93033c5ba24d33cd56c8ddc32eb4cb535f3de09999b4469e7",
+  "0062_bm_fato_apontamento_tipo_alvo": "3f4991b08abd8553616773f80a8a907c3b987cafeeca5bb25b1bcd8d92f9e8b2"
 }

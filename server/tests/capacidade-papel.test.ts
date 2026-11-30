@@ -81,7 +81,7 @@ describe('papel dspd_api_capacidade (R12-2)', () => {
     expect(todos.filter((g) => g.includes('ref_tipo_card') && g.endsWith(' TO dspd_api') && g.includes('('))).toEqual([]);
   });
   it('B-GOV1: o papel lê iniciativa_card_id de fato_apontamento (coluna sem pessoa) e o dspd_api não ganha GRANT por coluna novo em fato_apontamento', () => {
-    expect(doPapel).toContain(`GRANT SELECT (card_id, parent_card_id, subtask_id, iniciativa_card_id, data_apontamento, segundos, pessoa_ref, type_id, excluido_em) ON ${S_PADRAO.bm}.fato_apontamento TO dspd_api_capacidade`);
+    expect(doPapel).toContain(`GRANT SELECT (card_id, parent_card_id, subtask_id, iniciativa_card_id, data_apontamento, segundos, pessoa_ref, type_id, type_id_alvo, excluido_em) ON ${S_PADRAO.bm}.fato_apontamento TO dspd_api_capacidade`);
     expect(COLUNAS_PESSOA.some((p) => p.endsWith('.iniciativa_card_id'))).toBe(false);
     expect(grants.filter((g) => g.endsWith(' TO dspd_api') && g.includes('fato_apontamento') && g.includes('iniciativa_card_id'))).toEqual([]);
   });
@@ -123,6 +123,9 @@ describe('papel dspd_api_capacidade (R12-2)', () => {
       'core.ref_versao_criterio', 'core.ref_versao_criterio_metrica',
     ]);
     expect(COLUNAS_API_APONTAMENTO['bm.fato_apontamento']).toEqual(['card_id', 'parent_card_id', 'subtask_id', 'data_apontamento', 'segundos', 'subgrupo_codigo', 'flags_qualidade', 'iniciativa_card_id', 'pessoa_ref', 'type_id', 'excluido_em']);
+    // 123 (E1.305, A2): `type_id_alvo` é só da Capacidade; nem o Apontamento nem o dspd_api a leem
+    expect(COLUNAS_API_APONTAMENTO['bm.fato_apontamento']).not.toContain('type_id_alvo');
+    expect(grants.filter((g) => g.includes('type_id_alvo') && !g.endsWith(' TO dspd_api_capacidade'))).toEqual([]);
   });
 });
 
