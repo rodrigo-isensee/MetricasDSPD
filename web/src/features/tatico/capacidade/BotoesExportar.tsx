@@ -1,0 +1,61 @@
+import type { RespostaCapacidade } from '@metricas-dspd/contratos'
+import { Botao } from '@/components/ui'
+import { montarCsvIndicadores, montarCsvPessoas } from './exportarCsv'
+import { EXPORTAR } from './textos'
+
+/** Nome do arquivo: prefixo, mês e recorte (a equipe escolhida; "todas" quando não há), ligados por `_`. */
+export const nomeDoCsv = (prefixo: string, mes: string, equipe: string) =>
+  [prefixo, mes, equipe.replace(/[^\p{L}\p{N}-]+/gu, '-')].join('_') + '.csv'
+
+function baixar(nome: string, texto: string) {
+  const url = URL.createObjectURL(new Blob([texto], { type: 'text/csv;charset=utf-8' }))
+  const a = document.createElement('a')
+  a.href = url
+  a.download = nome
+  a.click()
+  URL.revokeObjectURL(url)
+}
+
+/** 119 F5b (G9): os dois CSV da aba Capacidade, montados no navegador a partir do DTO já carregado. Só nesta aba e só com dados. */
+export function BotoesExportar({
+  dados,
+  mes,
+  equipe,
+}: {
+  dados: RespostaCapacidade
+  mes: string
+  equipe: string
+}) {
+  const bm = dados.businessmap
+  return (
+    <div
+      role="group"
+      aria-label={EXPORTAR.rotulo}
+      className="flex flex-wrap items-center gap-3"
+      data-testid="botoes-exportar"
+    >
+      <Botao
+        onClick={() =>
+          baixar(
+            nomeDoCsv('indicadores', mes, equipe),
+            montarCsvIndicadores(
+              bm.placar.linhas,
+              dados.acelerato.indicadores,
+              bm.capacidade.total,
+            ),
+          )
+        }
+      >
+        {EXPORTAR.indicadores}
+      </Botao>
+      <Botao
+        onClick={() =>
+          baixar(nomeDoCsv('pessoas', mes, equipe), montarCsvPessoas(bm.capacidade.pessoas))
+        }
+      >
+        {EXPORTAR.pessoas}
+      </Botao>
+      <p className="text-sm text-texto-2">{EXPORTAR.avisoPessoas}</p>
+    </div>
+  )
+}

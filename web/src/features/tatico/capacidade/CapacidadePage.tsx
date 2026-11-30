@@ -7,6 +7,7 @@ import { FiltrosCapacidade, type EquipeCapacidade } from './FiltrosCapacidade'
 import { NotaLinhaDeBase } from './NotaLinhaDeBase'
 import './impressao.css'
 import { BlocoCapacidade } from './BlocoCapacidade'
+import { BotoesExportar } from './BotoesExportar'
 import { CartoesTopo } from './CartoesTopo'
 import { Cruzamentos } from './Cruzamentos'
 import { Distribuicao } from './Distribuicao'
@@ -29,7 +30,7 @@ import {
   VAZIO_ABA,
 } from './textos'
 
-/** Estados da aba. A rota do servidor só chega no L9: até lá a aba mostra o vazio ("sem dado ainda"). */
+/** Estados da aba. Sem dados a aba mostra o vazio ("sem dado ainda"), sem botão de exportar. */
 export type EstadoCapacidade = 'carregando' | 'erro' | 'vazio'
 
 function ComoLer() {
@@ -105,7 +106,7 @@ function Corpo({
 
 /**
  * Aba Capacidade do Tático (119, F1 corrigido pelo HTML): rota `/tatico/capacidade`. Fica fora de `cadencia`, do hash e da exportação do
- * painel (não importa nada de `features/exportar` e o painel não a importa), e não tem botão de exportar.
+ * painel (não importa nada de `features/exportar` e o painel não a importa); tem os dois botões de CSV (F5b), só com dados.
  */
 export default function CapacidadePage({
   estado = 'vazio',
@@ -175,6 +176,7 @@ export default function CapacidadePage({
         onRestaurar={restaurar}
         onImprimir={() => window.print()}
       />
+      {dados ? <BotoesExportar dados={dados} mes={mes} equipe={equipe} /> : null}
       {dados ? <NotaLinhaDeBase base={dados.businessmap.investimento} /> : null}
       <ComoLer />
       <SeletorLocal

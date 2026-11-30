@@ -1,0 +1,65 @@
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { MemoryRouter } from 'react-router'
+import { gerarCapacidadeMock } from '@metricas-dspd/mock'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { Provedores } from '@/app/App'
+import { fonteDeTeste } from '@/test/helpers'
+import { nomeDoCsv } from './BotoesExportar'
+import CapacidadePage from './CapacidadePage'
+
+const HOJE = '2026-11-15T12:00:00-03:00'
+
+function montar(comDados: boolean, url = '/tatico/capacidade') {
+  return render(
+    <Provedores fonte={fonteDeTeste}>
+      <MemoryRouter initialEntries={[url]}>
+        {comDados ? (
+          <CapacidadePage estado="vazio" dados={gerarCapacidadeMock({ hoje: HOJE })} />
+        ) : (
+          <CapacidadePage estado="vazio" />
+        )}
+      </MemoryRouter>
+    </Provedores>,
+  )
+}
+
+afterEach(() => vi.restoreAllMocks())
+
+describe('119 F5b: botões de CSV da aba Capacidade (E1.91)', () => {
+  it('sem dados não há botão de exportar', () => {
+    montar(false)
+    expect(screen.queryByRole('button', { name: /exportar/i })).not.toBeInTheDocument()
+  })
+
+  it('com dados há os dois botões, com o aviso de que a lista não é controle de ponto', () => {
+    montar(true)
+    expect(screen.getByRole('button', { name: 'Exportar indicadores' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Exportar lista por pessoa' })).toBeInTheDocument()
+    expect(screen.getByTestId('botoes-exportar')).toHaveTextContent('não é controle de ponto')
+  })
+
+  it('cada botão baixa o seu arquivo, com mês e recorte no nome', async () => {
+    const u = userEvent.setup()
+    const blobs: Blob[] = []
+    URL.createObjectURL = vi.fn((b: Blob | MediaSource) => (blobs.push(b as Blob), 'blob:x'))
+    URL.revokeObjectURL = vi.fn()
+    const nomes: string[] = []
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (
+      this: HTMLAnchorElement,
+    ) {
+      nomes.push(this.download)
+    })
+    montar(true, '/tatico/capacidade?mes=2026-10')
+    await u.click(screen.getByRole('button', { name: 'Exportar indicadores' }))
+    await u.click(screen.getByRole('button', { name: 'Exportar lista por pessoa' }))
+    expect(nomes).toEqual(['indicadores_2026-10_todas.csv', 'pessoas_2026-10_todas.csv'])
+    const [indicadores, pessoas] = await Promise.all(blobs.map((b) => b.text()))
+    expect(indicadores).toContain('Indicador')
+    expect(pessoas).toContain('Aviso de amostra')
+  })
+
+  it('o recorte no nome do arquivo não carrega espaço nem barra', () => {
+    expect(nomeDoCsv('indicadores', '2026-10', 'time a/b')).toBe('indicadores_2026-10_time-a-b.csv')
+  })
+})

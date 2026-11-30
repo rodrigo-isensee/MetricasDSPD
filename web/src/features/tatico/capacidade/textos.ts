@@ -271,3 +271,11 @@ export const GOVERNANCA = {
   sustentacao: { categoria: 'Sustentação', valor: 'vem do Acelerato' },
   semProjeto: (horas: string) => `${horas} sem projeto no quadro 35`,
 } as const
+
+/** F5b: botões de CSV da aba. Só aparecem com dados; o arquivo 2 tem nome de pessoa, por isso o aviso. */
+export const EXPORTAR = {
+  rotulo: 'Exportar a aba',
+  indicadores: 'Exportar indicadores',
+  pessoas: 'Exportar lista por pessoa',
+  avisoPessoas: 'A lista por pessoa não é controle de ponto nem avaliação individual.',
+} as const
