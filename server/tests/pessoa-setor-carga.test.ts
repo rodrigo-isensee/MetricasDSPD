@@ -35,7 +35,7 @@ describe('113 K-600 L4: carga', () => {
   it('simula por padrão: lê em READ ONLY, nada é escrito e a saída só tem contagens', async () => {
     const b = banco();
     const r = await carregarPessoaSetor({ coletor: b.coletor, ref: b.ref, S }, lista(), args(false));
-    expect(r).toEqual({ lidas: 1, casadas: 1, semPar: 0, ambiguas: 0, abertas: 1, fechadas: 0, iguais: 0, gravou: false });
+    expect(r).toEqual({ lidas: 1, casadas: 1, semPar: 0, ambiguas: 0, abertas: 1, fechadas: 0, iguais: 0, grupos: 0, contasAgrupadas: 0, abertasGrupo: 0, fechadasGrupo: 0, iguaisGrupo: 0, gravou: false });
     expect(b.coletorSql.map((c) => c.sql)).toContain('SET TRANSACTION READ ONLY');
     expect(b.refSql).toEqual([]);
     expect(JSON.stringify(b.coletorSql)).not.toContain(NOME);
