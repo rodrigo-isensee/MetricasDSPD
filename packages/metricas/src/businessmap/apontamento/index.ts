@@ -237,6 +237,13 @@ export {
   type ResultadoPorFaixa,
 } from './faixa'
 export {
+  esforcoNaEntrega,
+  inicioDaLeituraDoEsforco,
+  type EsforcoNaEntrega,
+  type OrigemDoEsforco,
+  type VersaoDoEsforco,
+} from './esforco-na-entrega'
+export {
   calcularCusto,
   type CustoAdministrativo,
   type CustoPorEntrega,

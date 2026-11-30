@@ -2,7 +2,7 @@ import type { Esquemas } from '../../plataforma/db/esquemas.js';
 import type { Consultavel } from '../../plataforma/db/pool.js';
 
 // Pedido 119 (L9, ADR 0020 R12-2). Só leitura, com o papel `dspd_api_capacidade` (GRANT por coluna, `COLUNAS_API_CAPACIDADE`): nenhuma consulta usa `SELECT *`, `logged_time_id`,
-// `responsavel_id`, `responsaveis`, comentário, tabela `stg_`/`evt_`/`*_versao` nem o schema do Acelerato. O nome de schema vem de `Esquemas` (nunca da requisição) e todo valor
+// `responsavel_id`, `responsaveis`, comentário, tabela `stg_`/`evt_`/`*_versao` (a única exceção é `lerVersoesDoEsforco`, só `dim_card_versao`: `card_id`, `vigente_de`, `esforco_declarado`) nem o schema do Acelerato. O nome de schema vem de `Esquemas` (nunca da requisição) e todo valor
 // da requisição vai por parâmetro. A coluna do nome (`responsavel_nome`) só é lida por `lerNomes`, que o serviço só chama com o interruptor de nome ligado (R12-3).
 
 /** Hora apontada, já somada por mês e por card-alvo (a subtarefa segue o card dela, P5). Sem pessoa. */
@@ -78,6 +78,26 @@ export async function lerHorasDasEntregas(db: Consultavel, S: Esquemas, entregas
      HAVING SUM(f.segundos) > 0`,
     [entregas.map((e) => e.cardId), entregas.map((e) => e.ate)]);
   return new Map(r.rows.map((l) => [l.card_id, Number(l.segundos)]));
+}
+
+/** Uma versão do Esforço de um card (`dim_card_versao`): o instante da coleta que a viu (ms) e o valor em horas. Sem pessoa. */
+export interface LinhaVersaoDoEsforco { cardId: string; vigenteDe: number; esforco: number | null }
+
+/**
+ * K916-R1a (P-K916-2, P-K916-R1 = b): as versões do Esforço dos cards pedidos e o T0 (menor `vigente_de` com Esforço não nulo, em toda a base). Só `card_id`, `vigente_de` e
+ * `esforco_declarado` de `dim_card_versao`; nunca `pessoa_ref` nem `responsaveis` (guarda K-775: esta consulta não lê pessoa). Nada é escolhido aqui: a versão vigente no fim do
+ * dia da entrega e o "primeiro lido" são da biblioteca (`esforcoNaEntrega`, T2.5). Sem cards, só o T0.
+ */
+export async function lerVersoesDoEsforco(db: Consultavel, S: Esquemas, cardIds: readonly string[]): Promise<{ versoes: LinhaVersaoDoEsforco[]; inicioDaLeitura: number | null }> {
+  const t0 = await db.query<{ t0: number | null }>(
+    `SELECT (extract(epoch FROM MIN(vigente_de)) * 1000)::float8 AS t0 FROM ${S.bm}.dim_card_versao WHERE esforco_declarado IS NOT NULL`);
+  const inicioDaLeitura = t0.rows[0]?.t0 ?? null;
+  if (cardIds.length === 0) return { versoes: [], inicioDaLeitura };
+  const r = await db.query<{ card_id: string; vigente_de: number; esforco: string | null }>(
+    `SELECT card_id, (extract(epoch FROM vigente_de) * 1000)::float8 AS vigente_de, esforco_declarado AS esforco
+     FROM ${S.bm}.dim_card_versao WHERE card_id = ANY($1::text[]) ORDER BY card_id, vigente_de`,
+    [[...cardIds]]);
+  return { versoes: r.rows.map((l) => ({ cardId: l.card_id, vigenteDe: Number(l.vigente_de), esforco: l.esforco === null ? null : Number(l.esforco) })), inicioDaLeitura };
 }
 
 /** Hora do mês escolhido com a raiz-projeto dela (`iniciativa_card_id`, B-GOV1): a entrada da Governança. Sem pessoa. */
