@@ -32,7 +32,7 @@ export function corDoMotivo(dominio: readonly string[], motivo: string): CorGraf
   return motivo === MOTIVO_OUTRO || i < 0 || i > 4 ? 7 : ((i + 1) as CorGrafico)
 }
 
-/** Distribuição e evolução mensal de um domínio fechado (S5 e S6): percentuais somem com menos de 20. */
+/** Distribuição e evolução mensal de um domínio fechado (S5 e S6): de 1 a 19 chamados o percentual vem com o selo de amostra pequena. */
 export function CartaoMotivos({
   chave,
   dominio,
@@ -163,7 +163,9 @@ export function CartaoMotivos({
               modo="empilhado"
               formatar={(v) => fmtPct(v, 0)}
               categorias={evolucao.map((e) => ({
-                rotulo: fmtMes(e.mes),
+                rotulo: e.motivos.some((m) => m.pctAmostraPequena)
+                  ? `${fmtMes(e.mes)} (amostra pequena)`
+                  : fmtMes(e.mes),
                 emAndamento: e.emAndamento,
                 valores: Object.fromEntries(e.motivos.map((m) => [m.motivo, pctDe(m)])),
               }))}
