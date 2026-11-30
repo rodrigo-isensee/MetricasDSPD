@@ -354,7 +354,7 @@ export interface FraseDoAchado {
  * Frase de cada código de achado (textos do UX, item 2). Código desconhecido (versão nova do servidor) ou
  * `valores` sem as chaves esperadas: devolve `null` e o achado é descartado sem erro visível.
  */
-export function fraseDoAchado(a: AchadoLido, rotuloForaDoEscopo = false): FraseDoAchado | null {
+export function fraseDoAchado(a: AchadoLido): FraseDoAchado | null {
   const v = a.valores
   switch (a.codigo) {
     case 'nao-classificado-alto': {
@@ -389,9 +389,8 @@ export function fraseDoAchado(a: AchadoLido, rotuloForaDoEscopo = false): FraseD
       const pct = num(v.pct)
       if (pct === null) return null
       const nome = txt(a.rotuloRef)
-      const sufixo = rotuloForaDoEscopo ? ' (fora dos quadros coletados)' : ''
       return {
-        frase: `${nome ? `O projeto '${nome}${sufixo}'` : 'Um projeto'} concentra ${fmtNumero(pct, 0)}% das horas de projeto no período.`,
+        frase: `${nome ? `O projeto '${nome}'` : 'Um projeto'} concentra ${fmtNumero(pct, 0)}% das horas de projeto no período.`,
         atalho: { tipo: 'projeto', rotulo: 'Ver apontamentos' },
       }
     }

@@ -306,7 +306,7 @@ export const RESPOSTA_FICTICIA: RespostaApontamento = {
       { id: '1042', rotulo: 'Iniciativa Portal do Cliente', foraDoEscopo: false },
       { id: '1077', rotulo: 'Iniciativa Integração Financeira', foraDoEscopo: false },
       { id: '1103', rotulo: 'Iniciativa Migração de Relatórios', foraDoEscopo: false },
-      { id: '1190', rotulo: 'Iniciativa Apoio ao Fiscal', foraDoEscopo: true },
+      { id: '1190', rotulo: 'Iniciativa Apoio ao Fiscal', foraDoEscopo: false },
       { id: '1201', rotulo: 'Iniciativa Piloto', foraDoEscopo: false },
       { id: '1250', rotulo: 'Iniciativa Estudo', foraDoEscopo: false },
     ],
@@ -335,7 +335,7 @@ export const RESPOSTA_FICTICIA: RespostaApontamento = {
       linha('1042', 'Iniciativa Portal do Cliente', 201, 114),
       linha('1077', 'Iniciativa Integração Financeira', 180, 119),
       linha('1103', 'Iniciativa Migração de Relatórios', 130, 84),
-      linha('1190', 'Iniciativa Apoio ao Fiscal', 110, 62, { foraDoEscopo: true }),
+      linha('1190', 'Iniciativa Apoio ao Fiscal', 110, 62),
       linha('1201', 'Iniciativa Piloto', 28, 19),
       linha('1250', 'Iniciativa Estudo', 10.5, 9),
       // Sete projetos pequenos (14 h, 14 apontamentos tirados do primeiro): com 13 no total, a tela prova que

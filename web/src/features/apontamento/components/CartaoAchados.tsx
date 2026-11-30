@@ -23,7 +23,7 @@ export function achadosExibidos(r: RespostaApontamento): Exibido[] {
       a.codigo === 'concentracao-em-projeto'
         ? r.opcoes.projetos.find((p) => p.rotulo === a.rotuloRef)
         : undefined
-    const f = fraseDoAchado(a, projeto?.foraDoEscopo ?? false)
+    const f = fraseDoAchado(a)
     if (!f) return []
     const at = f.atalho
     const acao: Acao | null =
