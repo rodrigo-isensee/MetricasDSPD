@@ -8,7 +8,7 @@ import { FonteFixa } from '@/features/painel/testes/fonteFixa'
 import { dominioDe } from '@/features/exportar/gerar'
 import { fonteExportavel } from '@/features/exportar/modelo'
 import { itensDoNivel } from '@/features/exportar/selecao'
-import { fonteDeTeste, renderizarApp, renderizarCartao } from '@/test/helpers'
+import { fonteDeTeste, ocultarPeloPainel, renderizarApp, renderizarCartao } from '@/test/helpers'
 import { CartaoPV1 } from './CartaoPV1'
 import { fmtTri, nomeDaFaixa, textoContagem } from './formatar'
 
@@ -638,8 +638,7 @@ describe('painel Sustentação com a PV1', () => {
 
 describe('Preferências com a PV1', () => {
   it('o grupo "Percepção de valor" lista a PV1 só na Sustentação e o contador de cartões fecha', async () => {
-    const u = userEvent.setup()
-    renderizarApp('/preferencias')
+    const { roteador } = renderizarApp('/preferencias')
     const grupo = await screen.findByTestId('grupo-sustentacao')
     const caixa = within(grupo).getByRole('checkbox', {
       name: /Percepção de valor do serviço \(PV1\)/,
@@ -656,10 +655,13 @@ describe('Preferências com a PV1', () => {
     expect(within(grupo).getByTestId('contador-sustentacao')).toHaveTextContent(
       '1 de 1 da pesquisa de percepção',
     )
-    await u.click(caixa)
-    expect(within(grupo).getByTestId('contador-sustentacao')).toHaveTextContent(
-      '0 de 1 da pesquisa de percepção',
-    )
+    expect(caixa).toBeChecked()
+    await ocultarPeloPainel(roteador, { sustentacao: ['pv1'] })
+    expect(
+      await within(await screen.findByTestId('grupo-sustentacao')).findByTestId(
+        'contador-sustentacao',
+      ),
+    ).toHaveTextContent('0 de 1 da pesquisa de percepção')
   })
 })
 

@@ -11,7 +11,7 @@ import {
 } from '@metricas-dspd/contratos'
 import { CartaoMetrica } from '@/components/ui'
 import { SemDadoRealErro } from '@/data'
-import { fonteDeTeste, ocultarNaSessao, renderizarApp } from '@/test/helpers'
+import { fonteDeTeste, ocultarTudoPeloPopover, renderizarApp } from '@/test/helpers'
 import { fraseDoMotivo } from '@/lib/fraseDoMotivo'
 import { contarSemDadoReal, origemDoCartao } from './OrigemDosCartoes'
 
@@ -254,9 +254,10 @@ describe('Visão geral sem dado real', () => {
 
 describe('painel com todas as métricas ocultas (P-5 = B)', () => {
   it('a faixa "Período de ajuste", o selo de frescor e a nota de sem dado real continuam visíveis', async () => {
-    // As 12 do núcleo se espalham pela Diária e pela Semanal: oculta tudo nas Preferências e vai para o painel.
+    // As 12 do núcleo se espalham pela Diária e pela Semanal: oculta tudo pelo popover de cada tela e fica na Semanal.
     const { roteador } = renderizarApp('/preferencias', fonteApi())
-    await ocultarNaSessao({ operacional: cartoesDoPainel('operacional').map((c) => c.id) })
+    await ocultarTudoPeloPopover(roteador, '/operacional?cadencia=diaria')
+    await ocultarTudoPeloPopover(roteador, '/operacional?cadencia=semanal')
     await act(() => roteador.navigate('/operacional?cadencia=semanal'))
     expect(await screen.findByTestId('painel-oculto-vazio')).toBeInTheDocument()
     await waitFor(() =>

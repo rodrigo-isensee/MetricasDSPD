@@ -10,7 +10,7 @@ import {
 } from '@metricas-dspd/contratos'
 import { MockFonteMetricas } from '@/data/mock/MockFonteMetricas'
 import { FonteAjustada } from '@/features/painel/testes/fonteFixa'
-import { ocultarNaSessao, renderizarApp } from '@/test/helpers'
+import { ocultarPeloPainel, renderizarApp } from '@/test/helpers'
 import { limiteEspera } from '@/test/espera'
 
 afterEach(() => window.localStorage.clear())
@@ -505,9 +505,9 @@ describe('Resumo: filtros, preferências e exportação (CA-29, CA-30)', () => {
   })
 
   it('K-446 CA-8 e CA-9: cartão oculto vira marcador, a série some, "Mostrar" volta, e nenhuma chave nova é gravada', async () => {
-    // O Resumo não tem o botão Ocultar: oculta nas Preferências e abre o Resumo.
+    // O Resumo não tem o botão Ocultar: oculta pelo painel de cada cartão e abre o Resumo.
     const { roteador } = renderizarApp('/preferencias')
-    await ocultarNaSessao({ operacional: ['o3'], sustentacao: ['s2'] })
+    await ocultarPeloPainel(roteador, { operacional: ['o3'], sustentacao: ['s2'] }, null)
     await act(() => roteador.navigate('/operacional'))
     const p85 = await numero('p85')
     expect(within(p85).getByTestId('numero-p85-oculto')).toHaveTextContent(
@@ -540,7 +540,11 @@ describe('Resumo: filtros, preferências e exportação (CA-29, CA-30)', () => {
 
   it('com as duas séries de um bloco ocultas, a tendência dele some inteira', async () => {
     const { roteador } = renderizarApp('/preferencias')
-    await ocultarNaSessao({ operacional: ['o3', 'o4'], sustentacao: ['s2', 's3'] })
+    await ocultarPeloPainel(
+      roteador,
+      { operacional: ['o3', 'o4'], sustentacao: ['s2', 's3'] },
+      null,
+    )
     await act(() => roteador.navigate('/operacional'))
     await numero('p85')
     await numero('volume')
