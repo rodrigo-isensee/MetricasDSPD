@@ -1,0 +1,3 @@
+### Adicionado
+
+- Aba Capacidade (pedido 119, GV-B3b, E1.317): a resposta passa a trazer `governanca.provaReal`, a prova real da Governança, só comparação e fora do `total` e do `projetoPpm`. Cada projeto do quadro 35 com hora da equipe escolhida no mês sai com o título do card do projeto (P-GV-T), as horas do mês e o acumulado do projeto inteiro, de todas as equipes e sem corte inicial até o fim do mês (P-GV-E), e a marca "menos de 100 h"; hora excluída não conta. Uma consulta só (`lerProvaReal`), com o `cardId` em texto e a ordem neutra por id. O papel da aba ganha SELECT por coluna em `dim_card.titulo` (texto do card, sem coluna de pessoa); sem migração de esquema, só o GRANT (`deploy/sql/9000_grants.sql` e `consolidado.sql`).

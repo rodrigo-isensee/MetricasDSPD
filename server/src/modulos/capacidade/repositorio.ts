@@ -105,6 +105,35 @@ export async function lerHorasDaGovernanca(db: Consultavel, S: Esquemas, de: str
   return r.rows.map((l) => ({ mes: l.mes, tipo: l.tipo, tipoNome: l.tipo_nome, objetivo: l.objetivo, finalidade: l.finalidade, categoriaTipo: l.categoria_tipo, iniciativaCardId: l.iniciativa, apontamentos: l.apontamentos, segundos: Number(l.segundos) }));
 }
 
+/** Projeto do quadro 35 com hora no mês da Governança, para a prova real (GV-B3b). Sem pessoa. */
+export interface LinhaProvaRealLida { cardId: string; titulo: string | null; segundosMes: number; segundosAcumulados: number }
+
+/**
+ * GV-B3b (P-GV-E, projeto inteiro; P-GV-T, com o título): os projetos (`iniciativa_card_id`) com hora ativa no mês de `fimDoMes` (do dia 1 até ele), no recorte de equipe do card-alvo
+ * (`equipes` nulo = sem recorte), com os segundos do mês no recorte e o acumulado do projeto inteiro: todas as equipes, sem corte inicial, até `fimDoMes`. Hora excluída não conta.
+ * Uma consulta só, o acumulado pelo índice `ix_fato_apontamento_iniciativa`. Só colunas que o papel lê (o título é `dim_card.titulo`, do card do projeto); sem `pessoa_ref`.
+ */
+export async function lerProvaReal(db: Consultavel, S: Esquemas, fimDoMes: string, equipes: readonly string[] | null): Promise<LinhaProvaRealLida[]> {
+  if (equipes !== null && equipes.length === 0) return [];
+  const r = await db.query<{ iniciativa: string; titulo: string | null; segundos_mes: string; segundos_acumulados: string }>(
+    `WITH mes AS (
+       SELECT f.iniciativa_card_id AS iniciativa, SUM(f.segundos)::bigint AS segundos
+       FROM ${S.bm}.fato_apontamento f
+       LEFT JOIN ${S.bm}.dim_card c ON c.card_id = f.card_id
+       LEFT JOIN ${S.bm}.dim_card p ON p.card_id = f.parent_card_id
+       LEFT JOIN ${S.bm}.dim_card a ON a.card_id = COALESCE(CASE WHEN f.subtask_id IS NOT NULL THEN p.card_id END, c.card_id, p.card_id)
+       WHERE f.excluido_em IS NULL AND f.iniciativa_card_id IS NOT NULL AND f.data_apontamento BETWEEN date_trunc('month', $1::date)::date AND $1::date
+         AND ($2::text[] IS NULL OR a.equipe = ANY($2::text[]))
+       GROUP BY 1)
+     SELECT m.iniciativa, d.titulo, m.segundos AS segundos_mes,
+            (SELECT COALESCE(SUM(g.segundos), 0)::bigint FROM ${S.bm}.fato_apontamento g
+              WHERE g.iniciativa_card_id = m.iniciativa AND g.excluido_em IS NULL AND g.data_apontamento <= $1::date) AS segundos_acumulados
+     FROM mes m LEFT JOIN ${S.bm}.dim_card d ON d.card_id = m.iniciativa
+     ORDER BY m.iniciativa`,
+    [fimDoMes, equipes === null ? null : [...equipes]]);
+  return r.rows.map((l) => ({ cardId: l.iniciativa, titulo: l.titulo, segundosMes: Number(l.segundos_mes), segundosAcumulados: Number(l.segundos_acumulados) }));
+}
+
 /** Apontamento a apontamento, sem pessoa: só a data, os segundos e a categoria do tipo do card (a entrada do retrabalho da biblioteca, L3, que conta apontamentos para o piso de 20). */
 export interface LinhaRetrabalhoBruta {
   /** AAAA-MM-DD. */

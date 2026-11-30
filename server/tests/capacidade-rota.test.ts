@@ -1,4 +1,4 @@
-import { respostaCapacidadeSchema } from '@metricas-dspd/contratos';
+import { MAX_ROTULO, respostaCapacidadeSchema } from '@metricas-dspd/contratos';
 import { acelerato, businessmap, CALENDARIO_PADRAO } from '@metricas-dspd/metricas';
 import { diaDeIso, instanteDeIso } from '@metricas-dspd/metricas/core';
 import type { Chamado } from '@metricas-dspd/metricas/acelerato';
@@ -70,6 +70,8 @@ interface Opcoes {
   linhasRetrabalho?: { data: string; segundos: string; categoria_tipo: string | null }[];
   /** CPE-2: horas até a entrega de cada story entregue (a soma em si é do SQL); ausente = nenhuma. */
   horasEntregas?: { card_id: string; segundos: string }[];
+  /** GV-B3b: projetos com hora no mês e o acumulado do projeto inteiro (a soma em si é do SQL); ausente = nenhum. */
+  provaReal?: { iniciativa: string; titulo: string | null; segundos_mes: string; segundos_acumulados: string }[];
 }
 const HORAS = [
   { mes: '2026-10', tipo: 'Melhoria', objetivo: 'obrigacao_legal', categoria_tipo: 'melhoria', apontamentos: 30, segundos: '100000' },
@@ -89,6 +91,7 @@ function banco(op: Opcoes = {}) {
     if (t.includes('ref_calendario_aplicacao')) return op.feriados === undefined ? [] : [{ calendario_id: '1', offset_minutos: -180 }];
     if (t.includes('FROM dspd_core.ref_feriado WHERE')) return (op.feriados ?? []).map((data) => ({ data }));
     if (t.includes('unnest($1::text[], $2::date[])')) return op.horasEntregas ?? [];
+    if (t.includes('WITH mes AS')) return op.provaReal ?? [];
     if (t.includes('f.iniciativa_card_id::text AS iniciativa')) return op.horasGov ?? (op.horas ?? HORAS).map((h) => ({ ...h, iniciativa: null })).filter((h) => h.mes === String(c.valores[0]).slice(0, 7));
     if (t.includes("to_char(f.data_apontamento, 'YYYY-MM') AS mes")) return op.horas ?? HORAS;
     if (t.includes("to_char(f.data_apontamento, 'YYYY-MM-DD') AS data")) return op.linhasRetrabalho ?? [];
@@ -239,6 +242,34 @@ describe('GET /api/v1/tatico/capacidade: resposta', () => {
     }
     expect(db.chamadas.filter((c) => c.texto.includes('f.iniciativa_card_id::text AS iniciativa'))).toHaveLength(1);
     expect(db.chamadas.find((c) => c.texto.includes('f.iniciativa_card_id::text AS iniciativa'))!.valores[0]).toBe('2026-10-01');
+  });
+
+  it('GV-B3b: prova real na rota, cardId em texto, ordem neutra por id, título só quando existe e cortado; nem o total nem o projetoPpm mudam com a prova (A2 da GV-B3a)', async () => {
+    const horasGov = [
+      { mes: '2026-10', tipo: 'Melhoria', objetivo: 'obrigacao_legal', categoria_tipo: 'melhoria', iniciativa: '77', apontamentos: 20, segundos: '60000' },
+      { mes: '2026-10', tipo: 'Melhoria', objetivo: 'obrigacao_legal', categoria_tipo: 'melhoria', iniciativa: null, apontamentos: 10, segundos: '40000' },
+      { mes: '2026-10', tipo: 'Bug', objetivo: null, categoria_tipo: 'bug_interno', iniciativa: null, apontamentos: 25, segundos: '50000' },
+    ];
+    const provaReal = [
+      { iniciativa: '120', titulo: 'Projeto longo '.repeat(40), segundos_mes: '7200', segundos_acumulados: String(90 * 3600) },
+      { iniciativa: '9', titulo: null, segundos_mes: '3600', segundos_acumulados: String(100 * 3600) },
+      { iniciativa: '300', titulo: '  ', segundos_mes: '0', segundos_acumulados: '1' },
+    ];
+    const sem = respostaCapacidadeSchema.parse((await get((await montar({ horasGov })).app, URL_OK)).json()).businessmap.investimento;
+    const { app, db } = await montar({ horasGov, provaReal });
+    const inv = respostaCapacidadeSchema.parse((await get(app, URL_OK)).json()).businessmap.investimento;
+    expect(sem.governanca?.provaReal).toEqual({ limiteSegundos: 360000, projetos: [] });
+    expect(inv.governanca?.provaReal?.limiteSegundos).toBe(360000);
+    expect(inv.governanca?.provaReal?.projetos).toEqual([
+      { cardId: '9', segundosMes: 3600, segundosAcumulados: 360000, abaixoDoLimite: false },
+      { cardId: '120', titulo: 'Projeto longo '.repeat(40).slice(0, MAX_ROTULO), segundosMes: 7200, segundosAcumulados: 324000, abaixoDoLimite: true },
+    ]);
+    expect(inv.governanca?.linhas).toEqual(sem.governanca?.linhas);
+    expect(inv.total).toEqual(sem.total);
+    expect(inv.governanca?.semProjetoSegundos).toBe(sem.governanca?.semProjetoSegundos);
+    const chamada = db.chamadas.filter((c) => c.texto.includes('WITH mes AS'));
+    expect(chamada).toHaveLength(1);
+    expect(chamada[0]!.valores).toEqual(['2026-10-31', ['Time Alfa']]);
   });
 
   describe('CPE-2: custo por entrega (todas as horas do card até a entrega; story sem hora fora, P-CPE1 = 1a provisório)', () => {
