@@ -72,6 +72,7 @@ export {
   calcularPlacar,
   indicadoresParaPlacar,
   itensEntregues,
+  type ExtrasDoPlacar,
   leituraDaLinha,
   mesAnterior,
   type CategoriaDeCard,
