@@ -124,6 +124,28 @@ describe('K-658 L10: S5 de 1 a 19 chamados', () => {
     expect(leitura).not.toHaveTextContent('1 chamados')
   })
 
+  it('(a4) sem o irmão a leitura diz o que a tela mostra: contagens sim, percentual não enviado', async () => {
+    const el = await cartaoPronto(
+      'S5',
+      URL_S5,
+      fonteCom('S5', (r) => pequeno(r, 8, false)),
+      (c) => c.querySelector('[data-testid="leitura-S5"]') !== null,
+    )
+    const leitura = within(el).getByTestId('leitura-S5')
+    expect(leitura).toHaveTextContent('as contagens aparecem; o percentual não foi enviado.')
+    expect(leitura).not.toHaveTextContent('vêm com o aviso')
+  })
+
+  it('(a5) na evolução o mês pequeno é marcado no próprio rótulo do eixo', async () => {
+    const el = await cartaoPronto(
+      'S5',
+      URL_S5_EVOLUCAO,
+      fonteCom('S5', (r) => pequeno(r, 8)),
+      (c) => c.textContent.includes('(amostra pequena)'),
+    )
+    expect(el).toHaveTextContent(/\w{3}\/\d{4} \(amostra pequena\)/)
+  })
+
   it('(c) 20 chamados ou mais: nenhum aviso e o percentual do campo velho', async () => {
     const el = await cartaoPronto('S5', URL_S5, fonteDeTeste, (c) =>
       c.textContent.includes('Motivo'),
