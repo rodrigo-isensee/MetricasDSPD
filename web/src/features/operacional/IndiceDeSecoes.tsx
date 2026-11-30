@@ -2,6 +2,7 @@ import { useRef, type MouseEvent } from 'react'
 import { usePreferenciasPainel, type ItemAtencao } from '@/components/ui'
 import { focarSecao } from '@/lib/focarSecao'
 import { useAlturaCss } from '@/lib/useAlturaCss'
+import { useSecaoAoGirar } from '@/lib/useSecaoAoGirar'
 
 export type SecaoDoIndice = readonly [id: string, nome: string, cartoes: readonly string[]]
 
@@ -60,6 +61,7 @@ export function IndiceDeSecoes({
   const prefs = usePreferenciasPainel()
   const nav = useRef<HTMLElement>(null)
   useAlturaCss(fixo ? nav : SEM_REF, '--h-indice')
+  useSecaoAoGirar() // F12e: Operacional, Sustentação e Apontamento montam este índice
   const visiveis = secoes.filter(([id, , ids]) => {
     if (!prefs) return true
     if (id === SECAO_MAIS_METRICAS[0])
