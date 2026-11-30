@@ -1076,6 +1076,21 @@ export const VERSAO_CRITERIO_CAPACIDADE_FAIXA: VersaoCriterioApontamento = {
   familia: 'capacidade',
 }
 
+/**
+ * Pedido 119 (K916-L1b, E1.246, T2.6): custo médio por faixa de tamanho = horas até a entrega (card e subtarefas, gravado no pedido 119 às 06:33) x valor médio
+ * da hora, dividido pelas stories da faixa; esforço em horas (P-K916-1); só stories, janela de 12 semanas, faixa com menos de 20 itens sem número.
+ * Data provisória (a do PR): o dono confirma a da release.
+ */
+export const VERSAO_CRITERIO_CAPACIDADE_FAIXA_CUSTO: VersaoCriterioApontamento = {
+  id: 'criterio-2026-11-30-capacidade-faixa-custo',
+  data: '2026-11-30',
+  descricao:
+    'Custo médio por faixa de tamanho: horas do card e das subtarefas até a entrega vezes o valor médio da hora, dividido pelas stories da faixa (esforço em horas); só stories da janela de 12 semanas; faixa com menos de 20 itens sem número; nunca por pessoa nem como meta',
+  afeta: [],
+  ocultaNaHomologacao: true,
+  familia: 'capacidade',
+}
+
 /** Valor médio da hora (decisão do dono de 2026-11-28 13:33): vigente desde a data da versão; a rota lê o valor da configuração e passa à biblioteca. */
 export const VALOR_HORA_PADRAO_REAIS = 140
 
@@ -1099,6 +1114,7 @@ export const VERSOES_DA_CAPACIDADE: readonly VersaoCriterioApontamento[] = [
   VERSAO_CRITERIO_CAPACIDADE_GOVERNANCA,
   VERSAO_CRITERIO_CAPACIDADE_CRUZAMENTOS_REGRA_PLACAR,
   VERSAO_CRITERIO_CAPACIDADE_FAIXA,
+  VERSAO_CRITERIO_CAPACIDADE_FAIXA_CUSTO,
 ]
 
 /** Versões do apontamento, à parte das métricas. */

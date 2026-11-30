@@ -91,4 +91,30 @@ describe('faixa pelo Esforço (K916-L1, E1.176)', () => {
     )
     expect(faixa(r, 'M').n).toBe(2)
   })
+
+  it('custo médio da faixa: horas até a entrega x valor da hora / itens; 19 itens sem número', () => {
+    const r = calcularPorFaixa(lote(20), janela, undefined, 140)
+    expect(faixa(r, 'M').custoMedioReais).toBe(280)
+    expect(
+      faixa(calcularPorFaixa(lote(19), janela, undefined, 140), 'M').custoMedioReais,
+    ).toBeNull()
+  })
+
+  it('custo médio da faixa: sem valor da hora ou inválido não publica; só a faixa do item tem custo', () => {
+    for (const v of [null, 0, -5, Number.NaN])
+      expect(
+        faixa(calcularPorFaixa(lote(20), janela, undefined, v), 'M').custoMedioReais,
+      ).toBeNull()
+    const r = calcularPorFaixa(lote(20), janela, undefined, 140)
+    expect(faixa(r, 'G').custoMedioReais).toBeNull()
+  })
+
+  it('custo médio da faixa: media de horas diferentes e frente fora do custo', () => {
+    const itens = [
+      ...lote(10, { segundos: 3600 }),
+      ...Array.from({ length: 10 }, (_, i) => item(50 + i, { segundos: 10800 })),
+      item(99, { tipo: 'frente', segundos: 360000 }),
+    ]
+    expect(faixa(calcularPorFaixa(itens, janela, undefined, 100), 'M').custoMedioReais).toBe(200)
+  })
 })

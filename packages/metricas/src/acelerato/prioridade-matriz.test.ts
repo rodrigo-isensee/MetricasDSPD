@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { PRIORIDADES } from '@metricas-dspd/contratos'
+import { VERSOES_DA_BIBLIOTECA } from '../core/criterios'
 import { VERSAO_CRITERIO_MATRIZ_PRIORIDADE_V1, prioridadePelaMatriz } from './prioridade-matriz'
 
 const I = ['Alto', 'Médio', 'Baixo'] as const
@@ -59,5 +60,14 @@ describe('prioridadePelaMatriz', () => {
   it('critério tem data e id únicos', () => {
     expect(VERSAO_CRITERIO_MATRIZ_PRIORIDADE_V1.data).toBe('2026-11-30')
     expect(VERSAO_CRITERIO_MATRIZ_PRIORIDADE_V1.id).toContain('matriz')
+    const ids = VERSOES_DA_BIBLIOTECA.map((v) => v.id)
+    expect(new Set(ids).size).toBe(ids.length)
+  })
+
+  it('critério fica fora de VERSOES_DA_BIBLIOTECA (P-K529-2: nada na tela)', () => {
+    expect(VERSOES_DA_BIBLIOTECA).not.toContain(VERSAO_CRITERIO_MATRIZ_PRIORIDADE_V1)
+    expect(VERSOES_DA_BIBLIOTECA.map((v) => v.id)).not.toContain(
+      VERSAO_CRITERIO_MATRIZ_PRIORIDADE_V1.id,
+    )
   })
 })
