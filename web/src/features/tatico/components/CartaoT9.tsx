@@ -1,5 +1,5 @@
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
-import { CartaoMetrica, RegiaoRolavel } from '@/components/ui'
+import { CartaoMetrica, TabelaDados } from '@/components/ui'
 import { fmtInteiro, fmtPct } from '@/lib/formatar'
 import { NOTAS_TATICO } from '../notas'
 import { rotulosDeProjetos } from '../rotuloProjeto'
@@ -68,71 +68,45 @@ export function CartaoT9({ filtros }: { filtros: FiltrosFluxo }) {
             <li>A fazer: contorno</li>
             <li>Adicionadas após o início: hachura cruzada</li>
           </ul>
-          <RegiaoRolavel rotulo="Avanço e escopo por projeto" testid="tabela-T9">
-            <table className="w-full text-sm">
-              <caption className="sr-only">Avanço real e escopo por projeto</caption>
-              <thead>
-                <tr>
-                  <th scope="col" className="px-2 py-1 text-left">
-                    Projeto
-                  </th>
-                  <th scope="col" className="px-2 py-1 text-left">
-                    Frentes
-                  </th>
-                  <th scope="col" className="px-2 py-1 text-left">
-                    Avanço e escopo
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {projetos.map((p) => (
-                  <tr key={p.projetoId} className="border-t border-borda">
-                    <th scope="row" className="px-2 py-1 text-left font-medium">
-                      {rotulo(p)}
-                    </th>
-                    <td className="px-2 py-1">
-                      <div
-                        aria-hidden="true"
-                        className="flex h-4 w-48 gap-px overflow-hidden rounded"
-                      >
-                        {(['concluidas', 'andamento', 'aFazer', 'adicionadas'] as const).map(
-                          (k) => {
-                            const n =
-                              k === 'concluidas'
-                                ? p.concluidas
-                                : k === 'andamento'
-                                  ? p.emAndamento
-                                  : k === 'aFazer'
-                                    ? p.aFazer
-                                    : p.adicionadas
-                            return n > 0 ? (
-                              <span key={k} style={{ ...ESTILOS[k], flexGrow: n }} />
-                            ) : null
-                          },
-                        )}
-                      </div>
-                    </td>
-                    <td className="px-2 py-1">
-                      {fmtInteiro(p.concluidas)} de {fmtInteiro(p.totalFrentes)} frentes (
-                      {fmtPct(p.avancoPct)}) ·{' '}
-                      {p.originais === 0 ? (
-                        <>
-                          {p.adicionadas === 1 ? 'Frente adicionada' : 'Frentes adicionadas'} depois
-                          do início: +{fmtInteiro(p.adicionadas)} (sem frente original)
-                        </>
-                      ) : (
-                        <>
-                          {p.adicionadas === 1 ? 'Frente adicionada' : 'Frentes adicionadas'} depois
-                          do início: +{fmtInteiro(p.adicionadas)} ({fmtInteiro(p.originais)}{' '}
-                          originais; o escopo cresceu {fmtPct(p.crescimentoEscopoPct)})
-                        </>
-                      )}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </RegiaoRolavel>
+          <TabelaDados
+            codigo="T9"
+            legenda="Avanço real e escopo por projeto"
+            vazio="Nenhum projeto com frentes no escopo."
+            colunas={[
+              { chave: 'p', titulo: 'Projeto' },
+              { chave: 'f', titulo: 'Frentes' },
+              { chave: 'a', titulo: 'Avanço e escopo' },
+            ]}
+            linhas={projetos.map((p) => ({
+              p: rotulo(p),
+              f: (
+                <div aria-hidden="true" className="flex h-4 w-48 gap-px overflow-hidden rounded">
+                  {(['concluidas', 'andamento', 'aFazer', 'adicionadas'] as const).map((k) => {
+                    const n =
+                      k === 'concluidas'
+                        ? p.concluidas
+                        : k === 'andamento'
+                          ? p.emAndamento
+                          : k === 'aFazer'
+                            ? p.aFazer
+                            : p.adicionadas
+                    return n > 0 ? <span key={k} style={{ ...ESTILOS[k], flexGrow: n }} /> : null
+                  })}
+                </div>
+              ),
+              a: (
+                <>
+                  {fmtInteiro(p.concluidas)} de {fmtInteiro(p.totalFrentes)} frentes (
+                  {fmtPct(p.avancoPct)}) ·{' '}
+                  {p.adicionadas === 1 ? 'Frente adicionada' : 'Frentes adicionadas'} depois do
+                  início: +{fmtInteiro(p.adicionadas)}{' '}
+                  {p.originais === 0
+                    ? '(sem frente original)'
+                    : `(${fmtInteiro(p.originais)} originais; o escopo cresceu ${fmtPct(p.crescimentoEscopoPct)})`}
+                </>
+              ),
+            }))}
+          />
           <LeiaJunto id="t9" />
         </div>
       )}
