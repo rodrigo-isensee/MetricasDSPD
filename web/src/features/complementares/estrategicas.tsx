@@ -64,6 +64,7 @@ export function CartaoE9({ filtros }: P) {
                 descricao={`Idade em dias úteis dos ${fmtInteiro(r.projetos.length)} projetos aguardando início, por faixa de espera`}
                 eixoX={{ tipo: 'categorias', categorias: FAIXAS_E9 }}
                 rotuloY="Espera (dias úteis)"
+                {...(ref.status === 'insuficiente' ? { poucosItens: ref.n } : {})}
                 pontos={r.projetos.map((p) => ({
                   id: p.cardId,
                   x: colunaE9(p.idadeDiasUteis),
@@ -232,6 +233,7 @@ export function CartaoE6({ filtros }: P) {
                 descricao={`Deslize em dias úteis de ${fmtInteiro(projetos.length)} projetos concluídos em relação à data comprometida`}
                 eixoX={{ tipo: 'categorias', categorias: projetos.map((p) => p.codigo) }}
                 rotuloY="Deslize (dias úteis)"
+                {...(r.naData.status === 'insuficiente' ? { poucosItens: r.naData.n } : {})}
                 pontos={projetos.map((p, i) => ({
                   id: p.cardId,
                   x: i,

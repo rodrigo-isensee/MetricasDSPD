@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 import {
   CartesianGrid,
   ReferenceLine,
@@ -10,6 +10,7 @@ import {
   YAxis,
 } from 'recharts'
 import { fmtNumero } from '@/lib/formatar'
+import { FaixaLeitura, AlvoDeToque, type Localizador } from './FaixaLeitura'
 import { GraficoBase } from './GraficoBase'
 import { Legenda, type ItemLegenda } from './Legenda'
 import { EIXO, rotuloEixoY } from './tema'
@@ -47,6 +48,8 @@ interface Props {
   legendaFormas?: Partial<Record<FormaPonto, ReactNode>>
   descricao: string
   altura?: number
+  /** n da estatística quando a API diz `insuficiente` (menos de 20 itens); a dispersão não conta pontos nem guarda o limite. */
+  poucosItens?: number
 }
 
 const DASH = { solido: undefined, tracejado: '7 4', pontilhado: '2 4' } as const
@@ -119,7 +122,10 @@ export function Dispersao({
   legendaFormas,
   descricao,
   altura = 300,
+  poucosItens,
 }: Props) {
+  const localizadorRef = useRef<Localizador | null>(null)
+  const [tocado, setTocado] = useState<string | null>(null)
   const cats = eixoX.tipo === 'categorias' ? eixoX.categorias : []
   // espalha deterministicamente os pontos de uma mesma categoria para não sobrepor
   const dados = pontos.map((p, i) => ({
@@ -128,6 +134,7 @@ export function Dispersao({
   }))
   const rotuloX = (x: number) =>
     eixoX.tipo === 'data' ? eixoX.formatar(x) : (cats[Math.round(x)] as string)
+  const lido = tocado === null ? undefined : pontos.find((p) => p.id === tocado)
   const legenda: ItemLegenda[] = referencias.map((r) => ({
     rotulo: r.rotulo,
     cor: 7,
@@ -137,6 +144,16 @@ export function Dispersao({
     <GraficoBase
       altura={altura}
       densa
+      faixa={
+        <FaixaLeitura
+          {...(poucosItens !== undefined ? { poucosItens } : {})}
+          leitura={
+            lido
+              ? { rotulo: lido.rotulo ?? lido.id, itens: [`${rotuloY}: ${fmtNumero(lido.y, 1)}`] }
+              : null
+          }
+        />
+      }
       tabela={{
         legenda: descricao,
         colunas: [
@@ -181,7 +198,15 @@ export function Dispersao({
         <ScatterChart
           accessibilityLayer={false}
           margin={{ top: 12, right: 16, bottom: 4, left: 4 }}
+          onClick={(_, e) => {
+            const alvo = e.currentTarget
+            const caixa = (alvo.querySelector('.recharts-surface') ?? alvo).getBoundingClientRect()
+            const i = localizadorRef.current?.(e.clientX - caixa.left, e.clientY - caixa.top)
+            const ponto = i === null || i === undefined ? undefined : dados[i]
+            if (ponto) setTocado(ponto.id)
+          }}
         >
+          <AlvoDeToque pontos={dados} localizadorRef={localizadorRef} />
           <CartesianGrid stroke={EIXO.grade} strokeDasharray="3 3" />
           <XAxis
             type="number"

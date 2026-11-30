@@ -123,6 +123,7 @@ export function CartaoO2({ filtros }: { filtros: FiltrosFluxo }) {
               <Dispersao
                 descricao={`Idade dos itens em andamento por etapa (${tipoSel})`}
                 rotuloY="Idade (dias úteis)"
+                {...(ref?.status === 'insuficiente' ? { poucosItens: ref.n } : {})}
                 eixoX={{ tipo: 'categorias', categorias: d.etapas }}
                 pontos={doTipo.map((i) => ({
                   id: i.cardId,
