@@ -151,7 +151,7 @@ function Mapa({
           <tr>
             <th
               scope="col"
-              className="sticky left-0 z-10 min-w-32 bg-superficie-2 px-2 py-2 text-left font-semibold"
+              className="sticky left-0 z-10 min-w-32 border-r border-borda bg-superficie-2 px-2 py-2 text-left font-semibold"
             >
               Pessoa
             </th>
@@ -177,7 +177,7 @@ function Mapa({
               <tr key={lin.pessoaRef} className="border-t border-borda">
                 <th
                   scope="row"
-                  className="sticky left-0 z-10 bg-superficie px-2 py-1 text-left font-medium"
+                  className="sticky left-0 z-10 border-r border-borda bg-superficie px-2 py-1 text-left font-medium"
                 >
                   {nome}
                 </th>

@@ -28,7 +28,10 @@ export function MapaCalor({ linhas, colunas, valores, descricao, rotuloLinhas, s
         <caption className="px-3 py-2 text-left text-xs text-texto-2">{descricao}</caption>
         <thead className="bg-superficie-2">
           <tr>
-            <th scope="col" className="px-3 py-2 text-left font-semibold">
+            <th
+              scope="col"
+              className="sticky left-0 border-r border-borda bg-superficie-2 px-3 py-2 text-left font-semibold"
+            >
               {rotuloLinhas}
             </th>
             {colunas.map((c) => (
@@ -47,8 +50,11 @@ export function MapaCalor({ linhas, colunas, valores, descricao, rotuloLinhas, s
         </thead>
         <tbody>
           {linhas.map((l, i) => (
-            <tr key={l} className="border-t border-borda">
-              <th scope="row" className="px-3 py-2 text-left font-medium">
+            <tr key={l} className="border-t border-borda bg-superficie">
+              <th
+                scope="row"
+                className="sticky left-0 border-r border-borda bg-inherit px-3 py-2 text-left font-medium"
+              >
                 {l}
               </th>
               {colunas.map((c, j) => {
