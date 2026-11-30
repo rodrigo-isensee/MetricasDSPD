@@ -1,7 +1,6 @@
-import { Link } from 'react-router'
 import { JANELA_PERCENTIS_PADRAO } from '@metricas-dspd/contratos'
 import { PERCENTIS_PUBLICADOS, termo } from '@/content/termos'
-import { textoJanela } from '@/lib/formatar'
+import { RodapeJanelaPercentis } from './RodapeJanelaPercentis'
 
 /**
  * "Como ler" dos percentis (CA-2, CA-3): só os presentes no cartão, em texto sempre visível, com a
@@ -26,16 +25,7 @@ export function LegendaPercentis({
           </li>
         ))}
       </ul>
-      <p className="mt-1 text-xs">
-        {janela.unidade === 'meses' ? 'Últimos' : 'Últimas'} {textoJanela(janela)} · só itens
-        entregues ·{' '}
-        <Link
-          to={'/ajuda#percentis'}
-          className="alvo inline-flex items-center text-acento underline"
-        >
-          O que é percentil?
-        </Link>
-      </p>
+      <RodapeJanelaPercentis janela={janela} />
     </div>
   )
 }

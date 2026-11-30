@@ -115,8 +115,8 @@ export function SerieLinhas({
     return {
       ...s,
       cor: s.cor ?? corNaPosicao(i),
-      ...(r && s.nivel
-        ? { rotulo: rotuloDoNivel(s.nivel), traco: r.traco, corCss: r.cor }
+      ...(r
+        ? { rotulo: rotuloDoNivel(r.nivel), traco: r.traco, corCss: r.cor }
         : { corCss: undefined as string | undefined }),
     }
   })

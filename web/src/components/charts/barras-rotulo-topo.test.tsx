@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { cloneElement, type ComponentProps, type ReactElement } from 'react'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { ModoTabelaContext } from '../ui'
@@ -25,7 +25,7 @@ const SERIES = [
   { chave: 'b', rotulo: 'Vencidos' },
 ]
 const CATS: CategoriaBarra[] = [
-  { rotulo: 'jan', valores: { a: 10, b: 5, pct: 31 } },
+  { rotulo: 'jan', valores: { a: 10, b: 5, pct: 31, lin: 7 } },
   { rotulo: 'fev', valores: { a: 8, b: 2, pct: null } },
   { rotulo: 'mar', valores: { a: 4, b: 1, pct: 20 } },
 ]
@@ -96,6 +96,22 @@ describe('Barras com rotuloNoTopo (K-605 L6a)', () => {
     expect(screen.getByText('% vencidos: 31%')).toBeInTheDocument()
   })
 
+  it('A2 do review L6a: a dica do Barras traz a linha depois das séries, também em período em andamento', () => {
+    const cats = CATS.map((c, i) => (i === 2 ? { ...c, emAndamento: true } : c))
+    const { container } = desenhar({ categorias: cats })
+    const area = container.querySelector('.recharts-wrapper') as HTMLElement
+    area.getBoundingClientRect = () =>
+      ({ left: 0, top: 0, right: 640, bottom: 300, width: 640, height: 300, x: 0, y: 0 }) as DOMRect
+    Object.defineProperty(area, 'offsetWidth', { value: 640 })
+    Object.defineProperty(area, 'offsetHeight', { value: 300 })
+    const svg = area.querySelector('svg') as SVGElement
+    fireEvent.focus(svg)
+    fireEvent.keyDown(svg, { key: 'ArrowRight' })
+    fireEvent.keyDown(svg, { key: 'ArrowRight' })
+    fireEvent.keyDown(svg, { key: 'ArrowRight' })
+    expect(screen.getByText('% vencidos: 20%')).toBeInTheDocument()
+  })
+
   it('CA-6: soNaTabela mantém a coluna e não desenha rótulo nem item de legenda', () => {
     desenhar(
       { rotuloNoTopo: { chave: 'pct', rotulo: 'Bugs por card', soNaTabela: true } },
@@ -112,16 +128,19 @@ describe('Barras com rotuloNoTopo (K-605 L6a)', () => {
     expect(screen.queryByText(/Número sobre a coluna/)).toBeNull()
   })
 
-  it('A3 do review: linha e rotuloNoTopo juntos geram colunas de chaves distintas na tabela', () => {
+  it('A3 do review: linha e rotuloNoTopo juntos mostram o valor de cada uma na sua coluna', () => {
     desenhar(
       {
-        linha: { chave: 'pct', rotulo: 'Linha', formatar: pct },
+        linha: { chave: 'lin', rotulo: 'Linha', formatar: (v) => 'L' + String(v) },
         rotuloNoTopo: { chave: 'pct', rotulo: 'Topo', formatar: pct },
       },
       'tabela',
     )
-    expect(screen.getByRole('columnheader', { name: 'Linha' })).toBeInTheDocument()
-    expect(screen.getByRole('columnheader', { name: 'Topo' })).toBeInTheDocument()
+    const cabecalhos = screen.getAllByRole('columnheader').map((c) => c.textContent)
+    const jan = screen.getByRole('row', { name: /^jan/ })
+    const celulas = Array.from(jan.querySelectorAll('td, th')).map((c) => c.textContent)
+    expect(celulas[cabecalhos.indexOf('Linha')]).toBe('L7')
+    expect(celulas[cabecalhos.indexOf('Topo')]).toBe('31%')
   })
 
   it('CA-7: categoria de amostra pequena sai entre parênteses e a legenda explica', () => {
