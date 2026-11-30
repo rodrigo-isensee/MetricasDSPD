@@ -130,13 +130,19 @@ interface Execucao {
 }
 
 /**
- * Tipo do card do apontamento; apontamento de subtarefa (`subtask_id`) vale o tipo do card pai (o card-alvo da hora, P5), com o da própria subtarefa só se o pai não tem tipo.
- * Fora de subtarefa, o do próprio card e, sem ele, o do pai. Só `type_id` (dígitos), nunca texto.
+ * Tipo do card do apontamento, em dois valores (só `type_id`, dígitos, nunca texto). `proprio`: o do próprio card e, sem ele, o do pai (regra antiga; a volta
+ * do `type_id` a ela é da SUB-2). `alvo`: o card-alvo da hora (P5); na hora de subtarefa (`subtask_id`) vale o do card pai, com o da própria subtarefa só se o pai
+ * não tem tipo; fora de subtarefa é igual a `proprio`. `type_id` e a classificação seguem usando `alvo` nesta fatia; `type_id_alvo` grava `alvo` (só a Capacidade lê).
  */
-const tipoDoApontamento = (x: Execucao, l: { card_id: string; parent_card_id: string | null; subtask_id: string | null }): string | null => {
-  const proprio = x.tipos.get(l.card_id);
-  const pai = x.tipos.get(l.parent_card_id ?? '');
-  return idDoBm((l.subtask_id !== null ? (pai ?? proprio) : (proprio ?? pai)) ?? null);
+const tipoDoApontamento = (
+  x: Execucao, l: { card_id: string; parent_card_id: string | null; subtask_id: string | null },
+): { proprio: string | null; alvo: string | null } => {
+  const doCard = x.tipos.get(l.card_id);
+  const doPai = x.tipos.get(l.parent_card_id ?? '');
+  return {
+    proprio: idDoBm((doCard ?? doPai) ?? null),
+    alvo: idDoBm((l.subtask_id !== null ? (doPai ?? doCard) : (doCard ?? doPai)) ?? null),
+  };
 };
 
 /** Classifica em memória (o comentário é descartado aqui). Função que lança ou devolve fora da lista fechada vira `null` (falha só com código). */
@@ -144,7 +150,7 @@ function classificarComSeguranca(
   x: Execucao, l: { linha: { card_id: string; parent_card_id: string | null; subtask_id: string | null; category_id: string | null }; comentario: string | null },
 ): SaidaClassificacao | null {
   try {
-    return conferirClassificacao(x.d.classificar({ comentario: l.comentario, typeId: tipoDoApontamento(x, l.linha), categoriaId: l.linha.category_id }));
+    return conferirClassificacao(x.d.classificar({ comentario: l.comentario, typeId: tipoDoApontamento(x, l.linha).alvo, categoriaId: l.linha.category_id }));
   } catch {
     return null;
   }
@@ -190,9 +196,10 @@ async function processarFolha(x: Execucao, passe: Passe, folha: Folha): Promise<
     }
     const linhas = [...lidos.values()].map((v) => v.linha);
     if (linhas.length === 0) return;
-    const comPessoa: LinhaComPessoa[] = [...lidos.values()].map((v) => ({
-      ...v.linha, pessoa_ref: v.userId === null ? null : (pessoas.get(v.userId) ?? null), type_id: tipoDoApontamento(x, v.linha),
-    }));
+    const comPessoa: LinhaComPessoa[] = [...lidos.values()].map((v) => {
+      const { alvo } = tipoDoApontamento(x, v.linha);
+      return { ...v.linha, pessoa_ref: v.userId === null ? null : (pessoas.get(v.userId) ?? null), type_id: alvo, type_id_alvo: alvo };
+    });
     const novas = await gravarStgApontamento(db, S, linhas, x.coletaId, agora);
     x.r.inseridos += novas;
     x.r.jaExistentes += linhas.length - novas;

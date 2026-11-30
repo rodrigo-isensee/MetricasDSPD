@@ -50,7 +50,7 @@ export const PAPEL_CAPACIDADE = 'dspd_api_capacidade';
  */
 export const COLUNAS_API_CAPACIDADE: Readonly<Record<string, readonly string[]>> = {
   // B-GOV1 (119): `iniciativa_card_id` (raiz-projeto da hora, sem pessoa) entra para a Governança; o `dspd_api` não ganha nada
-  'bm.fato_apontamento': ['card_id', 'parent_card_id', 'subtask_id', 'iniciativa_card_id', 'data_apontamento', 'segundos', 'pessoa_ref', 'type_id', 'excluido_em'],
+  'bm.fato_apontamento': ['card_id', 'parent_card_id', 'subtask_id', 'iniciativa_card_id', 'data_apontamento', 'segundos', 'pessoa_ref', 'type_id', 'type_id_alvo', 'excluido_em'],
   // E1.190 (119): `card_pai` e `finalidade_principal` (rótulo de lista fechada, sem pessoa) entram para a Finalidade herdada dos cards acima
   // K916-B1 (119): `esforco_declarado` (número do campo 45, em horas, sem pessoa) entra para a faixa de esforço da Capacidade
   'bm.dim_card': ['card_id', 'tipo', 'equipe', 'objetivo_estrategico', 'card_pai', 'finalidade_principal', 'esforco_declarado'],
