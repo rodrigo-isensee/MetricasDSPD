@@ -56,5 +56,6 @@
   "0056_bm_dim_card_finalidade_principal": "9d5144221cfc31a852a9c5a463534edca65dfcc5a91bd5d9b0bcf17ef5561b09",
   "0057_core_pref_exibicao_versao": "9493ebefc1c73b45321fad2ddfa02f9f1a786469c5f4ee34f2c64813118b0ee0",
   "0058_bm_fonte_bloqueio": "b0c80dee5a3fb295ccb2c1520a1fae57fbc219cab17e4849082e0f9d03c90f68",
-  "0059_bm_dim_card_passagens": "c3b0d6c10aa3c49d0ab30f442cb0ecbbe9c3e214c766fa3cf477c11bc93551e5"
+  "0059_bm_dim_card_passagens": "c3b0d6c10aa3c49d0ab30f442cb0ecbbe9c3e214c766fa3cf477c11bc93551e5",
+  "0060_ac_dim_chamado_urgencia_variante": "bc7774458b2830b914828979ee4254be21307cbbd89def198044a289ed856c9a"
 }
