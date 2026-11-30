@@ -1005,6 +1005,34 @@ export const VERSAO_CRITERIO_CAPACIDADE_CUSTO: VersaoCriterioApontamento = {
 }
 
 /**
+ * Pedido 119 (CPE-1, decisão do dono de 2026-11-30 06:33, T2.6): o custo por entrega soma todas as horas do card e das subtarefas até o dia da entrega,
+ * nas stories entregues no mês (P-CPE1 = 1a, decisão provisória do time). Data provisória (a do PR): o dono confirma a da release.
+ */
+export const VERSAO_CRITERIO_CAPACIDADE_CUSTO_POR_ENTREGA: VersaoCriterioApontamento = {
+  id: 'criterio-2026-11-30-capacidade-custo-por-entrega',
+  data: '2026-11-30',
+  descricao:
+    'Custo por entrega: horas do card e das subtarefas até o dia da entrega, nas stories entregues no mês; hora apontada depois da entrega fica fora; nunca por pessoa nem como meta',
+  afeta: [],
+  ocultaNaHomologacao: true,
+  familia: 'capacidade',
+}
+
+/**
+ * Pedido 119 (PE-1, decisão P-PE1 = 1a, provisória do time, 2026-11-30, T2.6): com uma equipe escolhida, a tabela por pessoa traz as pessoas da lista do RH que apontaram
+ * hora ativa em card da equipe (o card-alvo: o pai, se a hora é de subtarefa) em qualquer data até o fim do período, mesmo sem hora no período. Data provisória (a do PR): o dono confirma a da release.
+ */
+export const VERSAO_CRITERIO_CAPACIDADE_PESSOA_EQUIPE: VersaoCriterioApontamento = {
+  id: 'criterio-2026-11-30-capacidade-pessoa-equipe',
+  data: '2026-11-30',
+  descricao:
+    'Pessoa e equipe na aba Capacidade: com equipe escolhida, aparecem as pessoas da lista do RH que já apontaram hora em card da equipe até o fim do período, mesmo sem hora no período; não é controle de ponto nem avaliação',
+  afeta: [],
+  ocultaNaHomologacao: true,
+  familia: 'capacidade',
+}
+
+/**
  * Pedido 119 (GV-B1, G5 e G11 = A, T2.6): a tabela Governança x finalidade conta a hora de uma finalidade em Projeto quando ela traz `iniciativaCardId`
  * (a raiz da cadeia de pais é um card do tipo Projeto no quadro 35, regra do K-668); sem projeto fica só no Total, sem recontar o limite de 100 h.
  * A coluna do Unidesk fica sem dado até existir fonte. Data provisória (a do PR): o dono confirma a da release.
@@ -1036,6 +1064,8 @@ export const VERSOES_DA_CAPACIDADE: readonly VersaoCriterioApontamento[] = [
   VERSAO_CRITERIO_PLACAR_LIMIARES,
   VERSAO_CRITERIO_PLACAR_LIMIARES_V2,
   VERSAO_CRITERIO_CAPACIDADE_CUSTO,
+  VERSAO_CRITERIO_CAPACIDADE_CUSTO_POR_ENTREGA,
+  VERSAO_CRITERIO_CAPACIDADE_PESSOA_EQUIPE,
   VERSAO_CRITERIO_CAPACIDADE_SUSTENTACAO_ACELERATO,
   VERSAO_CRITERIO_CAPACIDADE_GOVERNANCA,
 ]

@@ -62,6 +62,7 @@ export {
   type ResultadoGovernanca,
 } from './governanca'
 export { diasAtipicos, ehAtipico, filtrar, flagsEfetivas } from './filtros'
+export { entregasDoMes, type EntregaDoMes } from './entregas'
 export {
   calcularGrupos,
   CATEGORIAS_DOS_GRUPOS,
