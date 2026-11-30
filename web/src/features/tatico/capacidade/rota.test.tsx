@@ -2,7 +2,7 @@ import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ErroApi } from '@/data/http/ErroApi'
-import { renderizarApp } from '@/test/helpers'
+import { fonteDeTeste, renderizarApp } from '@/test/helpers'
 import { fonteMockCapacidade } from './api'
 
 describe('rota /tatico/capacidade (F-D2), no modo mock', () => {
@@ -70,5 +70,23 @@ describe('rota /tatico/capacidade (F-D2), no modo mock', () => {
     const nova = buscar.mock.calls[1]![0]
     expect(nova.mes).toBe(segunda)
     expect(nova.mes).not.toBe(primeira.mes)
+  })
+
+  it('opções do fluxo sem mês: estado vazio da aba, sem número e sem botão', async () => {
+    const reais = await fonteDeTeste.opcoesFiltro('businessmap')
+    vi.spyOn(fonteDeTeste, 'opcoesFiltro').mockResolvedValue({
+      ...reais,
+      historico: { inicio: '2026-05-01', fim: '2026-04-30' },
+    })
+    const buscar = vi.spyOn(fonteMockCapacidade, 'buscar')
+    renderizarApp('/tatico/capacidade')
+    expect(await screen.findByTestId('estado-vazio-CAP')).toHaveTextContent(
+      'Ainda não há dado de capacidade',
+    )
+    expect(screen.queryByTestId('estado-carregando-CAP')).not.toBeInTheDocument()
+    expect(screen.queryByTestId('cartoes-topo')).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /exportar/i })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Tentar de novo' })).not.toBeInTheDocument()
+    expect(buscar).not.toHaveBeenCalled()
   })
 })
