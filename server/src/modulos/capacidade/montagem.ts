@@ -193,12 +193,12 @@ const soBusinessMap = (i: IndicadorPlacar): i is IndicadorPlacarBusinessMap => i
 /** Indicador do BusinessMap na forma de entrada do cruzamento: projeção dos campos já calculados (sem fonte = `semDado`; direção só quando há melhor e pior). */
 export const doBusinessMapParaCruzamento = (e: IndicadorEntrada | undefined): IndicadorDoCruzamento | undefined =>
   e === undefined ? undefined : {
-    id: e.id, semDado: e.semFonte === true, atual: e.atual, base: e.base, ...(e.n === undefined ? {} : { n: e.n }), ...(e.direcao === 'contexto' ? {} : { direcao: e.direcao }),
+    id: e.id, semDado: e.semFonte === true, atual: e.atual, base: e.base, unidade: e.unidade, ...(e.n === undefined ? {} : { n: e.n }), ...(e.direcao === 'contexto' ? {} : { direcao: e.direcao }),
   };
 
 /** Indicador do Acelerato na forma de entrada do cruzamento: o `n` é o dos incidentes do mês (a contagem é o próprio valor); sem fonte = `semDado`. */
 export const doAceleratoParaCruzamento = (i: IndicadorPlacarAcelerato | undefined, n: number | undefined): IndicadorDoCruzamento | undefined =>
-  i === undefined ? undefined : { id: i.id, semDado: i.semDado, atual: i.atual, base: i.base, ...(n === undefined ? {} : { n }) };
+  i === undefined ? undefined : { id: i.id, semDado: i.semDado, atual: i.atual, base: i.base, unidade: i.unidade, ...(n === undefined ? {} : { n }) };
 
 /** Os sete cruzamentos (L5c e BK3) na forma do contrato: só o bloco e o id do indicador testado, nunca o valor. */
 const cruzamentosDoContrato = (r: readonly ResultadoCruzamento[]): NonNullable<RespostaCapacidade['cruzamentos']> =>

@@ -171,13 +171,13 @@ describe('janelaDaConsulta e consulta (R12-3, A5)', () => {
 describe('entrada dos cruzamentos (L9b-2): só projeção dos campos já calculados', () => {
   it('BusinessMap: sem fonte vira semDado, o n e a direção seguem e a direção de contexto some', () => {
     const base = { id: 'custo-administrativo', rotulo: 'x', unidade: 'reais' as const, origem: 'businessmap' as const, atual: 280, base: 200 };
-    expect(doBusinessMapParaCruzamento({ ...base, direcao: 'menor-melhor' })).toEqual({ id: 'custo-administrativo', semDado: false, atual: 280, base: 200, direcao: 'menor-melhor' });
-    expect(doBusinessMapParaCruzamento({ ...base, direcao: 'contexto', semFonte: true, atual: null, base: null, n: 3 })).toEqual({ id: 'custo-administrativo', semDado: true, atual: null, base: null, n: 3 });
+    expect(doBusinessMapParaCruzamento({ ...base, direcao: 'menor-melhor' })).toEqual({ id: 'custo-administrativo', unidade: 'reais', semDado: false, atual: 280, base: 200, direcao: 'menor-melhor' });
+    expect(doBusinessMapParaCruzamento({ ...base, direcao: 'contexto', semFonte: true, atual: null, base: null, n: 3 })).toEqual({ id: 'custo-administrativo', unidade: 'reais', semDado: true, atual: null, base: null, n: 3 });
     expect(doBusinessMapParaCruzamento(undefined)).toBeUndefined();
   });
   it('Acelerato: o n é o dos incidentes do mês e a ausência do indicador segue ausente', () => {
     const i = { id: 'incidentes-mes', rotulo: 'x', unidade: 'numero', origem: 'acelerato', linhaPlacar: 'saude-tecnologica', semDado: false, atual: 12, base: null, situacao: 'sem-base', amostraPequena: true, aviso: 'a' } as IndicadorPlacarAcelerato;
-    expect(doAceleratoParaCruzamento(i, 12)).toEqual({ id: 'incidentes-mes', semDado: false, atual: 12, base: null, n: 12 });
+    expect(doAceleratoParaCruzamento(i, 12)).toEqual({ id: 'incidentes-mes', unidade: 'numero', semDado: false, atual: 12, base: null, n: 12 });
     expect(doAceleratoParaCruzamento(i, undefined)).not.toHaveProperty('n');
     expect(doAceleratoParaCruzamento(undefined, 12)).toBeUndefined();
   });

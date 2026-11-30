@@ -1047,6 +1047,20 @@ export const VERSAO_CRITERIO_CAPACIDADE_GOVERNANCA: VersaoCriterioApontamento = 
   familia: 'capacidade',
 }
 
+/**
+ * CRZ-1 (pedido 119, decisão do dono de 2026-11-28 06:3x, T2.6): os Cruzamentos usam a mesma regra do Placar para "sobe", "estável" e "cai" do
+ * indicador (5% da base com mínimo de 0,5; em pct, 1 p.p.), e o "sem melhora" do C4 e do C5 passa a contar a variação pequena. Base 0 deixa de dar sem-base.
+ */
+export const VERSAO_CRITERIO_CAPACIDADE_CRUZAMENTOS_REGRA_PLACAR: VersaoCriterioApontamento = {
+  id: 'criterio-2026-11-30-cruzamentos-regra-placar',
+  data: '2026-11-30',
+  descricao:
+    'Cruzamentos da aba Capacidade/Tático com a regra do Placar: o indicador sobe, fica estável ou cai pela mesma variação pequena do Placar (5% da base com mínimo de 0,5; em pct, 1 p.p.); o sem melhora do C4 e do C5 conta a variação pequena; base 0 deixa de dar sem-base',
+  afeta: [],
+  ocultaNaHomologacao: true,
+  familia: 'capacidade',
+}
+
 /** Valor médio da hora (decisão do dono de 2026-11-28 13:33): vigente desde a data da versão; a rota lê o valor da configuração e passa à biblioteca. */
 export const VALOR_HORA_PADRAO_REAIS = 140
 
@@ -1068,6 +1082,7 @@ export const VERSOES_DA_CAPACIDADE: readonly VersaoCriterioApontamento[] = [
   VERSAO_CRITERIO_CAPACIDADE_PESSOA_EQUIPE,
   VERSAO_CRITERIO_CAPACIDADE_SUSTENTACAO_ACELERATO,
   VERSAO_CRITERIO_CAPACIDADE_GOVERNANCA,
+  VERSAO_CRITERIO_CAPACIDADE_CRUZAMENTOS_REGRA_PLACAR,
 ]
 
 /** Versões do apontamento, à parte das métricas. */
