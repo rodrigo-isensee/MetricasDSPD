@@ -114,6 +114,11 @@ export function SerieMensal({
           ))}
         </ul>
       )}
+      {frase && !semHistorico && pontos.length > 0 && (
+        <p className="text-sm" data-testid={`${id}-frase`}>
+          {frase}
+        </p>
+      )}
       {semHistorico || pontos.length === 0 ? (
         <p className="text-sm text-texto-2" data-testid={`${id}-vazio`}>
           {comJanelaIncompleta ? vazioJanela : vazio}
@@ -154,11 +159,6 @@ export function SerieMensal({
           </div>
           <figcaption className="sr-only">{resumo}</figcaption>
         </figure>
-      )}
-      {frase && !semHistorico && pontos.length > 0 && (
-        <p className="text-sm" data-testid={`${id}-frase`}>
-          {frase}
-        </p>
       )}
       {!semHistorico && semValor.size > 0 && (
         <ul className="m-0 list-none p-0 text-xs text-texto-2" data-testid={`${id}-sem-valor`}>
