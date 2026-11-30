@@ -24,6 +24,8 @@ interface Props {
   cores?: Readonly<Record<string, string>> | undefined
   /** Frase extra sob os valores (ex.: "Outros: 14 sistemas, 118 chamados. A lista está em Ver como tabela."). */
   nota?: ((rotulo: string | number) => string | undefined) | undefined
+  /** Linha "<rótulo>: <valor>" depois das séries (número sobre a coluna, K-605 L6a). */
+  depois?: ((rotulo: string | number) => string | undefined) | undefined
 }
 
 /**
@@ -40,6 +42,7 @@ export function TooltipTema({
   unidade,
   cores,
   nota,
+  depois,
 }: Props) {
   if (!active || !payload || payload.length === 0) return null
   return (
@@ -83,6 +86,7 @@ export function TooltipTema({
               </li>
             )
           })}
+        {label !== undefined && depois?.(label) && <li>{depois(label)}</li>}
       </ul>
       {label !== undefined && nota?.(label) && <p className="mt-1 text-texto-2">{nota(label)}</p>}
     </div>

@@ -36,6 +36,8 @@ export interface ReferenciaDispersao {
   valor: number
   rotulo: string
   traco: 'tracejado' | 'pontilhado' | 'solido'
+  /** Cor CSS da linha (régua de percentis); o rótulo segue em `--texto`. Sem ela, `--texto`. */
+  cor?: string
 }
 
 interface Props {
@@ -139,6 +141,7 @@ export function Dispersao({
     rotulo: r.rotulo,
     cor: 7,
     traco: r.traco,
+    ...(r.cor ? { corCss: r.cor } : {}),
   }))
   return (
     <GraficoBase
@@ -254,7 +257,8 @@ export function Dispersao({
             <ReferenceLine
               key={r.rotulo}
               y={r.valor}
-              stroke="var(--texto)"
+              ifOverflow="extendDomain"
+              stroke={r.cor ?? 'var(--texto)'}
               strokeDasharray={DASH[r.traco]}
               label={{
                 value: r.rotulo,

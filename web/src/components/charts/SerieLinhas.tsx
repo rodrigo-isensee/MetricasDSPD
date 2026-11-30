@@ -17,7 +17,9 @@ import { FaixaLeitura, LeitorDeToque, leituraDaLinha, useLeituraAoToque } from '
 import { GraficoBase } from './GraficoBase'
 import { Legenda, type ItemLegenda } from './Legenda'
 import { LegendaEmAndamento, type PeriodoEmAndamento } from './LegendaEmAndamento'
+import { rotuloDoNivel, type PercentilPublicado } from '@/content/termos-base'
 import { PontoLinha } from './PontoLinha'
+import { REGUA } from './regua'
 import { PadroesSvg } from './PadroesSvg'
 import { EIXO, corNaPosicao, idPadrao, rotuloEixoY, corSerie, uidSvg, type IndiceCor } from './tema'
 import { TooltipTema } from './TooltipTema'
@@ -27,6 +29,8 @@ export interface SerieLinha {
   rotulo: string
   cor?: IndiceCor
   traco?: 'solido' | 'tracejado' | 'pontilhado'
+  /** Nível da régua: a série usa a cor, o traço e o nome do nível (CA-24); vale sobre `cor`, `traco` e `rotulo`. */
+  nivel?: PercentilPublicado
   /** Desenha a série no eixo da direita (unidade diferente). */
   eixoDireito?: boolean
 }
@@ -94,7 +98,16 @@ export function SerieLinhas({
 }: SerieLinhasProps) {
   const uid = uidSvg(useId())
   const { tocado, definir } = useLeituraAoToque()
-  const cfg = series.map((s, i) => ({ ...s, cor: s.cor ?? corNaPosicao(i) }))
+  const cfg = series.map((s, i) => {
+    const r = s.nivel ? REGUA.find((d) => d.nivel === s.nivel) : undefined
+    return {
+      ...s,
+      cor: s.cor ?? corNaPosicao(i),
+      ...(r && s.nivel
+        ? { rotulo: rotuloDoNivel(s.nivel), traco: r.traco, corCss: r.cor }
+        : { corCss: undefined as string | undefined }),
+    }
+  })
   const emAndamento = new Set(pontos.flatMap((p, i) => (p.emAndamento ? [i] : [])))
   const dados = pontos.map((p) => {
     const linha: Record<string, unknown> = { __x: p.x, ...p.valores }
@@ -128,7 +141,12 @@ export function SerieLinhas({
     ),
   }))
   const legenda: ItemLegenda[] = [
-    ...cfg.map((s) => ({ rotulo: s.rotulo, cor: s.cor, traco: s.traco ?? ('solido' as const) })),
+    ...cfg.map((s) => ({
+      rotulo: s.rotulo,
+      cor: s.cor,
+      traco: s.traco ?? ('solido' as const),
+      ...(s.corCss ? { corCss: s.corCss } : {}),
+    })),
     ...faixas.map((f, i) => ({
       rotulo: f.rotulo,
       cor: f.cor ?? corNaPosicao(cfg.length + i),
@@ -267,7 +285,7 @@ export function SerieLinhas({
               dataKey={s.chave}
               name={s.rotulo}
               type="linear"
-              stroke={corSerie(s.cor)}
+              stroke={s.corCss ?? corSerie(s.cor)}
               strokeWidth={2.5}
               {...(dash(s.traco) ? { strokeDasharray: dash(s.traco) as string } : {})}
               dot={(p: { cx?: number; cy?: number; index: number }) => (
@@ -275,7 +293,7 @@ export function SerieLinhas({
                   key={`${s.chave}-${p.index}`}
                   cx={p.cx}
                   cy={p.cy}
-                  cor={corSerie(s.cor)}
+                  cor={s.corCss ?? corSerie(s.cor)}
                   vazado={emAndamento.has(p.index)}
                 />
               )}
