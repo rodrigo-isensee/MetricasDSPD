@@ -36,7 +36,7 @@ const contextos = (): Promise<ContextosDaCapacidade> => Promise.resolve({
 interface Opcoes {
   equipes?: string[];
   /** Linhas de hora (por mês, tipo, objetivo, categoria do tipo). */
-  horas?: { mes: string; tipo: string | null; objetivo: string | null; categoria_tipo: string | null; apontamentos: number; segundos: string }[];
+  horas?: { mes: string; tipo: string | null; tipo_nome?: string | null; objetivo: string | null; categoria_tipo: string | null; apontamentos: number; segundos: string }[];
   /** `pessoa_ref` da lista do RH com vigência no período e ligada à equipe (decisão H); o filtro em si é do SQL, o banco falso devolve esta lista. */
   pessoas?: string[];
   vigencias?: Record<string, { de: string; ate: string | null }[]>;
@@ -167,6 +167,22 @@ describe('GET /api/v1/tatico/capacidade: resposta', () => {
     const todas = await montar();
     const b = await get(todas.app, `${base}&equipe=todas`);
     expect(b.json()).toEqual(a.json());
+  });
+
+  it('Administrativo pelo nome do tipo: a leitura traz ref_tipo_card.nome e a hora de Gestão vira administrativo, com dim_card.tipo qualquer (BK1b, E1.176)', async () => {
+    const regras = [...REGRAS, { regra_id: 'administrativo-tipo-gestao', ordem: 11, tipo_regra: 'tipo', valor: 'gestao', categoria: 'administrativo' }];
+    const horas = [
+      { mes: '2026-10', tipo: 'produto', tipo_nome: 'Gestão', objetivo: null, categoria_tipo: null, apontamentos: 4, segundos: '7200' },
+      { mes: '2026-10', tipo: 'Gestão', tipo_nome: 'Story', objetivo: null, categoria_tipo: null, apontamentos: 2, segundos: '3600' },
+    ];
+    const { app, db } = await montar({ regras, horas });
+    const r = await get(app, URL_OK);
+    expect(r.statusCode).toBe(200);
+    const inv = respostaCapacidadeSchema.parse(r.json()).businessmap.investimento;
+    expect(inv.categorias.filter((c) => c.segundos > 0).map((c) => [c.categoria, c.segundos])).toEqual([['administrativo', 7200], ['nao-classificado', 3600]]);
+    const consulta = db.chamadas.find((c) => c.texto.includes('AS mes'))!.texto;
+    expect(consulta).toContain('t.nome AS tipo_nome');
+    expect(consulta).toContain('ref_tipo_card t ON t.tipo_id = f.type_id');
   });
 
   it('a L6 recebe o categoriaDe da rota (espião) e o Placar traz o BusinessMap com a frase na leitura', async () => {

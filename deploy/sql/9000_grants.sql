@@ -488,7 +488,7 @@ GRANT SELECT (pessoa_ref, responsavel_nome) ON dspd_bm.dim_responsavel TO dspd_a
 
 GRANT SELECT (pessoa_ref, vigente_de, vigente_ate) ON dspd_bm.ref_pessoa_setor TO dspd_api_capacidade;
 
-GRANT SELECT (tipo_id, categoria, vigente_ate) ON dspd_bm.ref_tipo_card TO dspd_api_capacidade;
+GRANT SELECT (tipo_id, nome, categoria, vigente_ate) ON dspd_bm.ref_tipo_card TO dspd_api_capacidade;
 
 GRANT SELECT (regra_id, ordem, tipo_regra, valor, categoria, vigente_ate) ON dspd_bm.ref_capacidade_categoria TO dspd_api_capacidade;
 

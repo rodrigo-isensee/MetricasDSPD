@@ -597,6 +597,18 @@ describe('tipo do card no fato (E2.19, filtro por tipo)', () => {
     // a classificação também recebe só dígitos ou nulo
     expect(m.chamadasClassificador.map((c) => c.typeId)).toEqual(['7', '7', null, null]);
   });
+  it('119 E1.184 (A1): hora de subtarefa vale o tipo do card pai mesmo com a subtarefa no escopo e com tipo próprio; hora fora de subtarefa mantém o tipo do próprio card', async () => {
+    const regs = [
+      registroWorklog({ logged_time_id: 9_000_000_070, card_id: 9_100_000_010, parent_card_id: 9_100_000_011, subtask_id: 9_400_000_001 }),
+      registroWorklog({ logged_time_id: 9_000_000_071, card_id: 9_100_000_010, parent_card_id: 9_100_000_011 }),
+      registroWorklog({ logged_time_id: 9_000_000_072, card_id: 9_100_000_010, parent_card_id: 9_100_000_012, subtask_id: 9_400_000_002 }),
+    ];
+    const m = await montar({ escopo: [{ card_id: '9100000010', type_id: '5' }, { card_id: '9100000011', type_id: '22' }, { card_id: '9100000012', type_id: null }] }, { registros: regs, users: {} });
+    await coletarApontamentos(m.deps, carga());
+    // subtarefa com pai tipado: o do pai (22); sem subtask_id: o do próprio card (5); subtarefa com pai sem tipo: cai no da própria subtarefa (5)
+    expect([70, 71, 72].map((i) => tipoDe(m, 9_000_000_000 + i))).toEqual(['22', '5', '5']);
+    expect(m.chamadasClassificador.map((c) => c.typeId)).toEqual(['22', '5', '5']);
+  });
   it('a releitura preenche o tipo do fato antigo (mesmo hash, sem tipo) e não o apaga quando o card some do escopo', async () => {
     const antigo = fato(1);
     const m = await montar({ marca: MARCA, fatos: [antigo], escopo: [{ card_id: '9100000000', type_id: '12' }] }, { registros: [registroDoFato(antigo)] });

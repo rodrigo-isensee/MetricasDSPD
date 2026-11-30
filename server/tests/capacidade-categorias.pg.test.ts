@@ -53,16 +53,24 @@ d('0055, L4: categorias de investimento da aba Capacidade contra o PostgreSQL', 
     await Promise.all([dono, ref, coletor, api].map((p) => p.end()));
   });
 
-  it('o arquivo do repositório é carregado pelo dspd_ref: regra vigente com a versão de critério T2.6, e o coletor lê e classifica', async () => {
-    const r = await sincronizarCategorias(como(ref), S, lerCategorias(), '2026-11-28', new Date('2026-11-28T12:00:00Z'));
-    expect(r).toMatchObject({ abertas: 1, fechadas: 0, versaoRegistrada: true });
+  it('o arquivo do repositório (v3) é carregado pelo dspd_ref: as 8 regras abrem com a versão de critério T2.6, o ref:sync repetido é idempotente, e o coletor lê e classifica', async () => {
+    const arq = lerCategorias();
+    const r = await sincronizarCategorias(como(ref), S, arq, '2026-11-28', new Date('2026-11-28T12:00:00Z'));
+    expect(arq.arquivo.regras).toHaveLength(8);
+    expect(r).toMatchObject({ abertas: 8, fechadas: 0, versaoRegistrada: true });
     const v = (await dono.query<{ versao_id: string; referencia: string }>(
       `SELECT versao_id, referencia FROM ${S.core}.ref_versao_criterio WHERE referencia LIKE '119:ref-capacidade-categorias:%'`)).rows;
     expect(v).toHaveLength(1);
-    const linha = (await dono.query<{ incluido_por_versao_id: string; vigente_de: string }>(`SELECT incluido_por_versao_id, vigente_de::text FROM ${S.bm}.${T}`)).rows;
-    expect(linha).toEqual([{ incluido_por_versao_id: v[0]!.versao_id, vigente_de: '2026-11-28' }]);
+    const linhas = (await dono.query<{ regra_id: string; incluido_por_versao_id: string; vigente_de: string; vigente_ate: string | null }>(
+      `SELECT regra_id, incluido_por_versao_id, vigente_de::text, vigente_ate::text FROM ${S.bm}.${T} ORDER BY ordem`)).rows;
+    expect(linhas.map((l) => l.regra_id)).toEqual([...arq.arquivo.regras].sort((a, b) => a.ordem - b.ordem).map((x) => x.id));
+    expect(linhas.every((l) => l.incluido_por_versao_id === v[0]!.versao_id && l.vigente_de === '2026-11-28' && l.vigente_ate === null)).toBe(true);
+    // aceite 9: o mesmo arquivo de novo não abre, não fecha e não registra versão outra vez
+    expect(await sincronizarCategorias(como(ref), S, lerCategorias(), '2026-11-29', new Date('2026-11-29T12:00:00Z'))).toMatchObject({ abertas: 0, fechadas: 0, versaoRegistrada: false });
+    expect(Number((await dono.query<{ n: string }>(`SELECT count(*) AS n FROM ${S.bm}.${T}`)).rows[0]!.n)).toBe(8);
     const regras = await carregarRegrasCategoria(como(coletor), S);
     expect(classificarCategoria({ objetivo: 'Obrigação legal' }, regras).categoria).toBe('regulatorio');
+    expect(classificarCategoria({ tipo: 'gestao' }, regras).categoria).toBe('administrativo');
     expect(classificarCategoria({ objetivo: 'Outro' }, regras).categoria).toBe('nao-classificado');
   });
 

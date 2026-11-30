@@ -840,6 +840,20 @@ export interface FrasesLeituraPlacar {
 }
 
 /**
+ * Pedido 119 (BK1b, E1.176, decisão do dono de 2026-11-29 10:21 e decisão do time, T2.6): o Administrativo da aba Capacidade passa a ter horas, pelo nome do tipo do card
+ * no BusinessMap (`ref_tipo_card.nome`). Data provisória (a do PR): o dono confirma a da release.
+ */
+export const VERSAO_CRITERIO_CAPACIDADE_ADMINISTRATIVO_TIPOS: VersaoCriterioApontamento = {
+  id: 'criterio-2026-11-29-capacidade-administrativo-tipos',
+  data: '2026-11-29',
+  descricao:
+    'Administrativo: horas apontadas em cards do tipo Gestão ou Status Report e horas apontadas direto no card da Sprint (não nos cards filhos); o objetivo Obrigação legal vale antes; data provisória (a do PR)',
+  afeta: [],
+  ocultaNaHomologacao: true,
+  familia: 'capacidade',
+}
+
+/**
  * Pedido 119 (C2, K-900, decisões do dono de 2026-11-28 e de 2026-11-29 06:21, T2.6): a categoria de investimento pela Finalidade principal do card
  * (campo 52 do BusinessMap). Regulatório vem do objetivo Obrigação legal, que vale primeiro, e da opção Regulatório do campo (value_id 143). Data provisória (a do PR): o dono confirma a da release.
  */
@@ -1017,6 +1031,7 @@ export const VERSOES_DA_CAPACIDADE: readonly VersaoCriterioApontamento[] = [
   VERSAO_CRITERIO_CAPACIDADE_HORAS_EXTRAS,
   VERSAO_CRITERIO_CAPACIDADE_AUSENCIA,
   VERSAO_CRITERIO_CAPACIDADE_CATEGORIA_FINALIDADE,
+  VERSAO_CRITERIO_CAPACIDADE_ADMINISTRATIVO_TIPOS,
   VERSAO_CRITERIO_CAPACIDADE_COBERTURA,
   VERSAO_CRITERIO_PLACAR_LIMIARES,
   VERSAO_CRITERIO_PLACAR_LIMIARES_V2,

@@ -34,10 +34,10 @@ export function analisarArgumentosTipoPassado(argv: readonly string[]): { aplica
   return { aplicar: argv.length === 1 };
 }
 
-/** Alvo de cada hora sem tipo: o tipo do card, ou o do pai quando o card não tem (`tipoDoApontamento` da coleta). */
+/** Alvo de cada hora sem tipo: o tipo do card (ou o do pai quando o card não tem); na hora de subtarefa, o do pai primeiro (`tipoDoApontamento` da coleta). */
 const alvo = (S: Esquemas): string =>
   `WITH esc AS (${sqlEscopoDoWorklog(S)}),
-        alvo AS (SELECT f.logged_time_id, COALESCE(ec.type_id, ep.type_id) AS tipo
+        alvo AS (SELECT f.logged_time_id, CASE WHEN f.subtask_id IS NOT NULL THEN COALESCE(ep.type_id, ec.type_id) ELSE COALESCE(ec.type_id, ep.type_id) END AS tipo
                    FROM ${S.bm}.fato_apontamento f
                    LEFT JOIN esc ec ON ec.card_id = f.card_id
                    LEFT JOIN esc ep ON ep.card_id = f.parent_card_id

@@ -11,6 +11,8 @@ export interface LinhaHoraBruta {
   mes: string;
   /** `dim_card.tipo` do card onde a hora vale (rótulo); `null` fora dos tipos de item. */
   tipo: string | null;
+  /** Nome do tipo no BusinessMap (`ref_tipo_card.nome`, pelo `type_id` da hora): é o que a regra `tipo` da categoria compara (slug). `null` sem tipo de referência. */
+  tipoNome: string | null;
   /** `dim_card.objetivo_estrategico` do card onde a hora vale (só o próprio card, sem herança). */
   objetivo: string | null;
   /** Categoria do tipo do card pelo `mapa_tipos` (`ref_tipo_card.categoria`, nota E1.69); `null` sem tipo ou sem categoria. */
@@ -32,8 +34,8 @@ export async function lerNomesDeEquipe(db: Consultavel, S: Esquemas): Promise<st
  */
 export async function lerHorasPorMes(db: Consultavel, S: Esquemas, de: string, ate: string, equipes: readonly string[] | null): Promise<LinhaHoraBruta[]> {
   if (equipes !== null && equipes.length === 0) return [];
-  const r = await db.query<{ mes: string; tipo: string | null; objetivo: string | null; categoria_tipo: string | null; apontamentos: number; segundos: string }>(
-    `SELECT to_char(f.data_apontamento, 'YYYY-MM') AS mes, a.tipo, a.objetivo_estrategico AS objetivo, t.categoria AS categoria_tipo,
+  const r = await db.query<{ mes: string; tipo: string | null; tipo_nome: string | null; objetivo: string | null; categoria_tipo: string | null; apontamentos: number; segundos: string }>(
+    `SELECT to_char(f.data_apontamento, 'YYYY-MM') AS mes, a.tipo, t.nome AS tipo_nome, a.objetivo_estrategico AS objetivo, t.categoria AS categoria_tipo,
             COUNT(*)::int AS apontamentos, COALESCE(SUM(f.segundos), 0)::bigint AS segundos
      FROM ${S.bm}.fato_apontamento f
      LEFT JOIN ${S.bm}.dim_card c ON c.card_id = f.card_id
@@ -41,10 +43,10 @@ export async function lerHorasPorMes(db: Consultavel, S: Esquemas, de: string, a
      LEFT JOIN ${S.bm}.dim_card a ON a.card_id = COALESCE(CASE WHEN f.subtask_id IS NOT NULL THEN p.card_id END, c.card_id, p.card_id)
      LEFT JOIN ${S.bm}.ref_tipo_card t ON t.tipo_id = f.type_id AND t.vigente_ate IS NULL
      WHERE f.excluido_em IS NULL AND f.data_apontamento BETWEEN $1::date AND $2::date AND ($3::text[] IS NULL OR a.equipe = ANY($3::text[]))
-     GROUP BY 1, 2, 3, 4
-     ORDER BY 1, 2, 3, 4`,
+     GROUP BY 1, 2, 3, 4, 5
+     ORDER BY 1, 2, 3, 4, 5`,
     [de, ate, equipes === null ? null : [...equipes]]);
-  return r.rows.map((l) => ({ mes: l.mes, tipo: l.tipo, objetivo: l.objetivo, categoriaTipo: l.categoria_tipo, apontamentos: l.apontamentos, segundos: Number(l.segundos) }));
+  return r.rows.map((l) => ({ mes: l.mes, tipo: l.tipo, tipoNome: l.tipo_nome, objetivo: l.objetivo, categoriaTipo: l.categoria_tipo, apontamentos: l.apontamentos, segundos: Number(l.segundos) }));
 }
 
 /**
