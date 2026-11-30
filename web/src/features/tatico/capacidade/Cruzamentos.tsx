@@ -37,10 +37,10 @@ function Cartao({ c, dados }: { c: Cruzamento; dados: RespostaCapacidade }) {
       }`}
     >
       <div className="flex items-start justify-between gap-2">
-        <h3 className="font-semibold text-texto">{texto?.titulo ?? c.id}</h3>
+        <h3 className="font-semibold text-texto">{texto.titulo}</h3>
         <span className="font-semibold text-texto" data-testid="selo-cruzamento">
-          <span aria-hidden="true">{selo?.simbolo} </span>
-          {selo?.texto ?? c.estado}
+          <span aria-hidden="true">{selo.simbolo} </span>
+          {selo.texto}
         </span>
       </div>
       <div>
@@ -65,14 +65,12 @@ function Cartao({ c, dados }: { c: Cruzamento; dados: RespostaCapacidade }) {
           {T.semDado}
         </p>
       )}
-      {texto && (
-        <dl className="flex flex-col gap-1">
-          <dt className="font-semibold text-texto">{T.hipotese}</dt>
-          <dd className="text-texto-2">{texto.hipotese}</dd>
-          <dt className="font-semibold text-texto">{T.comoInvestigar}</dt>
-          <dd className="text-texto-2">{texto.comoInvestigar}</dd>
-        </dl>
-      )}
+      <dl className="flex flex-col gap-1">
+        <dt className="font-semibold text-texto">{T.hipotese}</dt>
+        <dd className="text-texto-2">{texto.hipotese}</dd>
+        <dt className="font-semibold text-texto">{T.comoInvestigar}</dt>
+        <dd className="text-texto-2">{texto.comoInvestigar}</dd>
+      </dl>
     </li>
   )
 }
@@ -107,6 +105,9 @@ export function Cruzamentos({ dados }: { dados: RespostaCapacidade }) {
         <Secao id="cruzamentos" titulo={T.titulo}>
           <div className="col-span-full flex flex-col gap-3">
             <p className="text-sm text-texto-2">{T.legenda}</p>
+            <p className="text-xs text-texto-2" data-testid="legenda-selos">
+              {T.legendaSelos}
+            </p>
             <ul className="grid gap-3 md:grid-cols-2" aria-label={T.lista}>
               {lista.map((c) => (
                 <Cartao key={c.id} c={c} dados={dados} />
@@ -115,16 +116,11 @@ export function Cruzamentos({ dados }: { dados: RespostaCapacidade }) {
           </div>
         </Secao>
       ) : (
-        <>
-          <EstadoVazio
-            codigo="CAP-cruzamentos"
-            titulo={VAZIO_ABA.cruzamentos.titulo}
-            texto={VAZIO_ABA.cruzamentos.texto}
-          />
-          <p className="text-sm text-texto-2" data-testid="sem-cruzamentos">
-            {T.semDado}
-          </p>
-        </>
+        <EstadoVazio
+          codigo="CAP-cruzamentos"
+          titulo={VAZIO_ABA.cruzamentos.titulo}
+          texto={VAZIO_ABA.cruzamentos.texto}
+        />
       )}
       <Passos />
     </div>

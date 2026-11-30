@@ -87,15 +87,33 @@ describe('Cruzamentos (F3b)', () => {
     )
   })
 
-  it('sem cruzamentos no DTO, a aba mostra "sem dado ainda" e ainda traz os seis passos', () => {
+  it('sem cruzamentos no DTO, a aba mostra o estado vazio uma vez só e ainda traz os seis passos', () => {
     render(
       <Cruzamentos
         dados={gerarCapacidadeMockSemOpcionais({ hoje: '2026-11-15T12:00:00-03:00' })}
       />,
     )
     expect(screen.queryAllByTestId('cruzamento')).toHaveLength(0)
-    expect(screen.getByTestId('sem-cruzamentos')).toHaveTextContent('sem dado ainda')
+    expect(screen.getByText('Cruzamentos ainda sem dado')).toBeInTheDocument()
+    expect(screen.queryByText('sem dado ainda')).toBeNull()
     expect(screen.getByTestId('passos-analise')).toBeInTheDocument()
+  })
+
+  it('a legenda explica os selos Amostra pequena e Sem base e o p.p.', () => {
+    render(<Cruzamentos dados={dto} />)
+    const legenda = screen.getByTestId('legenda-selos')
+    expect(legenda).toHaveTextContent('Amostra pequena: poucos itens')
+    expect(legenda).toHaveTextContent('Sem base: ainda não há meses de referência')
+    expect(screen.getByText(/quer dizer pontos percentuais/)).toBeInTheDocument()
+  })
+
+  it('o MTTR vem explicado no cartão de sustentação', () => {
+    render(<Cruzamentos dados={dto} />)
+    expect(
+      within(cartao('sustentacao-incidentes-alta')).getByText(
+        /MTTR \(tempo médio para restaurar o serviço\)/,
+      ),
+    ).toBeInTheDocument()
   })
 
   it('os seis passos têm o texto do HTML (G8: "antes de definir metas" fica)', () => {
