@@ -122,6 +122,33 @@ describe('K-658 L13, série mensal', () => {
     expect(selo).toHaveTextContent(/set\/2026 \(1 \S+\)/)
   })
 
+  it('L13 A2: mês pequeno vira losango e o selo cita o losango; mês normal segue com ponto cheio', async () => {
+    const normal = { mes: '2026-07', n: 30, cliente: 10, time: 6, indicePct: 40 }
+    const el = await cartao(5, true, [normal, mes('2026-08', 5, true)])
+    await userEvent.click(screen.getByRole('button', { name: /Ver evolução mensal/ }))
+    const evolucao = await within(el).findByTestId('ei-evolucao-fl3-todos')
+    expect(
+      evolucao.querySelectorAll('[data-testid="ponto-amostra-pequena"]').length,
+    ).toBeGreaterThan(0)
+    expect(evolucao.querySelectorAll('[data-testid="ponto-cheio"]').length).toBeGreaterThan(0)
+    expect(selos(evolucao)[0]).toHaveTextContent(
+      /aparecem com losango no gráfico e identificados na tabela/,
+    )
+  })
+
+  it('L13 A2: na tabela, o mês pequeno traz o n real e a unidade do cartão; o mês normal, sem sufixo', async () => {
+    const unidade = (await base()).base.unidade
+    const normal = { mes: '2026-07', n: 30, cliente: 10, time: 6, indicePct: 40 }
+    const el = await cartao(5, true, [normal, mes('2026-03', 12, true)])
+    await userEvent.click(screen.getByRole('button', { name: /Ver evolução mensal/ }))
+    await userEvent.click(screen.getByRole('button', { name: 'Ver como tabela' }))
+    const evolucao = await within(el).findByTestId('ei-evolucao-fl3-todos')
+    const texto = evolucao.textContent
+    expect(texto).toContain(`mar/2026 (amostra pequena, 12 ${unidade})`)
+    expect(texto).toMatch(/jul\/2026(?! \()/)
+    expect(texto).not.toContain('jul/2026 (')
+  })
+
   it('mês normal (cliente preenchido) sem mês pequeno: gráfico aberto e sem o selo da série', async () => {
     const normal = { mes: '2026-08', n: 30, cliente: 10, time: 6, indicePct: 40 }
     const el = await cartao(5, true, [normal])
