@@ -221,6 +221,18 @@ export {
 } from './indicadores-categoria'
 export { indicadoresParaPlacar, itensEntregues, type ExtrasDoPlacar } from './indicadores-placar'
 export {
+  ESCALA_PADRAO_ESFORCO,
+  FAIXAS,
+  calcularPorFaixa,
+  faixaDoEsforco,
+  type EntregaParaFaixa,
+  type EscalaEsforco,
+  type Faixa,
+  type ResultadoDaFaixa,
+  type ResultadoFaixa,
+  type ResultadoPorFaixa,
+} from './faixa'
+export {
   calcularCusto,
   type CustoAdministrativo,
   type CustoPorEntrega,
