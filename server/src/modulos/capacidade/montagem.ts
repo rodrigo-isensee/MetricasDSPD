@@ -69,12 +69,12 @@ export interface LinhaDeHora extends LinhaInvestimento { categoriaTipo: string |
 
 /**
  * Preenche a categoria de cada linha pelo card onde a hora foi apontada (a subtarefa segue o card dela, resolvido na leitura): a de investimento pela primeira regra que casa
- * (`classificarCategoria`, sem regra = `nao-classificado`; a regra `tipo` compara o nome do tipo no BusinessMap, `tipoNome`, nunca `dim_card.tipo`) e a do tipo pela referência `mapa_tipos` (`ref_tipo_card`). Não muda as linhas recebidas.
+ * (`classificarCategoria`, com a Finalidade já herdada dos cards acima pela leitura; sem regra = `nao-classificado`; a regra `tipo` compara o nome do tipo no BusinessMap, `tipoNome`, nunca `dim_card.tipo`) e a do tipo pela referência `mapa_tipos` (`ref_tipo_card`). Não muda as linhas recebidas.
  */
 export function classificarLinhas(brutas: readonly LinhaHoraBruta[], regras: readonly RegraCategoria[]): LinhaDeHora[] {
   return brutas.map((l) => ({
     mes: l.mes,
-    categoria: classificarCategoria({ objetivo: l.objetivo, tipo: l.tipoNome }, regras).categoria,
+    categoria: classificarCategoria({ objetivo: l.objetivo, tipo: l.tipoNome, finalidade: l.finalidade }, regras).categoria,
     categoriaTipo: l.categoriaTipo,
     segundos: l.segundos,
     apontamentos: l.apontamentos,

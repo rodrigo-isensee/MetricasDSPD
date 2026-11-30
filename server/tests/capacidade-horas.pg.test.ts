@@ -2,7 +2,7 @@ import type pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { lerCategorias, type RegraCategoria } from '../src/modulos/businessmap/apontamento/categorias.js';
 import { classificarLinhas } from '../src/modulos/capacidade/montagem.js';
-import { lerHorasPorMes } from '../src/modulos/capacidade/repositorio.js';
+import { lerHorasDaGovernanca, lerHorasPorMes } from '../src/modulos/capacidade/repositorio.js';
 import { novaColeta, poolDe, S, unico, url } from './pg/ctx.js';
 
 // Pedido 119, E1.184 (volta da BK1b, A1 e A2): a leitura da capacidade com o papel real `dspd_api_capacidade` e o dado como a coleta o grava, passando pela montagem com as regras
@@ -121,5 +121,105 @@ d('119 E1.184: horas por mês, tipo e equipe contra o PostgreSQL (aceites 2 e 8 
     const somaSprint = (ls: Awaited<ReturnType<typeof lerHorasPorMes>>): number => ls.filter((l) => l.tipoNome === 'Sprint').reduce((t, l) => t + l.segundos, 0);
     expect(somaSprint(await lerHorasPorMes(cap, S, DE, ATE, null))).toBe(7200 + 900);
     expect(somaSprint(await lerHorasPorMes(cap, S, DE, ATE, [alfa, beta]))).toBe(7200);
+  });
+});
+
+// Pedido 123, E1.212 (volta da Finalidade, A4): a Finalidade herdada (Q-E = a) pelas duas leituras contra o PostgreSQL com o papel real: a do card, a do pai, a do avô, card sem pai,
+// ciclo A->B->A (termina em null) e cadeia acima do teto de 20 níveis (null). A Governança tem de dar a mesma Finalidade e trazer a iniciativa.
+const FAIXA2 = 9_740_000_000;
+const MES2 = '2031-04';
+const DE2 = `${MES2}-01`;
+const ATE2 = `${MES2}-30`;
+const INICIATIVA = '9740999999';
+
+d('123 E1.212: Finalidade herdada na leitura de horas e na Governança contra o PostgreSQL', () => {
+  let dono: pg.Pool, cap: pg.Pool;
+  const eq = unico('fin');
+  const cardsIds: string[] = [];
+  const logged: string[] = [];
+  const horaDe: Record<string, number> = {};
+  let seq = 0;
+  const novoId = (): string => String(FAIXA2 + ++seq);
+
+  beforeAll(async () => {
+    dono = poolDe();
+    cap = poolDe('dspd_api_capacidade');
+    const coleta = await novaColeta(dono, S.bm);
+    const card = async (pai: string | null, fin: string | null): Promise<string> => {
+      const cid = novoId();
+      cardsIds.push(cid);
+      await dono.query(
+        `INSERT INTO ${S.bm}.dim_card (card_id, card_pai, eh_subtarefa, equipe, finalidade_principal, coletado_em, atualizado_por_coleta_id) VALUES ($1, $2, false, $3, $4, now(), $5)`,
+        [cid, pai, eq, fin, coleta]);
+      return cid;
+    };
+    // cada card recebe uma hora de segundos distintos (a chave para achar a linha no resultado)
+    let dia = 0;
+    const hora = async (nome: string, cardId: string, segundos: number): Promise<void> => {
+      const lid = novoId();
+      logged.push(lid);
+      horaDe[nome] = segundos;
+      await dono.query(
+        `INSERT INTO ${S.bm}.fato_apontamento (logged_time_id, card_id, parent_card_id, subtask_id, data_apontamento, segundos, subgrupo_codigo, flags_qualidade, qtd_palavras,
+           versao_dicionario, registro_sha256, iniciativa_card_id, pessoa_ref, type_id, versoes, atualizado_em, atualizado_por_coleta_id)
+         VALUES ($1, $2, NULL, NULL, $3, $4, 'desenvolvimento', 0, 5, 'dic-teste', decode($5, 'hex'), $6, NULL, NULL, 1, now(), $7)`,
+        [lid, cardId, `${MES2}-${String(++dia).padStart(2, '0')}`, segundos, SHA('e'), INICIATIVA, coleta]);
+    };
+    const avo = await card(null, 'Finalidade-Avo');
+    const pai = await card(avo, null);
+    const filho = await card(pai, null);
+    const proprio = await card(pai, 'Finalidade-Propria');
+    const semPai = await card(null, null);
+    const a = await card(null, null);
+    const b = await card(a, null);
+    await dono.query(`UPDATE ${S.bm}.dim_card SET card_pai = $1 WHERE card_id = $2`, [b, a]); // ciclo A -> B -> A, sem Finalidade
+    const raiz = await card(null, 'Finalidade-Raiz');
+    const cadeia: string[] = [raiz];
+    for (let i = 1; i <= 21; i++) cadeia.push(await card(cadeia[i - 1]!, null)); // cadeia[i] está i níveis abaixo da raiz
+    await hora('proprio', proprio, 101);
+    await hora('filho-do-pai', filho, 102); // pai sem Finalidade: sobe até o avô
+    await hora('pai', pai, 103);
+    await hora('semPai', semPai, 104);
+    await hora('ciclo', a, 105);
+    await hora('nivel20', cadeia[20]!, 106); // 20 níveis acima: dentro do teto
+    await hora('nivel21', cadeia[21]!, 107); // 21 níveis acima: fora do teto
+  });
+
+  afterAll(async () => {
+    await dono.query(`UPDATE ${S.bm}.dim_card SET card_pai = NULL WHERE card_id = ANY($1::text[])`, [cardsIds]);
+    await dono.query(`DELETE FROM ${S.bm}.fato_apontamento WHERE logged_time_id = ANY($1::text[])`, [logged]);
+    await dono.query(`DELETE FROM ${S.bm}.dim_card WHERE card_id = ANY($1::text[])`, [cardsIds]);
+    await dono.query(`UPDATE ${S.bm}.ctl_coleta SET tarefa = 'reconciliacao' WHERE tarefa = 'apontamento' AND versao_coletor = 'teste'`);
+    await Promise.all([dono, cap].map((p) => p.end()));
+  });
+
+  // o agrupamento soma as horas com a mesma Finalidade (mesmo mês, tipo e objetivo): a prova é a soma por Finalidade, que só fecha se cada card herdou a certa
+  const somaEsperada = (): Map<string | null, number> => {
+    const m = new Map<string | null, number>();
+    for (const [nome, segundos] of Object.entries(horaDe)) m.set(esperado[nome]!, (m.get(esperado[nome]!) ?? 0) + segundos);
+    return m;
+  };
+  const esperado: Record<string, string | null> = {
+    proprio: 'Finalidade-Propria', 'filho-do-pai': 'Finalidade-Avo', pai: 'Finalidade-Avo', semPai: null, ciclo: null, nivel20: 'Finalidade-Raiz', nivel21: null,
+  };
+  const somaPorFinalidade = (ls: readonly { finalidade: string | null; segundos: number; apontamentos: number }[]): { soma: Map<string | null, number>; apontamentos: number } => {
+    const soma = new Map<string | null, number>();
+    let apontamentos = 0;
+    for (const l of ls) { soma.set(l.finalidade, (soma.get(l.finalidade) ?? 0) + l.segundos); apontamentos += l.apontamentos; }
+    return { soma, apontamentos };
+  };
+
+  it('lerHorasPorMes: a Finalidade vem do card, do pai ou do avô; sem pai, em ciclo ou acima de 20 níveis é null', async () => {
+    const { soma, apontamentos } = somaPorFinalidade(await lerHorasPorMes(cap, S, DE2, ATE2, [eq]));
+    expect(soma).toEqual(somaEsperada());
+    expect(apontamentos).toBe(Object.keys(horaDe).length);
+  });
+
+  it('lerHorasDaGovernanca: a mesma Finalidade herdada, com a iniciativa no agrupamento', async () => {
+    const linhas = await lerHorasDaGovernanca(cap, S, DE2, ATE2, [eq]);
+    const { soma, apontamentos } = somaPorFinalidade(linhas);
+    expect(soma).toEqual(somaEsperada());
+    expect(apontamentos).toBe(Object.keys(horaDe).length);
+    expect(linhas.every((l) => l.iniciativaCardId === INICIATIVA)).toBe(true);
   });
 });
