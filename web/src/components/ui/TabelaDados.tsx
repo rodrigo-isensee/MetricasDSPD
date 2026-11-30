@@ -232,7 +232,7 @@ export function TabelaDados({
                               : 'descending',
                       }
                     : {})}
-                  className={`bg-superficie-2 px-3 py-2 font-semibold ${c.alinhar === 'direita' ? 'text-right' : 'text-left'}${j === 0 ? ' sticky left-0 top-0 z-20' : ' sticky top-0 z-10'}`}
+                  className={`bg-superficie-2 px-3 py-2 font-semibold ${c.alinhar === 'direita' ? 'text-right' : 'text-left'}${j === 0 ? ' sticky left-0 top-0 z-20 border-r border-borda' : ' sticky top-0 z-10'}`}
                 >
                   {c.ordenar && !ordemFixa ? (
                     <CabecalhoOrdenavel
@@ -279,7 +279,7 @@ export function TabelaDados({
                     <th
                       key={c.chave}
                       scope="row"
-                      className="sticky left-0 min-w-32 bg-inherit px-3 py-2 text-left font-medium"
+                      className="sticky left-0 min-w-32 border-r border-borda bg-inherit px-3 py-2 text-left font-medium"
                     >
                       {exibirCelula(l[c.chave])}
                     </th>
