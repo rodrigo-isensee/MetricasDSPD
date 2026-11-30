@@ -1,6 +1,7 @@
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { Barras } from '@/components/charts'
 import { CartaoMetrica, NumeroGrande, SeloAmostraPequena, contagemDaAmostra } from '@/components/ui'
+import { OUTROS_OBJETIVOS, planejarSeriesE2 } from '../seriesE2'
 import { LeiaJunto } from '@/features/complementares/LeiaJunto'
 import { propsCartao } from '@/features/painel/propsCartao'
 import { fmtInteiro, fmtPct, fmtTrimestre } from '@/lib/formatar'
@@ -16,8 +17,7 @@ export function CartaoE2({ filtros }: { filtros: FiltrosFluxo }) {
     (t) => t.evolucaoVinculada.status === 'ok' || t.segmentos.some((s) => s.pct !== null),
   )
   const ocultos = tri.filter((t) => !publicados.includes(t))
-  const nomes = [...new Set(tri.flatMap((t) => t.segmentos.map((s) => s.categoria)))]
-  const tipoDe = (c: string) => tri.flatMap((t) => t.segmentos).find((s) => s.categoria === c)?.tipo
+  const plano = planejarSeriesE2(publicados)
   const ev = d?.evolucaoVinculada
   // Regra 4a: com 1 a 19 itens o veredito da meta vem no irmão; a tela o mostra com o selo e o n do servidor.
   const pequena = d?.statusMeta === 'sem-referencia' ? d.statusMetaAmostraPequena : undefined
@@ -58,25 +58,27 @@ export function CartaoE2({ filtros }: { filtros: FiltrosFluxo }) {
               orientacao="horizontal"
               modo="percentual"
               unidade="% da capacidade"
+              unidadeTabela="itens"
               larguraRotulos={110}
               categorias={publicados.map((t) => ({
                 rotulo: fmtTrimestre(t.trimestre),
                 emAndamento: t.emAndamento,
                 valores: Object.fromEntries(
-                  nomes.map((n) => [n, t.segmentos.find((s) => s.categoria === n)?.n ?? 0]),
+                  plano.series.map((x) => [x.chave, plano.valores(t)[x.chave] ?? 0]),
                 ),
               }))}
-              series={nomes.map((n, i) =>
-                tipoDe(n) === 'fora-de-objetivo'
-                  ? {
-                      chave: n,
-                      rotulo: `${n} (destaque)`,
-                      cor: 6 as const,
-                      padrao: 'cruzado' as const,
-                    }
-                  : { chave: n, rotulo: n, cor: ((i % 5) + 1) as 1 | 2 | 3 | 4 | 5 },
-              )}
+              series={plano.series}
             />
+          )}
+          {publicados.length > 0 && plano.agrupados.length > 0 && (
+            <p className="text-sm" data-testid="e2-outros-objetivos">
+              {OUTROS_OBJETIVOS} reúne{' '}
+              {plano.agrupados.length === 1 ? 'o objetivo' : 'os objetivos'}:{' '}
+              {plano.agrupados
+                .map((a) => `${a.nome} (${fmtInteiro(a.n)} ${a.n === 1 ? 'item' : 'itens'})`)
+                .join('; ')}
+              .
+            </p>
           )}
           {ocultos.length > 0 && (
             <ul className="text-sm" data-testid="e2-sem-percentual">
