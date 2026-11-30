@@ -1111,6 +1111,20 @@ export const VERSAO_CRITERIO_CAPACIDADE_FAIXA_CUSTO: VersaoCriterioApontamento =
 export const VALOR_HORA_PADRAO_REAIS = 140
 
 /**
+ * Pedido 123 (RH-CONTAS, B3a, E1.281, T2.6): contas do BusinessMap da mesma linha do RH contam como uma pessoa na aba Capacidade (`juntarContasDaPessoa`).
+ * Extra pela soma do dia: provisória até a resposta do dono à P-RHC1. Data provisória (a do PR): o dono confirma a da release.
+ */
+export const VERSAO_CRITERIO_CAPACIDADE_CONTAS_DA_PESSOA: VersaoCriterioApontamento = {
+  id: 'criterio-2026-11-30-capacidade-contas-da-pessoa',
+  data: '2026-11-30',
+  descricao:
+    'Contas do BusinessMap da mesma linha do RH contam como uma pessoa na aba Capacidade: horas somadas no dia; nominal e ausência uma vez só; um nome só; a extra vale pela soma do dia (provisório até a resposta do dono à P-RHC1)',
+  afeta: [],
+  ocultaNaHomologacao: true,
+  familia: 'capacidade',
+}
+
+/**
  * Versões da aba Capacidade (pedido 119, P6 a P8, P12, C2 e K-920), à parte do Apontamento: as regras da aba nova não mudam o Apontamento,
  * então `GET /api/apontamento` não as devolve. A rota da Capacidade (L8 e L9) lê esta lista.
  */
@@ -1131,6 +1145,7 @@ export const VERSOES_DA_CAPACIDADE: readonly VersaoCriterioApontamento[] = [
   VERSAO_CRITERIO_CAPACIDADE_CRUZAMENTOS_REGRA_PLACAR,
   VERSAO_CRITERIO_CAPACIDADE_FAIXA,
   VERSAO_CRITERIO_CAPACIDADE_FAIXA_CUSTO,
+  VERSAO_CRITERIO_CAPACIDADE_CONTAS_DA_PESSOA,
   VERSAO_CRITERIO_CAPACIDADE_PROVA_REAL,
 ]
 

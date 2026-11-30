@@ -4,7 +4,7 @@ import { calcularCapacidadeTatico } from '@metricas-dspd/metricas/businessmap';
 import { criarCalendario } from '@metricas-dspd/metricas/core';
 import type { IndicadorPlacarAcelerato } from '@metricas-dspd/contratos';
 import type { RegraCategoria } from '../src/modulos/businessmap/index.js';
-import { classificadorDoContexto, classificarLinhas, doAceleratoParaCruzamento, doBusinessMapParaCruzamento, indicadoresDoContrato, janelaDaConsulta, PessoaSemTotalError, pessoasDoContrato, totalDoTime, ultimoDiaDoMes } from '../src/modulos/capacidade/montagem.js';
+import { classificadorDoContexto, contasEPrincipais, entradasPorPessoa, classificarLinhas, doAceleratoParaCruzamento, doBusinessMapParaCruzamento, indicadoresDoContrato, janelaDaConsulta, PessoaSemTotalError, pessoasDoContrato, totalDoTime, ultimoDiaDoMes } from '../src/modulos/capacidade/montagem.js';
 import { consultaCapacidadeSchema } from '../src/modulos/capacidade/schemas.js';
 
 // Pedido 119, L9 (E1.103): peças puras da montagem da aba Capacidade. A rota inteira é provada em `capacidade-rota.test.ts`.
@@ -185,5 +185,38 @@ describe('entrada dos cruzamentos (L9b-2): só projeção dos campos já calcula
     expect(doAceleratoParaCruzamento(i, 12)).toEqual({ id: 'incidentes-mes', unidade: 'numero', semDado: false, atual: 12, base: null, n: 12 });
     expect(doAceleratoParaCruzamento(i, undefined)).not.toHaveProperty('n');
     expect(doAceleratoParaCruzamento(undefined, 12)).toBeUndefined();
+  });
+});
+
+// Pedido 123, RH-CONTAS, B3b (E1.326, O-B3b): as contas da mesma pessoa viram uma linha, com o nome da principal e o total do time sem a ausência da conta antiga.
+describe('contas da mesma pessoa na montagem (B3b)', () => {
+  const vig = new Map([['1', [{ de: '2026-01-01', ate: null }]], ['2', [{ de: '2026-01-01', ate: '2026-09-30' }]], ['3', [{ de: '2026-01-01', ate: null }]], ['9', [{ de: '2026-01-01', ate: null }]]]);
+  const dias = new Map([['1', [{ data: '2026-10-05', segundos: 1000 }]], ['2', [{ data: '2026-10-05', segundos: 500 }]], ['3', [{ data: '2026-10-06', segundos: 200 }]], ['9', [{ data: '2026-10-05', segundos: 300 }]]]);
+  const grupos = new Map([['1', '1'], ['2', '1'], ['3', '1']]);
+  const calc = (g: ReadonlyMap<string, string>, refs: string[]) => {
+    const { contas, principais } = contasEPrincipais(refs, g);
+    const calculo = calcularCapacidadeTatico({
+      pessoas: entradasPorPessoa(contas, g, vig, dias), calendario: criarCalendario({ feriados: new Set<string>() }), periodo: { de: '2026-10-05', ate: '2026-10-06' },
+    });
+    return { principais, calculo };
+  };
+  it('3 contas em 1 grupo dão 1 linha em pessoas[], com o nome da principal; horas somadas e ausência da conta antiga fora do total', () => {
+    const { principais, calculo } = calc(grupos, ['1', '2', '3']);
+    expect(principais).toEqual(['1']);
+    const r = pessoasDoContrato(principais, new Map([['1', 'Principal'], ['2', 'Antiga'], ['3', 'Outra']]), true, calculo);
+    expect(r).toHaveLength(1);
+    expect(r[0]!.nome).toBe('Principal');
+    expect(r[0]!.totais).toMatchObject({ apontadas: 1700, diasNominais: 2, nominal: 2 * 31680 });
+    // o total do time conta a pessoa uma vez: a vigência da conta antiga (até 30/09) não soma nem tira dia da pessoa
+    expect(calculo.time.nominal).toBe(2 * 31680);
+  });
+  it('sem grupo carregado nada muda: uma linha por conta, na ordem e com os totais de antes', () => {
+    const { principais, calculo } = calc(new Map(), ['1', '9']);
+    expect(principais).toEqual(['1', '9']);
+    expect(pessoasDoContrato(principais, new Map(), false, calculo).map((p) => p.totais.apontadas)).toEqual([1000, 300]);
+  });
+  it('a conta sem grupo continua separada da pessoa do grupo', () => {
+    const { principais } = calc(grupos, ['1', '9']);
+    expect(principais).toEqual(['1', '9']);
   });
 });

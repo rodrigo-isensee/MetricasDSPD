@@ -67,6 +67,7 @@ export { ENTRADAS_T6 } from './apoio'
 export {
   calcularApontamento,
   calcularCapacidadeTatico,
+  juntarContasDaPessoa,
   calcularIndicadoresCategoria,
   calcularInvestimento,
   calcularPlacar,
