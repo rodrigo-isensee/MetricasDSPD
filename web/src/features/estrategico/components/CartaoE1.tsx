@@ -52,6 +52,7 @@ export function CartaoE1({ filtros }: { filtros: FiltrosFluxo }) {
                 <Dispersao
                   descricao="Lead time de cada projeto concluído, todos os tipos, por trimestre"
                   rotuloY="Lead time (dias úteis)"
+                  {...(e.status === 'insuficiente' ? { poucosItens: e.n } : {})}
                   eixoX={{ tipo: 'categorias', categorias: trimestres.map(fmtTrimestre) }}
                   pontos={seg.pontos.map((p) => ({
                     id: p.cardId,

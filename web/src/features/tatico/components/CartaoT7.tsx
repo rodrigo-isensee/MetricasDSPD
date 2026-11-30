@@ -117,6 +117,7 @@ export function CartaoT7({ filtros }: { filtros: FiltrosFluxo }) {
             <Dispersao
               descricao="Idade das frentes abertas por projeto, em dias úteis"
               rotuloY="Idade (dias úteis)"
+              {...(ref?.status === 'insuficiente' ? { poucosItens: ref.n } : {})}
               eixoX={{ tipo: 'categorias', categorias: colunasProjetos }}
               pontos={idades.map((i) => ({
                 id: i.cardId,
