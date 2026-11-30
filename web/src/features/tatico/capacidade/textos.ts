@@ -20,7 +20,7 @@ const listaTipos = TIPOS_ADMINISTRATIVO.join(', ').replace(/, ([^,]*)$/, ' e $1'
 
 /** FK3 (decisão do dono de 08:30): lido pelo tipo do card, sem coleta nova. */
 const REGRA_POR_TIPO =
-  'Template Gestão / Administrativa, lido pelo tipo Gestão (e Status report); card do ciclo, lido pelo tipo Sprint.'
+  'Entram os cards do template Gestão / Administrativa (lidos pelo tipo Gestão ou Status report) e os cards do ciclo (lidos pelo tipo Sprint).'
 
 export const LEGENDA_ADMINISTRATIVO = `Horas apontadas em cards dos tipos ${listaTipos}. ${REGRA_POR_TIPO}`
 
@@ -34,7 +34,7 @@ export const COMO_LER = {
       listaTipos +
       '. ' +
       REGRA_POR_TIPO +
-      ' A regra é por tipo de card, não por pessoa.',
+      ' Exceção: card desses tipos com objetivo Obrigação legal vai para o Regulatório. A regra é por tipo de card, não por pessoa.',
   ],
 } as const
 
@@ -281,7 +281,23 @@ export const GOVERNANCA = {
 /** F5b: botões de CSV da aba. Só aparecem com dados; o arquivo 2 tem nome de pessoa, por isso o aviso. */
 export const EXPORTAR = {
   rotulo: 'Exportar a aba',
-  indicadores: 'Exportar indicadores',
-  pessoas: 'Exportar lista por pessoa',
+  indicadores: 'Baixar indicadores (CSV)',
+  pessoas: 'Baixar lista por pessoa (CSV)',
   avisoPessoas: 'A lista por pessoa não é controle de ponto nem avaliação individual.',
+} as const
+
+/** F5a: textos fixos dos CSV (cabeçalho do arquivo 1, fonte, linha de esforço e coluna de amostra do arquivo 2). */
+export const CSV = {
+  fonteBusinessMap: 'BusinessMap',
+  esforco: 'Esforço (horas apontadas)',
+  avisoAmostra: 'Aviso de amostra',
+  cabecalhoIndicadores: [
+    'Fonte',
+    'Categoria',
+    'Indicador',
+    'Atual',
+    'Base ou variação',
+    'Situação',
+    'Aviso',
+  ],
 } as const

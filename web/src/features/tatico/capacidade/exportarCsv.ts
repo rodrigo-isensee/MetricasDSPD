@@ -7,6 +7,7 @@ import {
 import { fmtNumero, fmtPct } from '@/lib/formatar'
 import { formatarHoras, formatarValor } from './formatarUnidade'
 import {
+  CSV,
   MOVIMENTO_ESFORCO,
   PESSOAS,
   PLACAR as T,
@@ -62,7 +63,7 @@ function indicador(fonte: string, grupo: string, i: Indicador): Celula[] {
 }
 
 function esforco(l: Linhas[number]): Celula[] {
-  const base = ['BusinessMap', rotulo(l.categoria), 'Esforço (horas apontadas)']
+  const base = [CSV.fonteBusinessMap, rotulo(l.categoria), CSV.esforco]
   if ((CATEGORIAS_SEM_HORAS_BUSINESSMAP as readonly string[]).includes(l.categoria))
     return [...base, SEM_HORAS_SUSTENTACAO, '', '', '']
   const sinal = l.variacaoPp !== null && l.variacaoPp > 0 ? '+' : ''
@@ -78,7 +79,7 @@ function esforco(l: Linhas[number]): Celula[] {
 /** Arquivo 1: esforço, indicadores do Placar (BusinessMap e Acelerato) e transversais do time. Sem nome nem percentual por pessoa. */
 export function montarCsvIndicadores(linhas: Linhas, acelerato: Aceleratos, total: Totais): string {
   const transversal = (nome: string, v: number | null): Celula[] => [
-    'BusinessMap',
+    CSV.fonteBusinessMap,
     TRANSVERSAIS.titulo,
     nome,
     pctOuSem(v),
@@ -87,10 +88,10 @@ export function montarCsvIndicadores(linhas: Linhas, acelerato: Aceleratos, tota
     '',
   ]
   return montar([
-    ['Fonte', 'Categoria', 'Indicador', 'Atual', 'Base ou variação', 'Situação', 'Aviso'],
+    [...CSV.cabecalhoIndicadores],
     ...linhas.flatMap((l) => [
       esforco(l),
-      ...l.indicadores.map((i) => indicador('BusinessMap', rotulo(l.categoria), i)),
+      ...l.indicadores.map((i) => indicador(CSV.fonteBusinessMap, rotulo(l.categoria), i)),
     ]),
     ...acelerato.map((i) => indicador(T.fonteAcelerato, rotulo(i.linhaPlacar), i)),
     transversal(TRANSVERSAIS.cobertura, total.coberturaPct),
@@ -103,7 +104,7 @@ export function montarCsvIndicadores(linhas: Linhas, acelerato: Aceleratos, tota
 export function montarCsvPessoas(pessoas: readonly PessoaCapacidade[]): string {
   return montar([
     [PESSOAS.naoEControle],
-    [...PESSOAS.colunas, 'Aviso de amostra'],
+    [...PESSOAS.colunas, CSV.avisoAmostra],
     ...pessoas.map(({ nome, totais: t }): Celula[] => [
       nome,
       ...[t.nominal, t.apontadas, t.extras, t.ausencia, t.disponivel].map((s) =>

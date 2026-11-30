@@ -1,6 +1,7 @@
-/* 119 F2a: a folha de impressão da Capacidade esconde os filtros e as abas; o painel ativo e o rodapé saem como na tela. */
+/* 119 F2a: a folha de impressão da Capacidade esconde os filtros, os botões de CSV e as abas; o painel ativo e o rodapé saem como na tela. */
 @media print {
   [data-testid='filtros-capacidade'],
+  [data-testid='botoes-exportar'],
   [data-testid='seletor-local-capacidade'] > [role='tablist'] {
     display: none !important;
   }
