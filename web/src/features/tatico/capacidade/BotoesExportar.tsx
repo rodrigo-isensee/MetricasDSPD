@@ -32,6 +32,7 @@ export function BotoesExportar({
   equipe: string
 }) {
   const bm = dados.businessmap
+  const semPessoas = bm.capacidade.pessoas.length === 0
   return (
     <div
       role="group"
@@ -54,13 +55,16 @@ export function BotoesExportar({
         {EXPORTAR.indicadores}
       </Botao>
       <Botao
+        disabled={semPessoas}
         onClick={() =>
           baixar(nomeDoCsv('pessoas', mes, equipe), montarCsvPessoas(bm.capacidade.pessoas))
         }
       >
         {EXPORTAR.pessoas}
       </Botao>
-      <p className="text-sm text-texto-2">{EXPORTAR.avisoPessoas}</p>
+      <p className="text-sm text-texto-2">
+        {semPessoas ? EXPORTAR.semPessoas : EXPORTAR.avisoPessoas}
+      </p>
     </div>
   )
 }

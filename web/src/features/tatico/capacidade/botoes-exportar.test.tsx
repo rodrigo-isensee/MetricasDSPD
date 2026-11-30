@@ -45,6 +45,24 @@ describe('119 F5b: botões de CSV da aba Capacidade (E1.91)', () => {
       screen.getByRole('button', { name: 'Baixar lista por pessoa (CSV)' }),
     ).toBeInTheDocument()
     expect(screen.getByTestId('botoes-exportar')).toHaveTextContent('não é controle de ponto')
+    expect(screen.getByTestId('botoes-exportar')).toHaveTextContent(
+      'Contém nomes reais; não circule fora da gestão.',
+    )
+  })
+
+  it('com a lista de pessoas vazia o botão da lista fica desabilitado, com texto de apoio', () => {
+    const dados = gerarCapacidadeMock({ hoje: HOJE })
+    dados.businessmap.capacidade.pessoas = []
+    render(
+      <Provedores fonte={fonteDeTeste}>
+        <MemoryRouter initialEntries={['/tatico/capacidade']}>
+          <CapacidadePage estado="vazio" dados={dados} />
+        </MemoryRouter>
+      </Provedores>,
+    )
+    expect(screen.getByRole('button', { name: 'Baixar lista por pessoa (CSV)' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Baixar indicadores (CSV)' })).toBeEnabled()
+    expect(screen.getByTestId('botoes-exportar')).toHaveTextContent('Sem pessoas no recorte')
   })
 
   it('cada botão baixa o seu arquivo, com mês e recorte no nome', async () => {

@@ -293,7 +293,9 @@ export const EXPORTAR = {
   rotulo: 'Exportar a aba',
   indicadores: 'Baixar indicadores (CSV)',
   pessoas: 'Baixar lista por pessoa (CSV)',
-  avisoPessoas: 'A lista por pessoa não é controle de ponto nem avaliação individual.',
+  avisoPessoas:
+    'A lista por pessoa não é controle de ponto nem avaliação individual. Contém nomes reais; não circule fora da gestão.',
+  semPessoas: 'Sem pessoas no recorte: não há lista por pessoa para baixar.',
 } as const
 
 /** F5a: textos fixos dos CSV (cabeçalho do arquivo 1, fonte, linha de esforço e coluna de amostra do arquivo 2). */
