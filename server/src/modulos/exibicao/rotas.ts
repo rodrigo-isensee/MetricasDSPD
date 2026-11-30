@@ -6,6 +6,7 @@ import { z } from 'zod';
 import type { Esquemas } from '../../plataforma/db/esquemas.js';
 import type { Consultavel, PoolLike } from '../../plataforma/db/pool.js';
 import { AppError, erroSchema } from '../../plataforma/erros.js';
+import { nomesAceitos, origemPermitida } from '../apontamento/hosts.js';
 import { criarLimites } from './limite.js';
 import { gravarMarcacao, lerMarcacao } from './servico.js';
 
@@ -21,6 +22,9 @@ export type DepsExibicao = {
   S?: Esquemas;
   escrita?: { pool: PoolLike };
   agora?: () => Date;
+  /** `APONTAMENTO_REDE_LOCAL` e `APONTAMENTO_HOSTS`: nomes aceitos no `Host` e no `Origin` do `PUT` (além do loopback), contra DNS rebinding. */
+  redeLocal?: string;
+  hosts?: readonly string[];
 };
 
 /** Sem parâmetros: qualquer um reprova a validação. */
@@ -58,9 +62,17 @@ async function rotaEscrita(e: FastifyInstance, deps: DepsExibicao, escrita: NonN
   const log = e.log;
   // Silencia o log de requisição (traz o IP) sem baixar um nível mais restrito que o da aplicação (`silent`, `error`, `fatal` valem como estão).
   const nivelDaRota = (['info', 'debug', 'trace'].includes(log.level) ? 'warn' : log.level) as LevelWithSilent;
-  const recusar = (req: FastifyRequest, motivo: 'limite' | 'corpo' | 'revisao'): void => { log.info({ requestId: req.id, motivo }, 'exibicao.recusada'); };
+  const recusar = (req: FastifyRequest, motivo: 'limite' | 'corpo' | 'revisao' | 'origem'): void => { log.info({ requestId: req.id, motivo }, 'exibicao.recusada'); };
   // Só `application/json` (S3): sem o parser de texto, outro tipo dá 415. O parser de JSON do Fastify recusa `__proto__` e valor mal formado (400).
   e.removeContentTypeParser('text/plain');
+  // A3 (S3 do 117): `Host` e `Origin` na lista fechada (a mesma da aba Apontamento), contra DNS rebinding. O valor recebido nunca é devolvido nem logado.
+  const aceitos = nomesAceitos(deps.redeLocal, deps.hosts);
+  e.addHook('onRequest', (req, resposta, pronto) => {
+    if (origemPermitida(req.headers.host, req.headers.origin, aceitos)) return pronto();
+    recusar(req, 'origem');
+    void resposta.code(421).send({ error: { code: 'ORIGEM_NAO_PERMITIDA', message: 'Origem não permitida.' } });
+    return undefined;
+  });
   e.addHook('preValidation', (req, _resposta, pronto) => {
     if (limites.gravacoesEsgotadas(agora().getTime())) {
       recusar(req, 'limite');
@@ -82,7 +94,7 @@ async function rotaEscrita(e: FastifyInstance, deps: DepsExibicao, escrita: NonN
       tags: ['exibicao'], summary: 'Grava a marcação de exibição (lugar e habilitada de cada cartão, para todos)',
       description: `Sem código de edição. Corpo \`{ revisao, paineis }\`; \`revisao\` é a da última leitura (409 se estiver velha).`,
       body: corpoMarcacaoExibicaoSchema,
-      response: { 200: marcacaoExibicaoSchema, 400: erroSchema, 409: erroSchema, 413: erroSchema, 415: erroSchema, 429: erroSchema, 500: erroSchema },
+      response: { 200: marcacaoExibicaoSchema, 400: erroSchema, 409: erroSchema, 413: erroSchema, 415: erroSchema, 421: erroSchema, 429: erroSchema, 500: erroSchema },
     },
   }, async (req, resposta) => {
     const r = await gravarMarcacao(escrita.pool, req.body, deps.S);

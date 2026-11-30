@@ -35,7 +35,7 @@ function banco(inicial: Linha[] = []) {
   return { linhas, responder, perderCorrida: () => { perdeCorrida = true; } };
 }
 
-async function montar(opcoes: { inicial?: Linha[]; relogio?: { t: number } } = {}) {
+async function montar(opcoes: { inicial?: Linha[]; relogio?: { t: number }; redeLocal?: string; hosts?: readonly string[] } = {}) {
   const b = banco(opcoes.inicial);
   const api = criarDublePg((c) => (c.texto.startsWith('SELECT versao_id') ? b.linhas.slice(-1).map((l) => ({ ...l })) : []));
   const exibicao = criarDublePg(b.responder);
@@ -43,7 +43,7 @@ async function montar(opcoes: { inicial?: Linha[]; relogio?: { t: number } } = {
   const relogio = opcoes.relogio ?? { t: T0.getTime() };
   const app = await buildApp({
     db: api.pool, agora: () => new Date(relogio.t), nivelLog: 'info', modoMock: true, destinoLog: { write: (m) => { logs.push(m); } },
-    exibicao: { pool: exibicao.pool },
+    exibicao: { pool: exibicao.pool, ...(opcoes.redeLocal === undefined ? {} : { redeLocal: opcoes.redeLocal }), ...(opcoes.hosts === undefined ? {} : { hosts: opcoes.hosts }) },
   });
   const put = (payload: unknown, headers: Record<string, string | string[]> = {}, tipo = 'application/json') =>
     app.inject({ method: 'PUT', url: '/api/v1/exibicao', payload: typeof payload === 'string' ? payload : JSON.stringify(payload), headers: { 'content-type': tipo, ...headers } });
@@ -293,6 +293,39 @@ describe('PUT /api/v1/exibicao: vazamento e origem (CA-S9, CA-S10)', () => {
     ];
     for (const r of respostas) expect(Object.keys(r.headers).filter((h) => h.startsWith('access-control-'))).toEqual([]);
     expect(respostas[0]!.statusCode).toBe(404);
+  });
+
+  it('E1.162 (A3): Origin ou Host fora da lista dá 421 sem gravar nem ecoar o valor; Origin local e ausente passam', async () => {
+    const { put, inserts, logs } = await montar();
+    const fora = await put(corpo(0), { origin: 'https://atacante.example' });
+    expect(fora.statusCode).toBe(421);
+    expect(fora.body).not.toContain('atacante');
+    const hostFora = await put(corpo(0), { host: 'rebind.example' });
+    expect(hostFora.statusCode).toBe(421);
+    expect(inserts()).toHaveLength(0);
+    expect(logs.join('\n')).not.toContain('atacante');
+    expect(logs.join('\n')).not.toContain('rebind');
+    expect((await put(corpo(0), { origin: 'http://localhost:5173' })).statusCode).toBe(200);
+    expect((await put(corpo(1))).statusCode).toBe(200);
+  });
+
+  it('E1.166 (A1 do QA): com hosts e com redeLocal declarados, o Host e o Origin desses nomes gravam (200) e o resto segue 421', async () => {
+    const { put, inserts } = await montar({ hosts: ['Metricas.Homol.Example'], redeLocal: '192.168.10.20' });
+    const oficial = await put(corpo(0), { host: 'metricas.homol.example', origin: 'https://metricas.homol.example' });
+    expect(oficial.statusCode).toBe(200);
+    const rede = await put(corpo(1, {}), { host: '192.168.10.20:3000', origin: 'http://192.168.10.20:5173' });
+    expect(rede.statusCode).toBe(200);
+    expect(inserts()).toHaveLength(2);
+    expect((await put(corpo(2), { host: 'metricas.homol.example', origin: 'https://atacante.example' })).statusCode).toBe(421);
+    expect((await put(corpo(2), { host: 'rebind.example' })).statusCode).toBe(421);
+    expect(inserts()).toHaveLength(2);
+  });
+
+  it('E1.166: sem hosts nem redeLocal, o nome oficial da homologação é recusado (421): a lista vem da configuração', async () => {
+    const { put, inserts } = await montar();
+    expect((await put(corpo(0), { host: 'metricas.homol.example' })).statusCode).toBe(421);
+    expect((await put(corpo(0), { host: '192.168.10.20' })).statusCode).toBe(421);
+    expect(inserts()).toHaveLength(0);
   });
 
   it('só o PUT é escrita: POST, PATCH e DELETE em /exibicao seguem 404 com a escrita ligada', async () => {

@@ -16,7 +16,7 @@ const avisar = (msg: string, ctx: { aplicacao: string; erro: string }): void => 
 const pool = criarPool(cfg.PG_API_URL, { statementTimeoutMs: 10_000, log: avisar });
 const poolWebhook = cfg.PG_WEBHOOK_URL === undefined ? null : criarPool(cfg.PG_WEBHOOK_URL, { statementTimeoutMs: 5_000, max: 4, log: avisar });
 const webhook = poolWebhook === null ? undefined : { pool: poolWebhook, segredo: cfg.WEBHOOK_BM_SEGREDO as string };
-const exibicao = { pool };
+const exibicao = { pool, redeLocal: cfg.APONTAMENTO_REDE_LOCAL, hosts: cfg.APONTAMENTO_HOSTS };
 const poolApontamento = cfg.PG_APONTAMENTO_URL === undefined ? null : abrirPoolApontamento(cfg.PG_APONTAMENTO_URL, avisar);
 const apontamento = poolApontamento === null ? undefined : { pool: poolApontamento, nomesReais: cfg.APONTAMENTO_NOMES === '1', regularidade: regularidadeLigada(cfg.REGULARIDADE_APONTAMENTO), redeLocal: cfg.APONTAMENTO_REDE_LOCAL, hosts: cfg.APONTAMENTO_HOSTS, rede: cfg.APONTAMENTO_REDE_INTERNA && cfg.APONTAMENTO_PROXIES ? criarRede(cfg.APONTAMENTO_REDE_INTERNA, cfg.APONTAMENTO_PROXIES) : undefined };
 // Aba Capacidade (pedido 119, R12-2): só existe com a URL do papel `dspd_api_capacidade`; o nome segue o `APONTAMENTO_NOMES` da aba Apontamento (R12-3).

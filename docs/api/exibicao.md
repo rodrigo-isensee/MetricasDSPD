@@ -60,12 +60,14 @@ Grava a marcação para todos: os dois controles de cada cartão, **lugar** (`pa
 | 409 | `REVISAO_DESATUALIZADA` | `revisao` diferente da vigente, ou outra gravação chegou antes (a tela recarrega e grava de novo) |
 | 413 | `PAYLOAD_GRANDE` | corpo acima de 16 KiB |
 | 415 | `REQUISICAO_INVALIDA` | `content-type` diferente de JSON |
+| 421 | `ORIGEM_NAO_PERMITIDA` | `Host` ou `Origin` (quando presente) fora da lista fechada: loopback, `APONTAMENTO_REDE_LOCAL` e `APONTAMENTO_HOSTS`; nada é gravado e o valor recebido não é devolvido |
 | 429 | `LIMITE_EXCEDIDO` | 60 gravações na última hora (limite global) |
 | 500 | `INTERNAL_ERROR` | base indisponível; sem detalhe interno |
 
+- **Origem permitida (contra DNS rebinding):** o PUT confere o `Host` e o `Origin` na mesma lista fechada da aba Apontamento (comparação exata, sem porta nem curinga): `localhost`, `127.0.0.1`, `::1`, o endereço de `APONTAMENTO_REDE_LOCAL` e os nomes de `APONTAMENTO_HOSTS`. Em ambiente com nome DNS próprio (homologação), `APONTAMENTO_HOSTS` precisa listar esse nome, senão toda gravação dá 421. `Origin` ausente passa; o GET não confere.
 - **Sem CORS:** nenhuma resposta leva `Access-Control-Allow-*`; o front chama pela mesma origem.
 - **Sem trava de conteúdo (P-122-S1 = a):** uma gravação que desabilita todo o núcleo de um painel é aceita; a faixa do topo mostra quantas estão desabilitadas e desde quando, e o log guarda o total.
-- **Logs** (sem IP, sem conteúdo): `exibicao.gravada` (`versaoId`, `revisaoBase`, `lugaresMudados`, `habilitadasMudadas`, `desabilitadasTotal`, `desabilitadasPorPainel`) e `exibicao.recusada` (`motivo`: `limite`, `corpo` ou `revisao`). Quem gravou fica na coluna `origem` (`tela`); a pessoa não é identificada (R5).
+- **Logs** (sem IP, sem conteúdo): `exibicao.gravada` (`versaoId`, `revisaoBase`, `lugaresMudados`, `habilitadasMudadas`, `desabilitadasTotal`, `desabilitadasPorPainel`) e `exibicao.recusada` (`motivo`: `limite`, `corpo`, `revisao` ou `origem`). Quem gravou fica na coluna `origem` (`tela`); a pessoa não é identificada (R5).
 
 ## Para o front
 

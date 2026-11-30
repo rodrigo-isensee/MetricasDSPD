@@ -169,8 +169,11 @@ function validar<T extends z.ZodType>(esquema: T, env: NodeJS.ProcessEnv): z.out
   const r = esquema.safeParse(env);
   if (r.success) return r.data;
   const nomes = [...new Set(r.error.issues.map((i) => String(i.path[0] ?? '?')))];
-  throw new ErroConfiguracao(`Configuração inválida (variáveis: ${nomes.join(', ')})`, nomes);
+  // A6 (E1.162): HOST recusado pela guarda de escuta leva uma razão fixa, sem valor (nunca o endereço configurado).
+  const razao = r.error.issues.some((i) => i.path[0] === 'HOST' && i.code === 'custom') ? RAZAO_HOST : '';
+  throw new ErroConfiguracao(`Configuração inválida (variáveis: ${nomes.join(', ')})${razao}`, nomes);
 }
+const RAZAO_HOST = '; razão: com o nome real ligado, a escuta fora da própria máquina e da rede local declarada expõe a pessoa à rede';
 
 export type ConfigApi = z.output<typeof esquemaApi>;
 export type ConfigWorker = z.output<typeof esquemaWorker>;

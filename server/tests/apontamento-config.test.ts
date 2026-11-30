@@ -242,3 +242,17 @@ describe('REGULARIDADE_APONTAMENTO: só o valor 1 liga a rota (A3 do review, R10
     expect(fonte).not.toMatch(/REGULARIDADE_APONTAMENTO\s*[!=]==/);
   });
 });
+
+describe('E1.162 (A6): razão fixa quando HOST recusa a rede local', () => {
+  const ligado = { APONTAMENTO_NOMES: '1', PG_APONTAMENTO_URL: 'postgres://dspd_api_apontamento:x@h/db' };
+  it('a mensagem leva a razão fixa e nunca o endereço configurado', () => {
+    const msg = recusa({ ...ligado, HOST: '192.168.7.77' });
+    expect(msg).toContain('variáveis: HOST');
+    expect(msg).toContain('razão:');
+    expect(msg).not.toContain('192.168.7.77');
+    expect(msg).not.toContain('SENHA-SECRETA-059');
+  });
+  it('recusa que não é do HOST não ganha a razão', () => {
+    expect(recusa({ APONTAMENTO_NOMES: 'talvez' })).not.toContain('razão:');
+  });
+});
