@@ -75,7 +75,7 @@ const FRASES_LITERAIS: ReadonlyArray<readonly [string, string, string]> = [
   [
     'O26_HISTORICO_RESPONSAVEIS',
     MOTIVO_O26_HISTORICO_RESPONSAVEIS,
-    'Ainda sem dado real: o histórico de atendimento começou em 09/11/2026 e precisa de 12 semanas para a janela ficar completa. A métrica passa a mostrar dado real em 01/02/2027.',
+    'Ainda sem dado real: o histórico de atendimento começou em 18/11/2026 e precisa de 12 semanas para a janela ficar completa. A métrica passa a mostrar dado real em 10/02/2027.',
   ],
   [
     'S11_CONVERSAO',

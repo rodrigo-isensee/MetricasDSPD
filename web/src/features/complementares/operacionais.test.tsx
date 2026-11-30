@@ -788,9 +788,9 @@ describe('O26 Passagens de mão', () => {
     expect(texto).toContain(
       'A contagem é feita por coleta: a demanda é comparada a cada vez que os dados do BusinessMap são coletados, não a cada alteração.',
     )
-    expect(texto).toContain('O histórico de atendimento começa em 09/11/2026.')
+    expect(texto).toContain('O histórico de atendimento começa em 18/11/2026.')
     expect(texto).toContain(
-      'Esta métrica passa a mostrar dado real em 01/02/2027, quando o histórico completa as 12 semanas da janela.',
+      'Esta métrica passa a mostrar dado real em 10/02/2027, quando o histórico completa as 12 semanas da janela.',
     )
     expect(texto).toContain(
       'A demanda sem dado fica fora das faixas, dos percentuais e do tempo de ciclo',
