@@ -659,7 +659,7 @@ describe('CA-11: achados gerados dos dados', () => {
     )
     expect(lista).toHaveTextContent('63% dos apontamentos (555) estão sem comentário')
     expect(lista).toHaveTextContent(
-      "O projeto 'Iniciativa Apoio ao Fiscal (fora dos quadros coletados)' concentra 58% das horas de projeto no período.",
+      "O projeto 'Iniciativa Apoio ao Fiscal' concentra 58% das horas de projeto no período.",
     )
     expect(lista).toHaveTextContent(
       '7 dias com mais de 12 h apontadas por uma pessoa foram marcados como possível erro de apontamento.',
@@ -759,12 +759,10 @@ describe('qualidade e distribuição', () => {
     )
   })
 
-  it('projeto fora dos quadros coletados leva o rótulo; story, frente e projeto nunca no mesmo gráfico', async () => {
+  it('projeto sai sem sufixo de escopo; story, frente e projeto nunca no mesmo gráfico', async () => {
     await cartao('AP-PROJETO')
     const tabela = screen.getByTestId('tabela-AP-PROJETO-detalhe')
-    expect(
-      within(tabela).getByText('Iniciativa Apoio ao Fiscal (Fora dos quadros coletados)'),
-    ).toBeInTheDocument()
+    expect(within(tabela).getByText('Iniciativa Apoio ao Fiscal')).toBeInTheDocument()
     expect(within(screen.getByTestId('metrica-AP-TIPO')).queryByText(/Iniciativa/)).toBeNull()
   })
 

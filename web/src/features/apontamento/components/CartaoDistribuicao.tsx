@@ -55,11 +55,7 @@ const ID_SEM_TIPO = 'sem-tipo'
 const ID_SEM_COMENTARIO = 'nao-classificado'
 
 const rotuloLinha = (l: LinhaDistribuicao): string =>
-  l.id === ID_SEM_TIPO
-    ? TIPO_SEM_TIPO.rotulo
-    : l.foraDoEscopo
-      ? `${l.rotulo} (Fora dos quadros coletados)`
-      : l.rotulo
+  l.id === ID_SEM_TIPO ? TIPO_SEM_TIPO.rotulo : l.rotulo
 
 const UNIDADE_PROJETO = 'apontamentos de projeto'
 

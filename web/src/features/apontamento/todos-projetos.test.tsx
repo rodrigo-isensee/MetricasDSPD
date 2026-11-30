@@ -144,6 +144,38 @@ describe('K-668 F1: o AP-PROJETO mostra todos os projetos, sem Outros nem Fora d
   })
 })
 
+describe('K-668 R1: resposta antiga em cache com foraDoEscopo verdadeiro não leva sufixo', () => {
+  const SUFIXO = /Fora dos quadros coletados/i
+
+  it('gráfico, tabela, selo e achado de concentração mostram só o nome do projeto', async () => {
+    const resposta = com(3, ['p0'])
+    resposta.distribuicao.porProjeto = projetos(3).map((l, i) =>
+      i === 0 ? { ...l, foraDoEscopo: true } : l,
+    )
+    resposta.opcoes = {
+      ...resposta.opcoes,
+      projetos: [{ id: 'p0', rotulo: 'Projeto 00', foraDoEscopo: true }],
+    }
+    resposta.registroIncompleto = {
+      ...resposta.registroIncompleto!,
+      cards: resposta.registroIncompleto!.cards.map((c) => ({
+        ...c,
+        projeto: { ...c.projeto, foraDoEscopo: true },
+      })),
+    }
+    resposta.achados = [
+      { codigo: 'concentracao-em-projeto', valores: { pct: 60 }, rotuloRef: 'Projeto 00' },
+    ]
+    const cartao = await renderizar(resposta)
+    expect(within(within(cartao).getByRole('table')).getByText('Projeto 00')).toBeInTheDocument()
+    expect(cartao).not.toHaveTextContent(SUFIXO)
+    expect(screen.getByTestId('selos-projeto-incompleto')).toHaveTextContent('Projeto 00')
+    const achado = screen.getByTestId('lista-achados')
+    expect(achado).toHaveTextContent("O projeto 'Projeto 00' concentra 60% das horas de projeto")
+    expect(achado).not.toHaveTextContent(SUFIXO)
+  })
+})
+
 describe('K-668 F1: textos do AP-PROJETO falam em horas de projeto', () => {
   it('a frase de leitura diz "% das horas de projeto" e a coluna da tabela também', async () => {
     const cartao = await renderizar(com(3))
