@@ -1,5 +1,7 @@
 import { respostaCapacidadeSchema } from '@metricas-dspd/contratos';
 import { acelerato, businessmap, CALENDARIO_PADRAO } from '@metricas-dspd/metricas';
+import { instanteDeIso } from '@metricas-dspd/metricas/core';
+import type { Chamado } from '@metricas-dspd/metricas/acelerato';
 import { ALVOS_PADRAO } from '@metricas-dspd/metricas/acelerato';
 import Fastify from 'fastify';
 import { serializerCompiler, validatorCompiler } from 'fastify-type-provider-zod';
@@ -26,12 +28,23 @@ vi.mock('@metricas-dspd/metricas/businessmap', async (original) => {
 const MARCADOR = 'PESSOA-FICTICIA-MARCADOR-119';
 const AGORA = new Date('2026-11-02T15:00:00Z'); // 2026-11-02 12:00 em America/Sao_Paulo
 const BASE_AC = { chamados: [], etapas: [], config: { alvos: ALVOS_PADRAO, criterios: [] } };
-const contextos = (): Promise<ContextosDaCapacidade> => Promise.resolve({
+const contextosDe = (chamados: Chamado[] = []) => (): Promise<ContextosDaCapacidade> => Promise.resolve({
   bm: businessmap.criarContextoBM(BASE_BM_VAZIA, '2026-11-02T12:00:00-03:00', CALENDARIO_PADRAO),
-  ac: acelerato.criarContextoAC(BASE_AC, '2026-11-02T12:00:00-03:00', CALENDARIO_PADRAO),
+  ac: acelerato.criarContextoAC({ ...BASE_AC, chamados }, '2026-11-02T12:00:00-03:00', CALENDARIO_PADRAO),
   extensaoAC: undefined,
   frescorAC: { selo: 'atual', ultimaColetaOk: '2026-11-02T09:10:00-03:00' },
 });
+/** Incidente fechado de uma equipe, aberto no dia de outubro dado (sem etapas: só a contagem do mês interessa). */
+const incidente = (i: number, equipe: string, dia: string): Chamado => {
+  const t = (hora: string) => instanteDeIso(`2026-10-${dia}T${hora}-03:00`, CALENDARIO_PADRAO);
+  return {
+    chamado_id: `${equipe}-${String(i)}`, organizacao: 'DSPD Sustentação', tipo_fila: 'DSPD - SSSC', equipe, natureza: 'incidente', categoria_sistema: 'Protheus - Financeiro', excluido: false,
+    status: 'Concluído', impacto: 'Alto', urgencia: 'Baixa', prioridade: 'P2', prioridade_ajustada_manualmente: false, justificativa_ajuste: null, aberto_em: t('09:00'),
+    primeiro_atendimento_em: t('09:30'), restaurado_em: t('17:00'), data_finalizado: t('17:00'), status_sla_r: 'REALIZADO_NO_PRAZO', status_sla_pa: 'NO_PRAZO', motivo_escalacao: null,
+    motivo_pendencia_atual: null, previsao_retorno: null, motivo_encerramento: 'Resolução definitiva', avaliacao_problema: null, excecao_sla_registro_posterior: false,
+    incidente_critico_coordenado: false, nivel_resolucao: 'N1',
+  };
+};
 
 interface Opcoes {
   equipes?: string[];
@@ -49,6 +62,10 @@ interface Opcoes {
   /** Feriados do calendário da aba (domínio businessmap, classe apontamento); ausente = sem calendário na referência. */
   feriados?: string[];
   regras?: { regra_id: string; ordem: number; tipo_regra: string; valor: string; categoria: string }[];
+  /** Dias apontados de cada pessoa (todas as pessoas, qualquer período); ausente = um dia só, 2026-10-05, de 1000 s vezes o número da pessoa. */
+  dias?: { data: string; segundos: string }[];
+  /** Apontamentos um a um (data, segundos, categoria do tipo) que alimentam o retrabalho; ausente = nenhum. */
+  linhasRetrabalho?: { data: string; segundos: string; categoria_tipo: string | null }[];
 }
 const HORAS = [
   { mes: '2026-10', tipo: 'Melhoria', objetivo: 'obrigacao_legal', categoria_tipo: 'melhoria', apontamentos: 30, segundos: '100000' },
@@ -68,23 +85,24 @@ function banco(op: Opcoes = {}) {
     if (t.includes('ref_calendario_aplicacao')) return op.feriados === undefined ? [] : [{ calendario_id: '1', offset_minutos: -180 }];
     if (t.includes('FROM dspd_core.ref_feriado WHERE')) return (op.feriados ?? []).map((data) => ({ data }));
     if (t.includes("to_char(f.data_apontamento, 'YYYY-MM') AS mes")) return op.horas ?? HORAS;
+    if (t.includes("to_char(f.data_apontamento, 'YYYY-MM-DD') AS data")) return op.linhasRetrabalho ?? [];
     if (t.includes('SELECT DISTINCT r.pessoa_ref')) return (op.pessoas ?? ['10', '2', '9']).map((pessoa_ref) => ({ pessoa_ref }));
     // lista do RH: por padrão vigência aberta desde janeiro; `vigencias` troca a de uma pessoa (lista vazia = fora da lista do RH)
     if (t.includes('FROM dspd_bm.ref_pessoa_setor')) return (c.valores[0] as string[]).flatMap((pessoa_ref) => (op.vigencias?.[pessoa_ref] ?? [{ de: '2026-01-01', ate: null }]).map((v) => ({ pessoa_ref, ...v })));
-    if (t.includes('GROUP BY pessoa_ref, data_apontamento')) return (c.valores[0] as string[]).filter((pessoa_ref) => !(op.semDias ?? []).includes(pessoa_ref)).map((pessoa_ref) => ({ pessoa_ref, data: '2026-10-05', segundos: String(1000 * Number(pessoa_ref)) }));
+    if (t.includes('GROUP BY pessoa_ref, data_apontamento')) return (c.valores[0] as string[]).filter((pessoa_ref) => !(op.semDias ?? []).includes(pessoa_ref)).flatMap((pessoa_ref) => (op.dias ?? [{ data: '2026-10-05', segundos: String(1000 * Number(pessoa_ref)) }]).map((dia) => ({ pessoa_ref, ...dia })));
     if (t.includes('responsavel_nome')) return Object.entries(op.nomes ?? { 10: 'Carla Ficticia', 2: 'Bruno Ficticio', 9: 'Ana Ficticia' }).map(([pessoa_ref, responsavel_nome]) => ({ pessoa_ref, responsavel_nome }));
     return [];
   });
 }
 
-async function montar(op: Opcoes & { nomesReais?: boolean; hosts?: string[]; rede?: ReturnType<typeof criarRede>; S?: ReturnType<typeof montarEsquemas> } = {}) {
+async function montar(op: Opcoes & { chamados?: Chamado[]; nomesReais?: boolean; hosts?: string[]; rede?: ReturnType<typeof criarRede>; S?: ReturnType<typeof montarEsquemas> } = {}) {
   const db = banco(op);
   const logs: string[] = [];
   const app = Fastify({ logger: { ...opcoesLog('info'), stream: { write: (m: string) => { logs.push(m); } } } });
   app.setValidatorCompiler(validatorCompiler);
   app.setSerializerCompiler(serializerCompiler);
   app.setErrorHandler(tratarErro);
-  await rotasCapacidade(app, { db: db.pool, S: op.S, agora: () => AGORA, nomesReais: op.nomesReais ?? false, contextos, hosts: op.hosts, rede: op.rede });
+  await rotasCapacidade(app, { db: db.pool, S: op.S, agora: () => AGORA, nomesReais: op.nomesReais ?? false, contextos: contextosDe(op.chamados), hosts: op.hosts, rede: op.rede });
   return { app, db, logs };
 }
 const URL_OK = '/api/v1/tatico/capacidade?equipe=time-alfa&de=2026-10-01&ate=2026-10-31';
@@ -118,7 +136,10 @@ describe('GET /api/v1/tatico/capacidade: resposta', () => {
     // frescor do BusinessMap pelo `ctl_coleta` do papel; o do Acelerato vem do contexto do `dspd_api`
     expect(corpo.businessmap.frescor.ultimaColetaOk).toBe('2026-11-02T06:10:00-03:00');
     expect(corpo.acelerato.frescor).toEqual({ selo: 'atual', ultimaColetaOk: '2026-11-02T09:10:00-03:00' });
-    expect(corpo.acelerato.indicadores).toEqual([]);
+    // L9b-2 (O6): só entra indicador do Acelerato de uma linha que existe no Placar; aqui só há regra de Regulatório, então a linha Saúde tecnológica não existe e `incidentes-mes` fica de fora
+    expect(corpo.acelerato.indicadores.map((i) => [i.id, i.linhaPlacar])).toEqual([
+      ['incidentes-contexto', 'sustentacao'], ['mttr-p1', 'sustentacao'], ['mttr-p2', 'sustentacao'], ['mttr-p3', 'sustentacao'], ['mttr-p4', 'sustentacao'], ['mttr-p5', 'sustentacao'], ['reincidencia', 'sustentacao'],
+    ]);
     // G3, O1, O7: o recorte devolve a equipe pedida com o rótulo; o bloco do Acelerato é sempre do departamento
     expect(corpo.recorte).toEqual({ equipe: 'time-alfa', rotulo: 'Time Alfa' });
     expect(corpo.acelerato.escopo).toBe('departamento');
@@ -141,6 +162,134 @@ describe('GET /api/v1/tatico/capacidade: resposta', () => {
     expect(ids.some((i) => i.includes('p85'))).toBe(false);
   });
 
+  it('BK2b-m: a linha Sustentação sai sempre no Placar (pct nulo, sem base, sem indicador do BusinessMap, frase sem horas) e a categoria sustentacao nunca entra na distribuição', async () => {
+    const { app } = await montar();
+    const corpo = respostaCapacidadeSchema.parse((await get(app, URL_OK)).json());
+    const linha = corpo.businessmap.placar.linhas.find((l) => l.categoria === 'sustentacao');
+    expect(linha).toEqual({ categoria: 'sustentacao', pct: null, variacaoPp: null, movimento: 'sem-base', indicadores: [] });
+    expect(corpo.businessmap.investimento.categorias.map((c) => c.categoria)).not.toContain('sustentacao');
+    expect(corpo.businessmap.investimento.serie.flatMap((p) => p.categorias.map((c) => c.categoria))).not.toContain('sustentacao');
+  });
+
+  it('BK2b-m: sem nenhuma hora no mês a linha Sustentação continua no Placar e a Leitura dela traz a frase da versão vigente (Placar v2)', async () => {
+    const { app } = await montar({ horas: [] });
+    const corpo = respostaCapacidadeSchema.parse((await get(app, URL_OK)).json());
+    expect(corpo.businessmap.placar.linhas.map((l) => l.categoria)).toContain('sustentacao');
+    expect(corpo.leitura.linhas.find((l) => l.categoria === 'sustentacao')).toEqual({
+      categoria: 'sustentacao', frase: 'Horas de sustentação vêm do Acelerato, que não traz horas: sem leitura automática', indicadoresAcelerato: [],
+    });
+  });
+
+  it('L9b-1: grupos no mês e em cada ponto da série (quatro ids fixos, sustentacao nulo) e custo com o valor médio da hora (R$ 140, vigente desde a versão do critério)', async () => {
+    const { app } = await montar();
+    const bm = respostaCapacidadeSchema.parse((await get(app, URL_OK)).json()).businessmap;
+    const ids = ['evolucao-adequacao', 'sustentacao', 'consultoria-discovery', 'capacitacao-administrativo'];
+    expect(bm.investimento.grupos?.map((g) => g.id)).toEqual(ids);
+    expect(bm.investimento.grupos?.find((g) => g.id === 'sustentacao')).toMatchObject({ pct: null, basePct: null, variacaoPp: null });
+    expect(bm.investimento.grupos?.find((g) => g.id === 'evolucao-adequacao')?.pct).toBeCloseTo(66.7, 1); // regulatório (100 000 s) de 150 000 s no mês
+    expect(bm.investimento.serie.length).toBeGreaterThan(0);
+    for (const p of bm.investimento.serie) expect(p.grupos?.map((g) => g.id)).toEqual(ids);
+    expect(bm.custo).toEqual({ valorHoraReais: 140, vigenteDesde: '2026-11-29' });
+  });
+
+  it('L9b-1: a série da capacidade vem de mes (não de de), termina em mes e a base, quando sai, usa os meses da base do investimento', async () => {
+    const { app, db } = await montar({ dias: [{ data: '2026-09-14', segundos: '28800' }, { data: '2026-10-05', segundos: '28800' }] });
+    const cap = respostaCapacidadeSchema.parse((await get(app, URL_OK)).json()).businessmap.capacidade;
+    expect(cap.serie?.map((p) => p.mes)).toEqual(['2026-09', '2026-10']);
+    expect(cap.base?.mesesDaBase).toEqual([{ mes: '2026-09', parcial: false }]);
+    expect(cap.base?.mesesBase).toBe(1);
+    // a leitura da janela da série começa no primeiro mês da base do mês escolhido (julho), com 3 meses antes de outubro
+    const lista = db.chamadas.filter((c) => c.texto.includes('SELECT DISTINCT r.pessoa_ref'));
+    expect(lista.map((c) => c.valores)).toEqual([['2026-10-01', '2026-10-31', ['Time Alfa']], ['2026-07-01', '2026-10-31', ['Time Alfa']]]);
+    // o total do mês escolhido da capacidade (período da consulta) segue o de sempre
+    expect(cap.total.diasNominais).toBeGreaterThan(0);
+  });
+
+  it('L9b-1: mês com hora só fora da lista do RH não entra na base da capacidade; a base não sai com meses diferentes da do investimento (P1), a série sai', async () => {
+    const { app } = await montar(); // as horas de setembro existem, mas nenhuma pessoa da lista apontou em setembro
+    const bm = respostaCapacidadeSchema.parse((await get(app, URL_OK)).json()).businessmap;
+    expect(bm.investimento.mesesDaBase.map((m) => m.mes)).toEqual(['2026-09']);
+    expect(bm.capacidade.base).toBeUndefined();
+    expect(bm.capacidade.serie?.at(-1)?.mes).toBe('2026-10');
+  });
+
+  it('L9b-1: o retrabalho entra no Placar pela biblioteca (parte das horas em card de correção, com o piso de 20 apontamentos) e o custo administrativo segue as horas da categoria', async () => {
+    const linhasRetrabalho = [
+      ...Array.from({ length: 20 }, () => ({ data: '2026-10-05', segundos: '1000', categoria_tipo: 'bug_interno' })),
+      ...Array.from({ length: 20 }, () => ({ data: '2026-10-06', segundos: '3000', categoria_tipo: 'melhoria' })),
+    ];
+    const regras = [...REGRAS, { regra_id: 'eficiencia-objetivo-x', ordem: 11, tipo_regra: 'objetivo', valor: 'x', categoria: 'eficiencia-engenharia' }, { regra_id: 'administrativo-tipo-gestao', ordem: 12, tipo_regra: 'tipo', valor: 'gestao', categoria: 'administrativo' }];
+    const horas = [{ mes: '2026-10', tipo: 'produto', tipo_nome: 'Gestão', objetivo: null, categoria_tipo: null, apontamentos: 30, segundos: String(2 * 3600) }, ...HORAS];
+    const { app } = await montar({ linhasRetrabalho, regras, horas });
+    const linhas = respostaCapacidadeSchema.parse((await get(app, URL_OK)).json()).businessmap.placar.linhas;
+    const retrabalho = linhas.find((l) => l.categoria === 'eficiencia-engenharia')?.indicadores.find((i) => i.id === 'retrabalho');
+    expect(retrabalho).toMatchObject({ unidade: 'pct', atual: 25 }); // 20 000 s de 80 000 s
+    const adm = linhas.find((l) => l.categoria === 'administrativo')?.indicadores.find((i) => i.id === 'custo-administrativo');
+    expect(adm).toMatchObject({ unidade: 'reais', atual: 280 }); // 2 h x R$ 140
+    expect(JSON.stringify(linhas)).not.toMatch(/pessoa/i);
+  });
+
+  it('L9b-2: com a linha Saúde tecnológica, `incidentes-mes` entra nela; todo indicador do Acelerato aponta uma linha existente e a leitura traz uma linha por linha do Placar', async () => {
+    const regras = [...REGRAS, { regra_id: 'saude-objetivo-x', ordem: 11, tipo_regra: 'objetivo', valor: 'x', categoria: 'saude-tecnologica' }];
+    const { app } = await montar({ regras });
+    const corpo = respostaCapacidadeSchema.parse((await get(app, URL_OK)).json());
+    const mes = corpo.acelerato.indicadores.find((i) => i.id === 'incidentes-mes');
+    expect(mes).toMatchObject({ linhaPlacar: 'saude-tecnologica', origem: 'acelerato', semDado: false });
+    const linhas = corpo.businessmap.placar.linhas.map((l) => l.categoria);
+    for (const i of corpo.acelerato.indicadores) expect(linhas).toContain(i.linhaPlacar);
+    expect(corpo.leitura.linhas.map((l) => l.categoria)).toEqual(linhas);
+    // sem base no Acelerato nenhum indicador dele entra na frase: a Leitura segue a do BusinessMap
+    expect(corpo.leitura.linhas.flatMap((l) => l.indicadoresAcelerato)).toEqual([]);
+  });
+
+  it('L9b-2: os sete cruzamentos, cada um uma vez; C1 e C2 sem dado (Sustentação sem horas), C3 sem base, C6 presente com a alta de horas de Consultoria; só bloco e id do indicador', async () => {
+    const regras = [
+      ...REGRAS,
+      { regra_id: 'saude-objetivo-x', ordem: 11, tipo_regra: 'objetivo', valor: 'x', categoria: 'saude-tecnologica' },
+      { regra_id: 'consultoria-tipo', ordem: 12, tipo_regra: 'tipo', valor: 'consultoria', categoria: 'consultoria' },
+      { regra_id: 'capacitacao-tipo', ordem: 13, tipo_regra: 'tipo', valor: 'treinamento', categoria: 'capacitacao' },
+      { regra_id: 'administrativo-tipo', ordem: 14, tipo_regra: 'tipo', valor: 'gestao', categoria: 'administrativo' },
+    ];
+    const horas = [
+      { mes: '2026-10', tipo: 'produto', tipo_nome: 'Consultoria', objetivo: null, categoria_tipo: null, apontamentos: 25, segundos: '50000' },
+      ...HORAS,
+    ];
+    const { app } = await montar({ regras, horas });
+    const corpo = respostaCapacidadeSchema.parse((await get(app, URL_OK)).json());
+    const c = Object.fromEntries((corpo.cruzamentos ?? []).map((x) => [x.id, x]));
+    expect(Object.keys(c)).toEqual(['sustentacao-incidentes-alta', 'sustentacao-incidentes-estaveis', 'saude-incidentes-queda', 'capacitacao-sem-evolucao', 'administrativo-sem-melhora', 'consultoria-alta', 'discovery-alta']);
+    expect(c['sustentacao-incidentes-alta']).toEqual({ id: 'sustentacao-incidentes-alta', categoria: 'sustentacao', indicador: { bloco: 'acelerato', id: 'incidentes-contexto' }, estado: 'sem-dado' });
+    expect(c['sustentacao-incidentes-estaveis']?.estado).toBe('sem-dado');
+    expect(c['saude-incidentes-queda']).toMatchObject({ categoria: 'saude-tecnologica', indicador: { bloco: 'acelerato', id: 'incidentes-mes' } });
+    expect(c['capacitacao-sem-evolucao']).toMatchObject({ indicador: { bloco: 'businessmap', id: 'avaliacoes-com-evolucao' }, estado: 'sem-dado' }); // indicador sem fonte
+    expect(c['consultoria-alta']).toEqual({ id: 'consultoria-alta', categoria: 'consultoria', indicador: null, estado: 'presente' });
+    expect(c['discovery-alta']).toMatchObject({ indicador: null, estado: 'sem-base' }); // sem a categoria Discovery não há variação das horas
+    expect(JSON.stringify(corpo.cruzamentos)).not.toMatch(/"(atual|base|valor)"/);
+  });
+
+  it('L9b-2, fronteira das fontes: o bloco acelerato ignora o filtro de equipe e não traz hora nem categoria; o businessmap não traz indicador do Acelerato; só leitura e cruzamentos citam os dois', async () => {
+    const regras = [...REGRAS, { regra_id: 'saude-objetivo-x', ordem: 11, tipo_regra: 'objetivo', valor: 'x', categoria: 'saude-tecnologica' }];
+    // chamados de duas equipes (7 do Time Alfa e 4 do Time Beta): se o filtro de equipe valesse para o bloco, `time-alfa` contaria 7 e `todas` 11
+    const chamados = [...Array.from({ length: 7 }, (_, i) => incidente(i, 'Time Alfa', '05')), ...Array.from({ length: 4 }, (_, i) => incidente(i, 'Time Beta', '06'))];
+    const { app } = await montar({ regras, chamados });
+    const base = '/api/v1/tatico/capacidade?de=2026-10-01&ate=2026-10-31';
+    const alfa = respostaCapacidadeSchema.parse((await get(app, `${base}&equipe=time-alfa`)).json());
+    const todas = respostaCapacidadeSchema.parse((await get(app, `${base}&equipe=todas`)).json());
+    expect(alfa.acelerato).toEqual(todas.acelerato);
+    expect(alfa.acelerato.escopo).toBe('departamento');
+    expect(alfa.acelerato.indicadores.find((i) => i.id === 'incidentes-mes')).toMatchObject({ atual: 11, semDado: false }); // os dois times, com equipe=time-alfa e com equipe=todas
+    expect(todas.acelerato.indicadores.find((i) => i.id === 'incidentes-mes')).toMatchObject({ atual: 11 });
+    const doAc = new Set(alfa.acelerato.indicadores.map((i) => i.id));
+    expect(doAc.size).toBeGreaterThan(0);
+    const bm = JSON.stringify(alfa.businessmap);
+    expect(bm).not.toContain('"origem":"acelerato"');
+    for (const id of doAc) expect(bm).not.toContain(`"${id}"`);
+    expect(JSON.stringify(alfa.acelerato)).not.toMatch(/"(categoria|pessoas|investimento|segundosApontados)"/);
+    // fora dos dois blocos, só a leitura (ids) e os cruzamentos (bloco e id) citam indicador de fonte
+    const citam = Object.keys(alfa).filter((k) => !['businessmap', 'acelerato'].includes(k) && /"(bloco|indicadoresAcelerato|linhaPlacar|origem)"/.test(JSON.stringify((alfa as Record<string, unknown>)[k])));
+    expect(citam.sort()).toEqual(['cruzamentos', 'leitura']);
+  });
+
   it('F = B e decisão H: cada pessoa leva os percentuais e a amostra em dias úteis; quem está na lista sem hora no período aparece com zero; nunca custo', async () => {
     const { app } = await montar({ pessoas: ['2', '6'], semDias: ['6'], nomesReais: true, nomes: { 2: 'Bruno Ficticio', 6: 'Fabio Ficticio' } });
     const r = await get(app, URL_OK);
@@ -149,7 +298,10 @@ describe('GET /api/v1/tatico/capacidade: resposta', () => {
     expect(zero.totais).toMatchObject({ apontadas: 0, coberturaPct: 0, diasNominais: 22, amostraPequena: false });
     expect(cap.pessoas.find((p) => p.nome === 'Bruno Ficticio')!.totais.coberturaPct).toBeGreaterThan(0);
     expect(JSON.stringify(cap.pessoas)).not.toMatch(/custo|valorHora|reais/i);
-    expect(JSON.stringify(respostaCapacidadeSchema.parse(r.json()).businessmap)).not.toContain('valorHoraReais');
+    // L9b-1: o custo é um bloco só do mês (valor da hora e vigência), ao lado do bloco de pessoas e nunca dentro dele ou de cada pessoa
+    const bm = respostaCapacidadeSchema.parse(r.json()).businessmap;
+    expect(bm.custo).toEqual({ valorHoraReais: 140, vigenteDesde: '2026-11-29' });
+    expect(JSON.stringify(bm.capacidade)).not.toMatch(/custo|valorHora/i);
   });
 
   it('A1 e G3: sem equipe é o total do departamento (sem filtro de equipe, nada de lista de equipes) e `todas` dá a mesma resposta', async () => {

@@ -1,14 +1,16 @@
 import {
-  CATEGORIAS_CAPACIDADE, EQUIPE_TODAS, MAX_ROTULO, ROTULO_PESSOA_NAO_IDENTIFICADA, VERSAO_CONTRATO_CAPACIDADE,
-  type CategoriaCapacidade, type EventoColeta, type FiltrosFluxo, type FiltrosSustentacao, type IndicadorPlacarBusinessMap, type PessoaRef, type RespostaCapacidade,
+  CATEGORIA_CAPACIDADE, CATEGORIAS_CAPACIDADE, CATEGORIAS_SEM_HORAS_BUSINESSMAP, EQUIPE_TODAS, MAX_ROTULO, ROTULO_PESSOA_NAO_IDENTIFICADA, VERSAO_CONTRATO_CAPACIDADE,
+  type CategoriaCapacidade, type EventoColeta, type FiltrosFluxo, type FiltrosSustentacao, type IndicadorPlacarAcelerato, type IndicadorPlacarBusinessMap, type PessoaRef, type RespostaCapacidade,
 } from '@metricas-dspd/contratos';
-import { calcularCapacidadeAC } from '@metricas-dspd/metricas/acelerato';
+import { calcularCapacidadeAC, indicadoresPlacarAC } from '@metricas-dspd/metricas/acelerato';
 import {
-  calcularCapacidadeTatico, calcularIndicadoresCategoria, calcularInvestimento, calcularPlacar, indicadoresParaPlacar, itensEntregues, mesAnterior,
-  type CategoriaDeCard, type DimCard, type IndicadorPlacar, type IndicadoresCategoria, type LinhaInvestimento, type ResultadoCapacidadeTatico,
+  calcularCapacidadeTatico, calcularCruzamentos, calcularCusto, calcularGrupos, calcularIndicadoresCategoria, calcularInvestimento, calcularPlacar, calcularRetrabalho, calcularSerieCapacidade,
+  indicadoresParaPlacar, itensEntregues, mesAnterior,
+  type CategoriaDeCard, type DimCard, type ExtrasDoPlacar, type IndicadorDoCruzamento, type IndicadorEntrada, type IndicadorPlacar, type IndicadoresCategoria, type LinhaInvestimento,
+  type ResultadoCapacidadeTatico, type ResultadoCruzamento, type ResultadoCusto, type ResultadoGrupos, type RetrabalhoRecorte,
 } from '@metricas-dspd/metricas/businessmap';
 import {
-  CALENDARIO_PADRAO, criarCalendario, dataIso, isoLocal, ordenarNeutro, PARAMETROS_CAPACIDADE_APONTAMENTO, PARAMETROS_COBERTURA_APONTAMENTO, PARAMETROS_PLACAR_V1, seloFrescor, slug, VERSOES_DA_CAPACIDADE,
+  CALENDARIO_PADRAO, criarCalendario, dataIso, isoLocal, ordenarNeutro, PARAMETROS_CAPACIDADE_APONTAMENTO, PARAMETROS_COBERTURA_APONTAMENTO, PARAMETROS_PLACAR_V1, PARAMETROS_PLACAR_V2, seloFrescor, slug, VALOR_HORA_PADRAO_REAIS, VERSAO_CRITERIO_CAPACIDADE_CUSTO, VERSOES_DA_CAPACIDADE,
 } from '@metricas-dspd/metricas/core';
 import { AppError } from '../../plataforma/erros.js';
 import type { Esquemas } from '../../plataforma/db/esquemas.js';
@@ -17,7 +19,7 @@ import { CATEGORIAS, CATEGORIA_NAO_CLASSIFICADO, carregarRegrasCategoria, classi
 import type { ContextosDaCapacidade } from '../metricas/index.js';
 import { lerCalendarioVigente } from '../referencia/index.js';
 import {
-  lerDiasDasPessoas, lerHorasPorMes, lerNomes, lerNomesDeEquipe, lerPessoasDaLista, lerUltimasColetas, lerVigenciasRh,
+  lerDiasDasPessoas, lerHorasPorMes, lerLinhasParaRetrabalho, lerNomes, lerNomesDeEquipe, lerPessoasDaLista, lerUltimasColetas, lerVigenciasRh,
   type ColetaLida, type LinhaHoraBruta,
 } from './repositorio.js';
 import type { ConsultaCapacidade } from './schemas.js';
@@ -186,15 +188,47 @@ export function pessoasDoContrato(refs: readonly string[], nomes: ReadonlyMap<st
 /** O bloco `businessmap` só leva indicador de origem BusinessMap (o literal é preso ao bloco); os do Acelerato vão para o bloco dele. */
 const soBusinessMap = (i: IndicadorPlacar): i is IndicadorPlacarBusinessMap => i.origem === 'businessmap';
 
-const semHoras = (r: ReturnType<typeof calcularInvestimento>): RespostaCapacidade['businessmap']['investimento'] => ({
+/* ---------- Acelerato ao lado: cruzamentos (Q-B = b, P4) ---------- */
+
+/** Indicador do BusinessMap na forma de entrada do cruzamento: projeção dos campos já calculados (sem fonte = `semDado`; direção só quando há melhor e pior). */
+export const doBusinessMapParaCruzamento = (e: IndicadorEntrada | undefined): IndicadorDoCruzamento | undefined =>
+  e === undefined ? undefined : {
+    id: e.id, semDado: e.semFonte === true, atual: e.atual, base: e.base, ...(e.n === undefined ? {} : { n: e.n }), ...(e.direcao === 'contexto' ? {} : { direcao: e.direcao }),
+  };
+
+/** Indicador do Acelerato na forma de entrada do cruzamento: o `n` é o dos incidentes do mês (a contagem é o próprio valor); sem fonte = `semDado`. */
+export const doAceleratoParaCruzamento = (i: IndicadorPlacarAcelerato | undefined, n: number | undefined): IndicadorDoCruzamento | undefined =>
+  i === undefined ? undefined : { id: i.id, semDado: i.semDado, atual: i.atual, base: i.base, ...(n === undefined ? {} : { n }) };
+
+/** Os sete cruzamentos (L5c e BK3) na forma do contrato: só o bloco e o id do indicador testado, nunca o valor. */
+const cruzamentosDoContrato = (r: readonly ResultadoCruzamento[]): NonNullable<RespostaCapacidade['cruzamentos']> =>
+  r.map((c) => ({ id: c.id, categoria: categoriaDoContrato(c.categoria), indicador: c.indicador, estado: c.estado }));
+
+/** Os grupos (L5b) de um ponto da série, pelo mês: a biblioteca devolve os quatro ids em cada mês da `serie` do investimento. */
+const gruposDoMes = (g: ResultadoGrupos, mes: string): ResultadoGrupos['grupos'] => {
+  const ponto = g.serie.find((p) => p.mes === mes);
+  if (ponto === undefined) throw new Error(`Grupos sem o mês ${mes} da série do investimento.`);
+  return ponto.grupos;
+};
+
+const semHoras = (r: ReturnType<typeof calcularInvestimento>, g: ResultadoGrupos): RespostaCapacidade['businessmap']['investimento'] => ({
   ...r,
   total: { segundos: r.total.segundos, apontamentos: r.total.apontamentos },
-  serie: r.serie.map((m) => ({ ...m, categorias: m.categorias.map((x) => ({ ...x, categoria: categoriaDoContrato(x.categoria) })) })),
   categorias: r.categorias.map((c) => ({
     categoria: categoriaDoContrato(c.categoria), segundos: c.segundos, apontamentos: c.apontamentos, participacao: c.participacao, pct: c.pct, amostraPequena: c.amostraPequena, baseAmostraPequena: c.baseAmostraPequena,
     basePct: c.basePct, variacaoPp: c.variacaoPp, movimento: c.movimento,
   })),
+  grupos: g.grupos,
+  serie: r.serie.map((p) => ({
+    mes: p.mes, parcial: p.parcial, segundos: p.segundos, apontamentos: p.apontamentos, amostraPequena: p.amostraPequena,
+    grupos: gruposDoMes(g, p.mes),
+    categorias: p.categorias.map((c) => ({ categoria: categoriaDoContrato(c.categoria), segundos: c.segundos, pct: c.pct, amostraPequena: c.amostraPequena })),
+  })),
 });
+
+/** Segundos de uma categoria num mês da série do investimento (leitura do que a biblioteca já somou; mês sem horas ou categoria ausente = 0). */
+const segundosDaCategoria = (r: ReturnType<typeof calcularInvestimento>, mes: string, categoria: string): number =>
+  r.serie.find((p) => p.mes === mes)?.categorias.find((c) => c.categoria === categoria)?.segundos ?? 0;
 
 export async function montarCapacidade(d: DepsMontagem, c: ConsultaCapacidade): Promise<RespostaCapacidade> {
   const { db, S } = d;
@@ -235,7 +269,27 @@ export async function montarCapacidade(d: DepsMontagem, c: ConsultaCapacidade): 
   };
   const indAtual = doMes(mes);
   const indBases = investimento.mesesDaBase.map((b) => doMes(b.mes));
-  const placar = calcularPlacar({ investimento, indicadores: indicadoresParaPlacar(indAtual, indBases, categoriasDoPlacar) });
+  // L9b-1, linhas do Placar fora do L6 (L6b): retrabalho (L3) e custo (K-914) do mês e de cada mês da base, do departamento ou da equipe filtrada, nunca por pessoa; a conta é toda da biblioteca
+  const linhasRetrabalho = (await lerLinhasParaRetrabalho(db, S, inicioBase, fimMes, equipes)).map((l) => ({
+    data: l.data, segundos: l.segundos, categoria: l.categoriaTipo ?? '', equipe: { id: recorte.equipe, rotulo: recorte.equipe },
+  }));
+  const retrabalhoDe = (m: string): RetrabalhoRecorte => calcularRetrabalho({ linhas: linhasRetrabalho, periodo: { de: `${m}-01`, ate: ultimoDiaDoMes(m) } }).total;
+  // Valor médio da hora (decisão de 28/11 13:33): R$ 140 por hora, um só e vigente desde a data da versão do critério do custo; nunca por pessoa nem por equipe.
+  const valorHora = { reais: VALOR_HORA_PADRAO_REAIS, vigenteDesde: VERSAO_CRITERIO_CAPACIDADE_CUSTO.data };
+  // Custo por entrega: a regra de quais cards entregues e quais horas contam em cada entrega ainda não foi decidida (pergunta aberta, docs/api/capacidade.md): sem entrega na entrada o custo por
+  // entrega sai sem valor (nulo, nunca 0); o custo administrativo é das horas da categoria `administrativo` do mês, lidas da série do investimento.
+  const custoDe = (m: string): ResultadoCusto =>
+    calcularCusto({ valorHoraReais: valorHora.reais, entregas: [], administrativoSegundos: segundosDaCategoria(investimento, m, CATEGORIA_CAPACIDADE.administrativo) });
+  const extras: ExtrasDoPlacar = {
+    retrabalho: { atual: retrabalhoDe(mes), bases: investimento.mesesDaBase.map((b) => retrabalhoDe(b.mes)) },
+    custo: { atual: custoDe(mes), bases: investimento.mesesDaBase.map((b) => custoDe(b.mes)) },
+  };
+  const entradasDoPlacar = indicadoresParaPlacar(indAtual, indBases, categoriasDoPlacar, extras);
+  // BK2b-m: a Sustentação não tem horas no BusinessMap; a linha sai sempre (pct nulo, frase `semHoras` da versão vigente do Placar), os indicadores dela são do bloco `acelerato`
+  const placar = calcularPlacar({
+    investimento, indicadores: entradasDoPlacar, linhasSemHoras: CATEGORIAS_SEM_HORAS_BUSINESSMAP, parametros: PARAMETROS_PLACAR_V2,
+  });
+  const grupos = calcularGrupos(investimento);
 
   // capacidade por pessoa (L2, decisão H): lista do RH com vigência no período, ligada à equipe (ou toda a lista, sem equipe), mesmo sem hora (zero); as horas da pessoa são todas as dela
   const calRef = await lerCalendarioVigente(db, S, 'businessmap', 'apontamento');
@@ -252,9 +306,45 @@ export async function montarCapacidade(d: DepsMontagem, c: ConsultaCapacidade): 
   const nomes = d.nomesReais ? await lerNomes(db, S, refs) : new Map<string, string>();
   const pessoas = pessoasDoContrato(refs, nomes, d.nomesReais, calculo);
 
+  // série mensal e linha de base da capacidade (L2c, P1 e P2): a mesma janela de meses do investimento, a partir de `mes` (não de `de`); o total do time de cada mês sai do mesmo
+  // `calcularCapacidadeTatico`, sobre a lista do RH com vigência na janela; mês ainda em curso termina em hoje (dia não vivido não é ausência) e sai marcado como parcial
+  const janelaSerie = { de: inicioBase, ate: menor(fimMes, hoje) };
+  const refsSerie = await lerPessoasDaLista(db, S, janelaSerie.de, janelaSerie.ate, equipes);
+  const vigenciasSerie = await lerVigenciasRh(db, S, refsSerie);
+  const diasSerie = await lerDiasDasPessoas(db, S, refsSerie, janelaSerie.de, janelaSerie.ate);
+  const totaisDoMes = (m: string): ResultadoCapacidadeTatico['time'] => calcularCapacidadeTatico({
+    pessoas: refsSerie.map((ref) => ({ pessoaRef: refDe(ref), dias: (diasSerie.get(ref) ?? []).filter((x) => x.data.startsWith(m)), vigencias: vigenciasSerie.get(ref) ?? [] })),
+    calendario, periodo: { de: `${m}-01`, ate: menor(ultimoDiaDoMes(m), hoje) }, parametros: { tetoApontadasPorDiaSegundos: teto },
+  }).time;
+  const serieCapacidade = calcularSerieCapacidade({
+    meses: Array.from({ length: mesesDaJanela + 1 }, (_, k) => mesAnterior(mes, mesesDaJanela - k)).map((m) => ({ mes: m, totais: totaisDoMes(m) })),
+    mes, mesesParciais, parametros: PARAMETROS_PLACAR_V2,
+  });
+  // uma regra de base só na aba (P1): se os meses com horas das pessoas não são os do investimento (mês com hora só sem pessoa da lista do RH), a base da capacidade não sai, nunca com meses diferentes
+  const base = serieCapacidade.base !== null && JSON.stringify(serieCapacidade.base.mesesDaBase) === JSON.stringify(investimento.mesesDaBase) ? serieCapacidade.base : null;
+
   // Acelerato (L7): só o que a S1 e a S8 já publicam, pelo contexto do `dspd_api`; sem categoria e sem pessoa
   const fAC: FiltrosSustentacao = { equipe: [], prioridade: [], periodo: { tipo: 'custom', de: periodo.de, ate: periodo.ate } };
   const ac = calcularCapacidadeAC(ctx.ac, fAC, ctx.extensaoAC);
+  // L9b-2 (L7b): indicadores do Acelerato do Placar, sem filtro de equipe; só os de uma linha que existe no Placar (O6: `linhaPlacar` aponta uma linha da tela)
+  const linhasDoPlacar = new Set(placar.linhas.map((l) => l.categoria));
+  const indicadoresAc = indicadoresPlacarAC(ac).filter((i) => linhasDoPlacar.has(i.linhaPlacar));
+  const doAc = (id: string): IndicadorPlacarAcelerato | undefined => indicadoresAc.find((i) => i.id === id);
+  const incidentes = ac.incidentesDoMes?.n;
+  // Q-B = b, A1 do review: a rota não decide quais indicadores do Acelerato entram na frase; a frase é a do Placar do BusinessMap e a lista de ids vai vazia (a regra espera decisão do dono)
+  const leitura = placar.linhas.map((l) => ({ categoria: categoriaDoContrato(l.categoria), frase: l.leitura, indicadoresAcelerato: [] as string[] }));
+  // Cruzamentos (L5c e BK3): a biblioteca recebe só números, a variação das horas por categoria e o indicador que cada cruzamento testa (C1, C2 e C3 do Acelerato; C4 e C5 do BusinessMap)
+  const cruzamentos = calcularCruzamentos({
+    horas: Object.fromEntries(investimento.categorias.map((x) => [x.categoria, x.variacaoPp])),
+    indicadores: {
+      'sustentacao-incidentes-alta': doAceleratoParaCruzamento(doAc('incidentes-contexto'), incidentes),
+      'sustentacao-incidentes-estaveis': doAceleratoParaCruzamento(doAc('incidentes-contexto'), incidentes),
+      'saude-incidentes-queda': doAceleratoParaCruzamento(doAc('incidentes-mes'), incidentes),
+      'capacitacao-sem-evolucao': doBusinessMapParaCruzamento(entradasDoPlacar[CATEGORIA_CAPACIDADE.capacitacao]?.find((i) => i.id === 'avaliacoes-com-evolucao')),
+      'administrativo-sem-melhora': doBusinessMapParaCruzamento(entradasDoPlacar[CATEGORIA_CAPACIDADE.administrativo]?.find((i) => i.id === 'custo-administrativo')),
+    },
+    linhasSemHoras: CATEGORIAS_SEM_HORAS_BUSINESSMAP, parametros: PARAMETROS_PLACAR_V2,
+  });
 
   const criterios = ordenarNeutro(
     VERSOES_DA_CAPACIDADE.map((v) => ({ id: `${v.familia}-${v.id}`, data: v.data, descricao: v.descricao })),
@@ -269,7 +359,7 @@ export async function montarCapacidade(d: DepsMontagem, c: ConsultaCapacidade): 
     criterios,
     businessmap: {
       frescor: { selo: seloFrescor(ultimaOk === null ? null : eventoDe(ultimaOk), ultima === null ? null : eventoDe(ultima), agora.getTime()), ultimaColetaOk: fimOk === null ? null : isoLocal(fimOk) },
-      investimento: semHoras(investimento),
+      investimento: semHoras(investimento, grupos),
       placar: { mes: placar.mes, mesesBase: placar.mesesBase, baseIncompleta: placar.baseIncompleta, linhas: placar.linhas.map((l) => ({ categoria: categoriaDoContrato(l.categoria), pct: l.pct, variacaoPp: l.variacaoPp, movimento: l.movimento, indicadores: l.indicadores.filter(soBusinessMap) })) },
       indicadores: indicadoresDoContrato(indAtual),
       capacidade: {
@@ -278,10 +368,14 @@ export async function montarCapacidade(d: DepsMontagem, c: ConsultaCapacidade): 
         tetoApontadasPorDiaSegundos: teto,
         pessoas,
         total: totalDoTime(calculo.time),
+        ...(base === null ? {} : { base }),
+        serie: serieCapacidade.serie,
       },
+      custo: { valorHoraReais: valorHora.reais, vigenteDesde: valorHora.vigenteDesde },
     },
-    acelerato: { frescor: ctx.frescorAC, escopo: 'departamento', ...ac, indicadores: [] },
-    // Q-B = b: a frase é a do Placar do BusinessMap; os indicadores do Acelerato ainda não entram na Leitura (a lista deles no bloco `acelerato` está vazia).
-    leitura: { linhas: placar.linhas.map((l) => ({ categoria: categoriaDoContrato(l.categoria), frase: l.leitura, indicadoresAcelerato: [] })) },
+    acelerato: { frescor: ctx.frescorAC, escopo: 'departamento', ...ac, indicadores: indicadoresAc },
+    // Q-B = b: leitura e cruzamentos são os dois únicos campos que citam as duas fontes (por id, nunca o valor); a frase é a do Placar do BusinessMap, com os indicadores do Acelerato que entraram nela
+    leitura: { linhas: leitura },
+    cruzamentos: cruzamentosDoContrato(cruzamentos),
   };
 }

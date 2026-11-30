@@ -2,8 +2,9 @@ import { describe, expect, it } from 'vitest';
 import type { DimCard, IndicadoresCategoria } from '@metricas-dspd/metricas/businessmap';
 import { calcularCapacidadeTatico } from '@metricas-dspd/metricas/businessmap';
 import { criarCalendario } from '@metricas-dspd/metricas/core';
+import type { IndicadorPlacarAcelerato } from '@metricas-dspd/contratos';
 import type { RegraCategoria } from '../src/modulos/businessmap/index.js';
-import { classificadorDoContexto, classificarLinhas, indicadoresDoContrato, janelaDaConsulta, PessoaSemTotalError, pessoasDoContrato, totalDoTime, ultimoDiaDoMes } from '../src/modulos/capacidade/montagem.js';
+import { classificadorDoContexto, classificarLinhas, doAceleratoParaCruzamento, doBusinessMapParaCruzamento, indicadoresDoContrato, janelaDaConsulta, PessoaSemTotalError, pessoasDoContrato, totalDoTime, ultimoDiaDoMes } from '../src/modulos/capacidade/montagem.js';
 import { consultaCapacidadeSchema } from '../src/modulos/capacidade/schemas.js';
 
 // Pedido 119, L9 (E1.103): peças puras da montagem da aba Capacidade. A rota inteira é provada em `capacidade-rota.test.ts`.
@@ -73,17 +74,21 @@ describe('indicadoresDoContrato (L6 na forma estrita do contrato)', () => {
     });
     const r = indicadoresDoContrato({
       janela: { inicio: '2026-08-09', fim: '2026-10-31', unidade: 'semanas', quantidade: 12 },
-      categorias: [cat('regulatorio', { p50: 1, p85: 2, p95: 3, media: 9 }), cat('discovery', null)],
+      categorias: [cat('discovery', { p50: 1, p85: 2, p95: 3, media: 9 }), cat('consultoria', null)],
       regulatorioNoPrazo: { acordos: 4, noPrazo: 3 },
       obrigacaoLegal: { n: 1, total: 2, pct: null, amostraPequena: true, aviso: 'x' },
     } as unknown as IndicadoresCategoria);
     expect(r.janela).toEqual({ inicio: '2026-08-09', fim: '2026-10-31' });
     expect(r.categorias[0]).toEqual({
-      categoria: 'regulatorio', entregas: { itens: 7 }, prazos: { acordos: 4, vencidos: 1 }, n: 7, amostraPequena: true, aviso: 'aviso', ciclo: { p50: 1, p85: 2, p95: 3 }, estoqueDividaTecnica: 3,
+      categoria: 'discovery', entregas: { itens: 7 }, prazos: { acordos: 4, vencidos: 1 }, n: 7, amostraPequena: true, aviso: 'aviso', ciclo: { p50: 1, p85: 2, p95: 3 }, estoqueDividaTecnica: 3,
     });
     expect(r.categorias[1]?.ciclo).toBeNull();
     expect(r.regulatorioNoPrazo).toEqual({ acordos: 4, noPrazo: 3 });
     expect(r.obrigacaoLegal).toMatchObject({ n: 1, total: 2 });
+  });
+  it('categoria fora da lista única do contrato é erro do servidor, nunca id solto na resposta', () => {
+    const fora = { janela: { inicio: '2026-08-09', fim: '2026-10-31' }, categorias: [{ categoria: 'inventada' }] } as unknown as IndicadoresCategoria;
+    expect(() => indicadoresDoContrato(fora)).toThrow(/Categoria fora do contrato/);
   });
 });
 
@@ -160,5 +165,20 @@ describe('janelaDaConsulta e consulta (R12-3, A5)', () => {
   });
   it('último dia do mês, inclusive fevereiro de ano bissexto', () => {
     expect([ultimoDiaDoMes('2026-10'), ultimoDiaDoMes('2026-02'), ultimoDiaDoMes('2028-02')]).toEqual(['2026-10-31', '2026-02-28', '2028-02-29']);
+  });
+});
+
+describe('entrada dos cruzamentos (L9b-2): só projeção dos campos já calculados', () => {
+  it('BusinessMap: sem fonte vira semDado, o n e a direção seguem e a direção de contexto some', () => {
+    const base = { id: 'custo-administrativo', rotulo: 'x', unidade: 'reais' as const, origem: 'businessmap' as const, atual: 280, base: 200 };
+    expect(doBusinessMapParaCruzamento({ ...base, direcao: 'menor-melhor' })).toEqual({ id: 'custo-administrativo', semDado: false, atual: 280, base: 200, direcao: 'menor-melhor' });
+    expect(doBusinessMapParaCruzamento({ ...base, direcao: 'contexto', semFonte: true, atual: null, base: null, n: 3 })).toEqual({ id: 'custo-administrativo', semDado: true, atual: null, base: null, n: 3 });
+    expect(doBusinessMapParaCruzamento(undefined)).toBeUndefined();
+  });
+  it('Acelerato: o n é o dos incidentes do mês e a ausência do indicador segue ausente', () => {
+    const i = { id: 'incidentes-mes', rotulo: 'x', unidade: 'numero', origem: 'acelerato', linhaPlacar: 'saude-tecnologica', semDado: false, atual: 12, base: null, situacao: 'sem-base', amostraPequena: true, aviso: 'a' } as IndicadorPlacarAcelerato;
+    expect(doAceleratoParaCruzamento(i, 12)).toEqual({ id: 'incidentes-mes', semDado: false, atual: 12, base: null, n: 12 });
+    expect(doAceleratoParaCruzamento(i, undefined)).not.toHaveProperty('n');
+    expect(doAceleratoParaCruzamento(undefined, 12)).toBeUndefined();
   });
 });

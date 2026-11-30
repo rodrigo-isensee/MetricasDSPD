@@ -49,6 +49,34 @@ export async function lerHorasPorMes(db: Consultavel, S: Esquemas, de: string, a
   return r.rows.map((l) => ({ mes: l.mes, tipo: l.tipo, tipoNome: l.tipo_nome, objetivo: l.objetivo, categoriaTipo: l.categoria_tipo, apontamentos: l.apontamentos, segundos: Number(l.segundos) }));
 }
 
+/** Apontamento a apontamento, sem pessoa: só a data, os segundos e a categoria do tipo do card (a entrada do retrabalho da biblioteca, L3, que conta apontamentos para o piso de 20). */
+export interface LinhaRetrabalhoBruta {
+  /** AAAA-MM-DD. */
+  data: string;
+  segundos: number;
+  /** `ref_tipo_card.categoria` pelo `type_id` da hora (nota E1.69); `null` sem tipo ou sem categoria. */
+  categoriaTipo: string | null;
+}
+
+/**
+ * Horas apontadas ativas (`excluido_em` nulo) uma a uma, com o mesmo card-alvo e o mesmo filtro de equipe de `lerHorasPorMes` (L9b-1). Sem pessoa, sem card e sem texto:
+ * a biblioteca precisa da contagem de apontamentos por mês, que a soma por grupo não preserva. Com `equipes` vazio não há recorte (nada passa).
+ */
+export async function lerLinhasParaRetrabalho(db: Consultavel, S: Esquemas, de: string, ate: string, equipes: readonly string[] | null): Promise<LinhaRetrabalhoBruta[]> {
+  if (equipes !== null && equipes.length === 0) return [];
+  const r = await db.query<{ data: string; segundos: string; categoria_tipo: string | null }>(
+    `SELECT to_char(f.data_apontamento, 'YYYY-MM-DD') AS data, f.segundos::bigint AS segundos, t.categoria AS categoria_tipo
+     FROM ${S.bm}.fato_apontamento f
+     LEFT JOIN ${S.bm}.dim_card c ON c.card_id = f.card_id
+     LEFT JOIN ${S.bm}.dim_card p ON p.card_id = f.parent_card_id
+     LEFT JOIN ${S.bm}.dim_card a ON a.card_id = COALESCE(CASE WHEN f.subtask_id IS NOT NULL THEN p.card_id END, c.card_id, p.card_id)
+     LEFT JOIN ${S.bm}.ref_tipo_card t ON t.tipo_id = f.type_id AND t.vigente_ate IS NULL
+     WHERE f.excluido_em IS NULL AND f.data_apontamento BETWEEN $1::date AND $2::date AND ($3::text[] IS NULL OR a.equipe = ANY($3::text[]))
+     ORDER BY f.data_apontamento`,
+    [de, ate, equipes === null ? null : [...equipes]]);
+  return r.rows.map((l) => ({ data: l.data, segundos: Number(l.segundos), categoriaTipo: l.categoria_tipo }));
+}
+
 /**
  * `pessoa_ref` (int8 como texto) das pessoas candidatas à tabela por pessoa (decisão H do dono, 2026-11-29 07:40): quem está na lista do RH com vigência que toca o período e
  * está ligado à equipe, mesmo sem hora no período. Sem equipe (`null`, total do departamento): toda a lista do RH com vigência no período. Com equipe: a mesma lista, só de quem
