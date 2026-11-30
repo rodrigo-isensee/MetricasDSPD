@@ -48,6 +48,14 @@ const tempo = (c: Classe, campo: 'p50' | 'p85' | 'p95' | 'media', hd: number) =>
 const statusDe = (c: Classe) =>
   c.statusMeta === 'sem-referencia' ? c.statusMetaAmostraPequena?.valor : c.statusMeta
 
+/** Razão do servidor; de 1 a 19 chamados vem no irmão `...AmostraPequena` (regra 4a), que a barra mostra com o selo. */
+const razaoDe = (c: Classe, campo: 'razaoMediana' | 'razaoP85') =>
+  c[campo] ?? c[`${campo}AmostraPequena`]?.valor ?? null
+const razaoPequena = (c: Classe) =>
+  c.razaoMediana === null && c.razaoP85 === null
+    ? (c.razaoMedianaAmostraPequena ?? c.razaoP85AmostraPequena)
+    : undefined
+
 /** Acima disso o eixo em % vira "vezes o alvo": 22.000% não se lê (K-709). */
 const LIMITE_PERCENTUAL = 1000
 
@@ -65,10 +73,13 @@ function Bloco({
   const k = medida.sigla
   const razoes = linhas.flatMap((l) => {
     const c = l[medida.chave]
-    return [c.razaoMediana, c.razaoP85].filter((r): r is number => r !== null)
+    return [razaoDe(c, 'razaoMediana'), razaoDe(c, 'razaoP85')].filter(
+      (r): r is number => r !== null,
+    )
   })
   const emVezes = razoes.some((r) => r * 100 >= LIMITE_PERCENTUAL)
   const escala = emVezes ? 1 : 100
+  const vezes = (r: number | null) => (r === null ? null : r * escala)
   return (
     <ModoTabelaContext.Provider value={{ ...ctx, codigo: `S1-${k}` }}>
       <section aria-label={`${medida.titulo} (${k})`} data-testid={`s1-${k.toLowerCase()}`}>
@@ -85,10 +96,10 @@ function Bloco({
           categorias={linhas.map((l) => {
             const c = l[medida.chave]
             return {
-              rotulo: `${l.prioridade} · prazo ${prazo(c, c.alvoHoras, horasPorDiaUtil)}`,
+              rotulo: `${l.prioridade} · prazo ${prazo(c, c.alvoHoras, horasPorDiaUtil)}${razaoPequena(c) ? ' (amostra pequena)' : ''}`,
               valores: {
-                p50: c.razaoMediana === null ? null : c.razaoMediana * escala,
-                p85: c.razaoP85 === null ? null : c.razaoP85 * escala,
+                p50: vezes(razaoDe(c, 'razaoMediana')),
+                p85: vezes(razaoDe(c, 'razaoP85')),
               },
             }
           })}

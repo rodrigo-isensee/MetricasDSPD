@@ -11,6 +11,7 @@ import {
 } from '@/components/ui'
 import { LegendaPercentis } from '@/components/ui/LegendaPercentis'
 import { fmtDiasUteis, fmtInteiro, plural } from '@/lib/formatar'
+import { situacaoDoItem } from '@/features/operacional/o2'
 import { NOTAS_TATICO } from '../notas'
 import { rotulosDeProjetos } from '../rotuloProjeto'
 import { propsCartao } from '@/features/painel/propsCartao'
@@ -21,6 +22,18 @@ const PROJETO_NAO_IDENTIFICADO = 'Projeto não identificado'
 const SEM_PROJETO = '-'
 const ehSemProjeto = (p: { projetoId: string; projeto: string }) =>
   p.projetoId === SEM_PROJETO || p.projeto === 'Sem projeto'
+
+const TEXTO_SITUACAO = {
+  'acima-p95': 'Acima do P95',
+  'entre-p85-p95': 'Entre P85 e P95',
+  dentro: 'Dentro do esperado',
+  'sem-referencia': 'Sem referência',
+}
+/** Situação da frente; de 1 a 19 frentes entregues, a do irmão do servidor, marcada como amostra pequena. */
+function textoSituacao(i: Parameters<typeof situacaoDoItem>[0]) {
+  const { situacao, n } = situacaoDoItem(i)
+  return `${TEXTO_SITUACAO[situacao]}${n === undefined ? '' : ` (amostra pequena, ${fmtInteiro(n)} ${plural(n, 'frente entregue', 'frentes entregues')})`}`
+}
 
 export function CartaoT7({ filtros }: { filtros: FiltrosFluxo }) {
   const q = useMetricaDoCartao('T7', filtros)
@@ -135,9 +148,9 @@ export function CartaoT7({ filtros }: { filtros: FiltrosFluxo }) {
                 x: colunaOuUltima(i),
                 y: i.idadeDiasUteis,
                 forma:
-                  i.situacao === 'acima-p95'
+                  situacaoDoItem(i).situacao === 'acima-p95'
                     ? 'triangulo'
-                    : i.situacao === 'entre-p85-p95'
+                    : situacaoDoItem(i).situacao === 'entre-p85-p95'
                       ? 'losango'
                       : 'circulo',
               }))}
@@ -181,6 +194,9 @@ export function CartaoT7({ filtros }: { filtros: FiltrosFluxo }) {
             colunas={[
               { chave: 'frente', titulo: 'Frente', ordenar: 'texto' },
               { chave: 'projeto', titulo: 'Projeto', ordenar: 'texto' },
+              ...(refValor
+                ? [{ chave: 'situacao', titulo: 'Situação', ordenar: 'texto' as const }]
+                : []),
               {
                 chave: 'idade',
                 titulo: 'Idade',
@@ -193,6 +209,7 @@ export function CartaoT7({ filtros }: { filtros: FiltrosFluxo }) {
               frente: i.titulo,
               projeto: colunasProjetos[colunaOuUltima(i)] ?? i.projeto,
               idade: celula(fmtDiasUteis(i.idadeDiasUteis, 0), i.idadeDiasUteis),
+              situacao: textoSituacao(i),
             }))}
             vazio="Nenhuma frente aberta."
           />

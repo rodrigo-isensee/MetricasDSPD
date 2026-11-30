@@ -4,6 +4,7 @@ import {
   MOTIVO_NAO_CLASSIFICADO,
   TIPOS_CARD,
   type FiltrosFluxo,
+  type ResultadoDe,
   type TipoCard,
 } from '@metricas-dspd/contratos'
 import { Dispersao, type FormaPonto } from '@/components/charts'
@@ -15,6 +16,7 @@ import {
   Icone,
   MotivoBloqueio,
   SeletorLocal,
+  SeloAmostraPequena,
   TabelaDados,
   TermoDica,
   celula,
@@ -31,6 +33,7 @@ import {
   semanasDoIntervalo,
 } from '@/lib/formatar'
 import { NOTAS_OPERACIONAL } from '../notas'
+import { situacaoDoItem, textoReferenciaPequena } from '../o2'
 import { propsCartao, slug } from '@/features/painel/propsCartao'
 import { useMetricaDoCartao } from '@/features/painel/useMetricaDoCartao'
 
@@ -56,6 +59,7 @@ const TEXTO_SITUACAO: Record<string, string> = {
   'sem-referencia': 'Sem referência',
 }
 type Ordem = 'idade' | 'parado'
+type ItemO2 = ResultadoDe<'O2'>['itens'][number]
 
 /** O2: idade do WIP. Pontos do tipo escolhido contra as linhas de percentil do tipo; a lista traz todos os tipos. */
 export function CartaoO2({ filtros }: { filtros: FiltrosFluxo }) {
@@ -83,16 +87,18 @@ export function CartaoO2({ filtros }: { filtros: FiltrosFluxo }) {
   )
   const abertura = ordem === 'idade' ? 'do mais velho ao mais novo' : 'dos parados há mais tempo'
   const janela = d?.janelaPercentis
+  const pequena = d?.statusMeta === 'sem-referencia' ? d.statusMetaAmostraPequena : undefined
+  const pcts = ref?.valor
   const naoClass = lista.some((i) => i.bloqueioMotivo === MOTIVO_NAO_CLASSIFICADO)
   const leitura = d
     ? d.acimaP95 > 0 && maisAcima
       ? `${fmtInteiro(d.acimaP95)} ${plural(d.acimaP95, 'item está', 'itens estão')} acima do P95 do seu tipo (limite que 95 de cada 100 itens já entregues respeitaram). O mais velho entre eles tem ${fmtDiasUteis(maisAcima.idadeDiasUteis, 0)} e está em "${maisAcima.etapa}".`
-      : `Nenhum item está acima do P95 do seu tipo (limite que 95 de cada 100 itens já entregues respeitaram).${mais ? ` O mais velho tem ${fmtDiasUteis(mais.idadeDiasUteis, 0)} e está em "${mais.etapa}".` : ''}`
+      : `Nenhum item está acima do P95 do seu tipo${itens.some((i) => situacaoDoItem(i).n !== undefined) ? ', entre os tipos com referência de 20 ou mais itens entregues' : ''} (limite que 95 de cada 100 itens já entregues respeitaram).${mais ? ` O mais velho tem ${fmtDiasUteis(mais.idadeDiasUteis, 0)} e está em "${mais.etapa}".` : ''}`
     : undefined
   const forma = (s: (typeof itens)[number]): FormaPonto =>
-    s.situacao === 'acima-p95'
+    situacaoDoItem(s).situacao === 'acima-p95'
       ? 'triangulo'
-      : s.situacao === 'entre-p85-p95'
+      : situacaoDoItem(s).situacao === 'entre-p85-p95'
         ? 'losango'
         : 'circulo'
   return (
@@ -100,13 +106,18 @@ export function CartaoO2({ filtros }: { filtros: FiltrosFluxo }) {
       {...propsCartao('O2', q, NOTAS_OPERACIONAL.O2)}
       {...(leitura ? { leitura } : {})}
       resumoRecolhidoVazio="Recolhido. Nenhum item em andamento hoje."
-      {...(d ? { statusMeta: d.statusMeta } : {})}
+      {...(d ? { statusMeta: pequena ? pequena.valor : d.statusMeta } : {})}
       notasDoCartao={d?.notas}
       {...(janela ? { janelaPercentis: janela, periodo: filtros.periodo } : {})}
       className="lg:col-span-12"
     >
       {d && (
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+          {pequena && (
+            <div className="lg:col-span-12">
+              <SeloAmostraPequena n={pequena.n} unidade={d.base.unidade} />
+            </div>
+          )}
           <div className="lg:col-span-7" data-testid="o2-grafico">
             <SeletorLocal
               codigo="O2"
@@ -123,7 +134,7 @@ export function CartaoO2({ filtros }: { filtros: FiltrosFluxo }) {
               <Dispersao
                 descricao={`Idade dos itens em andamento por etapa (${tipoSel})`}
                 rotuloY="Idade (dias úteis)"
-                {...(ref?.status === 'insuficiente' ? { poucosItens: ref.n } : {})}
+                {...(ref?.status === 'insuficiente' && !pcts ? { poucosItens: ref.n } : {})}
                 eixoX={{ tipo: 'categorias', categorias: d.etapas }}
                 pontos={doTipo.map((i) => ({
                   id: i.cardId,
@@ -134,11 +145,11 @@ export function CartaoO2({ filtros }: { filtros: FiltrosFluxo }) {
                   bloqueado: !!i.bloqueioMotivo,
                 }))}
                 referencias={
-                  ref?.status === 'ok'
+                  pcts
                     ? [
-                        { valor: ref.valor.p50, rotulo: 'P50', traco: 'pontilhado' },
-                        { valor: ref.valor.p85, rotulo: 'P85', traco: 'tracejado' },
-                        { valor: ref.valor.p95, rotulo: 'P95', traco: 'solido' },
+                        { valor: pcts.p50, rotulo: 'P50', traco: 'pontilhado' },
+                        { valor: pcts.p85, rotulo: 'P85', traco: 'tracejado' },
+                        { valor: pcts.p95, rotulo: 'P95', traco: 'solido' },
                       ]
                     : []
                 }
@@ -157,13 +168,16 @@ export function CartaoO2({ filtros }: { filtros: FiltrosFluxo }) {
                   ...(doTipo.some((i) => i.bloqueioMotivo) ? { anel: 'bloqueado' } : {}),
                 }}
               />
-              {ref?.status === 'ok' && (
+              {pcts && (
                 <LegendaPercentis
                   percentis={['p50', 'p85', 'p95']}
                   {...(janela ? { janela } : {})}
                 />
               )}
-              {ref?.status === 'insuficiente' && (
+              {ref?.status === 'insuficiente' && pcts && (
+                <SeloAmostraPequena texto={textoReferenciaPequena(ref.n)} className="mt-3" />
+              )}
+              {ref?.status === 'insuficiente' && !pcts && (
                 <AmostraInsuficiente
                   n={ref.n}
                   unidade={d.base.unidade}
@@ -172,9 +186,10 @@ export function CartaoO2({ filtros }: { filtros: FiltrosFluxo }) {
                   className="mt-3"
                 />
               )}
-              {ref?.status === 'ok' && janela && (
+              {ref && pcts && janela && (
                 <p className="mt-2 text-sm text-texto-2">
-                  Referência: {fmtInteiro(ref.n)} itens concluídos do tipo nas últimas{' '}
+                  Referência: {fmtInteiro(ref.n)}{' '}
+                  {plural(ref.n, 'item concluído', 'itens concluídos')} do tipo nas últimas{' '}
                   {textoJanela({
                     unidade: 'semanas',
                     quantidade: semanasDoIntervalo(ref.janela),
@@ -248,7 +263,7 @@ export function CartaoO2({ filtros }: { filtros: FiltrosFluxo }) {
                 etapa: i.etapa,
                 idade: celula(fmtInteiro(i.idadeDiasUteis), i.idadeDiasUteis),
                 parado: celula(fmtNumero(i.semMoverHaDiasUteis, 1), i.semMoverHaDiasUteis),
-                situacao: celula(SITUACAO[i.situacao], TEXTO_SITUACAO[i.situacao] ?? null),
+                situacao: celulaSituacao(i),
                 bloqueio: i.bloqueioMotivo
                   ? celula(
                       <MotivoBloqueio motivo={i.bloqueioMotivo} />,
@@ -273,6 +288,19 @@ export function CartaoO2({ filtros }: { filtros: FiltrosFluxo }) {
         </div>
       )}
     </CartaoMetrica>
+  )
+}
+
+/** Situação do item; com a referência pequena, o texto do irmão do servidor e o selo com o n dele. */
+function celulaSituacao(i: ItemO2) {
+  const { situacao, n } = situacaoDoItem(i)
+  if (n === undefined) return celula(SITUACAO[situacao], TEXTO_SITUACAO[situacao] ?? null)
+  return celula(
+    <>
+      {SITUACAO[situacao]}
+      <SeloAmostraPequena texto={textoReferenciaPequena(n)} efeito="" className="mt-1 w-fit" />
+    </>,
+    `${TEXTO_SITUACAO[situacao]}, amostra pequena`,
   )
 }
 
