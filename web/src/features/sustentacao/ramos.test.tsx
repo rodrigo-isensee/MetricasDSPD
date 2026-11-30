@@ -398,7 +398,11 @@ describe('Textos da Sustentação (115 K-660): ramos e singulares', () => {
   it('S5 com menos de 20 chamados: frase nova do CartaoMotivos, sem repetir a contagem do selo', async () => {
     renderizarCartao(<CartaoS5 filtros={FILTROS_SUSTENTACAO} />, {
       fonte: new FonteAjustada({
-        S5: (r: { base: { n: number } }) => (r.base.n = 5),
+        // contrato: abaixo de 20 e sem irmão `AmostraPequena`, nenhum motivo traz percentual
+        S5: (r: { base: { n: number }; motivos: { pct: number | null }[] }) => {
+          r.base.n = 5
+          r.motivos.forEach((m) => (m.pct = null))
+        },
       }),
     })
     const el = await pronto('S5')

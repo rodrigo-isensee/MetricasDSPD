@@ -565,6 +565,17 @@ describe('O18 entregas com e sem bug (F1 a F4)', () => {
     await userEvent.click(within(el).getByRole('button', { name: 'Ver como tabela' }))
     expect(within(el).getByText(/em apuração até 20\/10/)).toBeInTheDocument()
   })
+  it('K-963 (A2): na legenda do O18, "Entregas sem bug" é neutra e "Entregas com bug" é alerta', async () => {
+    renderizarApp(URL, new FonteFixa({ O18: dto }))
+    const el = await cartao('O18')
+    const cor = (rotulo: string) =>
+      [...el.querySelectorAll('ul[aria-label="Legenda"] li')]
+        .find((li) => li.textContent === rotulo)
+        ?.querySelector('rect[rx]')
+        ?.getAttribute('fill')
+    expect(cor('Entregas sem bug')).toBe('var(--serie-neutra)')
+    expect(cor('Entregas com bug')).toBe('var(--serie-alerta)')
+  })
   const insuficiente = { entregues: 8, comBug: 1, semBug: 7, taxaLimpa: taxaIns(7, 8) }
   it('K-682: o último mês fechado tem menos de 20; o cartão recua e mostra o mês sem o rótulo', async () => {
     const recuo = {

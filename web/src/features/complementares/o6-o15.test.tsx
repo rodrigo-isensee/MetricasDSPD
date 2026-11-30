@@ -32,6 +32,19 @@ describe('O6 Previsibilidade e links para o O15', () => {
     ).toHaveAttribute('data-link-em-frase')
   })
 
+  it('K-963 (A2): na legenda do O16, "Entrada" é alerta e "Correção" segue a série 1', async () => {
+    renderizarCartao(<CartaoO16 filtros={FILTROS_FLUXO} />)
+    const el = await screen.findByTestId('metrica-O16')
+    await waitFor(() => expect(el).toHaveAttribute('data-estado', 'ok'))
+    const cor = (rotulo: string) =>
+      [...el.querySelectorAll('ul[aria-label="Legenda"] li')]
+        .find((li) => li.textContent === rotulo)
+        ?.querySelector('rect[rx]')
+        ?.getAttribute('fill')
+    expect(cor('Entrada')).toBe('var(--serie-alerta)')
+    expect(cor('Correção')).toBe('var(--serie-1)')
+  })
+
   it('com o O15 oculto nas preferências, o O13 cita o O15 em texto, sem link morto', async () => {
     renderizarApp('/operacional?cadencia=semanal')
     await ocultarNaSessao({ operacional: ['o15'] })

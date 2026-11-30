@@ -631,7 +631,7 @@ describe('O25 Descarte', () => {
     encerrados: enc,
     meses: [
       { mes: '2026-08', taxa: taxaOk(4, 50), emAndamento: false },
-      { mes: '2026-09', taxa: taxaInsuf(1, 5), emAndamento: true },
+      { mes: '2026-09', taxa: taxaInsuf(0, 0), emAndamento: true },
     ],
     marcacoes: [],
     consumido: {

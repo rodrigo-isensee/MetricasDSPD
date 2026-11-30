@@ -17,6 +17,9 @@ interface Motivo {
 }
 /** Valor mostrado: o `pct` publicado ou, de 1 a 19 chamados, o do irmão `AmostraPequena`; o front não calcula. */
 const pctDe = (m: Motivo) => m.pct ?? m.pctAmostraPequena?.valor ?? null
+/** De 1 a 19 chamados sem irmão `AmostraPequena`: nenhum percentual chegou, só as contagens (leitura do S5 e aviso da tabela). */
+export const semPercentual = (total: number, motivos: readonly Motivo[]): boolean =>
+  total < 20 && motivos.every((m) => pctDe(m) === null)
 interface Mes {
   mes: string
   emAndamento: boolean
@@ -63,7 +66,6 @@ export function CartaoMotivos({
 }) {
   const [visao, setVisao] = useParametroLocal(chave, VISOES, 'distribuicao')
   const sufixo = chave.toUpperCase()
-  const temIrmao = motivos.some((m) => m.pctAmostraPequena)
   const mesesPequenos = evolucao.filter((e) => e.motivos.some((m) => m.pctAmostraPequena))
   return (
     <CartaoMetrica
@@ -136,7 +138,7 @@ export function CartaoMotivos({
                   : []),
               ]}
             />
-            {total < 20 && !temIrmao && (
+            {semPercentual(total, motivos) && (
               <p className="text-sm text-atencao" data-testid={`${chave}-sem-percentual`}>
                 Percentuais não publicados: amostra pequena; as contagens permanecem.
               </p>
