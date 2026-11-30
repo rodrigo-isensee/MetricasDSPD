@@ -2,9 +2,9 @@
   "versao": 1,
   "versao_criterio": {
     "dominio": "businessmap",
-    "descricao": "119:finalidade-principal-campo-52 (C1, C2): lista do campo 52 (finalidade_principal) em ref_dominio, com 4 opções (Regulatório, value_id 143, criada pelo dono)",
-    "motivo": "Pedido 119, C1: só coleta. O campo 52 tem 4 opções lidas da API (value_id 140 a 143; Regulatório, value_id 143, criada pelo dono, decisão C = b, diagnóstico de 29/11 06:39) e entra no domínio e em dim_card.finalidade_principal; a categoria de investimento da Capacidade passa a ler a opção Regulatório",
-    "referencia": "pedido 119, C1 (E1.83) e C2 (E1.137): Regulatório value_id 143, decisão C = b, diagnóstico de 29/11 06:39; docs/architecture/119-c1-valores-campo52.md",
+    "descricao": "119:esforco-campo-45 (K916-B1): coluna esforco_declarado em dim_card e dim_card_versao, lida do Esforço (campo 45, horas) do staging, com versão nova a cada mudança de valor",
+    "motivo": "Pedido 119, K916-B1: só coleta. O Esforço (campo 45, número em horas, P-K916-1 = 1a) passa a ser lido da base para a faixa de esforço da Capacidade; vale o do dia da entrega (P-K916-2 = 1a). Nenhuma métrica muda nesta versão; a regra de cálculo da faixa tem versão própria (K916-L1)",
+    "referencia": "pedido 119, K916-B1 (E1.247); docs/architecture/119-k916-esforco.md §2 e §3; ADR 0016 e ADR 0020 item 4j",
     "afeta": []
   },
   "schema": "dspd_bm",

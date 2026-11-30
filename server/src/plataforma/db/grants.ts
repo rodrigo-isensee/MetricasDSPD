@@ -46,13 +46,14 @@ export const PAPEL_CAPACIDADE = 'dspd_api_capacidade';
  * R12-2 (ponto de partida cortado ao que a rota lê; acrescentar exige alteração da revisão): SELECT por coluna e nada além. De `dim_responsavel` só `pessoa_ref` e o nome
  * (nunca `responsavel_id`); de `fato_apontamento`, sem `logged_time_id`, hash, comentário nem categoria; de `dim_card`, sem `responsaveis`. Nada em `stg_`, `evt_`, `*_versao`,
  * `ctl_coleta_falha` nem em `dspd_ac` (o papel não tem USAGE no schema do Acelerato). `type_id` (fato) e `ref_tipo_card` (com `nome`, E1.174) entram para a categoria do tipo do card (nota E1.69, `mapa_tipos`),
- * e `ref_capacidade_categoria` para as regras de categoria de investimento (L4); `finalidade_principal` (E1.190) e `tamanho_declarado` entram quando o lote que os lê vier.
+ * e `ref_capacidade_categoria` para as regras de categoria de investimento (L4); `finalidade_principal` (E1.190) e `esforco_declarado` (K916-B1) já entram; `tamanho_declarado` entra quando o lote que os lê vier.
  */
 export const COLUNAS_API_CAPACIDADE: Readonly<Record<string, readonly string[]>> = {
   // B-GOV1 (119): `iniciativa_card_id` (raiz-projeto da hora, sem pessoa) entra para a Governança; o `dspd_api` não ganha nada
   'bm.fato_apontamento': ['card_id', 'parent_card_id', 'subtask_id', 'iniciativa_card_id', 'data_apontamento', 'segundos', 'pessoa_ref', 'type_id', 'excluido_em'],
   // E1.190 (119): `card_pai` e `finalidade_principal` (rótulo de lista fechada, sem pessoa) entram para a Finalidade herdada dos cards acima
-  'bm.dim_card': ['card_id', 'tipo', 'equipe', 'objetivo_estrategico', 'card_pai', 'finalidade_principal'],
+  // K916-B1 (119): `esforco_declarado` (número do campo 45, em horas, sem pessoa) entra para a faixa de esforço da Capacidade
+  'bm.dim_card': ['card_id', 'tipo', 'equipe', 'objetivo_estrategico', 'card_pai', 'finalidade_principal', 'esforco_declarado'],
   'bm.dim_responsavel': ['pessoa_ref', 'responsavel_nome'],
   'bm.ref_pessoa_setor': ['pessoa_ref', 'vigente_de', 'vigente_ate'],
   'bm.ref_tipo_card': ['tipo_id', 'nome', 'categoria', 'vigente_ate'],
@@ -74,6 +75,8 @@ export const COLUNAS_FORA_DA_API: readonly string[] = [
   // Pedido 052, F0 (data-model §8): quem mudou a lista de times (HMAC do `sub` ou `carga-inicial-057-E3`; nunca nome nem e-mail).
   'dspd_bm.ref_time.registrado_por',
   'dspd_bm.ref_time_workflow.registrado_por',
+  // Pedido 119 (K916-B1): o Esforço do card (número, sem pessoa) é lido só pelo papel da aba Capacidade; o `dspd_api` não o lê (privilégio mínimo).
+  'dspd_bm.dim_card.esforco_declarado',
 ];
 
 /** Tabelas inteiras que a API não lê, por `schema.tabela` (ADR 0020, B-3): só o `dspd_coletor` lê `ref_conta_automacao`. */

@@ -1,0 +1,3 @@
+### Adicionado
+
+- Migração `0061_bm_dim_card_esforco_declarado`: coluna `esforco_declarado numeric(7,2) NULL` em `dim_card` e `dim_card_versao` (Esforço, campo 45 do BusinessMap, em horas), aditiva, com `down`. O projetor lê o valor do staging (chave `esforco`) e a mudança de valor abre versão nova em `dim_card_versao`, sem sobrescrever o histórico. GRANT de SELECT só dessa coluna ao `dspd_api_capacidade` (o `dspd_api` não a lê), com `deploy/sql` gerado. Versão de critério do domínio `businessmap` sem métrica afetada (só coleta). SQL de diagnóstico só de leitura `docs/analises/119-k916-esforco-valores.sql` (valor, quantidade e cobertura das stories entregues em 12 meses, sem `card_id`, título nem pessoa) (pedido 119, K916-B1, E1.247).
