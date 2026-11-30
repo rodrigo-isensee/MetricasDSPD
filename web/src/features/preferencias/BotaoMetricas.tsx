@@ -75,41 +75,46 @@ export function BotaoMetricas() {
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-40 bg-black/40 md:bg-transparent" />
         <Dialog.Content
-          className="fixed inset-x-0 bottom-0 z-50 max-h-[85dvh] overflow-auto rounded-t-lg border border-borda-controle bg-superficie p-4 shadow-xl md:inset-x-auto md:bottom-auto md:right-6 md:top-40 md:w-[26rem] md:max-h-[70dvh] md:rounded-lg"
+          className="fixed inset-x-0 bottom-0 z-50 flex max-h-[85dvh] flex-col overflow-hidden rounded-t-lg border border-borda-controle bg-superficie shadow-xl md:inset-x-auto md:bottom-auto md:right-6 md:top-40 md:w-[26rem] md:max-h-[70dvh] md:rounded-lg"
           data-testid="popover-metricas"
         >
-          <Dialog.Title className="text-lg font-bold">
-            {p.painel === 'operacional' || p.painel === 'sustentacao'
-              ? 'Métricas desta visão'
-              : 'Métricas deste painel'}
-          </Dialog.Title>
-          <Dialog.Description className="mt-1 text-sm text-texto-2">
-            Marque o que aparece. Vale para esta visita; o padrão se edita em{' '}
-            <Link to="/preferencias" data-link-em-frase className="text-acento underline">
-              Preferências
-            </Link>
-            .
-          </Dialog.Description>
-          <div className="mt-3 flex flex-col gap-3">
-            {secoesDoPainel(p).map((s) => (
-              <GrupoCaixas key={s.id} p={p} titulo={s.titulo} cartoes={s.cartoes} />
-            ))}
-            <GrupoCaixas
-              p={p}
-              titulo="Complementares"
-              ajuda='Ficam na seção "Mais métricas deste painel".'
-              cartoes={secoesDoPainel(p, 'complementar').flatMap((s) => s.cartoes)}
-            />
-            {secoesDoPainel(p, 'percepcao').length > 0 && (
+          <div className="min-h-0 flex-1 overflow-y-auto p-4" data-testid="metricas-corpo">
+            <Dialog.Title className="text-lg font-bold">
+              {p.painel === 'operacional' || p.painel === 'sustentacao'
+                ? 'Métricas desta visão'
+                : 'Métricas deste painel'}
+            </Dialog.Title>
+            <Dialog.Description className="mt-1 text-sm text-texto-2">
+              Marque o que aparece. Vale para esta visita; o padrão se edita em{' '}
+              <Link to="/preferencias" data-link-em-frase className="text-acento underline">
+                Preferências
+              </Link>
+              .
+            </Dialog.Description>
+            <div className="mt-3 flex flex-col gap-3">
+              {secoesDoPainel(p).map((s) => (
+                <GrupoCaixas key={s.id} p={p} titulo={s.titulo} cartoes={s.cartoes} />
+              ))}
               <GrupoCaixas
                 p={p}
-                titulo="Percepção de valor"
-                ajuda="Pesquisa trimestral, no fim do painel."
-                cartoes={secoesDoPainel(p, 'percepcao').flatMap((s) => s.cartoes)}
+                titulo="Complementares"
+                ajuda='Ficam na seção "Mais métricas deste painel".'
+                cartoes={secoesDoPainel(p, 'complementar').flatMap((s) => s.cartoes)}
               />
-            )}
+              {secoesDoPainel(p, 'percepcao').length > 0 && (
+                <GrupoCaixas
+                  p={p}
+                  titulo="Percepção de valor"
+                  ajuda="Pesquisa trimestral, no fim do painel."
+                  cartoes={secoesDoPainel(p, 'percepcao').flatMap((s) => s.cartoes)}
+                />
+              )}
+            </div>
           </div>
-          <div className="mt-4 flex flex-wrap gap-2">
+          <div
+            className="flex shrink-0 flex-wrap gap-2 border-t border-borda bg-superficie p-4"
+            data-testid="metricas-rodape"
+          >
             <MostrarTodas />
             <DesfazerMostrarTodas />
             <Botao onClick={p.usarMinhas}>Usar minhas preferências</Botao>
