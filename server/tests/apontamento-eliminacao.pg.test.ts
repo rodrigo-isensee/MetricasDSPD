@@ -31,6 +31,8 @@ d('059: eliminação a pedido (CA-AP-10) no PostgreSQL', () => {
   });
   afterAll(async () => {
     await dono.query(`UPDATE ${S.bm}.ctl_coleta SET tarefa = 'reconciliacao' WHERE versao_coletor IN ('ap-teste', 'bm-ap/1')`);
+    // 123 (RHC-B1): o vínculo das contas do grupo cai antes das pessoas (FKs RESTRICT)
+    await dono.query(`DELETE FROM ${S.bm}.ref_pessoa_grupo WHERE pessoa_ref IN (SELECT pessoa_ref FROM ${S.bm}.dim_responsavel WHERE responsavel_id = ANY($1::text[]))`, [usuarios]);
     await dono.query(`DELETE FROM ${S.bm}.dim_responsavel WHERE responsavel_id = ANY($1::text[])`, [usuarios]);
     await dono.query(`DELETE FROM ${S.bm}.cfg_pessoa_eliminada WHERE hash_usuario = ANY(SELECT decode(h, 'hex') FROM unnest($1::text[]) AS h)`, [hashes]);
     await Promise.all([dono, coletor].map((p) => p.end()));
@@ -74,12 +76,12 @@ d('059: eliminação a pedido (CA-AP-10) no PostgreSQL', () => {
 
     // sem --confirmar: só descreve, nada muda
     const seco = await eliminarPessoa(eliminacao(), { usuarioId: String(b + 100), confirmar: false });
-    expect(seco).toEqual({ confirmado: false, jaSuprimida: false, linhaDePessoa: true, apontamentosDesvinculados: 2 });
+    expect(seco).toEqual({ confirmado: false, jaSuprimida: false, linhaDePessoa: true, apontamentosDesvinculados: 2, contasEquivalentes: 0 });
     expect(await fatos(b)).toEqual(antes);
     expect(await n(`SELECT count(*) AS n FROM ${S.bm}.cfg_pessoa_eliminada WHERE hash_usuario = decode($1, 'hex')`, [hmacUsuario(SAL, String(b + 100))])).toBe(0);
 
     const r = await eliminarPessoa(eliminacao(), { usuarioId: String(b + 100), confirmar: true });
-    expect(r).toEqual({ confirmado: true, jaSuprimida: false, linhaDePessoa: true, apontamentosDesvinculados: 2 });
+    expect(r).toEqual({ confirmado: true, jaSuprimida: false, linhaDePessoa: true, apontamentosDesvinculados: 2, contasEquivalentes: 0 });
     // (1) lista de supressão: só o HMAC e a data civil; o id nunca em claro
     const lista = await dono.query<{ h: string; eliminada_em: string }>(`SELECT encode(hash_usuario, 'hex') AS h, eliminada_em::text FROM ${S.bm}.cfg_pessoa_eliminada WHERE hash_usuario = decode($1, 'hex')`, [hmacUsuario(SAL, String(b + 100))]);
     expect(lista.rows).toEqual([{ h: hmacUsuario(SAL, String(b + 100)), eliminada_em: '2026-11-04' }]);
@@ -102,7 +104,7 @@ d('059: eliminação a pedido (CA-AP-10) no PostgreSQL', () => {
     expect(await n(`SELECT count(*) AS n FROM ${S.bm}.fato_apontamento WHERE pessoa_ref = $1`, [refEliminada])).toBe(0);
 
     // idempotente: repetir não muda nada e informa que já estava suprimida
-    expect(await eliminarPessoa(eliminacao(), { usuarioId: String(b + 100), confirmar: true })).toEqual({ confirmado: true, jaSuprimida: true, linhaDePessoa: false, apontamentosDesvinculados: 0 });
+    expect(await eliminarPessoa(eliminacao(), { usuarioId: String(b + 100), confirmar: true })).toEqual({ confirmado: true, jaSuprimida: true, linhaDePessoa: false, apontamentosDesvinculados: 0, contasEquivalentes: 0 });
     expect(await fatos(b)).toEqual(depois);
 
     // a recoleta (incremental e uma nova carga) não recria a pessoa nem pede o id a /users, e o vínculo continua anulado
@@ -118,10 +120,59 @@ d('059: eliminação a pedido (CA-AP-10) no PostgreSQL', () => {
     const b = base();
     const { servidor, deps } = await cenario(b);
     const r = await eliminarPessoa(eliminacao(), { usuarioId: String(b + 100), confirmar: true });
-    expect(r).toEqual({ confirmado: true, jaSuprimida: false, linhaDePessoa: false, apontamentosDesvinculados: 0 });
+    expect(r).toEqual({ confirmado: true, jaSuprimida: false, linhaDePessoa: false, apontamentosDesvinculados: 0, contasEquivalentes: 0 });
     await coletarApontamentos(deps, { tipo: 'carga_inicial' });
     expect(servidor.usuariosPedidos.has(String(b + 100))).toBe(false);
     expect((await fatos(b)).map((f) => f.pessoa_ref !== null)).toEqual([false, false, true]);
+  });
+
+  // Pedido 123 (RHC-B1, O-B1c; A3): eliminar uma conta do grupo apaga o vínculo nas duas pontas, antes de `dim_responsavel`, sem erro de FK nem linha órfã; a saída só conta.
+  it('123: eliminar uma conta comum e depois a principal do grupo não dá erro de FK nem deixa linha órfã, e a saída informa só contasEquivalentes', async () => {
+    const b = base();
+    const ids = { principal: b + 200, comum: b + 201, outra: b + 202, avulsa: b + 203 };
+    const ref: Record<string, string> = {};
+    for (const [k, id] of Object.entries(ids)) {
+      usuarios.push(String(id));
+      hashes.push(hmacUsuario(SAL, String(id)));
+      ref[k] = (await dono.query<{ pessoa_ref: string }>(
+        `INSERT INTO ${S.bm}.dim_responsavel (responsavel_id, responsavel_nome, atualizado_em) VALUES ($1, 'PESSOA-FICTICIA-GRUPO', now()) RETURNING pessoa_ref`, [String(id)])).rows[0]!.pessoa_ref;
+    }
+    // grupo de três (a principal aponta para si mesma) e uma conta avulsa, sem linha
+    for (const k of ['principal', 'comum', 'outra']) {
+      await dono.query(`INSERT INTO ${S.bm}.ref_pessoa_grupo (pessoa_ref, pessoa_ref_principal, vigente_de, incluido_por_versao_id) VALUES ($1, $2, '2026-11-01', 1)`, [ref[k], ref.principal]);
+    }
+    const linhas = (): Promise<number> => n(`SELECT count(*) AS n FROM ${S.bm}.ref_pessoa_grupo WHERE pessoa_ref = ANY($1::bigint[]) OR pessoa_ref_principal = ANY($1::bigint[])`, [Object.values(ref)]);
+    const orfas = (): Promise<number> => n(
+      `SELECT count(*) AS n FROM ${S.bm}.ref_pessoa_grupo g WHERE g.pessoa_ref = ANY($1::bigint[]) AND (NOT EXISTS (SELECT 1 FROM ${S.bm}.dim_responsavel r WHERE r.pessoa_ref = g.pessoa_ref) OR NOT EXISTS (SELECT 1 FROM ${S.bm}.dim_responsavel r WHERE r.pessoa_ref = g.pessoa_ref_principal))`,
+      [Object.values(ref)]);
+    expect(await linhas()).toBe(3);
+
+    // simulado: informa 2 outras contas e não apaga nada
+    const seco = await eliminarPessoa(eliminacao(), { usuarioId: String(ids.comum), confirmar: false });
+    expect(seco).toEqual({ confirmado: false, jaSuprimida: false, linhaDePessoa: true, apontamentosDesvinculados: 0, contasEquivalentes: 2 });
+    expect(await linhas()).toBe(3);
+
+    // conta comum: só a linha dela cai; as outras duas seguem no grupo, a principal ainda existe
+    const r1 = await eliminarPessoa(eliminacao(), { usuarioId: String(ids.comum), confirmar: true });
+    expect(r1).toEqual({ confirmado: true, jaSuprimida: false, linhaDePessoa: true, apontamentosDesvinculados: 0, contasEquivalentes: 2 });
+    expect(await n(`SELECT count(*) AS n FROM ${S.bm}.ref_pessoa_grupo WHERE pessoa_ref = $1 OR pessoa_ref_principal = $1`, [ref.comum])).toBe(0);
+    expect(await linhas()).toBe(2);
+    expect(await orfas()).toBe(0);
+
+    // principal: as linhas em que ela é conta ou principal caem (inclusive a da outra conta); nenhuma FK recusa, nenhuma linha fica
+    const r2 = await eliminarPessoa(eliminacao(), { usuarioId: String(ids.principal), confirmar: true });
+    expect(r2).toEqual({ confirmado: true, jaSuprimida: false, linhaDePessoa: true, apontamentosDesvinculados: 0, contasEquivalentes: 1 });
+    expect(await linhas()).toBe(0);
+    expect(await orfas()).toBe(0);
+    expect(await n(`SELECT count(*) AS n FROM ${S.bm}.dim_responsavel WHERE responsavel_id = ANY($1::text[])`, [[String(ids.principal), String(ids.comum)]])).toBe(0);
+    // a outra conta e a avulsa seguem como pessoas, agora separadas
+    expect(await n(`SELECT count(*) AS n FROM ${S.bm}.dim_responsavel WHERE responsavel_id = ANY($1::text[])`, [[String(ids.outra), String(ids.avulsa)]])).toBe(2);
+
+    // a saída só traz booleanos e contagens: as 5 chaves de sempre, nenhuma chave de id, nome nem pessoa_ref
+    for (const s of [seco, r1, r2]) {
+      expect(Object.keys(s).sort()).toEqual(['apontamentosDesvinculados', 'confirmado', 'contasEquivalentes', 'jaSuprimida', 'linhaDePessoa']);
+      expect(Object.values(s).every((v) => typeof v === 'number' || typeof v === 'boolean')).toBe(true);
+    }
   });
 
   it('só o dono faz: o dspd_coletor não apaga a pessoa nem escreve na lista; coleta em andamento (trava da fonte) bloqueia o procedimento sem gravar', async () => {

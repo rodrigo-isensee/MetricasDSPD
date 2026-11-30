@@ -87,4 +87,43 @@ d('K-236: nenhuma tabela com GRANT ao dspd_api deixa coluna de pessoa ou não li
       await expect(api.query(`SELECT ${liberadas} FROM "${cols[0]!.schema}"."${cols[0]!.tabela}" LIMIT 0`), `${tabela}: colunas liberadas`).resolves.toBeDefined();
     }
   });
+
+  // Pedido 123 (RHC-B1, E1.322; O-B1b, A5): `ref_pessoa_grupo` é o vínculo exato entre contas da mesma pessoa. O `dspd_api` e o papel do Apontamento não leem nem uma coluna;
+  // o papel da aba lê as 4 colunas e a versão de critério lhe é negada. Coletor e `dspd_ref` seguem a regra de `ref_` (leitura; inserir e fechar a vigência).
+  it('123 (A5): ref_pessoa_grupo fica fora do dspd_api e do dspd_api_apontamento nas 5 colunas, e o papel da aba lê só as 4 colunas', async () => {
+    const tabela = `${prefixo}dspd_bm.ref_pessoa_grupo`;
+    const todas = ['pessoa_ref', 'pessoa_ref_principal', 'vigente_de', 'vigente_ate', 'incluido_por_versao_id'];
+    const priv = async (papel: string, coluna: string): Promise<boolean> => (await dono.query<{ ok: boolean }>(`SELECT has_column_privilege($1, $2, $3, 'SELECT') AS ok`, [papel, tabela, coluna])).rows[0]!.ok;
+    for (const papel of ['dspd_api', 'dspd_api_apontamento']) {
+      expect((await dono.query<{ ok: boolean }>(`SELECT has_table_privilege($1, $2, 'SELECT') AS ok`, [papel, tabela])).rows[0]!.ok, `${papel}: tabela`).toBe(false);
+      for (const c of todas) expect(await priv(papel, c), `${papel}.${c}`).toBe(false);
+    }
+    expect((await dono.query<{ ok: boolean }>(`SELECT has_table_privilege('dspd_api_capacidade', $1, 'SELECT') AS ok`, [tabela])).rows[0]!.ok, 'capacidade: tabela inteira').toBe(false);
+    for (const c of todas.slice(0, 4)) expect(await priv('dspd_api_capacidade', c), `capacidade.${c}`).toBe(true);
+    expect(await priv('dspd_api_capacidade', 'incluido_por_versao_id'), 'capacidade.incluido_por_versao_id').toBe(false);
+    // leitura real: o papel da aba lê as 4; a versão de critério e a tabela por inteira dão 42501; o dspd_api não lê nem uma coluna
+    const capacidade = poolDe('dspd_api_capacidade'), apontamento = poolDe('dspd_api_apontamento');
+    try {
+      const codigo = (p: Promise<unknown>): Promise<string | undefined> => p.then(() => undefined, (e: { code?: string }) => e.code);
+      await expect(capacidade.query(`SELECT pessoa_ref, pessoa_ref_principal, vigente_de, vigente_ate FROM ${tabela} LIMIT 0`)).resolves.toBeDefined();
+      expect(await codigo(capacidade.query(`SELECT incluido_por_versao_id FROM ${tabela} LIMIT 0`))).toBe('42501');
+      expect(await codigo(capacidade.query(`SELECT * FROM ${tabela} LIMIT 0`))).toBe('42501');
+      expect(await codigo(capacidade.query(`INSERT INTO ${tabela} (pessoa_ref, pessoa_ref_principal, vigente_de, incluido_por_versao_id) VALUES (1, 1, '2026-11-01', 1)`))).toBe('42501');
+      for (const c of todas.slice(0, 4)) {
+        expect(await codigo(api.query(`SELECT ${c} FROM ${tabela} LIMIT 0`)), `dspd_api.${c}`).toBe('42501');
+        expect(await codigo(apontamento.query(`SELECT ${c} FROM ${tabela} LIMIT 0`)), `dspd_api_apontamento.${c}`).toBe('42501');
+      }
+    } finally {
+      await Promise.all([capacidade.end(), apontamento.end()]);
+    }
+  });
+  it('123 (A5): coletor só lê ref_pessoa_grupo; dspd_ref insere e só fecha a vigência (UPDATE só de vigente_ate); ninguém tem DELETE nem TRUNCATE', async () => {
+    const tabela = `${prefixo}dspd_bm.ref_pessoa_grupo`;
+    const ok = async (papel: string, p: string): Promise<boolean> => (await dono.query<{ ok: boolean }>(`SELECT has_table_privilege($1, $2, $3) AS ok`, [papel, tabela, p])).rows[0]!.ok;
+    expect([await ok('dspd_coletor', 'SELECT'), await ok('dspd_coletor', 'INSERT'), await ok('dspd_coletor', 'UPDATE'), await ok('dspd_coletor', 'DELETE')]).toEqual([true, false, false, false]);
+    expect([await ok('dspd_ref', 'SELECT'), await ok('dspd_ref', 'INSERT'), await ok('dspd_ref', 'UPDATE'), await ok('dspd_ref', 'DELETE'), await ok('dspd_ref', 'TRUNCATE')]).toEqual([true, true, false, false, false]);
+    const col = async (c: string): Promise<boolean> => (await dono.query<{ ok: boolean }>(`SELECT has_column_privilege('dspd_ref', $1, $2, 'UPDATE') AS ok`, [tabela, c])).rows[0]!.ok;
+    expect(await col('vigente_ate')).toBe(true);
+    for (const c of ['pessoa_ref', 'pessoa_ref_principal', 'vigente_de', 'incluido_por_versao_id']) expect(await col(c), c).toBe(false);
+  });
 });

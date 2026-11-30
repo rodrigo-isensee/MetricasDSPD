@@ -118,6 +118,8 @@ GRANT SELECT ON dspd_bm.ref_limite_frentes TO dspd_coletor;
 
 GRANT SELECT ON dspd_bm.ref_limite_wip_fluxo TO dspd_coletor;
 
+GRANT SELECT ON dspd_bm.ref_pessoa_grupo TO dspd_coletor;
+
 GRANT SELECT ON dspd_bm.ref_pessoa_setor TO dspd_coletor;
 
 GRANT SELECT ON dspd_bm.ref_quadro TO dspd_coletor;
@@ -208,6 +210,8 @@ GRANT SELECT, INSERT ON dspd_bm.ref_limite_frentes TO dspd_ref;
 
 GRANT SELECT, INSERT ON dspd_bm.ref_limite_wip_fluxo TO dspd_ref;
 
+GRANT SELECT, INSERT ON dspd_bm.ref_pessoa_grupo TO dspd_ref;
+
 GRANT SELECT, INSERT ON dspd_bm.ref_pessoa_setor TO dspd_ref;
 
 GRANT SELECT, INSERT ON dspd_bm.ref_quadro TO dspd_ref;
@@ -241,6 +245,8 @@ GRANT UPDATE (vigente_ate) ON dspd_bm.ref_ficha_resultado TO dspd_ref;
 GRANT UPDATE (vigente_ate) ON dspd_bm.ref_limite_frentes TO dspd_ref;
 
 GRANT UPDATE (vigente_ate) ON dspd_bm.ref_limite_wip_fluxo TO dspd_ref;
+
+GRANT UPDATE (vigente_ate) ON dspd_bm.ref_pessoa_grupo TO dspd_ref;
 
 GRANT UPDATE (vigente_ate) ON dspd_bm.ref_pessoa_setor TO dspd_ref;
 
@@ -487,6 +493,8 @@ GRANT SELECT (card_id, tipo, equipe, objetivo_estrategico, card_pai, finalidade_
 GRANT SELECT (pessoa_ref, responsavel_nome) ON dspd_bm.dim_responsavel TO dspd_api_capacidade;
 
 GRANT SELECT (pessoa_ref, vigente_de, vigente_ate) ON dspd_bm.ref_pessoa_setor TO dspd_api_capacidade;
+
+GRANT SELECT (pessoa_ref, pessoa_ref_principal, vigente_de, vigente_ate) ON dspd_bm.ref_pessoa_grupo TO dspd_api_capacidade;
 
 GRANT SELECT (tipo_id, nome, categoria, vigente_ate) ON dspd_bm.ref_tipo_card TO dspd_api_capacidade;
 

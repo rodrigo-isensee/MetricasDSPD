@@ -11,13 +11,14 @@ const SAL = 'sal-de-teste-com-pelo-menos-32-bytes!!';
 const USUARIO = '9400000001';
 const AGORA = new Date('2026-11-04T02:00:00Z'); // 2026-11-03 em São Paulo
 
-interface Estado { pessoaRef: string | null; jaNaLista?: boolean; horas?: number; travaOcupada?: boolean; falharEm?: string }
+interface Estado { pessoaRef: string | null; contas?: number; jaNaLista?: boolean; horas?: number; travaOcupada?: boolean; falharEm?: string }
 const banco = (e: Estado) => criarDublePg((c: Chamada): Resposta => {
   const t = c.texto;
   if (e.falharEm !== undefined && t.includes(e.falharEm)) return new Error('falha simulada');
   if (t.includes('pg_try_advisory_lock')) return [{ ok: e.travaOcupada !== true }];
   if (t.includes('FROM dspd_bm.dim_responsavel')) return e.pessoaRef === null ? [] : [{ pessoa_ref: e.pessoaRef }];
   if (t.includes('FROM dspd_bm.cfg_pessoa_eliminada')) return e.jaNaLista === true ? [{ '?column?': 1 }] : [];
+  if (t.includes('count(DISTINCT pessoa_ref)')) return [{ n: String(e.contas ?? 0) }];
   if (t.includes('count(*)')) return [{ n: String(e.horas ?? 0) }];
   return [];
 });
@@ -72,17 +73,20 @@ describe('eliminarPessoa', () => {
   it('confirmado: grava o HMAC (nunca o id), apaga a linha da pessoa e anula pessoa_ref no fato, nessa ordem de efeito, numa transação, sob a trava', async () => {
     const b = banco({ pessoaRef: '17', horas: 4 });
     const r = await eliminarPessoa(deps(b), { usuarioId: USUARIO, confirmar: true });
-    expect(r).toEqual({ confirmado: true, jaSuprimida: false, linhaDePessoa: true, apontamentosDesvinculados: 4 });
+    expect(r).toEqual({ confirmado: true, jaSuprimida: false, linhaDePessoa: true, apontamentosDesvinculados: 4, contasEquivalentes: 0 });
     const g = gravacoes(b);
-    expect(g.map((c) => /^(\w+)( INTO| FROM)? (\S+)/.exec(c.texto)!.filter((_, i) => i === 1 || i === 3).join(' '))).toEqual(['INSERT dspd_bm.cfg_pessoa_eliminada', 'DELETE dspd_bm.ref_pessoa_setor', 'DELETE dspd_bm.dim_responsavel', 'UPDATE dspd_bm.fato_apontamento']);
+    expect(g.map((c) => /^(\w+)( INTO| FROM)? (\S+)/.exec(c.texto)!.filter((_, i) => i === 1 || i === 3).join(' '))).toEqual(['INSERT dspd_bm.cfg_pessoa_eliminada', 'DELETE dspd_bm.ref_pessoa_setor', 'DELETE dspd_bm.ref_pessoa_grupo', 'DELETE dspd_bm.dim_responsavel', 'UPDATE dspd_bm.fato_apontamento']);
     expect(g[0]!.valores).toEqual([hmacUsuario(SAL, USUARIO), '2026-11-03']);
     expect(g[0]!.texto).toContain('ON CONFLICT ON CONSTRAINT cfg_pessoa_eliminada_pkey DO NOTHING');
     // 113 (K-600 L2, M2.4): o setor da pessoa cai ANTES de dim_responsavel (a FK RESTRICT recusa a ordem inversa), só pelo pessoa_ref
     expect(g[1]!.texto).toBe('DELETE FROM dspd_bm.ref_pessoa_setor WHERE pessoa_ref = $1');
     expect(g[1]!.valores).toEqual(['17']);
-    expect(g[2]!.valores).toEqual([USUARIO]);
-    expect(g[3]!.texto).toBe('UPDATE dspd_bm.fato_apontamento SET pessoa_ref = NULL WHERE pessoa_ref = $1');
-    expect(g[3]!.valores).toEqual(['17']);
+    // 123 (RHC-B1, A3): o vínculo cai nas duas pontas (conta ou principal), antes de dim_responsavel (duas FKs RESTRICT)
+    expect(g[2]!.texto).toBe('DELETE FROM dspd_bm.ref_pessoa_grupo WHERE pessoa_ref = $1 OR pessoa_ref_principal = $1');
+    expect(g[2]!.valores).toEqual(['17']);
+    expect(g[3]!.valores).toEqual([USUARIO]);
+    expect(g[4]!.texto).toBe('UPDATE dspd_bm.fato_apontamento SET pessoa_ref = NULL WHERE pessoa_ref = $1');
+    expect(g[4]!.valores).toEqual(['17']);
     const todos = sqls(b);
     expect(todos).toContain('BEGIN');
     expect(todos).toContain('COMMIT');
@@ -91,14 +95,23 @@ describe('eliminarPessoa', () => {
     expect(todos.join('\n')).not.toMatch(/DELETE FROM \S*fato_apontamento|segundos|TRUNCATE/);
     expect(b.estado.liberados).toBeGreaterThan(0);
   });
+  it('123 (A3): informa só a contagem das outras contas do grupo, sem id, nome nem pessoa_ref, e a conta sem linha de pessoa dá zero', async () => {
+    const b = banco({ pessoaRef: '17', horas: 4, contas: 2 });
+    const r = await eliminarPessoa(deps(b), { usuarioId: USUARIO, confirmar: false });
+    expect(r).toEqual({ confirmado: false, jaSuprimida: false, linhaDePessoa: true, apontamentosDesvinculados: 4, contasEquivalentes: 2 });
+    expect(Object.keys(r).sort()).toEqual(['apontamentosDesvinculados', 'confirmado', 'contasEquivalentes', 'jaSuprimida', 'linhaDePessoa']);
+    expect(gravacoes(b)).toEqual([]);
+    const sem = banco({ pessoaRef: null, contas: 5 });
+    expect(await eliminarPessoa(deps(sem), { usuarioId: USUARIO, confirmar: true })).toMatchObject({ contasEquivalentes: 0 });
+  });
   it('sem --confirmar: só descreve o que seria feito, sem nenhuma gravação', async () => {
     const b = banco({ pessoaRef: '17', horas: 4 });
-    expect(await eliminarPessoa(deps(b), { usuarioId: USUARIO, confirmar: false })).toEqual({ confirmado: false, jaSuprimida: false, linhaDePessoa: true, apontamentosDesvinculados: 4 });
+    expect(await eliminarPessoa(deps(b), { usuarioId: USUARIO, confirmar: false })).toEqual({ confirmado: false, jaSuprimida: false, linhaDePessoa: true, apontamentosDesvinculados: 4, contasEquivalentes: 0 });
     expect(gravacoes(b)).toEqual([]);
   });
   it('pessoa sem linha em dim_responsavel (nunca coletada): só entra na lista de supressão; repetir o procedimento é inofensivo', async () => {
     const b = banco({ pessoaRef: null });
-    expect(await eliminarPessoa(deps(b), { usuarioId: USUARIO, confirmar: true })).toEqual({ confirmado: true, jaSuprimida: false, linhaDePessoa: false, apontamentosDesvinculados: 0 });
+    expect(await eliminarPessoa(deps(b), { usuarioId: USUARIO, confirmar: true })).toEqual({ confirmado: true, jaSuprimida: false, linhaDePessoa: false, apontamentosDesvinculados: 0, contasEquivalentes: 0 });
     expect(gravacoes(b).map((c) => c.texto.split(' ')[0])).toEqual(['INSERT']);
     expect(sqls(b).some((t) => t.includes('count(*)'))).toBe(false);
     const de = banco({ pessoaRef: null, jaNaLista: true });

@@ -57,6 +57,8 @@ export const COLUNAS_API_CAPACIDADE: Readonly<Record<string, readonly string[]>>
   'bm.dim_card': ['card_id', 'tipo', 'equipe', 'objetivo_estrategico', 'card_pai', 'finalidade_principal', 'esforco_declarado', 'titulo'],
   'bm.dim_responsavel': ['pessoa_ref', 'responsavel_nome'],
   'bm.ref_pessoa_setor': ['pessoa_ref', 'vigente_de', 'vigente_ate'],
+  // Pedido 123 (RHC-B1, E1.322; A5): contas da mesma pessoa (junção na leitura, ADR 0020 R12-2); `incluido_por_versao_id` fica de fora.
+  'bm.ref_pessoa_grupo': ['pessoa_ref', 'pessoa_ref_principal', 'vigente_de', 'vigente_ate'],
   'bm.ref_tipo_card': ['tipo_id', 'nome', 'categoria', 'vigente_ate'],
   'bm.ref_capacidade_categoria': ['regra_id', 'ordem', 'tipo_regra', 'valor', 'categoria', 'vigente_ate'],
   // frescor: o mínimo de `ctl_coleta`, como na aba Apontamento
@@ -89,6 +91,8 @@ export const TABELAS_FORA_DA_API: readonly string[] = [
   'dspd_bm.ctl_toque_leitura',
   // Pedido 113 (K-600 L2, M2.1): o setor da pessoa é dado pessoal (pseudônimo + centro de custo); sem o prefixo `ref_` valendo, o `dspd_api` a leria inteira. Só coletor, `dspd_ref` e o papel da aba.
   'dspd_bm.ref_pessoa_setor',
+  // Pedido 123 (RHC-B1, E1.322; A5): o vínculo exato entre contas da mesma pessoa; o prefixo `ref_` daria SELECT ao `dspd_api`. Só coletor (SELECT), `dspd_ref` (INSERT e UPDATE de vigente_ate) e o papel da aba (4 colunas).
+  'dspd_bm.ref_pessoa_grupo',
   // Pedido 119 (K-898 L4, data-model §13.2): regras de categoria de investimento da aba Capacidade; o `dspd_api` não as lê (só coletor, `dspd_ref` e o papel da aba).
   'dspd_bm.ref_capacidade_categoria',
 ];
