@@ -28,7 +28,7 @@ function Atencao({ filtros }: { filtros: FiltrosFluxo }) {
   if (fora2)
     itens.push({
       id: 't2',
-      texto: `Aderência ao SLE abaixo da meta em ${fora2} ${fora2 === 1 ? 'prioridade' : 'prioridades'}`,
+      texto: `Aderência ao prazo combinado (SLE) abaixo da meta em ${fora2} ${fora2 === 1 ? 'prioridade' : 'prioridades'}`,
       para: '#t2',
     })
   const fora4 = t4?.classes.filter((c) => c.statusMeta === 'fora').length ?? 0

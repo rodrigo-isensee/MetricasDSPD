@@ -45,7 +45,7 @@ export function textoAlerta(a: Alerta): string {
     case 'O10_BACKLOG_180':
       return `${fmtInteiro(a.valor)} itens do backlog com mais de 180 dias`
     case 'T2_ABAIXO_85':
-      return `Aderência ao SLE abaixo de 85% em ${kde(a.valor, a.de)} prioridades`
+      return `Aderência ao prazo combinado (SLE) abaixo de 85% em ${kde(a.valor, a.de)} prioridades`
     case 'T4_RAZAO_FORA':
       return `Razão chegada/vazão fora de 0,9 a 1,0 em ${kde(a.valor, a.de)} prioridades`
     case 'T9_ESCOPO':

@@ -165,7 +165,10 @@ test.describe('conteúdo do PDF (1280 px)', () => {
     expect(bm).toBeGreaterThanOrEqual(0)
     expect(ac).toBeGreaterThan(bm)
     expect(pdf.texto.indexOf('O3 · Tempo de ciclo')).toBeLessThan(ac)
-    expect(pdf.texto.indexOf('T2 · Aderência ao SLE')).toBeLessThan(ac)
+    const t2 = pdf.texto.indexOf('T2 · Aderência ao prazo combinado (SLE)')
+    expect(t2).toBeGreaterThanOrEqual(0)
+    expect(t2).toBeGreaterThan(bm)
+    expect(t2).toBeLessThan(ac)
     expect(pdf.texto.indexOf('S1 · ')).toBeGreaterThan(ac)
   })
 
