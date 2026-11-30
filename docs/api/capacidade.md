@@ -4,6 +4,39 @@ Pedido 119, lotes L8 e L8v (K-904). Contrato zod em `packages/contratos/src/capa
 
 Exceção 2 do CLAUDE.md: só nesta aba o painel mostra o nome das pessoas e a visão por pessoa. Só para ver: sem ranking, meta por pessoa, semáforo, comparação entre pessoas ou equipes, nem controle de ponto.
 
+## Rota: `GET /api/v1/tatico/capacidade`
+
+Só leitura, sem autenticação até o login pelo AD (como a aba Apontamento). Só existe com `PG_CAPACIDADE_URL` (papel `dspd_api_capacidade`, ADR 0020 R12-2); sem ela a rota responde 404 como qualquer rota inexistente. Pedido 119, L9 (volta E1.151).
+
+| Parâmetro | Obrigatório | Regra                                                                                                                                                                    |
+| --------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `equipe`  | não         | slug do time (o do fluxo). Ausente ou `todas` = total do departamento (G3), sem filtro de equipe. No máximo uma: lista (`a,b`) ou repetição do parâmetro dá 400 (K-944). |
+| `de`      | sim         | AAAA-MM-DD; não pode estar no futuro.                                                                                                                                    |
+| `ate`     | sim         | AAAA-MM-DD, não antes de `de`; período de até **366 dias** (inclusive nas duas pontas). Depois de hoje, o período termina hoje.                                          |
+| `mes`     | não         | AAAA-MM do Placar e do investimento; sem ele, o mês de `ate`. Mês no futuro dá 400.                                                                                      |
+
+Chave desconhecida (por exemplo `pessoa`, ordenação ou subgrupo) dá 400. Slug que não corresponde a nenhum time dá 200 com o recorte vazio (nunca "todas as equipes"). O `recorte` da resposta é `{ equipe: 'todas' }` ou `{ equipe, rotulo }`; o bloco `acelerato` ignora o filtro e sai com `escopo: 'departamento'`.
+
+Respostas (todas com `Cache-Control: no-store`, nenhuma com cabeçalho `Access-Control-*`):
+
+- `200`: `RespostaCapacidade` (contrato acima).
+- `400`: `{ error: { code: 'VALIDATION_ERROR', message, details } }`; `details` traz só `path` e código (ou `caminho` e mensagem fixa), **nunca o valor recebido**.
+- `421`: sem corpo, para `Host` ou `Origin` fora da lista fechada (`APONTAMENTO_HOSTS`, `APONTAMENTO_REDE_LOCAL`), com o interruptor de nome ligado ou desligado.
+- `503`: `REFERENCIA_AUSENTE`, quando o MTTR do Acelerato não se calcula (sem alvos de prioridade ou sem a escala projetada); a aba não inventa o bloco.
+- `500`: `INTERNAL_ERROR` genérico; só a classe do erro e o SQLSTATE vão ao log.
+
+Nome da pessoa (R12-3): o mesmo `APONTAMENTO_NOMES` e a mesma conferência da rede interna (R8-2) da aba Apontamento. Ligado e cliente na rede interna: nome real de `dim_responsavel`, em ordem alfabética; senão `nomesReais: false`, a consulta nem seleciona o nome e a ordem é a de `pessoa_ref`, com "Pessoa n" pela posição nessa ordem (R12-4, A1). `pessoas[]` e o arquivo da lista por pessoa (G9) nunca levam custo. Nenhum log leva consulta, corpo, nome ou chave de pessoa: o registro da requisição é só `MÉTODO /caminho`.
+
+Quem entra em `pessoas[]` (decisão H do dono, 2026-11-29 07:40): pessoa da lista do RH (`ref_pessoa_setor`) com vigência que toca o período e ligada à equipe, **mesmo sem hora apontada** (aparece com zero e cobertura 0%). Sem equipe (`todas`), é toda a lista do RH com vigência no período. **Pergunta aberta ao dono:** o que liga uma pessoa a uma equipe específica? A lista do RH só tem centro de custo. Regra provisória no código (`lerPessoasDaLista`): a pessoa da lista que apontou hora ativa em card da equipe em qualquer data até o fim do período. Pessoa eliminada a pedido (sem `pessoa_ref`) nunca aparece; as horas dela ficam só no investimento.
+
+Como a rota preenche (tudo pela biblioteca T2.5, sem conta na rota):
+
+- Categoria de cada hora: pelo card onde a hora foi apontada (a subtarefa segue o card dela; P5), pela primeira regra de `ref_capacidade_categoria` que casa (L4); sem regra, `nao-classificado`.
+- Placar por categoria, só BusinessMap: `entregas`, `prazos-cumpridos`, `ciclo-mediana` (`dias`, P50 da janela móvel de 12 semanas, aviso abaixo de 20 itens; G6 e G6b, sem P85) e `estoque-divida`, todos de `indicadoresParaPlacar` (L6 como entrada do L5); `base` é a média nos meses da base do esforço.
+- Capacidade: `calcularCapacidadeTatico` (L2 com a cobertura do K-920): teto de 8 h 48 (31.680 s) por dia útil, `trabalhadas`, `apontadasForaDaVigencia` e os percentuais por pessoa (F = B) com a amostra em dias úteis (G10).
+- Sem os opcionais (`base`, `serie`, `grupos`, `cruzamentos`, `custo`, `governanca`; L9b e GV-B). `acelerato.indicadores` sai vazio até o L7b definir o valor, a base e a situação de cada indicador do Acelerato (regra de negócio ainda sem decisão do dono); `acelerato.escopo` é sempre `departamento`.
+- Dependência de ordem de merge: usa a cobertura do K-920, que já está na `develop`; nada a esperar nessa ordem de merge.
+
 ## Forma da resposta
 
 | Campo            | Obrigatório | O que traz                                                                                                                                                                                                                                    |

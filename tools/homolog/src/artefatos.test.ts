@@ -167,13 +167,19 @@ describe('segredos do init do Postgres (B-1: nenhuma senha padrão em homologaç
     expect(init).not.toMatch(/\$\{[A-Z_]+:-/)
     expect(init).not.toMatch(/_dev/)
   })
-  it('só usa senhas que são segredos obrigatórios da homologação', () => {
+  // Exceção nominal (decisão do dono, pedido 119 E1.255, A3): o papel dspd_api_capacidade usa senha FIXA e não secreta de homologação, literal no compose.
+  const SENHA_FIXA = 'DSPD_PWD_CAPACIDADE'
+  const exigidas = usadas.filter((c) => c !== SENHA_FIXA)
+  it('só usa senhas que são segredos obrigatórios da homologação (salvo a senha fixa da capacidade)', () => {
     expect(usadas.length).toBeGreaterThanOrEqual(7)
-    for (const chave of usadas) expect(SEGREDOS_OBRIGATORIOS as readonly string[]).toContain(chave)
+    for (const chave of exigidas)
+      expect(SEGREDOS_OBRIGATORIOS as readonly string[]).toContain(chave)
+    expect(SEGREDOS_OBRIGATORIOS as readonly string[]).not.toContain(SENHA_FIXA)
   })
-  it('as repassa ao Postgres do compose de homologação, obrigatórias', () => {
+  it('as repassa ao Postgres do compose de homologação, obrigatórias (a da capacidade, fixa)', () => {
     const texto = ler(ARQUIVO_COMPOSE)
-    for (const chave of usadas) expect(texto).toContain(`${chave}: \${${chave}:?`)
+    for (const chave of exigidas) expect(texto).toContain(`${chave}: \${${chave}:?`)
+    expect(texto).toContain(`${SENHA_FIXA}: capacidade_homolog`)
   })
   it('o laço de segredos da CI de homologação gera todas elas', () => {
     const laco = ler('.github/workflows/homolog.yml').match(/for chave in ([^;]+); do/)?.[1] ?? ''
@@ -204,5 +210,19 @@ describe('segredos do init do Postgres (B-1: nenhuma senha padrão em homologaç
   })
   it('o reparar-papeis.sh exige a senha do papel dspd_pesquisa', () => {
     expect(ler('docker/postgres/reparar-papeis.sh')).toContain('${DSPD_PWD_PESQUISA:?')
+  })
+  it('E1.267: o ALTER ROLE da senha da capacidade só roda em homologação, e o deploy roda o passo antes da migração', () => {
+    const script = ler('docker/postgres/reparar-papeis.sh')
+    expect(script).toMatch(
+      /if \[ "\$\{DSPD_AMBIENTE:-\}" = "homologacao" \]; then[\s\S]*ALTER ROLE dspd_api_capacidade LOGIN PASSWORD %L[\s\S]*\nfi/,
+    )
+    const compose = ler(ARQUIVO_COMPOSE)
+    const papeis = compose.match(/\n {2}papeis:[\s\S]*?\n {2}migrate:/)?.[0] ?? ''
+    expect(papeis).toContain('DSPD_AMBIENTE: homologacao')
+    expect(papeis).toContain('DSPD_PWD_CAPACIDADE: capacidade_homolog')
+    expect(papeis).toContain('reparar-papeis.sh')
+    expect(compose).toContain('papeis: { condition: service_completed_successfully }')
+    for (const outro of ['docker-compose.yml', 'docker-compose.prod.yml'])
+      expect(ler(outro)).not.toContain('DSPD_AMBIENTE')
   })
 })

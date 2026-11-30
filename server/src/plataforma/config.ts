@@ -63,6 +63,9 @@ const esquemaApi = z.object({
   // NÃO usa `vazioIndefinido`: valor vazio ou diferente de 0 e 1 recusa a partida (CA-AP-4); ausente = desligado.
   PG_APONTAMENTO_URL: vazioIndefinido(urlPg.optional()),
   APONTAMENTO_NOMES: z.enum(['0', '1']).default('0'),
+  // Aba Capacidade do Tático (pedido 119, ADR 0020 revisão 12, R12-2 e R12-3): a rota só existe com a URL do papel `dspd_api_capacidade`. O nome da pessoa segue o MESMO
+  // `APONTAMENTO_NOMES` e as mesmas listas de `Host` e de rede interna da aba Apontamento (R12-3: não entra variável nova de nome nem de rede).
+  PG_CAPACIDADE_URL: vazioIndefinido(urlPg.optional()),
   // Tela Regularidade do apontamento (pedido 113, ADR 0020 R10-8): lida só na partida, no molde do `APONTAMENTO_NOMES` (valor vazio ou fora de 0 e 1 recusa a
   // partida; ausente = desligado). Desligada, `GET /api/apontamento/regularidade` responde 404 sem corpo. Produção: '0' literal até o dono decidir ligar.
   REGULARIDADE_APONTAMENTO: z.enum(['0', '1']).default('0'),

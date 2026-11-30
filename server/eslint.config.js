@@ -2,8 +2,9 @@ import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
 import { builtinRules } from 'eslint/use-at-your-own-risk';
 
-const MODULOS = ['businessmap', 'acelerato', 'referencia', 'metricas', 'operacao', 'preferencias', 'apontamento'];
+const MODULOS = ['businessmap', 'acelerato', 'referencia', 'metricas', 'operacao', 'preferencias', 'apontamento', 'capacidade'];
 const MSG_POOL_APONTAMENTO = 'O pool do papel dspd_api_apontamento é aberto e usado só em modulos/apontamento (ADR 0020 revisão 4, R4-5); fora dele só a entrada api e o app o conhecem.';
+const MSG_POOL_CAPACIDADE = 'O pool do papel dspd_api_capacidade é aberto e usado só em modulos/capacidade (ADR 0020 revisão 12, R12-2 e R12-10); fora dele só a entrada api, o app e o openapi o conhecem, e o módulo acelerato nunca o recebe (A3).';
 const SQL = [
   [/SELECT\s+\*/i, 'SELECT * é proibido: liste as colunas (GRANT por coluna, ADR 0014).'],
   [/ON\s+CONFLICT(?!\s+ON\s+CONSTRAINT)/i, 'ON CONFLICT só com alvo explícito: ON CONFLICT ON CONSTRAINT <uq_nome> DO NOTHING.'],
@@ -100,10 +101,17 @@ const CODIGO_EM_STRING = [
   // com new, embrulhado em tipo, com vírgula, guardado em variável, .call, .bind, Reflect.apply. (e as Error).constructor.name segue livre.
   "MemberExpression:matches([property.name='constructor'], [property.value='constructor'], [property.quasis.0.value.cooked='constructor']):not(MemberExpression:matches([property.name='name'][computed=false], [property.value='name']) > MemberExpression.object)",
 ].map((selector) => ({ selector, message: MSG_TEXTO }));
+// Pedido 119, L9 (ADR 0020 R12-2, R12-3 e R12-10, A3): so `capacidade/montagem.ts` junta o calculo dos dois lados (BusinessMap e Acelerato), e so para montar o DTO. Outro arquivo de
+// `capacidade/` que importe, no mesmo arquivo, qualquer coisa de businessmap e de acelerato (pacote, subcaminho ou modulo; import, export-from ou import()) falha. O seletor olha o
+// texto do especificador; chave calculada ja cai na regra import-calculado.
+const MSG_MONTAGEM = 'So modulos/capacidade/montagem.ts junta o calculo do BusinessMap e o do Acelerato (ADR 0020 R12-3, A3): este arquivo importa os dois lados.';
+const FONTE = (nome) => `:matches(ImportDeclaration, ExportAllDeclaration, ExportNamedDeclaration, ImportExpression)[source.value=/${nome}/]`;
+const DOIS_LADOS = [{ selector: `Program:has(${FONTE('businessmap')}):has(${FONTE('acelerato')})`, message: MSG_MONTAGEM }];
 const NO_RESTRICTED_SYNTAX = builtinRules.get('no-restricted-syntax');
-const FRONTEIRA = { rules: { coletor: NO_RESTRICTED_SYNTAX, 'import-calculado': NO_RESTRICTED_SYNTAX, 'codigo-em-string': NO_RESTRICTED_SYNTAX } };
+const FRONTEIRA = { rules: { coletor: NO_RESTRICTED_SYNTAX, 'import-calculado': NO_RESTRICTED_SYNTAX, 'codigo-em-string': NO_RESTRICTED_SYNTAX, montagem: NO_RESTRICTED_SYNTAX } };
 const CODIGO = ['**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}'];
 const IMPORTA_O_MODULO_DA_ABA = 'modulos/apontamento(/|$)';
+const IMPORTA_O_MODULO_CAPACIDADE = 'modulos/capacidade(/|$)';
 const MONTAM_A_API = ['src/app.ts', 'src/entradas/api.ts', 'src/entradas/openapi.ts'];
 
 export default tseslint.config(
@@ -122,6 +130,7 @@ export default tseslint.config(
           { regex: `(modulos/|^\\.\\./)(${MODULOS.filter((x) => x !== m).join('|')})/(?!index\\.js$)`, message: MSG_INDEX },
           ...(m !== 'businessmap' ? [{ group: ['@metricas-dspd/metricas/coletor', '**/metricas/src/coletor', '**/metricas/src/coletor/*'], message: 'A biblioteca do coletor (identidade e comentário em memória) só entra em modulos/businessmap (ADR 0020, item 3).' }] : []),
           ...(m !== 'apontamento' ? [{ group: ['**/modulos/apontamento', '**/modulos/apontamento/*', '../apontamento', '../apontamento/*'], message: MSG_POOL_APONTAMENTO }] : []),
+          ...(m !== 'capacidade' ? [{ group: ['**/modulos/capacidade', '**/modulos/capacidade/*', '../capacidade', '../capacidade/*'], message: MSG_POOL_CAPACIDADE }] : []),
           ...(m === 'businessmap' ? [{ group: ['**/acelerato', '**/acelerato/*'], message: 'businessmap e acelerato nunca se misturam.' }] : []),
           ...(m === 'acelerato' ? [{ group: ['**/businessmap', '**/businessmap/*'], message: 'businessmap e acelerato nunca se misturam.' }] : []),
           { group: ['@metricas-dspd/mock', '@metricas-dspd/mock/*'], message: 'Só o seed, as extensões mock e os testes de paridade importam o mock.' },
@@ -137,11 +146,13 @@ export default tseslint.config(
   { files: CODIGO, rules: { 'no-eval': 'error', 'no-new-func': 'error' } },
   { files: CODIGO, ignores: ['src/modulos/businessmap/**', 'tests/**'], plugins: { fronteira: FRONTEIRA }, rules: { 'fronteira/coletor': ['error', ...COLETOR, ...PERCENT] } },
   { files: CODIGO, plugins: { fronteira: FRONTEIRA }, rules: { 'fronteira/import-calculado': ['error', ...IMPORT_CALCULADO, ...CHAVE_CALCULADA], 'fronteira/codigo-em-string': ['error', ...CODIGO_EM_STRING] } },
+  // A3 (R12-10): fora do arquivo de montagem, `capacidade/` nao junta os dois lados. Os testes `tests/capacidade-devops.test.ts` provam a recusa e o que passa.
+  { files: ['src/modulos/capacidade/**/*.ts'], ignores: ['src/modulos/capacidade/montagem.ts'], plugins: { fronteira: FRONTEIRA }, rules: { 'fronteira/montagem': ['error', ...DOIS_LADOS] } },
   // Exceção nominal: o checksum das migrações importa cada arquivo da pasta pelo nome lido do disco (só o import() calculado).
   { files: ['src/plataforma/db/checksums-cli.ts'], plugins: { fronteira: FRONTEIRA }, rules: { 'fronteira/import-calculado': ['error', ...REQUIRE_CALCULADO_REGRAS, ...CHAVE_CALCULADA] } },
   // Fora dos módulos: todo src/** (pasta nova entra sem lista; o teste fronteira-eslint.test.ts quebra se uma escapar): nada de arquivo interno de módulo, e o módulo da aba só entra em app, entrada api e openapi.
   { files: ['src/**/*.ts'], ignores: ['src/modulos/**', 'src/plataforma/db/seed.ts', 'src/plataforma/db/seed-cli.ts', 'src/plataforma/db/limpar-seed.ts', 'src/plataforma/db/extensoes-mock.ts', 'src/plataforma/db/pesquisa-mock.ts', ...MONTAM_A_API], rules: {
-    'no-restricted-imports': ['error', { paths: [PATH_RAIZ], patterns: [...FORA_DOS_MODULOS, { regex: IMPORTA_O_MODULO_DA_ABA, message: MSG_POOL_APONTAMENTO }] }],
+    'no-restricted-imports': ['error', { paths: [PATH_RAIZ], patterns: [...FORA_DOS_MODULOS, { regex: IMPORTA_O_MODULO_DA_ABA, message: MSG_POOL_APONTAMENTO }, { regex: IMPORTA_O_MODULO_CAPACIDADE, message: MSG_POOL_CAPACIDADE }] }],
   } },
   { files: MONTAM_A_API, rules: { 'no-restricted-imports': ['error', { paths: [PATH_RAIZ], patterns: FORA_DOS_MODULOS }] } },
   // Seed e extensões mock ficam fora das regras de padrão acima, mas a raiz da biblioteca de métricas também lhes é vedada (ADR 0013 §9).

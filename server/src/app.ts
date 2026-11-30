@@ -4,6 +4,7 @@ import {
   jsonSchemaTransform, jsonSchemaTransformObject, serializerCompiler, validatorCompiler,
 } from 'fastify-type-provider-zod';
 import { rotasApontamento, type RedeDaAba } from './modulos/apontamento/index.js';
+import { rotasCapacidade } from './modulos/capacidade/index.js';
 import { rotasWebhook } from './modulos/businessmap/index.js';
 import { ServicoMetricas, criarFontePesquisaReal, filtrosPadraoDe, rotasMetricas, type FontePesquisa } from './modulos/metricas/index.js';
 import type { ExtensoesMetricas } from './modulos/metricas/index.js';
@@ -30,6 +31,11 @@ export type DepsApp = {
    * `GET /api/apontamento` não existe. `redeLocal` = `APONTAMENTO_REDE_LOCAL`, aceito no `Host` e no `Origin` além do loopback.
    */
   apontamento?: { pool: Consultavel; nomesReais: boolean; regularidade?: boolean; redeLocal?: string; hosts?: readonly string[]; rede?: RedeDaAba };
+  /**
+   * Aba Capacidade do Tático (pedido 119, ADR 0020 revisão 12): pool do papel `dspd_api_capacidade` e o interruptor `APONTAMENTO_NOMES` (R12-3: o mesmo da aba Apontamento, com as mesmas
+   * listas de `Host` e de rede). Sem isto a rota `GET /api/v1/tatico/capacidade` não existe.
+   */
+  capacidade?: { pool: Consultavel; nomesReais: boolean; redeLocal?: string; hosts?: readonly string[]; rede?: RedeDaAba };
   /**
    * Escrita da marcação de exibição (pedidos 117 e 122, B3b-2; ADR 0040): pool da conexão da API (`dspd_api`, INSERT só de `conteudo` e `revisao_base`), sem papel nem
    * código de edição novos (decisão do dono de 10:26). Sem isto `PUT /api/v1/exibicao` não existe (404).
@@ -133,6 +139,7 @@ export async function buildApp(deps: DepsApp): Promise<FastifyInstance> {
     await rotasMetricas(i, { servico, agora: deps.agora });
   }, { prefix: '/api/v1' });
   if (deps.apontamento) await rotasApontamento(app, { db: deps.apontamento.pool, S: deps.S, agora: deps.agora, nomesReais: deps.apontamento.nomesReais, regularidade: deps.apontamento.regularidade ?? false, redeLocal: deps.apontamento.redeLocal, hosts: deps.apontamento.hosts, rede: deps.apontamento.rede });
+  if (deps.capacidade) await rotasCapacidade(app, { db: deps.capacidade.pool, S: deps.S, agora: deps.agora, nomesReais: deps.capacidade.nomesReais, contextos: (agora) => servico.contextosDaCapacidade(agora), redeLocal: deps.capacidade.redeLocal, hosts: deps.capacidade.hosts, rede: deps.capacidade.rede });
   if (deps.webhook) await rotasWebhook(app, { pool: deps.webhook.pool, segredo: deps.webhook.segredo, agora: deps.agora, S: deps.S });
   return app;
 }

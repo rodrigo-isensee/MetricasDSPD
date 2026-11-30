@@ -15,10 +15,11 @@ const COMANDO = 'pnpm run db:sql';
 const CAB = `-- GERADO por \`${COMANDO}\` a partir de server/migrations. Não edite à mão: mude a migração e gere de novo.\n-- Sem segredo neste arquivo.\n`;
 const PREPARO = '0000_preparo.sql';
 const GRANTS = '9000_grants.sql';
-// Cinco papéis de login (senha lida por \getenv, nunca por -v) e três sem uso em produção (NOLOGIN, sem senha, sem CONNECT).
+// Seis papéis de login (senha lida por \getenv, nunca por -v) e três sem uso em produção (NOLOGIN, sem senha, sem CONNECT).
 const PAPEL_SENHA = [
   ['dspd_migrador', 'pwd_migrador', 'PWD_MIGRADOR'], ['dspd_coletor', 'pwd_coletor', 'PWD_COLETOR'], ['dspd_api', 'pwd_api', 'PWD_API'],
   ['dspd_ref', 'pwd_ref', 'PWD_REF'], ['dspd_api_apontamento', 'pwd_apontamento', 'PWD_APONTAMENTO'],
+  ['dspd_api_capacidade', 'pwd_capacidade', 'PWD_CAPACIDADE'],
 ];
 const PAPEL_SEM_LOGIN = ['dspd_webhook', 'dspd_automacao', 'dspd_pesquisa'];
 const fim = (s) => (s.trimEnd().endsWith(';') ? s.trimEnd() : `${s.trimEnd()};`);
@@ -95,7 +96,7 @@ COMMIT;
   const c = new pg.Client({ connectionString: url });
   await c.connect();
   try {
-    const stmts = gerarGrants(S, await lerCatalogo(c, S));
+    const stmts = gerarGrants(S, await lerCatalogo(c, S), { papelCapacidade: true });
     escrever(GRANTS, bloco(`${GRANTS} (rode depois de TODAS as migrações; gere de novo a cada migração nova)`, stmts));
   } finally {
     await c.end();

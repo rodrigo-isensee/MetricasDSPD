@@ -13,7 +13,8 @@ describe('00_papeis_e_banco.sql: senhas fora do log do servidor', () => {
   const primeiroUso = primeira(/:'?pwd_/);
   it('usa as senhas (conferência e CREATE ROLE)', () => {
     expect(primeiroUso).toBeGreaterThan(-1);
-    expect(SQL.match(/CREATE ROLE dspd_\w+ LOGIN PASSWORD :'pwd_\w+'/g)).toHaveLength(5);
+    // 6 papéis com login: migrador, coletor, api, ref, apontamento e capacidade (L9, E1.267); os de NOLOGIN não levam senha.
+    expect(SQL.match(/CREATE ROLE dspd_\w+ LOGIN PASSWORD :'pwd_\w+'/g)).toHaveLength(6);
   });
   it.each([
     [/^SET log_statement = 'none';/, 'log_statement'],

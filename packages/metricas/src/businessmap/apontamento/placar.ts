@@ -14,7 +14,7 @@ import { amostraPequena } from '../../core/estatistica'
 import { NAO_CLASSIFICADO, type ResultadoInvestimento } from './investimento'
 
 export type DirecaoIndicador = 'maior-melhor' | 'menor-melhor' | 'contexto'
-export type UnidadeIndicador = 'pct' | 'numero'
+export type UnidadeIndicador = 'pct' | 'numero' | 'reais' | 'dias' | 'horas'
 export type SituacaoIndicador = 'melhor' | 'estavel' | 'pior' | 'contexto' | 'sem-base'
 
 export interface IndicadorEntrada {

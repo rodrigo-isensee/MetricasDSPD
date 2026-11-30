@@ -4,13 +4,13 @@ import {
 import {
   acelerato, businessmap, calcularMetrica, CALENDARIO_PADRAO, criarCalendario, dataIso, isoLocal, pesquisa, type Calendario, type ContextosMetricas, type ExtensoesMetricas,
 } from '@metricas-dspd/metricas';
-import { EXTENSAO_AC_VAZIA, type BaseAC, type ExtensaoAC } from '@metricas-dspd/metricas/acelerato';
-import { EXTENSAO_BM_VAZIA, EXTENSAO_TAMBEM_BM_VAZIA, entradasSazonaisDeCards, type ExtensaoBM, type ExtensaoTambemBM } from '@metricas-dspd/metricas/businessmap';
+import { EXTENSAO_AC_VAZIA, type BaseAC, type ContextoAC, type ExtensaoAC } from '@metricas-dspd/metricas/acelerato';
+import { EXTENSAO_BM_VAZIA, EXTENSAO_TAMBEM_BM_VAZIA, entradasSazonaisDeCards, type ContextoBM, type ExtensaoBM, type ExtensaoTambemBM } from '@metricas-dspd/metricas/businessmap';
 import { AppError } from '../../plataforma/erros.js';
 import type { Esquemas } from '../../plataforma/db/esquemas.js';
 import type { Consultavel } from '../../plataforma/db/pool.js';
 import { resolverTipoDasTransicoes } from '../businessmap/index.js';
-import { lerVersoes, marcaDagua } from '../operacao/index.js';
+import { estadoColeta, lerVersoes, marcaDagua } from '../operacao/index.js';
 import { dataCivil, lerCalendarioVigente, lerEquipesBM, lerSetoresAC, lerSetoresBM, lerTurnosVigentes, lerSistemasBM, lerTimesAtivos, lerVersaoCriterioVigente } from '../referencia/index.js';
 import {
   comCorteDaSerieO1, comNotaExcecaoSlaSemFonte, comNotaS12SemFonte, semExcecaoSlaS12, comNotaS1PrimeiroAtendimento, comNotaS5SemRisco, comNotaAjusteNaoIgualVazio, semParteDeAjusteDePrioridade, semParteDeBloqueio,
@@ -104,6 +104,15 @@ const COMPLEMENTARES = new Set<MetricaId>(CATALOGO_CARTOES.filter((c) => c.grupo
 
 /** Métricas do pedido 011 que leem a extensão separada `ExtensaoTambemBM` (T11 da fase 1; O22, O26, T13, E6, E8 e T14 da fase 2). */
 const COM_EXTENSAO_TAMBEM = new Set<MetricaId>(['T11', 'O22', 'O26', 'T13', 'E6', 'E8', 'T14']);
+
+/**
+ * Pedido 119 (L9, ADR 0020 R12-3): o que a aba Capacidade lê do pool do `dspd_api` e das cargas em memória do serviço: o contexto do BusinessMap (indicadores por categoria, L6), o do
+ * Acelerato (incidentes, MTTR e reincidência, L7), a extensão real do S8 e o frescor do Acelerato. Nenhum campo de pessoa passa por aqui (o `dspd_api` não lê coluna de pessoa).
+ */
+export type ContextosDaCapacidade = {
+  bm: ContextoBM; ac: ContextoAC; extensaoAC: ExtensaoAC | undefined;
+  frescorAC: { selo: 'atual' | 'atrasado' | 'falha' | 'sem-coleta'; ultimaColetaOk: string | null };
+};
 
 export type DepsServico = {
   db: Consultavel; S?: Esquemas; maxResultados?: number;
@@ -354,6 +363,27 @@ export class ServicoMetricas {
     const itens = (id === 'O10' ? businessmap.listarCardsO10(ctx, filtros) : businessmap.listarCardsO12(ctx, filtros))
       .map(({ quadroId, ...resto }) => ({ ...resto, link: linkDoCard(this.deps.urlCard, quadroId, resto.cardId) }));
     return { semDadoReal: false, itens, dataReferencia, versaoCriterio, chave: `lista|${chave}` };
+  }
+
+  /**
+   * Pedido 119 (L9, R12-3): contextos do BusinessMap e do Acelerato para a aba Capacidade, os mesmos que as métricas usam (mesma carga em memória, mesma marca d'água), cortados na
+   * última coleta de cada fonte. A aba pede os dois por requisição; o cálculo é da biblioteca (T2.5) e a montagem é do módulo `capacidade`, que nunca recebe um pool daqui.
+   */
+  async contextosDaCapacidade(agoraDate: Date): Promise<ContextosDaCapacidade> {
+    const agora = agoraDate.getTime();
+    const bm = await this.carga('businessmap', agora);
+    const ac = await this.carga('acelerato', agora);
+    const corteDe = (c: Carga<unknown>): string => isoLocal((c.finalizadoEm ?? agoraDate).getTime());
+    // Mesmos portões da S1 (ver `calcular`): sem alvos de prioridade ou sem a escala P1 a P5 projetada, o MTTR não se calcula (a biblioteca não presume); a aba responde 503 e não inventa o bloco.
+    if (ac.base.config.alvos.length === 0) throw new AppError('REFERENCIA_AUSENTE', 'Referência não carregada: alvos de prioridade (ref_alvo_prioridade).', 503);
+    if (this.deps.modoMock !== true && ac.base.chamados.some((c) => c.prioridade !== undefined && c.escala_p === undefined)) throw new AppError('REFERENCIA_AUSENTE', 'Referência não projetada: escala de prioridade dos chamados.', 503);
+    const estado = await estadoColeta(this.deps.db, 'acelerato', agoraDate, this.deps.S);
+    return {
+      bm: this.contextoBM(bm, corteDe(bm)),
+      ac: acelerato.criarContextoAC(ac.base, corteDe(ac), ac.cal),
+      extensaoAC: EXTRAS_AC.get(ac.base)?.extensao,
+      frescorAC: { selo: estado.selo, ultimaColetaOk: estado.ultimaOk?.fim ?? null },
+    };
   }
 
   async calcular(id: MetricaId, filtros: FiltrosMetrica, op: OpcoesCalculo, agoraDate: Date): Promise<Calculo> {

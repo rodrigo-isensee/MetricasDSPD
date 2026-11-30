@@ -1,11 +1,13 @@
 {
   "pessoaNominal": {
     "/api/apontamento": ["rotulo"],
-    "/api/apontamento/regularidade": ["rotulo"]
+    "/api/apontamento/regularidade": ["rotulo"],
+    "/api/v1/tatico/capacidade": ["nome"]
   },
   "pessoaOpaca": {
     "/api/apontamento": ["pessoa", "pessoaRef", "pessoas", "pessoasAtivas", "porPessoa"],
-    "/api/apontamento/regularidade": ["pessoaRef", "pessoas"]
+    "/api/apontamento/regularidade": ["pessoaRef", "pessoas"],
+    "/api/v1/tatico/capacidade": ["nome", "pessoas"]
   },
   "termoNaoPessoa": {
     "/api/apontamento": ["nomesReais"],
@@ -15,7 +17,8 @@
     "/api/v1/metricas/O12": ["Solicitante"],
     "/api/v1/metricas/O14": ["nome"],
     "/api/v1/metricas/T5": ["nome"],
-    "/api/v1/metricas/T8": ["nome"]
+    "/api/v1/metricas/T8": ["nome"],
+    "/api/v1/tatico/capacidade": ["nomesReais"]
   },
   "revisados": {
     "#/components/schemas/SemDadoReal": ["estado", "metrica", "motivo"],
@@ -3796,6 +3799,7 @@
       "ultimaColeta",
       "versaoCriterio"
     ],
+    "/api/v1/tatico/capacidade": ["acelerato","acordos","alvoHoras","amostraPequena","apontadas","apontadasForaDaVigencia","apontadasParaCobertura","apontamentos","ate","atual","ausencia","aviso","base","baseAmostraPequena","baseIncompleta","basePct","bloco","businessmap","campoDisponivel","capacidade","categoria","categoriaPropria","categorias","ciclo","cobertura","coberturaPct","coberturaPp","code","colunaUnidesk","complemento","criterios","cruzamentos","custo","data","de","descricao","details","diasNominais","disponibilidadePct","disponibilidadePp","disponivel","emAndamento","entregas","equipe","error","escopo","estado","estatistica","estoqueDividaTecnica","exibirEm","extras","fim","frase","frescor","governanca","grupos","id","incidentesDoMes","indicador","indicadores","indicadoresAcelerato","indisponibilidadePct","indisponibilidadePp","inicio","investimento","itens","janela","janelaPercentis","jornadaSegundos","k","leitura","linhaPlacar","linhas","media","mes","mesesBase","mesesDaBase","message","metaMaxPct","minimo","movimento","mttr","n","noPrazo","nomesReais","nominal","obrigacaoLegal","origem","p50","p85","p95","parcial","participacao","pct","pctAmostraPequena","periodo","placar","prazos","prioridade","prioridades","projetoPpm","quantidade","razaoMediana","razaoP85","recorte","regulatorioNoPrazo","reincidencia","restauracao","rotulo","segundos","selo","semDado","semProjetoSegundos","semResposta","serie","situacao","status","statusMeta","statusMetaAmostraPequena","tetoApontadasPorDiaSegundos","totais","total","trabalhadas","ultimaColetaOk","unidade","valor","valorHoraReais","variacao","variacaoPp","vencidos","versaoContrato","vigenteDesde"],
     "/health": ["code", "details", "error", "message", "status"],
     "/health/live": ["code", "details", "error", "message", "status"],
     "/health/ready": ["code", "details", "error", "message", "status"],

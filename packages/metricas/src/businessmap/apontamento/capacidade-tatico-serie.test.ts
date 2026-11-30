@@ -23,6 +23,7 @@ const totais = (dias: number, apontadasDias: number, extras = 0): TotaisCapacida
     extras,
     ausencia,
     disponivel,
+    trabalhadas: disponivel + extras,
     disponibilidadePct: nominal === 0 ? null : (disponivel / nominal) * 100,
     indisponibilidadePct: nominal === 0 ? null : (ausencia / nominal) * 100,
     coberturaPct: nominal === 0 ? null : (Math.min(apontadas, nominal) / nominal) * 100,

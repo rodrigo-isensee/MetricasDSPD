@@ -19,6 +19,8 @@ services:
       DSPD_PWD_AUTOMACAO: ${DSPD_PWD_AUTOMACAO:?defina no .env.homolog}
       DSPD_PWD_PESQUISA: ${DSPD_PWD_PESQUISA:?defina no .env.homolog}
       DSPD_PWD_APONTAMENTO: ${DSPD_PWD_APONTAMENTO:?defina no .env.homolog}
+      # Senha FIXA e não secreta de homologação (decisão do time, Jarvis, 2026-11-29, que cumpre a decisão do dono das 10:27 de não criar senha; A3 da segurança): ambiente local só em 127.0.0.1, dado fictício; nunca no .env real nem em produção.
+      DSPD_PWD_CAPACIDADE: capacidade_homolog
     ports: ["127.0.0.1:${HOMOLOG_PG_PORT:-15432}:5432"]
     volumes:
       - dspd-homolog-pg-data:/var/lib/postgresql/data
@@ -31,6 +33,26 @@ services:
       start_period: 5s
     restart: "no"
 
+  # Passo de papéis do deploy (pedido 119, L9, E1.267): idempotente; cria o que faltar e acerta a senha FIXA e não secreta do papel dspd_api_capacidade num banco que já existe
+  # (o init só roda em volume vazio). DSPD_AMBIENTE=homologacao liga o ALTER ROLE no script; essa variável só existe neste arquivo. Roda antes da migração, sem ninguém rodar nada à mão.
+  papeis:
+    image: postgres:17
+    mem_limit: 64m
+    command: ["bash", "/repara/reparar-papeis.sh", "metricas"]
+    environment:
+      PGHOST: postgres
+      PGPASSWORD: ${HOMOLOG_PG_SUPERUSER_PWD:?defina no .env.homolog}
+      POSTGRES_USER: postgres
+      DSPD_AMBIENTE: homologacao
+      DSPD_PWD_PESQUISA: ${DSPD_PWD_PESQUISA:?defina no .env.homolog}
+      DSPD_PWD_APONTAMENTO: ${DSPD_PWD_APONTAMENTO:?defina no .env.homolog}
+      DSPD_PWD_CAPACIDADE: capacidade_homolog
+    volumes:
+      - ./docker/postgres/reparar-papeis.sh:/repara/reparar-papeis.sh:ro
+    depends_on:
+      postgres: { condition: service_healthy }
+    restart: "no"
+
   migrate:
     build: { context: ., dockerfile: server/Dockerfile }
     mem_limit: 384m
@@ -40,6 +62,7 @@ services:
       PG_MIGRADOR_URL: postgres://dspd_migrador:${DSPD_PWD_MIGRADOR:?defina no .env.homolog}@postgres:5432/metricas
     depends_on:
       postgres: { condition: service_healthy }
+      papeis: { condition: service_completed_successfully }
     # A imagem traz HEALTHCHECK de /health/live (porta 3000); a migração não escuta nela.
     healthcheck: { disable: true }
     restart: "no"
@@ -50,6 +73,8 @@ services:
     mem_limit: 384m
     environment:
       PG_API_URL: postgres://dspd_api:${DSPD_PWD_API:?defina no .env.homolog}@postgres:5432/metricas
+      # Aba Capacidade do Tático (pedido 119, L9, ADR 0020 R12-2): papel próprio com a senha fixa de homologação (não secreta) do serviço postgres; o nome real fica desligado (o interruptor de nome não é ligado aqui).
+      PG_CAPACIDADE_URL: postgres://dspd_api_capacidade:capacidade_homolog@postgres:5432/metricas
       LOG_LEVEL: ${LOG_LEVEL:-info}
       # Pedido 060 (Q3): a homologação é demonstração com dado fictício; só aqui o modo mock da API sobe por variável (selo no cabeçalho x-dados-ficticios).
       DSPD_MODO_MOCK: homologacao

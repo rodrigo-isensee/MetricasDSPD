@@ -6,6 +6,7 @@ import {
   nomesDoOpenapi,
   termosDePessoaNoTexto,
   ROTA_DA_ABA_APONTAMENTO,
+  ROTA_DA_CAPACIDADE,
   ROTA_DA_REGULARIDADE,
   ROTAS_COM_PESSOA,
   TERMOS_DE_PESSOA,
@@ -21,6 +22,7 @@ const OPENAPI = lerJson('../../docs/api/openapi.json') as { paths: unknown; comp
 
 const ABA = ROTA_DA_ABA_APONTAMENTO
 const REG = ROTA_DA_REGULARIDADE
+const CAP = ROTA_DA_CAPACIDADE
 const ROTA_NOVA = '/api/v1/metricas/NOVA'
 
 /** Documento de rotas (`paths`) com uma rota que devolve os campos dados. */
@@ -144,7 +146,7 @@ describe('K-775: guarda de campo de pessoa do contrato OpenAPI (por rota)', () =
   })
 
   it('A2: o nome real de pessoa (rotulo) está numa lista nominal presa à rota da aba', () => {
-    expect(LISTA.pessoaNominal).toEqual({ [ABA]: ['rotulo'], [REG]: ['rotulo'] })
+    expect(LISTA.pessoaNominal).toEqual({ [ABA]: ['rotulo'], [REG]: ['rotulo'], [CAP]: ['nome'] })
     expect(LISTA.revisados[ABA] ?? []).not.toContain('rotulo')
     expect(LISTA.revisados[REG] ?? []).not.toContain('rotulo')
   })
@@ -162,8 +164,8 @@ describe('K-775: guarda de campo de pessoa do contrato OpenAPI (por rota)', () =
         expect([...campos]).toEqual([...new Set(campos)].sort())
       }
     }
-    expect(Object.keys(LISTA.pessoaOpaca)).toEqual([ABA, REG])
-    expect(Object.keys(LISTA.pessoaNominal)).toEqual([ABA, REG])
+    expect(Object.keys(LISTA.pessoaOpaca)).toEqual([ABA, REG, CAP])
+    expect(Object.keys(LISTA.pessoaNominal)).toEqual([ABA, REG, CAP])
     for (const [rota, campos] of Object.entries(LISTA.revisados)) {
       const aceitos = new Set(LISTA.termoNaoPessoa[rota] ?? [])
       expect(
@@ -180,7 +182,7 @@ describe('K-775: guarda de campo de pessoa do contrato OpenAPI (por rota)', () =
         expect(LISTA.revisados[rota] ?? [], `${rota}::${n} precisa estar em revisados`).toContain(n)
       }
     }
-    for (const rota of [ABA, REG]) {
+    for (const rota of [ABA, REG, CAP]) {
       expect((LISTA.pessoaOpaca[rota] ?? []).filter((n) => !TERMOS_DE_PESSOA.test(n))).toEqual([])
     }
   })
@@ -189,9 +191,10 @@ describe('K-775: guarda de campo de pessoa do contrato OpenAPI (por rota)', () =
 describe('K-775 E1.281: a regularidade entra no conjunto fechado de rotas com pessoa (parecer 121-guarda-pessoa-regularidade)', () => {
   const COM_PESSOA = ['pessoaRef', 'rotulo']
 
-  it('o conjunto tem exatamente as duas rotas literais, definido no código e não na fixture', () => {
+  it('o conjunto tem exatamente as três rotas literais (aba, regularidade e capacidade, 119 L9), definido no código e não na fixture', () => {
     expect(REG).toBe('/api/apontamento/regularidade')
-    expect([...ROTAS_COM_PESSOA].sort()).toEqual([ABA, REG])
+    expect(CAP).toBe('/api/v1/tatico/capacidade')
+    expect([...ROTAS_COM_PESSOA].sort()).toEqual([ABA, REG, CAP])
     expect(Object.keys(LISTA)).not.toContain('rotasComPessoa')
   })
 

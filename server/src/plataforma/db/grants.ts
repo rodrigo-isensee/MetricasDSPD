@@ -36,6 +36,33 @@ export const COLUNAS_API_APONTAMENTO: Readonly<Record<string, readonly string[]>
 };
 
 /**
+ * Pedido 119 (L9, ADR 0020 revisão 12, R12-2): papel da aba Capacidade do Tático. Fica FORA de `PAPEIS` de propósito: enquanto o DevOps não cria o papel em cada ambiente
+ * (init do Postgres, reparo, scripts de deploy), a migração não pode falhar por ele; `gerarGrants` só concede quando `opcoes.papelCapacidade` é verdadeiro (quem aplica
+ * confere em `pg_roles`). Sem o papel, a rota não sobe (`PG_CAPACIDADE_URL` ausente).
+ */
+export const PAPEL_CAPACIDADE = 'dspd_api_capacidade';
+
+/**
+ * R12-2 (ponto de partida cortado ao que a rota lê; acrescentar exige alteração da revisão): SELECT por coluna e nada além. De `dim_responsavel` só `pessoa_ref` e o nome
+ * (nunca `responsavel_id`); de `fato_apontamento`, sem `logged_time_id`, hash, comentário nem categoria; de `dim_card`, sem `responsaveis`. Nada em `stg_`, `evt_`, `*_versao`,
+ * `ctl_coleta_falha` nem em `dspd_ac` (o papel não tem USAGE no schema do Acelerato). `type_id` (fato) e `ref_tipo_card` entram para a categoria do tipo do card (nota E1.69, `mapa_tipos`),
+ * e `ref_capacidade_categoria` para as regras de categoria de investimento (L4); `finalidade_principal` e `tamanho_declarado` entram quando o lote que os lê vier.
+ */
+export const COLUNAS_API_CAPACIDADE: Readonly<Record<string, readonly string[]>> = {
+  'bm.fato_apontamento': ['card_id', 'parent_card_id', 'subtask_id', 'data_apontamento', 'segundos', 'pessoa_ref', 'type_id', 'excluido_em'],
+  'bm.dim_card': ['card_id', 'tipo', 'equipe', 'objetivo_estrategico'],
+  'bm.dim_responsavel': ['pessoa_ref', 'responsavel_nome'],
+  'bm.ref_pessoa_setor': ['pessoa_ref', 'vigente_de', 'vigente_ate'],
+  'bm.ref_tipo_card': ['tipo_id', 'categoria', 'vigente_ate'],
+  'bm.ref_capacidade_categoria': ['regra_id', 'ordem', 'tipo_regra', 'valor', 'categoria', 'vigente_ate'],
+  // frescor: o mínimo de `ctl_coleta`, como na aba Apontamento
+  'bm.ctl_coleta': ['coleta_id', 'tarefa', 'status', 'iniciado_em', 'finalizado_em', 'parametros'],
+  'core.ref_calendario': ['calendario_id', 'offset_minutos'],
+  'core.ref_calendario_aplicacao': ['dominio', 'classe', 'calendario_id', 'vigente_ate'],
+  'core.ref_feriado': ['calendario_id', 'data'],
+};
+
+/**
  * Colunas que a API não lê e que NÃO são de pessoa (ADR 0020, M-4), por `schema.tabela.coluna` sem prefixo de teste.
  * Lista própria, separada de `COLUNAS_PESSOA`, para não distorcer o catálogo LGPD. `agg_conhecimento_sistema.entregas`
  * entra aqui quando a tabela existir (fase 3 do pedido 011): a API lê `tem_entrega`, nunca a contagem.
@@ -90,7 +117,7 @@ const nomeLogico = (chave: 'bm' | 'ac' | 'core'): string => `dspd_${chave}`;
  * (reaplicar = estado final igual). `dspd_api` recebe GRANT por coluna nas tabelas com coluna de `COLUNAS_PESSOA`.
  * `fato_transicao` e `rec_transicao_par` entram para a API só porque `vw_transicao_canonica` (security_invoker) as lê.
  */
-export function gerarGrants(S: Esquemas, cat: Catalogo): string[] {
+export function gerarGrants(S: Esquemas, cat: Catalogo, opcoes: { papelCapacidade?: boolean } = {}): string[] {
   const out: string[] = [];
   const papeis = PAPEIS.join(', ');
   const g = (priv: string, schema: string, tabs: string[], papel: string): void => {
@@ -181,6 +208,18 @@ export function gerarGrants(S: Esquemas, cat: Catalogo): string[] {
     if (existentes === undefined) continue;
     const presentes = colunas.filter((c) => existentes.includes(c));
     if (presentes.length > 0) out.push(`GRANT SELECT (${presentes.join(', ')}) ON ${S[esquema]}.${tabela} TO dspd_api_apontamento`);
+  }
+  if (opcoes.papelCapacidade === true) {
+    // R12-1: o papel não tem nenhum acesso ao Acelerato (nem USAGE); a separação BusinessMap x Acelerato fica no privilégio. REVOKE geral primeiro (reaplicar = estado final igual).
+    for (const schema of [S.bm, S.ac, S.core]) out.push(`REVOKE ALL ON SCHEMA ${schema} FROM ${PAPEL_CAPACIDADE}`, `REVOKE ALL ON ALL TABLES IN SCHEMA ${schema} FROM ${PAPEL_CAPACIDADE}`);
+    out.push(`GRANT USAGE ON SCHEMA ${S.bm}, ${S.core} TO ${PAPEL_CAPACIDADE}`);
+    for (const [chave, colunas] of Object.entries(COLUNAS_API_CAPACIDADE)) {
+      const [esquema, tabela] = chave.split('.') as ['bm' | 'core', string];
+      const existentes = cat[esquema][tabela];
+      if (existentes === undefined) continue;
+      const presentes = colunas.filter((c) => existentes.includes(c));
+      if (presentes.length > 0) out.push(`GRANT SELECT (${presentes.join(', ')}) ON ${S[esquema]}.${tabela} TO ${PAPEL_CAPACIDADE}`);
+    }
   }
   out.push(`GRANT INSERT ON ${S.bm}.stg_webhook_evento TO dspd_webhook`,
     `GRANT SELECT (webhook_sk, payload_sha256) ON ${S.bm}.stg_webhook_evento TO dspd_webhook`);
