@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { fonteDeTeste, renderizarApp } from '@/test/helpers'
 import { limiteEspera } from '@/test/espera'
 import { NOTAS_SUSTENTACAO } from './notas'
-import { semPercentual } from './components/CartaoMotivos'
+import { percentualIndisponivel, semPercentual } from './components/CartaoMotivos'
 
 /**
  * K-658 L10 (regra 4a, resposta 11a): S5 e S6 (percentual dos motivos), S6 (taxa de contorno) e S7 (percentual por mês)
@@ -242,24 +242,38 @@ describe('K-658 L10: S5 sem percentual fora da amostra pequena', () => {
     expect(semPercentual(19, [{ motivo: 'A', n: 19, pct: null }])).toBe(true)
   })
 
-  it('(k) com 0 chamados e lista vazia a leitura não diz que o percentual não foi enviado', async () => {
-    renderizarApp(
-      URL_S5,
-      fonteCom('S5', (r) => {
-        r.base.n = 0
-        r.motivos = []
-        r.evolucao = []
-      }),
+  it('(k) o aviso de percentual indisponível não vale para 0 chamados nem para 1 a 19, só de 20 em diante', () => {
+    expect(percentualIndisponivel(0, [])).toBe(false)
+    expect(percentualIndisponivel(0, [{ motivo: 'A', n: 0, pct: null }])).toBe(false)
+    expect(percentualIndisponivel(19, [{ motivo: 'A', n: 19, pct: null }])).toBe(false)
+    expect(percentualIndisponivel(20, [{ motivo: 'A', n: 20, pct: null }])).toBe(true)
+    expect(percentualIndisponivel(20, [{ motivo: 'A', n: 20, pct: 100 }])).toBe(false)
+  })
+
+  it('(q1) na visão evolução, com 20 chamados e pct nulo, o aviso aparece e não há selo', async () => {
+    const el = await cartaoPronto(
+      'S5',
+      URL_S5_EVOLUCAO,
+      fonteCom('S5', (r) => pequeno(r, 20, false)),
+      (c) => c.querySelector('[data-testid="s5-percentual-indisponivel"]') !== null,
     )
-    const cartao = await screen.findByTestId('metrica-S5', undefined, {
-      timeout: limiteEspera(8000),
-    })
-    await waitFor(() => expect(cartao).not.toHaveAttribute('data-estado', 'carregando'), {
-      timeout: limiteEspera(8000),
-    })
-    expect(cartao).not.toHaveTextContent('não foi enviado')
-    expect(cartao).not.toHaveTextContent('abaixo de 20')
-    expect(within(cartao).queryByTestId('s5-percentual-indisponivel')).toBeNull()
+    expect(within(el).getByTestId('s5-percentual-indisponivel')).toHaveTextContent(
+      'Percentuais indisponíveis neste momento; as contagens permanecem.',
+    )
+    expect(within(el).queryByTestId('selo-amostra-pequena')).toBeNull()
+  })
+
+  it('(q4) no S6, com 20 chamados e pct nulo, o aviso aparece com o testid do S6 e sem selo', async () => {
+    const el = await cartaoPronto(
+      'S6',
+      URL_S5,
+      fonteCom('S6', (r) => pequeno(r, 20, false)),
+      (c) => c.querySelector('[data-testid="s6-percentual-indisponivel"]') !== null,
+    )
+    expect(within(el).getByTestId('s6-percentual-indisponivel')).toHaveTextContent(
+      'Percentuais indisponíveis neste momento; as contagens permanecem.',
+    )
+    expect(within(el).queryByTestId('selo-amostra-pequena')).toBeNull()
   })
 })
 
