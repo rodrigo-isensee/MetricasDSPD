@@ -132,7 +132,11 @@ function Corpo({
           <EvolucaoHistorica dados={dados} />
         </div>
         <div data-testid="secao-transversais">
-          <Transversais totais={dados.businessmap.capacidade.total} />
+          <Transversais
+            totais={dados.businessmap.capacidade.total}
+            base={dados.businessmap.capacidade.base}
+            tetoSegundos={dados.businessmap.capacidade.tetoApontadasPorDiaSegundos}
+          />
         </div>
         <div className="cap-secao-cartao" data-testid="secao-pessoas">
           <TabelaPessoas

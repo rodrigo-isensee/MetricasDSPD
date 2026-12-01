@@ -188,6 +188,9 @@ export const TRANSVERSAIS = {
   indisponibilidade: 'Indisponibilidade',
   custo: 'Custo por entrega',
   semDado: 'sem dado ainda',
+  formulaDisponibilidade: 'Capacidade disponível ÷ nominal × 100',
+  formulaIndisponibilidade: 'Horas de ausência ÷ nominal × 100',
+  formulaCusto: 'Todas as horas do card até a entrega, por entrega concluída',
 } as const
 
 /** F2e: tabela por pessoa (G1, F = B, G10, decisão H). Só leitura em conjunto: sem ordem por coluna, cor, meta ou total em destaque. */
