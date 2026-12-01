@@ -6,6 +6,7 @@ import { Provedores } from '@/app/App'
 import { fonteDeTeste } from '@/test/helpers'
 import CapacidadePage from './CapacidadePage'
 import { formatarValor } from './formatarUnidade'
+import { IndicadorPlacar } from './IndicadorPlacar'
 import { Placar } from './Placar'
 
 const dto = gerarCapacidadeMock({ hoje: '2026-11-15T12:00:00-03:00' })
@@ -21,18 +22,21 @@ describe('Placar (F3)', () => {
     const linhas = screen.getAllByTestId('linha-placar')
     expect(linhas).toHaveLength(dto.businessmap.placar.linhas.length)
     const evolucao = linhaDe('Evolução de negócio')
-    expect(within(evolucao).getByTestId('esforco-placar')).toHaveTextContent(
-      /39,7%.*-2,7 p\.p\. \(em queda\)/,
-    )
+    expect(within(evolucao).getByTestId('esforco-placar')).toHaveTextContent(/39,7%.*-2,7 p\.p\./)
+    // O movimento não aparece escrito, só para leitor de tela (sr-only).
+    const movimento = within(evolucao).getByText(/^(em alta|em queda|estável)/)
+    expect(movimento).toHaveClass('sr-only')
     expect(within(evolucao).getByTestId('leitura-placar')).toHaveTextContent(
       'Eficiência: menos horas, resultado melhor',
     )
-    expect(screen.getByRole('table', { name: /placar esforço × resultado/i })).toBeInTheDocument()
+    expect(
+      screen.getByRole('table', { name: /placar esforço × resultado por categoria/i }),
+    ).toBeInTheDocument()
     expect(screen.getAllByRole('columnheader').map((c) => c.textContent)).toEqual([
       'Categoria',
-      'Esforço',
-      'Resultados',
-      'Leitura',
+      'Esforço · % horas',
+      'Resultados · valor atual, linha de base e situação',
+      'Leitura (hipótese)',
     ])
   })
 
@@ -209,5 +213,80 @@ describe('Indicadores do Acelerato no Placar (F3ac)', () => {
   it('sem indicadores do Acelerato, nenhuma lista do Acelerato aparece', () => {
     render(<Placar dados={{ ...dto, acelerato: { ...dto.acelerato, indicadores: [] } }} />)
     expect(screen.queryByTestId('indicadores-acelerato')).toBeNull()
+  })
+
+  it('P9: a tabela tem a barrinha da categoria, a Leitura em negrito e a situação como pílula com símbolo e texto', () => {
+    render(<Placar dados={dto} />)
+    const linha = linhaDe('Evolução de negócio')
+    const barra = within(linha).getByRole('rowheader').querySelector('span[aria-hidden="true"]')!
+    expect(barra).toHaveClass('w-1.5', 'h-7')
+    expect(within(linha).getByTestId('leitura-placar')).toHaveClass('font-semibold')
+    const pilula = within(linha).getAllByTestId('situacao-indicador')[0]!
+    expect(pilula).toHaveClass('rounded-xl')
+    expect(pilula.textContent).toMatch(/^[▲▼▬●○] \S+/)
+  })
+
+  it('P9: cada situação tem a sua cor (Melhor verde, Pior vermelho, Estável cinza, Contexto índigo)', () => {
+    const base = dto.businessmap.placar.linhas
+      .flatMap((l) => l.indicadores)
+      .find((i) => !i.semDado)!
+    const esperado: Record<string, [string, string]> = {
+      melhor: ['bg-ok-fundo', 'text-ok'],
+      pior: ['bg-alerta-fundo', 'text-alerta'],
+      estavel: ['bg-borda', 'text-texto'],
+      contexto: ['bg-acento-fundo', 'text-acento'],
+    }
+    for (const [situacao, [fundo, texto]] of Object.entries(esperado)) {
+      const { unmount } = render(
+        <ul>
+          <IndicadorPlacar indicador={{ ...base, situacao } as typeof base} />
+        </ul>,
+      )
+      expect(screen.getByTestId('situacao-indicador')).toHaveClass(fundo, texto)
+      unmount()
+    }
+  })
+
+  it('P9: a zebra não usa o fundo das pílulas Estável e Sem base', () => {
+    render(<Placar dados={dto} />)
+    expect(screen.getAllByTestId('linha-placar')[1]).toHaveClass('even:bg-superficie-2')
+    const neutras = screen
+      .getAllByTestId('situacao-indicador')
+      .filter((p) => /Estável|Sem base/.test(p.textContent))
+    for (const p of neutras) expect(p).not.toHaveClass('bg-superficie-2')
+  })
+
+  it('P9: o indicador do Acelerato leva a etiqueta ao lado do nome, na mesma grade', () => {
+    render(<Placar dados={dto} />)
+    const item = screen
+      .getAllByTestId('indicador-placar')
+      .find((l) => l.dataset.origem === 'acelerato')!
+    expect(item).toHaveClass('grid')
+    expect(within(item).getByTestId('fonte-indicador')).toHaveTextContent(
+      'Acelerato · todas as equipes',
+    )
+  })
+
+  it('P9: uma borda só em volta da tabela: nenhum cartão aninhado dentro do cartão da seção', () => {
+    render(
+      <div className="cap-secao-cartao" data-testid="cartao-secao">
+        <Placar dados={dto} />
+      </div>,
+    )
+    const secao = screen.getByTestId('cartao-secao')
+    const tabela = screen.getByRole('table')
+    const regiao = within(secao).getByRole('region', { name: /role para os lados/ })
+    expect(regiao).toBe(screen.getByTestId('regiao-placar'))
+    expect(regiao).toHaveAttribute('tabindex', '0')
+    // Entre o cartão da seção e a tabela não pode haver outro cartão (cap-cartao) nem borda própria.
+    let no: HTMLElement | null = tabela
+    while (no && no !== secao) {
+      expect(no).not.toHaveClass('cap-cartao')
+      no = no.parentElement
+    }
+    expect(secao.querySelectorAll('.cap-cartao')).toHaveLength(0)
+    const cartao = screen.getByTestId('cartao-placar')
+    expect(cartao.className).toContain('[&>[data-testid=regiao-placar]]:border-0')
+    expect(cartao.className).toContain('[&>[data-testid=regiao-placar]]:rounded-none')
   })
 })
