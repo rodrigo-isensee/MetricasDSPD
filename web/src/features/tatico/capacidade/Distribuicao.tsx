@@ -33,8 +33,8 @@ const ordenar = (cs: Categoria[]): Categoria[] => {
   ]
 }
 
-/** Posição da nota da Sustentação (5ª, entre Regulatório e Consultoria), como no protótipo. */
-const POSICAO_SUSTENTACAO = 4
+/** A nota da Sustentação entra logo depois do Regulatório, achado pelo id (não por posição fixa); sem Regulatório no DTO, abre a lista. */
+const ANTES_DA_NOTA = 'regulatorio'
 
 const rotulo = (c: Categoria) => ROTULO_CATEGORIA[c.categoria]
 
@@ -108,9 +108,9 @@ export function Distribuicao({ investimento }: { investimento: InvestimentoCapac
   const [modo, setModo] = useState<ModoVisual>('grafico')
   const categorias = ordenar(investimento.categorias)
   const maximo = categorias.reduce((m, c) => Math.max(m, c.pct ?? 0), 0)
-  const linhasVisuais = categorias
-    .filter((c) => c.categoria !== NAO_CLASSIFICADO)
-    .map((c) => <LinhaBarra key={c.categoria} c={c} />)
+  const visuais = categorias.filter((c) => c.categoria !== NAO_CLASSIFICADO)
+  const corteNota = visuais.findIndex((c) => c.categoria === ANTES_DA_NOTA) + 1
+  const linhasVisuais = visuais.map((c) => <LinhaBarra key={c.categoria} c={c} />)
   const linha = (c: Categoria) => (
     <tr key={c.categoria} data-testid="linha-categoria">
       <th scope="row" className="text-left font-normal">
@@ -164,13 +164,13 @@ export function Distribuicao({ investimento }: { investimento: InvestimentoCapac
               ))}
             </div>
             <div className="grid gap-3">
-              {linhasVisuais.slice(0, POSICAO_SUSTENTACAO)}
+              {linhasVisuais.slice(0, corteNota)}
               {CATEGORIAS_SEM_HORAS_BUSINESSMAP.map((id) => (
                 <p key={id} className="text-xs text-texto-2" data-testid="nota-sem-horas">
                   {SEM_HORAS_SUSTENTACAO}
                 </p>
               ))}
-              {linhasVisuais.slice(POSICAO_SUSTENTACAO)}
+              {linhasVisuais.slice(corteNota)}
               {categorias
                 .filter((c) => c.categoria === NAO_CLASSIFICADO)
                 .map((c) => (

@@ -117,6 +117,13 @@ describe('GraficoLinhas (F2d)', () => {
     )
     expect(tracoLegenda).toEqual(tracoGrafico)
     expect(tracoLegenda[0]).not.toBe(tracoLegenda[1])
+    // K-1006 A1: a cor da amostra da legenda é a da linha de cada série.
+    const corLegenda = amostras.map((a) => a.querySelector('line')?.getAttribute('stroke'))
+    const corGrafico = Array.from(container.querySelectorAll('svg[role="img"] path')).map((p) =>
+      p.getAttribute('stroke'),
+    )
+    expect(corLegenda).toEqual(corGrafico)
+    expect(corLegenda).toEqual([duas[0]!.cor, duas[1]!.cor])
   })
 
   it('deixa a tabela equivalente recolhida atrás de Ver como tabela', () => {
