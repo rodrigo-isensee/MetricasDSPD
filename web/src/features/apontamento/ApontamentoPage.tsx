@@ -134,11 +134,12 @@ export default function ApontamentoPage({
               aria-label={
                 dados.resposta?.nomesReais ? `Apontamento. ${AVISO_NOME_REAL}` : 'Apontamento'
               }
-              className="flex flex-col gap-6"
+              className="marca-tema flex flex-col gap-6"
               data-testid="aba-apontamento"
             >
               {dados.resposta?.nomesReais && <AvisoNomeReal />}
               <CabecalhoPainel
+                rotuloFaixa="Unifique · Depto de Desenvolvimento · Apontamento · Fluxo de projeto (BusinessMap)"
                 titulo="Apontamento"
                 pergunta="Onde o tempo apontado foi gasto e a capacidade acompanha o período?"
                 publico="Para quem acompanha o painel · fonte única: BusinessMap."
