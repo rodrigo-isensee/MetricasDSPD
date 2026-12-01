@@ -28,8 +28,9 @@ describe('Cruzamentos (F3b)', () => {
     expect(within(c).getByRole('heading', { name: 'Consultoria ↑' })).toBeInTheDocument()
     expect(within(c).getByText('Hipótese')).toBeInTheDocument()
     expect(within(c).getByText('Como investigar')).toBeInTheDocument()
+    // P10: cartão sem fonte mostra o nome do indicador com "sem dado ainda", nunca número.
     expect(within(c).getByTestId('indicador-cruzamento')).toHaveTextContent(
-      'testa só as horas da categoria',
+      'Iniciativas amadurecidassem dado ainda',
     )
   })
 
@@ -49,14 +50,17 @@ describe('Cruzamentos (F3b)', () => {
     expect(selo).toHaveTextContent('Amostra pequena')
     expect(selo).not.toHaveTextContent('Padrão presente')
     // A1: só o estado presente recebe o destaque de padrão presente.
-    expect(cartao('saude-incidentes-queda').className).not.toContain('bg-alerta-fundo')
-    expect(cartao('saude-incidentes-queda').className).not.toContain('border-alerta')
+    expect(cartao('saude-incidentes-queda')).toHaveAttribute('data-destaque', 'nao')
   })
 
   it('só o estado presente recebe o destaque de padrão presente', () => {
     render(<Cruzamentos dados={comEstados({ 'consultoria-alta': 'presente' })} />)
-    expect(cartao('consultoria-alta').className).toContain('bg-alerta-fundo')
-    expect(cartao('discovery-alta').className).not.toContain('bg-alerta-fundo')
+    expect(cartao('consultoria-alta')).toHaveAttribute('data-destaque', 'sim')
+    // O destaque é amarelo da casca, nunca o token de alerta (vermelho).
+    expect(cartao('consultoria-alta').style.borderColor).toBe('var(--cap-amarelo)')
+    expect(cartao('consultoria-alta').className).not.toMatch(/alerta/)
+    expect(cartao('discovery-alta')).toHaveAttribute('data-destaque', 'nao')
+    expect(cartao('discovery-alta').style.borderColor).toBe('')
   })
 
   it('C1 e C2 em sem-dado mostram o selo Sem dado e a frase da fonte, nunca Padrão presente', () => {
@@ -97,6 +101,23 @@ describe('Cruzamentos (F3b)', () => {
     expect(screen.getByText('Cruzamentos ainda sem dado')).toBeInTheDocument()
     expect(screen.queryByText('sem dado ainda')).toBeNull()
     expect(screen.getByTestId('passos-analise')).toBeInTheDocument()
+  })
+
+  it('mostra o título e a frase do protótipo e as etiquetas Hipótese e Como investigar', () => {
+    render(<Cruzamentos dados={dto} />)
+    expect(
+      screen.getByRole('heading', { name: 'Cruzamentos para tomada de decisão' }),
+    ).toBeInTheDocument()
+    expect(screen.getByText(/Destacados em amarelo: padrões presentes/)).toBeInTheDocument()
+    expect(screen.getAllByText('Hipótese')).toHaveLength(7)
+    expect(screen.getAllByText('Como investigar')).toHaveLength(7)
+  })
+
+  it('o cartão Discovery sem fonte mostra o nome do indicador como sem dado ainda', () => {
+    render(<Cruzamentos dados={dto} />)
+    const ind = within(cartao('discovery-alta')).getByTestId('indicador-cruzamento')
+    expect(ind).toHaveTextContent('Hipóteses testadas')
+    expect(ind).toHaveTextContent('sem dado ainda')
   })
 
   it('a legenda explica os selos Amostra pequena e Sem base e o p.p.', () => {
