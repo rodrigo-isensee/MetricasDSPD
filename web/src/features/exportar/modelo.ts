@@ -226,6 +226,20 @@ const ehObjeto = (v: Json): v is Record<string, Json> =>
 const ehPrimitivo = (v: Json): v is string | number | boolean | null =>
   v === null || ['string', 'number', 'boolean'].includes(typeof v)
 
+/**
+ * 118 K-705 L3 (P-705-7): o índice de fora da gestão não sai no arquivo da Sustentação (a API segue com `indicePct`,
+ * que FL1 a FL3 usam). Tira `indicePct` e `acimaDe50` das medianas de cada segmento; o resto do DTO fica como veio.
+ */
+export function semIndiceSust(dto: Json): Json {
+  if (!ehObjeto(dto) || !Array.isArray(dto.segmentos)) return dto
+  const segmentos = dto.segmentos.map((s: Json) => {
+    if (!ehObjeto(s) || !ehObjeto(s.estatistica) || !ehObjeto(s.estatistica.valor)) return s
+    const { indicePct: _i, acimaDe50: _a, ...valor } = s.estatistica.valor
+    return { ...s, estatistica: { ...s.estatistica, valor } }
+  })
+  return { ...dto, segmentos }
+}
+
 /** Campos que identificariam ou atribuiriam a uma pessoa: nunca entram no arquivo (regra inviolável). */
 export const CAMPO_PESSOAL =
   /(pessoa|responsavel|agente|autor|assignee|usuario|dono|owner|atendente)/i
@@ -424,7 +438,7 @@ export function construirBloco(e: EntradaBloco): BlocoExportacao {
       .filter(Boolean)
       .join(' '),
     criterios: textoCriterios([...d.criterios.serie, ...d.criterios.janela]),
-    tabela: tabelaDoDto(e.dto),
+    tabela: tabelaDoDto(e.id === 'EI_SUST' ? semIndiceSust(e.dto) : e.dto),
   }
 }
 
@@ -610,7 +624,11 @@ export function blocosVisaoGeral(
         amostraInsuficiente: textoInsuficiente(e),
         nota: NOTA_VISAO_GERAL,
         criterios: criteriosDe([`EI_${e.nivel}`]),
-        tabela: tabelaDoDto({ segmentos: e.segmentos }),
+        tabela: tabelaDoDto(
+          e.nivel === 'SUST'
+            ? semIndiceSust({ segmentos: e.segmentos })
+            : { segmentos: e.segmentos },
+        ),
       },
     ]
   })

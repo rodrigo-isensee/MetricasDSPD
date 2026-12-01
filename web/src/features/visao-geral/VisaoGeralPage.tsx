@@ -292,9 +292,24 @@ function LinhaEspera({ e }: { e: ResultadoVisaoGeral['esperaInvisivel'][number] 
         <span>
           {ok.rotulo ? `${ok.rotulo}: ` : ''}cliente{' '}
           {horas ? fmtHU(ok.est.valor.cliente) : `${fmtNumero(ok.est.valor.cliente, casas)} ${un}`},
-          time {horas ? fmtHU(ok.est.valor.time) : `${fmtNumero(ok.est.valor.time, casas)} ${un}`},
-          espera invisível <strong>{fmtPct(ok.est.valor.indicePct, 0)}</strong> (
-          {fmtInteiro(ok.est.n)} {cfg.entidade})
+          time {horas ? fmtHU(ok.est.valor.time) : `${fmtNumero(ok.est.valor.time, casas)} ${un}`}
+          {e.nivel === 'SUST' ? (
+            <>
+              {ok.est.valor.filaInicial !== undefined && (
+                <>, fila inicial {fmtHU(ok.est.valor.filaInicial)}</>
+              )}
+              {ok.est.valor.espera !== undefined && (
+                <>, espera fora do time {fmtHU(ok.est.valor.espera)}</>
+              )}{' '}
+              ({fmtInteiro(ok.est.n)} {cfg.entidade}; cada número é a mediana da parte, os três não
+              somam o tempo do cliente)
+            </>
+          ) : (
+            <>
+              , espera invisível <strong>{fmtPct(ok.est.valor.indicePct, 0)}</strong> (
+              {fmtInteiro(ok.est.n)} {cfg.entidade})
+            </>
+          )}
         </span>
       ) : (
         <span>
