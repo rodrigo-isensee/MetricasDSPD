@@ -1,4 +1,14 @@
-import { useId, useRef, useState, type KeyboardEvent } from 'react'
+import {
+  memo,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type FocusEvent,
+  type KeyboardEvent,
+  type ReactNode,
+  type UIEvent,
+} from 'react'
 import clsx from 'clsx'
 import { celula, Icone, RegiaoRolavel, TabelaDados, useModoTabela } from '@/components/ui'
 import { fmtData, fmtDataCurta, fmtNumero } from '@/lib/formatar'
@@ -103,6 +113,115 @@ const doRecorte = (setores: string[], equipes: string[]) =>
     ? ''
     : `, ${equipes.length === 1 ? 'da equipe' : 'das equipes'} ${equipes.join(', ')}`)
 
+/**
+ * K-722: com muitas pessoas o mapa só desenha as linhas perto do que se vê. Abaixo desse número todas existem, como antes.
+ * A linha tem altura fixa (célula `h-8` mais a borda) para os espaçadores ocuparem o lugar das que não foram desenhadas.
+ */
+const LIMITE_LINHAS_SEM_JANELA = 20
+const ALTURA_LINHA_PX = 33
+const LINHAS_VISIVEIS_MAPA = 10
+/** Linhas desenhadas além das que cabem na região, para a rolagem não mostrar vazio; e o passo, em linhas, da janela. */
+const LINHAS_DE_SOBRA = 4
+const PASSO_DA_JANELA = 2
+const LINHAS_QUE_CABEM = 13
+
+/** A célula ativa não é estado: uma única parada do Tab, movida pelo DOM, sem refazer o mapa a cada seta. */
+function fixarParada(grade: HTMLElement, [l, c]: readonly [number, number]) {
+  const alvo =
+    grade.querySelector<HTMLElement>(`td[data-lin="${l}"][data-col="${c}"]`) ??
+    grade.querySelector<HTMLElement>('td[data-lin]')
+  for (const t of grade.querySelectorAll<HTMLElement>('td[data-lin][tabindex="0"]')) {
+    if (t !== alvo) t.tabIndex = -1
+  }
+  if (alvo) alvo.tabIndex = 0
+}
+
+const LinhaMapa = memo(function LinhaMapa({
+  lin,
+  i,
+  nome,
+  dias,
+  janela,
+  total,
+}: {
+  lin: DiarioApontamento['linhas'][number]
+  i: number
+  nome: string
+  dias: DiarioApontamento['dias']
+  /** Há janela de linhas: a posição da linha é dita ao leitor de tela e a célula rola para fora do cabeçalho fixo. */
+  janela: boolean
+  total: number
+}) {
+  const porData = new Map<string, Celula>(lin.celulas.map((c) => [c.data, c]))
+  return (
+    <tr
+      className="border-t border-borda"
+      style={janela ? { height: ALTURA_LINHA_PX } : undefined}
+      aria-rowindex={janela ? i + 2 : undefined}
+      data-total={janela ? total : undefined}
+    >
+      <th
+        scope="row"
+        className="sticky left-0 z-10 border-r border-borda bg-superficie px-2 py-1 text-left font-medium"
+      >
+        {nome}
+      </th>
+      {dias.map((d, j) => {
+        // A biblioteca manda uma célula por dia; a faixa `zero` (0 s) vale como dia sem apontamento.
+        const bruta = porData.get(d.data)
+        const c = bruta && bruta.faixa !== 'zero' ? bruta : undefined
+        const faixa: FaixaDiario = c?.faixa ?? 'zero'
+        const naoUtil = !d.util
+        const motivo = naoUtil ? (d.feriado ? 'feriado' : 'fim de semana') : null
+        // Dia não útil sem apontamento é neutro; com apontamento, mostra a faixa e diz o motivo (A-5).
+        const neutro = naoUtil && !c
+        // Dia sem apontamento é dito assim ao leitor de tela, não como "0,0 horas".
+        const horas = c
+          ? `${fmtNumero(c.segundos / 3600, 1)} horas, faixa ${FAIXAS[faixa]}`
+          : 'sem apontamento'
+        const rotulo = `${nome}, ${diaMes(d.data)}, ${neutro ? motivo : `${motivo ? `${motivo}, ` : ''}${horas}`}${c?.atipico ? `, ${ANOMALIA.marca}` : ''}`
+        return (
+          <td
+            key={d.data}
+            role="gridcell"
+            tabIndex={-1}
+            data-lin={i}
+            data-col={j}
+            data-faixa={neutro ? 'neutro' : faixa}
+            data-nao-util={naoUtil ? 'true' : undefined}
+            data-atipico={c?.atipico ? 'true' : undefined}
+            aria-label={rotulo}
+            style={neutro ? undefined : ESTILO_FAIXA[faixa]}
+            className={clsx(
+              'relative h-8 min-w-10 border border-borda px-1 text-center tabular-nums outline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-acento',
+              janela && 'scroll-mt-14',
+              neutro && 'bg-superficie-2',
+              !neutro && naoUtil && 'border-dashed border-texto-2',
+              !neutro && !naoUtil && faixa === 'zero' && 'border-borda-controle bg-superficie',
+            )}
+          >
+            {c ? fmtNumero(c.segundos / 3600, 1) : ''}
+            {neutro && (
+              <span aria-hidden="true" data-marca="nao-util" className="text-texto-2">
+                {MARCA_NAO_UTIL}
+              </span>
+            )}
+            {c?.atipico && (
+              <>
+                <Icone nome="alerta" className="absolute right-0 top-0 size-3" />
+                <span className="sr-only">{ANOMALIA.marca}</span>
+              </>
+            )}
+          </td>
+        )
+      })}
+      <td className="sticky right-0 z-10 bg-superficie px-2 py-1 text-right font-semibold tabular-nums">
+        {fmtHoras(lin.segundos)}
+      </td>
+    </tr>
+  )
+})
+
 function Mapa({
   diario,
   linhas,
@@ -115,15 +234,57 @@ function Mapa({
   const { equipes, setores } = useDadosAba()
   const rotulos = useRotulos(r)
   const grade = useRef<HTMLTableElement>(null)
-  const [ativaBruta, setAtiva] = useState<[number, number]>([0, 0])
-  // Depois de filtrar pessoa ou encurtar a janela, a célula ativa não pode ficar fora da grade (Tab sem parada).
-  const ativa: [number, number] = [
-    Math.min(ativaBruta[0], Math.max(0, linhas.length - 1)),
-    Math.min(ativaBruta[1], Math.max(0, diario.dias.length - 1)),
-  ]
+  const ativa = useRef<[number, number]>([0, 0])
+  const focoPendente = useRef(false)
+  const nLinhas = linhas.length
+  const nDias = diario.dias.length
+  const janela = nLinhas > LIMITE_LINHAS_SEM_JANELA
+  // Primeira linha da janela (em passos) e a linha da célula ativa; esta fica desenhada mesmo fora da janela, para o foco não sumir.
+  const [primeiraBruta, setPrimeira] = useState(0)
+  const [linhaAtivaBruta, setLinhaAtiva] = useState(0)
+  const ultima = Math.max(0, nLinhas - 1)
+  const primeira = Math.min(primeiraBruta, ultima)
+  const linhaAtiva = Math.min(linhaAtivaBruta, ultima)
   const limiteH = diario.limiteAtipicoSegundos / 3600
+
+  const desenhar: number[] = []
+  if (janela) {
+    const de = Math.max(0, primeira - LINHAS_DE_SOBRA)
+    const ate = Math.min(nLinhas, primeira + LINHAS_QUE_CABEM + LINHAS_DE_SOBRA)
+    for (let k = de; k < ate; k++) desenhar.push(k)
+    if (linhaAtiva < de) desenhar.unshift(linhaAtiva)
+    else if (linhaAtiva >= ate) desenhar.push(linhaAtiva)
+  } else {
+    for (let k = 0; k < nLinhas; k++) desenhar.push(k)
+  }
+
+  // Depois de filtrar pessoa, encurtar a janela de dias ou rolar, a célula ativa não pode ficar fora da grade (Tab sem parada).
+  useLayoutEffect(() => {
+    const g = grade.current
+    if (!g) return
+    ativa.current = [
+      Math.min(ativa.current[0], ultima),
+      Math.min(ativa.current[1], Math.max(0, nDias - 1)),
+    ]
+    fixarParada(g, ativa.current)
+    if (focoPendente.current) {
+      focoPendente.current = false
+      g.querySelector<HTMLElement>(
+        `td[data-lin="${ativa.current[0]}"][data-col="${ativa.current[1]}"]`,
+      )?.focus()
+    }
+  })
+
+  const aoFocar = (e: FocusEvent<HTMLTableElement>) => {
+    const td = (e.target as HTMLElement).closest<HTMLElement>('td[data-lin]')
+    if (!td || !grade.current) return
+    ativa.current = [Number(td.dataset['lin']), Number(td.dataset['col'])]
+    fixarParada(grade.current, ativa.current)
+    if (janela) setLinhaAtiva(ativa.current[0])
+    rolarCelulaParaVista(td)
+  }
   const mover = (e: KeyboardEvent<HTMLTableElement>) => {
-    const [l, c] = ativa
+    const [l, c] = ativa.current
     const passos: Record<string, [number, number]> = {
       ArrowRight: [0, 1],
       ArrowLeft: [0, -1],
@@ -131,118 +292,112 @@ function Mapa({
       ArrowUp: [-1, 0],
     }
     const p = passos[e.key]
-    if (!p) return
+    if (!p || !grade.current) return
     e.preventDefault()
-    const nl = Math.min(linhas.length - 1, Math.max(0, l + p[0]))
-    const nc = Math.min(diario.dias.length - 1, Math.max(0, c + p[1]))
-    setAtiva([nl, nc])
-    grade.current?.querySelector<HTMLElement>(`[data-lin="${nl}"][data-col="${nc}"]`)?.focus()
+    const nl = Math.min(ultima, Math.max(0, l + p[0]))
+    const nc = Math.min(nDias - 1, Math.max(0, c + p[1]))
+    ativa.current = [nl, nc]
+    const alvo = grade.current.querySelector<HTMLElement>(`td[data-lin="${nl}"][data-col="${nc}"]`)
+    if (alvo) {
+      alvo.focus()
+      return
+    }
+    // A linha ainda não foi desenhada: leva a janela até ela e o foco vai depois do desenho.
+    const regiao = grade.current.closest<HTMLElement>('[role="region"]')
+    if (regiao) regiao.scrollTop = nl * ALTURA_LINHA_PX
+    focoPendente.current = true
+    setPrimeira(nl)
+    setLinhaAtiva(nl)
+  }
+  const aoRolar = (e: UIEvent<HTMLDivElement>) =>
+    setPrimeira(
+      Math.floor(e.currentTarget.scrollTop / (ALTURA_LINHA_PX * PASSO_DA_JANELA)) * PASSO_DA_JANELA,
+    )
+
+  // Com janela a região rola na vertical: o cabeçalho fica fixo no topo, acima das colunas fixas dos lados.
+  const topo = janela ? 'top-0 z-20' : 'z-10'
+  const corpo: ReactNode[] = []
+  let anterior = -1
+  for (const i of desenhar) {
+    const lin = linhas[i]
+    if (!lin) continue
+    if (janela && i > anterior + 1) {
+      corpo.push(
+        <tr
+          key={`espaco-${anterior + 1}`}
+          aria-hidden="true"
+          data-espaco
+          style={{ height: (i - anterior - 1) * ALTURA_LINHA_PX }}
+        />,
+      )
+    }
+    corpo.push(
+      <LinhaMapa
+        key={lin.pessoaRef}
+        lin={lin}
+        i={i}
+        nome={rotulos.de(lin.pessoaRef)}
+        dias={diario.dias}
+        janela={janela}
+        total={nLinhas}
+      />,
+    )
+    anterior = i
+  }
+  if (janela && anterior < nLinhas - 1) {
+    corpo.push(
+      <tr
+        key="espaco-fim"
+        aria-hidden="true"
+        data-espaco
+        style={{ height: (nLinhas - 1 - anterior) * ALTURA_LINHA_PX }}
+      />,
+    )
   }
   return (
-    <RegiaoRolavel rotulo="Mapa de calor pessoa por dia" testid="mapa-diario">
+    <RegiaoRolavel
+      rotulo="Mapa de calor pessoa por dia"
+      testid="mapa-diario"
+      vertical={janela}
+      linhasVisiveis={janela ? LINHAS_VISIVEIS_MAPA : undefined}
+      onScroll={janela ? aoRolar : undefined}
+    >
       <table
         ref={grade}
         role="grid"
         aria-label={`Horas apontadas por pessoa e dia${doRecorte(setores, equipes)}, de ${fmtData(diario.de)} a ${fmtData(diario.ate)}`}
+        aria-rowcount={janela ? nLinhas + 1 : undefined}
         onKeyDown={mover}
+        onFocus={aoFocar}
         className="w-full min-w-max border-collapse text-xs"
       >
         <thead className="bg-superficie-2">
-          <tr>
+          <tr aria-rowindex={janela ? 1 : undefined}>
             <th
               scope="col"
-              className="sticky left-0 z-10 min-w-32 border-r border-borda bg-superficie-2 px-2 py-2 text-left font-semibold"
+              className={`sticky ${topo} left-0 min-w-32 border-r border-borda bg-superficie-2 px-2 py-2 text-left font-semibold`}
             >
               Pessoa
             </th>
             {diario.dias.map((d) => (
-              <th key={d.data} scope="col" className="min-w-10 px-1 py-2 text-center font-semibold">
+              <th
+                key={d.data}
+                scope="col"
+                className={`${janela ? 'sticky top-0 z-10 bg-superficie-2 ' : ''}min-w-10 px-1 py-2 text-center font-semibold`}
+              >
                 <span className="block">{fmtDataCurta(d.data).slice(0, 2)}</span>
                 <span className="block font-normal text-texto-2">{diaDaSemana(d.data)}</span>
               </th>
             ))}
             <th
               scope="col"
-              className="sticky right-0 z-10 min-w-16 bg-superficie-2 px-2 py-2 text-right font-semibold"
+              className={`sticky ${topo} right-0 min-w-16 bg-superficie-2 px-2 py-2 text-right font-semibold`}
             >
               Total
             </th>
           </tr>
         </thead>
-        <tbody>
-          {linhas.map((lin, i) => {
-            const porData = new Map<string, Celula>(lin.celulas.map((c) => [c.data, c]))
-            const nome = rotulos.de(lin.pessoaRef)
-            return (
-              <tr key={lin.pessoaRef} className="border-t border-borda">
-                <th
-                  scope="row"
-                  className="sticky left-0 z-10 border-r border-borda bg-superficie px-2 py-1 text-left font-medium"
-                >
-                  {nome}
-                </th>
-                {diario.dias.map((d, j) => {
-                  // A biblioteca manda uma célula por dia; a faixa `zero` (0 s) vale como dia sem apontamento.
-                  const bruta = porData.get(d.data)
-                  const c = bruta && bruta.faixa !== 'zero' ? bruta : undefined
-                  const faixa: FaixaDiario = c?.faixa ?? 'zero'
-                  const naoUtil = !d.util
-                  const motivo = naoUtil ? (d.feriado ? 'feriado' : 'fim de semana') : null
-                  // Dia não útil sem apontamento é neutro; com apontamento, mostra a faixa e diz o motivo (A-5).
-                  const neutro = naoUtil && !c
-                  // Dia sem apontamento é dito assim ao leitor de tela, não como "0,0 horas".
-                  const horas = c
-                    ? `${fmtNumero(c.segundos / 3600, 1)} horas, faixa ${FAIXAS[faixa]}`
-                    : 'sem apontamento'
-                  const rotulo = `${nome}, ${diaMes(d.data)}, ${neutro ? motivo : `${motivo ? `${motivo}, ` : ''}${horas}`}${c?.atipico ? `, ${ANOMALIA.marca}` : ''}`
-                  return (
-                    <td
-                      key={d.data}
-                      role="gridcell"
-                      tabIndex={ativa[0] === i && ativa[1] === j ? 0 : -1}
-                      data-lin={i}
-                      data-col={j}
-                      data-faixa={neutro ? 'neutro' : faixa}
-                      data-nao-util={naoUtil ? 'true' : undefined}
-                      data-atipico={c?.atipico ? 'true' : undefined}
-                      aria-label={rotulo}
-                      onFocus={(e) => {
-                        setAtiva([i, j])
-                        rolarCelulaParaVista(e.currentTarget)
-                      }}
-                      style={neutro ? undefined : ESTILO_FAIXA[faixa]}
-                      className={clsx(
-                        'relative h-8 min-w-10 border border-borda px-1 text-center tabular-nums outline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-acento',
-                        neutro && 'bg-superficie-2',
-                        !neutro && naoUtil && 'border-dashed border-texto-2',
-                        !neutro &&
-                          !naoUtil &&
-                          faixa === 'zero' &&
-                          'border-borda-controle bg-superficie',
-                      )}
-                    >
-                      {c ? fmtNumero(c.segundos / 3600, 1) : ''}
-                      {neutro && (
-                        <span aria-hidden="true" data-marca="nao-util" className="text-texto-2">
-                          {MARCA_NAO_UTIL}
-                        </span>
-                      )}
-                      {c?.atipico && (
-                        <>
-                          <Icone nome="alerta" className="absolute right-0 top-0 size-3" />
-                          <span className="sr-only">{ANOMALIA.marca}</span>
-                        </>
-                      )}
-                    </td>
-                  )
-                })}
-                <td className="sticky right-0 z-10 bg-superficie px-2 py-1 text-right font-semibold tabular-nums">
-                  {fmtHoras(lin.segundos)}
-                </td>
-              </tr>
-            )
-          })}
-        </tbody>
+        <tbody>{corpo}</tbody>
       </table>
       <p className="sr-only">
         Limite de {fmtNumero(limiteH, 0)} horas por pessoa e dia para marcar possível erro de
