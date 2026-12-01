@@ -166,6 +166,60 @@ describe('K-658 L10: S5 de 1 a 19 chamados', () => {
   })
 })
 
+describe('K-979 e W15 QA A1: predicado único do "sem percentual" no S5', () => {
+  const leituraDe = (el: HTMLElement) => within(el).getByTestId('leitura-S5').textContent
+
+  it('(f) com o irmão a tabela não avisa e a leitura fala do aviso de amostra pequena (os dois pelo mesmo predicado)', async () => {
+    const el = await cartaoPronto(
+      'S5',
+      URL_S5,
+      fonteCom('S5', (r) => pequeno(r, 8)),
+      (c) => c.querySelector('[data-testid="leitura-S5"]') !== null,
+    )
+    expect(within(el).queryByTestId('s5-sem-percentual')).toBeNull()
+    expect(leituraDe(el)).toContain('vêm com o aviso de amostra pequena')
+    expect(leituraDe(el)).not.toContain('o percentual não foi enviado')
+  })
+
+  it('(g) sem o irmão a tabela avisa e a leitura diz que o percentual não foi enviado', async () => {
+    const el = await cartaoPronto(
+      'S5',
+      URL_S5,
+      fonteCom('S5', (r) => pequeno(r, 8, false)),
+      (c) => c.querySelector('[data-testid="s5-sem-percentual"]') !== null,
+    )
+    expect(leituraDe(el)).toContain('o percentual não foi enviado')
+    expect(leituraDe(el)).not.toContain('vêm com o aviso')
+  })
+
+  it('(h) borda: com 19 chamados sem percentual o aviso e o selo aparecem', async () => {
+    const el19 = await cartaoPronto(
+      'S5',
+      URL_S5,
+      fonteCom('S5', (r) => pequeno(r, 19, false)),
+      (c) => c.querySelector('[data-testid="s5-sem-percentual"]') !== null,
+    )
+    expect(within(el19).getByTestId('selo-amostra-pequena')).toHaveTextContent('19 chamados')
+  })
+
+  it('(i) borda: com exatamente 20 chamados e todos os pct nulos não há aviso de não publicado nem selo', async () => {
+    const el = await cartaoPronto(
+      'S5',
+      URL_S5,
+      fonteCom('S5', (r) => {
+        pequeno(r, 20, false)
+      }),
+      (c) => c.querySelector('[data-testid="leitura-S5"]') !== null,
+    )
+    expect(within(el).queryByTestId('s5-sem-percentual')).toBeNull()
+    expect(within(el).queryByTestId('selo-amostra-pequena')).toBeNull()
+    expect(el).not.toHaveTextContent('Percentuais não publicados')
+    expect(leituraDe(el)).toContain('20 chamados escalados.')
+    expect(leituraDe(el)).not.toContain('abaixo de 20')
+    expect(leituraDe(el)).not.toContain('não foi enviado')
+  })
+})
+
 describe('K-658 L10: S6 de 1 a 19 chamados', () => {
   it('(e) taxa de contorno com o valor do servidor, o k de n e um aviso só', async () => {
     const el = await cartaoPronto(
