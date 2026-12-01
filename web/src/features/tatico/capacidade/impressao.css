@@ -15,11 +15,50 @@
   }
   .cap-faixa-rotulo,
   .cap-faixa-h1,
-  .cap-faixa-titulo,
-  .cap-faixa-sub {
+  .cap-faixa-titulo {
     color: #1a1f2b !important;
   }
-  .cap-cartao {
+  /* E1.629 (P12): cabeçalho com 12 px de respiro e miolo sem margem (protótipo: header 12 px, main 0); o subtítulo sai em cinza legível no papel. */
+  .cap-faixa {
+    padding-block: 12px;
+  }
+  .cap-faixa-sub {
+    color: #4f5866 !important;
+  }
+  .cap-miolo {
+    padding: 0;
+  }
+  .cap-tema {
+    background: #ffffff !important;
+  }
+  /* UX A2: no tema escuro as variáveis voltam aos valores claros na folha (o papel é branco) e o cartão do topo perde o fundo escuro. */
+  [data-theme='dark'] .cap-tema {
+    --cap-fundo: #ffffff;
+    --cap-painel: #ffffff;
+    --cap-tinta: #1a1f2b;
+    --cap-suave: #4f5866;
+    --cap-linha: #e3e5ef;
+    --cap-indigo: #212492;
+    --cap-faixa: #ffffff;
+  }
+  .cap-tema [data-testid='cartoes-topo'] > * {
+    background: #ffffff !important;
+    color: #1a1f2b !important;
+  }
+  /* Todo cartão fica inteiro numa folha, não só o .cap-cartao: Governança, Por pessoa, Transversais e cartões do topo. */
+  .cap-cartao,
+  .cap-secao-cartao > section > .grade-sem-vazios,
+  .cap-tema [data-testid='transversais'] > div,
+  .cap-tema [data-testid='cartoes-topo'] > * {
+    break-inside: avoid;
+  }
+  /* Nomes da tabela por pessoa saem na folha (decisão do dono, 30/11 06:42): a rolagem horizontal da tela não pode cortar a tabela no papel, e a linha não parte. */
+  .cap-secao-cartao > section > .grade-sem-vazios,
+  [data-testid='tabela-pessoas'] [role='region'] {
+    overflow: visible !important;
+    max-height: none !important;
+  }
+  [data-testid='tabela-pessoas'] tr {
     break-inside: avoid;
   }
 }

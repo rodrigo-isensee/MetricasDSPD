@@ -25,6 +25,9 @@ describe('E1.454: Distribuição e Capacidade lado a lado como no protótipo', (
     montar()
     const par = await screen.findByTestId('par-distribuicao-capacidade')
     expect(par.className).toContain('grid-cols-1')
+    // E1.629 (P1 UX A1): as duas colunas esticam à mesma altura, como o protótipo.
+    expect(par.className).toContain('items-stretch')
+    expect(par.className).not.toContain('items-start')
     expect(par.className).toContain('min-[851px]:grid-cols-2')
     const blocos = Array.from(par.children)
     expect(blocos).toHaveLength(2)

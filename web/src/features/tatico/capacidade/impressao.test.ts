@@ -25,4 +25,68 @@ describe('119 F2a: folha de impressão da Capacidade', () => {
       "[data-testid='filtros-capacidade'] > :not([data-testid='nota-linha-de-base'])",
     )
   })
+
+  const folha = css.slice(css.indexOf('@media print'))
+
+  it('E1.629: cabeçalho branco com texto escuro e sem fundo índigo na folha', () => {
+    expect(folha).toMatch(/\.cap-faixa\s*\{[^}]*background:\s*#ffffff\s*!important/)
+    expect(folha).toMatch(/\.cap-faixa-h1[^{]*\{[^}]*color:\s*#1a1f2b\s*!important/)
+    expect(folha).toMatch(/\.cap-tema\s*\{[^}]*background:\s*#ffffff\s*!important/)
+  })
+
+  it('E1.629: cada tipo de cartão fica inteiro numa folha (cartão, Governança, Transversais, topo)', () => {
+    const regra = folha.slice(0, folha.indexOf('break-inside: avoid;'))
+    const seletores = regra.slice(regra.lastIndexOf('}') + 1)
+    expect(seletores).toContain('.cap-cartao')
+    expect(seletores).toContain('.cap-secao-cartao')
+    expect(seletores).toContain("[data-testid='transversais']")
+    expect(seletores).toContain("[data-testid='cartoes-topo']")
+  })
+
+  it('E1.629: a tabela por pessoa, com os nomes, não é escondida e não é cortada pela rolagem', () => {
+    const escondidos = folha.slice(0, folha.indexOf('display: none !important'))
+    expect(escondidos).not.toContain('tabela-pessoas')
+    expect(escondidos).not.toContain('aviso-nomes-reais')
+    expect(folha).toMatch(
+      /\[data-testid='tabela-pessoas'\] \[role='region'\][^{]*\{[^}]*overflow:\s*visible/,
+    )
+    expect(folha).toMatch(/\[data-testid='tabela-pessoas'\] tr\s*\{[^}]*break-inside:\s*avoid/)
+    // QA A1: a região traz max-height inline; sem esta regra a folha cortaria os nomes.
+    expect(folha).toMatch(
+      /\[data-testid='tabela-pessoas'\] \[role='region'\][^{]*\{[^}]*max-height:\s*none\s*!important/,
+    )
+  })
+
+  it('P12 QA A2 e review A2: faixa com 12 px, miolo sem padding e subtítulo em cinza único', () => {
+    expect(folha).toMatch(/\.cap-faixa\s*\{[^}]*padding-block:\s*12px/)
+    expect(folha).toMatch(/\.cap-miolo\s*\{[^}]*padding:\s*0\s*;/)
+    expect(folha).toMatch(/\.cap-faixa-sub\s*\{[^}]*color:\s*#4f5866\s*!important/)
+    // review A1: o subtítulo não entra no grupo da cor escura.
+    const grupo = folha.slice(
+      folha.indexOf('.cap-faixa-rotulo'),
+      folha.indexOf('{', folha.indexOf('.cap-faixa-rotulo')),
+    )
+    expect(grupo).not.toContain('.cap-faixa-sub')
+    expect(folha.match(/\.cap-faixa-sub/g)).toHaveLength(1)
+  })
+
+  it('P12 QA A2: Governança e Transversais mantêm 12 px de padding no corte de 440 px', () => {
+    const css440 = readFileSync(
+      resolve(process.cwd(), 'src/features/tatico/capacidade/capacidade.css'),
+      'utf8',
+    )
+    const bloco = css440.slice(css440.indexOf('@media (max-width: 440px)'))
+    expect(bloco).toMatch(
+      /\.cap-secao-cartao > section > \.grade-sem-vazios[^{]*\{[^}]*padding:\s*12px/,
+    )
+    expect(bloco).toMatch(/\[data-testid='transversais'\] > div\s*\{[^}]*padding:\s*12px/)
+  })
+
+  it('P12 UX A2: no tema escuro a folha volta às variáveis claras e o cartão do topo sai branco', () => {
+    expect(folha).toMatch(/\[data-theme='dark'\] \.cap-tema\s*\{[^}]*--cap-tinta:\s*#1a1f2b/)
+    expect(folha).toMatch(/\[data-theme='dark'\] \.cap-tema\s*\{[^}]*--cap-suave:\s*#4f5866/)
+    expect(folha).toMatch(
+      /\.cap-tema \[data-testid='cartoes-topo'\] > \*\s*\{[^}]*background:\s*#ffffff\s*!important/,
+    )
+  })
 })
