@@ -1,3 +1,4 @@
+import { useId, useState } from 'react'
 import type { RespostaCapacidade } from '@metricas-dspd/contratos'
 import { Botao } from '@/components/ui'
 import { montarCsvIndicadores, montarCsvPessoas } from './exportarCsv'
@@ -33,6 +34,8 @@ export function BotoesExportar({
 }) {
   const bm = dados.businessmap
   const semPessoas = bm.capacidade.pessoas.length === 0
+  const idApoio = useId()
+  const [baixouPessoas, setBaixouPessoas] = useState(false)
   return (
     <div
       role="group"
@@ -56,14 +59,19 @@ export function BotoesExportar({
       </Botao>
       <Botao
         disabled={semPessoas}
-        onClick={() =>
+        aria-describedby={idApoio}
+        onClick={() => {
           baixar(nomeDoCsv('pessoas', mes, equipe), montarCsvPessoas(bm.capacidade.pessoas))
-        }
+          setBaixouPessoas(true)
+        }}
       >
         {EXPORTAR.pessoas}
       </Botao>
-      <p className="text-sm text-texto-2">
+      <p id={idApoio} className="text-sm text-texto-2">
         {semPessoas ? EXPORTAR.semPessoas : EXPORTAR.avisoPessoas}
+      </p>
+      <p role="status" className="sr-only" data-testid="aviso-ao-baixar">
+        {baixouPessoas && !semPessoas ? EXPORTAR.baixouPessoas : ''}
       </p>
     </div>
   )

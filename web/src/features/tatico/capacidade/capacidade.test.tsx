@@ -55,7 +55,7 @@ describe('119 F1: rota /tatico/capacidade', () => {
     )
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
     expect(screen.getByTestId('rodape-capacidade')).toHaveTextContent(
-      'Nenhum indicador isolado demonstra produtividade, eficiência ou causalidade',
+      'Unifique · Depto de Desenvolvimento · Nenhum indicador isolado demonstra produtividade, eficiência ou causalidade',
     )
   })
 

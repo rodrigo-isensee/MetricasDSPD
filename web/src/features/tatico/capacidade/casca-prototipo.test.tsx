@@ -80,7 +80,7 @@ describe('E1.460 (P2): casca da aba Capacidade portada do protótipo', () => {
     expect(itens.slice(0, 2)).toEqual(['campo:Período (mês)', 'campo:Equipe'])
     expect(itens.slice(2, 6)).toEqual([
       'Restaurar filtros',
-      'Baixar indicadores (CSV)',
+      'Exportar indicadores CSV',
       'Baixar lista por pessoa (CSV)',
       'Imprimir visão',
     ])

@@ -83,4 +83,12 @@ describe('119 F2e: tabela por pessoa', () => {
     expect(screen.getByTestId('aviso-nomes-reais')).toHaveTextContent('Nomes reais')
     expect(screen.queryByRole('columnheader', { name: /equipe/i })).toBeNull()
   })
+
+  it('desenho do protótipo: cabeçalho em letra pequena maiúscula e nome em destaque na primeira coluna', () => {
+    render(<TabelaPessoas nomesReais={false} pessoas={[pessoa('Ana', 21, 700000)]} />)
+    for (const c of screen.getAllByRole('columnheader')) {
+      expect(c).toHaveClass('uppercase', 'text-[11px]')
+    }
+    expect(screen.getByRole('rowheader', { name: /Ana/ })).toHaveClass('font-semibold')
+  })
 })

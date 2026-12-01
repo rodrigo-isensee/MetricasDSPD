@@ -32,7 +32,11 @@ export function TabelaPessoas({
             <thead>
               <tr>
                 {PESSOAS.colunas.map((c) => (
-                  <th key={c} scope="col" className="px-2 py-2 font-semibold">
+                  <th
+                    key={c}
+                    scope="col"
+                    className="px-2.5 py-2.5 text-[11px] font-semibold uppercase tracking-[.45px] text-texto-2"
+                  >
                     {c}
                   </th>
                 ))}
@@ -41,7 +45,7 @@ export function TabelaPessoas({
             <tbody>
               {pessoas.map(({ nome, totais: t }, pos) => (
                 <tr key={pos} className="border-t border-borda">
-                  <th scope="row" className="px-2 py-2 font-normal">
+                  <th scope="row" className="px-2.5 py-2.5 text-left font-semibold">
                     {nome}
                     {t.amostraPequena && (
                       <span className="block text-xs text-texto-2">
@@ -50,12 +54,12 @@ export function TabelaPessoas({
                     )}
                   </th>
                   {[t.nominal, t.apontadas, t.extras, t.ausencia, t.disponivel].map((s, i) => (
-                    <td key={i} className="px-2 py-2">
+                    <td key={i} className="px-2.5 py-2.5">
                       {formatarHoras(s)}
                     </td>
                   ))}
-                  <td className="px-2 py-2">{pct(t.disponibilidadePct)}</td>
-                  <td className="px-2 py-2">{pct(t.coberturaPct)}</td>
+                  <td className="px-2.5 py-2.5">{pct(t.disponibilidadePct)}</td>
+                  <td className="px-2.5 py-2.5">{pct(t.coberturaPct)}</td>
                 </tr>
               ))}
             </tbody>
