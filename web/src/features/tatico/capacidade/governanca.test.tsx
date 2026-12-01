@@ -10,12 +10,86 @@ describe('119 GV-F: Governança × finalidade (E1.257)', () => {
   it('a coluna do Unidesk não mostra número e a linha Sustentação vem do Acelerato', () => {
     render(<Governanca governanca={gov()} />)
     const linhas = screen.getAllByTestId('linha-governanca')
-    for (const l of linhas) {
-      expect(within(l).getAllByRole('cell')[2]).toHaveTextContent('sem dado ainda')
-    }
+    linhas.forEach((l, i) => {
+      const [melhoria, projeto, propria] = within(l).getAllByRole('cell')
+      if (i < 4) {
+        expect(melhoria).toHaveTextContent('sem dado ainda')
+        expect(propria).toHaveTextContent('—')
+      } else {
+        expect(melhoria).toHaveTextContent('—')
+        expect(projeto).toHaveTextContent('—')
+      }
+    })
     const sust = screen.getByTestId('linha-governanca-sustentacao')
+    const [sMelhoria, sProjeto, sPropria, sTotal] = within(sust).getAllByRole('cell')
+    expect(sMelhoria).toHaveTextContent('—')
+    expect(sMelhoria).not.toHaveTextContent('sem dado ainda')
+    expect(sProjeto).toHaveTextContent('—')
+    expect(sPropria).toHaveTextContent('—')
+    expect(sTotal).toHaveTextContent('vem do Acelerato')
     expect(within(sust).getByRole('rowheader', { name: 'Sustentação' })).toBeInTheDocument()
     expect(within(sust).getByText('vem do Acelerato')).toBeInTheDocument()
+  })
+
+  it('P8: colunas na ordem do protótipo, projeto grande como Projeto (quadro 35) e Total sem dado ainda', () => {
+    render(<Governanca governanca={gov()} />)
+    const tabela = screen.getAllByRole('table')[0]!
+    expect(
+      within(tabela)
+        .getAllByRole('columnheader')
+        .map((h) => h.textContent),
+    ).toEqual([
+      'Categoria de investimento',
+      'Melhoria ≤100 h (Unidesk)',
+      'Projeto (quadro 35)',
+      'Categoria própria',
+      'Total',
+    ])
+    const total = screen.getByTestId('linha-governanca-total')
+    expect(within(total).getByRole('rowheader', { name: 'Total' })).toBeInTheDocument()
+    for (const c of within(total).getAllByRole('cell'))
+      expect(c).toHaveTextContent('sem dado ainda')
+    const primeira = screen.getAllByTestId('linha-governanca')[0]!
+    const bolinha = primeira.querySelector('i[aria-hidden="true"]') as HTMLElement
+    expect(bolinha).not.toBeNull()
+    expect(bolinha.style.background).toBe('rgb(33, 36, 146)') // COR_CATEGORIA['evolucao-negocio'] #212492 (paleta da P2 final)
+    const sust = screen.getByTestId('linha-governanca-sustentacao')
+    expect((sust.querySelector('i') as HTMLElement).style.background).toBe('rgb(192, 57, 43)')
+  })
+
+  it('E1.570: cada valor cai na coluna certa e a Sustentação é a 5ª linha, depois de Regulatório', () => {
+    render(<Governanca governanca={gov()} />)
+    const celulas = (nome: string) =>
+      within(screen.getByRole('rowheader', { name: nome }).closest('tr')!)
+        .getAllByRole('cell')
+        .map((c) => c.textContent)
+    // colunas: Melhoria, Projeto, Categoria própria, Total
+    expect(celulas('Evolução de negócio')).toEqual(['sem dado ainda', '144,4 h', '—', '253,2 h'])
+    expect(celulas('Regulatório')).toEqual(['sem dado ainda', '16,7 h', '—', '54,3 h'])
+    expect(celulas('Consultoria')).toEqual(['—', '—', '18,9 h', '18,9 h'])
+    expect(celulas('Administrativo')).toEqual(['—', '—', '29,4 h', '29,4 h'])
+    expect(celulas('Não classificado')).toEqual(['—', '—', '—', '18,9 h'])
+    const nomes = screen
+      .getAllByRole('rowheader')
+      .map((h) => h.textContent)
+      .slice(0, 6)
+    expect(nomes[3]).toBe('Regulatório')
+    expect(nomes[4]).toBe('Sustentação')
+    expect(nomes[5]).toBe('Consultoria')
+  })
+
+  it('E1.591: sem a linha Regulatório, a Sustentação continua presente, logo depois das finalidades presentes', () => {
+    const g = gov()!
+    const sem = { ...g, linhas: g.linhas.filter((l) => l.categoria !== 'regulatorio') }
+    render(<Governanca governanca={sem} />)
+    const nomes = screen.getAllByRole('rowheader').map((h) => h.textContent)
+    expect(nomes.slice(0, 5)).toEqual([
+      'Evolução de negócio',
+      'Saúde tecnológica',
+      'Eficiência de engenharia',
+      'Sustentação',
+      'Consultoria',
+    ])
   })
 
   it('mostra traço onde o dado é nulo e tem cabeçalhos de coluna e de linha', () => {
@@ -24,6 +98,15 @@ describe('119 GV-F: Governança × finalidade (E1.257)', () => {
     expect(within(tabela).getAllByRole('columnheader')).toHaveLength(5)
     expect(screen.getAllByText('—').length).toBeGreaterThan(0)
     expect(screen.getAllByRole('rowheader').length).toBeGreaterThan(1)
+  })
+
+  it('A2: a tabela fica em região com rolagem lateral e foco por teclado', () => {
+    render(<Governanca governanca={gov()} />)
+    const regiao = screen.getByTestId('governanca-rolagem')
+    expect(regiao).toHaveAttribute('role', 'region')
+    expect(regiao).toHaveAttribute('tabindex', '0')
+    expect(regiao.className).toContain('overflow-x-auto')
+    expect(within(regiao).getAllByRole('table')).toHaveLength(1)
   })
 
   it('a frase aparece só com semProjetoSegundos maior que zero', () => {

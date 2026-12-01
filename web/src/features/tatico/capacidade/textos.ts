@@ -306,10 +306,17 @@ export const COR_COBERTURA = '#ea580c'
 export const GOVERNANCA = {
   titulo: 'Governança × finalidade',
   tabela: 'Horas por categoria, em projeto do quadro 35, na categoria própria e no total',
-  colunas: ['Categoria', 'Projeto (quadro 35)', 'Categoria própria', 'Unidesk', 'Total'],
+  colunas: [
+    'Categoria de investimento',
+    'Melhoria ≤100 h (Unidesk)',
+    'Projeto (quadro 35)',
+    'Categoria própria',
+    'Total',
+  ],
   semDado: 'sem dado ainda',
   traco: '—',
   sustentacao: { categoria: 'Sustentação', valor: 'vem do Acelerato' },
+  totalRotulo: 'Total',
   semProjeto: (horas: string) => `${horas} sem projeto no quadro 35`,
   /** GV-F2: prova real (G11b = 1a, P-GV-T). Fora do Total e de qualquer conta; a marca é texto, não só cor. */
   prova: {
