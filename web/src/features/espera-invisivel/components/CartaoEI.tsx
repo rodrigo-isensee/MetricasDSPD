@@ -83,18 +83,47 @@ export function ComposicaoSust({ c }: { c: Composicao }) {
     { chave: 'chamados', rotulo: 'Chamados na janela', chamados: c.chamados },
     {
       chave: 'sem-etapas',
-      rotulo: 'Sem tempo por etapa (fora das duas visões)',
+      rotulo: 'Sem tempo por etapa (fora das três partes)',
       chamados: c.semEtapas,
     },
     {
       chave: 'fila-inicial',
-      rotulo: 'Fila inicial (conta como espera invisível)',
+      rotulo: 'Fila inicial (do time, antes do atendimento)',
       chamados: c.filaInicial.chamados,
       horas: c.filaInicial.horasUteis,
     },
+    ...(c.time
+      ? [
+          {
+            chave: 'time',
+            rotulo: 'Tempo do time',
+            chamados: c.time.chamados,
+            horas: c.time.horasUteis,
+          },
+        ]
+      : []),
+    ...(c.espera
+      ? [
+          {
+            chave: 'espera',
+            rotulo: 'Espera fora do time',
+            chamados: c.espera.chamados,
+            horas: c.espera.horasUteis,
+          },
+        ]
+      : []),
+    ...(c.semTempoDoTime === undefined
+      ? []
+      : [
+          {
+            chave: 'sem-tempo-do-time',
+            rotulo: 'Chamados sem tempo do time',
+            chamados: c.semTempoDoTime,
+          },
+        ]),
     {
       chave: 'finais',
-      rotulo: 'Etapas finais (fora das duas visões)',
+      rotulo: 'Etapas finais (fora das três partes)',
       chamados: c.finais.chamados,
       horas: c.finais.horasUteis,
     },
@@ -117,7 +146,8 @@ export function ComposicaoSust({ c }: { c: Composicao }) {
         Composição dos chamados da janela
       </summary>
       <p className="mt-2 text-texto-2">
-        Somas e contagens de todas as prioridades do filtro, sem estatística. Horas em h úteis.
+        Somas e contagens de todas as prioridades do filtro, sem estatística. Horas em h úteis. As
+        somas por parte valem para os chamados da janela, não são as medianas do cartão.
       </p>
       <table className="mt-2 w-full text-left">
         <caption className="sr-only">Composição da espera invisível da Sustentação</caption>
@@ -177,6 +207,15 @@ function leituraFL1(
   ]
 }
 
+/** Frase das três partes da SUST (118 K-705 L3): medianas por chamado de cada parte, que não somam; sem índice único. */
+function leituraPartesSust(
+  v: { filaInicial?: number | undefined; espera?: number | undefined },
+  fmt: (n: number) => string,
+): string {
+  if (v.filaInicial === undefined || v.espera === undefined) return ''
+  return `A fila inicial tem mediana de ${fmt(v.filaInicial)} e a espera fora do time, de ${fmt(v.espera)}. Cada número é a mediana da parte; os três não somam o tempo do cliente.`
+}
+
 const maiusculo = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
 /** Cartão de Espera invisível de UM nível: abas por segmento nos níveis que separam por classe (FL1, FL2, SUST); o FL3 tem segmento único, sem aba. Sempre as duas visões juntas. */
@@ -205,7 +244,7 @@ export function CartaoEI({ nivel, q, aplicaveis, periodo, className }: Props) {
     leitura = valor
       ? nivel === 'FL1'
         ? undefined
-        : `${nome}${nome ? 'o' : 'O'} cliente espera ${fmt(valor.cliente)} (mediana); o time tem o pedido por ${fmt(valor.time)}. ${nivel === 'SUST' ? `O índice de espera é de ${fmtPct(valor.indicePct, 0)} do tempo do solicitante.` : `${fmtPct(valor.indicePct, 0)} do tempo do solicitante acontece fora da nossa gestão.${est.status === 'insuficiente' ? ` Com poucos ${unico ? 'projetos' : 'itens'}, leia como indício.` : valor.acimaDe50 ? ' Acima de 50% a discussão é de fila, não de produtividade da equipe.' : ''}`}${unico ? ' Todos os tipos de projeto estão juntos.' : ''}`
+        : `${nome}${nome ? 'o' : 'O'} cliente espera ${fmt(valor.cliente)} (mediana); o time tem o pedido por ${fmt(valor.time)}. ${nivel === 'SUST' ? leituraPartesSust(valor, fmt) : `${fmtPct(valor.indicePct, 0)} do tempo do solicitante acontece fora da nossa gestão.${est.status === 'insuficiente' ? ` Com poucos ${unico ? 'projetos' : 'itens'}, leia como indício.` : valor.acimaDe50 ? ' Acima de 50% a discussão é de fila, não de produtividade da equipe.' : ''}`}${unico ? ' Todos os tipos de projeto estão juntos.' : ''}`
       : `${nome}${fmtInteiro(est.n)} ${unico ? 'projetos' : 'itens'}: o servidor ainda não trouxe o valor desta amostra; nada a mostrar ainda.`
   }
   const valorDoMes = (p: NonNullable<typeof seg>['serie'][number]) =>
@@ -248,43 +287,71 @@ export function CartaoEI({ nivel, q, aplicaveis, periodo, className }: Props) {
                     : `Visão do cliente: ${fmt(valor.cliente)}`
                 }
               />
+              {nivel === 'SUST' && valor.filaInicial !== undefined && (
+                <NumeroGrande
+                  data-testid={`ei-fila-inicial-${idSeg}`}
+                  valor={fmtNumero(valor.filaInicial, 2)}
+                  rotulo={`Fila inicial, do time (${cfg.unidade})`}
+                  textoCompleto={`Fila inicial, do time, antes do atendimento: ${fmt(valor.filaInicial)}`}
+                />
+              )}
               <NumeroGrande
                 data-testid={`ei-time-${idSeg}`}
                 valor={fmtNumero(valor.time, nivel === 'SUST' ? 2 : 1)}
                 rotulo={
                   nivel === 'FL1'
                     ? `Visão do time: compromisso até a entrega (${cfg.unidade})`
-                    : `Visão do time (${cfg.unidade})`
+                    : nivel === 'SUST'
+                      ? `Tempo do time (${cfg.unidade})`
+                      : `Visão do time (${cfg.unidade})`
                 }
                 textoCompleto={
                   nivel === 'FL1'
                     ? `Visão do time, do compromisso até a entrega: ${fmt(valor.time)}`
-                    : `Visão do time: ${fmt(valor.time)}`
+                    : nivel === 'SUST'
+                      ? `Tempo do time: ${fmt(valor.time)}`
+                      : `Visão do time: ${fmt(valor.time)}`
                 }
               />
-              <NumeroGrande
-                data-testid={`ei-indice-${idSeg}`}
-                valor={fmtPct(valor.indicePct, 0)}
-                rotulo={
-                  nivel === 'FL1'
-                    ? 'Espera invisível: parte do tempo total da demanda'
-                    : 'Espera invisível'
-                }
-                textoCompleto={
-                  nivel === 'FL1'
-                    ? `Espera invisível, parte do tempo total que foi espera antes do compromisso: ${fmtPct(valor.indicePct, 0)}`
-                    : `Espera invisível: ${fmtPct(valor.indicePct, 0)}`
-                }
-              />
+              {nivel === 'SUST' && valor.espera !== undefined && (
+                <NumeroGrande
+                  data-testid={`ei-espera-${idSeg}`}
+                  valor={fmtNumero(valor.espera, 2)}
+                  rotulo={`Espera fora do time (${cfg.unidade})`}
+                  textoCompleto={`Espera fora do time: ${fmt(valor.espera)}`}
+                />
+              )}
+              {nivel !== 'SUST' && (
+                <NumeroGrande
+                  data-testid={`ei-indice-${idSeg}`}
+                  valor={fmtPct(valor.indicePct, 0)}
+                  rotulo={
+                    nivel === 'FL1'
+                      ? 'Espera invisível: parte do tempo total da demanda'
+                      : 'Espera invisível'
+                  }
+                  textoCompleto={
+                    nivel === 'FL1'
+                      ? `Espera invisível, parte do tempo total que foi espera antes do compromisso: ${fmtPct(valor.indicePct, 0)}`
+                      : `Espera invisível: ${fmtPct(valor.indicePct, 0)}`
+                  }
+                />
+              )}
             </div>
-            <ParEspera
-              cliente={valor.cliente}
-              time={valor.time}
-              indicePct={valor.indicePct}
-              unidade={cfg.unidade}
-              descricao={`Espera invisível, ${cfg.rotulo}`}
-              segmento={rotuloSeg}
-            />
+            {nivel === 'SUST' ? (
+              <p className="text-sm text-texto-2" data-testid={`ei-aviso-partes-${idSeg}`}>
+                Cada número é a mediana da parte; os três não somam o tempo do cliente.
+              </p>
+            ) : (
+              <ParEspera
+                cliente={valor.cliente}
+                time={valor.time}
+                indicePct={valor.indicePct}
+                unidade={cfg.unidade}
+                descricao={`Espera invisível, ${cfg.rotulo}`}
+                segmento={rotuloSeg}
+              />
+            )}
             {est.status === 'insuficiente' && (
               <SeloAmostraPequena n={est.n} unidade={d.base.unidade} />
             )}
@@ -328,6 +395,12 @@ export function CartaoEI({ nivel, q, aplicaveis, periodo, className }: Props) {
                   valores: {
                     cliente: p.cliente ?? valorDoMes(p)?.cliente ?? null,
                     time: p.time ?? valorDoMes(p)?.time ?? null,
+                    ...(nivel === 'SUST'
+                      ? {
+                          filaInicial: p.filaInicial ?? valorDoMes(p)?.filaInicial ?? null,
+                          espera: p.espera ?? valorDoMes(p)?.espera ?? null,
+                        }
+                      : {}),
                   },
                 }))}
                 series={[
@@ -338,15 +411,43 @@ export function CartaoEI({ nivel, q, aplicaveis, periodo, className }: Props) {
                     cor: 1,
                     traco: 'solido',
                   },
+                  ...(nivel === 'SUST'
+                    ? [
+                        {
+                          chave: 'filaInicial',
+                          rotulo: 'Fila inicial (do time)',
+                          cor: 3 as const,
+                          traco: 'pontilhado' as const,
+                        },
+                      ]
+                    : []),
                   {
                     chave: 'time',
                     rotulo:
-                      nivel === 'FL1' ? 'Visão do time (compromisso → entrega)' : 'Visão do time',
+                      nivel === 'FL1'
+                        ? 'Visão do time (compromisso → entrega)'
+                        : nivel === 'SUST'
+                          ? 'Tempo do time'
+                          : 'Visão do time',
                     cor: 2,
                     traco: 'tracejado',
                   },
+                  ...(nivel === 'SUST'
+                    ? [
+                        {
+                          chave: 'espera',
+                          rotulo: 'Espera fora do time',
+                          cor: 4 as const,
+                          traco: 'solido' as const,
+                        },
+                      ]
+                    : []),
                 ]}
-                faixas={[{ de: 'cliente', ate: 'time', rotulo: 'Espera invisível' }]}
+                faixas={
+                  nivel === 'SUST'
+                    ? []
+                    : [{ de: 'cliente', ate: 'time', rotulo: 'Espera invisível' }]
+                }
               />
             </ComTabelaPropria>
             {mesesPequenos.length > 0 && (
