@@ -1,0 +1,138 @@
+/*
+ * K-988 F1: faixa índigo com borda amarela de 6 px, reaproveitável pelas outras abas (F2 a F5).
+ * Só tokens globais da F0 (`--marca-*`, `--destaque`): nenhuma cor de significado (semáforo, régua, séries) é tocada.
+ * O índigo e o amarelo são cor de marca, nunca estado.
+ */
+.faixa-marca {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--marca-faixa);
+  color: #ffffff;
+  border-bottom: 6px solid var(--destaque);
+  padding: 30px 20px;
+  /* De ponta a ponta da janela; o texto continua alinhado ao miolo. */
+  margin-inline: calc(50% - 50vw);
+  padding-inline: calc(50vw - 50% + 20px);
+}
+/* A faixa de 100vw inclui a barra de rolagem: sem isto a página ganharia rolagem horizontal. */
+body:has(.faixa-marca) {
+  overflow-x: clip;
+}
+.faixa-marca-rotulo {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--destaque);
+}
+.faixa-marca-h1 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+}
+.faixa-marca-meta,
+.faixa-marca-sub {
+  margin: 0;
+  font-size: 14px;
+  color: var(--marca-faixa-texto);
+}
+.faixa-marca-titulo {
+  margin: 0;
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 700;
+  line-height: 1.12;
+  color: #ffffff;
+}
+/* Foco visível sobre o índigo: o azul de ação some nele; anel amarelo (3:1 sobre a faixa). */
+.faixa-marca :focus-visible {
+  outline: 2px solid var(--destaque);
+  outline-offset: 2px;
+}
+
+/* Título de seção índigo de 21 px; o cartão (h3) não muda. Escopo: a página que usa a faixa (`.marca-tema`). */
+.marca-tema h2[data-cartao-titulo] {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  color: var(--marca);
+}
+
+/* K-988 F1 (P4 do dono): fundo acinzentado da página e cartões de canto 14 px, iguais à Capacidade. Só marca, nunca estado:
+   o semáforo, a régua e as séries dentro do cartão não mudam. F2 a F5 só precisam da classe `.marca-tema`. */
+body:has(.marca-tema) {
+  background: var(--marca-fundo);
+}
+.marca-tema [role='group'][data-testid^='metrica-'] {
+  background: var(--marca-painel);
+  border-color: var(--marca-linha);
+  border-radius: var(--raio-cartao);
+}
+
+/* Abas internas (seletor de visão): texto suave; a escolhida fica no painel, em índigo, peso 800 e sublinhado amarelo de 4 px.
+   A seleção não depende do amarelo (cerca de 1,2:1 sobre branco): peso, cor, fundo, ícone de marca e o rádio marcado a dizem (decisão P3 do dono). */
+.marca-tema .seletor-cadencia [role='radiogroup'] {
+  gap: 6px;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--marca-linha);
+  overflow: visible;
+}
+.marca-tema .seletor-cadencia [role='radiogroup'] > label {
+  border-radius: 8px 8px 0 0;
+  border-bottom: 4px solid transparent;
+  background: transparent;
+  padding: 11px 14px;
+  font-weight: 650;
+  color: var(--marca-suave);
+}
+.marca-tema .seletor-cadencia [role='radiogroup'] > label:has(input:checked) {
+  background: var(--marca-painel);
+  border-bottom-color: var(--destaque);
+  color: var(--marca);
+  font-weight: 800;
+}
+
+/* A aba inativa tem hover leve (o transparent acima vence o hover do seletor): fundo do painel e texto índigo. */
+.marca-tema .seletor-cadencia [role='radiogroup'] > label:not(:has(input:checked)):hover {
+  background: var(--marca-painel);
+  color: var(--marca);
+}
+
+/* Celular: o rótulo da fonte tem cerca de 75 caracteres; fonte e espaçamento menores evitam a faixa inflada. */
+@media (max-width: 480px) {
+  .faixa-marca-rotulo {
+    font-size: 10px;
+    letter-spacing: 0.5px;
+  }
+}
+
+/* Folha: a faixa sai com fundo branco e texto escuro (o navegador não imprime fundo) e sem cor demais. */
+@media print {
+  body:has(.marca-tema) {
+    background: #ffffff !important;
+  }
+  .marca-tema [role='group'][data-testid^='metrica-'] {
+    background: #ffffff !important;
+    border-color: #cfd1e6 !important;
+  }
+  .faixa-marca {
+    margin-inline: 0;
+    padding: 12px 20px;
+    background: #ffffff !important;
+    border-bottom: 2px solid #cfd1e6 !important;
+  }
+  .faixa-marca-rotulo,
+  .faixa-marca-h1,
+  .faixa-marca-titulo {
+    color: #1a1f2b !important;
+  }
+  .faixa-marca-meta,
+  .faixa-marca-sub {
+    color: #4f5866 !important;
+  }
+  .marca-tema .seletor-cadencia [role='radiogroup'] > label:has(input:checked) {
+    border-bottom-color: #1a1f2b;
+  }
+}

@@ -26,7 +26,10 @@ export function SeletorCadencia<V extends string>({
 }: Props<V>) {
   const nome = useId()
   return (
-    <div className="flex flex-wrap items-center gap-2" data-testid="seletor-cadencia">
+    <div
+      className="seletor-cadencia flex flex-wrap items-center gap-2"
+      data-testid="seletor-cadencia"
+    >
       <span aria-hidden="true" className="text-sm font-medium text-texto-2">
         {rotulo}:
       </span>

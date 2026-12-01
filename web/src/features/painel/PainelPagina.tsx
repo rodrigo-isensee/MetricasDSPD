@@ -39,6 +39,8 @@ interface Base {
   ondeFiltros?: string
   /** Conteúdo logo abaixo da barra de filtros (ex.: a linha dos filtros guardados da outra fonte). */
   depoisDosFiltros?: ReactNode
+  /** K-988: rótulo da faixa índigo do cabeçalho; sem ele o painel segue sem faixa. */
+  rotuloFaixa?: string
 }
 
 type PainelFluxoId = Exclude<PainelId, 'sustentacao'>
@@ -92,8 +94,13 @@ function Casca({
       <SemDadoRealDoPainel painel={painelDoCorpo}>
         <ProvedorPainelPreferencias painel={painelDoCorpo}>
           <ProvedorRecolhidos painel={painelDoCorpo}>
-            <div className="flex flex-col gap-4">
+            <div
+              className={
+                base.rotuloFaixa ? 'marca-tema flex flex-col gap-4' : 'flex flex-col gap-4'
+              }
+            >
               <CabecalhoPainel
+                {...(base.rotuloFaixa ? { rotuloFaixa: base.rotuloFaixa } : {})}
                 titulo={base.titulo}
                 pergunta={base.pergunta}
                 dataCorte={dataCorte}

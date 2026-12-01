@@ -28,6 +28,8 @@ const PRE_SELECAO = [
  * nunca somados). Sem barra de filtros: usa sempre os padrões e só avisa dos filtros guardados nas outras visões.
  * Não calcula nada: reaproveita os DTOs dos cartões e as duas tendências mensais.
  */
+const ROTULO_FAIXA_RESUMO = 'Unifique · Depto de Desenvolvimento · Operacional'
+
 export function VisaoResumo({ extra }: { extra: ReactNode }) {
   const dataCorte = useDataReferencia()
   const erroSimulado = useErroDePainelSimulado()
@@ -38,8 +40,9 @@ export function VisaoResumo({ extra }: { extra: ReactNode }) {
   if (erroSimulado)
     return <ErroPagina erro="Erro simulado (mock=erro)" onTentarDeNovo={() => undefined} />
   return (
-    <div className="flex flex-col gap-4">
+    <div className="marca-tema flex flex-col gap-4">
       <CabecalhoPainel
+        rotuloFaixa={ROTULO_FAIXA_RESUMO}
         titulo="Operacional"
         pergunta="Estamos bem?"
         publico="Para coordenadores e líderes · uma leitura rápida das duas fontes."

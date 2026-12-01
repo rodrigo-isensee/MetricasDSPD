@@ -184,6 +184,7 @@ export default function OperacionalPage() {
       <PainelSustentacao
         prefixo="sust_"
         slug="operacional"
+        rotuloFaixa="Unifique · Depto de Desenvolvimento · Operacional · Sustentação (Acelerato)"
         titulo="Operacional"
         pergunta="Estamos atendendo e restaurando dentro do combinado?"
         publico="Para o líder da sustentação · semanal e mensal."
@@ -204,6 +205,7 @@ export default function OperacionalPage() {
       <PainelFluxo
         painel="operacional"
         slug="operacional"
+        rotuloFaixa="Unifique · Depto de Desenvolvimento · Operacional · Fluxo de projeto (BusinessMap)"
         titulo="Operacional"
         pergunta="O trabalho está fluindo?"
         publico="Para times · diária e semanal."
