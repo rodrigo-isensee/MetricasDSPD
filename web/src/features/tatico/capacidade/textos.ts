@@ -336,7 +336,7 @@ export const GOVERNANCA = {
 export const EXPORTAR = {
   rotulo: 'Exportar a aba',
   indicadores: 'Exportar indicadores CSV',
-  pessoas: 'Baixar lista por pessoa (CSV)',
+  pessoas: 'Exportar lista por pessoa CSV',
   avisoPessoas:
     'A lista por pessoa não é controle de ponto nem avaliação individual. Contém nomes reais; não circule fora da gestão.',
   baixouPessoas: 'Lista por pessoa baixada. Contém nomes reais; não circule fora da gestão.',

@@ -81,7 +81,7 @@ describe('E1.460 (P2): casca da aba Capacidade portada do protótipo', () => {
     expect(itens.slice(2, 6)).toEqual([
       'Restaurar filtros',
       'Exportar indicadores CSV',
-      'Baixar lista por pessoa (CSV)',
+      'Exportar lista por pessoa CSV',
       'Imprimir visão',
     ])
     expect(itens[6]).toMatch(/^Linha de base: média de/)
@@ -91,7 +91,7 @@ describe('E1.460 (P2): casca da aba Capacidade portada do protótipo', () => {
   it('a ordem no DOM é a da tela: o aviso dos nomes reais vem logo depois do botão da lista, antes de Imprimir, e a nota fecha a linha', async () => {
     montar()
     const linha = await screen.findByTestId('filtros-capacidade')
-    const lista = within(linha).getByRole('button', { name: 'Baixar lista por pessoa (CSV)' })
+    const lista = within(linha).getByRole('button', { name: 'Exportar lista por pessoa CSV' })
     const aviso = within(linha).getByText('Contém nomes reais; não circule fora da gestão.', {
       exact: false,
     })

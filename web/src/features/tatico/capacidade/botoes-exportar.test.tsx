@@ -42,7 +42,7 @@ describe('119 F5b: botões de CSV da aba Capacidade (E1.91)', () => {
     montar(true)
     expect(screen.getByRole('button', { name: 'Exportar indicadores CSV' })).toBeInTheDocument()
     expect(
-      screen.getByRole('button', { name: 'Baixar lista por pessoa (CSV)' }),
+      screen.getByRole('button', { name: 'Exportar lista por pessoa CSV' }),
     ).toBeInTheDocument()
     expect(screen.getByTestId('botoes-exportar')).toHaveTextContent('não é controle de ponto')
     expect(screen.getByTestId('botoes-exportar')).toHaveTextContent(
@@ -60,14 +60,14 @@ describe('119 F5b: botões de CSV da aba Capacidade (E1.91)', () => {
         </MemoryRouter>
       </Provedores>,
     )
-    expect(screen.getByRole('button', { name: 'Baixar lista por pessoa (CSV)' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Exportar lista por pessoa CSV' })).toBeDisabled()
     expect(screen.getByRole('button', { name: 'Exportar indicadores CSV' })).toBeEnabled()
     expect(screen.getByTestId('botoes-exportar')).toHaveTextContent('Sem pessoas no recorte')
   })
 
   it('o botão da lista é ligado ao texto de apoio: o motivo quando desabilitado, o aviso quando habilitado', () => {
     const { unmount } = montar(true)
-    const habilitado = screen.getByRole('button', { name: 'Baixar lista por pessoa (CSV)' })
+    const habilitado = screen.getByRole('button', { name: 'Exportar lista por pessoa CSV' })
     expect(habilitado).toHaveAccessibleDescription(/Contém nomes reais; não circule fora da gestão/)
     unmount()
     const dados = gerarCapacidadeMock({ hoje: HOJE })
@@ -80,7 +80,7 @@ describe('119 F5b: botões de CSV da aba Capacidade (E1.91)', () => {
       </Provedores>,
     )
     expect(
-      screen.getByRole('button', { name: 'Baixar lista por pessoa (CSV)' }),
+      screen.getByRole('button', { name: 'Exportar lista por pessoa CSV' }),
     ).toHaveAccessibleDescription('Sem pessoas no recorte: não há lista por pessoa para baixar.')
   })
 
@@ -94,7 +94,7 @@ describe('119 F5b: botões de CSV da aba Capacidade (E1.91)', () => {
     expect(aviso).toBeEmptyDOMElement()
     fireEvent.click(screen.getByRole('button', { name: 'Exportar indicadores CSV' }))
     expect(aviso).toBeEmptyDOMElement()
-    fireEvent.click(screen.getByRole('button', { name: 'Baixar lista por pessoa (CSV)' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Exportar lista por pessoa CSV' }))
     expect(aviso).toHaveTextContent('Contém nomes reais; não circule fora da gestão.')
     // Nenhum timer fica vivo: o de soltar a URL roda sob controle do teste.
     expect(vi.getTimerCount()).toBe(2)
@@ -117,7 +117,7 @@ describe('119 F5b: botões de CSV da aba Capacidade (E1.91)', () => {
       const r = render(<BotoesExportar dados={dados} mes={mes} equipe={equipe} />)
       const aviso = screen.getByTestId('aviso-ao-baixar')
       const baixar = () =>
-        fireEvent.click(screen.getByRole('button', { name: 'Baixar lista por pessoa (CSV)' }))
+        fireEvent.click(screen.getByRole('button', { name: 'Exportar lista por pessoa CSV' }))
       return { ...r, aviso, baixar }
     }
 
@@ -176,7 +176,7 @@ describe('119 F5b: botões de CSV da aba Capacidade (E1.91)', () => {
     })
     montar(true, '/tatico/capacidade?mes=2026-10')
     fireEvent.click(screen.getByRole('button', { name: 'Exportar indicadores CSV' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Baixar lista por pessoa (CSV)' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Exportar lista por pessoa CSV' }))
     expect(nomes).toEqual(['indicadores_2026-10_todas.csv', 'pessoas_2026-10_todas.csv'])
     expect(revogar).not.toHaveBeenCalled()
     act(() => {

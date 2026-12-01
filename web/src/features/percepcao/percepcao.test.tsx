@@ -598,7 +598,7 @@ describe('painel Sustentação com a PV1', () => {
     expect(within(leia).queryByRole('link', { name: /PV1/ })).toBeNull()
     expect(
       screen.getByText(
-        'Percepção de valor do serviço (PV1) oculta. Vale só nesta visita. Use Mostrar métricas da seção para voltar.',
+        'Percepção de valor do serviço (PV1) oculta. Fica assim nas próximas visitas. Use Mostrar métricas da seção para voltar.',
       ),
     ).toBeInTheDocument()
     await u.click(
