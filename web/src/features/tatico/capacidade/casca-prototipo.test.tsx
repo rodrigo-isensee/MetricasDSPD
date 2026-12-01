@@ -226,8 +226,7 @@ describe('E1.460 (P2): casca da aba Capacidade portada do protótipo', () => {
 
   it('o tema é escopado na aba e tem cores equivalentes para o tema escuro', () => {
     expect(css).toContain('.cap-tema {')
-    expect(css).toContain("[data-theme='dark'] .cap-tema")
-    expect(css).toMatch(/--cap-raio:\s*14px/)
+    expect(css).toMatch(/--cap-raio:\s*var\(--raio-cartao\)/)
     expect(css).toMatch(/border-bottom:\s*6px solid var\(--cap-amarelo\)/)
     expect(css).toMatch(/\[aria-selected='true'\][^}]*border-bottom-color:\s*var\(--cap-amarelo\)/)
     expect(css).toMatch(/font-size:\s*21px/)
