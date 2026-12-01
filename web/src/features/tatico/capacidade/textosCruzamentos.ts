@@ -8,16 +8,17 @@ type Cruzamento = NonNullable<RespostaCapacidade['cruzamentos']>[number]
  */
 
 export const CRUZAMENTOS = {
-  titulo: 'Cruzamentos e análise',
+  titulo: 'Cruzamentos para tomada de decisão',
   legenda:
-    'Cada cartão põe lado a lado as horas de uma categoria e um indicador de resultado, para leitura em conjunto. Um cruzamento sugere, mas não prova a causa. "p.p." quer dizer pontos percentuais.',
+    'Cada cruzamento compara a variação das horas de uma categoria com o indicador ligado a ela. Destacados em amarelo: padrões presentes no período selecionado. Hipóteses, não causas.',
   legendaSelos:
-    'Amostra pequena: poucos itens para afirmar o padrão. Sem base: ainda não há meses de referência.',
+    'Amostra pequena: poucos itens para afirmar o padrão. Sem base: ainda não há meses de referência. "p.p." quer dizer pontos percentuais.',
   lista: 'Cruzamentos de esforço e resultado',
   horas: 'Horas da categoria',
   hipotese: 'Hipótese',
   comoInvestigar: 'Como investigar',
   semIndicador: 'Este cruzamento testa só as horas da categoria.',
+  base: 'base',
   semDado: 'sem dado ainda',
 } as const
 
@@ -28,6 +29,12 @@ export const SELO_CRUZAMENTO: Record<Cruzamento['estado'], { texto: string; simb
   'sem-base': { texto: 'Sem base', simbolo: '○' },
   'amostra-pequena': { texto: 'Amostra pequena', simbolo: '△' },
   'sem-dado': { texto: 'Sem dado', simbolo: '–' },
+}
+
+/** Nome do indicador dos cartões sem fonte no DTO (C6 e C7): o protótipo mostra o nome, aqui com "sem dado ainda" no lugar do valor. */
+export const INDICADOR_SEM_FONTE: Partial<Record<Cruzamento['id'], string>> = {
+  'consultoria-alta': 'Iniciativas amadurecidas',
+  'discovery-alta': 'Hipóteses testadas',
 }
 
 export const TEXTO_CRUZAMENTO: Record<

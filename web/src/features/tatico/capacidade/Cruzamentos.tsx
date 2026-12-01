@@ -4,12 +4,82 @@ import {
   type RespostaCapacidade,
 } from '@metricas-dspd/contratos'
 import { EstadoVazio, Secao } from '@/components/ui'
-import { IndicadorPlacar } from './IndicadorPlacar'
+import { formatarValor } from './formatarUnidade'
 import { Esforco } from './Placar'
-import { ROTULO_CATEGORIA, VAZIO_ABA } from './textos'
-import { CRUZAMENTOS as T, PASSOS, SELO_CRUZAMENTO, TEXTO_CRUZAMENTO } from './textosCruzamentos'
+import { PLACAR, ROTULO_CATEGORIA, SITUACAO, VAZIO_ABA } from './textos'
+import {
+  CRUZAMENTOS as T,
+  INDICADOR_SEM_FONTE,
+  PASSOS,
+  SELO_CRUZAMENTO,
+  TEXTO_CRUZAMENTO,
+} from './textosCruzamentos'
 
 type Cruzamento = NonNullable<RespostaCapacidade['cruzamentos']>[number]
+type Linha = RespostaCapacidade['businessmap']['placar']['linhas'][number]
+type Indicador =
+  Linha['indicadores'][number] | RespostaCapacidade['acelerato']['indicadores'][number]
+
+/** Destaque do padrão presente: amarelo do protótipo (var da casca), nunca o vermelho do alerta; o selo em texto leva o significado. */
+const ESTILO_DESTAQUE = {
+  background: 'color-mix(in srgb, var(--cap-amarelo) 22%, var(--cap-painel))',
+  borderColor: 'var(--cap-amarelo)',
+} as const
+
+const NUMERO_GRANDE = 'block text-[22px] font-bold leading-tight text-texto'
+
+/** Segundo número grande do cartão: o indicador com valor e base. Sem fonte ou sem dado: o nome e "sem dado ainda", nunca número. */
+function IndicadorGrande({
+  indicador,
+  sem,
+}: {
+  indicador?: Indicador | undefined
+  sem?: string | undefined
+}) {
+  if (!indicador)
+    return (
+      <>
+        <span className="text-xs text-texto-2">{sem ?? T.semIndicador}</span>
+        {sem && <span className="block text-sm text-texto-2">{PLACAR.semDado}</span>}
+      </>
+    )
+  if (indicador.semDado)
+    return (
+      <>
+        <span className="text-xs text-texto-2">{indicador.rotulo}</span>
+        <span className="block text-sm text-texto-2">{PLACAR.semDado}</span>
+      </>
+    )
+  const situacao = SITUACAO[indicador.situacao]
+  return (
+    <>
+      <span className="text-xs text-texto-2">{indicador.rotulo}</span>
+      {indicador.origem === 'acelerato' && (
+        <span className="block text-xs text-texto-2" data-testid="fonte-indicador">
+          {PLACAR.fonteAcelerato}
+        </span>
+      )}
+      <strong className={NUMERO_GRANDE}>
+        {indicador.atual === null
+          ? PLACAR.semDado
+          : formatarValor(indicador.unidade, indicador.atual)}
+      </strong>
+      <span className="block text-xs text-texto-2">
+        {T.base}:{' '}
+        {indicador.base === null
+          ? PLACAR.semBase
+          : formatarValor(indicador.unidade, indicador.base)}
+        {situacao && (
+          <span className="ml-2 font-semibold" data-testid="situacao-indicador">
+            <span aria-hidden="true">{situacao.simbolo} </span>
+            {situacao.texto}
+          </span>
+        )}
+      </span>
+      {indicador.aviso && <span className="block text-xs text-alerta">{indicador.aviso}</span>}
+    </>
+  )
+}
 
 const semHoras = (id: string) =>
   (CATEGORIAS_SEM_HORAS_BUSINESSMAP as readonly string[]).includes(id)
@@ -40,44 +110,55 @@ function Cartao({ c, dados }: { c: Cruzamento; dados: RespostaCapacidade }) {
       data-testid="cruzamento"
       data-id={c.id}
       data-estado={c.estado}
-      className={`flex flex-col gap-2 rounded-md border p-4 text-sm ${
-        presente ? 'border-alerta bg-alerta-fundo' : 'border-borda-controle'
-      }`}
+      data-destaque={presente ? 'sim' : 'nao'}
+      className="cap-cartao flex flex-col gap-2 text-sm"
+      style={presente ? ESTILO_DESTAQUE : undefined}
     >
       <div className="flex items-start justify-between gap-2">
-        <h3 className="font-semibold text-texto">{texto.titulo}</h3>
-        <span className="font-semibold text-texto" data-testid="selo-cruzamento">
+        <h3 className="text-base font-semibold text-texto">{texto.titulo}</h3>
+        <span
+          className="rounded-full px-2 py-0.5 text-[11px] font-bold text-texto"
+          style={
+            presente
+              ? { background: 'var(--cap-amarelo)', color: '#1a1f2b' }
+              : { background: 'var(--cap-linha)' }
+          }
+          data-testid="selo-cruzamento"
+        >
           <span aria-hidden="true">{selo.simbolo} </span>
           {selo.texto}
         </span>
       </div>
-      <div>
-        <p className="text-xs text-texto-2">
-          {T.horas}: {ROTULO_CATEGORIA[c.categoria]}
-        </p>
-        <div data-testid="horas-cruzamento">
-          {linha ? <Esforco linha={linha} /> : <span>—</span>}
+      <div className="grid grid-cols-2 gap-2">
+        <div>
+          <p className="text-xs text-texto-2">
+            {T.horas}: {ROTULO_CATEGORIA[c.categoria]}
+          </p>
+          <div className="text-[22px] font-bold leading-tight" data-testid="horas-cruzamento">
+            {linha ? <Esforco linha={linha} /> : <span>—</span>}
+          </div>
         </div>
-      </div>
-      <div data-testid="indicador-cruzamento">
-        {indicador ? (
-          <ul>
-            <IndicadorPlacar indicador={indicador} />
-          </ul>
-        ) : (
-          <p className="text-xs text-texto-2">{T.semIndicador}</p>
-        )}
+        <div data-testid="indicador-cruzamento">
+          <IndicadorGrande
+            indicador={indicador}
+            sem={c.indicador === null ? INDICADOR_SEM_FONTE[c.id] : undefined}
+          />
+        </div>
       </div>
       {c.estado === 'sem-dado' && !semHoras(c.categoria) && (
         <p className="text-xs text-texto-2" data-testid="sem-dado-cruzamento">
           {T.semDado}
         </p>
       )}
-      <dl className="flex flex-col gap-1">
-        <dt className="font-semibold text-texto">{T.hipotese}</dt>
-        <dd className="text-texto-2">{texto.hipotese}</dd>
-        <dt className="font-semibold text-texto">{T.comoInvestigar}</dt>
-        <dd className="text-texto-2">{texto.comoInvestigar}</dd>
+      <dl className="flex flex-col gap-1 border-t border-[color:var(--cap-linha)] pt-2.5">
+        <dt className="text-[10px] font-bold uppercase tracking-wide text-[color:var(--cap-indigo)]">
+          {T.hipotese}
+        </dt>
+        <dd className="text-texto">{texto.hipotese}</dd>
+        <dt className="text-[10px] font-bold uppercase tracking-wide text-[color:var(--cap-indigo)]">
+          {T.comoInvestigar}
+        </dt>
+        <dd className="text-texto">{texto.comoInvestigar}</dd>
       </dl>
     </li>
   )
@@ -87,10 +168,19 @@ function Passos() {
   return (
     <div className="cap-secao-cartao">
       <Secao id="passos-analise" titulo={PASSOS.titulo}>
-        <ol className="col-span-full flex flex-col gap-2 text-sm" data-testid="passos-analise">
+        <ol
+          className="col-span-full grid grid-cols-1 gap-3 text-sm min-[441px]:grid-cols-2 min-[851px]:grid-cols-3"
+          data-testid="passos-analise"
+        >
           {PASSOS.itens.map((p, i) => (
-            <li key={p.titulo} className="flex gap-3">
-              <strong aria-hidden="true">{i + 1}</strong>
+            <li key={p.titulo} className="flex gap-2.5">
+              <strong
+                aria-hidden="true"
+                className="grid size-[26px] flex-none place-items-center rounded-full"
+                style={{ background: 'var(--cap-amarelo)', color: 'var(--cap-faixa)' }}
+              >
+                {i + 1}
+              </strong>
               <span>
                 <strong className="text-texto">{p.titulo}</strong>
                 <span className="block text-texto-2">{p.texto}</span>
@@ -118,7 +208,7 @@ export function Cruzamentos({ dados }: { dados: RespostaCapacidade }) {
             <p className="text-xs text-texto-2" data-testid="legenda-selos">
               {T.legendaSelos}
             </p>
-            <ul className="grid gap-3 md:grid-cols-2" aria-label={T.lista}>
+            <ul className="cap-par" aria-label={T.lista}>
               {lista.map((c) => (
                 <Cartao key={c.id} c={c} dados={dados} />
               ))}
