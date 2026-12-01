@@ -23,7 +23,9 @@ describe('notas sem texto de dado fictício', () => {
     expect(NOTAS_TATICO.T2.cuidados).toBe(
       'O prazo combinado (SLE) é um valor de configuração, publicado com data. Os prazos de hoje, publicados em 17/11/2026, são provisórios: saíram antes dos 60 dias de dados confiáveis e serão recalculados em janeiro de 2027. A data de cada prazo continua visível no cartão; quando o novo prazo for publicado, o anterior fica no histórico e os gráficos marcam a mudança. Prioridade sem prazo publicado fica como não definida.',
     )
-    expect(NOTAS_TATICO.T2.comoSeCalcula).toContain('A aderência aparece desde a primeira entrega')
+    expect(NOTAS_TATICO.T2.comoSeCalcula).toContain(
+      'O percentual de entregas no prazo aparece desde a primeira entrega.',
+    )
     expect(NOTAS_TATICO.T2.comoSeCalcula).not.toContain(
       'a que tem poucas entregas aparece com o aviso e sem prazo',
     )
@@ -90,7 +92,7 @@ describe('notas sem texto de dado fictício', () => {
       'é o prazo seguro (P85) do ciclo, contado do início do trabalho até a entrega (sem a fila anterior ao início, ao contrário do tempo total do pedido, que o T1 mostra)',
     )
     expect(texto).toContain(
-      'A aderência aparece desde a primeira entrega e, com poucas entregas, vem marcada como "amostra pequena" com o número de itens: leia como indício, não como conclusão.',
+      'Quando há poucas entregas, ele vem com o selo "amostra pequena" e o número de itens: leia como indício, não como conclusão.',
     )
   })
 
@@ -111,7 +113,13 @@ describe('K-985: nota do T2 em parágrafos e nome do mapa de calor', () => {
     expect(paragrafos[0]).toContain('contamos quantas levaram esse prazo ou menos.')
     expect(paragrafos[1]).toMatch(/^Cartão sem prioridade fica fora/)
     expect(paragrafos[1]).toMatch(/prazo de zero dia\.$/)
-    expect(paragrafos[2]).toMatch(/^A aderência aparece desde a primeira entrega/)
+    expect(paragrafos[2]).toMatch(
+      /^O percentual de entregas no prazo aparece desde a primeira entrega\./,
+    )
+    expect(paragrafos[2]).toContain(
+      'saíram antes de reunir 60 dias de dados confiáveis (a contagem começa quando o jeito de calcular mudou)',
+    )
+    expect(paragrafos[2]).not.toContain('aderência')
     for (const p of paragrafos) expect(p.length).toBeLessThan(900)
   })
 
@@ -119,7 +127,7 @@ describe('K-985: nota do T2 em parágrafos e nome do mapa de calor', () => {
     const { comoSeCalcula, cuidados } = NOTAS_TATICO.T2
     expect(cuidados).toContain('O prazo combinado (SLE) é um valor de configuração')
     expect(comoSeCalcula).toContain(
-      'A prioridade que não tem prazo publicado aparece com a frase "Prazo combinado (SLE) não definido".',
+      'A prioridade sem prazo publicado aparece com a frase "Prazo combinado (SLE) não definido".',
     )
     expect(comoSeCalcula).not.toContain('"o SLE não está definido"')
   })
