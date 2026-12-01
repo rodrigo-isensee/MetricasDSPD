@@ -41,6 +41,8 @@ describe('119 F2: Visão executiva montada (E1.156)', () => {
         'cartoes-topo',
         'distribuicao-capacidade',
         'bloco-capacidade',
+        'governanca',
+        'evolucao-historica',
         'transversais',
         'tabela-pessoas',
       ]),

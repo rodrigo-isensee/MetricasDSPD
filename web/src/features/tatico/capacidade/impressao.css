@@ -1,8 +1,25 @@
-/* 119 F2a: a folha de impressão da Capacidade esconde os filtros, os botões de CSV e as abas; o painel ativo e o rodapé saem como na tela. */
+/* 119 F2a: a folha de impressão da Capacidade esconde os campos e botões dos filtros, os botões de CSV e as abas; o painel ativo e o rodapé saem como na tela.
+   E1.508: a nota da linha de base (com o aviso "Base parcial") continua na folha: só os outros filhos do grupo de filtros somem. */
 @media print {
-  [data-testid='filtros-capacidade'],
+  [data-testid='filtros-capacidade'] > :not([data-testid='nota-linha-de-base']),
   [data-testid='botoes-exportar'],
   [data-testid='seletor-local-capacidade'] > [role='tablist'] {
     display: none !important;
+  }
+  /* E1.460: a faixa índigo sai com fundo branco e texto escuro (o navegador não imprime fundo) e o cartão não quebra. */
+  .cap-faixa {
+    margin-inline: 0;
+    padding-inline: 20px;
+    background: #ffffff !important;
+    border-bottom-color: #cfd1e6 !important;
+  }
+  .cap-faixa-rotulo,
+  .cap-faixa-h1,
+  .cap-faixa-titulo,
+  .cap-faixa-sub {
+    color: #1a1f2b !important;
+  }
+  .cap-cartao {
+    break-inside: avoid;
   }
 }

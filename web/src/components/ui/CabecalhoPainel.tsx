@@ -20,6 +20,9 @@ interface Props {
   frescor?: React.ReactNode
   /** Conteúdo extra no cabeçalho (seletor de cadência, recorte). */
   children?: React.ReactNode
+  /** Classes do `h1` e da pergunta no lugar das padrão (a aba Capacidade as usa na faixa índigo). */
+  classeTitulo?: string
+  classePergunta?: string
 }
 
 /**
@@ -36,6 +39,8 @@ export function CabecalhoPainel({
   copiarLink = true,
   frescor,
   children,
+  classeTitulo,
+  classePergunta,
 }: Props) {
   const [aviso, setAviso] = useState('')
   // Cada cópia bem-sucedida soma 1: um segundo toque dentro dos 5 s reinicia o prazo e reanuncia (K-455).
@@ -105,7 +110,7 @@ export function CabecalhoPainel({
     <div className="flex flex-col gap-2" data-testid={`painel-${slug}`}>
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
         <div className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1">
-          <h1 tabIndex={-1} data-foco-rota className="text-2xl font-bold">
+          <h1 tabIndex={-1} data-foco-rota className={classeTitulo ?? 'text-2xl font-bold'}>
             {titulo}
           </h1>
           <p className="min-h-5 text-sm text-texto-2">
@@ -144,7 +149,7 @@ export function CabecalhoPainel({
           </div>
         )}
       </div>
-      <p className="text-sm text-texto-2">
+      <p className={classePergunta ?? 'text-sm text-texto-2'}>
         {pergunta}
         {publico ? ` ${publico}` : ''}
       </p>

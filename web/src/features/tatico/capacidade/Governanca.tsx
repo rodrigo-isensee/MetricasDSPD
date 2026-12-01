@@ -1,7 +1,7 @@
 import type { InvestimentoCapacidade } from '@metricas-dspd/contratos'
 import { Secao } from '@/components/ui'
 import { fmtHoras } from '@/features/apontamento/formatar'
-import { GOVERNANCA as T, ROTULO_CATEGORIA } from './textos'
+import { GOVERNANCA as T, LINHA_SECAO, ROTULO_CATEGORIA } from './textos'
 
 const horas = (segundos: number | null) => (segundos === null ? T.traco : fmtHoras(segundos))
 
@@ -45,7 +45,7 @@ function ProvaReal({ prova }: { prova: Prova }) {
 /** Bloco Governança × finalidade: valores prontos do DTO; a coluna do Unidesk nunca mostra número; Sustentação vem do Acelerato. */
 export function Governanca({ governanca }: { governanca: InvestimentoCapacidade['governanca'] }) {
   return (
-    <Secao id="governanca" titulo={T.titulo}>
+    <Secao id="governanca" titulo={T.titulo} pergunta={LINHA_SECAO.governanca}>
       <div className="col-span-full flex flex-col gap-3" data-testid="governanca">
         {governanca ? (
           <>

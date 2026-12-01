@@ -1,0 +1,214 @@
+/*
+ * E1.460 (P2): casca da aba Capacidade portada do protótipo do dono (o HTML não está versionado; a comparação está em docs/ux/123-capacidade-vs-prototipo.md).
+ * Tema escopado em `.cap-tema`: nenhum outro painel muda. Claro = cores do protótipo; escuro = cores equivalentes do sistema.
+ * Medidas do protótipo: canto de 14 px, respiro de 17 px, título de seção de 21 px, abas com sublinhado amarelo de 4 px.
+ */
+.cap-tema {
+  --cap-fundo: #f6f6fb;
+  --cap-painel: #ffffff;
+  --cap-tinta: #1a1f2b;
+  --cap-suave: #4f5866;
+  --cap-linha: #e3e5ef;
+  --cap-indigo: #212492;
+  --cap-faixa: #212492;
+  --cap-faixa-texto: #d9daf2;
+  --cap-amarelo: #f5ec5a;
+  --cap-raio: 14px;
+  background: var(--cap-fundo);
+  color: var(--cap-tinta);
+  display: flex;
+  flex-direction: column;
+}
+
+[data-theme='dark'] .cap-tema {
+  --cap-fundo: var(--fundo);
+  --cap-painel: var(--superficie);
+  --cap-tinta: var(--texto);
+  --cap-suave: var(--texto-2);
+  --cap-linha: var(--borda);
+  --cap-indigo: var(--acento);
+  --cap-faixa: #171a6e;
+}
+
+/* Faixa índigo com borda inferior amarela, rótulo, título e subtítulo do protótipo. */
+.cap-faixa {
+  background: var(--cap-faixa);
+  color: #ffffff;
+  padding: 30px 20px;
+  border-bottom: 6px solid var(--cap-amarelo);
+  /* E1.508: de ponta a ponta da janela, como no protótipo; o texto continua alinhado ao miolo. */
+  margin-inline: calc(50% - 50vw);
+  padding-inline: calc(50vw - 50% + 20px);
+}
+/* A faixa de 100vw inclui a barra de rolagem: sem isto a página ganharia rolagem horizontal. */
+body:has(.cap-tema) {
+  overflow-x: clip;
+}
+.cap-faixa-rotulo {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--cap-amarelo);
+}
+.cap-faixa-h1 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+}
+.cap-faixa-titulo {
+  margin: 0;
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 700;
+  line-height: 1.12;
+  color: #ffffff;
+}
+.cap-faixa-sub {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--cap-faixa-texto);
+}
+
+/* Miolo: a coluna de seções do protótipo. */
+.cap-miolo {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 22px 20px 40px;
+}
+.cap-corpo {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* Filtros e botões numa linha só; a nota da linha de base fica à direita, em letra pequena (até 420 px). A ordem no DOM é a da tela: o aviso dos nomes reais fica logo depois do botão da lista por pessoa. */
+.cap-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+.cap-filtros label {
+  color: var(--cap-suave);
+  font-size: 12px;
+  font-weight: 650;
+}
+.cap-filtros select,
+.cap-filtros button {
+  border: 1px solid #c9cce0;
+  border-radius: 8px;
+  background: var(--cap-painel);
+  color: var(--cap-tinta);
+  padding: 9px 12px;
+  font-weight: 650;
+}
+.cap-filtros select {
+  font-weight: 400;
+}
+.cap-filtros [data-testid='botoes-exportar'] {
+  display: contents;
+}
+.cap-filtros [data-testid='botoes-exportar'] > p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--cap-suave);
+}
+.cap-filtros-nota {
+  margin: 0 0 0 auto;
+  max-width: 420px;
+  font-size: 12px;
+  color: var(--cap-suave);
+}
+
+/* Abas: texto cinza; a escolhida fica no painel com sublinhado amarelo de 4 px. */
+.cap-tema [role='tablist'] {
+  gap: 6px;
+  border-bottom: 1px solid var(--cap-linha);
+}
+.cap-tema [role='tab'] {
+  border-radius: 8px 8px 0 0;
+  border-bottom: 4px solid transparent;
+  background: transparent;
+  padding: 11px 14px;
+  font-weight: 650;
+  color: var(--cap-suave);
+}
+.cap-tema [role='tab'][aria-selected='true'] {
+  background: var(--cap-painel);
+  border-bottom-color: var(--cap-amarelo);
+  color: var(--cap-indigo);
+  font-weight: 800;
+}
+.cap-tema [role='tabpanel'] {
+  padding-top: 20px;
+}
+
+/* Título de seção índigo de 21 px com a linha explicativa cinza; dentro de um cartão, título de 16 px. */
+.cap-tema h2[data-cartao-titulo],
+.cap-tema .cap-titulo-secao {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  color: var(--cap-indigo);
+}
+.cap-tema .cap-cartao h2[data-cartao-titulo] {
+  font-size: 16px;
+  letter-spacing: 0;
+  color: var(--cap-tinta);
+}
+.cap-escopo {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--cap-suave);
+}
+
+/* Cartão branco com borda fina e canto de 14 px. O cartão do topo fica de fora: CartoesTopo.tsx é o dono dele (classes do Tailwind). */
+.cap-cartao,
+.cap-secao-cartao > section > .grade-sem-vazios,
+.cap-tema [data-testid='transversais'] > div {
+  background: var(--cap-painel);
+  border: 1px solid var(--cap-linha);
+  border-radius: var(--cap-raio);
+  padding: 17px;
+  min-width: 0;
+}
+.cap-tema [data-testid='transversais'] > div {
+  border-top: 4px solid var(--cap-indigo);
+}
+.cap-secao-cartao > section > .grade-sem-vazios {
+  overflow-x: auto;
+}
+
+/* Pares lado a lado (9 categorias e Capacidade; os dois gráficos da Evolução): uma coluna abaixo de 851 px. */
+.cap-par {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+@media (min-width: 851px) {
+  .cap-par {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Rodapé: "Como ler esta aba", a frase de finalidade e a frase final, em letra pequena. */
+.cap-rodape {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--cap-suave);
+}
+.cap-rodape h2 {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cap-tinta);
+}
+.cap-rodape p,
+.cap-rodape ul {
+  margin: 0;
+}

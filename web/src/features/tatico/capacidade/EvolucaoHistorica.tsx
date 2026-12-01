@@ -1,7 +1,13 @@
 import type { RespostaCapacidade } from '@metricas-dspd/contratos'
 import { Secao } from '@/components/ui'
 import { GraficoLinhas, type MesLinha, type SerieLinha } from './GraficoLinhas'
-import { COR_COBERTURA, COR_DISPONIBILIDADE, EVOLUCAO as T, GRUPOS_SERIE } from './textos'
+import {
+  COR_COBERTURA,
+  COR_DISPONIBILIDADE,
+  EVOLUCAO as T,
+  GRUPOS_SERIE,
+  LINHA_SECAO,
+} from './textos'
 
 /** Mês `AAAA-MM` de cada versão de critério da resposta (o contrato já entrega só a família `capacidade`), com a descrição (T2.6). */
 const criteriosPorMes = (dados: RespostaCapacidade) => {
@@ -59,36 +65,42 @@ export function EvolucaoHistorica({ dados }: { dados: RespostaCapacidade }) {
   ]
 
   return (
-    <Secao id="evolucao-historica" titulo={T.titulo}>
-      <div className="col-span-full flex flex-col gap-6" data-testid="evolucao-historica">
+    <Secao id="evolucao-historica" titulo={T.titulo} pergunta={LINHA_SECAO.evolucao}>
+      <div className="col-span-full flex flex-col gap-3" data-testid="evolucao-historica">
         <p className="text-sm text-texto-2">{T.legenda}</p>
-        {seriesGrupos.length === 0 ? (
-          <SemDado titulo={T.graficoGrupos.titulo} />
-        ) : (
-          <GraficoLinhas
-            titulo={T.graficoGrupos.titulo}
-            tabela={T.graficoGrupos.tabela}
-            meses={mesesInv}
-            series={seriesGrupos}
-            eixo={{ min: 0, max: 100 }}
-            testid="grafico-grupos"
-          />
-        )}
-        {serieCap === undefined || serieCap.length === 0 ? (
-          <SemDado titulo={T.graficoCapacidade.titulo} />
-        ) : (
-          <>
-            <GraficoLinhas
-              titulo={T.graficoCapacidade.titulo}
-              tabela={T.graficoCapacidade.tabela}
-              meses={mesesCap}
-              series={seriesCap}
-              eixo={{ min: 80, max: 100 }}
-              testid="grafico-capacidade"
-            />
-            <p className="text-xs text-texto-2">{T.graficoCapacidade.eixo}</p>
-          </>
-        )}
+        <div className="cap-par" data-testid="par-evolucao">
+          <div className="cap-cartao" data-testid="cartao-evolucao-grupos">
+            {seriesGrupos.length === 0 ? (
+              <SemDado titulo={T.graficoGrupos.titulo} />
+            ) : (
+              <GraficoLinhas
+                titulo={T.graficoGrupos.titulo}
+                tabela={T.graficoGrupos.tabela}
+                meses={mesesInv}
+                series={seriesGrupos}
+                eixo={{ min: 0, max: 100 }}
+                testid="grafico-grupos"
+              />
+            )}
+          </div>
+          <div className="cap-cartao" data-testid="cartao-evolucao-capacidade">
+            {serieCap === undefined || serieCap.length === 0 ? (
+              <SemDado titulo={T.graficoCapacidade.titulo} />
+            ) : (
+              <>
+                <GraficoLinhas
+                  titulo={T.graficoCapacidade.titulo}
+                  tabela={T.graficoCapacidade.tabela}
+                  meses={mesesCap}
+                  series={seriesCap}
+                  eixo={{ min: 80, max: 100 }}
+                  testid="grafico-capacidade"
+                />
+                <p className="text-xs text-texto-2">{T.graficoCapacidade.eixo}</p>
+              </>
+            )}
+          </div>
+        </div>
       </div>
     </Secao>
   )

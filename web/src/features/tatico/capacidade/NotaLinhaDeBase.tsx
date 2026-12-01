@@ -7,8 +7,10 @@ type Investimento = RespostaCapacidade['businessmap']['investimento']
 /** Nota da linha de base, toda do contrato: quantos meses entraram, quais, e "parcial" (base incompleta ou mês parcial). */
 export function NotaLinhaDeBase({
   base,
+  className = 'text-sm text-texto-2',
 }: {
   base: Pick<Investimento, 'mesesBase' | 'mesesDaBase' | 'baseIncompleta'>
+  className?: string
 }) {
   const texto =
     base.mesesBase === 0
@@ -17,7 +19,7 @@ export function NotaLinhaDeBase({
           .map((m) => `${fmtMes(m.mes)}${m.parcial ? ', mês parcial' : ''}`)
           .join('; ')})${base.baseIncompleta ? '. Base parcial.' : '.'}`
   return (
-    <p className="text-sm text-texto-2" data-testid="nota-linha-de-base">
+    <p className={className} data-testid="nota-linha-de-base">
       {texto}
     </p>
   )

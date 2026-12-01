@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { Botao } from '@/components/ui'
 import { fmtMes } from '@/lib/formatar'
 import { FILTROS } from './textos'
@@ -18,6 +19,10 @@ interface Props {
   onEquipe: (equipe: string) => void
   onRestaurar: () => void
   onImprimir: () => void
+  /** Botões de exportar, entre Restaurar e Imprimir (protótipo: tudo numa linha). */
+  exportar?: ReactNode
+  /** Nota da linha de base, à direita da linha, em letra pequena. */
+  nota?: ReactNode
 }
 
 const CLASSE_CAMPO = 'alvo rounded-md border border-borda-controle bg-superficie px-2 font-normal'
@@ -32,12 +37,14 @@ export function FiltrosCapacidade({
   onEquipe,
   onRestaurar,
   onImprimir,
+  exportar,
+  nota,
 }: Props) {
   return (
     <div
       role="group"
       aria-label={FILTROS.rotulo}
-      className="flex flex-wrap items-end gap-3"
+      className="cap-filtros"
       data-testid="filtros-capacidade"
     >
       <label className="flex flex-col gap-1 text-sm font-medium">
@@ -62,7 +69,9 @@ export function FiltrosCapacidade({
         </select>
       </label>
       <Botao onClick={onRestaurar}>{FILTROS.restaurar}</Botao>
+      {exportar}
       <Botao onClick={onImprimir}>{FILTROS.imprimir}</Botao>
+      {nota}
     </div>
   )
 }

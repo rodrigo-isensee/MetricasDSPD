@@ -7,6 +7,27 @@ export const TITULO = 'Capacidade'
 
 export const PERGUNTA = 'Onde investimos nossa capacidade e o que ela gerou?'
 
+/** E1.460 (P2): rótulo da faixa índigo, igual ao do protótipo. O selo "PROTÓTIPO · DADOS SIMULADOS" fica fora: a tela usa dado real. */
+export const FAIXA_ROTULO = 'Unifique · Depto de Desenvolvimento · Capacidade & resultados'
+
+/** Seção de abertura da Visão executiva (protótipo): título e linha de escopo (mês · equipe · meses da linha de base). */
+export const SECAO_TOPO = {
+  titulo: 'Capacidade e investimento',
+  escopo: (mes: string, equipe: string, base: string) =>
+    `${mes} · ${equipe} · linha de base: ${base}`,
+  baseMedia: (meses: string) => `média de ${meses}`,
+  semBase: 'sem linha de base',
+} as const
+
+/** Linha explicativa de cada seção da Visão executiva (textos do protótipo). */
+export const LINHA_SECAO = {
+  governanca:
+    'O limite de 100 h (esforço total da demanda) define o rito: melhoria fica no Unidesk; projeto é registrado no PPM (direto, quando já se sabe que passa de 100 h, ou após a triagem no Unidesk) e passa pelo Comitê de Portfólio. Não define a finalidade.',
+  evolucao: 'Mesma equipe selecionada · meses até o período escolhido.',
+  transversais:
+    'Valem para todas as categorias. Sem boa cobertura, nenhum outro indicador é confiável.',
+} as const
+
 export const SUBTITULO =
   '9 categorias de investimento, ausências medidas à parte, resultados comparados com a linha de base'
 
