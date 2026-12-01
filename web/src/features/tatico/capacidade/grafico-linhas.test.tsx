@@ -80,4 +80,49 @@ describe('GraficoLinhas (F2d)', () => {
     const d = container.querySelector('path')?.getAttribute('d') ?? ''
     expect(d).toMatch(/^M[\d.]+,[\d.]+ L[\d.]+,[\d.]+$/)
   })
+
+  it('desenha 5 marcas no eixo, de 80 a 100', () => {
+    montar()
+    const svg = screen.getByRole('img', { name: 'Gráfico de teste' })
+    const marcas = Array.from(svg.querySelectorAll('text'))
+      .map((t) => t.textContent)
+      .filter((t) => t.includes('%'))
+    expect(marcas).toHaveLength(5)
+    expect(marcas[0]).toMatch(/80/)
+    expect(marcas[4]).toMatch(/100/)
+  })
+
+  it('a legenda traz a amostra de cada série com o mesmo traço da linha do gráfico', () => {
+    const duas = [
+      ...series,
+      { id: 'b', rotulo: 'Cobertura', cor: '#ea580c', valores: [85, 86, 87] },
+    ]
+    const { container } = render(
+      <GraficoLinhas
+        titulo="Gráfico de teste"
+        tabela="Tabela de teste"
+        meses={meses}
+        series={duas}
+        eixo={{ min: 80, max: 100 }}
+        testid="g3"
+      />,
+    )
+    const amostras = screen.getAllByTestId('amostra-serie')
+    expect(amostras).toHaveLength(2)
+    const tracoLegenda = amostras.map((a) =>
+      a.querySelector('line')?.getAttribute('stroke-dasharray'),
+    )
+    const tracoGrafico = Array.from(container.querySelectorAll('svg[role="img"] path')).map((p) =>
+      p.getAttribute('stroke-dasharray'),
+    )
+    expect(tracoLegenda).toEqual(tracoGrafico)
+    expect(tracoLegenda[0]).not.toBe(tracoLegenda[1])
+  })
+
+  it('deixa a tabela equivalente recolhida atrás de Ver como tabela', () => {
+    montar()
+    const detalhes = screen.getByTestId<HTMLDetailsElement>('tabela-recolhida')
+    expect(detalhes.open).toBe(false)
+    expect(within(detalhes).getByText('Ver como tabela')).toBeInTheDocument()
+  })
 })

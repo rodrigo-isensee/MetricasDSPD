@@ -41,7 +41,7 @@ export function GraficoLinhas({ titulo, tabela, meses, series, eixo, testid }: P
     const c = Math.min(eixo.max, Math.max(eixo.min, v))
     return MT + ((eixo.max - c) * (A - MT - MB)) / (eixo.max - eixo.min)
   }
-  const ticks = [eixo.min, (eixo.min + eixo.max) / 2, eixo.max]
+  const ticks = [0, 1, 2, 3, 4].map((i) => eixo.min + ((eixo.max - eixo.min) * i) / 4)
   const caminho = (valores: (number | null)[]) =>
     valores
       .map((v, i) => (v === null ? null : `${x(i)},${y(v)}`))
@@ -108,50 +108,61 @@ export function GraficoLinhas({ titulo, tabela, meses, series, eixo, testid }: P
         ))}
       </svg>
       <ul className="flex flex-wrap gap-x-4 text-sm text-texto-2" aria-label="Legenda">
-        {series.map((s) => (
+        {series.map((s, k) => (
           <li key={s.id} className="flex items-center gap-1">
-            <span
-              aria-hidden
-              className="inline-block size-3 rounded-sm"
-              style={{ background: s.cor }}
-            />
+            <svg aria-hidden width={28} height={12} viewBox="0 0 28 12" data-testid="amostra-serie">
+              <line
+                x1={0}
+                x2={28}
+                y1={6}
+                y2={6}
+                stroke={s.cor}
+                strokeWidth={2}
+                strokeDasharray={TRACOS[k % TRACOS.length]}
+              />
+            </svg>
             {s.rotulo}
           </li>
         ))}
       </ul>
-      <table className="w-full text-sm" aria-label={tabela}>
-        <thead>
-          <tr>
-            <th scope="col" className="text-left font-semibold">
-              {T.mes}
-            </th>
-            {series.map((s) => (
-              <th key={s.id} scope="col" className="text-left font-semibold">
-                {s.rotulo}
+      <details className="text-sm" data-testid="tabela-recolhida">
+        <summary className="cursor-pointer font-semibold text-texto-2">{T.verComoTabela}</summary>
+        <table className="mt-2 w-full text-sm" aria-label={tabela}>
+          <thead>
+            <tr>
+              <th scope="col" className="text-left font-semibold">
+                {T.mes}
               </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {meses.map((m, i) => (
-            <tr key={m.mes} data-testid="linha-mes">
-              <th scope="row" className="text-left font-normal">
-                {fmtMes(m.mes)}
-                {m.parcial && <span className="block text-xs text-alerta">{T.parcial}</span>}
-                {m.criterio !== undefined && (
-                  <span className="block text-xs text-texto-2">{T.criterioNoMes(m.criterio)}</span>
-                )}
-              </th>
-              {series.map((s) => {
-                const v = s.valores[i]
-                return (
-                  <td key={s.id}>{v === null || v === undefined ? T.semDado : fmtPct(v, 1)}</td>
-                )
-              })}
+              {series.map((s) => (
+                <th key={s.id} scope="col" className="text-left font-semibold">
+                  {s.rotulo}
+                </th>
+              ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {meses.map((m, i) => (
+              <tr key={m.mes} data-testid="linha-mes">
+                <th scope="row" className="text-left font-normal">
+                  {fmtMes(m.mes)}
+                  {m.parcial && <span className="block text-xs text-alerta">{T.parcial}</span>}
+                  {m.criterio !== undefined && (
+                    <span className="block text-xs text-texto-2">
+                      {T.criterioNoMes(m.criterio)}
+                    </span>
+                  )}
+                </th>
+                {series.map((s) => {
+                  const v = s.valores[i]
+                  return (
+                    <td key={s.id}>{v === null || v === undefined ? T.semDado : fmtPct(v, 1)}</td>
+                  )
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </details>
     </div>
   )
 }

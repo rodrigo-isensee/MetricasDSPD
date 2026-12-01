@@ -290,14 +290,15 @@ export const EVOLUCAO = {
   },
   disponibilidade: 'Disponibilidade',
   cobertura: 'Cobertura',
+  verComoTabela: 'Ver como tabela',
 } as const
 
 /** Grupos da série do investimento, com rótulo e cor fixos (cor e traço distinguem as linhas). */
 export const GRUPOS_SERIE = [
   { id: 'evolucao-adequacao', rotulo: 'Evolução e adequação', cor: '#4f46e5' },
   { id: 'sustentacao', rotulo: 'Sustentação', cor: '#ea580c' },
-  { id: 'consultoria-discovery', rotulo: 'Consultoria e Discovery', cor: '#059669' },
-  { id: 'capacitacao-administrativo', rotulo: 'Capacitação e Administrativo', cor: '#64748b' },
+  { id: 'consultoria-discovery', rotulo: 'Consultoria + Discovery', cor: '#059669' },
+  { id: 'capacitacao-administrativo', rotulo: 'Capacitação + Administrativo', cor: '#64748b' },
 ] as const
 
 export const COR_DISPONIBILIDADE = '#4f46e5'

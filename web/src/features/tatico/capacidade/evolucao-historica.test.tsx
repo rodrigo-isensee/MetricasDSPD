@@ -77,4 +77,14 @@ describe('EvolucaoHistorica (F2d)', () => {
     expect(traco?.getAttribute('d')).toBe('')
     expect(grafico.querySelectorAll('circle[fill="#ea580c"]')).toHaveLength(0)
   })
+
+  it('usa os nomes com + e o eixo de 0 a 80 no gráfico dos grupos', () => {
+    render(<EvolucaoHistorica dados={dto} />)
+    const grafico = screen.getByTestId('grafico-grupos')
+    expect(within(grafico).getAllByText('Consultoria + Discovery').length).toBeGreaterThan(0)
+    expect(within(grafico).getAllByText('Capacitação + Administrativo').length).toBeGreaterThan(0)
+    const eixo = Array.from(grafico.querySelectorAll('svg text')).map((t) => t.textContent)
+    expect(eixo).toContain('80%')
+    expect(eixo).not.toContain('100%')
+  })
 })

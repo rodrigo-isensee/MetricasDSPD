@@ -9,9 +9,10 @@ import CapacidadePage from './CapacidadePage'
 const dados = gerarCapacidadeMock({ hoje: '2026-11-15T12:00:00-03:00' })
 
 function montar() {
-  const roteador = createMemoryRouter([{ path: '*', element: <CapacidadePage dados={dados} /> }], {
-    initialEntries: ['/tatico/capacidade'],
-  })
+  const roteador = createMemoryRouter(
+    [{ path: '*', element: <CapacidadePage estado="vazio" dados={dados} /> }],
+    { initialEntries: ['/tatico/capacidade'] },
+  )
   return render(
     <Provedores fonte={fonteDeTeste}>
       <RouterProvider router={roteador} />
