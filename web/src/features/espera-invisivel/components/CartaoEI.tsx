@@ -244,8 +244,8 @@ export function CartaoEI({ nivel, q, aplicaveis, periodo, className }: Props) {
     leitura = valor
       ? nivel === 'FL1'
         ? undefined
-        : `${nome}${nome ? 'o' : 'O'} cliente espera ${fmt(valor.cliente)} (mediana); o time tem o pedido por ${fmt(valor.time)}. ${nivel === 'SUST' ? leituraPartesSust(valor, fmt) : `${fmtPct(valor.indicePct, 0)} do tempo do solicitante acontece fora da nossa gestão.${est.status === 'insuficiente' ? ` Com poucos ${unico ? 'projetos' : 'itens'}, leia como indício.` : valor.acimaDe50 ? ' Acima de 50% a discussão é de fila, não de produtividade da equipe.' : ''}`}${unico ? ' Todos os tipos de projeto estão juntos.' : ''}`
-      : `${nome}${fmtInteiro(est.n)} ${unico ? 'projetos' : 'itens'}: o servidor ainda não trouxe o valor desta amostra; nada a mostrar ainda.`
+        : `${nome}${nome ? 'o' : 'O'} cliente espera ${fmt(valor.cliente)} (mediana); o time tem o pedido por ${fmt(valor.time)}. ${nivel === 'SUST' ? [leituraPartesSust(valor, fmt), est.status === 'insuficiente' ? 'Com poucos chamados, leia como indício.' : ''].filter(Boolean).join(' ') : `${fmtPct(valor.indicePct, 0)} do tempo do solicitante acontece fora da nossa gestão.${est.status === 'insuficiente' ? ` Com poucos ${unico ? 'projetos' : 'itens'}, leia como indício.` : valor.acimaDe50 ? ' Acima de 50% a discussão é de fila, não de produtividade da equipe.' : ''}`}${unico ? ' Todos os tipos de projeto estão juntos.' : ''}`
+      : `${nome}${contagemDaAmostra(est.n, d.base.unidade)}: o valor desta amostra ainda não está disponível.`
   }
   const valorDoMes = (p: NonNullable<typeof seg>['serie'][number]) =>
     p.cliente === null ? p.medianasAmostraPequena?.valor : undefined
