@@ -3,6 +3,13 @@
 server {
   listen 8080;
   root /usr/share/nginx/html;
+  # K-722: compressão gzip (JSON da API e bundle estático). proxied any: atrás de proxy/ingress a requisição traz Via. Vary evita cache servir versão errada.
+  gzip on;
+  gzip_comp_level 5;
+  gzip_min_length 1024;
+  gzip_proxied any;
+  gzip_vary on;
+  gzip_types application/json application/javascript text/css image/svg+xml;
   # `Host` original ($host, sem porta) para a validação de Host/Origin da aba Apontamento valer atrás do proxy (ADR 0020 revisão 4, R4-5).
   location /api/ { proxy_pass ${API_UPSTREAM}; proxy_set_header Host $host; proxy_set_header X-Request-Id $request_id; }
   location /health { proxy_pass ${API_UPSTREAM}; }
