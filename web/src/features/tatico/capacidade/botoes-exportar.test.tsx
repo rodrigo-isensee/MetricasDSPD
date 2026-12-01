@@ -143,6 +143,16 @@ describe('119 F5b: botões de CSV da aba Capacidade (E1.91)', () => {
       expect(aviso).toBeEmptyDOMElement()
     })
 
+    it('baixar em A, trocar para B e voltar a A sem baixar não traz o status de volta', () => {
+      const { aviso, baixar, rerender } = baixarNoStatus()
+      baixar()
+      expect(aviso).not.toBeEmptyDOMElement()
+      rerender(<BotoesExportar dados={dados} mes="2026-10" equipe="time-b" />)
+      expect(aviso).toBeEmptyDOMElement()
+      rerender(<BotoesExportar dados={dados} mes="2026-10" equipe="todas" />)
+      expect(aviso).toBeEmptyDOMElement()
+    })
+
     it('se a lista fica sem pessoas depois do download, o status não continua dizendo que baixou', () => {
       const { aviso, baixar, rerender } = baixarNoStatus()
       baixar()
