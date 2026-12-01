@@ -108,7 +108,14 @@ describe('K-658 L13, frase-resumo com amostra pequena', () => {
 })
 
 describe('K-983, ressalva de indício fora do FL3', () => {
-  function q(nivel: 'FL1' | 'SUST', status: string, n: number, unidade: string, extra = {}) {
+  function q(
+    nivel: 'FL1' | 'FL2' | 'SUST',
+    status: string,
+    n: number,
+    unidade: string,
+    extra = {},
+    segmentoPor: 'todos' | 'tipo' = 'todos',
+  ) {
     return {
       estado: 'ok',
       erro: null,
@@ -116,7 +123,7 @@ describe('K-983, ressalva de indício fora do FL3', () => {
       recarregar: () => undefined,
       dados: {
         nivel,
-        segmentoPor: 'todos',
+        segmentoPor,
         base: { unidade },
         segmentos: [
           {
@@ -148,6 +155,19 @@ describe('K-983, ressalva de indício fora do FL3', () => {
     expect(leitura).toHaveTextContent(
       /os três não somam o tempo do cliente\. Com poucos chamados, leia como indício\./,
     )
+  })
+  it('FL2 por tipo com amostra pequena: "Com poucos itens, leia como indício." e sem o aviso de fila', async () => {
+    renderizarCartao(
+      <CartaoEI
+        nivel="FL2"
+        periodo={{} as never}
+        q={q('FL2', 'insuficiente', 5, 'itens', {}, 'tipo')}
+      />,
+    )
+    const leitura = await screen.findByTestId('leitura-EI-FL2')
+    expect(leitura).toHaveTextContent('Com poucos itens, leia como indício.')
+    expect(leitura).not.toHaveTextContent(/Acima de 50%/)
+    expect(leitura).not.toHaveTextContent('Todos os tipos de projeto estão juntos.')
   })
   it('SUST ok: sem a ressalva', async () => {
     renderizarCartao(

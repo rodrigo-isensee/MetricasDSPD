@@ -121,6 +121,54 @@ describe('K-658 L7a: E2 com 1 a 19 itens', () => {
     expect(within(el).getByText(/^Amostra pequena: 12 itens entregues\./)).toBeInTheDocument()
   })
 
+  it('com o irmão do número grande em 12 e o semáforo em 9, o selo do número diz 12 e o do semáforo diz 9', async () => {
+    const el = await abrir(
+      e2(
+        12,
+        true,
+        {
+          evolucaoVinculadaAmostraPequena: { n: 12, valor: 80 },
+          statusMetaAmostraPequena: { n: 9, valor: 'fora' as const },
+        },
+        12,
+      ),
+    )
+    const kpi = await within(el).findByTestId('e2-kpi')
+    expect(kpi).toHaveTextContent('80%')
+    const semaforo = within(el).getAllByText(
+      /^Semáforo da meta: amostra pequena, 9 itens entregues\./,
+    )
+    expect(semaforo).toHaveLength(1)
+    // O selo do número grande e o da lista de categorias, ambos com o n do irmão (12).
+    expect(
+      within(el).getAllByText(/^Amostra pequena: 12 itens entregues\./).length,
+    ).toBeGreaterThan(0)
+    expect(within(el).queryByText(/Semáforo da meta: amostra pequena, 12 /)).not.toBeInTheDocument()
+  })
+
+  it('com o n do semáforo igual ao n do irmão do número, um selo só: sem o selo do semáforo', async () => {
+    const el = await abrir(
+      e2(
+        9,
+        true,
+        {
+          evolucaoVinculadaAmostraPequena: { n: 9, valor: 80 },
+          statusMetaAmostraPequena: { n: 9, valor: 'fora' as const },
+        },
+        9,
+      ),
+    )
+    await within(el).findByTestId('e2-kpi')
+    expect(within(el).queryByText(/Semáforo da meta: amostra pequena/)).not.toBeInTheDocument()
+    expect(within(el).getAllByText(/^Amostra pequena: 9 itens entregues\./).length).toBeGreaterThan(
+      0,
+    )
+    // O semáforo continua explicado na leitura do cartão.
+    expect(within(el).getByTestId('leitura-E2')).toHaveTextContent(
+      'O semáforo é de amostra pequena, sobre a meta de 60%.',
+    )
+  })
+
   it('a leitura usa o n do irmão, o mesmo do selo (CA-K986-3)', async () => {
     const el = await abrir(e2(12, true, {}, 9))
     expect(await within(el).findByTestId('selo-amostra-pequena')).toHaveTextContent(
