@@ -216,6 +216,39 @@ function leituraPartesSust(
   return `A fila inicial tem mediana de ${fmt(v.filaInicial)} e a espera fora do time, de ${fmt(v.espera)}. Cada número é a mediana da parte; os três não somam o tempo do cliente.`
 }
 
+type ValorEI = NonNullable<ResultadoEI['segmentos'][number]['estatistica']['valor']>
+
+/** Ressalva ao fim da frase de FL2 e FL3: amostra pequena vira indício e dispensa o aviso de fila. */
+function ressalvaFila(pequena: boolean, unico: boolean, acimaDe50: boolean): string {
+  if (pequena) return ` Com poucos ${unico ? 'projetos' : 'itens'}, leia como indício.`
+  return acimaDe50 ? ' Acima de 50% a discussão é de fila, não de produtividade da equipe.' : ''
+}
+
+/** Frase da SUST: as três partes e, com amostra pequena, a ressalva de indício. */
+function fraseDasPartesSust(valor: ValorEI, fmt: (n: number) => string, pequena: boolean): string {
+  return [leituraPartesSust(valor, fmt), pequena ? 'Com poucos chamados, leia como indício.' : '']
+    .filter(Boolean)
+    .join(' ')
+}
+
+/** Frase de leitura do cartão nos níveis sem partes em destaque (FL2, FL3 e SUST); o FL1 usa `leituraFL1`. */
+function fraseDoNivel(a: {
+  nivel: Nivel
+  nome: string
+  valor: ValorEI
+  fmt: (n: number) => string
+  pequena: boolean
+  unico: boolean
+}): string {
+  const { nivel, nome, valor, fmt, pequena, unico } = a
+  const abertura = `${nome}${nome ? 'o' : 'O'} cliente espera ${fmt(valor.cliente)} (mediana); o time tem o pedido por ${fmt(valor.time)}. `
+  const corpo =
+    nivel === 'SUST'
+      ? fraseDasPartesSust(valor, fmt, pequena)
+      : `${fmtPct(valor.indicePct, 0)} do tempo do solicitante acontece fora da nossa gestão.${ressalvaFila(pequena, unico, valor.acimaDe50)}`
+  return `${abertura}${corpo}${unico ? ' Todos os tipos de projeto estão juntos.' : ''}`
+}
+
 const maiusculo = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
 /** Cartão de Espera invisível de UM nível: abas por segmento nos níveis que separam por classe (FL1, FL2, SUST); o FL3 tem segmento único, sem aba. Sempre as duas visões juntas. */
@@ -244,7 +277,14 @@ export function CartaoEI({ nivel, q, aplicaveis, periodo, className }: Props) {
     leitura = valor
       ? nivel === 'FL1'
         ? undefined
-        : `${nome}${nome ? 'o' : 'O'} cliente espera ${fmt(valor.cliente)} (mediana); o time tem o pedido por ${fmt(valor.time)}. ${nivel === 'SUST' ? [leituraPartesSust(valor, fmt), est.status === 'insuficiente' ? 'Com poucos chamados, leia como indício.' : ''].filter(Boolean).join(' ') : `${fmtPct(valor.indicePct, 0)} do tempo do solicitante acontece fora da nossa gestão.${est.status === 'insuficiente' ? ` Com poucos ${unico ? 'projetos' : 'itens'}, leia como indício.` : valor.acimaDe50 ? ' Acima de 50% a discussão é de fila, não de produtividade da equipe.' : ''}`}${unico ? ' Todos os tipos de projeto estão juntos.' : ''}`
+        : fraseDoNivel({
+            nivel,
+            nome,
+            valor,
+            fmt,
+            pequena: est.status === 'insuficiente',
+            unico,
+          })
       : `${nome}${contagemDaAmostra(est.n, d.base.unidade)}: o valor desta amostra ainda não está disponível.`
   }
   const valorDoMes = (p: NonNullable<typeof seg>['serie'][number]) =>
