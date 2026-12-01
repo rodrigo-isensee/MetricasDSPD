@@ -92,6 +92,35 @@ describe('Distribuicao (F2c)', () => {
     expect(por(alterado.categorias[4]!.categoria)).toHaveTextContent(/h · ═ 0 p\.p\. vs\. base/)
   })
 
+  it('o limiar de 0,5 p.p. é fechado nas duas pontas: +0,5 vira ▲ com sinal e -0,5 vira ▼ (K-1004 A3)', () => {
+    const alterado = {
+      ...inv,
+      categorias: inv.categorias.map((c, i) => ({
+        ...c,
+        variacaoPp: i === 0 ? 0.5 : i === 1 ? -0.5 : i === 2 ? 0.49 : 0,
+      })),
+    }
+    render(<Distribuicao investimento={alterado} />)
+    const linhas = screen.getAllByTestId('linha-barra')
+    const por = (i: number) =>
+      linhas.find((l) =>
+        l.textContent.includes(ROTULO_CATEGORIA[alterado.categorias[i]!.categoria]),
+      )!
+    expect(por(0)).toHaveTextContent(/h · ▲ \+0,5 p\.p\. vs\. base/)
+    expect(por(1)).toHaveTextContent(/h · ▼ -0,5 p\.p\. vs\. base/)
+    expect(por(2)).toHaveTextContent(/h · ═ 0,5 p\.p\. vs\. base/)
+  })
+
+  it('a nota da Sustentação vem logo depois do Regulatório pelo id, mesmo com a ordem do DTO mudada (K-1004 A4)', () => {
+    const [reg] = inv.categorias.filter((c) => c.categoria === 'regulatorio')
+    const resto = inv.categorias.filter((c) => c.categoria !== 'regulatorio')
+    const alterado = { ...inv, categorias: [reg!, ...resto] }
+    render(<Distribuicao investimento={alterado} />)
+    const itens = [...screen.getByTestId('nota-sem-horas').parentElement!.children]
+    expect(itens.indexOf(screen.getByTestId('nota-sem-horas'))).toBe(1)
+    expect(itens[0]).toHaveTextContent('Regulatório')
+  })
+
   it('trilho na escala do protótipo (50% enche) e nota da Sustentação na 5ª posição', () => {
     const alterado = {
       ...inv,
