@@ -142,11 +142,7 @@ describe('F7b do 122: o índice segue o lugar efetivo e a habilitada, não o gru
     ['fluxo', 'Fluxo', ['o4']],
     SECAO_MAIS_METRICAS,
   ] as const
-  const comMarcacao = (
-    desabilitadas: string[],
-    noLugarComplementares: string[],
-    marcadoresVisiveis = true,
-  ) =>
+  const comMarcacao = (desabilitadas: string[], noLugarComplementares: string[]) =>
     ({
       cartoes: [
         { id: 'o3', grupo: 'nucleo' },
@@ -154,7 +150,6 @@ describe('F7b do 122: o índice segue o lugar efetivo e a habilitada, não o gru
         { id: 'o5', grupo: 'complementar' },
         { id: 'o4', grupo: 'nucleo' },
       ],
-      marcadoresVisiveis,
       estaOculto: () => false,
       lugar: (id: string) => (noLugarComplementares.includes(id) ? 'complementares' : 'painel'),
       habilitada: (id: string) => !desabilitadas.includes(id),
@@ -181,16 +176,8 @@ describe('F7b do 122: o índice segue o lugar efetivo e a habilitada, não o gru
     expect(nomes(comMarcacao([], ['o4']))).not.toContain('Fluxo')
   })
 
-  it('seção toda desabilitada: com marcadores o link fica (leva ao marcador); escondidos, sai', () => {
+  it('seção toda desabilitada: o link fica (leva ao marcador)', () => {
     expect(nomes(comMarcacao(['o4'], []))).toContain('Fluxo')
-  })
-
-  it('seção toda desabilitada com os marcadores escondidos não deixa link para o vazio', () => {
-    expect(nomes(comMarcacao(['o4'], [], false))).not.toContain('Fluxo')
-  })
-
-  it('só desabilitada nos complementares e marcadores escondidos: sem âncora de "Mais métricas"', () => {
-    expect(nomes(comMarcacao(['o5'], ['o5'], false))).not.toContain('Mais métricas')
   })
 })
 

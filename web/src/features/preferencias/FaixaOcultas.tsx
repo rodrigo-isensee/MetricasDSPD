@@ -1,4 +1,4 @@
-import { Link, useLocation } from 'react-router'
+import { useLocation } from 'react-router'
 import { AvisosCriterioOcultas } from './AvisosCriterioOcultas'
 import { focarQuandoAparecer } from './MarcadorDesabilitada'
 import { MostrarTodas } from './MostrarTodas'
@@ -22,7 +22,7 @@ export function FaixaOcultas() {
 
 /**
  * F7b do 122 (P3 = 3a, P-122-S1 = a): quantas métricas estão desabilitadas para todos neste painel, quantas delas são do
- * núcleo e desde quando. Fica na tela com os marcadores escondidos: é a marca de que alguém tirou métricas da tela de
+ * núcleo e desde quando. Fica sempre na tela: é a marca de que alguém tirou métricas da tela de
  * todos. Textos provisórios, a UX revisa.
  */
 function FaixaDesabilitadas({ p }: { p: PreferenciasPainel }) {
@@ -61,7 +61,7 @@ function FaixaDesabilitadas({ p }: { p: PreferenciasPainel }) {
 
 /**
  * Aviso no destino de um link direto (`#o2`, o do "Pede atenção") para uma métrica desabilitada para todos: não depende
- * da preferência de marcadores, para o link nunca cair no vazio. Some quando a pessoa a abre nesta visita.
+ * da preferência da pessoa, para o link nunca cair no vazio. Some quando a pessoa a abre nesta visita.
  */
 export function AvisoDestinoDesabilitada() {
   const p = usePreferenciasPainel()
@@ -101,8 +101,6 @@ export function AvisoDestinoDesabilitada() {
 function FaixaDaPessoa({ p }: { p: PreferenciasPainel }) {
   if (p.ocultos.size === 0) return null
   const ocultas = p.cartoes.filter((c) => p.ocultos.has(c.id))
-  // Com os marcadores escondidos a faixa é a única marca na tela: traz o nome (UX A4 do K-445) e diz por que não há marcador.
-  const escondidos = p.marcadoresVisiveis === false
   // B-122-2: "N de M" conta o painel; com algo de "Mais métricas" fora, a faixa diz os dois lugares, para não contradizer
   // "N ocultas". F7b: os dois contadores seguem o lugar efetivo e a habilitada, não o grupo do catálogo.
   const complementarOculta = p.complementaresVisiveis < p.complementaresTotal
@@ -123,15 +121,6 @@ function FaixaDaPessoa({ p }: { p: PreferenciasPainel }) {
             ? `${p.visiveis} de ${p.total} no painel e ${p.complementaresVisiveis} de ${p.complementaresTotal} em Mais métricas visíveis`
             : `${p.visiveis} de ${p.total} no painel visíveis`}
         </span>
-        {escondidos && (
-          <span className="text-texto-2">
-            Os marcadores estão escondidos nas{' '}
-            <Link to="/preferencias" className="text-acento underline">
-              Preferências
-            </Link>
-            .
-          </span>
-        )}
         <MostrarTodas />
         <Botao onClick={p.usarMinhas}>Usar minhas preferências</Botao>
       </div>

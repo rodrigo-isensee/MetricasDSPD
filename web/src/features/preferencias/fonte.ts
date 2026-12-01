@@ -9,12 +9,6 @@ import {
   type PreferenciasMetricas,
 } from '@metricas-dspd/contratos'
 
-/** Marcadores das métricas ocultas nos painéis: a pessoa os mostra (padrão) ou os esconde (K-445, U2). */
-export type MarcadoresOcultas = 'mostrar' | 'esconder'
-
-/** Chave própria: o perfil versionado do contrato (`CHAVE_PREFERENCIAS`) descarta campo que não conhece. */
-export const CHAVE_MARCADORES = 'metricas-dspd:marcadores-ocultas:v1'
-
 /** Marca local do aviso da migração da v1 (pedido 122, P-122-F): guardada ao fechar o aviso, nunca apagada. */
 export const CHAVE_AVISO_MIGRACAO = 'metricas-dspd:aviso-preferencias-122:v1'
 
@@ -29,9 +23,6 @@ export interface FontePreferencias {
   /** Ausente ou inválido vira o padrão (tudo visível): preferência corrompida nunca quebra o painel. */
   obter(): Promise<PreferenciasMetricas>
   salvar(p: PreferenciasMetricas): Promise<void>
-  /** Valor ausente, ilegível ou desconhecido vira `mostrar`: quem já tem preferência salva não muda. */
-  obterMarcadores?(): Promise<MarcadoresOcultas>
-  salvarMarcadores?(m: MarcadoresOcultas): Promise<void>
   /** A pessoa já fechou o aviso da migração neste navegador? Ausente ou ilegível vale `false`. */
   avisoMigracaoVisto?(): Promise<boolean>
   marcarAvisoMigracaoVisto?(): Promise<void>
@@ -76,18 +67,6 @@ export class LocalStoragePreferencias implements FontePreferencias {
     })
   }
 
-  obterMarcadores(): Promise<MarcadoresOcultas> {
-    return new Promise((resolver) => {
-      try {
-        resolver(
-          this.armazenamento.getItem(CHAVE_MARCADORES) === 'esconder' ? 'esconder' : 'mostrar',
-        )
-      } catch {
-        resolver('mostrar')
-      }
-    })
-  }
-
   avisoMigracaoVisto(): Promise<boolean> {
     return new Promise((resolver) => {
       try {
@@ -105,13 +84,6 @@ export class LocalStoragePreferencias implements FontePreferencias {
       } catch {
         // Sem gravar, o aviso volta na próxima carga: pior que isso é quebrar a tela.
       }
-      resolver()
-    })
-  }
-
-  salvarMarcadores(m: MarcadoresOcultas): Promise<void> {
-    return new Promise((resolver) => {
-      this.armazenamento.setItem(CHAVE_MARCADORES, m)
       resolver()
     })
   }

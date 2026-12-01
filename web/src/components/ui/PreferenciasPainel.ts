@@ -19,7 +19,7 @@ export interface PreferenciasPainel {
   lugar: (id: CartaoId) => Lugar
   /** Habilitada efetiva: a marcação para todos, mais o que a pessoa abriu nesta visita (P6 = 6a). */
   habilitada: (id: CartaoId) => boolean
-  /** Desabilitada para todos na marcação, sem olhar a visita: é o que a faixa, o marcador e os contadores leem. */
+  /** Desabilitada para todos na marcação, sem olhar a visita: é o que a faixa, a marca dela e os contadores leem. */
   desabilitadaParaTodos: (id: CartaoId) => boolean
   /** Cartões do painel desabilitados para todos (P-122-S1 = a: a faixa do topo diz quantas e desde quando). */
   desabilitadas: readonly CartaoCatalogo[]
@@ -41,17 +41,13 @@ export interface PreferenciasPainel {
   estaOculto: (id: CartaoId) => boolean
   /** A métrica está oculta no padrão da pessoa (gravado neste navegador), não só nesta visita. */
   ocultoNoPadrao: (id: CartaoId) => boolean
-  /** Desenha o marcador no lugar da métrica oculta (padrão); `false` = a pessoa escondeu os marcadores (K-445). */
-  marcadoresVisiveis?: boolean
   /** "Ocultar esta métrica": anuncia e leva o foco ao próximo título. */
   ocultarCartao: (id: CartaoId) => void
   /**
-   * "Mostrar O2 nesta visita" (botão que sai da tela): sem anúncio; o foco vai ao título do cartão ou ao rótulo do número.
+   * "Mostrar O2 nesta visita" (botão que sai da tela): sem anúncio; o foco vai ao título do cartão.
    * Na faixa "Pede atenção" (`'faixa'`) o botão vira o link "Ver O2" do mesmo item e o foco vai a ele, sem saltar na página (K-516).
    */
   mostrar: (id: CartaoId, de?: 'faixa') => void
-  /** "Mostrar" do marcador: devolve o cartão e leva o foco ao título dele. */
-  mostrarNoLugar: (id: CartaoId) => void
   /** Mostra várias de uma vez ('Mostrar métricas da seção'). */
   mostrarVarios: (ids: readonly CartaoId[]) => void
   alternar: (id: CartaoId, visivel: boolean) => void

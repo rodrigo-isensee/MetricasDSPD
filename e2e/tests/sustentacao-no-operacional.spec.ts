@@ -727,7 +727,7 @@ test.describe('Visão Resumo', () => {
     ).toBeVisible()
   })
 
-  test('CA-29 sem barra de filtros; guardados avisados; O3 oculto vira marcador e a série P85 some; nenhuma chave nova', async ({
+  test('CA-29 sem barra de filtros; guardados avisados; O3 oculto some sem deixar marca e a série P85 some; nenhuma chave nova', async ({
     page,
     painel,
   }) => {
@@ -736,9 +736,8 @@ test.describe('Visão Resumo', () => {
     await new PainelPage(page).esperarPronto({ resumo: true })
     await expect(page.getByTestId('barra-filtros')).toHaveCount(0)
     await expect(page.getByTestId('filtros-guardados')).toContainText('não se aplicam ao Resumo')
-    await expect(page.getByTestId('numero-p85-oculto')).toContainText(
-      'Este número está oculto nas suas preferências',
-    )
+    await expect(page.getByTestId('numero-p85')).toHaveCount(0)
+    await expect(page.getByTestId('numero-p85-oculto')).toHaveCount(0)
     await expect(page.getByTestId('tendencia-fluxo-p85')).toHaveCount(0)
     await expect(page.getByTestId('tendencia-fluxo-concluidos')).toBeVisible()
     expect(

@@ -11,7 +11,6 @@ import { MockFonteExibicao } from '@/features/exibicao/MockFonteExibicao'
 import { fmtData } from '@/lib/formatar'
 
 /** F7b do 122: faixa do topo "desabilitadas para todos" (P3, P-122-S1), contadores e hash pelo lugar e pela habilitada. */
-const CHAVE_MARCADORES = 'metricas-dspd:marcadores-ocultas:v1'
 const DESDE = '2026-11-28T10:00:00.000Z'
 
 const nucleo = cartoesDoPainel('tatico').filter((c) => c.grupo === 'nucleo').length
@@ -79,8 +78,7 @@ describe('Faixa do topo "desabilitadas para todos" (P3 = 3a, P-122-S1 = a)', () 
     )
   })
 
-  it('com os marcadores escondidos a faixa continua na tela', async () => {
-    window.localStorage.setItem(CHAVE_MARCADORES, 'esconder')
+  it('com a desabilitada marcada a faixa continua na tela', async () => {
     montar(marcacao({ desabilitar: ['t2'] }))
     expect(await screen.findByTestId('faixa-desabilitadas')).toBeVisible()
   })
@@ -185,8 +183,7 @@ describe('Hash pelo lugar (link do Pede atenção e do catálogo)', () => {
 })
 
 describe('Link para uma métrica desabilitada (nota da UX do F7a)', () => {
-  it('o destino avisa mesmo com os marcadores escondidos, e "Mostrar nesta visita" monta o cartão', async () => {
-    window.localStorage.setItem(CHAVE_MARCADORES, 'esconder')
+  it('o destino avisa, e "Mostrar nesta visita" monta o cartão', async () => {
     montar(marcacao({ desabilitar: ['t2'] }), '/tatico#t2')
     const aviso = await screen.findByTestId('aviso-destino-desabilitada')
     expect(aviso).toHaveTextContent(

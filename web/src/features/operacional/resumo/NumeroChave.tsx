@@ -46,20 +46,10 @@ export function NumeroChave({ estado, modelo, rotulo, id, codigo, onTentarDeNovo
   const emCalibracao = useEmCalibracao()
   const cartao = codigo.toLowerCase()
   const oculto = prefs?.estaOculto(cartao) ?? false
+  // Número oculto pela pessoa: some sem deixar marca nem espaço; a faixa do topo conta e deixa mostrar (UX A4).
+  if (oculto) return null
   let corpo
-  if (oculto) {
-    corpo = (
-      <div className="flex flex-col items-start gap-1 text-sm" data-testid={`numero-${id}-oculto`}>
-        <span>{TEXTO_RESUMO.oculto}</span>
-        <Botao
-          className="text-xs [@media(any-pointer:coarse)]:min-h-11 [@media(any-pointer:coarse)]:min-w-11"
-          onClick={() => prefs?.mostrar(cartao)}
-        >
-          {TEXTO_RESUMO.mostrarOculto}
-        </Botao>
-      </div>
-    )
-  } else if (estado === 'sem-dado-real') {
+  if (estado === 'sem-dado-real') {
     corpo = (
       <div
         className="flex flex-col items-start gap-1 text-sm text-texto-2"
@@ -165,11 +155,7 @@ export function NumeroChave({ estado, modelo, rotulo, id, codigo, onTentarDeNovo
       className="flex flex-col gap-1 rounded-md border border-borda bg-superficie-2 p-3"
       data-testid={`numero-${id}`}
     >
-      <dt
-        tabIndex={-1}
-        data-numero-cartao={cartao}
-        className="flex items-center gap-1 text-sm font-semibold outline-offset-2"
-      >
+      <dt className="flex items-center gap-1 text-sm font-semibold outline-offset-2">
         {modelo?.rotulo ?? rotulo}
         {(modelo ? modelo.termoTitulo : TERMO_DO_NUMERO[id]) && (
           <TermoDica id={(modelo ? modelo.termoTitulo : TERMO_DO_NUMERO[id]) as string} />
@@ -177,14 +163,12 @@ export function NumeroChave({ estado, modelo, rotulo, id, codigo, onTentarDeNovo
       </dt>
       <dd className="m-0 flex flex-col gap-1">
         {corpo}
-        {!oculto && (
-          <Link
-            to={destinoDe(`#${cartao}`)}
-            className="alvo inline-flex items-center text-sm text-acento underline"
-          >
-            {modelo?.link ?? LINK_NUMERO[id]}
-          </Link>
-        )}
+        <Link
+          to={destinoDe(`#${cartao}`)}
+          className="alvo inline-flex items-center text-sm text-acento underline"
+        >
+          {modelo?.link ?? LINK_NUMERO[id]}
+        </Link>
       </dd>
     </div>
   )

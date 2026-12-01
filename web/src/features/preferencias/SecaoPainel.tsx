@@ -54,14 +54,12 @@ function SecaoPeloRegistro({
   ...resto
 }: Omit<PropsSecaoPainel, 'registro'> & { registro: NonNullable<PropsSecaoPainel['registro']> }) {
   const l = useLugarOuPadrao(painel ?? 'tatico')
-  const p = usePreferenciasPainel()
   if (!painel || !filtros) throw new Error('SecaoPainel com registro exige painel e filtros')
   if (!l.resolvida) return null
   const doLugar = cartoes.filter((id) => registro[id] && l.lugar(id) === 'painel')
   const ids = doLugar.filter((id) => l.habilitada(id))
   // P-122-G (6a): a desabilitada para todos não monta nem consulta; o marcador deixa a pessoa vê-la só nesta visita.
-  const marcadores =
-    p?.marcadoresVisiveis === false ? [] : doLugar.filter((id) => !l.habilitada(id))
+  const marcadores = doLugar.filter((id) => !l.habilitada(id))
   if (ids.length === 0 && marcadores.length === 0) return null
   const montados = doLugar.flatMap((id) => {
     if (ids.includes(id)) {

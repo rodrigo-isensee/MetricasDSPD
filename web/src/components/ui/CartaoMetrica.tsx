@@ -53,7 +53,6 @@ import { SeloOrigem, useOrigemCartao } from './Ficticios'
 import { EstadoSemDadoReal } from './EstadoSemDadoReal'
 import { EstadoVazio } from './EstadoVazio'
 import { Icone } from './Icone'
-import { MarcadorOculto } from './MarcadorOculto'
 import { ModoTabelaContext, type ModoVisual } from './ModoTabela'
 import { BlocoNota, BotaoNota, type TextoNota } from './NotaMetodologica'
 import { useRecolhido } from './Recolhidos'
@@ -540,20 +539,15 @@ function CartaoMetricaVisivel(p: CartaoMetricaProps) {
   )
 }
 
-/** Métrica oculta pela pessoa vira um marcador no lugar (a consulta e os alertas seguem); fora de painel com preferências, sempre cartão. */
+/** Métrica oculta pela pessoa some do painel sem marca (a consulta e os alertas seguem); fora de painel com preferências, sempre cartão. */
 export function CartaoMetrica(p: CartaoMetricaProps) {
   const oculto = !useCartaoVisivel(p.codigo.toLowerCase())
-  const marcadoresVisiveis = usePreferenciasPainel()?.marcadoresVisiveis !== false
-  // Marcadores escondidos nas Preferências: a métrica oculta some; a faixa do topo segue contando (K-445).
+  // A métrica oculta some e as outras ocupam o lugar; a faixa do topo segue contando (E1.473).
   // A âncora fica (fora do fluxo da grade): o link direto `#o3` a uma métrica oculta rola até o lugar dela, e a faixa do topo
   // explica (UX A5 do K-445).
-  if (oculto && !marcadoresVisiveis)
+  if (oculto)
     return (
       <span id={p.codigo.toLowerCase()} aria-hidden="true" className="sr-only" data-ancora-oculta />
     )
-  return oculto ? (
-    <MarcadorOculto codigo={p.codigo} titulo={p.titulo} className={p.className} />
-  ) : (
-    <CartaoMetricaVisivel {...p} />
-  )
+  return <CartaoMetricaVisivel {...p} />
 }
