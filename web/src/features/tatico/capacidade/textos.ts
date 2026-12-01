@@ -133,7 +133,7 @@ export const legendaCobertura = (teto: string) =>
   'Contam as horas apontadas até ' + teto + ' por dia útil, só em dias úteis.'
 
 export const BLOCO_CAPACIDADE = {
-  titulo: 'Capacidade: nominal, ausências e disponível',
+  titulo: 'Capacidade: nominal → ausências → disponível',
   barras: {
     nominal: 'Nominal',
     ausencia: 'Ausências',
@@ -144,6 +144,7 @@ export const BLOCO_CAPACIDADE = {
   },
   disponibilidade: 'Disponibilidade',
   indisponibilidade: 'Indisponibilidade',
+  explicacao: 'Ausências são apontadas, mas ficam fora da soma das categorias.',
 } as const
 
 /** Aviso 4b: horas apontadas em dia sem vigência na lista do RH. */

@@ -1,54 +1,81 @@
 import type { RespostaCapacidade } from '@metricas-dspd/contratos'
-import { AvisoInformativo, BarraCelula, Secao } from '@/components/ui'
+import { AvisoInformativo, Secao } from '@/components/ui'
 import { fmtHoras } from '@/features/apontamento/formatar'
 import { fmtPct } from '@/lib/formatar'
-import { Variacao } from './CartoesTopo'
 import { avisoForaDaVigencia, BLOCO_CAPACIDADE as T, SEM_DADO_AINDA } from './textos'
 
-/** Bloco Capacidade: seis barras na mesma escala (o maior valor), Disponibilidade e Indisponibilidade, e o aviso 4b. */
+/** Cor de cada barra, do protótipo do dono. O índigo vem da variável da casca (no escuro vira o acento). */
+const INDIGO = 'var(--cap-indigo)'
+const COR = {
+  nominal: INDIGO,
+  ausencia: '#9aa3af',
+  disponivel: INDIGO,
+  extras: '#2b8cc4',
+  trabalhadas: INDIGO,
+  apontadas: '#4f7a16',
+} as const
+
+/** Barra larga: rótulo, trilho com a cor da barra e o valor escrito (a barra é decoração). */
+function Barra({
+  rotulo,
+  valor,
+  maximo,
+  cor,
+}: {
+  rotulo: string
+  valor: number
+  maximo: number
+  cor: string
+}) {
+  const pct = maximo > 0 ? Math.min(100, Math.max(0, (valor / maximo) * 100)) : 0
+  return (
+    <div
+      className="grid items-center gap-[10px] text-xs"
+      style={{ gridTemplateColumns: 'minmax(120px,1fr) minmax(60px,1.3fr) 85px' }}
+      data-testid="barra-celula"
+    >
+      <dt>{rotulo}</dt>
+      <div
+        aria-hidden="true"
+        className="h-[9px] overflow-hidden rounded-[10px]"
+        style={{ background: 'var(--cap-linha)' }}
+      >
+        <div
+          className="h-full rounded-[10px]"
+          style={{ width: `${pct}%`, background: cor }}
+          data-testid="barra-preenchimento"
+        />
+      </div>
+      <dd className="m-0 whitespace-nowrap text-right tabular-nums">{fmtHoras(valor)}</dd>
+    </div>
+  )
+}
+
+/** Bloco Capacidade: seis barras largas na mesma escala (o maior valor), Disponibilidade · Indisponibilidade numa linha e o aviso 4b. As variações ficam só nos transversais. */
 export function BlocoCapacidade({ dados }: { dados: RespostaCapacidade }) {
-  const { total: t, base } = dados.businessmap.capacidade
+  const { total: t } = dados.businessmap.capacidade
   const barras = [
-    [T.barras.nominal, t.nominal],
-    [T.barras.ausencia, t.ausencia],
-    [T.barras.disponivel, t.disponivel],
-    [T.barras.extras, t.extras],
-    [T.barras.trabalhadas, t.trabalhadas],
-    [T.barras.apontadas, t.apontadas],
+    [T.barras.nominal, t.nominal, COR.nominal],
+    [T.barras.ausencia, t.ausencia, COR.ausencia],
+    [T.barras.disponivel, t.disponivel, COR.disponivel],
+    [T.barras.extras, t.extras, COR.extras],
+    [T.barras.trabalhadas, t.trabalhadas, COR.trabalhadas],
+    [T.barras.apontadas, t.apontadas, COR.apontadas],
   ] as const
   const maximo = barras.reduce((m, [, v]) => (v > m ? v : m), 0)
   const pct = (v: number | null) => (v === null ? SEM_DADO_AINDA : fmtPct(v, 1))
   return (
-    <Secao id="bloco-capacidade" titulo={T.titulo}>
+    <Secao id="bloco-capacidade" titulo={T.titulo} pergunta={T.explicacao}>
       <div className="col-span-full flex flex-col gap-3" data-testid="bloco-capacidade">
-        <dl className="flex flex-col gap-1">
-          {barras.map(([rotulo, v]) => (
-            <div key={rotulo} className="flex items-center justify-between gap-3 text-sm">
-              <dt className="text-texto">{rotulo}</dt>
-              <dd>
-                <BarraCelula valor={v} maximo={maximo}>
-                  {fmtHoras(v)}
-                </BarraCelula>
-              </dd>
-            </div>
+        <dl className="m-0 grid gap-3">
+          {barras.map(([rotulo, v, cor]) => (
+            <Barra key={rotulo} rotulo={rotulo} valor={v} maximo={maximo} cor={cor} />
           ))}
         </dl>
-        <dl className="flex flex-wrap gap-6 text-sm">
-          <div>
-            <dt className="font-semibold text-texto">{T.disponibilidade}</dt>
-            <dd>
-              {pct(t.disponibilidadePct)}{' '}
-              <Variacao valor={base?.variacao.disponibilidadePp} unidade="p.p." />
-            </dd>
-          </div>
-          <div>
-            <dt className="font-semibold text-texto">{T.indisponibilidade}</dt>
-            <dd>
-              {pct(t.indisponibilidadePct)}{' '}
-              <Variacao valor={base?.variacao.indisponibilidadePp} unidade="p.p." />
-            </dd>
-          </div>
-        </dl>
+        <p className="m-0 mt-1 text-xs" data-testid="linha-disponibilidade">
+          <b>{T.disponibilidade}</b>: {pct(t.disponibilidadePct)} · <b>{T.indisponibilidade}</b>:{' '}
+          {pct(t.indisponibilidadePct)}
+        </p>
         {t.apontadasForaDaVigencia > 0 && (
           <AvisoInformativo testid="aviso-fora-vigencia">
             <p>{avisoForaDaVigencia(fmtHoras(t.apontadasForaDaVigencia))}</p>
