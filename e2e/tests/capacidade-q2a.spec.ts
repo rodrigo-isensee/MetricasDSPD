@@ -251,6 +251,8 @@ test('Q2a-08 cada gráfico, a barra de distribuição e o placar têm a tabela e
   for (const g of graficos) {
     const bloco = page.getByTestId(g.testid)
     await expect(bloco.getByRole('img', { name: g.titulo })).toBeVisible()
+    // A tabela equivalente fica recolhida (details): abre o Ver como tabela antes de buscá-la.
+    await bloco.getByText('Ver como tabela', { exact: true }).click()
     const tabela = bloco.getByRole('table', { name: g.tabela })
     await expect(tabela).toBeVisible()
     expect(

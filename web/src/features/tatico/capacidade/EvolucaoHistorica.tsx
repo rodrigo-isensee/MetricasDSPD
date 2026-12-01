@@ -78,7 +78,7 @@ export function EvolucaoHistorica({ dados }: { dados: RespostaCapacidade }) {
                 tabela={T.graficoGrupos.tabela}
                 meses={mesesInv}
                 series={seriesGrupos}
-                eixo={{ min: 0, max: 100 }}
+                eixo={{ min: 0, max: 80 }}
                 testid="grafico-grupos"
               />
             )}
