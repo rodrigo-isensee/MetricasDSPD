@@ -91,8 +91,10 @@ describe('textos para leigos: Tático, Estratégico e Sustentação', () => {
     expect(t2.comoLer).toContain('a Baixa pode ter um prazo menor que o da Crítica')
     expect(t2.comoSeCalcula).toContain('a data em que foi publicado')
     const tudo = JSON.stringify(t2)
-    expect(t2.cuidados).toMatch(/60 dias de dados confiáveis e 20 itens por prioridade/)
-    expect(t2.comoSeCalcula).toMatch(/60 dias de dados confiáveis e 20 itens/)
+    expect(t2.cuidados).toMatch(
+      /60 dias de dados confiáveis e serão recalculados em janeiro de 2027/,
+    )
+    expect(t2.comoSeCalcula).toMatch(/60 dias de dados confiáveis \(a contagem começa/)
     expect(tudo).not.toMatch(/troca de critério marcada/)
   })
 })
