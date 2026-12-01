@@ -32,6 +32,8 @@ export function CartaoE2({ filtros }: { filtros: FiltrosFluxo }) {
   const nIrmao = ocultos.flatMap((t) => t.segmentos).find((s) => s.pctAmostraPequena)
     ?.pctAmostraPequena?.n
   const comIrmao = nIrmao !== undefined
+  // K-986 (11a): com 1 a 19 itens e o irmão da taxa geral, o número grande mostra o percentual do servidor.
+  const irmaoKpi = ev?.status === 'insuficiente' ? d?.evolucaoVinculadaAmostraPequena : undefined
   const leituraBase = ev
     ? ev.status === 'ok'
       ? `${fmtPct(ev.pct)} da capacidade de evolução está ligada a um objetivo${fora?.pct != null ? `; ${fmtPct(fora.pct)} está fora de qualquer objetivo` : ''}.`
@@ -40,29 +42,40 @@ export function CartaoE2({ filtros }: { filtros: FiltrosFluxo }) {
         : `Percentuais indisponíveis: amostra pequena, ${contagemDaAmostra(ev.n, d.base.unidade)}.`
     : undefined
   // O semáforo de amostra pequena aparece ao lado do "—": a leitura diz a que meta ele se refere.
-  const leitura =
-    leituraBase && pequena
-      ? `${leituraBase} O semáforo é de amostra pequena, sobre a meta de ${META_EVOLUCAO_PCT}%.`
+  const leituraComIrmao =
+    leituraBase && irmaoKpi && ev?.status === 'insuficiente' && d
+      ? `Amostra pequena, ${contagemDaAmostra(irmaoKpi.n, d.base.unidade)}: ${fmtPct(irmaoKpi.valor)} da capacidade de evolução está ligada a um objetivo. Leia como indício.`
       : leituraBase
+  const leitura =
+    leituraComIrmao && pequena
+      ? `${leituraComIrmao} O semáforo é de amostra pequena, sobre a meta de ${META_EVOLUCAO_PCT}%.`
+      : leituraComIrmao
   return (
     <CartaoMetrica
       {...propsCartao('E2', q, NOTAS_ESTRATEGICO.E2)}
-      {...(d && ev?.status === 'insuficiente' ? { baseVariante: 'insuficiente' as const } : {})}
+      {...(d && ev?.status === 'insuficiente' && !irmaoKpi
+        ? { baseVariante: 'insuficiente' as const }
+        : {})}
       {...(leitura ? { leitura } : {})}
       {...(d ? { statusMeta: pequena ? pequena.valor : d.statusMeta } : {})}
       className="lg:col-span-6"
     >
       {d && ev && (
         <div className="flex flex-col gap-3">
-          {pequena && <SeloAmostraPequena n={pequena.n} unidade={d.base.unidade} />}
+          {irmaoKpi && <SeloAmostraPequena n={irmaoKpi.n} unidade={d.base.unidade} />}
+          {pequena && pequena.n !== irmaoKpi?.n && (
+            <SeloAmostraPequena n={pequena.n} unidade={d.base.unidade} />
+          )}
           <NumeroGrande
             data-testid="e2-kpi"
-            valor={ev.status === 'ok' ? fmtPct(ev.pct) : '—'}
+            valor={ev.status === 'ok' ? fmtPct(ev.pct) : irmaoKpi ? fmtPct(irmaoKpi.valor) : '—'}
             rotulo={`evolução vinculada a objetivo (meta ≥ ${META_EVOLUCAO_PCT}%)`}
             textoCompleto={
               ev.status === 'ok'
                 ? `Evolução vinculada a objetivo: ${fmtPct(ev.pct)}`
-                : `Evolução vinculada indisponível: ${ev.k} de ${ev.n} itens`
+                : irmaoKpi
+                  ? `Evolução vinculada a objetivo: ${fmtPct(irmaoKpi.valor)} (amostra pequena: ${fmtInteiro(irmaoKpi.n)} ${irmaoKpi.n === 1 ? 'item' : 'itens'})`
+                  : `Evolução vinculada indisponível: ${ev.k} de ${ev.n} itens`
             }
             complemento={`${fmtInteiro(ev.k)} de ${fmtInteiro(ev.n)} itens de evolução (Melhoria, Iniciativa e Dívida técnica)`}
           />
