@@ -40,6 +40,14 @@ describe('119 F2b: cartões do topo e bloco Capacidade', () => {
     expect(screen.queryByText('Sem linha de base')).not.toBeInTheDocument()
   })
 
+  it('P12 UX A1: grade de 2 colunas até 850 px, 4 a partir de 851 px, com 14 px de espaço', () => {
+    montar(gerarCapacidadeMock({ hoje: HOJE }))
+    const grade = screen.getByTestId('cartoes-topo')
+    expect(grade).toHaveClass('grid-cols-2', 'min-[851px]:grid-cols-4', 'gap-3.5')
+    expect(grade).not.toHaveClass('sm:grid-cols-2')
+    expect(grade).not.toHaveClass('lg:grid-cols-4')
+  })
+
   it('cartão Sustentação mostra "sem dado ainda" no valor e a fonte como linha de baixo (Q5a)', () => {
     montar(gerarCapacidadeMock({ hoje: HOJE }))
     const sust = screen.getAllByTestId('cartao-topo')[2]!

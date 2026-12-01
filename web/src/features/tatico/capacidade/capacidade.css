@@ -212,3 +212,25 @@ body:has(.cap-tema) {
 .cap-rodape ul {
   margin: 0;
 }
+
+/* E1.629 (P12): cortes do protótipo. Até 850 px a nota da linha de base solta a margem automática e ocupa a linha inteira; até 440 px o miolo, o cartão e a faixa ficam mais justos (protótipo: main 14/10 px, card 12 px, header 22/14 px). As grades de 4, 3 e 6 colunas já mudam nos próprios componentes (min-[441px] e min-[851px]). */
+@media (max-width: 850px) {
+  .cap-filtros-nota {
+    margin-left: 0;
+    max-width: none;
+  }
+}
+@media (max-width: 440px) {
+  .cap-miolo {
+    padding: 14px 10px 14px;
+  }
+  .cap-cartao,
+  .cap-secao-cartao > section > .grade-sem-vazios,
+  .cap-tema [data-testid='transversais'] > div {
+    padding: 12px;
+  }
+  .cap-faixa {
+    padding-block: 22px;
+    padding-inline: calc(50vw - 50% + 14px);
+  }
+}

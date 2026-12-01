@@ -66,7 +66,7 @@ export function CartoesTopo({ dados }: { dados: RespostaCapacidade }) {
   return (
     <ul
       aria-label={CARTOES_TOPO.rotulo}
-      className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
+      className="grid grid-cols-2 gap-3.5 min-[851px]:grid-cols-4"
       data-testid="cartoes-topo"
     >
       <Cartao titulo={CARTOES_TOPO.horas} valor={fmtHoras(cap.total.trabalhadas)}>
