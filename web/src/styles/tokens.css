@@ -61,6 +61,17 @@
   --tamanho-6: #0d2f5c;
   --h-cabecalho: 3.5rem;
   --h-indice: 0rem;
+  /* K-988 F0: cores de marca do protótipo da Capacidade, por papel (não por aba). Marca nunca é estado. */
+  --marca-fundo: #f6f6fb;
+  --marca-painel: #ffffff;
+  --marca-tinta: #1a1f2b;
+  --marca-suave: #4f5866;
+  --marca-linha: #e3e5ef;
+  --marca: #212492;
+  --marca-faixa: #212492;
+  --marca-faixa-texto: #d9daf2;
+  --destaque: #f5ec5a;
+  --raio-cartao: 14px;
 }
 
 [data-theme='dark'] {
@@ -113,6 +124,13 @@
   --tamanho-4: #a1c0e7;
   --tamanho-5: #bcd4f1;
   --tamanho-6: #d8e7f9;
+  --marca-fundo: var(--fundo);
+  --marca-painel: var(--superficie);
+  --marca-tinta: var(--texto);
+  --marca-suave: var(--texto-2);
+  --marca-linha: var(--borda);
+  --marca: var(--acento);
+  --marca-faixa: #171a6e;
 }
 
 @theme inline {

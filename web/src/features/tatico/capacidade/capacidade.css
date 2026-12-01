@@ -4,30 +4,21 @@
  * Medidas do protótipo: canto de 14 px, respiro de 17 px, título de seção de 21 px, abas com sublinhado amarelo de 4 px.
  */
 .cap-tema {
-  --cap-fundo: #f6f6fb;
-  --cap-painel: #ffffff;
-  --cap-tinta: #1a1f2b;
-  --cap-suave: #4f5866;
-  --cap-linha: #e3e5ef;
-  --cap-indigo: #212492;
-  --cap-faixa: #212492;
-  --cap-faixa-texto: #d9daf2;
-  --cap-amarelo: #f5ec5a;
-  --cap-raio: 14px;
+  /* K-988 F0: os valores (claro e escuro) moram em styles/tokens.css; aqui ficam só os apelidos da aba. */
+  --cap-fundo: var(--marca-fundo);
+  --cap-painel: var(--marca-painel);
+  --cap-tinta: var(--marca-tinta);
+  --cap-suave: var(--marca-suave);
+  --cap-linha: var(--marca-linha);
+  --cap-indigo: var(--marca);
+  --cap-faixa: var(--marca-faixa);
+  --cap-faixa-texto: var(--marca-faixa-texto);
+  --cap-amarelo: var(--destaque);
+  --cap-raio: var(--raio-cartao);
   background: var(--cap-fundo);
   color: var(--cap-tinta);
   display: flex;
   flex-direction: column;
-}
-
-[data-theme='dark'] .cap-tema {
-  --cap-fundo: var(--fundo);
-  --cap-painel: var(--superficie);
-  --cap-tinta: var(--texto);
-  --cap-suave: var(--texto-2);
-  --cap-linha: var(--borda);
-  --cap-indigo: var(--acento);
-  --cap-faixa: #171a6e;
 }
 
 /* Faixa índigo com borda inferior amarela, rótulo, título e subtítulo do protótipo. */
