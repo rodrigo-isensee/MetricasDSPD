@@ -35,7 +35,10 @@ export function BotoesExportar({
   const bm = dados.businessmap
   const semPessoas = bm.capacidade.pessoas.length === 0
   const idApoio = useId()
-  const [baixouPessoas, setBaixouPessoas] = useState(false)
+  // Downloads da lista por pessoa no recorte atual; trocar mês ou equipe começa de zero.
+  const chave = `${mes}\u0000${equipe}`
+  const [baixadas, setBaixadas] = useState({ chave, vezes: 0 })
+  const vezes = baixadas.chave === chave ? baixadas.vezes : 0
   return (
     <div
       role="group"
@@ -62,7 +65,7 @@ export function BotoesExportar({
         aria-describedby={idApoio}
         onClick={() => {
           baixar(nomeDoCsv('pessoas', mes, equipe), montarCsvPessoas(bm.capacidade.pessoas))
-          setBaixouPessoas(true)
+          setBaixadas((a) => ({ chave, vezes: a.chave === chave ? a.vezes + 1 : 1 }))
         }}
       >
         {EXPORTAR.pessoas}
@@ -71,7 +74,12 @@ export function BotoesExportar({
         {semPessoas ? EXPORTAR.semPessoas : EXPORTAR.avisoPessoas}
       </p>
       <p role="status" className="sr-only" data-testid="aviso-ao-baixar">
-        {baixouPessoas && !semPessoas ? EXPORTAR.baixouPessoas : ''}
+        {/* O contador no fim muda o texto a cada download, para o leitor de tela anunciar de novo. */}
+        {vezes > 0 && !semPessoas
+          ? vezes === 1
+            ? EXPORTAR.baixouPessoas
+            : `${EXPORTAR.baixouPessoas} (${vezes})`
+          : ''}
       </p>
     </div>
   )

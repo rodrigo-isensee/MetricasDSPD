@@ -4,7 +4,7 @@ import { gerarCapacidadeMock } from '@metricas-dspd/mock'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Provedores } from '@/app/App'
 import { fonteDeTeste } from '@/test/helpers'
-import { nomeDoCsv } from './BotoesExportar'
+import { BotoesExportar, nomeDoCsv } from './BotoesExportar'
 import CapacidadePage from './CapacidadePage'
 
 const HOJE = '2026-11-15T12:00:00-03:00'
@@ -85,6 +85,7 @@ describe('119 F5b: botões de CSV da aba Capacidade (E1.91)', () => {
   })
 
   it('ao baixar a lista por pessoa anuncia que ela contém nomes reais; o outro botão não anuncia', () => {
+    vi.useFakeTimers({ toFake: ['setTimeout'] })
     vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {})
     URL.createObjectURL = vi.fn(() => 'blob:x')
     URL.revokeObjectURL = vi.fn()
@@ -95,6 +96,60 @@ describe('119 F5b: botões de CSV da aba Capacidade (E1.91)', () => {
     expect(aviso).toBeEmptyDOMElement()
     fireEvent.click(screen.getByRole('button', { name: 'Baixar lista por pessoa (CSV)' }))
     expect(aviso).toHaveTextContent('Contém nomes reais; não circule fora da gestão.')
+    // Nenhum timer fica vivo: o de soltar a URL roda sob controle do teste.
+    expect(vi.getTimerCount()).toBe(2)
+    act(() => {
+      vi.runAllTimers()
+    })
+    expect(URL.revokeObjectURL).toHaveBeenCalledTimes(2)
+  })
+
+  describe('status de leitor de tela ao baixar a lista', () => {
+    const dados = gerarCapacidadeMock({ hoje: HOJE })
+    const semPessoas = gerarCapacidadeMock({ hoje: HOJE })
+    semPessoas.businessmap.capacidade.pessoas = []
+
+    function baixarNoStatus(mes = '2026-10', equipe = 'todas') {
+      vi.useFakeTimers({ toFake: ['setTimeout'] })
+      vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {})
+      URL.createObjectURL = vi.fn(() => 'blob:x')
+      URL.revokeObjectURL = vi.fn()
+      const r = render(<BotoesExportar dados={dados} mes={mes} equipe={equipe} />)
+      const aviso = screen.getByTestId('aviso-ao-baixar')
+      const baixar = () =>
+        fireEvent.click(screen.getByRole('button', { name: 'Baixar lista por pessoa (CSV)' }))
+      return { ...r, aviso, baixar }
+    }
+
+    it('o segundo download muda o texto, para o leitor de tela anunciar de novo', () => {
+      const { aviso, baixar } = baixarNoStatus()
+      baixar()
+      const primeiro = aviso.textContent
+      expect(primeiro).toContain('Contém nomes reais')
+      baixar()
+      expect(aviso.textContent).not.toBe(primeiro)
+      expect(aviso).toHaveTextContent('Contém nomes reais; não circule fora da gestão. (2)')
+    })
+
+    it('trocar o mês ou a equipe zera o status', () => {
+      const { aviso, baixar, rerender } = baixarNoStatus()
+      baixar()
+      expect(aviso).not.toBeEmptyDOMElement()
+      rerender(<BotoesExportar dados={dados} mes="2026-09" equipe="todas" />)
+      expect(aviso).toBeEmptyDOMElement()
+      baixar()
+      expect(aviso.textContent).not.toContain('(')
+      rerender(<BotoesExportar dados={dados} mes="2026-09" equipe="time-a" />)
+      expect(aviso).toBeEmptyDOMElement()
+    })
+
+    it('se a lista fica sem pessoas depois do download, o status não continua dizendo que baixou', () => {
+      const { aviso, baixar, rerender } = baixarNoStatus()
+      baixar()
+      expect(aviso).not.toBeEmptyDOMElement()
+      rerender(<BotoesExportar dados={semPessoas} mes="2026-10" equipe="todas" />)
+      expect(aviso).toBeEmptyDOMElement()
+    })
   })
 
   it('cada botão baixa o seu arquivo, com mês e recorte no nome', async () => {
