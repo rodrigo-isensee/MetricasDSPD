@@ -1,5 +1,5 @@
 import { CATEGORIAS_SEM_HORAS_BUSINESSMAP, type RespostaCapacidade } from '@metricas-dspd/contratos'
-import { Secao } from '@/components/ui'
+import { RegiaoRolavel, Secao } from '@/components/ui'
 import { fmtNumero, fmtPct } from '@/lib/formatar'
 import { IndicadorPlacar } from './IndicadorPlacar'
 import {
@@ -15,6 +15,10 @@ type Linha = RespostaCapacidade['businessmap']['placar']['linhas'][number]
 
 const semHoras = (id: string) =>
   (CATEGORIAS_SEM_HORAS_BUSINESSMAP as readonly string[]).includes(id)
+
+const CABECALHO =
+  'border-b border-borda p-2.5 text-left text-[11px] font-semibold uppercase tracking-wide text-texto-2'
+const CELULA = 'p-2.5'
 
 /** Esforço: % das horas e variação em p.p. como vêm do DTO. Sustentação não tem horas: traço e o texto da fonte, nunca 0% nem barra. */
 export function Esforco({ linha }: { linha: Linha }) {
@@ -36,8 +40,9 @@ export function Esforco({ linha }: { linha: Linha }) {
         ) : (
           <>
             <span aria-hidden="true">{mov.simbolo} </span>
+            <span className="sr-only">{mov.texto} </span>
             {linha.variacaoPp > 0 ? '+' : ''}
-            {fmtNumero(linha.variacaoPp, 1)} p.p. ({mov.texto})
+            {fmtNumero(linha.variacaoPp, 1)} p.p.
           </>
         )}
       </span>
@@ -56,58 +61,71 @@ export function Placar({ dados }: { dados: RespostaCapacidade }) {
     <Secao id="placar" titulo={T.titulo}>
       <div className="col-span-full flex flex-col gap-3" data-testid="placar-capacidade">
         <p className="text-sm text-texto-2">{T.legenda}</p>
-        <table className="w-full text-sm" aria-label={T.tabela}>
-          <thead>
-            <tr>
-              {T.colunas.map((h) => (
-                <th key={h} scope="col" className="text-left font-semibold">
-                  {h}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {dados.businessmap.placar.linhas.map((l) => {
-              const acelerato = doAcelerato.get(l.categoria) ?? []
-              return (
-                <tr key={l.categoria} data-testid="linha-placar" className="align-top">
-                  <th scope="row" className="text-left font-normal">
-                    <span
-                      aria-hidden="true"
-                      className="mr-2 inline-block size-3 rounded-sm"
-                      style={{ background: COR_CATEGORIA[l.categoria] }}
-                    />
-                    {ROTULO_CATEGORIA[l.categoria]}
-                  </th>
-                  <td data-testid="esforco-placar">
-                    <Esforco linha={l} />
-                  </td>
-                  <td>
-                    {l.indicadores.length > 0 && (
-                      <ul className="flex flex-col gap-2">
-                        {l.indicadores.map((i) => (
-                          <IndicadorPlacar key={i.id} indicador={i} />
-                        ))}
-                      </ul>
-                    )}
-                    {acelerato.length > 0 && (
-                      <ul
-                        className="mt-2 flex flex-col gap-2"
-                        aria-label={T.listaAcelerato}
-                        data-testid="indicadores-acelerato"
-                      >
-                        {acelerato.map((i) => (
-                          <IndicadorPlacar key={i.id} indicador={i} />
-                        ))}
-                      </ul>
-                    )}
-                  </td>
-                  <td data-testid="leitura-placar">{frases.get(l.categoria) ?? T.semLeitura}</td>
+        <div
+          className="[&>[data-testid=regiao-placar]]:rounded-none [&>[data-testid=regiao-placar]]:border-0"
+          data-testid="cartao-placar"
+        >
+          <RegiaoRolavel rotulo={T.tabela} testid="regiao-placar">
+            <table className="w-full border-collapse text-[13px]" aria-label={T.tabela}>
+              <thead>
+                <tr>
+                  {T.colunas.map((h) => (
+                    <th key={h} scope="col" className={CABECALHO}>
+                      {h}
+                    </th>
+                  ))}
                 </tr>
-              )
-            })}
-          </tbody>
-        </table>
+              </thead>
+              <tbody>
+                {dados.businessmap.placar.linhas.map((l) => {
+                  const acelerato = doAcelerato.get(l.categoria) ?? []
+                  return (
+                    <tr
+                      key={l.categoria}
+                      data-testid="linha-placar"
+                      className="border-b border-borda align-top last:border-b-0 even:bg-superficie-2"
+                    >
+                      <th scope="row" className={`${CELULA} text-left font-semibold`}>
+                        <span
+                          aria-hidden="true"
+                          className="mr-2 inline-block h-7 w-1.5 rounded-[3px] align-middle"
+                          style={{ background: COR_CATEGORIA[l.categoria] }}
+                        />
+                        {ROTULO_CATEGORIA[l.categoria]}
+                      </th>
+                      <td data-testid="esforco-placar" className={CELULA}>
+                        <Esforco linha={l} />
+                      </td>
+                      <td className={CELULA}>
+                        {l.indicadores.length > 0 && (
+                          <ul className="flex flex-col gap-1">
+                            {l.indicadores.map((i) => (
+                              <IndicadorPlacar key={i.id} indicador={i} />
+                            ))}
+                          </ul>
+                        )}
+                        {acelerato.length > 0 && (
+                          <ul
+                            className="mt-1 flex flex-col gap-1"
+                            aria-label={T.listaAcelerato}
+                            data-testid="indicadores-acelerato"
+                          >
+                            {acelerato.map((i) => (
+                              <IndicadorPlacar key={i.id} indicador={i} />
+                            ))}
+                          </ul>
+                        )}
+                      </td>
+                      <td data-testid="leitura-placar" className={`${CELULA} font-semibold`}>
+                        {frases.get(l.categoria) ?? T.semLeitura}
+                      </td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          </RegiaoRolavel>
+        </div>
         <ul className="text-xs text-texto-2" data-testid="notas-placar">
           {T.notas.map((n) => (
             <li key={n}>{n}</li>

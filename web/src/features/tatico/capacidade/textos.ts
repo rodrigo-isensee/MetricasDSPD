@@ -214,11 +214,16 @@ export const PESSOAS = {
 
 /** F3: Placar esforço × resultado (G6, G6b, P10). A frase da Leitura e o aviso de amostra vêm do DTO; o front só formata. */
 export const PLACAR = {
-  titulo: 'Placar esforço × resultado',
+  titulo: 'Placar: esforço e resultado lado a lado',
   legenda:
-    'Cada linha mostra o esforço (horas apontadas) ao lado dos indicadores da categoria, para leitura em conjunto.',
+    'Cada linha compara as horas da categoria com os resultados que ela deve gerar, contra a linha de base. A etiqueta indica se o resultado melhorou, não se o número subiu. A leitura é uma hipótese a investigar.',
   tabela: 'Placar esforço × resultado por categoria',
-  colunas: ['Categoria', 'Esforço', 'Resultados', 'Leitura'],
+  colunas: [
+    'Categoria',
+    'Esforço · % horas',
+    'Resultados · valor atual, linha de base e situação',
+    'Leitura (hipótese)',
+  ],
   semDado: 'sem dado ainda',
   semBase: 'sem linha de base',
   semLeitura: 'sem leitura automática',
