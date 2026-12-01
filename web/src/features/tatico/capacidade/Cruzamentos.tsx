@@ -23,7 +23,8 @@ type Indicador =
 /** Destaque do padrão presente: amarelo do protótipo (var da casca), nunca o vermelho do alerta; o selo em texto leva o significado. */
 const ESTILO_DESTAQUE = {
   background: 'color-mix(in srgb, var(--cap-amarelo) 22%, var(--cap-painel))',
-  borderColor: 'var(--cap-amarelo)',
+  // Borda mais escura que o amarelo de preenchimento: o amarelo puro some sobre fundo claro (contraste abaixo de 3:1).
+  borderColor: 'color-mix(in srgb, var(--cap-amarelo) 60%, #000)',
 } as const
 
 const NUMERO_GRANDE = 'block text-[22px] font-bold leading-tight text-texto'
@@ -54,11 +55,6 @@ function IndicadorGrande({
   return (
     <>
       <span className="text-xs text-texto-2">{indicador.rotulo}</span>
-      {indicador.origem === 'acelerato' && (
-        <span className="block text-xs text-texto-2" data-testid="fonte-indicador">
-          {PLACAR.fonteAcelerato}
-        </span>
-      )}
       <strong className={NUMERO_GRANDE}>
         {indicador.atual === null
           ? PLACAR.semDado
@@ -69,6 +65,11 @@ function IndicadorGrande({
         {indicador.base === null
           ? PLACAR.semBase
           : formatarValor(indicador.unidade, indicador.base)}
+        {indicador.origem === 'acelerato' && (
+          <span className="ml-2" data-testid="fonte-indicador">
+            {PLACAR.fonteAcelerato}
+          </span>
+        )}
         {situacao && (
           <span className="ml-2 font-semibold" data-testid="situacao-indicador">
             <span aria-hidden="true">{situacao.simbolo} </span>
@@ -151,11 +152,11 @@ function Cartao({ c, dados }: { c: Cruzamento; dados: RespostaCapacidade }) {
         </p>
       )}
       <dl className="flex flex-col gap-1 border-t border-[color:var(--cap-linha)] pt-2.5">
-        <dt className="text-[10px] font-bold uppercase tracking-wide text-[color:var(--cap-indigo)]">
+        <dt className="text-xs font-bold uppercase tracking-wide text-[color:var(--cap-indigo)]">
           {T.hipotese}
         </dt>
         <dd className="text-texto">{texto.hipotese}</dd>
-        <dt className="text-[10px] font-bold uppercase tracking-wide text-[color:var(--cap-indigo)]">
+        <dt className="text-xs font-bold uppercase tracking-wide text-[color:var(--cap-indigo)]">
           {T.comoInvestigar}
         </dt>
         <dd className="text-texto">{texto.comoInvestigar}</dd>

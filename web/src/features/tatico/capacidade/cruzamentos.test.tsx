@@ -57,7 +57,7 @@ describe('Cruzamentos (F3b)', () => {
     render(<Cruzamentos dados={comEstados({ 'consultoria-alta': 'presente' })} />)
     expect(cartao('consultoria-alta')).toHaveAttribute('data-destaque', 'sim')
     // O destaque é amarelo da casca, nunca o token de alerta (vermelho).
-    expect(cartao('consultoria-alta').style.borderColor).toBe('var(--cap-amarelo)')
+    expect(cartao('consultoria-alta').style.borderColor).toContain('var(--cap-amarelo)')
     expect(cartao('consultoria-alta').className).not.toMatch(/alerta/)
     expect(cartao('discovery-alta')).toHaveAttribute('data-destaque', 'nao')
     expect(cartao('discovery-alta').style.borderColor).toBe('')
@@ -234,5 +234,75 @@ describe('Cruzamentos na página (F3b, G8)', () => {
     montar('/tatico/capacidade')
     expect(screen.queryByTestId('passos-analise')).toBeNull()
     expect(screen.getByRole('heading', { name: 'Por pessoa' })).toBeInTheDocument()
+  })
+})
+
+describe('Cruzamentos: recomendados do lote FB (K-1010, K-1007)', () => {
+  it('K-1010 review A1: indicador semDado mostra só o rótulo e "sem dado ainda", sem base nem situação', () => {
+    render(<Cruzamentos dados={dto} />)
+    const ind = within(cartao('capacitacao-sem-evolucao')).getByTestId('indicador-cruzamento')
+    expect(ind).toHaveTextContent(/^Avaliações com evoluçãosem dado ainda$/)
+    expect(ind.querySelector('strong')).toBeNull()
+    expect(within(ind).queryByTestId('situacao-indicador')).toBeNull()
+  })
+
+  it('K-1010 UX A2: a fonte do Acelerato vem depois do número grande, para os dois números alinharem', () => {
+    render(<Cruzamentos dados={dto} />)
+    const ind = within(cartao('sustentacao-incidentes-alta')).getByTestId('indicador-cruzamento')
+    const numero = ind.querySelector('strong')!
+    const fonte = within(ind).getByTestId('fonte-indicador')
+    expect(fonte).toHaveTextContent('Acelerato')
+    expect(numero.compareDocumentPosition(fonte) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    // o número é o primeiro texto grande depois do rótulo: nada entre o rótulo e ele
+    expect(numero.previousElementSibling).toHaveTextContent('Incidentes do mês (contexto)')
+  })
+
+  it('K-1010 UX A3: a borda do destaque é mais escura que o amarelo puro da casca', () => {
+    render(<Cruzamentos dados={comEstados({ 'consultoria-alta': 'presente' })} />)
+    const borda = cartao('consultoria-alta').style.borderColor
+    expect(borda).toContain('#000')
+    expect(borda).not.toBe('var(--cap-amarelo)')
+  })
+
+  it('K-1010 UX A4: as etiquetas Hipótese e Como investigar têm 12 px, não 10 px', () => {
+    render(<Cruzamentos dados={dto} />)
+    for (const e of within(cartao('consultoria-alta')).getAllByText(
+      /^(Hipótese|Como investigar)$/,
+    )) {
+      expect(e).toHaveClass('text-xs')
+      expect(e.className).not.toMatch(/text-\[10px\]/)
+    }
+  })
+
+  it('K-1010 QA A1: os seis passos em 1, 2 e 3 colunas (441 e 851 px) com círculo amarelo numerado', () => {
+    render(<Cruzamentos dados={dto} />)
+    const lista = screen.getByTestId('passos-analise')
+    expect(lista).toHaveClass('grid-cols-1', 'min-[441px]:grid-cols-2', 'min-[851px]:grid-cols-3')
+    const circulos = lista.querySelectorAll('li > strong[aria-hidden="true"]')
+    expect(circulos).toHaveLength(6)
+    circulos.forEach((c, i) => {
+      expect((c as HTMLElement).style.background).toBe('var(--cap-amarelo)')
+      expect(c).toHaveTextContent(String(i + 1))
+    })
+  })
+
+  it('K-1007 review A6: a página passa o teto de apontamento à legenda da cobertura transversal', () => {
+    const dados = {
+      ...dto,
+      businessmap: {
+        ...dto.businessmap,
+        capacidade: { ...dto.businessmap.capacidade, tetoApontadasPorDiaSegundos: 28800 },
+      },
+    }
+    render(
+      <Provedores fonte={fonteDeTeste}>
+        <MemoryRouter initialEntries={['/tatico/capacidade']}>
+          <CapacidadePage estado="vazio" dados={dados} />
+        </MemoryRouter>
+      </Provedores>,
+    )
+    const transversais = screen.getByTestId('transversais')
+    expect(transversais).toHaveTextContent('até 8 h 00 por dia útil')
+    expect(transversais).not.toHaveTextContent('8 h 48')
   })
 })
