@@ -207,4 +207,45 @@ describe('K-858: o mesmo rótulo no T7 e no T9 (decisão 19:08)', () => {
       await within(el9).findByRole('row', { name: /Portal \(Plataformas\)/ }),
     ).toBeInTheDocument()
   })
+
+  it('dois setores no mesmo projeto: texto completo na tabela do T7, na linha e na leitura do T9 (A3 e A4)', async () => {
+    const setores = ['Plataformas', 'Ciência de Dados']
+    const proj = (projetoId: string, setoresDoProjeto: string[]) => ({
+      projetoId,
+      projeto: 'Portal do Cliente',
+      setores: setoresDoProjeto,
+      totalFrentes: 10,
+      originais: 10,
+      adicionadas: 0,
+      concluidas: 5,
+      emAndamento: 3,
+      aFazer: 2,
+      avancoPct: 50,
+      crescimentoEscopoPct: 0,
+    })
+    const t9 = {
+      ...COMUM,
+      projetosComEscopoCrescido: 0,
+      projetos: [proj('p1', setores), proj('p2', ['Infraestrutura'])],
+    }
+    const t7dto = {
+      ...t7(2, 2),
+      porProjeto: [
+        { projetoId: 'p1', projeto: 'Portal do Cliente', setores, abertas: 1 },
+        { projetoId: 'p2', projeto: 'Portal do Cliente', setores: ['Infraestrutura'], abertas: 1 },
+      ],
+    }
+    renderizarApp('/tatico', new FonteFixa({ T7: t7dto, T9: t9 }))
+    const completo = 'Portal do Cliente (Plataformas, Ciência de Dados)'
+    const el7 = await cartao('T7')
+    await userEvent.click(await within(el7).findByRole('button', { name: /Ver como tabela/ }))
+    expect((await within(el7).findAllByText(completo)).length).toBeGreaterThan(0)
+    const el9 = await cartao('T9')
+    expect(
+      await within(el9).findByRole('row', { name: new RegExp(completo.replace(/[()]/g, '\\$&')) }),
+    ).toBeInTheDocument()
+    expect(await within(el9).findByTestId('leitura-T9')).toHaveTextContent(
+      `O projeto ${completo} tem`,
+    )
+  })
 })
