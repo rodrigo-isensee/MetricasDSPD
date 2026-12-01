@@ -1,7 +1,7 @@
 import type { RespostaCapacidade } from '@metricas-dspd/contratos'
 import { Secao } from '@/components/ui'
 import { fmtPct } from '@/lib/formatar'
-import { TRANSVERSAIS as T } from './textos'
+import { LINHA_SECAO, TRANSVERSAIS as T } from './textos'
 
 type Totais = RespostaCapacidade['businessmap']['capacidade']['total']
 
@@ -16,7 +16,7 @@ export function Transversais({ totais }: { totais: Totais }) {
     [T.custo, T.semDado],
   ] as const
   return (
-    <Secao id="transversais" titulo={T.titulo}>
+    <Secao id="transversais" titulo={T.titulo} pergunta={LINHA_SECAO.transversais}>
       <dl
         className="col-span-full grid grid-cols-2 gap-3 md:grid-cols-4"
         data-testid="transversais"

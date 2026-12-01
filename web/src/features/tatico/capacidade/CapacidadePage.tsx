@@ -1,10 +1,12 @@
 import type { RespostaCapacidade } from '@metricas-dspd/contratos'
 import { useSearchParams } from 'react-router'
-import { Botao, CabecalhoPainel, EsqueletoCartao, EstadoVazio, Icone, Secao } from '@/components/ui'
+import { Botao, CabecalhoPainel, EsqueletoCartao, EstadoVazio, Icone } from '@/components/ui'
 import { SeletorLocal } from '@/components/ui/SeletorLocal'
+import { fmtMes } from '@/lib/formatar'
 import { SeletorVisaoTatico } from '../SeletorVisaoTatico'
 import { FiltrosCapacidade, type EquipeCapacidade } from './FiltrosCapacidade'
 import { NotaLinhaDeBase } from './NotaLinhaDeBase'
+import './capacidade.css'
 import './impressao.css'
 import { BlocoCapacidade } from './BlocoCapacidade'
 import { BotoesExportar } from './BotoesExportar'
@@ -22,9 +24,12 @@ import {
   CARREGANDO,
   COMO_LER,
   ERRO,
+  FAIXA_ROTULO,
+  FILTROS,
   FINALIDADE,
   PERGUNTA,
   RODAPE,
+  SECAO_TOPO,
   SUBTITULO,
   TITULO,
   VAZIO,
@@ -34,16 +39,28 @@ import {
 /** Estados da aba. Sem dados a aba mostra o vazio ("sem dado ainda"), sem botão de exportar. */
 export type EstadoCapacidade = 'carregando' | 'erro' | 'vazio'
 
+/** "Como ler esta aba": desceu para o rodapé, em letra pequena (decisão do dono); o texto da regra é o mesmo. */
 function ComoLer() {
   return (
-    <Secao id="como-ler" titulo={COMO_LER.titulo}>
-      <ul className="col-span-full list-disc pl-5 text-sm text-texto" data-testid="como-ler">
+    <section id="como-ler" aria-labelledby="como-ler-titulo" className="flex flex-col gap-1">
+      <h2 id="como-ler-titulo">{COMO_LER.titulo}</h2>
+      <ul className="list-disc pl-5" data-testid="como-ler">
         {COMO_LER.itens.map((i) => (
           <li key={i}>{i}</li>
         ))}
       </ul>
-    </Secao>
+    </section>
   )
+}
+
+/** Linha de escopo do protótipo: mês · equipe · meses da linha de base. Tudo vem do contrato e dos filtros; nada é calculado. */
+function escopoDaAba(dados: RespostaCapacidade, mes: string, equipe: string, rotuloEquipe: string) {
+  const inv = dados.businessmap.investimento
+  const base =
+    inv.mesesBase === 0
+      ? SECAO_TOPO.semBase
+      : SECAO_TOPO.baseMedia(inv.mesesDaBase.map((m) => fmtMes(m.mes)).join(', '))
+  return SECAO_TOPO.escopo(fmtMes(mes), equipe === 'todas' ? FILTROS.todas : rotuloEquipe, base)
 }
 
 /** As três abas internas (HTML do dono): `?visao=` abre direto uma delas; valor desconhecido cai na Visão executiva. */
@@ -55,11 +72,13 @@ function Corpo({
   estado,
   aba,
   dados,
+  escopo,
   onTentarDeNovo,
 }: {
   estado: EstadoCapacidade
   aba: AbaCapacidade
   dados?: RespostaCapacidade | undefined
+  escopo: string
   onTentarDeNovo: () => void
 }) {
   if (estado === 'carregando') return <EsqueletoCartao codigo="CAP" titulo="Capacidade" />
@@ -79,27 +98,58 @@ function Corpo({
     )
   if (aba === 'executiva' && dados)
     return (
-      <div className="flex flex-col gap-6">
-        <CartoesTopo dados={dados} />
-        <div
-          className="grid grid-cols-1 items-stretch gap-4 min-[851px]:grid-cols-2 [&>*]:min-w-0"
-          data-testid="par-distribuicao-capacidade"
+      <div className="cap-corpo" data-testid="corpo-executiva">
+        <section
+          aria-labelledby="capacidade-investimento-titulo"
+          className="flex flex-col gap-3.5"
+          data-testid="secao-capacidade-investimento"
         >
-          <Distribuicao investimento={dados.businessmap.investimento} />
-          <BlocoCapacidade dados={dados} />
+          <div>
+            <h2 id="capacidade-investimento-titulo" className="cap-titulo-secao">
+              {SECAO_TOPO.titulo}
+            </h2>
+            <p className="cap-escopo" data-testid="escopo-capacidade">
+              {escopo}
+            </p>
+          </div>
+          <CartoesTopo dados={dados} />
+          <div
+            className="cap-par grid grid-cols-1 items-stretch min-[851px]:grid-cols-2"
+            data-testid="par-distribuicao-capacidade"
+          >
+            <div className="cap-cartao">
+              <Distribuicao investimento={dados.businessmap.investimento} />
+            </div>
+            <div className="cap-cartao">
+              <BlocoCapacidade dados={dados} />
+            </div>
+          </div>
+        </section>
+        <div className="cap-secao-cartao" data-testid="secao-governanca">
+          <Governanca governanca={dados.businessmap.investimento.governanca} />
         </div>
-        <Governanca governanca={dados.businessmap.investimento.governanca} />
-        <Transversais totais={dados.businessmap.capacidade.total} />
-        <EvolucaoHistorica dados={dados} />
-        <TabelaPessoas
-          pessoas={dados.businessmap.capacidade.pessoas}
-          nomesReais={dados.businessmap.capacidade.nomesReais}
-        />
+        <div data-testid="secao-evolucao">
+          <EvolucaoHistorica dados={dados} />
+        </div>
+        <div data-testid="secao-transversais">
+          <Transversais totais={dados.businessmap.capacidade.total} />
+        </div>
+        <div className="cap-secao-cartao" data-testid="secao-pessoas">
+          <TabelaPessoas
+            pessoas={dados.businessmap.capacidade.pessoas}
+            nomesReais={dados.businessmap.capacidade.nomesReais}
+          />
+        </div>
       </div>
     )
   if (aba === 'executiva')
     return <EstadoVazio codigo="CAP" titulo={VAZIO.titulo} texto={VAZIO.texto} />
-  if (aba === 'placar' && dados) return <Placar dados={dados} />
+  if (aba === 'placar' && dados)
+    return (
+      <div className="cap-secao-cartao">
+        <Placar dados={dados} />
+      </div>
+    )
   if (aba === 'cruzamentos' && dados) return <Cruzamentos dados={dados} />
   return (
     <EstadoVazio
@@ -158,48 +208,71 @@ export default function CapacidadePage({
     })
   const equipePedida = params.get('equipe')
   const equipe = equipeDaRota ?? equipeDoFiltro(equipePedida, equipes)
+  const rotuloEquipe = equipes.find((q) => q.equipe === equipe)?.rotulo ?? equipe
+  const escopo = dados ? escopoDaAba(dados, mes, equipe, rotuloEquipe) : ''
   return (
-    <section aria-label={TITULO} className="flex flex-col gap-6" data-testid="aba-capacidade">
-      <CabecalhoPainel titulo="Tático" pergunta={PERGUNTA} slug="tatico-capacidade">
-        <p className="text-sm text-texto-2" data-testid="subtitulo-capacidade">
-          {SUBTITULO}
+    <section aria-label={TITULO} className="cap-tema" data-testid="aba-capacidade">
+      <div className="cap-faixa" data-testid="faixa-capacidade">
+        <p className="cap-faixa-rotulo" data-testid="rotulo-faixa-capacidade">
+          {FAIXA_ROTULO}
         </p>
-        <SeletorVisaoTatico visao="capacidade" />
-        <p className="text-sm text-texto" data-testid="finalidade-capacidade">
-          {FINALIDADE}
-        </p>
-      </CabecalhoPainel>
-      <div role="status" aria-live="polite" className="sr-only" data-testid="anuncio-capacidade">
-        {estado === 'carregando' ? CARREGANDO : ''}
+        <CabecalhoPainel
+          titulo="Tático"
+          pergunta={PERGUNTA}
+          slug="tatico-capacidade"
+          classeTitulo="cap-faixa-h1"
+          classePergunta="cap-faixa-titulo"
+        >
+          <p className="cap-faixa-sub" data-testid="subtitulo-capacidade">
+            {SUBTITULO}
+          </p>
+        </CabecalhoPainel>
       </div>
-      <h2 className="sr-only" data-testid="visao-capacidade">
-        {TITULO}
-      </h2>
-      <FiltrosCapacidade
-        meses={opcoesMes}
-        equipes={equipes}
-        mes={mes}
-        equipe={equipe}
-        onMes={(v) => alterar((q) => q.set('mes', v))}
-        onEquipe={(v) => alterar((q) => q.set('equipe', v))}
-        onRestaurar={restaurar}
-        onImprimir={() => window.print()}
-      />
-      {dados ? <BotoesExportar dados={dados} mes={mes} equipe={equipe} /> : null}
-      {dados ? <NotaLinhaDeBase base={dados.businessmap.investimento} /> : null}
-      <ComoLer />
-      <SeletorLocal
-        codigo="capacidade"
-        rotulo={ABAS.rotulo}
-        valor={aba}
-        onChange={mudarAba}
-        itens={ABAS.itens}
-      >
-        <Corpo estado={estado} aba={aba} dados={dados} onTentarDeNovo={onTentarDeNovo} />
-      </SeletorLocal>
-      <p className="text-sm text-texto-2" data-testid="rodape-capacidade">
-        {RODAPE}
-      </p>
+      <div className="cap-miolo">
+        <SeletorVisaoTatico visao="capacidade" />
+        <div role="status" aria-live="polite" className="sr-only" data-testid="anuncio-capacidade">
+          {estado === 'carregando' ? CARREGANDO : ''}
+        </div>
+        <h2 className="sr-only" data-testid="visao-capacidade">
+          {TITULO}
+        </h2>
+        <FiltrosCapacidade
+          meses={opcoesMes}
+          equipes={equipes}
+          mes={mes}
+          equipe={equipe}
+          onMes={(v) => alterar((q) => q.set('mes', v))}
+          onEquipe={(v) => alterar((q) => q.set('equipe', v))}
+          onRestaurar={restaurar}
+          onImprimir={() => window.print()}
+          exportar={dados ? <BotoesExportar dados={dados} mes={mes} equipe={equipe} /> : null}
+          nota={
+            dados ? (
+              <NotaLinhaDeBase base={dados.businessmap.investimento} className="cap-filtros-nota" />
+            ) : null
+          }
+        />
+        <SeletorLocal
+          codigo="capacidade"
+          rotulo={ABAS.rotulo}
+          valor={aba}
+          onChange={mudarAba}
+          itens={ABAS.itens}
+        >
+          <Corpo
+            estado={estado}
+            aba={aba}
+            dados={dados}
+            escopo={escopo}
+            onTentarDeNovo={onTentarDeNovo}
+          />
+        </SeletorLocal>
+        <footer className="cap-rodape" data-testid="rodape-pagina-capacidade">
+          <ComoLer />
+          <p data-testid="finalidade-capacidade">{FINALIDADE}</p>
+          <p data-testid="rodape-capacidade">{RODAPE}</p>
+        </footer>
+      </div>
     </section>
   )
 }

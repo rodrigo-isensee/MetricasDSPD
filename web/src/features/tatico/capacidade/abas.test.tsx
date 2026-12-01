@@ -61,13 +61,13 @@ describe('119 F1 correção: três abas internas da Capacidade', () => {
     )
   })
 
-  it('o Como ler fica acima das abas e vale em todas', async () => {
+  it('o Como ler desceu para o rodapé, abaixo das abas, e vale em todas (E1.460)', async () => {
     const u = userEvent.setup()
     renderizarApp('/tatico/capacidade')
     await u.click(await screen.findByRole('tab', { name: 'Cruzamentos e análise' }))
     expect(screen.getByTestId('como-ler')).toHaveTextContent('Não é controle de ponto')
     expect(
-      screen.getByTestId('como-ler').compareDocumentPosition(screen.getByRole('tablist')),
+      screen.getByRole('tablist').compareDocumentPosition(screen.getByTestId('como-ler')),
     ).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
   })
 })

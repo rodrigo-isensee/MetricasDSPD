@@ -85,19 +85,21 @@ function Cartao({ c, dados }: { c: Cruzamento; dados: RespostaCapacidade }) {
 
 function Passos() {
   return (
-    <Secao id="passos-analise" titulo={PASSOS.titulo}>
-      <ol className="col-span-full flex flex-col gap-2 text-sm" data-testid="passos-analise">
-        {PASSOS.itens.map((p, i) => (
-          <li key={p.titulo} className="flex gap-3">
-            <strong aria-hidden="true">{i + 1}</strong>
-            <span>
-              <strong className="text-texto">{p.titulo}</strong>
-              <span className="block text-texto-2">{p.texto}</span>
-            </span>
-          </li>
-        ))}
-      </ol>
-    </Secao>
+    <div className="cap-secao-cartao">
+      <Secao id="passos-analise" titulo={PASSOS.titulo}>
+        <ol className="col-span-full flex flex-col gap-2 text-sm" data-testid="passos-analise">
+          {PASSOS.itens.map((p, i) => (
+            <li key={p.titulo} className="flex gap-3">
+              <strong aria-hidden="true">{i + 1}</strong>
+              <span>
+                <strong className="text-texto">{p.titulo}</strong>
+                <span className="block text-texto-2">{p.texto}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </Secao>
+    </div>
   )
 }
 
