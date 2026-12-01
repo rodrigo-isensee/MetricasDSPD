@@ -61,6 +61,7 @@ export default function TaticoPage() {
     <PainelFluxo
       painel="tatico"
       slug="tatico"
+      rotuloFaixa="Unifique · Depto de Desenvolvimento · Tático · Fluxo de projeto (BusinessMap)"
       titulo="Tático"
       pergunta="O projeto está avançando de verdade, e no ritmo previsto?"
       publico="Para coordenadores · quinzenal e mensal."
