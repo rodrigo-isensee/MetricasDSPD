@@ -84,4 +84,17 @@ describe('rotulosDeProjetos', () => {
     const p = { projetoId: 'P-1', projeto: 'Portal', setores: ['Plataformas'] }
     expect(rotulosDeProjetos([p, { ...p }])(p)).toBe('Portal')
   })
+
+  it('o mesmo projeto com setores diferentes no T7 e no T9 tem um rótulo só (registro único)', () => {
+    const noT7 = { projetoId: 'P-1', projeto: 'Portal', setores: ['Plataformas'] }
+    const noT9 = {
+      projetoId: 'P-1',
+      projeto: 'Portal',
+      setores: ['Plataformas', 'Ciência de Dados'],
+    }
+    const outro = { projetoId: 'P-2', projeto: 'Portal', setores: ['Ciência de Dados'] }
+    const rotulo = rotulosDeProjetos([noT7, outro, noT9])
+    expect(rotulo(noT9)).toBe('Portal (Plataformas)')
+    expect(rotulo(noT9)).toBe(rotulo(noT7))
+  })
 })

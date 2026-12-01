@@ -14,7 +14,10 @@ export function rotulosDeProjetos(projetos: ProjetoRotulavel[]) {
   for (const p of unicos.values())
     porTitulo.set(p.projeto, [...(porTitulo.get(p.projeto) ?? []), p])
   const chaveSetores = (p: ProjetoRotulavel) => (p.setores ?? []).join(', ')
-  return (p: ProjetoRotulavel) => {
+  return (linha: ProjetoRotulavel) => {
+    // Rotula pelo registro único do projeto (o primeiro visto): o mesmo `projetoId` com `setores` diferentes
+    // no T7 e no T9 dá o mesmo rótulo nos dois cartões.
+    const p = unicos.get(linha.projetoId) ?? linha
     const grupo = porTitulo.get(p.projeto) ?? []
     if (grupo.length < 2) return p.projeto
     const setores = chaveSetores(p)
