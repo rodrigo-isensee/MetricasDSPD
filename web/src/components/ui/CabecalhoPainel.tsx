@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { fmtData } from '@/lib/formatar'
 import { Botao } from './Botao'
+import { FaixaMarca } from './FaixaMarca'
 import { Icone } from './Icone'
 
 interface Props {
@@ -23,6 +24,8 @@ interface Props {
   /** Classes do `h1` e da pergunta no lugar das padrão (a aba Capacidade as usa na faixa índigo). */
   classeTitulo?: string
   classePergunta?: string
+  /** K-988: com rótulo, título, "Dados até/Fonte", copiar link e pergunta saem na faixa índigo (F1 Operacional; F2 a F5 reaproveitam). */
+  rotuloFaixa?: string
 }
 
 /**
@@ -41,6 +44,7 @@ export function CabecalhoPainel({
   children,
   classeTitulo,
   classePergunta,
+  rotuloFaixa,
 }: Props) {
   const [aviso, setAviso] = useState('')
   // Cada cópia bem-sucedida soma 1: um segundo toque dentro dos 5 s reinicia o prazo e reanuncia (K-455).
@@ -106,14 +110,19 @@ export function CabecalhoPainel({
     }
   }
 
-  return (
-    <div className="flex flex-col gap-2" data-testid={`painel-${slug}`}>
+  const naFaixa = rotuloFaixa !== undefined
+  const topo = (
+    <>
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
         <div className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1">
-          <h1 tabIndex={-1} data-foco-rota className={classeTitulo ?? 'text-2xl font-bold'}>
+          <h1
+            tabIndex={-1}
+            data-foco-rota
+            className={classeTitulo ?? (naFaixa ? 'faixa-marca-h1' : 'text-2xl font-bold')}
+          >
             {titulo}
           </h1>
-          <p className="min-h-5 text-sm text-texto-2">
+          <p className={naFaixa ? 'faixa-marca-meta min-h-5' : 'min-h-5 text-sm text-texto-2'}>
             {[
               dataCorte ? `Dados até ${fmtData(dataCorte)}` : null,
               fonte ? `Fonte: ${fonte}` : null,
@@ -149,10 +158,16 @@ export function CabecalhoPainel({
           </div>
         )}
       </div>
-      <p className={classePergunta ?? 'text-sm text-texto-2'}>
+      <p className={classePergunta ?? (naFaixa ? 'faixa-marca-titulo' : 'text-sm text-texto-2')}>
         {pergunta}
         {publico ? ` ${publico}` : ''}
       </p>
+    </>
+  )
+
+  return (
+    <div className="flex flex-col gap-2" data-testid={`painel-${slug}`}>
+      {naFaixa ? <FaixaMarca rotulo={rotuloFaixa}>{topo}</FaixaMarca> : topo}
       {frescor}
       <p role="status" className={manual ? 'text-sm' : 'sr-only'}>
         {manual ? 'Não foi possível copiar. Copie o endereço abaixo.' : aviso ? anuncio : ''}
