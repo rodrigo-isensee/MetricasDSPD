@@ -95,7 +95,8 @@ export const VAZIO_ABA = {
   },
 } as const
 
-export const RODAPE = 'Nenhum indicador isolado demonstra produtividade, eficiência ou causalidade.'
+export const RODAPE =
+  'Unifique · Depto de Desenvolvimento · Nenhum indicador isolado demonstra produtividade, eficiência ou causalidade.'
 
 /** F2a: filtros, restaurar, imprimir e nota da linha de base (HTML do dono; G3: Todas as equipes é o total do departamento). */
 export const FILTROS = {
@@ -279,11 +280,11 @@ export const EVOLUCAO = {
   mes: 'Mês',
   criterioNoMes: (descricao: string) => `Mudança de critério neste mês: ${descricao}`,
   graficoGrupos: {
-    titulo: 'Participação dos grupos de categorias nas horas apontadas',
+    titulo: 'Distribuição do investimento (%)',
     tabela: 'Participação por grupo, equivalente ao gráfico',
   },
   graficoCapacidade: {
-    titulo: 'Disponibilidade e cobertura do apontamento',
+    titulo: 'Disponibilidade e cobertura de apontamentos (%)',
     tabela: 'Disponibilidade e cobertura por mês, equivalente ao gráfico',
     eixo: 'Eixo de 80% a 100%',
   },
@@ -333,10 +334,11 @@ export const GOVERNANCA = {
 /** F5b: botões de CSV da aba. Só aparecem com dados; o arquivo 2 tem nome de pessoa, por isso o aviso. */
 export const EXPORTAR = {
   rotulo: 'Exportar a aba',
-  indicadores: 'Baixar indicadores (CSV)',
+  indicadores: 'Exportar indicadores CSV',
   pessoas: 'Baixar lista por pessoa (CSV)',
   avisoPessoas:
     'A lista por pessoa não é controle de ponto nem avaliação individual. Contém nomes reais; não circule fora da gestão.',
+  baixouPessoas: 'Lista por pessoa baixada. Contém nomes reais; não circule fora da gestão.',
   semPessoas: 'Sem pessoas no recorte: não há lista por pessoa para baixar.',
 } as const
 

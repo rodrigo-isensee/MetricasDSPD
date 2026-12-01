@@ -13,6 +13,16 @@ describe('EvolucaoHistorica (F2d)', () => {
     expect(screen.getByRole('table', { name: /disponibilidade e cobertura/i })).toBeInTheDocument()
   })
 
+  it('os títulos dos dois gráficos são os do protótipo', () => {
+    render(<EvolucaoHistorica dados={dto} />)
+    expect(
+      screen.getByRole('img', { name: /^Distribuição do investimento \(%\)/ }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('img', { name: /^Disponibilidade e cobertura de apontamentos \(%\)/ }),
+    ).toBeInTheDocument()
+  })
+
   it('sem serie da capacidade, o segundo gráfico diz sem dado ainda', () => {
     const { serie: _serie, ...cap } = dto.businessmap.capacidade
     const alterado = { ...dto, businessmap: { ...dto.businessmap, capacidade: cap } }

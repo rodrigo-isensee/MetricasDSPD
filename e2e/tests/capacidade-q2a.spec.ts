@@ -239,12 +239,12 @@ test('Q2a-08 cada gráfico, a barra de distribuição e o placar têm a tabela e
   const graficos = [
     {
       testid: 'grafico-grupos',
-      titulo: 'Participação dos grupos de categorias nas horas apontadas',
+      titulo: 'Distribuição do investimento (%)',
       tabela: 'Participação por grupo, equivalente ao gráfico',
     },
     {
       testid: 'grafico-capacidade',
-      titulo: 'Disponibilidade e cobertura do apontamento',
+      titulo: 'Disponibilidade e cobertura de apontamentos (%)',
       tabela: 'Disponibilidade e cobertura por mês, equivalente ao gráfico',
     },
   ]
