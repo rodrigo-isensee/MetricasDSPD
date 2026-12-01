@@ -38,6 +38,8 @@ export function BotoesExportar({
   // Downloads da lista por pessoa no recorte atual; trocar mês ou equipe começa de zero.
   const chave = `${mes}\u0000${equipe}`
   const [baixadas, setBaixadas] = useState({ chave, vezes: 0 })
+  // Ao trocar o recorte zera de fato: voltar ao recorte anterior sem baixar não traz o status de volta.
+  if (baixadas.chave !== chave) setBaixadas({ chave, vezes: 0 })
   const vezes = baixadas.chave === chave ? baixadas.vezes : 0
   return (
     <div
