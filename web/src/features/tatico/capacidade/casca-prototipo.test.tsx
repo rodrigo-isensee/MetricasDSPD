@@ -250,6 +250,26 @@ describe('E1.460 (P2): casca da aba Capacidade portada do protótipo', () => {
   it('o body corta o overflow horizontal só com a aba aberta, para a faixa de 100vw não criar rolagem lateral', () => {
     expect(css).toMatch(/body:has\(\.cap-tema\)\s*\{[^}]*overflow-x:\s*clip/)
   })
+
+  it('a variação dos indicadores transversais aparece na aba, vinda da base da capacidade', async () => {
+    montar()
+    const base = dados.businessmap.capacidade.base!
+    const sec = await screen.findByTestId('secao-transversais')
+    expect(base).toBeDefined()
+    expect(within(sec).queryByText('Sem linha de base')).toBeNull()
+    expect(within(sec).getAllByTestId('variacao-transversal')).toHaveLength(3)
+  })
+
+  it('a legenda da cobertura nos transversais usa o teto que vem do contrato, não um valor fixo', async () => {
+    const outro = structuredClone(dados)
+    outro.businessmap.capacidade.tetoApontadasPorDiaSegundos = 28800
+    montar('/tatico/capacidade', 'vazio', true, outro)
+    const sec = await screen.findByTestId('secao-transversais')
+    expect(within(sec).getByText('Cobertura do apontamento').closest('div')).toHaveTextContent(
+      'Contam as horas apontadas até 8 h 00 por dia útil, só em dias úteis.',
+    )
+    expect(sec).not.toHaveTextContent('8 h 48')
+  })
 })
 
 describe('E1.566: faixa na impressão', () => {

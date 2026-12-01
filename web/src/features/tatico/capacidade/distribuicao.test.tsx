@@ -190,7 +190,7 @@ describe('Distribuicao (F2c)', () => {
 
 describe('Transversais (F2c)', () => {
   it('custo por entrega mostra "sem dado ainda" e nenhum número', () => {
-    render(<Transversais totais={totais} />)
+    render(<Transversais totais={totais} tetoSegundos={31680} />)
     const custo = screen.getByText('Custo por entrega').closest('div')!
     expect(custo).toHaveTextContent('sem dado ainda')
     expect(custo).not.toHaveTextContent(/\d/)
