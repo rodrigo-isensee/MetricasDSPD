@@ -130,7 +130,7 @@ test.describe('fluxos', () => {
     await expect(page.getByTestId('metrica-O3')).toHaveCount(0)
     await expect(page.getByTestId('marcador-oculta-O3')).toHaveCount(0)
     await expect(page.getByTestId('anuncio-preferencias')).toHaveText(
-      'Tempo de ciclo (O3) oculta. 11 de 12 métricas visíveis. Vale só nesta visita. Use a faixa de métricas ocultas no topo do painel para voltar.',
+      'Tempo de ciclo (O3) oculta. 11 de 12 métricas visíveis. Fica assim nas próximas visitas. Use a faixa de métricas ocultas no topo do painel para voltar.',
     )
     const faixa = page.getByTestId('faixa-ocultas')
     await expect(faixa).toContainText('1 métrica oculta por você: Tempo de ciclo (O3)')

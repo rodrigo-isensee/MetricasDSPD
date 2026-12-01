@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ocultarNaSessao, renderizarApp } from '@/test/helpers'
 
 // K-533 F1b (docs/ux/121-k533-fatias-restantes.md): o que faltava do "ocultar no lugar" da F1 do K-074.
-// Pedido 122 (P5 = 5a): o Ocultar vale só nesta visita e o anúncio termina em "Vale só nesta visita." (a métrica não deixa
+// Pedido 122 (P5 = 5a): o Ocultar vale só nesta visita e o anúncio termina em "Fica assim nas próximas visitas." (a métrica não deixa
 // marca no painel). Aqui se prova a parte do anúncio que não depende do texto (região status, sem Desfazer).
 
 afterEach(() => {

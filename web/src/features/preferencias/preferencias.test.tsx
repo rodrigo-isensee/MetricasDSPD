@@ -293,13 +293,12 @@ describe('painel: botão "Métricas: N de M", ocultar e mostrar', () => {
       expect(within(faixa).getByRole('button', { name: 'Mostrar todas' })).toHaveFocus(),
     )
     expect(screen.getByTestId('anuncio-preferencias')).toHaveTextContent(
-      'Tempo de ciclo (O3) oculta. 11 de 12 métricas visíveis. Vale só nesta visita. Use a faixa de métricas ocultas no topo do painel para voltar.',
+      'Tempo de ciclo (O3) oculta. 11 de 12 métricas visíveis. Fica assim nas próximas visitas. Use a faixa de métricas ocultas no topo do painel para voltar.',
     )
-    expect(screen.getByTestId('anuncio-preferencias')).not.toHaveTextContent('próximas visitas')
     expect(
       screen.getByRole('button', { name: 'Métricas: 11 de 12 (+15 complementares)' }),
     ).toBeInTheDocument()
-    // Vale só nesta visita: nada é gravado no navegador.
+    // Só o texto mudou (L9): o comportamento de gravação segue o mesmo, nada na chave de preferências.
     expect(window.localStorage.getItem(CHAVE_PREFERENCIAS)).toBeNull()
   })
 
@@ -362,7 +361,7 @@ describe('painel: botão "Métricas: N de M", ocultar e mostrar', () => {
       }),
     ).toHaveFocus()
     expect(screen.getByTestId('anuncio-preferencias')).toHaveTextContent(
-      'Percepção de valor do serviço (PV1) oculta. Vale só nesta visita. Use Mostrar métricas da seção para voltar.',
+      'Percepção de valor do serviço (PV1) oculta. Fica assim nas próximas visitas. Use Mostrar métricas da seção para voltar.',
     )
   })
 
@@ -848,7 +847,7 @@ describe('K-510 anúncio e foco do Mostrar (A1 e A5 da especificação 112-k508-
     const botao = within(await screen.findByTestId('secao-oculta')).getByRole('button')
     const anuncio = screen.getByTestId('anuncio-preferencias')
     expect(anuncio).toHaveTextContent(
-      'Entrada × saída por tipo (O7) oculta. 10 de 12 métricas visíveis. Vale só nesta visita. Use Mostrar métricas da seção para voltar.',
+      'Entrada × saída por tipo (O7) oculta. 10 de 12 métricas visíveis. Fica assim nas próximas visitas. Use Mostrar métricas da seção para voltar.',
     )
     expect(anuncio).not.toHaveTextContent('Mostrar no lugar do cartão')
     expect(anuncio).toHaveTextContent(`Use ${botao.textContent} para voltar.`)
