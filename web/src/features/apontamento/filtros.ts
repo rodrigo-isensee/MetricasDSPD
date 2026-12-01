@@ -454,20 +454,37 @@ export function useFiltrosApontamento(equipesDoFluxo?: readonly string[]): UsoFi
     })
   }, [alterar, guardarEquipe, modoAtual])
 
-  return {
-    ...lidos,
-    definirLista,
-    definirPeriodo,
-    definirDiario,
-    definirModo,
-    restaurar,
-    definirNivel,
-    definirOrdem,
-    definirAnomalos,
-    remover,
-    limpar,
-    ignorarEquipesForaDe,
-  }
+  // K-722: o objeto precisa ter identidade estável; novo a cada render, ele desfazia o `useMemo` do contexto da aba.
+  return useMemo(
+    () => ({
+      ...lidos,
+      definirLista,
+      definirPeriodo,
+      definirDiario,
+      definirModo,
+      restaurar,
+      definirNivel,
+      definirOrdem,
+      definirAnomalos,
+      remover,
+      limpar,
+      ignorarEquipesForaDe,
+    }),
+    [
+      lidos,
+      definirLista,
+      definirPeriodo,
+      definirDiario,
+      definirModo,
+      restaurar,
+      definirNivel,
+      definirOrdem,
+      definirAnomalos,
+      remover,
+      limpar,
+      ignorarEquipesForaDe,
+    ],
+  )
 }
 
 /** Chave estável do recorte (período e filtros de dado); nível da matriz, diário e anômalos não mudam o recorte da distribuição. */

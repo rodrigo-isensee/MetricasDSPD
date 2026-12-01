@@ -1,3 +1,4 @@
+import { useCallback } from 'react'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import type { ConsultaApontamento, FonteApontamento } from './types'
 
@@ -12,11 +13,14 @@ export function useApontamento(fonte: FonteApontamento, consulta: ConsultaAponta
     queryFn: ({ signal }) => fonte.buscar(consulta, signal),
     placeholderData: keepPreviousData,
   })
+  const { refetch } = q
+  // Estável: o valor do contexto da aba depende dela (K-722).
+  const tentarDeNovo = useCallback(() => void refetch(), [refetch])
   return {
     resposta: q.data,
     carregando: q.isPending,
     erro: q.error,
     atualizando: q.isFetching && q.isPlaceholderData,
-    tentarDeNovo: () => void q.refetch(),
+    tentarDeNovo,
   }
 }
