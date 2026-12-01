@@ -13,7 +13,7 @@ import { LegendaPercentis } from '@/components/ui/LegendaPercentis'
 import { fmtDiasUteis, fmtInteiro, plural } from '@/lib/formatar'
 import { TEXTO_SITUACAO, situacaoDoItem } from '@/features/operacional/o2'
 import { NOTAS_TATICO } from '../notas'
-import { rotulosDeProjetos } from '../rotuloProjeto'
+import { useRotuloProjeto } from '../useRotuloProjeto'
 import { propsCartao } from '@/features/painel/propsCartao'
 import { useMetricaDoCartao } from '@/features/painel/useMetricaDoCartao'
 
@@ -59,7 +59,7 @@ export function CartaoT7({ filtros }: { filtros: FiltrosFluxo }) {
   const leitura = d
     ? `${fmtInteiro(nProjetos)} ${plural(nProjetos, 'projeto tem', 'projetos têm')} ${plural(nFrentes, 'frente', 'frentes')} em andamento (${fmtInteiro(nFrentes)} ${plural(nFrentes, 'aberta', 'abertas')}).${refValor && !refPequena ? ` ${fmtInteiro(acima)} ${plural(acima, 'está', 'estão')} acima do P85 (limite que 85 de cada 100 entregues respeitaram).` : ''}${refPequena ? ' Referência com amostra pequena: leia como indício.' : ''}`
     : undefined
-  const rotulo = rotulosDeProjetos(projetos)
+  const rotulo = useRotuloProjeto(filtros)
   // Uma coluna por projeto (não por título): dois projetos de mesmo título ficam em colunas distintas,
   // desambiguadas pelo rótulo. A frente acha a coluna pelo projetoId; sem ele (campo opcional), pelo título.
   // Com id desconhecido ou sem id e sem título conhecido, a frente não vai a um projeto sem relação:

@@ -2,7 +2,7 @@ import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { CartaoMetrica, TabelaDados } from '@/components/ui'
 import { fmtInteiro, fmtPct, plural } from '@/lib/formatar'
 import { NOTAS_TATICO } from '../notas'
-import { rotulosDeProjetos } from '../rotuloProjeto'
+import { useRotuloProjeto } from '../useRotuloProjeto'
 import { propsCartao } from '@/features/painel/propsCartao'
 import { LeiaJunto } from '@/features/complementares/LeiaJunto'
 import { useMetricaDoCartao } from '@/features/painel/useMetricaDoCartao'
@@ -26,7 +26,7 @@ export function CartaoT9({ filtros }: { filtros: FiltrosFluxo }) {
   const projetos = d
     ? [...d.projetos].sort((a, b) => b.crescimentoEscopoPct - a.crescimentoEscopoPct)
     : []
-  const rotulo = rotulosDeProjetos(projetos)
+  const rotulo = useRotuloProjeto(filtros)
   const semInicio = d?.projetosSemInicio ?? 0
   const p0 = projetos[0]
   const leitura = p0

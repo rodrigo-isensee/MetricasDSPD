@@ -58,4 +58,30 @@ describe('rotulosDeProjetos', () => {
     expect(r9(t9[0]!)).toBe(r7(t7[1]!))
     expect(r9(t9[1]!)).toBe(r7(t7[0]!))
   })
+  it('A1: um projeto sem setor ao lado de outro com setor dá o nome com o código técnico, nunca "Portal ()"', () => {
+    const lista = [
+      { projetoId: 'P-0008', projeto: 'Portal', setores: ['Plataformas'] },
+      { projetoId: 'P-0011', projeto: 'Portal' },
+    ]
+    const r = lista.map(rotulosDeProjetos(lista))
+    expect(r).toEqual(['Portal (Plataformas)', 'Portal (P-0011)'])
+    expect(r.join('|')).not.toContain('()')
+  })
+
+  it('repetição calculada sobre as duas tabelas: título só repetido na outra tabela também ganha setor', () => {
+    const t7 = [{ projetoId: 'P-1', projeto: 'Portal', setores: ['Plataformas'] }]
+    const t9 = [
+      { projetoId: 'P-1', projeto: 'Portal', setores: ['Plataformas'] },
+      { projetoId: 'P-2', projeto: 'Portal', setores: ['Ciência de Dados'] },
+    ]
+    const rotulo = rotulosDeProjetos([...t7, ...t9])
+    expect(rotulo(t7[0]!)).toBe('Portal (Plataformas)')
+    expect(rotulo(t9[0]!)).toBe('Portal (Plataformas)')
+    expect(rotulo(t9[1]!)).toBe('Portal (Ciência de Dados)')
+  })
+
+  it('o mesmo projeto nas duas tabelas não conta como título repetido', () => {
+    const p = { projetoId: 'P-1', projeto: 'Portal', setores: ['Plataformas'] }
+    expect(rotulosDeProjetos([p, { ...p }])(p)).toBe('Portal')
+  })
 })

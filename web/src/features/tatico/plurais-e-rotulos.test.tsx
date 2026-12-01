@@ -166,10 +166,45 @@ describe('T9: projetos de mesmo título ganham o id no rótulo (D7)', () => {
       projetosComEscopoCrescido: 0,
       projetos: [proj('P-0008', 'Portal'), proj('P-0011', 'Portal'), proj('P-0020', 'Unico')],
     }
-    renderizarApp('/tatico', new FonteFixa({ T9: dto }))
+    renderizarApp('/tatico', new FonteFixa({ T7: t7(1, 1), T9: dto }))
     const el = await cartao('T9')
     expect(await within(el).findByRole('row', { name: /Portal \(P-0008\)/ })).toBeInTheDocument()
     expect(within(el).getByRole('row', { name: /Portal \(P-0011\)/ })).toBeInTheDocument()
     expect(within(el).getByRole('row', { name: /Unico/ })).not.toHaveTextContent('P-0020')
+  })
+})
+
+describe('K-858: o mesmo rótulo no T7 e no T9 (decisão 19:08)', () => {
+  it('título repetido só no T9 mostra o setor também no T7', async () => {
+    const proj = (projetoId: string, setor: string) => ({
+      projetoId,
+      projeto: 'Portal',
+      setores: [setor],
+      totalFrentes: 10,
+      originais: 10,
+      adicionadas: 0,
+      concluidas: 5,
+      emAndamento: 3,
+      aFazer: 2,
+      avancoPct: 50,
+      crescimentoEscopoPct: 0,
+    })
+    const t9 = {
+      ...COMUM,
+      projetosComEscopoCrescido: 0,
+      projetos: [proj('p1', 'Plataformas'), proj('p2', 'Ciência de Dados')],
+    }
+    const t7dto = {
+      ...t7(1, 1),
+      porProjeto: [{ projetoId: 'p1', projeto: 'Portal', setores: ['Plataformas'], abertas: 1 }],
+    }
+    renderizarApp('/tatico', new FonteFixa({ T7: t7dto, T9: t9 }))
+    const el7 = await cartao('T7')
+    await userEvent.click(await within(el7).findByRole('button', { name: /Ver como tabela/ }))
+    expect((await within(el7).findAllByText('Portal (Plataformas)')).length).toBeGreaterThan(0)
+    const el9 = await cartao('T9')
+    expect(
+      await within(el9).findByRole('row', { name: /Portal \(Plataformas\)/ }),
+    ).toBeInTheDocument()
   })
 })
