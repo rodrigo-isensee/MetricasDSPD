@@ -22,7 +22,7 @@
     "pronto": "pnpm run typecheck && pnpm run cobertura && pnpm run build && pnpm run sem-mock && pnpm run size && pnpm run test:size"
   },
   "dependencies": {
-    "@metricas-dspd/contratos": "0.42.0",
+    "@metricas-dspd/contratos": "0.43.0",
     "@tanstack/react-query": "^5.107.1",
     "clsx": "^2.1.1",
     "jspdf": "^4.2.1",

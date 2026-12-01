@@ -142,3 +142,68 @@ describe('K-658 L7a: E2 com 1 a 19 itens', () => {
     expect(within(el).queryByTestId('selo-amostra-pequena')).not.toBeInTheDocument()
   })
 })
+
+// A cifra visível do número grande (o texto completo, só para leitores de tela, vem em outro parágrafo).
+const cifra = (kpi: HTMLElement) => kpi.querySelector('p[aria-hidden="true"]')
+
+describe('K-986: número grande do E2 abaixo de 20 itens (CA-K986-1, CA-K986-2)', () => {
+  const comIrmaoKpi = (n: number, nIrmao = n) =>
+    e2(n, true, { evolucaoVinculadaAmostraPequena: { n: nIrmao, valor: 70 } }, nIrmao)
+
+  it.each([
+    [1, '1 item entregue', '1 item'],
+    [12, '12 itens entregues', '12 itens'],
+    [19, '19 itens entregues', '19 itens'],
+  ])(
+    'CA-K986-1: com n = %i e o irmão, mostra o percentual do servidor e o selo',
+    async (n, contagem, curta) => {
+      const el = await abrir(comIrmaoKpi(n))
+      const kpi = await within(el).findByTestId('e2-kpi')
+      expect(cifra(kpi)).toHaveTextContent(/^70%$/)
+      expect(kpi).toHaveTextContent(
+        `Evolução vinculada a objetivo: 70% (amostra pequena: ${curta})`,
+      )
+      expect(kpi).not.toHaveTextContent('indisponível')
+      // O primeiro selo é o do número grande (o da lista por trimestre vem depois).
+      expect((await within(el).findAllByTestId('selo-amostra-pequena'))[0]).toHaveTextContent(
+        `Amostra pequena: ${contagem}.`,
+      )
+      // CA-K986-3: o mesmo n na leitura.
+      expect(within(el).getByTestId('leitura-E2')).toHaveTextContent(
+        `Amostra pequena, ${contagem}: 70% da capacidade de evolução está ligada a um objetivo. Leia como indício.`,
+      )
+    },
+  )
+
+  it('CA-K986-1: usa o n do irmão, não o da base', async () => {
+    const el = await abrir(comIrmaoKpi(12, 9))
+    expect(await within(el).findByTestId('e2-kpi')).toHaveTextContent('(amostra pequena: 9 itens)')
+    expect((await within(el).findAllByTestId('selo-amostra-pequena'))[0]).toHaveTextContent(
+      '9 itens entregues',
+    )
+  })
+
+  it('CA-K986-2: sem o irmão, traço e texto de indisponível com k de n, sem percentual', async () => {
+    const el = await abrir(e2(12, true))
+    const kpi = await within(el).findByTestId('e2-kpi')
+    expect(kpi).toHaveTextContent('Evolução vinculada indisponível: 9 de 12 itens')
+    expect(cifra(kpi)).toHaveTextContent(/^—$/)
+    expect(kpi).not.toHaveTextContent('70%')
+    expect(kpi).not.toHaveTextContent('amostra pequena:')
+  })
+
+  it('com 20 itens ou mais: percentual como está, sem selo de amostra pequena', async () => {
+    const ok = { status: 'ok' as const, k: 12, n: 20, pct: 60, minimo: 20 as const }
+    const el = await abrir(
+      e2(20, false, {
+        evolucaoVinculada: ok,
+        statusMeta: 'dentro' as const,
+        evolucaoVinculadaAmostraPequena: { n: 20, valor: 99 },
+      }),
+    )
+    const kpi = await within(el).findByTestId('e2-kpi')
+    expect(cifra(kpi)).toHaveTextContent(/^60%$/)
+    expect(kpi).not.toHaveTextContent('99%')
+    expect(within(el).queryByTestId('selo-amostra-pequena')).not.toBeInTheDocument()
+  })
+})
