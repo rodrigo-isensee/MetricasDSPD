@@ -5,6 +5,7 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import type { ResultadoEI } from '@metricas-dspd/contratos'
 import { CartaoEI } from './components/CartaoEI'
+import { contagemDaAmostra } from '@/components/ui/BadgeBase'
 import { fonteDeTeste, renderizarCartao } from '@/test/helpers'
 import { NOTAS_EI } from './notas'
 
@@ -68,7 +69,11 @@ describe.each([1, 19])('K-658 L13, segmento com n = %i', (n) => {
     const el = await cartao(n, false)
     expect(within(el).queryByTestId('ei-cliente-fl3-todos')).toBeNull()
     expect(selos(el)).toHaveLength(0)
-    expect(document.body.textContent).toMatch(/o servidor ainda não trouxe o valor desta amostra/)
+    const unidade = (await base()).base.unidade
+    expect(await screen.findByTestId('leitura-EI-FL3')).toHaveTextContent(
+      `${contagemDaAmostra(n, unidade)}: o valor desta amostra ainda não está disponível.`,
+    )
+    expect(document.body.textContent).not.toMatch(/servidor|nada a mostrar/)
     expect(document.body.textContent).not.toMatch(/mínimos|nenhuma das duas visões é publicada/)
   })
 })
@@ -99,6 +104,66 @@ describe('K-658 L13, frase-resumo com amostra pequena', () => {
     const leitura = await screen.findByTestId('leitura-EI-FL3')
     expect(leitura).toHaveTextContent(/Acima de 50% a discussão é de fila/)
     expect(leitura).not.toHaveTextContent(/leia como indício/)
+  })
+})
+
+describe('K-983, ressalva de indício fora do FL3', () => {
+  function q(nivel: 'FL1' | 'SUST', status: string, n: number, unidade: string, extra = {}) {
+    return {
+      estado: 'ok',
+      erro: null,
+      atualizando: false,
+      recarregar: () => undefined,
+      dados: {
+        nivel,
+        segmentoPor: 'todos',
+        base: { unidade },
+        segmentos: [
+          {
+            chave: '',
+            rotulo: '',
+            estatistica: {
+              status,
+              n,
+              valor: { cliente: 12, time: 8, indicePct: 70, acimaDe50: true, ...extra },
+            },
+            serie: [],
+          },
+        ],
+        serie: [],
+      },
+    } as never
+  }
+  const sust = { filaInicial: 3, espera: 2 }
+
+  it('SUST com amostra pequena: "Com poucos chamados, leia como indício." ao fim das três partes', async () => {
+    renderizarCartao(
+      <CartaoEI
+        nivel="SUST"
+        periodo={{} as never}
+        q={q('SUST', 'insuficiente', 5, 'chamados', sust)}
+      />,
+    )
+    const leitura = await screen.findByTestId('leitura-EI-SUST')
+    expect(leitura).toHaveTextContent(
+      /os três não somam o tempo do cliente\. Com poucos chamados, leia como indício\./,
+    )
+  })
+  it('SUST ok: sem a ressalva', async () => {
+    renderizarCartao(
+      <CartaoEI nivel="SUST" periodo={{} as never} q={q('SUST', 'ok', 25, 'chamados', sust)} />,
+    )
+    const leitura = await screen.findByTestId('leitura-EI-SUST')
+    expect(leitura).toHaveTextContent(/os três não somam o tempo do cliente\./)
+    expect(leitura).not.toHaveTextContent(/leia como indício/)
+  })
+  it('FL1 com amostra pequena e acima de 50%: "Com poucas demandas, leia como indício." e sem "Acima de 50%"', async () => {
+    renderizarCartao(
+      <CartaoEI nivel="FL1" periodo={{} as never} q={q('FL1', 'insuficiente', 5, 'itens')} />,
+    )
+    const leitura = await screen.findByTestId('leitura-EI-FL1')
+    expect(leitura).toHaveTextContent('Com poucas demandas, leia como indício.')
+    expect(leitura).not.toHaveTextContent(/Acima de 50%/)
   })
 })
 
