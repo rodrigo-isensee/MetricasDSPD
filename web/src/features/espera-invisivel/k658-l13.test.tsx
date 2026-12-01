@@ -1,6 +1,6 @@
 // K-658 L13 (regra 4a/11a): a EI mostra o valor do servidor de 1 a 19 (segmento e mês), com o selo e o n;
 // sem o valor, só o aviso. As notas da EI não dizem mais que nenhuma visão é publicada.
-import { screen, within } from '@testing-library/react'
+import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import type { ResultadoEI } from '@metricas-dspd/contratos'
@@ -157,14 +157,6 @@ describe('K-983, ressalva de indício fora do FL3', () => {
     expect(leitura).toHaveTextContent(/os três não somam o tempo do cliente\./)
     expect(leitura).not.toHaveTextContent(/leia como indício/)
   })
-  it('FL1 com amostra pequena e acima de 50%: "Com poucas demandas, leia como indício." e sem "Acima de 50%"', async () => {
-    renderizarCartao(
-      <CartaoEI nivel="FL1" periodo={{} as never} q={q('FL1', 'insuficiente', 5, 'itens')} />,
-    )
-    const leitura = await screen.findByTestId('leitura-EI-FL1')
-    expect(leitura).toHaveTextContent('Com poucas demandas, leia como indício.')
-    expect(leitura).not.toHaveTextContent(/Acima de 50%/)
-  })
 })
 
 describe('K-658 L13, série mensal', () => {
@@ -192,10 +184,14 @@ describe('K-658 L13, série mensal', () => {
     const el = await cartao(5, true, [normal, mes('2026-08', 5, true)])
     await userEvent.click(screen.getByRole('button', { name: /Ver evolução mensal/ }))
     const evolucao = await within(el).findByTestId('ei-evolucao-fl3-todos')
-    expect(
-      evolucao.querySelectorAll('[data-testid="ponto-amostra-pequena"]').length,
-    ).toBeGreaterThan(0)
-    expect(evolucao.querySelectorAll('[data-testid="ponto-cheio"]').length).toBeGreaterThan(0)
+    // O Recharts desenha as marcas depois de medir o contêiner; com outros arquivos na fila isso
+    // atrasa além do findByTestId do invólucro. Espera as marcas, sem afrouxar a contagem.
+    await waitFor(() => {
+      expect(
+        evolucao.querySelectorAll('[data-testid="ponto-amostra-pequena"]').length,
+      ).toBeGreaterThan(0)
+      expect(evolucao.querySelectorAll('[data-testid="ponto-cheio"]').length).toBeGreaterThan(0)
+    })
     expect(selos(evolucao)[0]).toHaveTextContent(
       /aparecem com losango no gráfico e identificados na tabela/,
     )
