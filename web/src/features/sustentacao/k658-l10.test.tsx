@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { fonteDeTeste, renderizarApp } from '@/test/helpers'
 import { limiteEspera } from '@/test/espera'
 import { NOTAS_SUSTENTACAO } from './notas'
+import { semPercentual } from './components/CartaoMotivos'
 
 /**
  * K-658 L10 (regra 4a, resposta 11a): S5 e S6 (percentual dos motivos), S6 (taxa de contorno) e S7 (percentual por mês)
@@ -45,7 +46,7 @@ async function cartaoPronto(
   )
 }
 
-/** Põe a base em `n` chamados (n de 1 a 19): `pct` null e o irmão com o valor do servidor (a contagem do motivo sobre n). */
+/** Põe a base em `n` chamados (n de 1 a 20; 20 é a borda sem percentual): `pct` null e o irmão com o valor do servidor (a contagem do motivo sobre n). */
 function pequeno(r: Obj, n: number, comIrmao = true, valorDoServidor?: number) {
   r.base.n = n
   const linhas = (motivos: Obj[]) =>
@@ -217,6 +218,48 @@ describe('K-979 e W15 QA A1: predicado único do "sem percentual" no S5', () => 
     expect(leituraDe(el)).toContain('20 chamados escalados.')
     expect(leituraDe(el)).not.toContain('abaixo de 20')
     expect(leituraDe(el)).not.toContain('não foi enviado')
+  })
+})
+
+describe('K-658 L10: S5 sem percentual fora da amostra pequena', () => {
+  it('(j) com 20 chamados e pct nulo a tabela explica o traço e as contagens permanecem', async () => {
+    const el = await cartaoPronto(
+      'S5',
+      URL_S5,
+      fonteCom('S5', (r) => pequeno(r, 20, false)),
+      (c) => c.querySelector('[data-testid="s5-percentual-indisponivel"]') !== null,
+    )
+    expect(within(el).getByTestId('s5-percentual-indisponivel')).toHaveTextContent(
+      'Percentuais indisponíveis neste momento; as contagens permanecem.',
+    )
+    expect(within(el).queryByTestId('s5-sem-percentual')).toBeNull()
+    expect(within(el).queryByTestId('selo-amostra-pequena')).toBeNull()
+  })
+
+  it('(k2) o predicado não vale para 0 chamados nem para 20 ou mais, só de 1 a 19', () => {
+    expect(semPercentual(0, [])).toBe(false)
+    expect(semPercentual(20, [{ motivo: 'A', n: 20, pct: null }])).toBe(false)
+    expect(semPercentual(19, [{ motivo: 'A', n: 19, pct: null }])).toBe(true)
+  })
+
+  it('(k) com 0 chamados e lista vazia a leitura não diz que o percentual não foi enviado', async () => {
+    renderizarApp(
+      URL_S5,
+      fonteCom('S5', (r) => {
+        r.base.n = 0
+        r.motivos = []
+        r.evolucao = []
+      }),
+    )
+    const cartao = await screen.findByTestId('metrica-S5', undefined, {
+      timeout: limiteEspera(8000),
+    })
+    await waitFor(() => expect(cartao).not.toHaveAttribute('data-estado', 'carregando'), {
+      timeout: limiteEspera(8000),
+    })
+    expect(cartao).not.toHaveTextContent('não foi enviado')
+    expect(cartao).not.toHaveTextContent('abaixo de 20')
+    expect(within(cartao).queryByTestId('s5-percentual-indisponivel')).toBeNull()
   })
 })
 

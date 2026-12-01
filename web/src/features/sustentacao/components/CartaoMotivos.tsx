@@ -19,7 +19,10 @@ interface Motivo {
 const pctDe = (m: Motivo) => m.pct ?? m.pctAmostraPequena?.valor ?? null
 /** De 1 a 19 chamados sem irmão `AmostraPequena`: nenhum percentual chegou, só as contagens (leitura do S5 e aviso da tabela). */
 export const semPercentual = (total: number, motivos: readonly Motivo[]): boolean =>
-  total < 20 && motivos.every((m) => pctDe(m) === null)
+  total > 0 && total < 20 && motivos.every((m) => pctDe(m) === null)
+/** 20 ou mais chamados e nenhum percentual chegou (UX N2 A1): não é amostra pequena; o front só explica o traço. */
+export const percentualIndisponivel = (total: number, motivos: readonly Motivo[]): boolean =>
+  total >= 20 && motivos.length > 0 && motivos.every((m) => pctDe(m) === null)
 interface Mes {
   mes: string
   emAndamento: boolean
@@ -178,6 +181,11 @@ export function CartaoMotivos({
               }))}
             />
           </>
+        )}
+        {percentualIndisponivel(total, motivos) && (
+          <p className="text-sm text-atencao" data-testid={`${chave}-percentual-indisponivel`}>
+            Percentuais indisponíveis neste momento; as contagens permanecem.
+          </p>
         )}
         <LeiaJunto id={chave} />
       </div>
