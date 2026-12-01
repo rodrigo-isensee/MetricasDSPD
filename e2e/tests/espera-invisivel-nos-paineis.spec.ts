@@ -238,7 +238,7 @@ test.describe('Visão geral e catálogo (critérios 7 e 8)', () => {
 })
 
 test.describe('Preferências (critério 9)', () => {
-  test('oculto salvo antes da mudança continua valendo: marcador no lugar e seção fora do "Ir para"', async ({
+  test('oculto salvo antes da mudança continua valendo: o cartão some sem marca e a seção fora do "Ir para"', async ({
     page,
   }) => {
     await page.addInitScript(

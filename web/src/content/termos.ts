@@ -51,7 +51,6 @@ export const TEXTO_RESUMO = {
   selosCalibracao: 'Período de ajuste: ainda não dizemos se está bom ou ruim',
   foraDaMeta: 'Fora da meta: pede atenção',
   rotuloBase: 'Calculado com',
-  oculto: 'Este número está oculto nas suas preferências.',
   mostrarOculto: 'Mostrar este número nesta visita',
   semDadoReal: 'Ainda sem dados reais',
   semSemanaCompleta: 'Ainda não há semana completa para mostrar.',

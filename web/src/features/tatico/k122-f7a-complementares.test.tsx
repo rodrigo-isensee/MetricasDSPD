@@ -3,7 +3,6 @@ import userEvent from '@testing-library/user-event'
 import { RouterProvider } from 'react-router'
 import { afterEach, describe, expect, it } from 'vitest'
 import {
-  cartoesDoPainel,
   type FiltrosDe,
   type MarcacaoExibicao,
   type MetricaId,
@@ -14,7 +13,6 @@ import { criarRoteadorMemoria } from '@/app/router'
 import { MockFonteMetricas } from '@/data/mock/MockFonteMetricas'
 import { ProvedorExibicao } from '@/features/exibicao'
 import { MockFonteExibicao } from '@/features/exibicao/MockFonteExibicao'
-import { ocultarNaSessao } from '@/test/helpers'
 
 /** F7a do 122: Métricas complementares e o bloco "no painel" pelo lugar (P4 = 4a) e "Mostrar nesta visita" (P6 = 6a). */
 class FonteContadora extends MockFonteMetricas {
@@ -168,47 +166,20 @@ describe('Tático: complementares pelo lugar (F7a do 122)', () => {
   })
 })
 
-describe('Tático: com "Mostrar marcadores" desligado (E1.93, A1 e A3 do review)', () => {
+describe('Tático: a preferência antiga de marcadores é ignorada (E1.473)', () => {
   const CHAVE_MARCADORES = 'metricas-dspd:marcadores-ocultas:v1'
   afterEach(() => window.localStorage.clear())
-  const complementares = () =>
-    cartoesDoPainel('tatico')
-      .filter((c) => c.grupo === 'complementar')
-      .map((c) => c.id)
 
-  it('A1: a desabilitada não deixa marcador nem botão, no painel e nos complementares', async () => {
+  it('com "esconder" gravado antes, a desabilitada para todos continua com marcador e botão, e nada gravado é apagado', async () => {
     window.localStorage.setItem(CHAVE_MARCADORES, 'esconder')
     montar(
       new FonteContadora(),
       marcacao({ desabilitar: ['t11', 't10'], lugar: { t11: 'painel' } }),
     )
     await screen.findByTestId('metrica-T2')
-    await abrirMaisMetricas()
-    await within(screen.getByTestId('mais-metricas')).findByTestId('metrica-T12')
-    expect(screen.queryByRole('button', { name: /Mostrar nesta visita/ })).toBeNull()
-    expect(screen.queryByText(/desabilitada para todos/)).toBeNull()
-    expect(screen.queryByTestId('metrica-T10')).toBeNull()
-    expect(screen.queryByTestId('metrica-T11')).toBeNull()
-  })
-
-  it('A3: tudo desabilitado para todos não vira escolha da pessoa no texto da seção', async () => {
-    window.localStorage.setItem(CHAVE_MARCADORES, 'esconder')
-    const todas = complementares()
-    montar(new FonteContadora(), marcacao({ desabilitar: todas }))
-    const aviso = await screen.findByTestId('mais-metricas-ocultas')
-    expect(aviso).toHaveTextContent(`${todas.length} desabilitadas para todos.`)
-    expect(aviso).not.toHaveTextContent('preferências')
-  })
-
-  it('A3: com uma oculta pela pessoa, o texto separa as duas contagens', async () => {
-    window.localStorage.setItem(CHAVE_MARCADORES, 'esconder')
-    const [primeira, ...resto] = complementares()
-    montar(new FonteContadora(), marcacao({ desabilitar: resto }))
-    // F1b do 122: a v1 guardada no navegador não decide mais o que fica oculto; a pessoa oculta pela própria tela.
-    await ocultarNaSessao({ tatico: [primeira as string] })
-    const aviso = await screen.findByTestId('mais-metricas-ocultas')
-    expect(aviso).toHaveTextContent(
-      `1 complementar oculta pelas suas preferências. ${resto.length} desabilitadas para todos.`,
-    )
+    expect(
+      await screen.findByRole('button', { name: /^Mostrar nesta visita: .*T11/ }),
+    ).toBeInTheDocument()
+    expect(window.localStorage.getItem(CHAVE_MARCADORES)).toBe('esconder')
   })
 })

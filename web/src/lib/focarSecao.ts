@@ -7,7 +7,7 @@ export function focarSecao(id: string): boolean {
   const secao = document.getElementById(id)
   if (!secao) return false
   secao.scrollIntoView({ block: 'start' })
-  // Âncora de métrica oculta com marcadores escondidos (K-539 A3): ela não recebe foco; a faixa do topo explica e traz o Mostrar todas.
+  // Âncora de métrica oculta, que não deixa marca no painel (K-539 A3): ela não recebe foco; a faixa do topo explica e traz o Mostrar todas.
   if (secao.hasAttribute('data-ancora-oculta')) {
     const mostrar = document.querySelector<HTMLElement>(
       '[data-testid="faixa-ocultas"] [data-mostrar-todas]',

@@ -504,37 +504,32 @@ describe('Resumo: filtros, preferências e exportação (CA-29, CA-30)', () => {
     )
   })
 
-  it('K-446 CA-8 e CA-9: cartão oculto vira marcador, a série some, "Mostrar" volta, e nenhuma chave nova é gravada', async () => {
+  it('K-446 CA-8 e CA-9: número oculto some sem deixar marca nem espaço, a série some junto, e nenhuma chave nova é gravada', async () => {
     // O Resumo não tem o botão Ocultar: oculta pelo painel de cada cartão e abre o Resumo.
     const { roteador } = renderizarApp('/preferencias')
     await ocultarPeloPainel(roteador, { operacional: ['o3'], sustentacao: ['s2'] }, null)
     await act(() => roteador.navigate('/operacional'))
-    const p85 = await numero('p85')
-    expect(within(p85).getByTestId('numero-p85-oculto')).toHaveTextContent(
-      'Este número está oculto nas suas preferências.',
-    )
-    expect(within(p85).queryByRole('link')).toBeNull()
-    const s2 = await numero('s2')
-    expect(within(s2).getByTestId('numero-s2-oculto')).toBeInTheDocument()
+    // Os vizinhos do número oculto seguem na tela, e a grade não guarda lugar para ele.
+    const vazao = await numero('vazao')
+    await numero('s1')
+    expect(screen.queryByTestId('numero-p85')).toBeNull()
+    expect(screen.queryByTestId('numero-p85-oculto')).toBeNull()
+    expect(screen.queryByTestId('numero-s2')).toBeNull()
+    expect(screen.queryByTestId('numero-s2-oculto')).toBeNull()
+    expect(screen.queryByText('Este número está oculto nas suas preferências.')).toBeNull()
+    const grade = screen.getByTestId('numeros-fluxo')
+    // A grade não guarda botão nem marca: quem conta e deixa mostrar é a faixa do topo.
+    expect(
+      within(grade).queryByRole('button', { name: 'Mostrar este número nesta visita' }),
+    ).toBeNull()
+    expect(within(grade).getAllByRole('term')).toHaveLength(3)
+    expect(grade).toContainElement(vazao)
     await screen.findByTestId('tendencia-fluxo-concluidos', undefined, {
       timeout: limiteEspera(15000),
     })
     expect(screen.queryByTestId('tendencia-fluxo-p85')).toBeNull()
     expect(screen.queryByTestId('tendencia-sustentacao-sla')).toBeNull()
     expect(screen.getByTestId('tendencia-sustentacao-volume')).toBeInTheDocument()
-    const mostrar = within(p85).getByRole('button', { name: 'Mostrar este número nesta visita' })
-    // K-446 CA-8 (rótulo) e CA-9 (alvo de toque de 44 px com ponteiro grosseiro); K510-CA-16 é o mesmo teste.
-    expect(mostrar).toHaveClass(
-      '[@media(any-pointer:coarse)]:min-h-11',
-      '[@media(any-pointer:coarse)]:min-w-11',
-    )
-    await userEvent.click(mostrar)
-    expect(await screen.findByTestId('numero-p85-valor')).toBeInTheDocument()
-    // K510-CA-10: o botão saiu; o foco vai ao rótulo do número, que aceita foco por programa.
-    const rotulo = p85.querySelector('dt')
-    expect(rotulo).toHaveAttribute('tabindex', '-1')
-    expect(rotulo).toHaveFocus()
-    expect(await screen.findByTestId('tendencia-fluxo-p85')).toBeInTheDocument()
     expect(window.localStorage.getItem(CHAVE_PREFERENCIAS)).toBeNull()
   })
 
@@ -546,8 +541,8 @@ describe('Resumo: filtros, preferências e exportação (CA-29, CA-30)', () => {
       null,
     )
     await act(() => roteador.navigate('/operacional'))
-    await numero('p85')
-    await numero('volume')
+    await numero('acima-p95')
+    await numero('s1')
     expect(screen.queryByTestId('tendencia-fluxo')).toBeNull()
     expect(screen.queryByTestId('tendencia-sustentacao')).toBeNull()
   })

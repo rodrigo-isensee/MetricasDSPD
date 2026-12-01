@@ -15,8 +15,7 @@ import { useLugarOuPadrao } from '@/features/exibicao'
 import { usePreferencias } from './ProvedorPreferencias'
 
 type Foco =
-  | { tipo: 'mostrar'; id: string; anuncio?: string; escondido?: boolean }
-  | { tipo: 'id'; id: string }
+  | { tipo: 'mostrar'; id: string; anuncio?: string }
   | { tipo: 'visita'; id: string; de?: 'faixa' }
   | { tipo: 'secao'; ids: readonly string[]; cabecalho: HTMLElement | null }
 
@@ -28,22 +27,16 @@ function focar(f: Foco) {
   const titulo = (id: string) => doDom(`[id="${id}"] [data-cartao-titulo]`)
   let alvo: HTMLElement | null
   if (f.tipo === 'mostrar')
-    // Ao ocultar, o foco vai ao Mostrar do marcador; se a seção esvaziou, ao Mostrar métricas da seção; com os marcadores
-    // escondidos e a seção ainda com cartões, ao "Mostrar todas" da faixa, a saída que o anúncio indica (UX A3 do K-445).
+    // Ao ocultar, o cartão some sem deixar marca: se a seção esvaziou, o foco vai ao Mostrar métricas da seção; com a seção
+    // ainda com cartões, ao "Mostrar todas" da faixa do topo, a saída que o anúncio indica (UX A3 do K-445).
     alvo =
-      doDom(`[id="${f.id}"] [data-marcador-mostrar]`) ??
       doDom(`[data-secao-cartoes~="${f.id}"]`) ??
       doDom('[data-testid="faixa-ocultas"] [data-mostrar-todas]') ??
       h1()
-  else if (f.tipo === 'id') alvo = titulo(f.id) ?? h1()
-  // Mostrar nesta visita: o título do cartão que voltou ou, no Resumo, o rótulo do número (seletor próprio).
+  // Mostrar nesta visita: o título do cartão que voltou.
   // Na faixa "Pede atenção" o botão vira o link "Ver {código}" do mesmo item: o foco fica nele (K-516).
   else if (f.tipo === 'visita')
-    alvo =
-      (f.de === 'faixa' ? doDom(`[data-atencao-ver="${f.id}"]`) : null) ??
-      titulo(f.id) ??
-      doDom(`[data-numero-cartao="${f.id}"]`) ??
-      h1()
+    alvo = (f.de === 'faixa' ? doDom(`[data-atencao-ver="${f.id}"]`) : null) ?? titulo(f.id) ?? h1()
   else {
     const primeiro = f.ids.map(titulo).find((t) => t !== null) ?? null
     alvo = primeiro ?? (f.cabecalho?.isConnected ? f.cabecalho : null) ?? h1()
@@ -52,15 +45,13 @@ function focar(f: Foco) {
 }
 
 /**
- * Frase final do anúncio, com o nome do botão que a pessoa tem na tela para voltar: o do marcador ou o da seção que
- * esvaziou. Com os marcadores escondidos e a seção ainda com cartões, o caminho de volta é a faixa do topo.
+ * Frase final do anúncio, com o nome do botão que a pessoa tem na tela para voltar: o da seção que esvaziou ou, com a
+ * seção ainda com cartões, o da faixa do topo.
  */
-function fraseParaVoltar(id: string, escondido: boolean): string {
-  const marcador = doDom(`[id="${id}"] [data-marcador-mostrar]`)
-  const secao = marcador ? null : doDom(`[data-secao-cartoes~="${id}"]`)?.textContent.trim()
+function fraseParaVoltar(id: string): string {
+  const secao = doDom(`[data-secao-cartoes~="${id}"]`)?.textContent.trim()
   if (secao) return `Use ${secao} para voltar.`
-  if (escondido) return 'Use a faixa de métricas ocultas no topo do painel para voltar.'
-  return 'Use Mostrar no lugar do cartão para voltar.'
+  return 'Use a faixa de métricas ocultas no topo do painel para voltar.'
 }
 
 /** Há ajuste da visita quando a lista efetiva difere do padrão da pessoa. */
@@ -102,8 +93,7 @@ export function ProvedorPainelPreferencias({
     foco.current = null
     focar(f)
     // O anúncio nomeia o botão que ficou na tela, só conhecido depois da renderização: o texto muda uma vez.
-    if (f.tipo === 'mostrar' && f.anuncio)
-      setAnuncio(`${f.anuncio} ${fraseParaVoltar(f.id, f.escondido === true)}`)
+    if (f.tipo === 'mostrar' && f.anuncio) setAnuncio(`${f.anuncio} ${fraseParaVoltar(f.id)}`)
   }, [ocultos])
 
   // O Desfazer do "Mostrar todas" vale enquanto nada mais mudou: tudo visível e o mesmo padrão da pessoa.
@@ -121,13 +111,11 @@ export function ProvedorPainelPreferencias({
     [definirNaVisita, painel, podeDesfazer],
   )
 
-  // "Ocultar" e "Mostrar" do marcador mudam só o id clicado: no padrão da pessoa (a partir de `salvos`)
-  // e, se houver ajuste da visita, no ajuste da visita. Nunca promovem ao padrão o que só a visita escondeu,
-  // nem apagam dele o que só a visita mostrou.
-  const persistirId = useCallback(
-    (id: CartaoId, oculto: boolean) => {
-      const com = (base: readonly CartaoId[]) =>
-        oculto ? (base.includes(id) ? [...base] : [...base, id]) : base.filter((x) => x !== id)
+  // "Ocultar" muda só o id clicado: no padrão da pessoa (a partir de `salvos`) e, se houver ajuste da visita, no
+  // ajuste da visita. Nunca promove ao padrão o que só a visita escondeu.
+  const persistirOculto = useCallback(
+    (id: CartaoId) => {
+      const com = (base: readonly CartaoId[]) => (base.includes(id) ? [...base] : [...base, id])
       setMostrouTodas(null)
       definirSalvos(painel, com(salvos))
       definirNaVisita(painel, divergeDoPadrao(lista, salvos) ? com(lista) : null)
@@ -198,9 +186,8 @@ export function ProvedorPainelPreferencias({
         tipo: 'mostrar',
         id,
         anuncio: base,
-        escondido: prefs.marcadoresOcultas === 'esconder',
       }
-      persistirId(id, true)
+      persistirOculto(id)
     }
     const mostrar = (id: CartaoId) => definir(lista.filter((x) => x !== id))
     // Mostrar nesta visita (clique no botão que sai da tela): o foco tem destino. `alternar` não move o foco.
@@ -211,18 +198,10 @@ export function ProvedorPainelPreferencias({
       setAnuncio('')
       mostrar(id)
     }
-    const mostrarNoLugar = (id: CartaoId) => {
-      foco.current = { tipo: 'id', id }
-      // Limpa o anúncio: ocultar de novo o mesmo cartão repete o texto, e o leitor de tela só
-      // relê a região role=status quando o conteúdo muda.
-      setAnuncio('')
-      persistirId(id, false)
-    }
     return {
       painel,
       cartoes,
       ocultos,
-      marcadoresVisiveis: prefs.marcadoresOcultas !== 'esconder',
       visiveis: noPainel.filter((c) => visivel(c.id)).length,
       total,
       complementaresVisiveis: emMais.filter((c) => visivel(c.id)).length,
@@ -244,7 +223,6 @@ export function ProvedorPainelPreferencias({
       ocultoNoPadrao: (id) => salvos.includes(id),
       ocultarCartao: ocultar,
       mostrar: mostrarNestaVisita,
-      mostrarNoLugar,
       mostrarVarios: (ids) => {
         // O cabeçalho da seção continua no DOM depois que o botão sai: guarda-se agora, para o foco cair nele.
         const cabecalho = doDom(`[data-secao-cartoes="${ids.join(' ')}"]`)
@@ -287,7 +265,7 @@ export function ProvedorPainelPreferencias({
     lista,
     salvos,
     definir,
-    persistirId,
+    persistirOculto,
     definirNaVisita,
     definirSecaoAberta,
     prefs,

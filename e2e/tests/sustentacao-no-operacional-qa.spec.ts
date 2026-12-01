@@ -377,7 +377,7 @@ test.describe('CT-25 e CT-63: conteúdo do arquivo exportado', () => {
 
 test.describe('CT-29 axe com Mais métricas aberto e com cartão oculto', () => {
   for (const largura of [375, 1280] as const) {
-    test(`Sustentação e Semanal: Mais métricas aberto e marcador de oculto sem violações sérias (${largura} px)`, async ({
+    test(`Sustentação e Semanal: Mais métricas aberto sem violações sérias (${largura} px)`, async ({
       page,
       painel,
     }) => {
@@ -392,7 +392,7 @@ test.describe('CT-29 axe com Mais métricas aberto e com cartão oculto', () => 
       }
     })
 
-    test(`cartão oculto (marcador "Mostrar") sem violações sérias (${largura} px)`, async ({
+    test(`cartão oculto (sem marca, só a faixa do topo) sem violações sérias (${largura} px)`, async ({
       page,
       painel,
     }) => {

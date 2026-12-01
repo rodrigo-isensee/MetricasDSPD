@@ -4,15 +4,15 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ocultarNaSessao, renderizarApp } from '@/test/helpers'
 
 // K-533 F1b (docs/ux/121-k533-fatias-restantes.md): o que faltava do "ocultar no lugar" da F1 do K-074.
-// Pedido 122 (P5 = 5a): o Ocultar vale só nesta visita; o anúncio termina em "Vale só nesta visita." e o marcador diz
-// "oculta só nesta visita". Aqui se prova a parte do anúncio que não depende do texto (região status, sem Desfazer).
+// Pedido 122 (P5 = 5a): o Ocultar vale só nesta visita e o anúncio termina em "Vale só nesta visita." (a métrica não deixa
+// marca no painel). Aqui se prova a parte do anúncio que não depende do texto (região status, sem Desfazer).
 
 afterEach(() => {
   vi.useRealTimers()
 })
 
 describe('K-533 F1b', () => {
-  it('F1b-CA-1: nenhum aviso some por tempo; o Mostrar do marcador segue na tela depois de 60 s', async () => {
+  it('F1b-CA-1: nenhum aviso some por tempo; a faixa e o Mostrar todas seguem na tela depois de 60 s', async () => {
     const u = userEvent.setup({ advanceTimers: (ms) => vi.advanceTimersByTime(ms) })
     vi.useFakeTimers({ shouldAdvanceTime: true })
     renderizarApp('/operacional?cadencia=semanal')
@@ -22,7 +22,7 @@ describe('K-533 F1b', () => {
     await act(async () => {
       await vi.advanceTimersByTimeAsync(60_000)
     })
-    expect(within(screen.getByTestId('marcador-oculta-O3')).getByRole('button')).toBeVisible()
+    expect(screen.queryByTestId('marcador-oculta-O3')).not.toBeInTheDocument()
     expect(screen.getByTestId('faixa-ocultas')).toBeVisible()
     expect(screen.getByTestId('anuncio-preferencias').textContent).toBe(anuncio)
   })
@@ -34,7 +34,9 @@ describe('K-533 F1b', () => {
     await u.click(screen.getByRole('button', { name: 'Ocultar esta métrica O3' }))
     const anuncio = screen.getByTestId('anuncio-preferencias')
     expect(anuncio).toHaveAttribute('role', 'status')
-    expect(anuncio).toHaveTextContent('Use Mostrar no lugar do cartão para voltar.')
+    expect(anuncio).toHaveTextContent(
+      'Use a faixa de métricas ocultas no topo do painel para voltar.',
+    )
     expect(anuncio).not.toHaveTextContent('Desfazer')
   })
 

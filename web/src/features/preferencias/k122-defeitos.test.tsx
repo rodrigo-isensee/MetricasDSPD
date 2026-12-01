@@ -43,7 +43,7 @@ const CASOS = [
 
 describe('B-122-1: métrica do núcleo oculta na sessão não pede dados ao servidor para o seu cartão', () => {
   for (const [painel, rota, rotaOutroPeriodo, codigo] of CASOS) {
-    it(`${codigo}: visível pede; oculta na sessão não pede de novo, e o marcador continua na tela`, async () => {
+    it(`${codigo}: visível pede; oculta na sessão não pede de novo, e a faixa do topo continua na tela`, async () => {
       const visivel = fonteContada()
       const a = renderizarApp(rota, visivel.fonte)
       await screen.findByTestId(`metrica-${codigo}`)
@@ -54,13 +54,14 @@ describe('B-122-1: métrica do núcleo oculta na sessão não pede dados ao serv
       const { roteador } = renderizarApp(rota, oculta.fonte)
       await screen.findByTestId(`metrica-${codigo}`)
       await ocultarNaSessao({ [painel]: [codigo.toLowerCase()] })
-      expect(await screen.findByTestId(`marcador-oculta-${codigo}`)).toBeVisible()
+      expect(await screen.findByTestId('faixa-ocultas')).toBeVisible()
+      expect(screen.queryByTestId(`marcador-oculta-${codigo}`)).not.toBeInTheDocument()
       // Depois de ocultar, uma troca de filtro faz os outros cartões pedirem de novo: se o oculto fosse pedir, pediria agora.
       const antes = oculta.chamadas.length
       await act(() => roteador.navigate(rotaOutroPeriodo))
       await waitFor(() => expect(oculta.chamadas.length).toBeGreaterThan(antes))
       expect(oculta.chamadas.slice(antes)).not.toContain(codigo)
-      expect(screen.getByTestId(`marcador-oculta-${codigo}`)).toBeVisible()
+      expect(screen.getByTestId('faixa-ocultas')).toBeVisible()
     })
   }
 })

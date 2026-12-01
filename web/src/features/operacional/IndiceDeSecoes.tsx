@@ -64,10 +64,9 @@ export function IndiceDeSecoes({
   useSecaoAoGirar() // F12e: Operacional, Sustentação e Apontamento montam este índice
   const visiveis = secoes.filter(([id, , ids]) => {
     if (!prefs) return true
-    // F7b do 122: o lugar efetivo e a habilitada decidem, não o grupo do catálogo. Uma desabilitada para todos só
-    // deixa a âncora quando há marcador para onde ir (com os marcadores escondidos, a seção não existe na tela).
-    const alcancavel = (c: string) =>
-      !prefs.estaOculto(c) && (prefs.habilitada(c) || prefs.marcadoresVisiveis !== false)
+    // F7b do 122: o lugar efetivo e a habilitada decidem, não o grupo do catálogo. Só a oculta pela pessoa não tem
+    // onde chegar; a desabilitada para todos deixa o marcador.
+    const alcancavel = (c: string) => !prefs.estaOculto(c)
     if (id === SECAO_MAIS_METRICAS[0])
       return prefs.cartoes.some(
         (c) =>

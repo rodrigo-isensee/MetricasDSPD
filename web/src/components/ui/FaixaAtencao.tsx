@@ -226,7 +226,7 @@ export function FaixaAtencao({
         <ul id={idLista} className="mt-2 flex flex-wrap gap-2">
           {lista.map((i) => {
             // F7b do 122 (P2 = 2b): o alerta de métrica desabilitada para todos continua aqui; a etiqueta avisa que o
-            // destino do link não mostra o cartão, sem depender da preferência de marcadores.
+            // destino do link não mostra o cartão, sem depender de a métrica estar oculta ou não.
             const desabilitada = prefs?.desabilitadaParaTodos(i.id) === true
             // Alerta de métrica oculta continua aqui (nunca é filtrado), com selo e volta pontual (CA-8).
             if (prefs?.estaOculto(i.id)) {

@@ -63,8 +63,7 @@ function Conteudo({
   if (!l.resolvida || noLugar.length === 0) return null
   const doPainel = noLugar.filter((c) => !p.estaOculto(c.id))
   const visiveis = doPainel.filter((c) => l.habilitada(c.id))
-  const desabilitadas =
-    p.marcadoresVisiveis === false ? [] : doPainel.filter((c) => !l.habilitada(c.id))
+  const desabilitadas = doPainel.filter((c) => !l.habilitada(c.id))
   if (visiveis.length === 0 && desabilitadas.length === 0) {
     // Nunca some sem aviso: a pessoa ocultou tudo e precisa saber que a seção existe.
     const todas = noLugar.filter((c) => !l.habilitada(c.id))
@@ -104,7 +103,7 @@ function Conteudo({
                 .map((c) =>
                   l.habilitada(c.id) ? (
                     renderizar(c.id)
-                  ) : p.marcadoresVisiveis === false ? null : (
+                  ) : (
                     <MarcadorDesabilitada
                       key={c.id}
                       codigo={c.codigo}

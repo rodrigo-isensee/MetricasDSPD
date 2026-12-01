@@ -90,44 +90,6 @@ function GrupoPainel({ painel }: { painel: PainelComCartoes }) {
   )
 }
 
-/** Marcadores das métricas ocultas: mostrar (padrão) ou esconder; a faixa do topo do painel continua contando. */
-function MarcadoresOcultas() {
-  const { marcadoresOcultas, definirMarcadoresOcultas } = usePreferencias()
-  const opcoes = [
-    { valor: 'mostrar', rotulo: 'Mostrar marcadores', padrao: true },
-    { valor: 'esconder', rotulo: 'Esconder marcadores', padrao: false },
-  ] as const
-  return (
-    <fieldset
-      className="m-0 min-w-0 rounded-lg border border-borda bg-superficie p-4"
-      data-testid="opcao-marcadores-ocultas"
-    >
-      <legend className="px-1 text-base font-bold">Marcadores de métricas ocultas</legend>
-      <p id="marcadores-ocultas-ajuda" className="text-sm text-texto-2">
-        Com "Esconder marcadores", uma métrica oculta não deixa marca no painel e as outras ocupam o
-        lugar dela. A linha no topo do painel continua dizendo quantas estão ocultas e deixa
-        mostrá-las de novo.
-      </p>
-      <div className="mt-2 flex flex-wrap gap-4">
-        {opcoes.map((o) => (
-          <label key={o.valor} className="alvo flex cursor-pointer items-center gap-2 text-sm">
-            <input
-              type="radio"
-              name="marcadores-ocultas"
-              value={o.valor}
-              className="size-4 accent-[var(--acento)]"
-              aria-describedby="marcadores-ocultas-ajuda"
-              checked={marcadoresOcultas === o.valor}
-              onChange={() => definirMarcadoresOcultas(o.valor)}
-            />
-            {o.padrao ? `${o.rotulo} (padrão)` : o.rotulo}
-          </label>
-        ))}
-      </div>
-    </fieldset>
-  )
-}
-
 function RestaurarPadrao({
   ocultos,
   gatilho,
@@ -135,10 +97,9 @@ function RestaurarPadrao({
   ocultos: readonly string[]
   gatilho: RefObject<HTMLButtonElement | null>
 }) {
-  const { restaurarPadrao, marcadoresOcultas } = usePreferencias()
+  const { restaurarPadrao } = usePreferencias()
   const [aberto, setAberto] = useState(false)
-  // P-112-RESTAURAR (10a): com só os marcadores escondidos, o padrão segue ativo e volta a mostrá-los.
-  const nadaARestaurar = ocultos.length === 0 && marcadoresOcultas !== 'esconder'
+  const nadaARestaurar = ocultos.length === 0
   return (
     <Dialog.Root open={aberto} onOpenChange={setAberto}>
       <Dialog.Trigger asChild>
@@ -167,10 +128,6 @@ function RestaurarPadrao({
           <Dialog.Description className="mt-2 text-sm">
             {ocultos.length > 0 &&
               `${ocultos.length === 1 ? 'A métrica oculta' : `As ${ocultos.length} métricas ocultas`} (${ocultos.join(', ')}) ${ocultos.length === 1 ? 'volta' : 'voltam'} a aparecer em todos os painéis e a seção "Mais métricas deste painel" volta a abrir. `}
-            {marcadoresOcultas === 'esconder' &&
-              (ocultos.length > 0
-                ? 'Os marcadores das métricas ocultas também voltam a ser mostrados. '
-                : 'Os marcadores das métricas ocultas voltam a ser mostrados. ')}
             Você pode desfazer logo depois, sem prazo, pelo botão que aparece nesta tela.
           </Dialog.Description>
           <div className="mt-4 flex justify-end gap-2">
@@ -248,8 +205,6 @@ export default function PreferenciasPage() {
         </div>
       ) : (
         <>
-          {/* Antes dos grupos: numa página longa (um grupo por painel) o item ficava no fim, difícil de achar (UX A1 do K-445). */}
-          <MarcadoresOcultas />
           <ExibicaoParaTodos paineis={ORDEM_NA_TELA} />
           <h2 className="text-lg font-bold">Suas escolhas pessoais (provisórias)</h2>
           {ORDEM_NA_TELA.map((p) => (
@@ -268,9 +223,7 @@ export default function PreferenciasPage() {
                 onClick={() => {
                   desfazerClicado.current = true
                   setAnuncioDesfeito(
-                    prefs.codigosRestaurados.length === 0
-                      ? 'Os marcadores voltaram a ficar escondidos.'
-                      : `Voltaram a ficar ocultas: ${prefs.codigosRestaurados.join(', ')}.`,
+                    `Voltaram a ficar ocultas: ${prefs.codigosRestaurados.join(', ')}.`,
                   )
                   focarGatilho.current = true
                   prefs.desfazerRestaurarPadrao()
@@ -289,8 +242,8 @@ export default function PreferenciasPage() {
             </div>
             {prefs.estadoSalvar === 'erro' && (
               <p role="alert" className="flex items-center gap-2 text-sm text-alerta">
-                <Icone nome="alerta" /> Não foi possível guardar sua escolha de marcadores. Ela vale
-                nesta tela, mas pode não continuar na próxima visita.
+                <Icone nome="alerta" /> Não foi possível guardar sua escolha. Ela vale nesta tela,
+                mas pode não continuar na próxima visita.
               </p>
             )}
           </div>
