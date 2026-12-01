@@ -105,7 +105,20 @@ describe('K-658 L7a: E2 com 1 a 19 itens', () => {
     )
     const selos = await within(el).findAllByTestId('selo-amostra-pequena')
     expect(selos).toHaveLength(2)
-    for (const selo of selos) expect(selo).toHaveTextContent('Amostra pequena: 9 itens entregues.')
+    expect(selos[0]).toHaveTextContent('Semáforo da meta: amostra pequena, 9 itens entregues.')
+    expect(selos[1]).toHaveTextContent('Amostra pequena: 9 itens entregues.')
+  })
+
+  it('com n do semáforo diferente do n do número, o selo do semáforo diz a que se refere', async () => {
+    const el = await abrir(
+      e2(12, true, { statusMetaAmostraPequena: { n: 9, valor: 'fora' as const } }, 12),
+    )
+    const selos = await within(el).findAllByTestId('selo-amostra-pequena')
+    expect(selos).toHaveLength(2)
+    expect(
+      within(el).getByText(/Semáforo da meta: amostra pequena, 9 itens entregues\./),
+    ).toBeInTheDocument()
+    expect(within(el).getByText(/^Amostra pequena: 12 itens entregues\./)).toBeInTheDocument()
   })
 
   it('a leitura usa o n do irmão, o mesmo do selo (CA-K986-3)', async () => {

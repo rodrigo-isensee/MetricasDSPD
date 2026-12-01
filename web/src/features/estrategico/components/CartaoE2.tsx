@@ -64,7 +64,9 @@ export function CartaoE2({ filtros }: { filtros: FiltrosFluxo }) {
         <div className="flex flex-col gap-3">
           {irmaoKpi && <SeloAmostraPequena n={irmaoKpi.n} unidade={d.base.unidade} />}
           {pequena && pequena.n !== irmaoKpi?.n && (
-            <SeloAmostraPequena n={pequena.n} unidade={d.base.unidade} />
+            <SeloAmostraPequena
+              texto={`Semáforo da meta: amostra pequena, ${contagemDaAmostra(pequena.n, d.base.unidade)}.`}
+            />
           )}
           <NumeroGrande
             data-testid="e2-kpi"
