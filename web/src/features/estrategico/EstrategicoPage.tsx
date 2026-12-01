@@ -46,6 +46,7 @@ export default function EstrategicoPage() {
     <PainelFluxo
       painel="estrategico"
       slug="estrategico"
+      rotuloFaixa="Unifique · Depto de Desenvolvimento · Estratégico · Fluxo de projeto (BusinessMap)"
       titulo="Estratégico"
       pergunta="Estamos fazendo as apostas certas, e elas estão terminando?"
       publico="Para o gerente · mensal e trimestral."
