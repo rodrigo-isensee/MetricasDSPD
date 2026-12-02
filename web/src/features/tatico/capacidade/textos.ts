@@ -76,6 +76,15 @@ export const VAZIO = {
     'Esta aba aguarda a primeira carga de apontamentos por categoria e por equipe. Quando ela chegar, a distribuição do tempo aparece aqui.',
 } as const
 
+/** Mês de hoje sem apontamento ainda (início do mês): vazio claro, sem número. */
+export const VAZIO_MES_CORRENTE = {
+  titulo: 'Este mês ainda não tem apontamentos',
+  texto:
+    'Ainda não há horas apontadas neste mês. Os números aparecem aqui assim que houver apontamento; enquanto isso, escolha um mês anterior no filtro de período.',
+  avisoAba:
+    'Os números que dependem das horas apontadas aparecem quando houver apontamento; os indicadores de sustentação abaixo seguem normais.',
+} as const
+
 export const ERRO = {
   titulo: 'Não foi possível carregar a capacidade',
   texto: 'Tivemos um problema ao buscar os dados desta aba. Os outros painéis não foram afetados.',

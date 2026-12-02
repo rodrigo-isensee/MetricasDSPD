@@ -26,7 +26,7 @@ describe('Cruzamentos (F3b)', () => {
     expect(cartoes).toHaveLength(7)
     const c = cartao('consultoria-alta')
     expect(within(c).getByRole('heading', { name: 'Consultoria ↑' })).toBeInTheDocument()
-    expect(within(c).getByText('Hipótese')).toBeInTheDocument()
+    expect(within(c).getByText('Hipótese, não é fato')).toBeInTheDocument()
     expect(within(c).getByText('Como investigar')).toBeInTheDocument()
     // P10: cartão sem fonte mostra o nome do indicador com "sem dado ainda", nunca número.
     expect(within(c).getByTestId('indicador-cruzamento')).toHaveTextContent(
@@ -108,7 +108,7 @@ describe('Cruzamentos (F3b)', () => {
       screen.getByRole('heading', { name: 'Cruzamentos para tomada de decisão' }),
     ).toBeInTheDocument()
     expect(screen.getByText(/Destacados em amarelo: padrões presentes/)).toBeInTheDocument()
-    expect(screen.getAllByText('Hipótese')).toHaveLength(7)
+    expect(screen.getAllByText('Hipótese, não é fato')).toHaveLength(7)
     expect(screen.getAllByText('Como investigar')).toHaveLength(7)
   })
 
@@ -263,10 +263,21 @@ describe('Cruzamentos: recomendados do lote FB (K-1010, K-1007)', () => {
     expect(borda).not.toBe('var(--cap-amarelo)')
   })
 
+  it('K-958 UX A2: cada cartão separa o fato (o que os dados mostram) da hipótese, marcada como não confirmada', () => {
+    render(<Cruzamentos dados={dto} />)
+    const c = cartao('consultoria-alta')
+    expect(within(c).getByTestId('rotulo-fato')).toHaveTextContent('O que os dados mostram')
+    const hip = within(c).getByTestId('bloco-hipotese')
+    expect(hip).toHaveTextContent('Hipótese, não é fato')
+    expect(hip).toHaveTextContent('Uma explicação possível, ainda não confirmada.')
+    expect(hip).not.toContainElement(within(c).getByTestId('horas-cruzamento'))
+    expect(screen.getAllByTestId('rotulo-fato')).toHaveLength(7)
+  })
+
   it('K-1010 UX A4: as etiquetas Hipótese e Como investigar têm 12 px, não 10 px', () => {
     render(<Cruzamentos dados={dto} />)
     for (const e of within(cartao('consultoria-alta')).getAllByText(
-      /^(Hipótese|Como investigar)$/,
+      /^(Hipótese, não é fato|Como investigar)$/,
     )) {
       expect(e).toHaveClass('text-xs')
       expect(e.className).not.toMatch(/text-\[10px\]/)
