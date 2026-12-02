@@ -1,6 +1,6 @@
 import { LINHA_DO_INDICADOR_CRUZAMENTO, type RespostaCapacidadeV2 } from '@metricas-dspd/contratos'
 import { EstadoVazio, Secao } from '@/components/ui'
-import { formatarValor } from './formatarUnidade'
+import { textoValorEBase } from './IndicadorPlacar'
 import { Esforco } from './Placar'
 import { PLACAR, ROTULO_CATEGORIA, SITUACAO, VAZIO_ABA } from './textos'
 import {
@@ -48,19 +48,13 @@ function IndicadorGrande({
       </>
     )
   const situacao = SITUACAO[indicador.situacao]
+  const texto = textoValorEBase(indicador)
   return (
     <>
       <span className="text-xs text-texto-2">{indicador.rotulo}</span>
-      <strong className={NUMERO_GRANDE}>
-        {indicador.atual === null
-          ? PLACAR.semDado
-          : formatarValor(indicador.unidade, indicador.atual)}
-      </strong>
+      <strong className={NUMERO_GRANDE}>{texto.atual}</strong>
       <span className="block text-xs text-texto-2">
-        {T.base}:{' '}
-        {indicador.base === null
-          ? PLACAR.semBase
-          : formatarValor(indicador.unidade, indicador.base)}
+        {T.base}: {texto.base}
         {indicador.origem === 'acelerato' && (
           <span className="ml-2" data-testid="fonte-indicador">
             {PLACAR.fonteAcelerato}
