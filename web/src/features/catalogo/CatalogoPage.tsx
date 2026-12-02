@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { TabelaDados, celula } from '@/components/ui'
+import { normalizarBusca } from '@/components/ui/buscaTexto'
 import { fmtInteiro } from '@/lib/formatar'
 import { useMediaQuery } from '@/lib/useMediaQuery'
 import { TITULO_SECAO } from './estilos'
@@ -10,14 +11,6 @@ const GRUPOS = ['Todos', 'Núcleo', 'Complementar'] as const
 
 /** Abaixo de 640 px (T10) cada métrica vira cartão de lista, no lugar da tabela. */
 const CONSULTA_CELULAR = '(max-width: 639px)'
-
-/** Minúsculas e sem acento, para a busca achar "ciclo" em "Tempo de ciclo" e "Previsão" em "previsao". */
-const normalizar = (t: string): string =>
-  t
-    .normalize('NFD')
-    .replace(/\p{Diacritic}/gu, '')
-    .toLowerCase()
-    .trim()
 
 /**
  * Seção "Catálogo de métricas" da Ajuda (`/ajuda#catalogo`; o antigo `/metricas` redireciona para ela): o catálogo das métricas do briefing, das complementares e da percepção, com a espera invisível em uma linha por nível, com painel, grupo, fonte, status e link para o painel.
@@ -31,20 +24,20 @@ export function SecaoCatalogo() {
   const [busca, setBusca] = useState('')
   const campoBusca = useRef<HTMLInputElement>(null)
   const celular = useMediaQuery(CONSULTA_CELULAR)
-  const termo = normalizar(busca)
+  const termo = normalizarBusca(busca)
   const paineis = [...new Map(todas.map((l) => [l.painel, l.painelRotulo]))]
   const linhas = todas.filter(
     (l) =>
       (grupo === 'Todos' || l.grupo === grupo) &&
       (painel === 'todos' || l.painel === painel) &&
-      (termo === '' || normalizar(`${l.nome} ${l.pergunta}`).includes(termo)),
+      (termo === '' || normalizarBusca(`${l.nome} ${l.pergunta}`).includes(termo)),
   )
   return (
     <section
       id="catalogo"
       aria-labelledby="catalogo-titulo"
       tabIndex={-1}
-      className="flex flex-col gap-4 rounded-lg border border-borda bg-superficie p-4 outline-none"
+      className="flex flex-col gap-4 rounded-lg border border-[color:var(--marca-linha)] bg-superficie p-4 outline-none"
     >
       <h2 id="catalogo-titulo" className={TITULO_SECAO}>
         Catálogo de métricas
@@ -136,9 +129,9 @@ export function SecaoCatalogo() {
               <p className="font-semibold">
                 {l.nome} <span className="font-normal text-texto-2">({l.codigo})</span>
               </p>
-              {l.anotacao ? <p className="text-xs text-texto-2">{l.anotacao}</p> : null}
+              {l.anotacao ? <p className="text-sm text-texto-2">{l.anotacao}</p> : null}
               <p className="text-texto-2">{l.pergunta}</p>
-              <p className="text-xs text-texto-2">
+              <p className="text-sm text-texto-2">
                 {l.painelRotulo} · {l.grupo} · {l.fonte} · {l.dados}
               </p>
               <Link

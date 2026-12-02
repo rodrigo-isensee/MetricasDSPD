@@ -1,6 +1,7 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
+import { MockFonteMetricas } from '@/data/mock/MockFonteMetricas'
 import { TERMOS, termo } from '@/content/termos'
 import { renderizarApp } from '@/test/helpers'
 
@@ -139,5 +140,66 @@ describe('Ajuda: padrão de marca (CT1 a CT4)', () => {
     await u.clear(within(glossario).getByRole('searchbox', { name: 'Buscar termo' }))
     await u.type(within(glossario).getByRole('searchbox', { name: 'Buscar termo' }), 'zzzxqq')
     expect(within(glossario).getByTestId('glossario-vazio')).toBeInTheDocument()
+  })
+})
+
+describe('Ajuda: estados do glossário e das mudanças de critério', () => {
+  const secaoGlossario = async () =>
+    (await screen.findByRole('heading', { name: 'Glossário' })).closest('section') as HTMLElement
+  const secaoCriterios = async () =>
+    (await screen.findByRole('heading', { name: 'Mudanças de critério' })).closest(
+      'section',
+    ) as HTMLElement
+
+  it('o status do glossário fica vazio sem busca e conta "1 termo encontrado" no singular', async () => {
+    const u = userEvent.setup()
+    renderizarApp('/ajuda')
+    const glossario = await secaoGlossario()
+    const campo = within(glossario).getByRole('searchbox', { name: 'Buscar termo' })
+    const status = within(glossario).getByRole('status')
+    expect(status).toHaveTextContent(/^$/)
+    await u.type(campo, 'MTTA')
+    expect(status).toHaveTextContent(/^1 termo encontrado\.$/)
+    await u.clear(campo)
+    expect(status).toHaveTextContent(/^$/)
+    await u.type(campo, 'percentil')
+    expect(status).toHaveTextContent(/^\d+ termos encontrados\.$/)
+  })
+
+  it('um grupo sem termos na busca some junto com o seu título', async () => {
+    const u = userEvent.setup()
+    renderizarApp('/ajuda')
+    const glossario = await secaoGlossario()
+    await u.type(within(glossario).getByRole('searchbox', { name: 'Buscar termo' }), 'MTTA')
+    expect(glossario.querySelector('#termo-mtta')).not.toBeNull()
+    expect(
+      within(glossario).getByRole('heading', { level: 3, name: 'Termos do fluxo' }),
+    ).toBeInTheDocument()
+    expect(
+      within(glossario).queryByRole('heading', { level: 3, name: 'Como lemos os números' }),
+    ).toBeNull()
+  })
+
+  it('mostra "Carregando" enquanto as mudanças de critério não chegam', async () => {
+    const fonte = new MockFonteMetricas({ latenciaMs: 0 })
+    vi.spyOn(fonte, 'criterios').mockReturnValue(new Promise(() => {}))
+    renderizarApp('/ajuda', fonte)
+    const secao = await secaoCriterios()
+    expect(await within(secao).findByRole('status')).toHaveTextContent(
+      'Carregando as mudanças de critério',
+    )
+    expect(within(secao).queryByRole('table')).toBeNull()
+  })
+
+  it('mostra o erro quando as mudanças de critério não carregam', async () => {
+    const fonte = new MockFonteMetricas({ latenciaMs: 0 })
+    vi.spyOn(fonte, 'criterios').mockRejectedValue(new Error('falhou'))
+    renderizarApp('/ajuda', fonte)
+    const secao = await secaoCriterios()
+    expect(await within(secao).findByRole('alert')).toHaveTextContent(
+      'Não foi possível carregar as mudanças de critério.',
+    )
+    expect(within(secao).queryByRole('status')).toBeNull()
+    expect(within(secao).queryByRole('table')).toBeNull()
   })
 })
