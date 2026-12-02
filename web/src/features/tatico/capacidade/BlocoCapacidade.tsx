@@ -1,4 +1,4 @@
-import type { RespostaCapacidade } from '@metricas-dspd/contratos'
+import type { RespostaCapacidadeV2 } from '@metricas-dspd/contratos'
 import { AvisoInformativo, Secao } from '@/components/ui'
 import { fmtHoras } from '@/features/apontamento/formatar'
 import { fmtPct } from '@/lib/formatar'
@@ -52,7 +52,7 @@ function Barra({
 }
 
 /** Bloco Capacidade: seis barras largas na mesma escala (o maior valor), Disponibilidade · Indisponibilidade numa linha e o aviso 4b. As variações ficam só nos transversais. */
-export function BlocoCapacidade({ dados }: { dados: RespostaCapacidade }) {
+export function BlocoCapacidade({ dados }: { dados: RespostaCapacidadeV2 }) {
   const { total: t } = dados.businessmap.capacidade
   const barras = [
     [T.barras.nominal, t.nominal, COR.nominal],

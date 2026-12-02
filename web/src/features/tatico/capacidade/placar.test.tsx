@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { describe, expect, it } from 'vitest'
-import { gerarCapacidadeMock } from '@metricas-dspd/mock'
+import { gerarCapacidadeMockV2 } from '@metricas-dspd/mock'
 import { Provedores } from '@/app/App'
 import { fonteDeTeste } from '@/test/helpers'
 import CapacidadePage from './CapacidadePage'
@@ -9,7 +9,7 @@ import { formatarValor } from './formatarUnidade'
 import { IndicadorPlacar } from './IndicadorPlacar'
 import { Placar } from './Placar'
 
-const dto = gerarCapacidadeMock({ hoje: '2026-11-15T12:00:00-03:00' })
+const dto = gerarCapacidadeMockV2({ hoje: '2026-11-15T12:00:00-03:00' })
 
 const linhaDe = (rotulo: string) =>
   screen
@@ -22,7 +22,7 @@ describe('Placar (F3)', () => {
     const linhas = screen.getAllByTestId('linha-placar')
     expect(linhas).toHaveLength(dto.businessmap.placar.linhas.length)
     const evolucao = linhaDe('Evolução de negócio')
-    expect(within(evolucao).getByTestId('esforco-placar')).toHaveTextContent(/39,7%.*-2,7 p\.p\./)
+    expect(within(evolucao).getByTestId('esforco-placar')).toHaveTextContent(/34,9%.*-5,9 p\.p\./)
     // O movimento não aparece escrito, só para leitor de tela (sr-only).
     const movimento = within(evolucao).getByText(/^(em alta|em queda|estável)/)
     expect(movimento).toHaveClass('sr-only')
@@ -69,7 +69,16 @@ describe('Placar (F3)', () => {
     expect(reg.getByTestId('situacao-indicador')).toHaveTextContent('Pior')
   })
 
-  it('a linha Sustentação nunca mostra 0%, barra nem horas: traço e o texto da fonte', () => {
+  it('a linha Sustentação vem com o % das horas do DTO (v2), nunca traço fixo nem o texto da fonte do Acelerato', () => {
+    render(<Placar dados={dto} />)
+    const linha = dto.businessmap.placar.linhas.find((l) => l.categoria === 'sustentacao')!
+    expect(linha.pct).not.toBeNull()
+    const esforco = within(linhaDe('Sustentação')).getByTestId('esforco-placar')
+    expect(esforco).toHaveTextContent('%')
+    expect(esforco).not.toHaveTextContent('Sem horas')
+  })
+
+  it('pct nulo na linha mostra só o traço, nunca 0%', () => {
     const alterado = {
       ...dto,
       businessmap: {
@@ -77,17 +86,15 @@ describe('Placar (F3)', () => {
         placar: {
           ...dto.businessmap.placar,
           linhas: dto.businessmap.placar.linhas.map((l) =>
-            l.categoria === 'sustentacao' ? { ...l, pct: 0, variacaoPp: 0 } : l,
+            l.categoria === 'sustentacao' ? { ...l, pct: null, variacaoPp: null } : l,
           ),
         },
       },
     }
     render(<Placar dados={alterado} />)
     const esforco = within(linhaDe('Sustentação')).getByTestId('esforco-placar')
-    expect(esforco).toHaveTextContent('Sem horas: Sustentação vem do Acelerato')
     expect(esforco).toHaveTextContent('—')
     expect(esforco).not.toHaveTextContent('%')
-    expect(esforco.querySelector('[role="img"], [data-testid="barra-celula"]')).toBeNull()
   })
 
   it('mostra as notas de rodapé do método', () => {

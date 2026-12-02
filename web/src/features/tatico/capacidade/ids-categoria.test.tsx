@@ -1,13 +1,13 @@
 import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { CATEGORIAS_CAPACIDADE } from '@metricas-dspd/contratos'
-import { gerarCapacidadeMock } from '@metricas-dspd/mock'
+import { gerarCapacidadeMockV2 } from '@metricas-dspd/mock'
 import { Distribuicao } from './Distribuicao'
 import { Placar } from './Placar'
 import { COR_CATEGORIA, ROTULO_CATEGORIA } from './textos'
 
 // DTO com os ids do servidor (CHECK da 0055): evolucao-negocio e eficiencia-engenharia.
-const dto = gerarCapacidadeMock({ hoje: '2026-11-15T12:00:00-03:00' })
+const dto = gerarCapacidadeMockV2({ hoje: '2026-11-15T12:00:00-03:00' })
 
 describe('ids de categoria do servidor (119, F-ID2)', () => {
   it('Distribuição mostra Evolução de negócio e Eficiência de engenharia, sem id cru, com uma faixa por categoria na largura do percentual', () => {

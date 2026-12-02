@@ -3,13 +3,13 @@ import { resolve } from 'node:path'
 import { render, screen, within } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { describe, expect, it } from 'vitest'
-import { gerarCapacidadeMock } from '@metricas-dspd/mock'
+import { gerarCapacidadeMockV2 } from '@metricas-dspd/mock'
 import { Provedores } from '@/app/App'
 import { fonteDeTeste } from '@/test/helpers'
 import CapacidadePage, { type EstadoCapacidade } from './CapacidadePage'
 import { SEM_BASE } from './textos'
 
-const dados = gerarCapacidadeMock({ hoje: '2026-11-15T12:00:00-03:00' })
+const dados = gerarCapacidadeMockV2({ hoje: '2026-11-15T12:00:00-03:00' })
 const MESES = [dados.mes, '2026-09']
 const css = readFileSync(
   resolve(process.cwd(), 'src/features/tatico/capacidade/capacidade.css'),

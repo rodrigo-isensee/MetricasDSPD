@@ -1,9 +1,9 @@
 import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { gerarCapacidadeMock } from '@metricas-dspd/mock'
+import { gerarCapacidadeMockV2 } from '@metricas-dspd/mock'
 import { Transversais } from './Transversais'
 
-const cap = gerarCapacidadeMock({ hoje: '2026-11-15T12:00:00-03:00' }).businessmap.capacidade
+const cap = gerarCapacidadeMockV2({ hoje: '2026-11-15T12:00:00-03:00' }).businessmap.capacidade
 const TETO = 31680
 const card = (rotulo: string) => screen.getByText(rotulo).closest('div')!
 

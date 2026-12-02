@@ -1,8 +1,4 @@
-import {
-  CATEGORIAS_SEM_HORAS_BUSINESSMAP,
-  type CategoriaCapacidade,
-  type InvestimentoCapacidade,
-} from '@metricas-dspd/contratos'
+import { type InvestimentoCapacidade } from '@metricas-dspd/contratos'
 import { useState } from 'react'
 import { AlternarTabela, Secao } from '@/components/ui'
 import type { ModoVisual } from '@/components/ui/ModoTabela'
@@ -14,44 +10,21 @@ import {
   DISTRIBUICAO as T,
   LEGENDA_ADMINISTRATIVO,
   ROTULO_CATEGORIA,
-  SEM_HORAS_SUSTENTACAO,
 } from './textos'
 
 type Categoria = InvestimentoCapacidade['categorias'][number]
 
 const NAO_CLASSIFICADO = 'nao-classificado'
 
-const semHoras = (id: string) =>
-  (CATEGORIAS_SEM_HORAS_BUSINESSMAP as readonly string[]).includes(id)
-
-/** Não classificado sempre por último, sem reordenar as demais (o front não calcula nada). Categoria sem horas nunca vira faixa nem %. */
+/** Não classificado sempre por último, sem reordenar as demais (o front não calcula nada). */
 const ordenar = (cs: Categoria[]): Categoria[] => {
-  const comHoras = cs.filter((c) => !semHoras(c.categoria))
   return [
-    ...comHoras.filter((c) => c.categoria !== NAO_CLASSIFICADO),
-    ...comHoras.filter((c) => c.categoria === NAO_CLASSIFICADO),
+    ...cs.filter((c) => c.categoria !== NAO_CLASSIFICADO),
+    ...cs.filter((c) => c.categoria === NAO_CLASSIFICADO),
   ]
 }
 
-/** A nota da Sustentação entra logo depois do Regulatório, achado pelo id (não por posição fixa); sem Regulatório no DTO, abre a lista. */
-const ANTES_DA_NOTA = 'regulatorio'
-
 const rotulo = (c: Categoria) => ROTULO_CATEGORIA[c.categoria]
-
-/** Linha sem horas (Sustentação): sempre presente, sem barra, sem % e sem horas, só o texto da fonte. */
-function LinhaSemHoras({ id }: { id: CategoriaCapacidade }) {
-  return (
-    <tr data-testid="linha-sem-horas">
-      <th scope="row" className="text-left font-normal">
-        {ROTULO_CATEGORIA[id]}
-        <span className="block text-xs text-texto-2">{SEM_HORAS_SUSTENTACAO}</span>
-      </th>
-      <td>—</td>
-      <td>—</td>
-      <td>—</td>
-    </tr>
-  )
-}
 
 /** Limiar do protótipo: abaixo de 0,5 p.p. (em módulo) a variação é "estável" (═). */
 const LIMIAR_PP = 0.5
@@ -109,7 +82,6 @@ export function Distribuicao({ investimento }: { investimento: InvestimentoCapac
   const categorias = ordenar(investimento.categorias)
   const maximo = categorias.reduce((m, c) => Math.max(m, c.pct ?? 0), 0)
   const visuais = categorias.filter((c) => c.categoria !== NAO_CLASSIFICADO)
-  const corteNota = visuais.findIndex((c) => c.categoria === ANTES_DA_NOTA) + 1
   const linhasVisuais = visuais.map((c) => <LinhaBarra key={c.categoria} c={c} />)
   const linha = (c: Categoria) => (
     <tr key={c.categoria} data-testid="linha-categoria">
@@ -164,13 +136,7 @@ export function Distribuicao({ investimento }: { investimento: InvestimentoCapac
               ))}
             </div>
             <div className="grid gap-3">
-              {linhasVisuais.slice(0, corteNota)}
-              {CATEGORIAS_SEM_HORAS_BUSINESSMAP.map((id) => (
-                <p key={id} className="text-xs text-texto-2" data-testid="nota-sem-horas">
-                  {SEM_HORAS_SUSTENTACAO}
-                </p>
-              ))}
-              {linhasVisuais.slice(corteNota)}
+              {linhasVisuais}
               {categorias
                 .filter((c) => c.categoria === NAO_CLASSIFICADO)
                 .map((c) => (
@@ -191,9 +157,6 @@ export function Distribuicao({ investimento }: { investimento: InvestimentoCapac
             </thead>
             <tbody>
               {categorias.filter((c) => c.categoria !== NAO_CLASSIFICADO).map(linha)}
-              {CATEGORIAS_SEM_HORAS_BUSINESSMAP.map((id) => (
-                <LinhaSemHoras key={id} id={id} />
-              ))}
               {categorias.filter((c) => c.categoria === NAO_CLASSIFICADO).map(linha)}
             </tbody>
           </table>

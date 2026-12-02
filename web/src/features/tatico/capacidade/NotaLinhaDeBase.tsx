@@ -1,8 +1,8 @@
-import type { RespostaCapacidade } from '@metricas-dspd/contratos'
+import type { RespostaCapacidadeV2 } from '@metricas-dspd/contratos'
 import { fmtMes } from '@/lib/formatar'
 import { MESES_BASE_MAXIMO, SEM_BASE } from './textos'
 
-type Investimento = RespostaCapacidade['businessmap']['investimento']
+type Investimento = RespostaCapacidadeV2['businessmap']['investimento']
 
 /** Nota da linha de base, toda do contrato: quantos meses entraram, quais, e "parcial" (base incompleta ou mês parcial). */
 export function NotaLinhaDeBase({

@@ -1,13 +1,13 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { gerarCapacidadeMock } from '@metricas-dspd/mock'
+import { gerarCapacidadeMockV2 } from '@metricas-dspd/mock'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { fonteDeTeste } from '@/test/helpers'
 import { Provedores } from '@/app/App'
 import CapacidadePage from './CapacidadePage'
 
-const dados = gerarCapacidadeMock({ hoje: '2026-11-15T12:00:00Z' })
+const dados = gerarCapacidadeMockV2({ hoje: '2026-11-15T12:00:00Z' })
 const MESES = [dados.mes, '2026-10', '2026-09']
 const EQUIPES = [
   { equipe: 'alfa', rotulo: 'Equipe Alfa' },

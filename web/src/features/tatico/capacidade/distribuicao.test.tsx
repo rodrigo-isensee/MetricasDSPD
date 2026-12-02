@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
-import { gerarCapacidadeMock } from '@metricas-dspd/mock'
+import { gerarCapacidadeMockV2 } from '@metricas-dspd/mock'
 import { Distribuicao } from './Distribuicao'
 import { Transversais } from './Transversais'
 import {
@@ -15,7 +15,7 @@ import {
 // Lista fechada de capacidade-categorias.json (develop do back, versão 2026-11-29-v3): regras com categoria administrativo.
 const TIPOS_DA_BK1B = ['Gestão', 'Status report', 'Sprint']
 
-const dto = gerarCapacidadeMock({ hoje: '2026-11-15T12:00:00-03:00' })
+const dto = gerarCapacidadeMockV2({ hoje: '2026-11-15T12:00:00-03:00' })
 const inv = dto.businessmap.investimento
 const totais = dto.businessmap.capacidade.total
 
@@ -42,7 +42,7 @@ describe('Distribuicao (F2c)', () => {
     const ordem = inv.categorias.map((c) => c.categoria)
     const cores = screen.getAllByTestId('faixa-categoria').map((f) => f.style.background)
     const esperadas = [
-      ...ordem.filter((id) => id !== 'nao-classificado' && id !== 'sustentacao'),
+      ...ordem.filter((id) => id !== 'nao-classificado'),
       ...ordem.filter((id) => id === 'nao-classificado'),
     ].map((id) => COR_CATEGORIA[id])
     const hexParaRgb = (h: string) =>
@@ -63,7 +63,7 @@ describe('Distribuicao (F2c)', () => {
     ])
     const trilhos = screen.getAllByTestId('trilho-preenchimento').map((f) => f.style.background)
     const ordemLinhas = [
-      ...ordem.filter((id) => id !== 'nao-classificado' && id !== 'sustentacao'),
+      ...ordem.filter((id) => id !== 'nao-classificado'),
       ...ordem.filter((id) => id === 'nao-classificado'),
     ]
     expect(trilhos).toEqual(ordemLinhas.map((id) => hexParaRgb(COR_CATEGORIA[id])))
@@ -111,17 +111,7 @@ describe('Distribuicao (F2c)', () => {
     expect(por(2)).toHaveTextContent(/h · ═ 0,5 p\.p\. vs\. base/)
   })
 
-  it('a nota da Sustentação vem logo depois do Regulatório pelo id, mesmo com a ordem do DTO mudada (K-1004 A4)', () => {
-    const [reg] = inv.categorias.filter((c) => c.categoria === 'regulatorio')
-    const resto = inv.categorias.filter((c) => c.categoria !== 'regulatorio')
-    const alterado = { ...inv, categorias: [reg!, ...resto] }
-    render(<Distribuicao investimento={alterado} />)
-    const itens = [...screen.getByTestId('nota-sem-horas').parentElement!.children]
-    expect(itens.indexOf(screen.getByTestId('nota-sem-horas'))).toBe(1)
-    expect(itens[0]).toHaveTextContent('Regulatório')
-  })
-
-  it('trilho na escala do protótipo (50% enche) e nota da Sustentação na 5ª posição', () => {
+  it('trilho na escala do protótipo (50% enche)', () => {
     const alterado = {
       ...inv,
       categorias: inv.categorias.map((c, i) =>
@@ -132,8 +122,6 @@ describe('Distribuicao (F2c)', () => {
     const trilhos = screen.getAllByTestId('trilho-preenchimento')
     expect(trilhos[0]!.style.width).toBe('40%')
     expect(trilhos[1]!.style.width).toBe('100%')
-    const itens = [...screen.getByTestId('nota-sem-horas').parentElement!.children]
-    expect(itens.indexOf(screen.getByTestId('nota-sem-horas'))).toBe(4)
   })
 
   it('tabela equivalente fica recolhida e, em Ver como tabela, tem uma linha por categoria com Não classificado por último', async () => {
@@ -150,29 +138,19 @@ describe('Distribuicao (F2c)', () => {
     expect(screen.getAllByTestId('faixa-categoria')).toHaveLength(inv.categorias.length)
   })
 
-  it('Sustentação sempre presente, sem barra, sem % e com o texto da fonte (FK1, E1.177)', async () => {
+  it('Sustentação vem do DTO (v2): faixa, barra, % e horas como as demais categorias, sem texto de "sem horas"', async () => {
+    expect(inv.categorias.some((c) => c.categoria === 'sustentacao')).toBe(true)
     render(<Distribuicao investimento={inv} />)
-    expect(screen.getByTestId('nota-sem-horas')).toHaveTextContent(
-      'Sem horas: Sustentação vem do Acelerato',
-    )
-    await verComoTabela()
-    const linha = screen.getByTestId('linha-sem-horas')
-    expect(within(linha).getByRole('rowheader')).toHaveTextContent('Sustentação')
-    expect(linha).toHaveTextContent('Sem horas: Sustentação vem do Acelerato')
-    expect(linha).not.toHaveTextContent('%')
-    expect(linha.querySelector('[data-testid="barra-celula"], [role="img"]')).toBeNull()
-  })
-
-  it('mesmo se a categoria sustentacao vier no DTO, a linha não ganha faixa nem %', () => {
-    const base = inv.categorias[0]!
-    const alterado = {
-      ...inv,
-      categorias: [...inv.categorias, { ...base, categoria: 'sustentacao' as const, pct: 0 }],
-    }
-    render(<Distribuicao investimento={alterado} />)
-    expect(screen.getAllByTestId('nota-sem-horas')).toHaveLength(1)
+    expect(screen.queryByTestId('nota-sem-horas')).toBeNull()
     expect(screen.getAllByTestId('faixa-categoria')).toHaveLength(inv.categorias.length)
-    expect(screen.getAllByTestId('linha-barra')).toHaveLength(inv.categorias.length)
+    const barra = screen
+      .getAllByTestId('linha-barra')
+      .find((l) => l.textContent.includes('Sustentação'))!
+    expect(barra).toHaveTextContent(/\d+,\d%/)
+    expect(barra).toHaveTextContent(/\d+,\d h/)
+    await verComoTabela()
+    expect(screen.queryByTestId('linha-sem-horas')).toBeNull()
+    expect(screen.queryByText(/Sem horas: Sustentação/)).toBeNull()
   })
 
   it('legenda do Administrativo e Como ler dizem a regra da BK1b, com tipos da lista e sem pessoa nem meta (FK2)', () => {
@@ -194,6 +172,17 @@ describe('Distribuicao (F2c)', () => {
       'Administrativo reúne as horas apontadas em cards dos tipos Gestão, Status report e Sprint. Entram os cards do template Gestão / Administrativa (lidos pelo tipo Gestão ou Status report) e os cards do ciclo (lidos pelo tipo Sprint). Exceção: card desses tipos com objetivo Obrigação legal vai para o Regulatório. A regra é por tipo de card, não por pessoa.',
     )
     expect([...TIPOS_ADMINISTRATIVO]).toEqual(TIPOS_DA_BK1B)
+  })
+
+  it('legenda da Distribuição e Como ler dizem a regra da Sustentação: tipo Incidente de Produção, Acelerato à parte', () => {
+    render(<Distribuicao investimento={inv} />)
+    expect(
+      screen.getByText(/Sustentação: horas de cards do tipo Incidente de Produção\./),
+    ).toBeInTheDocument()
+    const comoLer = COMO_LER.itens.find((i) => i.startsWith('Sustentação'))!
+    expect(comoLer).toContain('cards do tipo Incidente de Produção do BusinessMap')
+    expect(comoLer).toContain('nunca são somados a estas horas')
+    expect(comoLer).not.toMatch(/meta/i)
   })
 
   it('amostra pequena mostra o aviso com a quantidade', () => {

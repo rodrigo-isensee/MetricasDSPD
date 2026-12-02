@@ -1,14 +1,14 @@
 import { render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { describe, expect, it } from 'vitest'
-import { gerarCapacidadeMock, gerarCapacidadeMockSemOpcionais } from '@metricas-dspd/mock'
+import { gerarCapacidadeMockV2 } from '@metricas-dspd/mock'
+import { semOpcionaisV2 } from '@/test/semOpcionaisV2'
 import { Provedores } from '@/app/App'
 import { fonteDeTeste } from '@/test/helpers'
 import CapacidadePage from './CapacidadePage'
 import { Cruzamentos } from './Cruzamentos'
-import { SEM_HORAS_SUSTENTACAO } from './textos'
 
-const dto = gerarCapacidadeMock({ hoje: '2026-11-15T12:00:00-03:00' })
+const dto = gerarCapacidadeMockV2({ hoje: '2026-11-15T12:00:00-03:00' })
 
 type Estado = 'presente' | 'nao-observado' | 'sem-base' | 'amostra-pequena' | 'sem-dado'
 const comEstados = (estados: Record<string, Estado>) => ({
@@ -63,24 +63,23 @@ describe('Cruzamentos (F3b)', () => {
     expect(cartao('discovery-alta').style.borderColor).toBe('')
   })
 
-  it('C1 e C2 em sem-dado mostram o selo Sem dado e a frase da fonte, nunca Padrão presente', () => {
+  it('C1 e C2 vêm com as horas da Sustentação e o estado vem da resposta (v2, K-919)', () => {
     render(
       <Cruzamentos
         dados={comEstados({
           'sustentacao-incidentes-alta': 'sem-dado',
-          'sustentacao-incidentes-estaveis': 'sem-dado',
+          'sustentacao-incidentes-estaveis': 'presente',
         })}
       />,
     )
-    for (const id of ['sustentacao-incidentes-alta', 'sustentacao-incidentes-estaveis']) {
-      const c = cartao(id)
-      expect(within(c).getByTestId('selo-cruzamento')).toHaveTextContent('Sem dado')
-      expect(within(c).getByTestId('selo-cruzamento')).not.toHaveTextContent('Padrão presente')
-      expect(within(c).getByTestId('horas-cruzamento')).toHaveTextContent(SEM_HORAS_SUSTENTACAO)
-      expect(within(c).getByTestId('horas-cruzamento')).not.toHaveTextContent('0%')
-      // A2: o texto "sem dado ainda" do vazio não aparece em C1 e C2.
-      expect(within(c).queryByTestId('sem-dado-cruzamento')).toBeNull()
-      expect(c).not.toHaveTextContent('sem dado ainda')
+    const semDado = cartao('sustentacao-incidentes-alta')
+    expect(within(semDado).getByTestId('selo-cruzamento')).toHaveTextContent('Sem dado')
+    expect(within(semDado).getByTestId('sem-dado-cruzamento')).toHaveTextContent('sem dado ainda')
+    const presente = cartao('sustentacao-incidentes-estaveis')
+    expect(within(presente).getByTestId('selo-cruzamento')).toHaveTextContent('Padrão presente')
+    for (const c of [semDado, presente]) {
+      expect(within(c).getByTestId('horas-cruzamento')).not.toHaveTextContent('Sem horas')
+      expect(within(c).getByTestId('horas-cruzamento')).toHaveTextContent('%')
     }
   })
 
@@ -94,7 +93,7 @@ describe('Cruzamentos (F3b)', () => {
   it('sem cruzamentos no DTO, a aba mostra o estado vazio uma vez só e ainda traz os seis passos', () => {
     render(
       <Cruzamentos
-        dados={gerarCapacidadeMockSemOpcionais({ hoje: '2026-11-15T12:00:00-03:00' })}
+        dados={semOpcionaisV2(gerarCapacidadeMockV2({ hoje: '2026-11-15T12:00:00-03:00' }))}
       />,
     )
     expect(screen.queryAllByTestId('cruzamento')).toHaveLength(0)

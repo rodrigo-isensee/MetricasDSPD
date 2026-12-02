@@ -1,6 +1,6 @@
-import type { RespostaCapacidade } from '@metricas-dspd/contratos'
+import type { RespostaCapacidadeV2 } from '@metricas-dspd/contratos'
 
-type Cruzamento = NonNullable<RespostaCapacidade['cruzamentos']>[number]
+type Cruzamento = NonNullable<RespostaCapacidadeV2['cruzamentos']>[number]
 
 /**
  * F3b: textos da aba Cruzamentos (119, HTML do dono; G7, G8). O estado de cada cruzamento vem do servidor; aqui só há texto fixo, por id.
@@ -10,7 +10,7 @@ type Cruzamento = NonNullable<RespostaCapacidade['cruzamentos']>[number]
 export const CRUZAMENTOS = {
   titulo: 'Cruzamentos para tomada de decisão',
   legenda:
-    'Cada cruzamento compara a variação das horas de uma categoria com o indicador ligado a ela. Destacados em amarelo: padrões presentes no período selecionado. Hipóteses, não causas.',
+    'Cada cruzamento compara a variação das horas de uma categoria com o indicador ligado a ela. Destacados em amarelo: padrões presentes no período selecionado. Hipóteses, não causas. As horas de Sustentação vêm do BusinessMap e os incidentes do Acelerato; o paralelo é hipótese, não confirmação.',
   legendaSelos:
     'Amostra pequena: poucos itens para afirmar o padrão. Sem base: ainda não há meses de referência. "p.p." quer dizer pontos percentuais.',
   lista: 'Cruzamentos de esforço e resultado',
@@ -51,7 +51,7 @@ export const TEXTO_CRUZAMENTO: Record<
     titulo: 'Sustentação ↑ e incidentes estáveis',
     hipotese: 'Os incidentes ficaram mais complexos ou há ineficiência operacional.',
     comoInvestigar:
-      'Compare horas por incidente e o MTTR (tempo médio para restaurar o serviço) com a linha de base; procure retrabalho, falta de automação ou de documentação.',
+      'Compare as horas de Sustentação e o número de incidentes, cada um na sua fonte, e o MTTR (tempo médio para restaurar o serviço) com a linha de base; procure retrabalho, falta de automação ou de documentação.',
   },
   'saude-incidentes-queda': {
     titulo: 'Saúde tecnológica ↑ e incidentes ↓',

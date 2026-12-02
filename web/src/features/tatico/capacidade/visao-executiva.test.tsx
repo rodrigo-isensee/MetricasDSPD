@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
-import { gerarCapacidadeMock } from '@metricas-dspd/mock'
+import { gerarCapacidadeMockV2 } from '@metricas-dspd/mock'
 import { describe, expect, it } from 'vitest'
 import { Provedores } from '@/app/App'
 import { fonteDeTeste } from '@/test/helpers'
@@ -13,7 +13,7 @@ function montar(comDados: boolean) {
     <Provedores fonte={fonteDeTeste}>
       <MemoryRouter initialEntries={['/tatico/capacidade']}>
         {comDados ? (
-          <CapacidadePage estado="vazio" dados={gerarCapacidadeMock({ hoje: HOJE })} />
+          <CapacidadePage estado="vazio" dados={gerarCapacidadeMockV2({ hoje: HOJE })} />
         ) : (
           <CapacidadePage estado="vazio" />
         )}

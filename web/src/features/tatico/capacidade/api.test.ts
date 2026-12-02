@@ -1,10 +1,10 @@
-import { gerarCapacidadeMock, CONFIG_PADRAO } from '@metricas-dspd/mock'
+import { gerarCapacidadeMockV2, CONFIG_PADRAO } from '@metricas-dspd/mock'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ErroApi } from '@/data/http/ErroApi'
 import { consultaParaQuery, criarFonteHttpCapacidade, fonteMockCapacidade } from './api'
 
 const CONSULTA = { mes: '2026-09', de: '2026-09-01', ate: '2026-09-30' }
-const resposta = () => gerarCapacidadeMock({ hoje: CONFIG_PADRAO.hoje })
+const resposta = () => gerarCapacidadeMockV2({ hoje: CONFIG_PADRAO.hoje })
 const json = (corpo: unknown, status = 200) =>
   new Response(JSON.stringify(corpo), { status, headers: { 'Content-Type': 'application/json' } })
 
@@ -28,9 +28,9 @@ describe('fonte HTTP da capacidade', () => {
     const espiao = vi.spyOn(Storage.prototype, 'setItem')
     const fetchImpl = vi.fn(() => Promise.resolve(json(resposta())))
     const r = await criarFonteHttpCapacidade({ fetchImpl }).buscar(CONSULTA)
-    expect(r.versaoContrato).toBe(1)
+    expect(r.versaoContrato).toBe(2)
     const [url, init] = fetchImpl.mock.calls[0] as unknown as [string, RequestInit]
-    expect(url).toBe('/api/v1/tatico/capacidade?de=2026-09-01&ate=2026-09-30&mes=2026-09')
+    expect(url).toBe('/api/v2/tatico/capacidade?de=2026-09-01&ate=2026-09-30&mes=2026-09')
     expect(init.cache).toBe('no-store')
     expect(espiao).not.toHaveBeenCalled()
   })
@@ -93,6 +93,6 @@ describe('fonte mock da capacidade', () => {
   it('sem VITE_FONTE=api devolve a fixture do mock', async () => {
     vi.stubEnv('VITE_FONTE', 'mock')
     const r = await fonteMockCapacidade.buscar(CONSULTA)
-    expect(r.versaoContrato).toBe(1)
+    expect(r.versaoContrato).toBe(2)
   })
 })

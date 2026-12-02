@@ -1,34 +1,33 @@
 import { render, screen, within } from '@testing-library/react'
-import { gerarCapacidadeMock, gerarCapacidadeMockSemOpcionais } from '@metricas-dspd/mock'
+import { gerarCapacidadeMockV2 } from '@metricas-dspd/mock'
+import { semOpcionaisV2 } from '@/test/semOpcionaisV2'
 import { describe, expect, it } from 'vitest'
 import { Governanca } from './Governanca'
 
 const HOJE = '2026-11-15T12:00:00-03:00'
-const gov = () => gerarCapacidadeMock({ hoje: HOJE }).businessmap.investimento.governanca
+const gov = () => gerarCapacidadeMockV2({ hoje: HOJE }).businessmap.investimento.governanca
 
 describe('119 GV-F: Governança × finalidade (E1.257)', () => {
-  it('a coluna do Unidesk não mostra número e a linha Sustentação vem do Acelerato', () => {
+  it('a coluna do Unidesk não mostra número e a Sustentação vem do DTO como as demais categorias (v2)', () => {
     render(<Governanca governanca={gov()} />)
     const linhas = screen.getAllByTestId('linha-governanca')
     linhas.forEach((l, i) => {
-      const [melhoria, projeto, propria] = within(l).getAllByRole('cell')
+      const [melhoria, , propria] = within(l).getAllByRole('cell')
       if (i < 4) {
         expect(melhoria).toHaveTextContent('sem dado ainda')
         expect(propria).toHaveTextContent('—')
       } else {
         expect(melhoria).toHaveTextContent('—')
-        expect(projeto).toHaveTextContent('—')
       }
     })
-    const sust = screen.getByTestId('linha-governanca-sustentacao')
-    const [sMelhoria, sProjeto, sPropria, sTotal] = within(sust).getAllByRole('cell')
+    expect(screen.queryByTestId('linha-governanca-sustentacao')).toBeNull()
+    expect(screen.queryByText('vem do Acelerato')).toBeNull()
+    const sust = screen.getByRole('rowheader', { name: 'Sustentação' }).closest('tr')!
+    const [sMelhoria, sProjeto, , sTotal] = within(sust).getAllByRole('cell')
     expect(sMelhoria).toHaveTextContent('—')
     expect(sMelhoria).not.toHaveTextContent('sem dado ainda')
     expect(sProjeto).toHaveTextContent('—')
-    expect(sPropria).toHaveTextContent('—')
-    expect(sTotal).toHaveTextContent('vem do Acelerato')
-    expect(within(sust).getByRole('rowheader', { name: 'Sustentação' })).toBeInTheDocument()
-    expect(within(sust).getByText('vem do Acelerato')).toBeInTheDocument()
+    expect(sTotal).toHaveTextContent(/\d+,\d h/)
   })
 
   it('P8: colunas na ordem do protótipo, projeto grande como Projeto (quadro 35) e Total sem dado ainda', () => {
@@ -53,7 +52,7 @@ describe('119 GV-F: Governança × finalidade (E1.257)', () => {
     const bolinha = primeira.querySelector('i[aria-hidden="true"]') as HTMLElement
     expect(bolinha).not.toBeNull()
     expect(bolinha.style.background).toBe('rgb(33, 36, 146)') // COR_CATEGORIA['evolucao-negocio'] #212492 (paleta da P2 final)
-    const sust = screen.getByTestId('linha-governanca-sustentacao')
+    const sust = screen.getByRole('rowheader', { name: 'Sustentação' })
     expect((sust.querySelector('i') as HTMLElement).style.background).toBe('rgb(192, 57, 43)')
   })
 
@@ -64,8 +63,9 @@ describe('119 GV-F: Governança × finalidade (E1.257)', () => {
         .getAllByRole('cell')
         .map((c) => c.textContent)
     // colunas: Melhoria, Projeto, Categoria própria, Total
-    expect(celulas('Evolução de negócio')).toEqual(['sem dado ainda', '144,4 h', '—', '253,2 h'])
+    expect(celulas('Evolução de negócio')).toEqual(['sem dado ainda', '144,4 h', '—', '222,6 h'])
     expect(celulas('Regulatório')).toEqual(['sem dado ainda', '16,7 h', '—', '54,3 h'])
+    expect(celulas('Sustentação')).toEqual(['—', '—', '30,6 h', '30,6 h'])
     expect(celulas('Consultoria')).toEqual(['—', '—', '18,9 h', '18,9 h'])
     expect(celulas('Administrativo')).toEqual(['—', '—', '29,4 h', '29,4 h'])
     expect(celulas('Não classificado')).toEqual(['—', '—', '—', '18,9 h'])
@@ -201,7 +201,7 @@ describe('119 GV-F: Governança × finalidade (E1.257)', () => {
   })
 
   it('sem governanca, o bloco mostra sem dado ainda e nenhuma tabela', () => {
-    const r = gerarCapacidadeMockSemOpcionais({ hoje: HOJE })
+    const r = semOpcionaisV2(gerarCapacidadeMockV2({ hoje: HOJE }))
     render(<Governanca governanca={r.businessmap.investimento.governanca} />)
     expect(screen.getByTestId('governanca-sem-dado')).toHaveTextContent('sem dado ainda')
     expect(screen.queryByRole('table')).toBeNull()

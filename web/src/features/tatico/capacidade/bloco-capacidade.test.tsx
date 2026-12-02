@@ -1,12 +1,16 @@
 import { render, screen, within } from '@testing-library/react'
-import { gerarCapacidadeMock, gerarCapacidadeMockSemOpcionais } from '@metricas-dspd/mock'
-import type { RespostaCapacidade } from '@metricas-dspd/contratos'
+import { gerarCapacidadeMockV2 } from '@metricas-dspd/mock'
+import { semOpcionaisV2 } from '@/test/semOpcionaisV2'
+import type { RespostaCapacidadeV2 } from '@metricas-dspd/contratos'
 import { describe, expect, it } from 'vitest'
 import { BlocoCapacidade } from './BlocoCapacidade'
 
 const HOJE = '2026-11-15T12:00:00-03:00'
 
-function comTotal(dados: RespostaCapacidade, mudanca: Record<string, unknown>): RespostaCapacidade {
+function comTotal(
+  dados: RespostaCapacidadeV2,
+  mudanca: Record<string, unknown>,
+): RespostaCapacidadeV2 {
   const c = structuredClone(dados)
   Object.assign(c.businessmap.capacidade.total, mudanca)
   return c
@@ -14,7 +18,7 @@ function comTotal(dados: RespostaCapacidade, mudanca: Record<string, unknown>): 
 
 describe('E1.495 P5: bloco Capacidade do protótipo', () => {
   it('abre com o título com a seta e a linha explicativa', () => {
-    render(<BlocoCapacidade dados={gerarCapacidadeMock({ hoje: HOJE })} />)
+    render(<BlocoCapacidade dados={gerarCapacidadeMockV2({ hoje: HOJE })} />)
     expect(
       screen.getByRole('heading', {
         level: 2,
@@ -27,7 +31,7 @@ describe('E1.495 P5: bloco Capacidade do protótipo', () => {
   })
 
   it('mostra as seis barras, cada uma com o valor escrito e a cor do protótipo', () => {
-    render(<BlocoCapacidade dados={gerarCapacidadeMock({ hoje: HOJE })} />)
+    render(<BlocoCapacidade dados={gerarCapacidadeMockV2({ hoje: HOJE })} />)
     const linhas = screen.getAllByTestId('barra-celula')
     expect(linhas.map((l) => within(l).getByRole('term').textContent)).toEqual([
       'Nominal',
@@ -46,7 +50,7 @@ describe('E1.495 P5: bloco Capacidade do protótipo', () => {
   })
 
   it('usa a mesma escala: a maior barra enche o trilho e as outras ficam proporcionais', () => {
-    const base = gerarCapacidadeMock({ hoje: HOJE })
+    const base = gerarCapacidadeMockV2({ hoje: HOJE })
     const dados = comTotal(base, {
       nominal: 100 * 3600,
       ausencia: 25 * 3600,
@@ -61,7 +65,7 @@ describe('E1.495 P5: bloco Capacidade do protótipo', () => {
   })
 
   it('traz Disponibilidade e Indisponibilidade numa linha só, sem variação contra a base', () => {
-    render(<BlocoCapacidade dados={gerarCapacidadeMock({ hoje: HOJE })} />)
+    render(<BlocoCapacidade dados={gerarCapacidadeMockV2({ hoje: HOJE })} />)
     const linha = screen.getByTestId('linha-disponibilidade')
     expect(within(linha).getByText('Disponibilidade')).toBeInTheDocument()
     expect(within(linha).getByText('Indisponibilidade')).toBeInTheDocument()
@@ -72,7 +76,7 @@ describe('E1.495 P5: bloco Capacidade do protótipo', () => {
   })
 
   it('sem percentual, a linha mostra "sem dado ainda" no mesmo desenho', () => {
-    const base = gerarCapacidadeMockSemOpcionais({ hoje: HOJE })
+    const base = semOpcionaisV2(gerarCapacidadeMockV2({ hoje: HOJE }))
     render(
       <BlocoCapacidade
         dados={comTotal(base, { disponibilidadePct: null, indisponibilidadePct: null })}
@@ -85,7 +89,7 @@ describe('E1.495 P5: bloco Capacidade do protótipo', () => {
   })
 
   it('avisa as horas fora da vigência só quando há (4b)', () => {
-    const base = gerarCapacidadeMock({ hoje: HOJE })
+    const base = gerarCapacidadeMockV2({ hoje: HOJE })
     const { unmount } = render(
       <BlocoCapacidade dados={comTotal(base, { apontadasForaDaVigencia: 7200 })} />,
     )

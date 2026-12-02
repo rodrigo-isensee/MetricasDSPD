@@ -1,8 +1,7 @@
 import {
-  CATEGORIAS_SEM_HORAS_BUSINESSMAP,
   type CategoriaCapacidade,
   type PessoaCapacidade,
-  type RespostaCapacidade,
+  type RespostaCapacidadeV2,
 } from '@metricas-dspd/contratos'
 import { fmtNumero, fmtPct } from '@/lib/formatar'
 import { formatarHoras, formatarValor } from './formatarUnidade'
@@ -12,7 +11,6 @@ import {
   PESSOAS,
   PLACAR as T,
   ROTULO_CATEGORIA,
-  SEM_HORAS_SUSTENTACAO,
   SITUACAO,
   TRANSVERSAIS,
 } from './textos'
@@ -21,9 +19,9 @@ import {
  * 119 F5a (G9): montagem dos dois CSV da aba Capacidade a partir do DTO já carregado. Função pura: nenhuma conta, só o texto
  * que a tela mostra. UTF-8 com BOM, `;` entre colunas. O BusinessMap e o Acelerato ficam em linhas separadas, nunca somados.
  */
-type Linhas = RespostaCapacidade['businessmap']['placar']['linhas']
-type Aceleratos = RespostaCapacidade['acelerato']['indicadores']
-type Totais = RespostaCapacidade['businessmap']['capacidade']['total']
+type Linhas = RespostaCapacidadeV2['businessmap']['placar']['linhas']
+type Aceleratos = RespostaCapacidadeV2['acelerato']['indicadores']
+type Totais = RespostaCapacidadeV2['businessmap']['capacidade']['total']
 type Indicador = Aceleratos[number] | Linhas[number]['indicadores'][number]
 
 /** Número já formatado como na tela: sai sem prefixo. A variação em p.p. não entra aqui: vai como texto, neutralizada. */
@@ -64,8 +62,6 @@ function indicador(fonte: string, grupo: string, i: Indicador): Celula[] {
 
 function esforco(l: Linhas[number]): Celula[] {
   const base = [CSV.fonteBusinessMap, rotulo(l.categoria), CSV.esforco]
-  if ((CATEGORIAS_SEM_HORAS_BUSINESSMAP as readonly string[]).includes(l.categoria))
-    return [...base, SEM_HORAS_SUSTENTACAO, '', '', '']
   const sinal = l.variacaoPp !== null && l.variacaoPp > 0 ? '+' : ''
   return [
     ...base,

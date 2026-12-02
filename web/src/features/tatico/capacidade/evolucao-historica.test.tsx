@@ -1,9 +1,9 @@
 import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { gerarCapacidadeMock } from '@metricas-dspd/mock'
+import { gerarCapacidadeMockV2 } from '@metricas-dspd/mock'
 import { EvolucaoHistorica } from './EvolucaoHistorica'
 
-const dto = gerarCapacidadeMock({ hoje: '2026-11-15T12:00:00-03:00' })
+const dto = gerarCapacidadeMockV2({ hoje: '2026-11-15T12:00:00-03:00' })
 
 describe('EvolucaoHistorica (F2d)', () => {
   it('mostra os dois gráficos com a tabela equivalente quando há série', () => {
@@ -57,7 +57,7 @@ describe('EvolucaoHistorica (F2d)', () => {
     expect(screen.getAllByText(/Regra A; Regra B/).length).toBeGreaterThan(0)
   })
 
-  it('grupo sem horas (pct nulo) aparece como sem dado ainda e nunca como 0%, no gráfico e na tabela', () => {
+  it('o grupo Sustentação traz o % do DTO (v2) na tabela e no gráfico; pct nulo continua "sem dado ainda"', () => {
     render(<EvolucaoHistorica dados={dto} />)
     const tabela = screen.getByRole('table', { name: /participação por grupo/i })
     const colunas = within(tabela).getAllByRole('columnheader')
@@ -65,17 +65,14 @@ describe('EvolucaoHistorica (F2d)', () => {
     expect(coluna).toBeGreaterThanOrEqual(0)
     const linhas = within(tabela).getAllByTestId('linha-mes')
     expect(linhas.length).toBeGreaterThan(0)
-    for (const linha of linhas) {
-      const celula = within(linha).getAllByRole('cell')[coluna]
-      expect(celula).toHaveTextContent('sem dado ainda')
-      expect(celula).not.toHaveTextContent(/0[,.]\d%|^0%/)
-    }
+    const valores = linhas.map((l) => within(l).getAllByRole('cell')[coluna]!)
+    expect(valores.some((c) => /\d+,\d%/.test(c.textContent))).toBe(true)
     const grafico = screen.getByTestId('grafico-grupos')
     const traco = Array.from(grafico.querySelectorAll('path')).find(
       (p) => p.getAttribute('stroke') === '#ea580c',
     )
-    expect(traco?.getAttribute('d')).toBe('')
-    expect(grafico.querySelectorAll('circle[fill="#ea580c"]')).toHaveLength(0)
+    expect(traco?.getAttribute('d')).not.toBe('')
+    expect(grafico.querySelectorAll('circle[fill="#ea580c"]').length).toBeGreaterThan(0)
   })
 
   it('usa os nomes com + e o eixo de 0 a 80 no gráfico dos grupos', () => {
