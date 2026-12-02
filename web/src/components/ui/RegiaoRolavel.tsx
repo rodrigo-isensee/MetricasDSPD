@@ -18,6 +18,7 @@ export function RegiaoRolavel({
   testid,
   vertical = false,
   linhasVisiveis,
+  alturaMaxima,
   onScroll,
   children,
 }: {
@@ -25,6 +26,8 @@ export function RegiaoRolavel({
   testid?: string | undefined
   vertical?: boolean
   linhasVisiveis?: number | undefined
+  /** Altura própria (CSS) no lugar da calculada por `alturaParaLinhas`, para quem tem linha e cabeçalho de outro tamanho (mapa, K-722). */
+  alturaMaxima?: string | undefined
   /** Só para quem desenha as linhas sob demanda (K-722); a região em si não faz nada com a rolagem. */
   onScroll?: ((e: UIEvent<HTMLDivElement>) => void) | undefined
   children: ReactNode
@@ -36,7 +39,9 @@ export function RegiaoRolavel({
       aria-label={`${rotulo}, role para os lados${vertical ? ' e para baixo' : ''}`}
       tabIndex={0}
       className={`rolagem-sombra relative isolate max-w-full overflow-x-auto rounded-md border border-borda${vertical ? (porLinhas ? ' overflow-y-auto' : ' max-h-[min(28rem,70vh)] overflow-y-auto') : ''}`}
-      style={porLinhas ? { maxHeight: alturaParaLinhas(linhasVisiveis) } : undefined}
+      style={
+        porLinhas ? { maxHeight: alturaMaxima ?? alturaParaLinhas(linhasVisiveis) } : undefined
+      }
       onScroll={onScroll}
       data-testid={testid}
       data-vertical={vertical || undefined}
