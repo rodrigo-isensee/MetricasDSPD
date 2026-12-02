@@ -139,22 +139,41 @@ test('Q2a-03 filtros de mês e de equipe: uma equipe por vez, valor na URL, fora
   await expect(seletorEquipe(page)).toHaveValue('todas')
 })
 
-test('Q2a-04 tabela por pessoa em ordem alfabética, sem controle de ordenação', async ({
+test('Q2a-04 tabela por pessoa abre em ordem alfabética; qualquer coluna ordena por escolha de quem lê, com o aviso de que a ordem não mede desempenho', async ({
   page,
 }) => {
   await abrir(page)
-  const tabela = page.getByRole('table', { name: 'Capacidade por pessoa, em ordem alfabética' })
+  const AVISO = 'Ordem escolhida por você; ela não mede desempenho.'
+  const tabela = page.getByRole('table', { name: /Capacidade por pessoa, em ordem alfabética/ })
   await expect(tabela).toBeVisible()
-  const nomes = await tabela
-    .locator('tbody th[scope="row"]')
-    .evaluateAll((els) => els.map((el) => (el.childNodes[0]?.textContent ?? '').trim()))
+  const nomesDaTabela = () =>
+    tabela
+      .locator('tbody th[scope="row"]')
+      .evaluateAll((els) => els.map((el) => (el.childNodes[0]?.textContent ?? '').trim()))
+  const nomes = await nomesDaTabela()
   expect(nomes.length, 'o mock traz pessoas na tabela').toBeGreaterThanOrEqual(3)
   expect(nomes.every((n) => n.length > 0)).toBe(true)
   expect(nomes).toEqual([...nomes].sort((a, b) => a.localeCompare(b, 'pt-BR')))
-  // Nenhum cabeçalho de coluna é botão ou link: não há como reordenar a tabela por pessoa.
+  // Aberta na ordem padrão: sem aviso de ordem e todas as 8 colunas ordenáveis, por botão no cabeçalho.
+  await expect(page.getByText(AVISO, { exact: true })).toHaveCount(0)
   await expect(tabela.getByRole('columnheader')).toHaveCount(8)
-  await expect(tabela.getByRole('columnheader').getByRole('button')).toHaveCount(0)
-  await expect(tabela.getByRole('columnheader').locator('[aria-sort]')).toHaveCount(0)
+  await expect(tabela.getByRole('columnheader').getByRole('button')).toHaveCount(8)
+  // Ordenar por uma coluna numérica é escolha de quem lê: aparece o aviso e a coluna fica com aria-sort.
+  await tabela.getByRole('button', { name: 'Ordenar por Apontadas' }).click()
+  // A legenda deixa de afirmar a ordem alfabética e passa a dizer a ordem escolhida.
+  const ordenada = page.getByRole('table', {
+    name: /Capacidade por pessoa, ordenada por Apontadas, crescente/,
+  })
+  await expect(ordenada).toBeVisible()
+  await expect(page.getByText(AVISO, { exact: true })).toBeVisible()
+  await expect(ordenada.getByRole('columnheader', { name: 'Apontadas' })).toHaveAttribute(
+    'aria-sort',
+    'ascending',
+  )
+  // Voltar à ordem padrão tira o aviso e restaura a ordem alfabética.
+  await page.getByRole('button', { name: /voltar à ordem padrão/i }).click()
+  await expect(page.getByText(AVISO, { exact: true })).toHaveCount(0)
+  expect(await nomesDaTabela()).toEqual(nomes)
 })
 
 test('Q2a-05 erro: o chunk com o mock falha, a aba mostra o erro com "Tentar de novo" e o resto da página fica', async ({
