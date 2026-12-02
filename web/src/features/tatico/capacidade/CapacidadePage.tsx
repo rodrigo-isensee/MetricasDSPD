@@ -16,6 +16,7 @@ import { Distribuicao } from './Distribuicao'
 import { EvolucaoHistorica } from './EvolucaoHistorica'
 import { Governanca } from './Governanca'
 import { Placar } from './Placar'
+import { PorFaixa } from './PorFaixa'
 import { TabelaPessoas } from './TabelaPessoas'
 import { Transversais } from './Transversais'
 import { equipeDoFiltro } from './meses'
@@ -132,6 +133,12 @@ function Corpo({
         </section>
         <div className="cap-secao-cartao" data-testid="secao-governanca">
           <Governanca governanca={dados.businessmap.investimento.governanca} />
+        </div>
+        <div className="cap-secao-cartao" data-testid="secao-por-faixa">
+          <PorFaixa
+            bloco={dados.businessmap.porFaixa}
+            valorHoraReais={dados.businessmap.custo?.valorHoraReais}
+          />
         </div>
         <div data-testid="secao-evolucao">
           <EvolucaoHistorica dados={dados} />
