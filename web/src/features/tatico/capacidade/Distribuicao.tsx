@@ -2,9 +2,11 @@ import { type InvestimentoCapacidade } from '@metricas-dspd/contratos'
 import { useState } from 'react'
 import { AlternarTabela, Secao } from '@/components/ui'
 import type { ModoVisual } from '@/components/ui/ModoTabela'
+import { BuscaNaTabela } from '@/components/ui/BuscaNaTabela'
 import { BarraCelula } from '@/components/ui/BarraCelula'
 import { fmtNumero, fmtPct } from '@/lib/formatar'
 import { fmtHoras } from '@/features/apontamento/formatar'
+import { LinhaSemAcerto, useBuscaLista } from './buscaLista'
 import {
   COR_CATEGORIA,
   DISTRIBUICAO as T,
@@ -83,6 +85,11 @@ export function Distribuicao({ investimento }: { investimento: InvestimentoCapac
   const maximo = categorias.reduce((m, c) => Math.max(m, c.pct ?? 0), 0)
   const visuais = categorias.filter((c) => c.categoria !== NAO_CLASSIFICADO)
   const linhasVisuais = visuais.map((c) => <LinhaBarra key={c.categoria} c={c} />)
+  const { idTabela, termo, setTermo, comBusca, filtrados, buscando } = useBuscaLista(
+    categorias,
+    (c) =>
+      [rotulo(c), c.pct === null ? '' : fmtPct(c.pct, 1), fmtHoras(c.segundos), pp(c)].join(' '),
+  )
   const linha = (c: Categoria) => (
     <tr key={c.categoria} data-testid="linha-categoria">
       <th scope="row" className="text-left font-normal">
@@ -145,21 +152,40 @@ export function Distribuicao({ investimento }: { investimento: InvestimentoCapac
             </div>
           </>
         ) : (
-          <table className="w-full text-sm" aria-label={T.tabela}>
-            <thead>
-              <tr>
-                {T.colunas.map((h) => (
-                  <th key={h} scope="col" className="text-left font-semibold">
-                    {h}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {categorias.filter((c) => c.categoria !== NAO_CLASSIFICADO).map(linha)}
-              {categorias.filter((c) => c.categoria === NAO_CLASSIFICADO).map(linha)}
-            </tbody>
-          </table>
+          <>
+            {comBusca && (
+              <BuscaNaTabela
+                valor={termo}
+                aoMudar={setTermo}
+                idTabela={idTabela}
+                legenda={T.titulo}
+                encontradas={filtrados.length}
+                total={categorias.length}
+              />
+            )}
+            <table id={idTabela} className="w-full text-sm" aria-label={T.tabela}>
+              <thead>
+                <tr>
+                  {T.colunas.map((h) => (
+                    <th key={h} scope="col" className="text-left font-semibold">
+                      {h}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {buscando && filtrados.length === 0 && (
+                  <LinhaSemAcerto
+                    colSpan={T.colunas.length}
+                    termo={termo}
+                    total={categorias.length}
+                  />
+                )}
+                {filtrados.filter((c) => c.categoria !== NAO_CLASSIFICADO).map(linha)}
+                {filtrados.filter((c) => c.categoria === NAO_CLASSIFICADO).map(linha)}
+              </tbody>
+            </table>
+          </>
         )}
       </div>
     </Secao>
