@@ -1,11 +1,11 @@
-import type { PessoaCapacidade, RespostaCapacidade } from '@metricas-dspd/contratos'
-import { gerarCapacidadeMock } from '@metricas-dspd/mock'
+import type { PessoaCapacidade, RespostaCapacidadeV2 } from '@metricas-dspd/contratos'
+import { gerarCapacidadeMockV2 } from '@metricas-dspd/mock'
 import { describe, expect, it } from 'vitest'
 import { montarCsvIndicadores, montarCsvPessoas } from './exportarCsv'
 import { PLACAR } from './textos'
 
-type Linhas = RespostaCapacidade['businessmap']['placar']['linhas']
-type Totais = RespostaCapacidade['businessmap']['capacidade']['total']
+type Linhas = RespostaCapacidadeV2['businessmap']['placar']['linhas']
+type Totais = RespostaCapacidadeV2['businessmap']['capacidade']['total']
 
 const pessoa = (nome: string, dias = 21, cobertura: number | null = 80.5): PessoaCapacidade => ({
   nome,
@@ -80,8 +80,22 @@ describe('119 F5a: montagem dos CSV da aba Capacidade', () => {
     expect(csv).not.toMatch(/R\$|custo/i)
   })
 
+  it('arquivo 1: a Sustentação sai com % e variação do DTO, nunca como "Sem horas"', () => {
+    const csv = montarCsvIndicadores(
+      [
+        { categoria: 'sustentacao', pct: 12, variacaoPp: 2.5, movimento: 'queda', indicadores: [] },
+      ] as unknown as Linhas,
+      [],
+      total,
+    )
+    expect(csv.split('\r\n')[1]).toBe(
+      `"BusinessMap";"Sustentação";"Esforço (horas apontadas)";12%;"'+2,5 p.p.";"em queda";""`,
+    )
+    expect(csv).not.toContain('Sem horas')
+  })
+
   it('arquivo 1 com indicadores das duas fontes: cada linha tem uma fonte só', () => {
-    const dto = gerarCapacidadeMock({ hoje: '2026-11-15T12:00:00-03:00' })
+    const dto = gerarCapacidadeMockV2({ hoje: '2026-11-15T12:00:00-03:00' })
     const bm = dto.businessmap
     const csv = montarCsvIndicadores(
       bm.placar.linhas,

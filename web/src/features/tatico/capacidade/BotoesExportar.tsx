@@ -1,5 +1,5 @@
 import { useId, useState } from 'react'
-import type { RespostaCapacidade } from '@metricas-dspd/contratos'
+import type { RespostaCapacidadeV2 } from '@metricas-dspd/contratos'
 import { Botao } from '@/components/ui'
 import { montarCsvIndicadores, montarCsvPessoas } from './exportarCsv'
 import { EXPORTAR } from './textos'
@@ -28,7 +28,7 @@ export function BotoesExportar({
   mes,
   equipe,
 }: {
-  dados: RespostaCapacidade
+  dados: RespostaCapacidadeV2
   mes: string
   equipe: string
 }) {

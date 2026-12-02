@@ -1,10 +1,10 @@
-import type { RespostaCapacidade } from '@metricas-dspd/contratos'
+import type { RespostaCapacidadeV2 } from '@metricas-dspd/contratos'
 import { Secao } from '@/components/ui'
 import { fmtPct } from '@/lib/formatar'
 import { Variacao, fmtHM } from './CartoesTopo'
 import { LINHA_SECAO, TRANSVERSAIS as T, legendaCobertura } from './textos'
 
-type Capacidade = RespostaCapacidade['businessmap']['capacidade']
+type Capacidade = RespostaCapacidadeV2['businessmap']['capacidade']
 type Totais = Capacidade['total']
 type Base = Capacidade['base']
 

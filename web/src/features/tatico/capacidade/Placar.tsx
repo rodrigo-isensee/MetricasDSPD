@@ -1,34 +1,18 @@
-import { CATEGORIAS_SEM_HORAS_BUSINESSMAP, type RespostaCapacidade } from '@metricas-dspd/contratos'
+import type { RespostaCapacidadeV2 } from '@metricas-dspd/contratos'
 import { RegiaoRolavel, Secao } from '@/components/ui'
 import { fmtNumero, fmtPct } from '@/lib/formatar'
 import { IndicadorPlacar } from './IndicadorPlacar'
-import {
-  COR_CATEGORIA,
-  MOVIMENTO_ESFORCO,
-  PLACAR as T,
-  ROTULO_CATEGORIA,
-  SEM_HORAS_SUSTENTACAO,
-} from './textos'
+import { COR_CATEGORIA, MOVIMENTO_ESFORCO, PLACAR as T, ROTULO_CATEGORIA } from './textos'
 
-type Aceleratos = RespostaCapacidade['acelerato']['indicadores']
-type Linha = RespostaCapacidade['businessmap']['placar']['linhas'][number]
-
-const semHoras = (id: string) =>
-  (CATEGORIAS_SEM_HORAS_BUSINESSMAP as readonly string[]).includes(id)
+type Aceleratos = RespostaCapacidadeV2['acelerato']['indicadores']
+type Linha = RespostaCapacidadeV2['businessmap']['placar']['linhas'][number]
 
 const CABECALHO =
   'border-b border-borda p-2.5 text-left text-[11px] font-semibold uppercase tracking-wide text-texto-2'
 const CELULA = 'p-2.5'
 
-/** Esforço: % das horas e variação em p.p. como vêm do DTO. Sustentação não tem horas: traço e o texto da fonte, nunca 0% nem barra. */
+/** Esforço: % das horas e variação em p.p. como vêm do DTO. Sem % (pct nulo): traço, nunca 0% nem barra. */
 export function Esforco({ linha }: { linha: Linha }) {
-  if (semHoras(linha.categoria))
-    return (
-      <>
-        <span aria-hidden="true">—</span>
-        <span className="block text-xs text-texto-2">{SEM_HORAS_SUSTENTACAO}</span>
-      </>
-    )
   if (linha.pct === null) return <span>—</span>
   const mov = MOVIMENTO_ESFORCO[linha.movimento]
   return (
@@ -51,7 +35,7 @@ export function Esforco({ linha }: { linha: Linha }) {
 }
 
 /** Aba Placar: uma linha por categoria na ordem do DTO, com a frase da Leitura vinda do DTO (o front não calcula nada). */
-export function Placar({ dados }: { dados: RespostaCapacidade }) {
+export function Placar({ dados }: { dados: RespostaCapacidadeV2 }) {
   const frases = new Map(dados.leitura.linhas.map((l) => [l.categoria, l.frase]))
   // Os indicadores do Acelerato vêm do bloco `acelerato` e caem na linha indicada por `linhaPlacar`; nada é somado com o BusinessMap.
   const doAcelerato = new Map<string, Aceleratos>()

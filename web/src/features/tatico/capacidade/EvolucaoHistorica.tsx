@@ -1,4 +1,4 @@
-import type { RespostaCapacidade } from '@metricas-dspd/contratos'
+import type { RespostaCapacidadeV2 } from '@metricas-dspd/contratos'
 import { Secao } from '@/components/ui'
 import { GraficoLinhas, type MesLinha, type SerieLinha } from './GraficoLinhas'
 import {
@@ -10,7 +10,7 @@ import {
 } from './textos'
 
 /** Mês `AAAA-MM` de cada versão de critério da resposta (o contrato já entrega só a família `capacidade`), com a descrição (T2.6). */
-const criteriosPorMes = (dados: RespostaCapacidade) => {
+const criteriosPorMes = (dados: RespostaCapacidadeV2) => {
   const mapa = new Map<string, string>()
   for (const c of dados.criterios) {
     const mes = c.data.slice(0, 7)
@@ -28,7 +28,7 @@ const SemDado = ({ titulo }: { titulo: string }) => (
 )
 
 /** Evolução histórica: gráfico 1 pelos `grupos` da série do investimento, gráfico 2 pela `serie` da capacidade. O front só lê. */
-export function EvolucaoHistorica({ dados }: { dados: RespostaCapacidade }) {
+export function EvolucaoHistorica({ dados }: { dados: RespostaCapacidadeV2 }) {
   const criterios = criteriosPorMes(dados)
   const marcar = (mes: string, parcial: boolean): MesLinha => ({
     mes,

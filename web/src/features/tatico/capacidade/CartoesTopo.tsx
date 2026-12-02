@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import type { RespostaCapacidade } from '@metricas-dspd/contratos'
+import type { RespostaCapacidadeV2 } from '@metricas-dspd/contratos'
 import { fmtHoras } from '@/features/apontamento/formatar'
 import { fmtNumero, fmtPct } from '@/lib/formatar'
 import { CARTOES_TOPO, legendaCobertura, SEM_BASE_CARTAO, SEM_DADO_AINDA, VS_BASE } from './textos'
@@ -57,10 +57,11 @@ const Descricao = ({ texto }: { texto: string }) => (
 )
 
 /** Quatro cartões do topo (HTML do dono). Tudo vem do DTO; sem o dado, "sem dado ainda". */
-export function CartoesTopo({ dados }: { dados: RespostaCapacidade }) {
+export function CartoesTopo({ dados }: { dados: RespostaCapacidadeV2 }) {
   const { capacidade: cap, investimento: inv } = dados.businessmap
   const grupo = (id: string) => inv.grupos?.find((g) => g.id === id)
   const evolucao = grupo('evolucao-adequacao')
+  const sustentacao = grupo('sustentacao')
   const pct = (v: number | null | undefined) => (v == null ? SEM_DADO_AINDA : fmtPct(v, 1))
   const base = cap.base
   return (
@@ -77,7 +78,8 @@ export function CartoesTopo({ dados }: { dados: RespostaCapacidade }) {
         <Variacao valor={evolucao?.variacaoPp} unidade="p.p." />
         <Descricao texto={CARTOES_TOPO.descEvolucao} />
       </Cartao>
-      <Cartao titulo={CARTOES_TOPO.sustentacao} valor={SEM_DADO_AINDA}>
+      <Cartao titulo={CARTOES_TOPO.sustentacao} valor={pct(sustentacao?.pct)}>
+        <Variacao valor={sustentacao?.variacaoPp} unidade="p.p." />
         <Descricao texto={CARTOES_TOPO.descSustentacao} />
       </Cartao>
       <Cartao titulo={CARTOES_TOPO.cobertura} valor={pct(cap.total.coberturaPct)}>

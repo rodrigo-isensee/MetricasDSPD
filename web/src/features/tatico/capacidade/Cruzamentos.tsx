@@ -1,8 +1,4 @@
-import {
-  CATEGORIAS_SEM_HORAS_BUSINESSMAP,
-  LINHA_DO_INDICADOR_CRUZAMENTO,
-  type RespostaCapacidade,
-} from '@metricas-dspd/contratos'
+import { LINHA_DO_INDICADOR_CRUZAMENTO, type RespostaCapacidadeV2 } from '@metricas-dspd/contratos'
 import { EstadoVazio, Secao } from '@/components/ui'
 import { formatarValor } from './formatarUnidade'
 import { Esforco } from './Placar'
@@ -15,10 +11,10 @@ import {
   TEXTO_CRUZAMENTO,
 } from './textosCruzamentos'
 
-type Cruzamento = NonNullable<RespostaCapacidade['cruzamentos']>[number]
-type Linha = RespostaCapacidade['businessmap']['placar']['linhas'][number]
+type Cruzamento = NonNullable<RespostaCapacidadeV2['cruzamentos']>[number]
+type Linha = RespostaCapacidadeV2['businessmap']['placar']['linhas'][number]
 type Indicador =
-  Linha['indicadores'][number] | RespostaCapacidade['acelerato']['indicadores'][number]
+  Linha['indicadores'][number] | RespostaCapacidadeV2['acelerato']['indicadores'][number]
 
 /** Destaque do padrão presente: amarelo do protótipo (var da casca), nunca o vermelho do alerta; o selo em texto leva o significado. */
 const ESTILO_DESTAQUE = {
@@ -82,18 +78,15 @@ function IndicadorGrande({
   )
 }
 
-const semHoras = (id: string) =>
-  (CATEGORIAS_SEM_HORAS_BUSINESSMAP as readonly string[]).includes(id)
-
 /** A linha do placar onde o indicador BusinessMap do cruzamento mora (C4 e C5; o C6 só testa horas). */
 const linhaDoIndicador = (id: string): string | undefined =>
   (LINHA_DO_INDICADOR_CRUZAMENTO as Record<string, string>)[id]
 
 /**
- * Cartão de um cruzamento: o estado vem do servidor (os limiares são dele); o front só escolhe o texto do selo. Em categoria sem horas
- * do BusinessMap (Sustentação: C1 e C2), a frase da fonte sai de `Esforco`, que escreve "Sem horas: Sustentação vem do Acelerato".
+ * Cartão de um cruzamento: o estado vem do servidor (os limiares são dele); o front só escolhe o texto do selo. A Sustentação (C1 e C2) tem
+ * horas como as demais categorias, vindas do DTO; `Esforco` mostra % ou traço.
  */
-function Cartao({ c, dados }: { c: Cruzamento; dados: RespostaCapacidade }) {
+function Cartao({ c, dados }: { c: Cruzamento; dados: RespostaCapacidadeV2 }) {
   const texto = TEXTO_CRUZAMENTO[c.id]
   const selo = SELO_CRUZAMENTO[c.estado]
   const presente = c.estado === 'presente'
@@ -146,7 +139,7 @@ function Cartao({ c, dados }: { c: Cruzamento; dados: RespostaCapacidade }) {
           />
         </div>
       </div>
-      {c.estado === 'sem-dado' && !semHoras(c.categoria) && (
+      {c.estado === 'sem-dado' && (
         <p className="text-xs text-texto-2" data-testid="sem-dado-cruzamento">
           {T.semDado}
         </p>
@@ -198,7 +191,7 @@ function Passos() {
  * Aba Cruzamentos e análise: os sete cartões na ordem do DTO e os seis passos. Sem `cruzamentos` no DTO, "sem dado ainda".
  * Os seis passos ficam só nesta aba, longe da tabela por pessoa (G8). O front não soma nem calcula: só mostra o que o DTO traz.
  */
-export function Cruzamentos({ dados }: { dados: RespostaCapacidade }) {
+export function Cruzamentos({ dados }: { dados: RespostaCapacidadeV2 }) {
   const lista = dados.cruzamentos
   return (
     <div className="flex flex-col gap-6" data-testid="cruzamentos-capacidade">

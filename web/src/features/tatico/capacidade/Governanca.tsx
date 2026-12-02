@@ -53,10 +53,10 @@ function ProvaReal({ prova }: { prova: Prova }) {
   )
 }
 
-/** Bloco Governança × finalidade: valores prontos do DTO; a coluna do Unidesk nunca mostra número; Sustentação vem do Acelerato. */
+/** Bloco Governança × finalidade: valores prontos do DTO; a coluna do Unidesk nunca mostra número; a Sustentação vem do DTO como as demais categorias (v2, K-919). */
 export function Governanca({ governanca }: { governanca: InvestimentoCapacidade['governanca'] }) {
   // O contrato traz projetoPpm só nas finalidades: o null decide o traço e a ordem.
-  // Ordem: finalidades, Sustentação (sempre, sem âncora) e as demais.
+  // Ordem: finalidades (com projeto) e depois as demais, na ordem do DTO (a Sustentação vem do DTO).
   const linhas = governanca?.linhas ?? []
   const finalidades = linhas.filter((l) => l.projetoPpm !== null)
   const demais = linhas.filter((l) => l.projetoPpm === null)
@@ -90,16 +90,6 @@ export function Governanca({ governanca }: { governanca: InvestimentoCapacidade[
                 </thead>
                 <tbody>
                   {finalidades.map(linhaDaCategoria)}
-                  <tr data-testid="linha-governanca-sustentacao">
-                    <th scope="row" className="text-left font-normal">
-                      <Bolinha cor={COR_CATEGORIA.sustentacao} />
-                      {T.sustentacao.categoria}
-                    </th>
-                    <td>{T.traco}</td>
-                    <td>{T.traco}</td>
-                    <td>{T.traco}</td>
-                    <td>{T.sustentacao.valor}</td>
-                  </tr>
                   {demais.map(linhaDaCategoria)}
                   {/* O contrato não traz linha de Total: sem dado ainda, sem soma no front. */}
                   <tr data-testid="linha-governanca-total">

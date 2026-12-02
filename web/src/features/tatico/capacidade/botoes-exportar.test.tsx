@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
-import { gerarCapacidadeMock } from '@metricas-dspd/mock'
+import { gerarCapacidadeMockV2 } from '@metricas-dspd/mock'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Provedores } from '@/app/App'
 import { fonteDeTeste } from '@/test/helpers'
@@ -14,7 +14,7 @@ function montar(comDados: boolean, url = '/tatico/capacidade') {
     <Provedores fonte={fonteDeTeste}>
       <MemoryRouter initialEntries={[url]}>
         {comDados ? (
-          <CapacidadePage estado="vazio" dados={gerarCapacidadeMock({ hoje: HOJE })} />
+          <CapacidadePage estado="vazio" dados={gerarCapacidadeMockV2({ hoje: HOJE })} />
         ) : (
           <CapacidadePage estado="vazio" />
         )}
@@ -51,7 +51,7 @@ describe('119 F5b: botões de CSV da aba Capacidade (E1.91)', () => {
   })
 
   it('com a lista de pessoas vazia o botão da lista fica desabilitado, com texto de apoio', () => {
-    const dados = gerarCapacidadeMock({ hoje: HOJE })
+    const dados = gerarCapacidadeMockV2({ hoje: HOJE })
     dados.businessmap.capacidade.pessoas = []
     render(
       <Provedores fonte={fonteDeTeste}>
@@ -70,7 +70,7 @@ describe('119 F5b: botões de CSV da aba Capacidade (E1.91)', () => {
     const habilitado = screen.getByRole('button', { name: 'Exportar lista por pessoa CSV' })
     expect(habilitado).toHaveAccessibleDescription(/Contém nomes reais; não circule fora da gestão/)
     unmount()
-    const dados = gerarCapacidadeMock({ hoje: HOJE })
+    const dados = gerarCapacidadeMockV2({ hoje: HOJE })
     dados.businessmap.capacidade.pessoas = []
     render(
       <Provedores fonte={fonteDeTeste}>
@@ -105,8 +105,8 @@ describe('119 F5b: botões de CSV da aba Capacidade (E1.91)', () => {
   })
 
   describe('status de leitor de tela ao baixar a lista', () => {
-    const dados = gerarCapacidadeMock({ hoje: HOJE })
-    const semPessoas = gerarCapacidadeMock({ hoje: HOJE })
+    const dados = gerarCapacidadeMockV2({ hoje: HOJE })
+    const semPessoas = gerarCapacidadeMockV2({ hoje: HOJE })
     semPessoas.businessmap.capacidade.pessoas = []
 
     function baixarNoStatus(mes = '2026-10', equipe = 'todas') {

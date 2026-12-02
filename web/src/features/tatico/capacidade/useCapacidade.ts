@@ -3,7 +3,7 @@ import { useFonteOpcional } from '@/data'
 import type { ConsultaCapacidade, FonteCapacidade } from './types'
 
 /**
- * Busca única da aba (`GET /api/v1/tatico/capacidade`). A chave é a consulta inteira: trocar mês ou equipe busca de novo e
+ * Busca única da aba (`GET /api/v2/tatico/capacidade`). A chave é a consulta inteira: trocar mês ou equipe busca de novo e
  * mantém a resposta anterior na tela até a nova chegar. Nada fora da memória do cache (a resposta traz nome de pessoa).
  * `consulta` `undefined` (opções do filtro ainda não chegaram) adia a busca.
  */

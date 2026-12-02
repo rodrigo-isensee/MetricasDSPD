@@ -1,12 +1,12 @@
 import { render, screen, within } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { describe, expect, it } from 'vitest'
-import { gerarCapacidadeMock } from '@metricas-dspd/mock'
+import { gerarCapacidadeMockV2 } from '@metricas-dspd/mock'
 import { Provedores } from '@/app/App'
 import { fonteDeTeste } from '@/test/helpers'
 import CapacidadePage from './CapacidadePage'
 
-const dados = gerarCapacidadeMock({ hoje: '2026-11-15T12:00:00-03:00' })
+const dados = gerarCapacidadeMockV2({ hoje: '2026-11-15T12:00:00-03:00' })
 
 function montar() {
   const roteador = createMemoryRouter(

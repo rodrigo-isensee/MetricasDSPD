@@ -93,6 +93,7 @@ export default defineConfig(({ command }) => ({
       exclude: [
         'src/**/*.test.{ts,tsx}',
         'src/**/*.d.ts',
+        'src/test/semOpcionaisV2.ts', // auxiliar só de teste (muta o argumento), fora da cobertura de produção.
         // Exclusões permitidas por docs/qa/estrategia-de-cobertura.md (K-057):
         'src/main.tsx', // entrypoint trivial (createRoot + render), sem lógica.
         'src/features/painel/PlaceholderPainel.tsx', // sem uso: restou da fase A; remoção pendente de aprovação.

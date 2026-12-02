@@ -43,6 +43,12 @@ const listaTipos = TIPOS_ADMINISTRATIVO.join(', ').replace(/, ([^,]*)$/, ' e $1'
 const REGRA_POR_TIPO =
   'Entram os cards do template Gestão / Administrativa (lidos pelo tipo Gestão ou Status report) e os cards do ciclo (lidos pelo tipo Sprint).'
 
+/** Decisão do dono de 01/12: só o tipo Incidente de Produção do BusinessMap vai para a Sustentação; o Acelerato fica à parte. */
+export const LEGENDA_SUSTENTACAO = 'Sustentação: horas de cards do tipo Incidente de Produção.'
+
+const REGRA_SUSTENTACAO =
+  'Sustentação reúne as horas apontadas em cards do tipo Incidente de Produção do BusinessMap. Os chamados do Acelerato aparecem à parte, em indicadores próprios, e nunca são somados a estas horas. A regra é por tipo de card, não por pessoa.'
+
 export const LEGENDA_ADMINISTRATIVO = `Horas apontadas em cards dos tipos ${listaTipos}. ${REGRA_POR_TIPO}`
 
 export const COMO_LER = {
@@ -56,6 +62,7 @@ export const COMO_LER = {
       '. ' +
       REGRA_POR_TIPO +
       ' Exceção: card desses tipos com objetivo Obrigação legal vai para o Regulatório. A regra é por tipo de card, não por pessoa.',
+    REGRA_SUSTENTACAO,
   ],
 } as const
 
@@ -126,7 +133,7 @@ export const CARTOES_TOPO = {
   cobertura: 'Cobertura do apontamento',
   descHoras: 'Inclui horas extras',
   descEvolucao: 'Negócio + saúde + eficiência + regulatório',
-  descSustentacao: 'Sustentação vem do Acelerato',
+  descSustentacao: 'Horas em cards do tipo Incidente de Produção',
 } as const
 
 /** Legenda da cobertura (G4): o teto vem do contrato, formatado "8 h 48". */
@@ -170,7 +177,8 @@ export const ROTULO_CATEGORIA: Record<CategoriaCapacidade, string> = {
 export const DISTRIBUICAO = {
   titulo: 'Distribuição nas 9 categorias de investimento',
   legenda:
-    '% sobre as horas apontadas. Mostra composição, não produtividade. Não classificado é hora apontada sem regra.',
+    '% sobre as horas apontadas. Mostra composição, não produtividade. Não classificado é hora apontada sem regra. ' +
+    LEGENDA_SUSTENTACAO,
   vsBase: 'vs. base',
   barra: 'Distribuição proporcional das horas apontadas por categoria',
   tabela: 'Distribuição por categoria, equivalente à barra',
@@ -178,9 +186,6 @@ export const DISTRIBUICAO = {
   semBase: 'sem linha de base',
   amostra: (n: number) => `Amostra pequena: ${n} apontamento${n === 1 ? '' : 's'}`,
 } as const
-
-/** FK1: Sustentação não tem horas do BusinessMap; vem do Acelerato (decisão do dono de 29/11, 10:21). */
-export const SEM_HORAS_SUSTENTACAO = 'Sem horas: Sustentação vem do Acelerato'
 
 export const TRANSVERSAIS = {
   titulo: 'Indicadores transversais',
@@ -317,7 +322,6 @@ export const GOVERNANCA = {
   ],
   semDado: 'sem dado ainda',
   traco: '—',
-  sustentacao: { categoria: 'Sustentação', valor: 'vem do Acelerato' },
   totalRotulo: 'Total',
   semProjeto: (horas: string) => `${horas} sem projeto no quadro 35`,
   /** GV-F2: prova real (G11b = 1a, P-GV-T). Fora do Total e de qualquer conta; a marca é texto, não só cor. */

@@ -1,4 +1,4 @@
-import type { RespostaCapacidade } from '@metricas-dspd/contratos'
+import type { RespostaCapacidadeV2 } from '@metricas-dspd/contratos'
 import { useSearchParams } from 'react-router'
 import { Botao, CabecalhoPainel, EsqueletoCartao, EstadoVazio, Icone } from '@/components/ui'
 import { SeletorLocal } from '@/components/ui/SeletorLocal'
@@ -54,7 +54,12 @@ function ComoLer() {
 }
 
 /** Linha de escopo do protótipo: mês · equipe · meses da linha de base. Tudo vem do contrato e dos filtros; nada é calculado. */
-function escopoDaAba(dados: RespostaCapacidade, mes: string, equipe: string, rotuloEquipe: string) {
+function escopoDaAba(
+  dados: RespostaCapacidadeV2,
+  mes: string,
+  equipe: string,
+  rotuloEquipe: string,
+) {
   const inv = dados.businessmap.investimento
   const base =
     inv.mesesBase === 0
@@ -77,7 +82,7 @@ function Corpo({
 }: {
   estado: EstadoCapacidade
   aba: AbaCapacidade
-  dados?: RespostaCapacidade | undefined
+  dados?: RespostaCapacidadeV2 | undefined
   escopo: string
   onTentarDeNovo: () => void
 }) {
@@ -178,8 +183,8 @@ export default function CapacidadePage({
   equipe: equipeDaRota,
 }: {
   estado?: EstadoCapacidade
-  /** Resposta do contrato v1 (a busca é do lote da rota do L9); com ela, a Visão executiva mostra os blocos e o padrão do filtro de mês é o `mes` dela. */
-  dados?: RespostaCapacidade | undefined
+  /** Resposta do contrato v2 (a busca é do lote da rota do L9); com ela, a Visão executiva mostra os blocos e o padrão do filtro de mês é o `mes` dela. */
+  dados?: RespostaCapacidadeV2 | undefined
   onTentarDeNovo?: () => void
   /** Meses `AAAA-MM` do filtro (do mais novo ao mais antigo) e equipes além de "Todas"; a rota do L9 os entrega. */
   meses?: readonly string[]
