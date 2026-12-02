@@ -40,6 +40,11 @@
     --cap-linha: #e3e5ef;
     --cap-indigo: #212492;
     --cap-faixa: #ffffff;
+    /* UX A4: text-texto, text-texto-2, bg-superficie e border-borda vêm dos tokens globais, não de --cap-*. */
+    --texto: #1a1f2b;
+    --texto-2: #4a5365;
+    --superficie: #ffffff;
+    --borda: #d5dae3;
   }
   .cap-tema [data-testid='cartoes-topo'] > * {
     background: #ffffff !important;
