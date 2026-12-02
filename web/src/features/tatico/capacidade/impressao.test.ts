@@ -98,4 +98,27 @@ describe('119 F2a: folha de impressão da Capacidade', () => {
     expect(regra).toMatch(/--superficie:\s*#ffffff/)
     expect(regra).toMatch(/--borda:\s*#d5dae3/)
   })
+
+  it('K-1034: no tema escuro a folha redefine também fundos, cores de estado e borda de controle com os valores claros', () => {
+    const bloco = folha.slice(folha.indexOf("[data-theme='dark'] .cap-tema"))
+    const regra = bloco.slice(0, bloco.indexOf('}'))
+    const tokens = readFileSync(resolve(process.cwd(), 'src/styles/tokens.css'), 'utf8')
+    const raiz = tokens.slice(tokens.indexOf(':root'), tokens.indexOf('}', tokens.indexOf(':root')))
+    for (const t of [
+      'superficie-2',
+      'borda-controle',
+      'acento',
+      'acento-fundo',
+      'alerta',
+      'alerta-fundo',
+      'atencao',
+      'atencao-fundo',
+      'ok',
+      'ok-fundo',
+    ]) {
+      const claro = raiz.match(new RegExp(`--${t}:\\s*(#[0-9a-f]{6})`))?.[1]
+      expect(claro, t).toBeDefined()
+      expect(regra).toContain(`--${t}: ${claro};`)
+    }
+  })
 })

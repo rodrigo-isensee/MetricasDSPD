@@ -45,6 +45,17 @@
     --texto-2: #4a5365;
     --superficie: #ffffff;
     --borda: #d5dae3;
+    /* K-1034 (A1 do QA e do review do L11): fundos, cores de estado e borda de controle também voltam aos valores claros de tokens.css. */
+    --superficie-2: #eef1f6;
+    --borda-controle: #6b7488;
+    --acento: #1f5fbf;
+    --acento-fundo: #e6effc;
+    --alerta: #b42318;
+    --alerta-fundo: #fdecea;
+    --atencao: #8a5a00;
+    --atencao-fundo: #fff4dc;
+    --ok: #0b6b3a;
+    --ok-fundo: #e3f5ec;
   }
   .cap-tema [data-testid='cartoes-topo'] > * {
     background: #ffffff !important;
