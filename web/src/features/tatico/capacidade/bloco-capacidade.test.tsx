@@ -49,6 +49,24 @@ describe('E1.495 P5: bloco Capacidade do protótipo', () => {
     expect(cores[0]).toContain('--cap-indigo')
   })
 
+  it('K-1005: o trilho fica dentro do dd, e o grupo do dl só tem dt e dd como filhos', () => {
+    render(<BlocoCapacidade dados={gerarCapacidadeMockV2({ hoje: HOJE })} />)
+    for (const l of screen.getAllByTestId('barra-celula')) {
+      expect(Array.from(l.children).map((c) => c.tagName)).toEqual(['DT', 'DD'])
+      expect(within(l).getByRole('definition')).toContainElement(
+        within(l).getByTestId('barra-preenchimento'),
+      )
+    }
+  })
+
+  it('K-1005: com as seis horas zeradas, as seis barras ficam em 0% (nunca NaN%)', () => {
+    const base = gerarCapacidadeMockV2({ hoje: HOJE })
+    const zero = { nominal: 0, ausencia: 0, disponivel: 0, extras: 0, trabalhadas: 0, apontadas: 0 }
+    render(<BlocoCapacidade dados={comTotal(base, zero)} />)
+    const larguras = screen.getAllByTestId('barra-preenchimento').map((b) => b.style.width)
+    expect(larguras).toEqual(['0%', '0%', '0%', '0%', '0%', '0%'])
+  })
+
   it('usa a mesma escala: a maior barra enche o trilho e as outras ficam proporcionais', () => {
     const base = gerarCapacidadeMockV2({ hoje: HOJE })
     const dados = comTotal(base, {

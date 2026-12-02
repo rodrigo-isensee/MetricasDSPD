@@ -88,7 +88,7 @@ body:has(.cap-tema) {
 }
 .cap-filtros select,
 .cap-filtros button {
-  border: 1px solid #c9cce0;
+  border: 1px solid var(--borda-controle);
   border-radius: 8px;
   background: var(--cap-painel);
   color: var(--cap-tinta);

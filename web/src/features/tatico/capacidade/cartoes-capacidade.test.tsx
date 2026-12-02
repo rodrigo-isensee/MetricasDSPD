@@ -44,6 +44,16 @@ describe('119 F2b: cartões do topo e bloco Capacidade', () => {
     expect(screen.queryByText('Sem linha de base')).not.toBeInTheDocument()
   })
 
+  it('K-1003 QA A1: o cartão do topo usa o fundo do tema, a borda índigo de cima e o valor de 29 px (23 px abaixo de 440 px)', () => {
+    montar(gerarCapacidadeMockV2({ hoje: HOJE }))
+    for (const c of screen.getAllByTestId('cartao-topo')) {
+      expect(c).toHaveClass('bg-superficie', 'border-t-4', 'border-t-[#212492]')
+      expect(c).not.toHaveClass('bg-white')
+      const valor = c.querySelector('p')
+      expect(valor).toHaveClass('text-[29px]', 'max-[440px]:text-[23px]')
+    }
+  })
+
   it('P12 UX A1: grade de 2 colunas até 850 px, 4 a partir de 851 px, com 14 px de espaço', () => {
     montar(gerarCapacidadeMockV2({ hoje: HOJE }))
     const grade = screen.getByTestId('cartoes-topo')

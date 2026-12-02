@@ -31,22 +31,26 @@ function Barra({
   return (
     <div
       className="grid items-center gap-[10px] text-xs"
-      style={{ gridTemplateColumns: 'minmax(120px,1fr) minmax(60px,1.3fr) 85px' }}
+      style={{ gridTemplateColumns: 'minmax(120px,1fr) minmax(155px,2.3fr)' }}
       data-testid="barra-celula"
     >
       <dt>{rotulo}</dt>
-      <div
-        aria-hidden="true"
-        className="h-[9px] overflow-hidden rounded-[10px]"
-        style={{ background: 'var(--cap-linha)' }}
-      >
+      <dd className="m-0 flex items-center gap-[10px]">
         <div
-          className="h-full rounded-[10px]"
-          style={{ width: `${pct}%`, background: cor }}
-          data-testid="barra-preenchimento"
-        />
-      </div>
-      <dd className="m-0 whitespace-nowrap text-right tabular-nums">{fmtHoras(valor)}</dd>
+          aria-hidden="true"
+          className="h-[9px] min-w-[60px] flex-1 overflow-hidden rounded-[10px]"
+          style={{ background: 'var(--cap-linha)' }}
+        >
+          <div
+            className="h-full rounded-[10px]"
+            style={{ width: `${pct}%`, background: cor }}
+            data-testid="barra-preenchimento"
+          />
+        </div>
+        <span className="w-[85px] shrink-0 whitespace-nowrap text-right tabular-nums">
+          {fmtHoras(valor)}
+        </span>
+      </dd>
     </div>
   )
 }
