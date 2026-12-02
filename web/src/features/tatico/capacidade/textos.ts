@@ -194,7 +194,7 @@ export const TRANSVERSAIS = {
   formulaCusto: 'Todas as horas do card até a entrega, por entrega concluída',
 } as const
 
-/** F2e: tabela por pessoa (G1, F = B, G10, decisão H). Só leitura em conjunto: sem ordem por coluna, cor, meta ou total em destaque. */
+/** F2e: tabela por pessoa (G1, F = B, G10, decisão H). Leitura em conjunto: abre em ordem alfabética; qualquer coluna ordena por escolha de quem lê, com o aviso de que a ordem não mede desempenho (decisão do dono de 2026-12-01 18:01); sem cor, meta ou total em destaque. */
 export const PESSOAS = {
   titulo: 'Por pessoa',
   legenda: 'Capacidade por pessoa, em ordem alfabética',
