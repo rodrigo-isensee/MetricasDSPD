@@ -183,6 +183,7 @@ export function CartaoT7({ filtros }: { filtros: FiltrosFluxo }) {
           )}
           <TabelaDados
             unidade="frentes"
+            busca
             legenda="Frentes abertas; Ordem inicial: da mais antiga para a mais nova"
             ordemPadrao="Ordem inicial: da mais antiga para a mais nova"
             colunas={[

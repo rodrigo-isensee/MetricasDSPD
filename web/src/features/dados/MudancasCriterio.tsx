@@ -38,6 +38,7 @@ export function MudancasCriterio({ dominio }: { dominio: FonteDaAba }) {
       {q.data && (
         <TabelaDados
           unidade="mudanças"
+          busca
           codigo={`CRITERIOS-${dominio}`}
           legenda="Mudanças de critério: data, descrição e métricas afetadas"
           vazio="Nenhuma mudança de critério registrada para esta fonte."

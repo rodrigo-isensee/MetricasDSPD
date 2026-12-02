@@ -91,6 +91,7 @@ export function Distribuicao({
     return (
       <TabelaDados
         codigo={`PV1-${codigo}`}
+        busca
         legenda={`Respostas por pergunta e faixa da escala (${fmtInteiro(bloco.n)} respostas)`}
         colunas={[
           { chave: 'p', titulo: 'Pergunta' },

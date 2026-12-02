@@ -158,6 +158,8 @@ export function CartaoT4({ filtros }: { filtros: FiltrosFluxo }) {
           </SeletorLocal>
           <TabelaDados
             codigo="T4-classes"
+            unidade="prioridades"
+            busca
             legenda="Demanda × capacidade por prioridade (itens por semana)"
             colunas={[
               { chave: 'classe', titulo: 'Prioridade' },

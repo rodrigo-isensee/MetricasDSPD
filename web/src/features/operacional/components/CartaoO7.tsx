@@ -106,6 +106,7 @@ export function CartaoO7({ filtros }: { filtros: FiltrosFluxo }) {
             {...(nota ? { notaDaCategoria: () => nota } : {})}
           />
           <TabelaDados
+            busca
             codigo="O7-resumo"
             legenda="Entrada e saída por tipo no período"
             colunas={[

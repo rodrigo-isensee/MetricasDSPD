@@ -133,6 +133,7 @@ function Bloco({
         <div className="mt-2">
           <TabelaDados
             codigo={`S1-${k}-detalhe`}
+            busca
             legenda={`${medida.titulo}: prazo combinado, ${rotuloDoNivel('p50')}, ${rotuloDoNivel('p85')}, ${rotuloDoNivel('p95')} e média por prioridade (a média nunca aparece sozinha)`}
             colunas={[
               { chave: 'p', titulo: 'Prioridade', ordenar: 'texto' },

@@ -57,6 +57,7 @@ export function CartaoE3({ filtros }: { filtros: FiltrosFluxo }) {
           </p>
           <div className="[&_tbody_td]:align-top [&_tbody_th]:align-top">
             <TabelaDados
+              busca
               codigo="E3"
               legenda="Entrega × resultado por iniciativa"
               vazio="Nenhuma iniciativa no recorte."

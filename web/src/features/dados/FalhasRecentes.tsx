@@ -10,6 +10,7 @@ export function FalhasRecentes({ estado }: { estado: EstadoColeta }) {
     <SecaoDados id="falhas" titulo="Falhas recentes (14 dias)">
       <TabelaDados
         unidade="falhas"
+        busca
         codigo={`FALHAS-${estado.dominio}`}
         legenda="Falhas recentes (14 dias): data, tipo de erro e o que acontece com os dados"
         vazio="Nenhuma falha nos últimos 14 dias."

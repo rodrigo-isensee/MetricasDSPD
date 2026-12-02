@@ -237,6 +237,7 @@ export function CartaoO2({ filtros }: { filtros: FiltrosFluxo }) {
               </div>
             </div>
             <TabelaDados
+              busca
               legenda={`Itens em andamento; Ordem inicial: ${abertura}`}
               ordemPadrao={`Ordem inicial: ${abertura}`}
               unidade="cards"

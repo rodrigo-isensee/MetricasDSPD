@@ -95,7 +95,7 @@ export function CartaoT6({ filtros }: P) {
               insuficiente: previsoesDe(c).some(ePequena) || !previsoesDe(c).some(temValor),
             }))}
           >
-            <div className="mt-3 flex flex-col gap-3">
+            <div key={atual.classe} className="mt-3 flex flex-col gap-3">
               {!previsoesDe(atual).some(temValor) ? (
                 <AmostraInsuficiente
                   n={atual.n}
@@ -109,6 +109,7 @@ export function CartaoT6({ filtros }: P) {
                   <LegendaPrevisao />
                   <TabelaDados
                     codigo="T6-termino"
+                    busca
                     legenda={`Quando terminam N itens de prioridade ${atual.classe} (P50, P85 e P95)`}
                     colunas={[
                       { chave: 'n', titulo: 'Itens a terminar' },
@@ -131,6 +132,7 @@ export function CartaoT6({ filtros }: P) {
                   />
                   <TabelaDados
                     codigo="T6-itens"
+                    busca
                     legenda={`Quantos itens de prioridade ${atual.classe} cabem em N semanas (P50, P85 e P95)`}
                     colunas={[
                       { chave: 's', titulo: 'Semanas disponíveis' },
@@ -250,6 +252,7 @@ export function CartaoT8({ filtros }: P) {
           />
           <TabelaDados
             codigo="T8-detalhe"
+            busca
             legenda="Sprints: comprometido, entregue, passou para a próxima sprint e entrada não planejada, por sprint; com poucas sprints no recorte a taxa leva o aviso de amostra pequena"
             colunas={[
               { chave: 'n', titulo: 'Sprint' },
@@ -315,6 +318,7 @@ export function CartaoT15({ filtros }: P) {
           {ok ? (
             <TabelaDados
               codigo="T15"
+              busca
               legenda="Duração das sprints em dias úteis no recorte do filtro de time: P50, P85 e média juntos"
               colunas={[
                 { chave: 'n', titulo: 'Sprints', alinhar: 'direita' },
@@ -538,6 +542,7 @@ export function CartaoE5({ filtros }: P) {
               />
             )}
             <TabelaDados
+              busca
               codigo="E5"
               legenda="Previsão de término por projeto, com as frentes restantes e as adicionadas após o início"
               colunas={[

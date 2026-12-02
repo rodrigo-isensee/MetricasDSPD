@@ -110,6 +110,7 @@ export function CartaoMotivos({
               series={[{ chave: 'n', rotulo: 'Chamados', cor: 1 }]}
             />
             <TabelaDados
+              busca
               unidade="motivos"
               codigo={`${sufixo}-detalhe`}
               legenda={`Motivos (${sufixo}): contagem e percentual; de 1 a 19 chamados o percentual vem com o aviso de amostra pequena e nunca é publicado para "Não informado"`}

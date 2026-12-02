@@ -97,6 +97,7 @@ export function CartaoE9({ filtros }: P) {
           <div className="flex flex-col gap-3">
             {grafico}
             <TabelaDados
+              busca
               codigo="E9"
               legenda="Projetos aprovados e ainda não iniciados; Ordem inicial: do mais antigo para o mais novo"
               ordemPadrao="Ordem inicial: do mais antigo para o mais novo"
@@ -251,6 +252,7 @@ export function CartaoE6({ filtros }: P) {
               />
             )}
             <TabelaDados
+              busca
               codigo="E6"
               legenda="Deslize por projeto concluído; Ordem inicial: do menor para o maior (negativo = antes da data comprometida; 0 = na data)"
               ordemPadrao="Ordem inicial: do menor para o maior"
@@ -395,6 +397,7 @@ export function CartaoE7({ filtros }: P) {
               />
             )}
             <TabelaDados
+              busca
               codigo="E7"
               ordemPadrao="Ordem inicial: do sistema com mais entregas para o com menos"
               legenda="Entregas e participação por sistema; Ordem inicial: do sistema com mais entregas para o com menos; sistemas com menos de 20 entregas trazem o aviso de amostra pequena"

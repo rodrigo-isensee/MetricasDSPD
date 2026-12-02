@@ -44,6 +44,7 @@ export function CartaoBloqueados({ filtros }: { filtros: FiltrosFluxo }) {
         </p>
       ) : (
         <TabelaDados
+          busca
           unidade="itens"
           codigo="BLOQUEADOS"
           descritoPor="bloqueados-apoio"

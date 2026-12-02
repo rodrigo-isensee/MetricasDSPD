@@ -26,10 +26,16 @@ export default defineConfig(({ command }) => ({
       output: {
         codeSplitting: {
           groups: [
+            // Leitor de texto da busca (react-dom/server): chunk próprio, só sob demanda; fora do grupo `react` do index.html.
+            {
+              name: 'react-dom-server',
+              priority: 25,
+              test: /node_modules[\\/]react-dom[\\/](server|cjs[\\/]react-dom-server)/,
+            },
             {
               name: 'react',
-              test: /node_modules[\\/](react|react-dom|scheduler|clsx)[\\/]|vite[\\/]preload-helper/,
-              priority: 20,
+              test: /node_modules[\\/](react|scheduler|clsx)[\\/]|node_modules[\\/]react-dom[\\/](?!server|cjs[\\/]react-dom-server)|vite[\\/]preload-helper/,
+              priority: 30,
             },
             // F11 (ADR 0003): jsPDF em chunk próprio, só sob demanda (sem svg2pdf, que estourou o orçamento).
             // O helper de preload fica no chunk inicial: sem isso o rolldown o coloca aqui e o jsPDF vira dependência estática.

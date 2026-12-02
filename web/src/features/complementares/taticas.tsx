@@ -360,6 +360,7 @@ export function CartaoT12({ filtros }: P) {
           </ul>
           <TabelaDados
             codigo="T12"
+            busca
             legenda="Demandas com ida e volta por área solicitante; Ordem inicial: da área com mais demandas para a com menos"
             ordemPadrao="Ordem inicial: da área com mais demandas para a com menos"
             colunas={[
@@ -712,6 +713,7 @@ export function CartaoT14({ filtros }: P) {
             )}
             <TabelaDados
               codigo="T14"
+              busca
               amostraInsuficiente={(i) => b.projetos[i]?.oculto === true}
               legenda={`Participação do meu time por projeto (${SUBSTANTIVO_GRAN[gran]}); Ordem inicial: do projeto com mais demandas para o com menos; projetos com restante não exibido ao fim`}
               ordemPadrao="Ordem inicial: do projeto com mais demandas para o com menos"

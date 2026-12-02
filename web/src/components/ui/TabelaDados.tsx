@@ -1,4 +1,4 @@
-import { useId, useMemo, useState, type ReactNode } from 'react'
+import { useDeferredValue, useEffect, useId, useMemo, useState, type ReactNode } from 'react'
 import { ContextoNota, NotaAmostraTabela, useNotaDaTabela } from './NotaAmostraTabela'
 import { RodapeExpandir, useCorteDeLinhas } from './ExpandirLinhas'
 import { LINHAS_TABELA_LONGA, useMarcarCartaoLargo } from './CartaoLargo'
@@ -7,6 +7,8 @@ import { TermoDica } from './TermoDica'
 import { LINHAS_MINIMO_SELETOR, LINHAS_PADRAO, SeletorLinhas, TODAS } from './SeletorLinhas'
 import { CabecalhoOrdenavel } from './CabecalhoOrdenavel'
 import { BarraCelula } from './BarraCelula'
+import { BuscaNaTabela } from './BuscaNaTabela'
+import { palavrasDaBusca, textoDaLinha, textoRenderizadoDaLinha } from './buscaTexto'
 import {
   exibirCelula,
   ordenarIndices,
@@ -71,6 +73,14 @@ export interface TabelaDadosProps {
   unidade?: string
   /** Sufixo do testid do botão quando o cartão tem mais de uma região cortável. */
   regiao?: string
+  /** E1.733 (P0): campo "Buscar nesta tabela" acima da tabela. Desligado por padrão: nenhuma tabela atual muda. */
+  busca?: boolean
+  /** Decisão do dono P2: a busca só aparece com pelo menos este número de linhas de origem (padrão 6: até 5 linhas, sem campo). */
+  buscaMinimoLinhas?: number
+  /** Decisão do dono P2: série e matriz (`ordemFixa`) ficam sem o campo; `true` só para quem decidir o contrário. */
+  buscaEmOrdemFixa?: boolean
+  /** Texto de apoio ao lado da contagem da busca (ex.: "buscando nas 50 linhas carregadas de 312", decisão P3). */
+  avisoBusca?: string
 }
 
 /**
@@ -94,12 +104,15 @@ export function TabelaDados({
   amostraInsuficiente,
   unidade,
   regiao,
+  busca,
+  buscaMinimoLinhas = 6,
+  buscaEmOrdemFixa = false,
+  avisoBusca,
 }: TabelaDadosProps) {
   const idTabela = useId()
   const idTexto = useId()
   const idNota = useId()
   const { registro, temNota } = useNotaDaTabela()
-  const corte = useCorteDeLinhas(linhas.length, limite)
   // L2: ordem escolhida (estado local, sem guardar entre visitas, CA-9): nula é a ordem padrão, a de chegada.
   const [ordem, setOrdem] = useState<{ chave: string; sentido: SentidoOrdem } | null>(null)
   const [anuncio, setAnuncio] = useState('')
@@ -127,7 +140,62 @@ export function TabelaDados({
     const valores = linhas.map((l) => valorDaCelula(l[ordem.chave]))
     return ordenarIndices(valores, colunaOrdem.ordenar, ordem.sentido, amostraInsuficiente)
   }, [linhas, ordem, colunaOrdem, ordemFixa, amostraInsuficiente])
-  const ordenadas = ordem ? indices.map((i) => linhas[i] as LinhaTabela) : linhas
+  // E1.733: a busca filtra primeiro e a ordem escolhida segue valendo sobre o resultado (CA-7).
+  const [termo, setTermo] = useState('')
+  const termoAplicado = useDeferredValue(termo)
+  const comBusca =
+    busca === true &&
+    linhas.length > 0 &&
+    linhas.length >= buscaMinimoLinhas &&
+    (!ordemFixa || buscaEmOrdemFixa)
+  const palavras = useMemo(
+    () => (comBusca ? palavrasDaBusca(termoAplicado) : []),
+    [comBusca, termoAplicado],
+  )
+  const textosEstaticos = useMemo(
+    () =>
+      comBusca
+        ? linhas.map((l) =>
+            textoDaLinha(
+              l,
+              colunas.map((c) => c.chave),
+            ),
+          )
+        : [],
+    [comBusca, linhas, colunas],
+  )
+  // Célula montada como componente só mostra o texto depois de renderizada: o leitor carrega sob demanda
+  // (chunk próprio, só quando há termo digitado) e troca o texto estático pelo da tela; até lá vale o estático.
+  const [renderizados, setRenderizados] = useState<{
+    origem: readonly string[]
+    textos: string[]
+  }>()
+  useEffect(() => {
+    if (!comBusca || palavras.length === 0) return
+    let ativo = true
+    void import('react-dom/server').then(({ renderToStaticMarkup }) => {
+      if (!ativo) return
+      const chaves = colunas.map((c) => c.chave)
+      setRenderizados({
+        origem: textosEstaticos,
+        textos: linhas.map((l) => textoRenderizadoDaLinha(l, chaves, renderToStaticMarkup)),
+      })
+    })
+    return () => {
+      ativo = false
+    }
+  }, [comBusca, palavras.length, linhas, colunas, textosEstaticos])
+  const textos = renderizados?.origem === textosEstaticos ? renderizados.textos : textosEstaticos
+  const filtrados = useMemo(
+    () =>
+      palavras.length === 0
+        ? indices
+        : indices.filter((i) => palavras.every((p) => (textos[i] as string).includes(p))),
+    [indices, palavras, textos],
+  )
+  const buscando = palavras.length > 0
+  const corte = useCorteDeLinhas(filtrados.length, limite)
+  const ordenadas = buscando || ordem ? filtrados.map((i) => linhas[i] as LinhaTabela) : linhas
   const visiveis = limite === undefined ? ordenadas : ordenadas.slice(0, corte.quantas)
   const acionar = (c: ColunaTabela) => {
     const proximo: SentidoOrdem | null =
@@ -182,17 +250,19 @@ export function TabelaDados({
     !ordemFixa &&
     !semSeletorLinhas &&
     linhas.length > LINHAS_MINIMO_SELETOR
+  // Sem resultado na busca o seletor só repetiria "Mostrando 0 de 0".
+  const mostraSeletor = comSeletor && !(buscando && filtrados.length === 0)
   const efetivas =
     comSeletor && escolha !== LINHAS_PADRAO
       ? escolha === TODAS
-        ? linhas.length
+        ? filtrados.length
         : escolha
       : linhasVisiveis
   const longa = visiveis.length > (efetivas ?? LINHAS_TABELA_LONGA)
   useMarcarCartaoLargo(linhas.length)
   const descrito = [
     descritoPor,
-    cortada || comSeletor ? idTexto : undefined,
+    cortada || mostraSeletor ? idTexto : undefined,
     temNota ? idNota : undefined,
   ]
     .filter(Boolean)
@@ -202,6 +272,17 @@ export function TabelaDados({
     <ContextoNota.Provider value={registro}>
       {/* K-854: o aviso fica acima da tabela, junto da legenda; em tabela longa não some abaixo da rolagem. */}
       {ordem && avisoDeOrdem && <p className="mb-1 text-sm text-texto-2">{AVISO_ORDEM_PESSOA}</p>}
+      {comBusca && (
+        <BuscaNaTabela
+          valor={termo}
+          aoMudar={setTermo}
+          idTabela={idTabela}
+          legenda={legenda}
+          encontradas={filtrados.length}
+          total={linhas.length}
+          {...(avisoBusca ? { aviso: avisoBusca } : {})}
+        />
+      )}
       <RegiaoRolavel
         rotulo={`Tabela de ${legenda}`}
         testid={codigo ? `tabela-${codigo}` : undefined}
@@ -255,6 +336,18 @@ export function TabelaDados({
             </tr>
           </thead>
           <tbody>
+            {buscando && filtrados.length === 0 && (
+              <tr>
+                <td colSpan={colunas.length} className="px-3 py-2 text-texto-2">
+                  <span className="block max-w-full truncate font-medium text-texto">
+                    Nenhuma linha encontrada para '{termoAplicado.trim()}'.
+                  </span>
+                  <span className="block">
+                    Revise o texto ou use Limpar busca para ver as {linhas.length} linhas.
+                  </span>
+                </td>
+              </tr>
+            )}
             {linhas.length === 0 && (
               <tr>
                 <td colSpan={colunas.length} className="px-3 py-2 text-texto-2">
@@ -271,7 +364,7 @@ export function TabelaDados({
             )}
             {visiveis.map((l, i) => (
               <tr
-                key={indices[i] as number}
+                key={filtrados[i] as number}
                 className="border-t border-borda bg-superficie even:bg-[color-mix(in_srgb,var(--superficie-2)_45%,var(--superficie))] hover:bg-acento-fundo"
               >
                 {colunas.map((c, j) =>
@@ -288,7 +381,7 @@ export function TabelaDados({
                       key={c.chave}
                       className={`min-w-28 px-3 py-2 tabular-nums ${c.alinhar === 'direita' ? 'text-right' : ''}`}
                     >
-                      {celulaComBarra(c, l[c.chave], indices[i] as number)}
+                      {celulaComBarra(c, l[c.chave], filtrados[i] as number)}
                     </td>
                   ),
                 )}
@@ -308,10 +401,10 @@ export function TabelaDados({
         </div>
       )}
       {temNota && <NotaAmostraTabela id={idNota} />}
-      {comSeletor && (
+      {mostraSeletor && (
         <SeletorLinhas
           escolha={escolha}
-          total={linhas.length}
+          total={filtrados.length}
           aoEscolher={setEscolha}
           idTexto={idTexto}
           idTabela={idTabela}
@@ -322,7 +415,7 @@ export function TabelaDados({
       )}
       {cortada && (
         <RodapeExpandir
-          total={linhas.length}
+          total={filtrados.length}
           limite={limite}
           expandido={corte.expandido}
           aoAlternar={corte.alternar}

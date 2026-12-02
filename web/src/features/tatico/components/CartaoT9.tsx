@@ -70,6 +70,8 @@ export function CartaoT9({ filtros }: { filtros: FiltrosFluxo }) {
           </ul>
           <TabelaDados
             codigo="T9"
+            unidade="projetos"
+            busca
             legenda="Avanço real e escopo por projeto"
             vazio="Nenhum projeto com frentes no escopo."
             colunas={[
