@@ -89,4 +89,13 @@ describe('119 F2a: folha de impressão da Capacidade', () => {
       /\.cap-tema \[data-testid='cartoes-topo'\] > \*\s*\{[^}]*background:\s*#ffffff\s*!important/,
     )
   })
+
+  it('P12 UX A4: no tema escuro a folha redefine também os tokens globais de texto, superfície e borda', () => {
+    const bloco = folha.slice(folha.indexOf("[data-theme='dark'] .cap-tema"))
+    const regra = bloco.slice(0, bloco.indexOf('}'))
+    expect(regra).toMatch(/--texto:\s*#1a1f2b/)
+    expect(regra).toMatch(/--texto-2:\s*#4a5365/)
+    expect(regra).toMatch(/--superficie:\s*#ffffff/)
+    expect(regra).toMatch(/--borda:\s*#d5dae3/)
+  })
 })
