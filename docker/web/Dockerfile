@@ -21,6 +21,8 @@ RUN --mount=type=secret,id=npmrc,target=/root/.npmrc pnpm install --frozen-lockf
 FROM nginxinc/nginx-unprivileged:alpine@sha256:b5047b9b76845eac124358373c6852377c52e4b05834a47647e955dd91cb8f1e
 # Endereço da API atrás do proxy, com esquema. Troca por ambiente via environment (compose) ou ConfigMap (Kubernetes).
 ENV API_UPSTREAM=http://api:3000
+# nginx.conf = o da base + gzip no http (K-722). Gerado do nginx-unprivileged@digest acima; ao trocar o digest, refazer a partir do nginx.conf da nova base.
+COPY docker/web/nginx.conf /etc/nginx/nginx.conf
 COPY docker/web/default.conf.template /etc/nginx/templates/default.conf.template
 COPY --from=build /repo/web/dist /usr/share/nginx/html
 EXPOSE 8080
