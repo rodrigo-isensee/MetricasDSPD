@@ -36,6 +36,7 @@ describe('119 F2e e E1.700: tabela por pessoa no padrão das outras tabelas', ()
       />,
     )
     expect(nomesDe()).toEqual(['Pessoa 3', 'Pessoa 1', 'Pessoa 2'])
+    expect(screen.getByText('Capacidade por pessoa, em ordem alfabética')).toBeInTheDocument()
     expect(screen.queryByText(AVISO)).toBeNull()
     expect(screen.queryByText(/total/i)).toBeNull()
     expect(container.innerHTML).not.toMatch(
@@ -82,6 +83,21 @@ describe('119 F2e e E1.700: tabela por pessoa no padrão das outras tabelas', ()
     await user.click(screen.getByRole('button', { name: /voltar à ordem padrão/i }))
     expect(screen.queryByText(AVISO)).toBeNull()
     expect(nomesDe()).toEqual(['Ana', 'Bia', 'Caio'])
+  })
+
+  it('ordenar por qualquer coluna: a legenda diz a ordem e a pessoa de amostra pequena vai ao fim, nos dois sentidos', async () => {
+    const user = userEvent.setup()
+    render(
+      <TabelaPessoas
+        nomesReais={false}
+        pessoas={[pessoa('Ana', 21, 100000), pessoa('Bia', 12, 900000), pessoa('Caio', 21, 700000)]}
+      />,
+    )
+    await user.click(screen.getByRole('button', { name: /ordenar por apontadas/i }))
+    expect(nomesDe()).toEqual(['Ana', 'Caio', 'BiaAmostra pequena, 12 dias úteis'])
+    expect(screen.getByText(/ordenada por apontadas, crescente/i)).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: /ordenar por apontadas/i }))
+    expect(nomesDe()).toEqual(['Caio', 'Ana', 'BiaAmostra pequena, 12 dias úteis'])
   })
 
   it('12 dias úteis mostram amostra pequena com o número; 21 não', () => {

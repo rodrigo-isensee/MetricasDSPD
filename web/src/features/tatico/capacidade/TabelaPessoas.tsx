@@ -12,9 +12,10 @@ const CHAVES = ['nominal', 'apontadas', 'extras', 'ausencia', 'disponivel'] as c
 
 /**
  * Tabela por pessoa no fim da Visão executiva (119 F2e, G1, F = B, G10, decisão H), no padrão das outras tabelas (E1.700):
- * 10 linhas com Expandir, ordenação por coluna, rolagem e teclado do componente comum. Travas da exceção 2: a ordem
- * de abertura é a alfabética do servidor; reordenar é escolha de quem lê e traz o aviso de que a ordem não mede desempenho;
- * sem ranking, cor de situação, total, meta nem filtro de quem não apontou.
+ * 10 linhas com Expandir, ordenação por coluna, rolagem e teclado do componente comum. Decisão do dono de 2026-12-01 18:01 (a):
+ * qualquer coluna ordena, como no Apontamento; a ordem de abertura é a alfabética do servidor; reordenar é escolha de
+ * quem lê e traz o aviso de que a ordem não mede desempenho; sem ranking como visão principal, cor de situação, total,
+ * meta nem filtro de quem não apontou.
  */
 export function TabelaPessoas({
   pessoas,
