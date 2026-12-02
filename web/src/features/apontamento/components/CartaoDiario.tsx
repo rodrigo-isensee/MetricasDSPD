@@ -24,6 +24,7 @@ import {
   AVISO_FINALIDADE_DIARIO,
   NOTA_FAIXA_JORNADA,
   NOTA_MAPA_EQUIPE,
+  NOTA_MAPA_ROLAGEM,
   NOTA_MAPA_PROJETO,
 } from '../textos'
 import {
@@ -117,9 +118,13 @@ const doRecorte = (setores: string[], equipes: string[]) =>
  * K-722: com muitas pessoas o mapa só desenha as linhas perto do que se vê. Abaixo desse número todas existem, como antes.
  * A linha tem altura fixa (célula `h-8` mais a borda) para os espaçadores ocuparem o lugar das que não foram desenhadas.
  */
-const LIMITE_LINHAS_SEM_JANELA = 20
+export const LIMITE_LINHAS_SEM_JANELA = 20
 const ALTURA_LINHA_PX = 33
 const LINHAS_VISIVEIS_MAPA = 10
+/** Cabeçalho do mapa: duas linhas de `text-xs` (2 x 16 px) mais `py-2` (16 px). Ele rola junto e fica fixo no topo (`sticky`). */
+const ALTURA_CABECALHO_PX = 48
+/** Altura da região para mostrar exatamente `LINHAS_VISIVEIS_MAPA` linhas (UX A2 do K-722). */
+const ALTURA_REGIAO_MAPA = `${ALTURA_CABECALHO_PX + LINHAS_VISIVEIS_MAPA * ALTURA_LINHA_PX}px`
 /** Linhas desenhadas além das que cabem na região, para a rolagem não mostrar vazio; e o passo, em linhas, da janela. */
 const LINHAS_DE_SOBRA = 4
 const PASSO_DA_JANELA = 2
@@ -194,7 +199,7 @@ const LinhaMapa = memo(function LinhaMapa({
             style={neutro ? undefined : ESTILO_FAIXA[faixa]}
             className={clsx(
               'relative h-8 min-w-10 border border-borda px-1 text-center tabular-nums outline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-acento',
-              janela && 'scroll-mt-14',
+              janela && 'scroll-mt-12',
               neutro && 'bg-superficie-2',
               !neutro && naoUtil && 'border-dashed border-texto-2',
               !neutro && !naoUtil && faixa === 'zero' && 'border-borda-controle bg-superficie',
@@ -257,6 +262,9 @@ function Mapa({
   } else {
     for (let k = 0; k < nLinhas; k++) desenhar.push(k)
   }
+
+  // Sem janela o onScroll está desligado e o navegador encurta a rolagem; ao voltar a ter mais de 20 pessoas a janela recomeça no topo (QA A3).
+  if (!janela && primeiraBruta !== 0) setPrimeira(0)
 
   // Depois de filtrar pessoa, encurtar a janela de dias ou rolar, a célula ativa não pode ficar fora da grade (Tab sem parada).
   useLayoutEffect(() => {
@@ -360,6 +368,7 @@ function Mapa({
       testid="mapa-diario"
       vertical={janela}
       linhasVisiveis={janela ? LINHAS_VISIVEIS_MAPA : undefined}
+      alturaMaxima={janela ? ALTURA_REGIAO_MAPA : undefined}
       onScroll={janela ? aoRolar : undefined}
     >
       <table
@@ -522,6 +531,11 @@ function Diario({ r }: { r: RespostaApontamento }) {
       ) : (
         <>
           <LegendaMapa limite={diario.limiteAtipicoSegundos} />
+          {linhas.length > LIMITE_LINHAS_SEM_JANELA && (
+            <p className="text-xs text-texto-2" data-testid="nota-mapa-rolagem">
+              {NOTA_MAPA_ROLAGEM(linhas.length)}
+            </p>
+          )}
           <Mapa diario={diario} linhas={linhas} r={r} />
         </>
       )}

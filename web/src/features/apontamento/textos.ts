@@ -182,6 +182,9 @@ export const DESCRICAO_CRITERIO_SETOR =
 export const NOTA_MAPA_PROJETO =
   'O mapa mostra todas as horas das pessoas, em qualquer projeto: ele serve para ver dias sem apontamento, não o total do projeto.'
 export const NOTA_MAPA_EQUIPE = 'O mapa segue o setor e a equipe escolhidos.'
+/** K-722 (UX A1): com muitas pessoas o mapa rola por dentro e a busca do navegador só alcança as linhas à vista. */
+export const NOTA_MAPA_ROLAGEM = (n: number) =>
+  `Mostrando ${n} pessoas, com rolagem. Para achar alguém, use o filtro Setor ou Equipe.`
 
 export const VAZIO = {
   secao: 'Período dos filtros',
