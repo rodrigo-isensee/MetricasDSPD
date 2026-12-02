@@ -35,6 +35,7 @@ import {
   TITULO,
   VAZIO,
   VAZIO_ABA,
+  VAZIO_MES_CORRENTE,
 } from './textos'
 
 /** Estados da aba. Sem dados a aba mostra o vazio ("sem dado ainda"), sem botão de exportar. */
@@ -80,7 +81,9 @@ function Corpo({
   dados,
   escopo,
   onTentarDeNovo,
+  mesSemDado = false,
 }: {
+  mesSemDado?: boolean
   estado: EstadoCapacidade
   aba: AbaCapacidade
   dados?: RespostaCapacidadeV2 | undefined
@@ -101,6 +104,15 @@ function Corpo({
         <p className="text-texto-2">{ERRO.texto}</p>
         <Botao onClick={onTentarDeNovo}>{ERRO.acao}</Botao>
       </div>
+    )
+  // Só o que depende das horas apontadas some no mês sem apontamento; os indicadores do Acelerato seguem no Placar e nos Cruzamentos.
+  if (mesSemDado && aba === 'executiva')
+    return (
+      <EstadoVazio
+        codigo="CAP-mes-corrente"
+        titulo={VAZIO_MES_CORRENTE.titulo}
+        texto={VAZIO_MES_CORRENTE.texto}
+      />
     )
   if (aba === 'executiva' && dados)
     return (
@@ -160,13 +172,31 @@ function Corpo({
     )
   if (aba === 'executiva')
     return <EstadoVazio codigo="CAP" titulo={VAZIO.titulo} texto={VAZIO.texto} />
+  const aviso = mesSemDado ? (
+    <p
+      className="rounded-md border border-borda bg-superficie-2 p-3 text-sm text-texto-2"
+      data-testid="aviso-mes-sem-horas"
+    >
+      <strong className="text-texto">{VAZIO_MES_CORRENTE.titulo}.</strong>{' '}
+      {VAZIO_MES_CORRENTE.avisoAba}
+    </p>
+  ) : null
   if (aba === 'placar' && dados)
     return (
-      <div className="cap-secao-cartao">
-        <Placar dados={dados} />
+      <div className="flex flex-col gap-3">
+        {aviso}
+        <div className="cap-secao-cartao">
+          <Placar dados={dados} />
+        </div>
       </div>
     )
-  if (aba === 'cruzamentos' && dados) return <Cruzamentos dados={dados} />
+  if (aba === 'cruzamentos' && dados)
+    return (
+      <div className="flex flex-col gap-3">
+        {aviso}
+        <Cruzamentos dados={dados} />
+      </div>
+    )
   return (
     <EstadoVazio
       codigo={`CAP-${aba}`}
@@ -188,7 +218,10 @@ export default function CapacidadePage({
   equipes = [],
   mes: mesDaRota,
   equipe: equipeDaRota,
+  mesSemDado = false,
 }: {
+  /** Mês de hoje ainda sem apontamento (início do mês): a rota decide; o corpo mostra o vazio do mês. */
+  mesSemDado?: boolean
   estado?: EstadoCapacidade
   /** Resposta do contrato v2 (a busca é do lote da rota do L9); com ela, a Visão executiva mostra os blocos e o padrão do filtro de mês é o `mes` dela. */
   dados?: RespostaCapacidadeV2 | undefined
@@ -277,6 +310,7 @@ export default function CapacidadePage({
         >
           <Corpo
             estado={estado}
+            mesSemDado={mesSemDado}
             aba={aba}
             dados={dados}
             escopo={escopo}

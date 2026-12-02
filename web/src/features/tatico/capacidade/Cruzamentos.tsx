@@ -123,6 +123,12 @@ function Cartao({ c, dados }: { c: Cruzamento; dados: RespostaCapacidadeV2 }) {
           {selo.texto}
         </span>
       </div>
+      <p
+        className="text-xs font-bold uppercase tracking-wide text-texto-2"
+        data-testid="rotulo-fato"
+      >
+        {T.fato}
+      </p>
       <div className="grid grid-cols-2 gap-2">
         <div>
           <p className="text-xs text-texto-2">
@@ -144,11 +150,15 @@ function Cartao({ c, dados }: { c: Cruzamento; dados: RespostaCapacidadeV2 }) {
           {T.semDado}
         </p>
       )}
-      <dl className="flex flex-col gap-1 border-t border-[color:var(--cap-linha)] pt-2.5">
+      <dl
+        className="flex flex-col gap-1 border-t border-dashed border-[color:var(--cap-linha)] pt-2.5"
+        data-testid="bloco-hipotese"
+      >
         <dt className="text-xs font-bold uppercase tracking-wide text-[color:var(--cap-indigo)]">
           {T.hipotese}
         </dt>
-        <dd className="text-texto">{texto.hipotese}</dd>
+        <dd className="text-xs text-texto-2">{T.hipoteseAviso}</dd>
+        <dd className="italic text-texto">{texto.hipotese}</dd>
         <dt className="text-xs font-bold uppercase tracking-wide text-[color:var(--cap-indigo)]">
           {T.comoInvestigar}
         </dt>
