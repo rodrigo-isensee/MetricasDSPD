@@ -3,6 +3,7 @@ import { gerarCapacidadeMockV2 } from '@metricas-dspd/mock'
 import { semOpcionaisV2 } from '@/test/semOpcionaisV2'
 import { describe, expect, it } from 'vitest'
 import { Governanca } from './Governanca'
+import { COR_CATEGORIA } from './textos'
 
 const HOJE = '2026-11-15T12:00:00-03:00'
 const gov = () => gerarCapacidadeMockV2({ hoje: HOJE }).businessmap.investimento.governanca
@@ -76,6 +77,21 @@ describe('119 GV-F: Governança × finalidade (E1.257)', () => {
     expect(nomes[3]).toBe('Regulatório')
     expect(nomes[4]).toBe('Sustentação')
     expect(nomes[5]).toBe('Consultoria')
+  })
+
+  it('QA A2: a bolinha de cada linha usa a cor da categoria (COR_CATEGORIA)', () => {
+    render(<Governanca governanca={gov()} />)
+    const cor = (nome: string) =>
+      (screen.getByRole('rowheader', { name: nome }).querySelector('i') as HTMLElement).style
+        .background
+    const esperado = (hex: string) => {
+      const el = document.createElement('i')
+      el.style.background = hex
+      return el.style.background
+    }
+    expect(cor('Evolução de negócio')).toBe(esperado(COR_CATEGORIA['evolucao-negocio']))
+    expect(cor('Sustentação')).toBe(esperado(COR_CATEGORIA.sustentacao))
+    expect(cor('Evolução de negócio')).not.toBe(cor('Sustentação'))
   })
 
   it('E1.591: sem a linha Regulatório, a Sustentação continua presente, logo depois das finalidades presentes', () => {
