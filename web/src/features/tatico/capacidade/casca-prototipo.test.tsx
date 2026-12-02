@@ -242,6 +242,11 @@ describe('E1.460 (P2): casca da aba Capacidade portada do protótipo', () => {
     expect(css).toMatch(/\.cap-faixa\s*\{[^}]*margin-inline:\s*calc\(50% - 50vw\)/)
   })
 
+  it('K-1002 UX A1: a borda dos controles vem do token, que muda no tema escuro, e não de um hexadecimal fixo', () => {
+    expect(css).toMatch(/\.cap-filtros button\s*\{[^}]*border:\s*1px solid var\(--borda-controle\)/)
+    expect(css).not.toContain('#c9cce0')
+  })
+
   it('nenhum seletor da casca cita o cartão do topo: ele é de CartoesTopo, e a regra comum não pode vencer a borda índigo nem o respiro dele', () => {
     expect(css).not.toContain('cartao-topo')
   })
