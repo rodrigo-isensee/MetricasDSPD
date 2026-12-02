@@ -1,6 +1,9 @@
 import type { RespostaCapacidadeV2 } from '@metricas-dspd/contratos'
 import { RegiaoRolavel, Secao } from '@/components/ui'
 import { fmtNumero, fmtPct } from '@/lib/formatar'
+import { BuscaNaTabela } from '@/components/ui/BuscaNaTabela'
+import { LinhaSemAcerto, useBuscaLista } from './buscaLista'
+import { formatarValor } from './formatarUnidade'
 import { IndicadorPlacar } from './IndicadorPlacar'
 import { COR_CATEGORIA, MOVIMENTO_ESFORCO, PLACAR as T, ROTULO_CATEGORIA } from './textos'
 
@@ -41,6 +44,22 @@ export function Placar({ dados }: { dados: RespostaCapacidadeV2 }) {
   const doAcelerato = new Map<string, Aceleratos>()
   for (const i of dados.acelerato.indicadores)
     doAcelerato.set(i.linhaPlacar, [...(doAcelerato.get(i.linhaPlacar) ?? []), i])
+  const textoDaLinha = (l: Linha) =>
+    [
+      ROTULO_CATEGORIA[l.categoria],
+      l.pct === null ? '' : fmtPct(l.pct, 1),
+      l.variacaoPp === null ? '' : `${fmtNumero(l.variacaoPp, 1)} p.p.`,
+      frases.get(l.categoria) ?? T.semLeitura,
+      ...[...l.indicadores, ...(doAcelerato.get(l.categoria) ?? [])].flatMap((i) => [
+        i.rotulo,
+        !i.semDado && i.atual !== null ? formatarValor(i.unidade, i.atual) : '',
+      ]),
+    ].join(' ')
+  const todas = dados.businessmap.placar.linhas
+  const { idTabela, termo, setTermo, comBusca, filtrados, buscando } = useBuscaLista(
+    todas,
+    textoDaLinha,
+  )
   return (
     <Secao id="placar" titulo={T.titulo}>
       <div className="col-span-full flex flex-col gap-3" data-testid="placar-capacidade">
@@ -49,8 +68,22 @@ export function Placar({ dados }: { dados: RespostaCapacidadeV2 }) {
           className="[&>[data-testid=regiao-placar]]:rounded-none [&>[data-testid=regiao-placar]]:border-0"
           data-testid="cartao-placar"
         >
+          {comBusca && (
+            <BuscaNaTabela
+              valor={termo}
+              aoMudar={setTermo}
+              idTabela={idTabela}
+              legenda={T.titulo}
+              encontradas={filtrados.length}
+              total={todas.length}
+            />
+          )}
           <RegiaoRolavel rotulo={T.tabela} testid="regiao-placar">
-            <table className="w-full border-collapse text-[13px]" aria-label={T.tabela}>
+            <table
+              id={idTabela}
+              className="w-full border-collapse text-[13px]"
+              aria-label={T.tabela}
+            >
               <thead>
                 <tr>
                   {T.colunas.map((h) => (
@@ -61,7 +94,10 @@ export function Placar({ dados }: { dados: RespostaCapacidadeV2 }) {
                 </tr>
               </thead>
               <tbody>
-                {dados.businessmap.placar.linhas.map((l) => {
+                {buscando && filtrados.length === 0 && (
+                  <LinhaSemAcerto colSpan={T.colunas.length} termo={termo} total={todas.length} />
+                )}
+                {filtrados.map((l) => {
                   const acelerato = doAcelerato.get(l.categoria) ?? []
                   return (
                     <tr

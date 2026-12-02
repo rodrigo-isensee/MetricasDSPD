@@ -36,6 +36,7 @@ export function TabelaPessoas({
         <TabelaDados
           codigo="CAP-PESSOAS"
           comPessoa
+          busca
           limite={10}
           unidade="pessoas"
           legenda={PESSOAS.legenda}

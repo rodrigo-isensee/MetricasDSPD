@@ -1,6 +1,8 @@
 import type { InvestimentoCapacidade } from '@metricas-dspd/contratos'
+import { BuscaNaTabela } from '@/components/ui/BuscaNaTabela'
 import { RegiaoRolavel, Secao } from '@/components/ui'
 import { fmtHoras } from '@/features/apontamento/formatar'
+import { LinhaSemAcerto, useBuscaLista } from './buscaLista'
 import { COR_CATEGORIA, GOVERNANCA as T, LINHA_SECAO, ROTULO_CATEGORIA } from './textos'
 
 const horas = (segundos: number | null) => (segundos === null ? T.traco : fmtHoras(segundos))
@@ -22,10 +24,32 @@ function Bolinha({ cor }: { cor: string }) {
 function ProvaReal({ prova }: { prova: Prova }) {
   const P = T.prova
   const limite = fmtHoras(prova.limiteSegundos, 0)
+  // Decisão do dono: mais de 5 linhas, busca em todas as colunas pelo texto mostrado.
+  const { idTabela, termo, setTermo, comBusca, filtrados, buscando } = useBuscaLista(
+    prova.projetos,
+    (p) =>
+      [
+        p.titulo ?? P.projeto(p.cardId),
+        fmtHoras(p.segundosMes),
+        fmtHoras(p.segundosAcumulados),
+        p.abaixoDoLimite ? P.abaixo(limite) : P.naoAbaixo(limite),
+      ].join(' '),
+  )
+  const projetos = filtrados
   return (
     <section className="flex flex-col gap-2" data-testid="prova-real" aria-label={P.rotulo}>
       <h3 className="text-sm font-semibold">{P.rotulo}</h3>
-      <table className="w-full text-sm" aria-label={P.tabela}>
+      {comBusca && (
+        <BuscaNaTabela
+          valor={termo}
+          aoMudar={setTermo}
+          idTabela={idTabela}
+          legenda={P.rotulo}
+          encontradas={projetos.length}
+          total={prova.projetos.length}
+        />
+      )}
+      <table id={idTabela} className="w-full text-sm" aria-label={P.tabela}>
         <thead>
           <tr>
             {P.colunas.map((h) => (
@@ -36,7 +60,14 @@ function ProvaReal({ prova }: { prova: Prova }) {
           </tr>
         </thead>
         <tbody>
-          {prova.projetos.map((p) => (
+          {buscando && projetos.length === 0 && (
+            <LinhaSemAcerto
+              colSpan={P.colunas.length}
+              termo={termo}
+              total={prova.projetos.length}
+            />
+          )}
+          {projetos.map((p) => (
             <tr key={p.cardId} data-testid="linha-prova-real">
               <th scope="row" className="text-left font-normal">
                 {p.titulo ?? P.projeto(p.cardId)}
