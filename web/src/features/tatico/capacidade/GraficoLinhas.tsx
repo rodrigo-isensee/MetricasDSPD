@@ -34,8 +34,15 @@ const MB = 36
 const TRACOS = ['', '6 3', '2 3', '10 3 2 3']
 
 /** Gráfico de linhas em SVG (texto de 12 px no mínimo) com a tabela equivalente. Só desenha o que o DTO traz: nenhuma conta. */
-export function GraficoLinhas({ titulo, tabela, meses, series, eixo, testid }: Props) {
+export function GraficoLinhas({ titulo, tabela, meses, series, eixo: eixoBase, testid }: Props) {
   const n = meses.length
+  // O eixo cresce só quando há valor acima do topo padrão (arredonda para cima, de 20 em 20).
+  let maior = eixoBase.max
+  for (const s of series) for (const v of s.valores) if (v !== null && v > maior) maior = v
+  const eixo = {
+    min: eixoBase.min,
+    max: maior > eixoBase.max ? Math.ceil(maior / 20) * 20 : eixoBase.max,
+  }
   const x = (i: number) => ME + (n <= 1 ? (L - ME - MD) / 2 : (i * (L - ME - MD)) / (n - 1))
   const y = (v: number) => {
     const c = Math.min(eixo.max, Math.max(eixo.min, v))

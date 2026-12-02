@@ -132,4 +132,48 @@ describe('GraficoLinhas (F2d)', () => {
     expect(detalhes.open).toBe(false)
     expect(within(detalhes).getByText('Ver como tabela')).toBeInTheDocument()
   })
+
+  describe('eixo que cresce', () => {
+    const desenhar = (valores: (number | null)[]) =>
+      render(
+        <GraficoLinhas
+          titulo="Eixo"
+          tabela="Tabela do eixo"
+          meses={[
+            { mes: '2026-09', parcial: false },
+            { mes: '2026-10', parcial: false },
+          ]}
+          series={[{ id: 'a', rotulo: 'Uso', cor: '#4f46e5', valores }]}
+          eixo={{ min: 0, max: 80 }}
+          testid="g"
+        />,
+      )
+    const rotulosEixo = () =>
+      Array.from(screen.getByRole('img', { name: 'Eixo' }).querySelectorAll('text'))
+        .map((t) => t.textContent)
+        .filter((t) => t.includes('%'))
+    const ys = () =>
+      Array.from(screen.getByRole('img', { name: 'Eixo' }).querySelectorAll('circle')).map((c) =>
+        Number(c.getAttribute('cy')),
+      )
+
+    it('sem valor acima de 80 o eixo fica de 0 a 80', () => {
+      desenhar([40, 80])
+      const r = rotulosEixo()
+      expect(r).toHaveLength(5)
+      expect(r[0]).toMatch(/^0/)
+      expect(r[4]).toMatch(/^80/)
+    })
+
+    it('com 95 o topo cobre 95 e a linha não é cortada', () => {
+      desenhar([40, 95])
+      const r = rotulosEixo()
+      expect(r[4]).toMatch(/^100/)
+      const [y40, y95] = ys() as [number, number]
+      expect(y95).toBeGreaterThan(12)
+      expect(y95).toBeLessThan(y40)
+      // 95 fica abaixo do topo (100), não colado nele
+      expect(y95).not.toBe(12)
+    })
+  })
 })
