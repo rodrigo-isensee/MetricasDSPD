@@ -296,4 +296,41 @@ describe('Indicadores do Acelerato no Placar (F3ac)', () => {
     expect(cartao.className).toContain('[&>[data-testid=regiao-placar]]:border-0')
     expect(cartao.className).toContain('[&>[data-testid=regiao-placar]]:rounded-none')
   })
+  describe('texto do valor e da base (K-1010 QA A1)', () => {
+    const comDado = dto.businessmap.placar.linhas
+      .flatMap((l) => l.indicadores)
+      .find((i) => !i.semDado && i.atual !== null && i.base !== null)!
+    const montar = (parcial: Record<string, unknown>) => {
+      render(
+        <ul>
+          <IndicadorPlacar indicador={{ ...comDado, ...parcial }} />
+        </ul>,
+      )
+      return screen.getByTestId('indicador-placar')
+    }
+
+    it('mostra "base: X" com o valor da base formatado na unidade do indicador', () => {
+      const item = montar({ atual: comDado.atual, base: comDado.base })
+      expect(item).toHaveTextContent(`base: ${formatarValor(comDado.unidade, comDado.base!)}`)
+      expect(item.querySelector('strong')).toHaveTextContent(
+        formatarValor(comDado.unidade, comDado.atual!),
+      )
+      expect(item).not.toHaveTextContent('sem linha de base')
+    })
+
+    it('base nula mostra "base: sem linha de base" e mantém o valor atual', () => {
+      const item = montar({ base: null })
+      expect(item).toHaveTextContent('base: sem linha de base')
+      expect(item.querySelector('strong')).toHaveTextContent(
+        formatarValor(comDado.unidade, comDado.atual!),
+      )
+    })
+
+    it('atual nulo sem semDado mostra "sem dado ainda" no valor e mantém a base escrita', () => {
+      const item = montar({ atual: null, semDado: false })
+      expect(item.querySelector('strong')).toHaveTextContent(/^sem dado ainda$/)
+      expect(item).toHaveTextContent(`base: ${formatarValor(comDado.unidade, comDado.base!)}`)
+      expect(item.textContent).not.toMatch(/NaN|null/)
+    })
+  })
 })

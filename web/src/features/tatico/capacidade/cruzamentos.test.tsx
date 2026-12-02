@@ -315,4 +315,59 @@ describe('Cruzamentos: recomendados do lote FB (K-1010, K-1007)', () => {
     expect(transversais).toHaveTextContent('até 8 h 00 por dia útil')
     expect(transversais).not.toHaveTextContent('8 h 48')
   })
+  describe('texto do valor e da base no cartão (K-1010 QA A1)', () => {
+    const comIndicador = (parcial: Record<string, unknown>) => {
+      const linhas = dto.businessmap.placar.linhas
+      const modelo = linhas
+        .find((l) => l.categoria === 'evolucao-negocio')!
+        .indicadores.find((i) => i.id === 'prazos-cumpridos')!
+      const novo = { ...modelo, id: 'avaliacoes-com-evolucao', semDado: false, ...parcial }
+      const dados = {
+        ...dto,
+        businessmap: {
+          ...dto.businessmap,
+          placar: {
+            ...dto.businessmap.placar,
+            linhas: linhas.map((l) =>
+              l.categoria === 'capacitacao'
+                ? {
+                    ...l,
+                    indicadores: [
+                      ...l.indicadores.filter((i) => i.id !== 'avaliacoes-com-evolucao'),
+                      novo as typeof modelo,
+                    ],
+                  }
+                : l,
+            ),
+          },
+        },
+      }
+      render(<Cruzamentos dados={dados} />)
+      return {
+        ind: within(cartao('capacitacao-sem-evolucao')).getByTestId('indicador-cruzamento'),
+        modelo,
+      }
+    }
+
+    it('mostra "base: X" com a base formatada na unidade', () => {
+      const { ind, modelo } = comIndicador({ atual: 40, base: 25 })
+      expect(modelo.unidade).toBe('pct')
+      expect(ind.querySelector('strong')).toHaveTextContent('40')
+      expect(ind).toHaveTextContent(/base: 25/)
+      expect(ind).not.toHaveTextContent('sem linha de base')
+    })
+
+    it('base nula mostra "base: sem linha de base" e mantém o valor atual', () => {
+      const { ind } = comIndicador({ atual: 40, base: null })
+      expect(ind).toHaveTextContent('base: sem linha de base')
+      expect(ind.querySelector('strong')).toHaveTextContent('40')
+    })
+
+    it('atual nulo sem semDado mostra "sem dado ainda" no número grande e a base escrita', () => {
+      const { ind } = comIndicador({ atual: null, base: 25 })
+      expect(ind.querySelector('strong')).toHaveTextContent(/^sem dado ainda$/)
+      expect(ind).toHaveTextContent(/base: 25/)
+      expect(ind.textContent).not.toMatch(/NaN|null/)
+    })
+  })
 })

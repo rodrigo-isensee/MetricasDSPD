@@ -4,6 +4,16 @@ import { PLACAR as T, SITUACAO } from './textos'
 
 const ID_CICLO = 'ciclo-mediana'
 
+type Indicador = IndicadorPlacarBusinessMap | IndicadorPlacarAcelerato
+
+/** Texto do valor atual e da base, compartilhado com os Cruzamentos (K-1010 review A2): ausente vira "sem dado ainda" e "sem base". */
+export function textoValorEBase(i: Indicador): { atual: string; base: string } {
+  return {
+    atual: i.atual === null ? T.semDado : formatarValor(i.unidade, i.atual),
+    base: i.base === null ? T.semBase : formatarValor(i.unidade, i.base),
+  }
+}
+
 /** Grade de três colunas do protótipo: nome, valor com a base, pílula da situação. */
 const GRADE =
   'grid grid-cols-[minmax(150px,1.4fr)_minmax(110px,1fr)_auto] items-center gap-2 py-0.5 text-sm'
@@ -23,11 +33,7 @@ const COR_SITUACAO: Record<string, string> = {
  * `semDado` mostra só a linha "sem dado ainda" (P10), nunca número nem etiqueta.
  * O ciclo mostra um valor (a mediana) e escreve a janela. O aviso de amostra pequena vem pronto do DTO, com a quantidade.
  */
-export function IndicadorPlacar({
-  indicador: i,
-}: {
-  indicador: IndicadorPlacarBusinessMap | IndicadorPlacarAcelerato
-}) {
+export function IndicadorPlacar({ indicador: i }: { indicador: Indicador }) {
   const fonte =
     i.origem === 'acelerato' ? (
       <span
@@ -48,6 +54,7 @@ export function IndicadorPlacar({
       </li>
     )
   const situacao = SITUACAO[i.situacao]
+  const texto = textoValorEBase(i)
   return (
     <li data-testid="indicador-placar" data-id={i.id} data-origem={i.origem} className={GRADE}>
       <span className="text-texto">
@@ -55,10 +62,10 @@ export function IndicadorPlacar({
         {fonte}
       </span>
       <span className="text-texto">
-        <strong>{i.atual === null ? T.semDado : formatarValor(i.unidade, i.atual)}</strong>
+        <strong>{texto.atual}</strong>
         <span className="text-texto-2">
           {' · '}
-          {T.base}: {i.base === null ? T.semBase : formatarValor(i.unidade, i.base)}
+          {T.base}: {texto.base}
         </span>
       </span>
       {situacao ? (
