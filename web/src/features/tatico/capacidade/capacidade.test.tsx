@@ -2,7 +2,9 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { describe, expect, it, vi } from 'vitest'
+import { gerarCapacidadeMockV2 } from '@metricas-dspd/mock'
 import { fonteDeTeste, renderizarApp } from '@/test/helpers'
+import { formatarValor } from './formatarUnidade'
 import { Provedores } from '@/app/App'
 import CapacidadePage, { type EstadoCapacidade } from './CapacidadePage'
 
@@ -115,5 +117,38 @@ describe('119 F1: rota /tatico/capacidade', () => {
     )
     await u.click(screen.getByRole('button', { name: 'Tentar de novo' }))
     expect(tentar).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe('E1.937 K-915: custo por entrega da Visão executiva', () => {
+  it('o cartão mostra o mesmo valor da linha custo-por-entrega do Placar, na mesma resposta', () => {
+    const dados = gerarCapacidadeMockV2({ hoje: '2026-11-15T12:00:00-03:00' })
+    for (const l of dados.businessmap.placar.linhas)
+      for (const i of l.indicadores)
+        if (i.id === 'custo-por-entrega') {
+          i.semDado = false
+          i.atual = 12345.67
+        }
+    const abrir = (url: string) =>
+      render(
+        <Provedores fonte={fonteDeTeste}>
+          <RouterProvider
+            router={createMemoryRouter(
+              [{ path: '*', element: <CapacidadePage estado="vazio" dados={dados} /> }],
+              { initialEntries: [url] },
+            )}
+          />
+        </Provedores>,
+      )
+    const esperado = formatarValor('reais', 12345.67)
+    const executiva = abrir('/tatico/capacidade')
+    const valorCartao = screen.getByTestId('valor-custo').textContent
+    expect(valorCartao).toContain(esperado)
+    executiva.unmount()
+    abrir('/tatico/capacidade?visao=placar')
+    const linha = document.querySelector(
+      '[data-testid="indicador-placar"][data-id="custo-por-entrega"]',
+    )
+    expect(linha).toHaveTextContent(valorCartao.replace(/\s/g, ' '))
   })
 })

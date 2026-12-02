@@ -160,6 +160,9 @@ function Corpo({
             totais={dados.businessmap.capacidade.total}
             base={dados.businessmap.capacidade.base}
             tetoSegundos={dados.businessmap.capacidade.tetoApontadasPorDiaSegundos}
+            custo={dados.businessmap.placar.linhas
+              .flatMap((l) => l.indicadores)
+              .find((i) => i.id === 'custo-por-entrega')}
           />
         </div>
         <div className="cap-secao-cartao" data-testid="secao-pessoas">
