@@ -82,6 +82,7 @@ export function CartaoS4({ filtros }: { filtros: FiltrosSustentacao }) {
             />
             <TabelaDados
               codigo="S4-detalhe"
+              busca
               legenda={`Chamados ${ativa.prioridade} por nível de resolução: volume, percentual da prioridade e tempo na etapa de atendimento (o tempo usa as últimas 12 semanas, por isso o seu número de chamados pode diferir do da linha)`}
               colunas={[
                 { chave: 'nivel', titulo: 'Nível', ordenar: 'texto' },

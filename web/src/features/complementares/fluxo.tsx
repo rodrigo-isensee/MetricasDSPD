@@ -76,6 +76,7 @@ export function CartaoO5({ filtros }: P) {
           {ok.length > 0 && (
             <TabelaDados
               codigo="O5"
+              busca
               legenda="Eficiência de fluxo por tipo: mediana por item e razão agregada"
               colunas={[
                 { chave: 'tipo', titulo: 'Tipo' },
@@ -291,6 +292,7 @@ export function CartaoO8({ filtros }: P) {
           {ok.length > 0 && (
             <TabelaDados
               codigo="O8"
+              busca
               legenda="Tempo em execução por tipo, em dias úteis: mediana, P85 e média juntas"
               colunas={[
                 { chave: 'tipo', titulo: 'Tipo' },
@@ -619,6 +621,7 @@ export function CartaoO16({ filtros }: P) {
           />
           <TabelaDados
             codigo="O16-severidade"
+            busca
             legenda="Bugs abertos hoje, por severidade"
             colunas={[
               { chave: 's', titulo: 'Severidade' },
@@ -628,6 +631,7 @@ export function CartaoO16({ filtros }: P) {
           />
           <TabelaDados
             codigo="O16-antigos"
+            busca
             legenda="Os 10 bugs abertos mais antigos, pelo identificador do card"
             vazio="Nenhum bug aberto."
             colunas={[

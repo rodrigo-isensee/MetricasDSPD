@@ -160,6 +160,7 @@ export function CartaoS2({ filtros }: { filtros: FiltrosSustentacao }) {
           )}
           <TabelaDados
             codigo="S2-detalhe"
+            busca
             legenda="Chamados dentro do prazo (k de n) por prioridade; de 1 a 19 chamados o percentual vem com o aviso de amostra pequena"
             colunas={[
               { chave: 'p', titulo: 'Prioridade', ordenar: 'texto' },

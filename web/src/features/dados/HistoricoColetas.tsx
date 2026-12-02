@@ -35,6 +35,8 @@ export function HistoricoColetas({ dominio }: { dominio: Dominio }) {
             codigo={`HISTORICO-${dominio}`}
             legenda="Histórico de coletas: data e hora, resultado, itens lidos e duração. A ordenação vale só para a página mostrada (a paginação é do servidor)"
             semSeletorLinhas
+            busca
+            avisoBusca={`buscando só nas ${fmtInteiro(q.data.itens.length)} coletas desta página, de ${fmtInteiro(total)}`}
             vazio="Nenhuma coleta registrada."
             colunas={[
               { chave: 'data', titulo: 'Data e hora', ordenar: 'data' },

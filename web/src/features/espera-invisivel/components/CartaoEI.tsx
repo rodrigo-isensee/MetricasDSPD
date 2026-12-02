@@ -9,6 +9,7 @@ import {
   NumeroGrande,
   SeletorLocal,
   SeloAmostraPequena,
+  TabelaDados,
   TermoDica,
   type TextoNota,
 } from '@/components/ui'
@@ -149,33 +150,23 @@ export function ComposicaoSust({ c }: { c: Composicao }) {
         Somas e contagens de todas as prioridades do filtro, sem estatística. Horas em h úteis. As
         somas por parte valem para os chamados da janela, não são as medianas do cartão.
       </p>
-      <table className="mt-2 w-full text-left">
-        <caption className="sr-only">Composição da espera invisível da Sustentação</caption>
-        <thead>
-          <tr>
-            <th scope="col">Grupo</th>
-            <th scope="col" className="text-right">
-              Chamados
-            </th>
-            <th scope="col" className="text-right">
-              Horas úteis
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {linhas.map((l) => (
-            <tr key={l.chave}>
-              <th scope="row" className="font-normal">
-                {l.rotulo}
-              </th>
-              <td className="text-right tabular-nums">{fmtInteiro(l.chamados)}</td>
-              <td className="text-right tabular-nums">
-                {l.horas === undefined ? '—' : fmtNumero(l.horas, 2)}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <div className="mt-2">
+        <TabelaDados
+          codigo="EI-SUST-composicao"
+          busca
+          legenda="Composição da espera invisível da Sustentação"
+          colunas={[
+            { chave: 'g', titulo: 'Grupo' },
+            { chave: 'c', titulo: 'Chamados', alinhar: 'direita' },
+            { chave: 'h', titulo: 'Horas úteis', alinhar: 'direita' },
+          ]}
+          linhas={linhas.map((l) => ({
+            g: l.rotulo,
+            c: fmtInteiro(l.chamados),
+            h: l.horas === undefined ? '—' : fmtNumero(l.horas, 2),
+          }))}
+        />
+      </div>
     </details>
   )
 }

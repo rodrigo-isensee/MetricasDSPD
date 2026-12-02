@@ -88,7 +88,9 @@ export function CartaoT5({ filtros }: { filtros: FiltrosFluxo }) {
                 />
               )}
               <TabelaDados
+                key={aba}
                 unidade="itens"
+                busca
                 legenda={`Volume e parcela de falha por ${aba === 'sistema' ? 'sistema' : 'área'}`}
                 colunas={[
                   {

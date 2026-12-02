@@ -217,6 +217,13 @@ describe('Busca no catálogo e cartões no celular (F6b)', () => {
 
   const BUSCA = { name: 'Buscar por nome ou pergunta' }
 
+  it('E1.775 P11: o campo atual é o único da tabela (nenhum segundo campo de busca)', async () => {
+    renderizarApp('/metricas')
+    await screen.findByRole('table', { name: /Catálogo de métricas/ })
+    expect(screen.getAllByRole('searchbox')).toHaveLength(1)
+    expect(screen.getByRole('searchbox', BUSCA)).toBeInTheDocument()
+  })
+
   it('CA-1: busca por nome, sem distinguir maiúscula nem acento, e a contagem acompanha', async () => {
     const u = userEvent.setup()
     renderizarApp('/ajuda')

@@ -67,6 +67,7 @@ export function CartaoO3({ filtros }: { filtros: FiltrosFluxo }) {
       {d && (
         <div className="flex flex-col gap-4">
           <TabelaDados
+            busca
             codigo="O3-resumo"
             legenda="Resumo por tipo: itens e percentis do tempo de ciclo"
             colunas={[

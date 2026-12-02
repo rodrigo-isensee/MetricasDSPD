@@ -273,6 +273,7 @@ export function CartaoS9({ filtros }: P) {
           </h4>
           <TabelaDados
             codigo="S9"
+            busca
             legenda="Horas úteis em Pendente, por motivo: P50, P85 e P95"
             colunas={[
               { chave: 'm', titulo: 'Motivo', ordenar: 'texto' },
@@ -461,6 +462,7 @@ export function CartaoS11({ filtros }: P) {
           <div className="flex flex-col gap-3">
             <TabelaDados
               codigo="S11"
+              busca
               legenda="Chamados com avaliação de Problema registrada, por grupo (os grupos se sobrepõem)"
               colunas={[
                 { chave: 'g', titulo: 'Grupo', ordenar: 'texto' },
@@ -605,6 +607,7 @@ export function CartaoS12({ filtros }: P) {
             <>
               <TabelaDados
                 codigo="S12-reincidencia"
+                busca
                 legenda={`Reincidência por sistema nas últimas ${fmtInteiro(r.parametros.janelaSemanas)} semanas`}
                 vazio="Nenhum chamado na janela."
                 unidade="sistemas"
