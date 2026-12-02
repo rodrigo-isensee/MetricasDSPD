@@ -1,14 +1,21 @@
 import type { PessoaCapacidade } from '@metricas-dspd/contratos'
 import { fmtPct } from '@/lib/formatar'
-import { RegiaoRolavel, Secao } from '@/components/ui'
+import { Secao, TabelaDados } from '@/components/ui'
+import { celula } from '@/components/ui/ordenacao'
 import { formatarHoras } from './formatarUnidade'
 import { PESSOAS } from './textos'
 
 const pct = (n: number | null) => (n === null ? PESSOAS.semDado : fmtPct(n, 1))
 
+const [NOME, ...NUMERICAS] = PESSOAS.colunas
+const CHAVES = ['nominal', 'apontadas', 'extras', 'ausencia', 'disponivel'] as const
+
 /**
- * Tabela por pessoa no fim da Visão executiva (119 F2e, G1, F = B, G10, decisão H). Números do DTO; a única ordem é a do servidor
- * (alfabética, decisão F = B; o front não reordena nem tem controle de ordenação), sem cor de situação, sem total, sem meta e sem filtro de quem não apontou.
+ * Tabela por pessoa no fim da Visão executiva (119 F2e, G1, F = B, G10, decisão H), no padrão das outras tabelas (E1.700):
+ * 10 linhas com Expandir, ordenação por coluna, rolagem e teclado do componente comum. Decisão do dono de 2026-12-01 18:01 (a):
+ * qualquer coluna ordena, como no Apontamento; a ordem de abertura é a alfabética do servidor; reordenar é escolha de
+ * quem lê e traz o aviso de que a ordem não mede desempenho; sem ranking como visão principal, cor de situação, total,
+ * meta nem filtro de quem não apontou.
  */
 export function TabelaPessoas({
   pessoas,
@@ -26,45 +33,52 @@ export function TabelaPessoas({
         <p>{PESSOAS.naoEControle}</p>
         <p>{PESSOAS.comoLer}</p>
         {nomesReais && <p data-testid="aviso-nomes-reais">{PESSOAS.nomesReais}</p>}
-        <RegiaoRolavel rotulo={PESSOAS.legenda}>
-          <table className="w-full text-left text-sm text-texto">
-            <caption className="sr-only">{PESSOAS.legenda}</caption>
-            <thead>
-              <tr>
-                {PESSOAS.colunas.map((c) => (
-                  <th
-                    key={c}
-                    scope="col"
-                    className="px-2.5 py-2.5 text-[11px] font-semibold uppercase tracking-[.45px] text-texto-2"
-                  >
-                    {c}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {pessoas.map(({ nome, totais: t }, pos) => (
-                <tr key={pos} className="border-t border-borda">
-                  <th scope="row" className="px-2.5 py-2.5 text-left font-semibold">
-                    {nome}
-                    {t.amostraPequena && (
-                      <span className="block text-xs text-texto-2">
-                        {PESSOAS.amostra(t.diasNominais)}
-                      </span>
-                    )}
-                  </th>
-                  {[t.nominal, t.apontadas, t.extras, t.ausencia, t.disponivel].map((s, i) => (
-                    <td key={i} className="px-2.5 py-2.5">
-                      {formatarHoras(s)}
-                    </td>
-                  ))}
-                  <td className="px-2.5 py-2.5">{pct(t.disponibilidadePct)}</td>
-                  <td className="px-2.5 py-2.5">{pct(t.coberturaPct)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </RegiaoRolavel>
+        <TabelaDados
+          codigo="CAP-PESSOAS"
+          comPessoa
+          limite={10}
+          unidade="pessoas"
+          legenda={PESSOAS.legenda}
+          ordemPadrao="em ordem alfabética"
+          vazio="Nenhuma pessoa neste período."
+          amostraInsuficiente={(i) => pessoas[i]?.totais.amostraPequena === true}
+          colunas={[
+            { chave: 'nome', titulo: NOME, ordenar: 'texto' },
+            ...CHAVES.map((chave, i) => ({
+              chave,
+              titulo: NUMERICAS[i] as string,
+              alinhar: 'direita' as const,
+              ordenar: 'numero' as const,
+            })),
+            {
+              chave: 'disp',
+              titulo: NUMERICAS[5],
+              alinhar: 'direita',
+              ordenar: 'numero',
+            },
+            { chave: 'cob', titulo: NUMERICAS[6], alinhar: 'direita', ordenar: 'numero' },
+          ]}
+          linhas={pessoas.map(({ nome, totais: t }) => ({
+            nome: celula(
+              <>
+                {nome}
+                {t.amostraPequena && (
+                  <span className="block text-xs font-normal text-texto-2">
+                    {PESSOAS.amostra(t.diasNominais)}
+                  </span>
+                )}
+              </>,
+              nome,
+            ),
+            nominal: celula(formatarHoras(t.nominal), t.nominal),
+            apontadas: celula(formatarHoras(t.apontadas), t.apontadas),
+            extras: celula(formatarHoras(t.extras), t.extras),
+            ausencia: celula(formatarHoras(t.ausencia), t.ausencia),
+            disponivel: celula(formatarHoras(t.disponivel), t.disponivel),
+            disp: celula(pct(t.disponibilidadePct), t.disponibilidadePct),
+            cob: celula(pct(t.coberturaPct), t.coberturaPct),
+          }))}
+        />
       </div>
     </Secao>
   )

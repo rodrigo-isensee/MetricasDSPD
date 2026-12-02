@@ -1,5 +1,6 @@
 import type { PessoaCapacidade } from '@metricas-dspd/contratos'
 import { render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { TabelaPessoas } from './TabelaPessoas'
 
@@ -18,8 +19,12 @@ const pessoa = (nome: string, dias: number, apontadas = 0): PessoaCapacidade => 
   },
 })
 
-describe('119 F2e: tabela por pessoa', () => {
-  it('mostra na ordem do servidor, sem ordenar por coluna, sem total e sem cor de situação', () => {
+const AVISO = 'Ordem escolhida por você; ela não mede desempenho.'
+const nomesDe = () => screen.getAllByRole('rowheader').map((c) => c.textContent)
+const doze = Array.from({ length: 12 }, (_, i) => 'Pessoa ' + String(i + 1).padStart(2, '0'))
+
+describe('119 F2e e E1.700: tabela por pessoa no padrão das outras tabelas', () => {
+  it('abre na ordem do servidor, sem aviso de ordem, sem total e sem cor de situação', () => {
     const { container } = render(
       <TabelaPessoas
         nomesReais={false}
@@ -30,10 +35,9 @@ describe('119 F2e: tabela por pessoa', () => {
         ]}
       />,
     )
-    const nomes = screen.getAllByRole('rowheader').map((c) => c.textContent)
-    expect(nomes).toEqual(['Pessoa 3', 'Pessoa 1', 'Pessoa 2'])
-    expect(screen.queryByRole('button')).toBeNull()
-    expect(container.querySelector('[aria-sort]')).toBeNull()
+    expect(nomesDe()).toEqual(['Pessoa 3', 'Pessoa 1', 'Pessoa 2'])
+    expect(screen.getByText('Capacidade por pessoa, em ordem alfabética')).toBeInTheDocument()
+    expect(screen.queryByText(AVISO)).toBeNull()
     expect(screen.queryByText(/total/i)).toBeNull()
     expect(container.innerHTML).not.toMatch(
       /text-(ok|alerta|erro|sucesso|perigo)|bg-(ok|alerta|erro)/,
@@ -42,12 +46,20 @@ describe('119 F2e: tabela por pessoa', () => {
     expect(screen.queryByTestId('aviso-nomes-reais')).toBeNull()
   })
 
-  it('11 pessoas: mantém a ordem estável do servidor (2, 1, 10... fora da ordem alfabética) e homônimos não somem', () => {
-    const ordemServidor = [2, 1, 10, 9, 11, 3, 8, 4, 7, 6, 5].map((n) => `Pessoa ${n}`)
+  it('12 pessoas: mostra 10 e o Expandir abre as 12, na ordem do servidor', async () => {
+    const user = userEvent.setup()
+    render(<TabelaPessoas nomesReais={false} pessoas={doze.map((n) => pessoa(n, 21))} />)
+    expect(nomesDe()).toEqual(doze.slice(0, 10))
+    await user.click(screen.getByRole('button', { name: /expandir/i }))
+    expect(nomesDe()).toEqual(doze)
+  })
+
+  it('10 pessoas: todas aparecem e não há Expandir; homônimos não somem', () => {
     const { rerender } = render(
-      <TabelaPessoas nomesReais={false} pessoas={ordemServidor.map((n) => pessoa(n, 21))} />,
+      <TabelaPessoas nomesReais={false} pessoas={doze.slice(0, 10).map((n) => pessoa(n, 21))} />,
     )
-    expect(screen.getAllByRole('rowheader').map((c) => c.textContent)).toEqual(ordemServidor)
+    expect(nomesDe()).toHaveLength(10)
+    expect(screen.queryByRole('button', { name: /expandir/i })).toBeNull()
     rerender(
       <TabelaPessoas
         nomesReais={false}
@@ -55,6 +67,37 @@ describe('119 F2e: tabela por pessoa', () => {
       />,
     )
     expect(screen.getAllByRole('rowheader')).toHaveLength(3)
+  })
+
+  it('reordenar por coluna é escolha de quem lê: mostra o aviso e Voltar restaura a ordem de abertura', async () => {
+    const user = userEvent.setup()
+    render(
+      <TabelaPessoas
+        nomesReais={false}
+        pessoas={[pessoa('Ana', 21, 600000), pessoa('Bia', 21, 900000), pessoa('Caio', 21, 700000)]}
+      />,
+    )
+    await user.click(screen.getByRole('button', { name: /ordenar por apontadas/i }))
+    expect(screen.getByText(AVISO)).toBeInTheDocument()
+    expect(nomesDe()).toEqual(['Ana', 'Caio', 'Bia'])
+    await user.click(screen.getByRole('button', { name: /voltar à ordem padrão/i }))
+    expect(screen.queryByText(AVISO)).toBeNull()
+    expect(nomesDe()).toEqual(['Ana', 'Bia', 'Caio'])
+  })
+
+  it('ordenar por qualquer coluna: a legenda diz a ordem e a pessoa de amostra pequena vai ao fim, nos dois sentidos', async () => {
+    const user = userEvent.setup()
+    render(
+      <TabelaPessoas
+        nomesReais={false}
+        pessoas={[pessoa('Ana', 21, 100000), pessoa('Bia', 12, 900000), pessoa('Caio', 21, 700000)]}
+      />,
+    )
+    await user.click(screen.getByRole('button', { name: /ordenar por apontadas/i }))
+    expect(nomesDe()).toEqual(['Ana', 'Caio', 'BiaAmostra pequena, 12 dias úteis'])
+    expect(screen.getByText(/ordenada por apontadas, crescente/i)).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: /ordenar por apontadas/i }))
+    expect(nomesDe()).toEqual(['Caio', 'Ana', 'BiaAmostra pequena, 12 dias úteis'])
   })
 
   it('12 dias úteis mostram amostra pequena com o número; 21 não', () => {
@@ -82,13 +125,5 @@ describe('119 F2e: tabela por pessoa', () => {
     expect(screen.getAllByText('sem dado')).toHaveLength(2)
     expect(screen.getByTestId('aviso-nomes-reais')).toHaveTextContent('Nomes reais')
     expect(screen.queryByRole('columnheader', { name: /equipe/i })).toBeNull()
-  })
-
-  it('desenho do protótipo: cabeçalho em letra pequena maiúscula e nome em destaque na primeira coluna', () => {
-    render(<TabelaPessoas nomesReais={false} pessoas={[pessoa('Ana', 21, 700000)]} />)
-    for (const c of screen.getAllByRole('columnheader')) {
-      expect(c).toHaveClass('uppercase', 'text-[11px]')
-    }
-    expect(screen.getByRole('rowheader', { name: /Ana/ })).toHaveClass('font-semibold')
   })
 })
