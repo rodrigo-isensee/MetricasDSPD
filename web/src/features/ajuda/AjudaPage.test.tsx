@@ -1,4 +1,5 @@
 import { screen, waitFor, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { TERMOS, termo } from '@/content/termos'
 import { renderizarApp } from '@/test/helpers'
@@ -86,5 +87,57 @@ describe('Ajuda: termos autoexplicativos', () => {
       'section',
     ) as HTMLElement
     expect(resumo.textContent).not.toMatch(/mínimo|20 itens/i)
+  })
+})
+
+describe('Ajuda: padrão de marca (CT1 a CT4)', () => {
+  it('CT1: a página tem a faixa de marca com o rótulo e o tema de marca', async () => {
+    renderizarApp('/ajuda')
+    const faixa = await screen.findByTestId('faixa-marca')
+    expect(within(faixa).getByTestId('rotulo-faixa-marca')).toHaveTextContent(
+      'Unifique · Depto de Desenvolvimento · Ajuda · Catálogo de métricas',
+    )
+    expect(within(faixa).getByRole('heading', { level: 1, name: 'Ajuda' })).toBeInTheDocument()
+    expect(faixa.closest('.marca-tema')).not.toBeNull()
+  })
+
+  it('CT2: a tabela do Catálogo mostra até 25 linhas e a pergunta tem largura mínima', async () => {
+    renderizarApp('/ajuda')
+    const tabela = await screen.findByRole('region', { name: /^Tabela de Catálogo de métricas/ })
+    expect(tabela).toHaveAttribute('data-linhas-visiveis', '25')
+    const pergunta = tabela.querySelector('tbody tr td span[class*="min-w-[28ch]"]')
+    expect(pergunta).not.toBeNull()
+  })
+
+  it('CT3: Mudanças de critério usa a TabelaDados (a busca entra a partir de 6 linhas, regra da tabela)', async () => {
+    renderizarApp('/ajuda')
+    const secao = (await screen.findByRole('heading', { name: 'Mudanças de critério' })).closest(
+      'section',
+    ) as HTMLElement
+    expect(
+      await within(secao).findByRole('table', { name: /Mudanças de critério de cálculo/ }),
+    ).toBeInTheDocument()
+    expect(within(secao).getByRole('button', { name: /Ordenar.*Data|Data/ })).toBeInTheDocument()
+    expect(within(secao).getByRole('columnheader', { name: /Onde afeta/ })).toBeInTheDocument()
+  })
+
+  it('CT4: o glossário agrupa por tema e a busca filtra os termos', async () => {
+    const u = userEvent.setup()
+    renderizarApp('/ajuda')
+    const glossario = (await screen.findByRole('heading', { name: 'Glossário' })).closest(
+      'section',
+    ) as HTMLElement
+    expect(
+      within(glossario).getByRole('heading', { level: 3, name: 'Termos do fluxo' }),
+    ).toBeInTheDocument()
+    expect(
+      within(glossario).getByRole('heading', { level: 3, name: 'Como lemos os números' }),
+    ).toBeInTheDocument()
+    await u.type(within(glossario).getByRole('searchbox', { name: 'Buscar termo' }), 'p85')
+    expect(glossario.querySelector('#termo-p85')).not.toBeNull()
+    expect(glossario.querySelector('#termo-p50')).toBeNull()
+    await u.clear(within(glossario).getByRole('searchbox', { name: 'Buscar termo' }))
+    await u.type(within(glossario).getByRole('searchbox', { name: 'Buscar termo' }), 'zzzxqq')
+    expect(within(glossario).getByTestId('glossario-vazio')).toBeInTheDocument()
   })
 })

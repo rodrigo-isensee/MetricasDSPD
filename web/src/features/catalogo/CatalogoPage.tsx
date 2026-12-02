@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { TabelaDados, celula } from '@/components/ui'
 import { fmtInteiro } from '@/lib/formatar'
 import { useMediaQuery } from '@/lib/useMediaQuery'
+import { TITULO_SECAO } from './estilos'
 import { linhasDoCatalogo } from './linhas'
 
 const GRUPOS = ['Todos', 'Núcleo', 'Complementar'] as const
@@ -43,12 +44,12 @@ export function SecaoCatalogo() {
       id="catalogo"
       aria-labelledby="catalogo-titulo"
       tabIndex={-1}
-      className="flex flex-col gap-4 outline-none"
+      className="flex flex-col gap-4 rounded-lg border border-borda bg-superficie p-4 outline-none"
     >
-      <h2 id="catalogo-titulo" className="text-lg font-bold">
+      <h2 id="catalogo-titulo" className={TITULO_SECAO}>
         Catálogo de métricas
       </h2>
-      <p className="text-sm text-texto-2">
+      <p className="max-w-[960px] text-sm text-texto-2">
         Tudo o que existe no DSPD: {fmtInteiro(totalMetricas)} métricas (as do briefing, as
         complementares acrescentadas depois dele e a de percepção, a pesquisa de valor do serviço);
         a espera invisível aparece em uma linha por nível. As complementares ficam na seção "Mais
@@ -155,6 +156,7 @@ export function SecaoCatalogo() {
       ) : (
         <TabelaDados
           codigo="catalogo"
+          linhasVisiveis={25}
           legenda="Catálogo de métricas: código, nome, pergunta, painel, grupo, fonte, granularidade e situação dos dados (real ou sem dado real)"
           colunas={[
             { chave: 'c', titulo: 'Código', ordenar: 'texto' },
@@ -172,15 +174,15 @@ export function SecaoCatalogo() {
             n: celula(
               l.anotacao ? (
                 <>
-                  {l.nome}
+                  <span className="block min-w-[16ch]">{l.nome}</span>
                   <span className="block text-xs text-texto-2">{l.anotacao}</span>
                 </>
               ) : (
-                l.nome
+                <span className="block min-w-[16ch]">{l.nome}</span>
               ),
               l.nome,
             ),
-            q: l.pergunta,
+            q: celula(<span className="block min-w-[28ch]">{l.pergunta}</span>, l.pergunta),
             p: l.painelRotulo,
             g: l.grupo,
             f: l.fonte,
