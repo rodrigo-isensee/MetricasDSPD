@@ -75,13 +75,23 @@ describe('EvolucaoHistorica (F2d)', () => {
     expect(grafico.querySelectorAll('circle[fill="#ea580c"]').length).toBeGreaterThan(0)
   })
 
-  it('usa os nomes com + e o eixo de 0 a 80 no gráfico dos grupos', () => {
+  it('usa os nomes com + e o eixo de 0 a 80, que só cresce se houver valor maior, no gráfico dos grupos', () => {
     render(<EvolucaoHistorica dados={dto} />)
     const grafico = screen.getByTestId('grafico-grupos')
     expect(within(grafico).getAllByText('Consultoria + Discovery').length).toBeGreaterThan(0)
     expect(within(grafico).getAllByText('Capacitação + Administrativo').length).toBeGreaterThan(0)
     const eixo = Array.from(grafico.querySelectorAll('svg text')).map((t) => t.textContent)
-    expect(eixo).toContain('80%')
-    expect(eixo).not.toContain('100%')
+    expect(eixo).toContain('0%')
+    const topo = Math.max(...eixo.filter((t) => t.endsWith('%')).map((t) => parseFloat(t)))
+    const maior = Math.max(
+      ...Array.from(within(grafico).getAllByTestId('linha-mes')).flatMap((l) =>
+        within(l)
+          .getAllByRole('cell')
+          .map((c) => parseFloat(c.textContent.replace(',', '.')))
+          .filter((v) => !Number.isNaN(v)),
+      ),
+    )
+    expect(topo).toBeGreaterThanOrEqual(Math.max(80, maior))
+    if (maior <= 80) expect(topo).toBe(80)
   })
 })
