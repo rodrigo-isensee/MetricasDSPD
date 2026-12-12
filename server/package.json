@@ -51,14 +51,14 @@
     "openapi:verificar": "tsx src/entradas/openapi.ts --verificar"
   },
   "dependencies": {
-    "@fastify/swagger": "^9.9.3",
+    "@fastify/swagger": "^9.9.6",
     "@metricas-dspd/contratos": "workspace:*",
     "@metricas-dspd/metricas": "workspace:*",
     "@metricas-dspd/mock": "workspace:*",
     "fastify": "^5.12.8",
     "fastify-type-provider-zod": "^7.0.0",
     "mariadb": "3.5.5",
-    "node-pg-migrate": "^9.0.0",
+    "node-pg-migrate": "^9.0.1",
     "pg": "^8.23.1",
     "pino": "^10.4.0",
     "tsx": "^4.23.15",
